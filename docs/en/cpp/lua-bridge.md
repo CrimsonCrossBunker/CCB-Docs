@@ -17,6 +17,11 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: Pending human review
 source_paths:
+- doc/VEHICLE_POWERTRAIN.md
+- src/lua_platform_vehicles.cpp
+- src/lua_platform_world_content.cpp
+- src/veh_type.cpp
+- src/veh_type.h
 - .github/workflows/lua-contract.yml
 - .github/workflows/matrix.yml
 - ai/test-matrix.yml
@@ -108,7 +113,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cd22ebb8d46191bfad4ba6c425972374b181b41984b8b1ba0c4791187d777e8d
+translation_source_fingerprint: 0a4b2de88061c3a04e2ca4a45c26d981e1827088e16186e6b6a3c2c709e70663
 prerequisites:
 - cpp.mod-loading
 depends_on: []
@@ -123,7 +128,7 @@ deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
-pending_source_pr: null
+pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399
 stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/lua-bridge/
 alternate_urls:
@@ -133,6 +138,16 @@ alternate_urls:
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
 source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/6093d0b60e8920c9f2c221203d662ea4e08c479d
 source_urls:
+- path: doc/VEHICLE_POWERTRAIN.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/doc/VEHICLE_POWERTRAIN.md
+- path: src/lua_platform_vehicles.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/lua_platform_vehicles.cpp
+- path: src/lua_platform_world_content.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/lua_platform_world_content.cpp
+- path: src/veh_type.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.cpp
+- path: src/veh_type.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.h
 - path: .github/workflows/lua-contract.yml
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/.github/workflows/lua-contract.yml
 - path: .github/workflows/matrix.yml
@@ -932,3 +947,54 @@ This batch refreshes source locations, example locations, and test-data occurren
 the generated JSON/EOC inventories. Registered JSON types, EOC condition/effect keys, and
 their parameter contracts remain unchanged. Refreshing an inventory does not provide new
 complete runtime acceptance evidence for those keys.
+
+
+## Candidate: vehicle powertrain metadata and snapshots
+
+This section describes the source candidate on [CCB PR #1399](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399) (`94ae20b7ccd2c947a8d02cdf157912ba50b248d2`);
+it is pending the linked source PR and human gameplay acceptance.
+
+`require("ccb")` remains the sole entrypoint. Within an existing content transaction,
+`content.VehiclePart(options)` accepts these optional engine fields:
+
+- `displacement_ml`, `rated_rpm`, `idle_rpm`, `redline_rpm`, `continuous_rpm`,
+  `peak_torque_nm`, `peak_torque_rpm`.
+- `typical_acceleration = { mass_kg, zero_to_100_kmh_seconds, vehicle, transmission, source }`.
+  Mass must be a positive integer, time must be positive and finite, and the three
+  text fields must be nonempty. This is provenance-bearing reference data and does
+  not replace native vehicle mass or apply an acceleration multiplier. An omitted
+  table inherits a copied definition. Regional calibrations and estimated results
+  are explicitly identified in the reference vehicle string.
+- `transmission = { type, ratios, final_drive, reverse_ratio, efficiency, shift_seconds,
+  cvt_min_ratio, cvt_max_ratio }` replaces inherited gearbox metadata. Types are
+  `MT`, `AT`, `DCT`, `AMT`, `CVT`. There must be 1–18 finite positive strictly
+  descending forward ratios, positive finite final/reverse reductions, efficiency
+  in `(0, 1]`, and shift duration in `[0, 1]` seconds. CVT's positive continuous
+  ratio range must satisfy min <= max. Native defaults apply to omitted fields.
+
+`services.vehicles.parts` returns detached engine metadata under each part's
+`engine` table, including live `rpm` and optional `typical_acceleration`.
+Transmission parts include a detached `transmission` table with their actual
+ratios and losses. Vehicle `motion` snapshots add `transmission_gear` (0 is neutral),
+`transmission_type`, and `engine_load` (0..1). This adds no borrowed native pointers
+or alternative Lua runtime. Existing generation-safe handles, capabilities and
+query bounds remain in force.
+
+Manual gearbox control is native input: while controlling a vehicle, `-` shifts
+down and `=` shifts up. Automatic types choose their own ratios. Multiplayer sends
+a bounded direction intent to the host, which checks the actual operator and
+applies the native operation; gear/load/shift time synchronize back to clients.
+Save/load retains powertrain state. An installed gearbox that breaks or is removed
+cannot exploit the virtual automatic used for older saves without gearbox data.
+
+Native wheel torque combines engine condition/power, RPM-dependent torque, gearbox
+reduction, final drive, efficiency and tyre radius. Mass, traction, air/rolling
+resistance and grade determine resulting acceleration. The benchmark table never
+short-circuits these calculations. Engine soundpack interfaces consume the same
+RPM/load state, with three crossfaded RPM bands, operating states and legacy sound
+fallbacks. Authoring details and the per-engine research sources are maintained in
+CCB's `doc/VEHICLE_POWERTRAIN.md` and `data/json/vehicleparts/road_engines.json`.
+
+The public LuaLS definitions and the three generated Platform reference inventories
+are regenerated from the candidate. A Windows six-worker game compilation is the
+local validation scope; no automated gameplay or Lua test suite is claimed here.

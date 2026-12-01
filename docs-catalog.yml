@@ -7429,6 +7429,11 @@ pages:
   review_interval_days: 90
   last_human_reviewer: Pending human review
   source_paths:
+  - doc/VEHICLE_POWERTRAIN.md
+  - src/lua_platform_vehicles.cpp
+  - src/lua_platform_world_content.cpp
+  - src/veh_type.cpp
+  - src/veh_type.h
   - .github/workflows/lua-contract.yml
   - .github/workflows/matrix.yml
   - ai/test-matrix.yml
@@ -7521,7 +7526,7 @@ pages:
   translation_group: cpp.lua-bridge
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cd22ebb8d46191bfad4ba6c425972374b181b41984b8b1ba0c4791187d777e8d
+  translation_source_fingerprint: 0a4b2de88061c3a04e2ca4a45c26d981e1827088e16186e6b6a3c2c709e70663
   prerequisites:
   - cpp.mod-loading
   depends_on: []
@@ -7536,7 +7541,7 @@ pages:
   deprecation_replacement: null
   risk_group: lua-api
   risk_level: high
-  pending_source_pr: null
+  pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399
   stale_reason: null
   nav:
     section: C++ 子系统
@@ -7559,6 +7564,11 @@ pages:
   review_interval_days: 90
   last_human_reviewer: Pending human review
   source_paths:
+  - doc/VEHICLE_POWERTRAIN.md
+  - src/lua_platform_vehicles.cpp
+  - src/lua_platform_world_content.cpp
+  - src/veh_type.cpp
+  - src/veh_type.h
   - .github/workflows/lua-contract.yml
   - .github/workflows/matrix.yml
   - ai/test-matrix.yml
@@ -7651,7 +7661,7 @@ pages:
   translation_group: cpp.lua-bridge
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cd22ebb8d46191bfad4ba6c425972374b181b41984b8b1ba0c4791187d777e8d
+  translation_source_fingerprint: 0a4b2de88061c3a04e2ca4a45c26d981e1827088e16186e6b6a3c2c709e70663
   prerequisites:
   - cpp.mod-loading
   depends_on: []
@@ -7666,7 +7676,7 @@ pages:
   deprecation_replacement: null
   risk_group: lua-api
   risk_level: high
-  pending_source_pr: null
+  pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399
   stale_reason: null
   nav:
     section: C++ subsystems

@@ -17,6 +17,11 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: Pending human review
 source_paths:
+- doc/VEHICLE_POWERTRAIN.md
+- src/lua_platform_vehicles.cpp
+- src/lua_platform_world_content.cpp
+- src/veh_type.cpp
+- src/veh_type.h
 - .github/workflows/lua-contract.yml
 - .github/workflows/matrix.yml
 - ai/test-matrix.yml
@@ -108,7 +113,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cd22ebb8d46191bfad4ba6c425972374b181b41984b8b1ba0c4791187d777e8d
+translation_source_fingerprint: 0a4b2de88061c3a04e2ca4a45c26d981e1827088e16186e6b6a3c2c709e70663
 prerequisites:
 - cpp.mod-loading
 depends_on: []
@@ -123,7 +128,7 @@ deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
-pending_source_pr: null
+pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399
 stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/lua-bridge/
 alternate_urls:
@@ -133,6 +138,16 @@ alternate_urls:
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
 source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/6093d0b60e8920c9f2c221203d662ea4e08c479d
 source_urls:
+- path: doc/VEHICLE_POWERTRAIN.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/doc/VEHICLE_POWERTRAIN.md
+- path: src/lua_platform_vehicles.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/lua_platform_vehicles.cpp
+- path: src/lua_platform_world_content.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/lua_platform_world_content.cpp
+- path: src/veh_type.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.cpp
+- path: src/veh_type.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.h
 - path: .github/workflows/lua-contract.yml
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/.github/workflows/lua-contract.yml
 - path: .github/workflows/matrix.yml
@@ -817,3 +832,45 @@ Lua 关闭配置不能选择 `lua` 测试源码范围。两者复用游戏引擎
 生成的 JSON/EOC 清单在本批更新了源码位置、示例位置和测试数据实例计数。
 对比注册内容后，JSON 类型及 EOC 条件／效果键的集合与参数契约保持一致；
 清单刷新不代表新增了这些键的完整运行验收证据。
+
+
+## 候选接口：载具动力系统元数据与快照
+
+本节对应源码分支 [CCB PR #1399](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399) (`94ae20b7ccd2c947a8d02cdf157912ba50b248d2`)，等待关联源码 PR
+合并及人工游戏验收，不代表当前主线已经验收完成。
+
+仍以 `require("ccb")` 为唯一入口。在已有的内容事务中，
+`content.VehiclePart(options)` 新增以下可选发动机字段：
+
+- `displacement_ml`、`rated_rpm`、`idle_rpm`、`redline_rpm`、`continuous_rpm`、
+  `peak_torque_nm`、`peak_torque_rpm`。
+- `typical_acceleration = { mass_kg, zero_to_100_kmh_seconds, vehicle, transmission, source }`。
+  质量必须为正整数，加速时间必须为有限正数，三个文本字段不得为空。这是包含来源的
+  参考数据，不覆盖实际车重，也不作为加速度倍率。省略该表时继承复制的定义。
+  不同地区调校和估算成绩会在参考车型文本中明确注明。
+- `transmission = { type, ratios, final_drive, reverse_ratio, efficiency, shift_seconds,
+  cvt_min_ratio, cvt_max_ratio }` 替换继承的变速箱元数据。类型为 `MT`、`AT`、`DCT`、
+  `AMT`、`CVT`。前进齿比为 1–18 个严格递减的有限正数；终传和倒档齿比必须为有限
+  正数；效率范围 `(0, 1]`，换挡时间范围 `[0, 1]` 秒。CVT 的连续齿比范围要求
+  0 < min <= max。省略字段采用原生默认值。
+
+`services.vehicles.parts` 为发动机部件提供分离的 `engine` 表，包含发动机元数据、
+当前 `rpm`，以及可选的 `typical_acceleration`。变速箱部件的分离快照增加
+`transmission` 表，提供实际齿比与损耗。载具 `motion` 快照新增
+`transmission_gear`（0 为空档）、`transmission_type` 和 `engine_load`（0..1）。
+不暴露借用的原生指针，不增加另一个 Lua 运行时；现有代际安全句柄、能力检查和查询
+数量边界继续适用。
+
+手动变速箱使用原生输入：控制载具时 `-` 降档、`=` 升档，自动变速箱自行选择齿比。
+联机仅发送有界的方向意图，由主机核实实际驾驶者后执行原生操作，再同步档位、负载
+和换挡时间。动力系统状态随载具存档保存。实际装过的变速箱损坏或拆除后，不能借用
+旧存档无变速箱数据时使用的虚拟自动变速箱继续驱动。
+
+原生轮端力由发动机实际状态与功率、转速对应扭矩、当前齿比、终传、效率和轮胎半径
+共同计算，实际加速度还取决于载重、抓地力、风阻、滚阻与坡度。百公里加速参考表不
+绕过这些计算。引擎声音接口读取同一套转速和负载，支持三个转速采样层的交叉混音、
+不同工况和旧声音回退。编写方法和发动机数据来源分别记录在 CCB 源码仓库的
+`doc/VEHICLE_POWERTRAIN.md` 与 `data/json/vehicleparts/road_engines.json`。
+
+公开 LuaLS 声明及三份 Platform 参考清单根据候选源码重新生成。本地验证范围为
+Windows 六核游戏编译；本节不声称已经运行自动化游戏或 Lua 测试套件。
