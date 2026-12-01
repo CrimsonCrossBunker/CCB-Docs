@@ -960,11 +960,12 @@ it is pending the linked source PR and human gameplay acceptance.
 - `displacement_ml`, `rated_rpm`, `idle_rpm`, `redline_rpm`, `continuous_rpm`,
   `peak_torque_nm`, `peak_torque_rpm`.
 - `typical_acceleration = { mass_kg, zero_to_100_kmh_seconds, vehicle, transmission, source }`.
-  Mass must be a positive integer, time must be positive and finite, and the three
-  text fields must be nonempty. This is provenance-bearing reference data and does
-  not replace native vehicle mass or apply an acceleration multiplier. An omitted
-  table inherits a copied definition. Regional calibrations and estimated results
-  are explicitly identified in the reference vehicle string.
+  Mass must be a positive integer, time must be positive and finite, and
+  `transmission` must be nonempty. `vehicle` and `source` are optional provenance
+  strings. Core engine JSON omits model names and URLs; reference configurations,
+  regional calibrations and estimates are documented separately. This reference
+  data does not replace native vehicle mass or apply an acceleration multiplier.
+  An omitted table inherits a copied definition.
 - `transmission = { type, ratios, final_drive, reverse_ratio, efficiency, shift_seconds,
   cvt_min_ratio, cvt_max_ratio }` replaces inherited gearbox metadata. Types are
   `MT`, `AT`, `DCT`, `AMT`, `CVT`. There must be 1–18 finite positive strictly
@@ -992,8 +993,9 @@ reduction, final drive, efficiency and tyre radius. Mass, traction, air/rolling
 resistance and grade determine resulting acceleration. The benchmark table never
 short-circuits these calculations. Engine soundpack interfaces consume the same
 RPM/load state, with three crossfaded RPM bands, operating states and legacy sound
-fallbacks. Authoring details and the per-engine research sources are maintained in
-CCB's `doc/VEHICLE_POWERTRAIN.md` and `data/json/vehicleparts/road_engines.json`.
+fallbacks. CCB's `doc/VEHICLE_POWERTRAIN.md` lists authoring details and per-engine
+research sources; `data/json/vehicleparts/road_engines.json` retains the numeric
+benchmarks and generic gearbox descriptions.
 
 The public LuaLS definitions and the three generated Platform reference inventories
 are regenerated from the candidate. A Windows six-worker game compilation is the

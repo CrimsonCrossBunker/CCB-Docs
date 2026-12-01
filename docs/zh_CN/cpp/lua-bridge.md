@@ -845,9 +845,10 @@ Lua 关闭配置不能选择 `lua` 测试源码范围。两者复用游戏引擎
 - `displacement_ml`、`rated_rpm`、`idle_rpm`、`redline_rpm`、`continuous_rpm`、
   `peak_torque_nm`、`peak_torque_rpm`。
 - `typical_acceleration = { mass_kg, zero_to_100_kmh_seconds, vehicle, transmission, source }`。
-  质量必须为正整数，加速时间必须为有限正数，三个文本字段不得为空。这是包含来源的
-  参考数据，不覆盖实际车重，也不作为加速度倍率。省略该表时继承复制的定义。
-  不同地区调校和估算成绩会在参考车型文本中明确注明。
+  质量必须为正整数，加速时间必须为有限正数，`transmission` 不得为空。
+  `vehicle`、`source` 是可选的来源文本。核心发动机 JSON 不保存现实车型名或网址，
+  参考配置、地区调校及估算成绩另列于开发文档。参考数据不覆盖实际车重，也不作为
+  加速度倍率。省略该表时继承复制的定义。
 - `transmission = { type, ratios, final_drive, reverse_ratio, efficiency, shift_seconds,
   cvt_min_ratio, cvt_max_ratio }` 替换继承的变速箱元数据。类型为 `MT`、`AT`、`DCT`、
   `AMT`、`CVT`。前进齿比为 1–18 个严格递减的有限正数；终传和倒档齿比必须为有限
@@ -869,8 +870,9 @@ Lua 关闭配置不能选择 `lua` 测试源码范围。两者复用游戏引擎
 原生轮端力由发动机实际状态与功率、转速对应扭矩、当前齿比、终传、效率和轮胎半径
 共同计算，实际加速度还取决于载重、抓地力、风阻、滚阻与坡度。百公里加速参考表不
 绕过这些计算。引擎声音接口读取同一套转速和负载，支持三个转速采样层的交叉混音、
-不同工况和旧声音回退。编写方法和发动机数据来源分别记录在 CCB 源码仓库的
-`doc/VEHICLE_POWERTRAIN.md` 与 `data/json/vehicleparts/road_engines.json`。
+不同工况和旧声音回退。编写方法和发动机数据来源记录在 CCB 源码仓库的
+`doc/VEHICLE_POWERTRAIN.md`；`data/json/vehicleparts/road_engines.json` 仅保留基准数值
+和通用变速箱描述。
 
 公开 LuaLS 声明及三份 Platform 参考清单根据候选源码重新生成。本地验证范围为
 Windows 六核游戏编译；本节不声称已经运行自动化游戏或 Lua 测试套件。
