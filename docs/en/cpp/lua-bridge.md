@@ -113,7 +113,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0a4b2de88061c3a04e2ca4a45c26d981e1827088e16186e6b6a3c2c709e70663
+translation_source_fingerprint: 76109acda1ca3bc05b43425c38b4b69489aeecb645f2a88c5e7487df393eb691
 prerequisites:
 - cpp.mod-loading
 depends_on: []
@@ -128,7 +128,7 @@ deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
-pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399
+pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400
 stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/lua-bridge/
 alternate_urls:
@@ -951,8 +951,9 @@ complete runtime acceptance evidence for those keys.
 
 ## Candidate: vehicle powertrain metadata and snapshots
 
-This section describes the source candidate on [CCB PR #1399](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399) (`94ae20b7ccd2c947a8d02cdf157912ba50b248d2`);
-it is pending the linked source PR and human gameplay acceptance.
+The original powertrain interfaces were merged in [CCB PR #1399](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399).
+The physical driveline extensions below are a new source candidate awaiting merge
+and human gameplay acceptance; this page remains a draft.
 
 `require("ccb")` remains the sole entrypoint. Within an existing content transaction,
 `content.VehiclePart(options)` accepts these optional engine fields:
@@ -1000,3 +1001,60 @@ benchmarks and generic gearbox descriptions.
 The public LuaLS definitions and the three generated Platform reference inventories
 are regenerated from the candidate. A Windows six-worker game compilation is the
 local validation scope; no automated gameplay or Lua test suite is claimed here.
+
+
+### Candidate: physical drivelines and power basis
+
+[Source candidate #1400](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400):
+`d6df0abf80618d88055ed5ca51df86f90428f721`; refresh to the final merged source
+commit before merging these docs.
+
+Within the same content transaction, `content.Vehicle(options)` accepts
+`drive_layout` (`FWD`, `RWD`, `AWD`), `engine_orientation` (`longitudinal`,
+`transverse`), and `gear_selector` (`floor`, `column`). Omission inherits a copied
+prototype. An empty layout clears automatic configuration; empty orientation
+preserves explicit part directions, and an empty selector defaults to floor when
+configuring a driveline. Native finalization expands this shorthand into actual
+removable differentials, propeller shafts, transfer cases and selectors on powered
+wheeled land vehicles. These parts are included before curb-mass ballast. Existing
+saved vehicles are not rebuilt from prototype configuration.
+
+`VehiclePartPlacementOptions.direction` is a finite angle in `[0,360)` degrees,
+relative to the chassis. Native JSON per-part objects accept the same `direction`.
+Parts with the JSON flag `SELECTABLE_ORIENTATION` prompt for longitudinal (0) or
+transverse (90) installation; the physical footprint and sprite rotate together.
+The multiplayer work validator requires one of those two choices for tagged parts.
+Save/load and prototype export retain directions. Lua content authoring is separate
+from a player's validated installation intent.
+
+Engine JSON `power` and an engine part snapshot's `engine.rated_shaft_power_watts`
+mean rated shaft output before gearbox/driveline losses. Keep engine ratings in
+this field; do not enter wheel power and subtract losses again. Motion snapshots
+add `drive_layout` (`FWD`, `RWD`, `AWD`, `disconnected`), `shaft_power_watts`,
+`wheel_power_watts`, and combined gearbox/driveline `driveline_efficiency`.
+These are available-power estimates, not instantaneous throttle output. Part
+snapshots add `direction_degrees`. Existing generation-safe handles, capabilities
+and detached-copy rules remain unchanged.
+
+Acceleration and road-speed calculations apply gearbox and driveline losses once.
+The legacy multi-engine output penalty is not added again for road transmissions
+or physical drivelines. Top speed still depends on gearing/RPM, air/rolling drag,
+condition and altitude; reference acceleration never forces a benchmark result.
+Driveline efficiency and axle-load/handling constants are game approximations,
+not manufacturer measurements or a complete tyre simulation.
+
+A differential drives its wheel axle. A remote axle requires a propeller shaft;
+multiple driven axles or remote transverse drive require a transfer unit. Separate
+local electric motors can drive separate axles without a fictitious shaft. Removed
+or broken components interrupt their drive paths. The saved `DRIVELINE_REQUIRED`
+tag prevents a configured car from regaining implicit drive after parts are removed.
+Vehicles without the tag keep legacy wheel-drive compatibility. A missing/broken
+floor or column selector prevents manual and automatic shifts; an already engaged
+gear remains. Older saved cars may need a physical selector installed.
+
+The source guide `doc/VEHICLE_POWERTRAIN.md` also records glazed tailgate/frunk
+opening behavior, stable artist IDs and fallbacks, prototype research sources,
+and manual acceptance steps. The North America Old Guard sunken-helicopter lookup
+is bounded to existing nearby overmaps; lack of a suitable generated deep lake
+causes a prompt retry message without payment instead of synchronous region
+expansion. Successful missions still use the original deep-water wreck.

@@ -113,7 +113,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0a4b2de88061c3a04e2ca4a45c26d981e1827088e16186e6b6a3c2c709e70663
+translation_source_fingerprint: 76109acda1ca3bc05b43425c38b4b69489aeecb645f2a88c5e7487df393eb691
 prerequisites:
 - cpp.mod-loading
 depends_on: []
@@ -128,7 +128,7 @@ deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
-pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399
+pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400
 stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/lua-bridge/
 alternate_urls:
@@ -836,8 +836,8 @@ Lua 关闭配置不能选择 `lua` 测试源码范围。两者复用游戏引擎
 
 ## 候选接口：载具动力系统元数据与快照
 
-本节对应源码分支 [CCB PR #1399](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399) (`94ae20b7ccd2c947a8d02cdf157912ba50b248d2`)，等待关联源码 PR
-合并及人工游戏验收，不代表当前主线已经验收完成。
+原动力系统接口已随 [CCB PR #1399](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399) 合入。
+下文的实体传动系统扩展属于新的候选源码，等待合并及人工游戏验收；本页仍保持草稿。
 
 仍以 `require("ccb")` 为唯一入口。在已有的内容事务中，
 `content.VehiclePart(options)` 新增以下可选发动机字段：
@@ -876,3 +876,45 @@ Lua 关闭配置不能选择 `lua` 测试源码范围。两者复用游戏引擎
 
 公开 LuaLS 声明及三份 Platform 参考清单根据候选源码重新生成。本地验证范围为
 Windows 六核游戏编译；本节不声称已经运行自动化游戏或 Lua 测试套件。
+
+
+### 候选接口：实体传动系统与功率基准
+
+[候选源码 #1400](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400)：
+`d6df0abf80618d88055ed5ca51df86f90428f721`；文档合并前须刷新到源码的最终合并提交。
+
+在同一内容事务中，`content.Vehicle(options)` 接受 `drive_layout`（`FWD`、
+`RWD`、`AWD`）、`engine_orientation`（`longitudinal`、`transverse`）和
+`gear_selector`（`floor`、`column`）。省略时继承复制的原型；空驱动布局清除自动配置，
+空朝向保留逐部件方向，自动配置传动系统时空换挡机构默认为地板档把。原生原型定型阶段
+将这些字段展开为可拆装的差速器、传动轴、分动机构和换挡机构，仅适用于有动力的轮式
+陆地载具。部件质量在整备质量配重前计入；不会按新原型重建已有存档中的车辆。
+
+`VehiclePartPlacementOptions.direction` 是相对车体的有限角度，范围 `[0,360)`；
+JSON 原型的逐部件对象接受同名字段。带 `SELECTABLE_ORIENTATION` JSON 标记的部件
+安装时选择纵置（0）或横置（90），实体占地和贴图共同旋转。联机施工校验要求这类
+部件选择上述两种安装方向之一。存档和原型导出保留方向；Lua 内容定义与玩家安装
+意图的服务端校验是不同入口。
+
+发动机 JSON 的 `power` 和发动机部件快照的 `engine.rated_shaft_power_watts` 表示
+变速箱与传动系统损耗前的额定机头输出，应填写发动机额定功率，避免填入轮上功率后
+再次扣损耗。载具 motion 快照增加 `drive_layout`（`FWD`、`RWD`、`AWD` 或
+`disconnected`）、`shaft_power_watts`、`wheel_power_watts` 和包含变速箱效率的
+`driveline_efficiency`。这些是可用功率估计，不是当前油门的瞬时输出。
+部件快照另增 `direction_degrees`。原有代际安全句柄、能力检查和分离副本规则继续适用。
+
+加速和道路极速计算只扣一次变速箱及传动损耗。道路变速箱或实体传动车辆不再额外
+叠加旧的多发动机功率折扣。极速仍受齿比、转速、风阻、滚阻、状态和海拔影响；
+加速参考表不会强制实现某个成绩。传动效率、轴荷与操控系数是游戏近似，
+不代表厂商实测数据或完整轮胎仿真。
+
+差速器连接本轴车轮；远离动力源的车轴需要传动轴，多轴或横置动力源驱动远端车轴
+还需要分动机构。前后轴各有本地电机时不凭空增加传动轴。相关部件损坏或拆除会切断
+驱动路径；已有存档标签 `DRIVELINE_REQUIRED` 防止拆光后恢复隐式驱动。
+没有该标签的载具保留旧的轮驱兼容逻辑。地板档把或怀挡缺失、损坏后，手动和自动
+变速箱均不能换挡，但已挂入的档位保留；旧存档车辆可能需要安装换挡机构。
+
+源码指南 `doc/VEHICLE_POWERTRAIN.md` 同时记录玻璃尾门和前备箱的开启行为、
+稳定贴图 ID 与回退、原型资料来源和人工验收步骤。北美地图上旧卫队沉没直升机任务
+只在附近已有大地图中寻找原深水残骸地点；没有合适的已生成深湖时，立即提示探索后
+重试且不收费，不再同步扩展周边区域。成功接取仍使用原来的深水残骸。
