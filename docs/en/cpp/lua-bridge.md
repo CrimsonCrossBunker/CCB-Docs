@@ -22,6 +22,8 @@ source_paths:
 - src/lua_platform_world_content.cpp
 - src/veh_type.cpp
 - src/veh_type.h
+- src/vehicle.cpp
+- data/json/vehicleparts/tires.json
 - .github/workflows/lua-contract.yml
 - .github/workflows/matrix.yml
 - ai/test-matrix.yml
@@ -113,7 +115,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 76109acda1ca3bc05b43425c38b4b69489aeecb645f2a88c5e7487df393eb691
+translation_source_fingerprint: 77c820e0d2678b8bb26c516a0f0ee690768f52abd62d06da06ac8373b492201b
 prerequisites:
 - cpp.mod-loading
 depends_on: []
@@ -148,6 +150,10 @@ source_urls:
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.cpp
 - path: src/veh_type.h
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.h
+- path: src/vehicle.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/vehicle.cpp
+- path: data/json/vehicleparts/tires.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/data/json/vehicleparts/tires.json
 - path: .github/workflows/lua-contract.yml
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/.github/workflows/lua-contract.yml
 - path: .github/workflows/matrix.yml
@@ -1006,7 +1012,7 @@ local validation scope; no automated gameplay or Lua test suite is claimed here.
 ### Candidate: physical drivelines and power basis
 
 [Source candidate #1400](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400):
-`d6df0abf80618d88055ed5ca51df86f90428f721`; refresh to the final merged source
+`5766775a58f3d8f97af5c8e4751ced7d8903e7b1`; refresh to the final merged source
 commit before merging these docs.
 
 Within the same content transaction, `content.Vehicle(options)` accepts
@@ -1058,3 +1064,39 @@ and manual acceptance steps. The North America Old Guard sunken-helicopter looku
 is bounded to existing nearby overmaps; lack of a suitable generated deep lake
 causes a prompt retry message without payment instead of synchronous region
 expansion. Successful missions still use the original deep-water wreck.
+
+
+### Candidate: precise tires and factory wheel fitments
+
+`VehiclePartDefinitionOptions.wheel` is declared as `VehiclePartWheelOptions`,
+including the existing rolling/contact/terrain fields and an optional `tire` table
+(`VehiclePartTireOptions`). The required dimensions are `width_mm` (100–600),
+`aspect_ratio` (15–100 percent), and `rim_diameter_in` (10–30 integer inches).
+Overall diameter is rim diameter plus two sidewalls, in metres. Optional fields
+are `type`, `rolling_coefficient` and `dry_grip`, `wet_grip`, `offroad_grip`,
+`ice_grip`. Rolling coefficient must be finite in `(0,0.1]`, grip in `(0,2]`.
+The eight type labels are `all_season`, `summer`, `performance`, `semi_slick`,
+`slick`, `winter`, `all_terrain`, `mud_terrain`. Coefficients are authored game
+approximations, not measured branded-tire data. Supplying `wheel` replaces its
+inherited slot; JSON wheel `tire: null` clears a copied tire profile.
+
+Detached part snapshots add an optional `tire` table containing these fields and
+`overall_diameter_m`. No native pointers are exposed. `content.Vehicle` and native
+vehicle JSON accept `front_tire`/`rear_tire` wheel-part IDs. Omission inherits,
+empty strings retain authored wheels, and finalization fits the actual axle parts
+before driveline and curb-mass setup. Authored parts remain available for subsequent
+inheritance/patching; existing saved vehicles are not rebuilt.
+
+Road RPM, wheel force, drag balance and automatic power shifts share the precise
+rolling radius and usable-gear calculation. Steady road resistance contributes to
+engine load even at the cruise target, including CVT ratio and sound/load state.
+Physical bounds use rotated part footprints. Tire friction affects launch, steering/handling and braking
+on dry, exposed wet, loose and icy surfaces; old wheel faults remain effective.
+The model has no detailed tire-temperature, hydroplaning or suspension simulation.
+
+The source guide records 62 assembly IDs/fallbacks, 133 representative factory
+fitments, primary sizing sources and tire stock on steel racks in commercial
+repair shops and car dealers. New fitments and rack stock require newly spawned
+vehicles/maps; existing generic automotive wheels gain representative circumference
+metadata. The exact reported top-speed case awaits gameplay verification; the
+previous compiled revision does not validate these new source changes.

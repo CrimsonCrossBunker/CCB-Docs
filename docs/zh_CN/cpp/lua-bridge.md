@@ -22,6 +22,8 @@ source_paths:
 - src/lua_platform_world_content.cpp
 - src/veh_type.cpp
 - src/veh_type.h
+- src/vehicle.cpp
+- data/json/vehicleparts/tires.json
 - .github/workflows/lua-contract.yml
 - .github/workflows/matrix.yml
 - ai/test-matrix.yml
@@ -113,7 +115,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 76109acda1ca3bc05b43425c38b4b69489aeecb645f2a88c5e7487df393eb691
+translation_source_fingerprint: 77c820e0d2678b8bb26c516a0f0ee690768f52abd62d06da06ac8373b492201b
 prerequisites:
 - cpp.mod-loading
 depends_on: []
@@ -148,6 +150,10 @@ source_urls:
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.cpp
 - path: src/veh_type.h
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.h
+- path: src/vehicle.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/vehicle.cpp
+- path: data/json/vehicleparts/tires.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/data/json/vehicleparts/tires.json
 - path: .github/workflows/lua-contract.yml
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/.github/workflows/lua-contract.yml
 - path: .github/workflows/matrix.yml
@@ -881,7 +887,7 @@ Windows 六核游戏编译；本节不声称已经运行自动化游戏或 Lua �
 ### 候选接口：实体传动系统与功率基准
 
 [候选源码 #1400](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400)：
-`d6df0abf80618d88055ed5ca51df86f90428f721`；文档合并前须刷新到源码的最终合并提交。
+`5766775a58f3d8f97af5c8e4751ced7d8903e7b1`；文档合并前须刷新到源码的最终合并提交。
 
 在同一内容事务中，`content.Vehicle(options)` 接受 `drive_layout`（`FWD`、
 `RWD`、`AWD`）、`engine_orientation`（`longitudinal`、`transverse`）和
@@ -918,3 +924,31 @@ JSON 原型的逐部件对象接受同名字段。带 `SELECTABLE_ORIENTATION` J
 稳定贴图 ID 与回退、原型资料来源和人工验收步骤。北美地图上旧卫队沉没直升机任务
 只在附近已有大地图中寻找原深水残骸地点；没有合适的已生成深湖时，立即提示探索后
 重试且不收费，不再同步扩展周边区域。成功接取仍使用原来的深水残骸。
+
+
+### 候选接口：精确轮胎尺寸与原厂配胎
+
+`VehiclePartDefinitionOptions.wheel` 声明为 `VehiclePartWheelOptions`，包含已有的
+滚阻、接触面积和地形字段，以及可选的 `tire` 表（`VehiclePartTireOptions`）。
+必填尺寸为 `width_mm`（100–600 毫米）、`aspect_ratio`（15–100%）和
+`rim_diameter_in`（10–30 整数英寸）。完整外径按轮毂直径加两侧胎壁计算并转为米。
+可选字段为 `type`、`rolling_coefficient`、`dry_grip`、`wet_grip`、
+`offroad_grip`、`ice_grip`；滚阻系数范围为有限 `(0,0.1]`，抓地系数为有限 `(0,2]`。
+八种类型标签为 `all_season`、`summer`、`performance`、`semi_slick`、`slick`、
+`winter`、`all_terrain`、`mud_terrain`。系数是作者填写的游戏近似，不代表品牌实测。
+提供 `wheel` 时替换继承的整个轮组数据；JSON 中的 `tire: null` 清除继承的轮胎配置。
+
+分离部件快照增加可选 `tire` 表，提供上述数据及 `overall_diameter_m`，不暴露原生指针。
+`content.Vehicle` 与原生载具 JSON 接受 `front_tire`、`rear_tire` 车轮部件 ID；
+省略时继承，空字符串保留原始车轮。定型阶段在传动部件和整备质量配重前安装实际
+前后轴轮组，同时保留原始定义供后续继承和修补；不会重建已有存档中的车辆。
+
+道路转速、轮端驱动力、阻力平衡和自动挡动力换挡共用精确滚动半径及可用档位计算。
+即使到达巡航目标，维持速度所需的道路阻力仍计入负载，CVT 齿比及声音工况也读取该
+负载。尺寸包围盒采用部件旋转后的实际占地。轮胎摩擦影响干地、露天雨地、松软地面和
+冰面上的起步、转向操控与制动，旧轮胎故障仍然生效；没有详细模拟胎温、水滑或悬架运动。
+
+源码指南列出 62 种总成的稳定 ID 与贴图回退、133 个代表性默认配胎、尺寸资料来源，
+以及修车店和车行钢架上的轮胎库存。默认配胎和货架库存需要新刷车辆或新生成地图；
+已有普通汽车轮获得代表性的完整轮胎外径。用户报告的具体极速案例仍需游戏复测，
+此前的编译结果不能作为这些新源码的验证结果。

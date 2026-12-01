@@ -7434,6 +7434,8 @@ pages:
   - src/lua_platform_world_content.cpp
   - src/veh_type.cpp
   - src/veh_type.h
+  - src/vehicle.cpp
+  - data/json/vehicleparts/tires.json
   - .github/workflows/lua-contract.yml
   - .github/workflows/matrix.yml
   - ai/test-matrix.yml
@@ -7526,7 +7528,7 @@ pages:
   translation_group: cpp.lua-bridge
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 76109acda1ca3bc05b43425c38b4b69489aeecb645f2a88c5e7487df393eb691
+  translation_source_fingerprint: 77c820e0d2678b8bb26c516a0f0ee690768f52abd62d06da06ac8373b492201b
   prerequisites:
   - cpp.mod-loading
   depends_on: []
@@ -7569,6 +7571,8 @@ pages:
   - src/lua_platform_world_content.cpp
   - src/veh_type.cpp
   - src/veh_type.h
+  - src/vehicle.cpp
+  - data/json/vehicleparts/tires.json
   - .github/workflows/lua-contract.yml
   - .github/workflows/matrix.yml
   - ai/test-matrix.yml
@@ -7661,7 +7665,7 @@ pages:
   translation_group: cpp.lua-bridge
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 76109acda1ca3bc05b43425c38b4b69489aeecb645f2a88c5e7487df393eb691
+  translation_source_fingerprint: 77c820e0d2678b8bb26c516a0f0ee690768f52abd62d06da06ac8373b492201b
   prerequisites:
   - cpp.mod-loading
   depends_on: []
