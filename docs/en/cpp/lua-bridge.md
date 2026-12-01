@@ -17,6 +17,13 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: Pending human review
 source_paths:
+- doc/VEHICLE_POWERTRAIN.md
+- src/lua_platform_vehicles.cpp
+- src/lua_platform_world_content.cpp
+- src/veh_type.cpp
+- src/veh_type.h
+- src/vehicle.cpp
+- data/json/vehicleparts/tires.json
 - .github/workflows/lua-contract.yml
 - .github/workflows/matrix.yml
 - ai/test-matrix.yml
@@ -108,7 +115,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cd22ebb8d46191bfad4ba6c425972374b181b41984b8b1ba0c4791187d777e8d
+translation_source_fingerprint: 77c820e0d2678b8bb26c516a0f0ee690768f52abd62d06da06ac8373b492201b
 prerequisites:
 - cpp.mod-loading
 depends_on: []
@@ -123,7 +130,7 @@ deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
-pending_source_pr: null
+pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400
 stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/lua-bridge/
 alternate_urls:
@@ -133,6 +140,20 @@ alternate_urls:
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
 source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/6093d0b60e8920c9f2c221203d662ea4e08c479d
 source_urls:
+- path: doc/VEHICLE_POWERTRAIN.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/doc/VEHICLE_POWERTRAIN.md
+- path: src/lua_platform_vehicles.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/lua_platform_vehicles.cpp
+- path: src/lua_platform_world_content.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/lua_platform_world_content.cpp
+- path: src/veh_type.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.cpp
+- path: src/veh_type.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.h
+- path: src/vehicle.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/vehicle.cpp
+- path: data/json/vehicleparts/tires.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/data/json/vehicleparts/tires.json
 - path: .github/workflows/lua-contract.yml
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/.github/workflows/lua-contract.yml
 - path: .github/workflows/matrix.yml
@@ -932,3 +953,150 @@ This batch refreshes source locations, example locations, and test-data occurren
 the generated JSON/EOC inventories. Registered JSON types, EOC condition/effect keys, and
 their parameter contracts remain unchanged. Refreshing an inventory does not provide new
 complete runtime acceptance evidence for those keys.
+
+
+## Candidate: vehicle powertrain metadata and snapshots
+
+The original powertrain interfaces were merged in [CCB PR #1399](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399).
+The physical driveline extensions below are a new source candidate awaiting merge
+and human gameplay acceptance; this page remains a draft.
+
+`require("ccb")` remains the sole entrypoint. Within an existing content transaction,
+`content.VehiclePart(options)` accepts these optional engine fields:
+
+- `displacement_ml`, `rated_rpm`, `idle_rpm`, `redline_rpm`, `continuous_rpm`,
+  `peak_torque_nm`, `peak_torque_rpm`.
+- `typical_acceleration = { mass_kg, zero_to_100_kmh_seconds, vehicle, transmission, source }`.
+  Mass must be a positive integer, time must be positive and finite, and
+  `transmission` must be nonempty. `vehicle` and `source` are optional provenance
+  strings. Core engine JSON omits model names and URLs; reference configurations,
+  regional calibrations and estimates are documented separately. This reference
+  data does not replace native vehicle mass or apply an acceleration multiplier.
+  An omitted table inherits a copied definition.
+- `transmission = { type, ratios, final_drive, reverse_ratio, efficiency, shift_seconds,
+  cvt_min_ratio, cvt_max_ratio }` replaces inherited gearbox metadata. Types are
+  `MT`, `AT`, `DCT`, `AMT`, `CVT`. There must be 1–18 finite positive strictly
+  descending forward ratios, positive finite final/reverse reductions, efficiency
+  in `(0, 1]`, and shift duration in `[0, 1]` seconds. CVT's positive continuous
+  ratio range must satisfy min <= max. Native defaults apply to omitted fields.
+
+`services.vehicles.parts` returns detached engine metadata under each part's
+`engine` table, including live `rpm` and optional `typical_acceleration`.
+Transmission parts include a detached `transmission` table with their actual
+ratios and losses. Vehicle `motion` snapshots add `transmission_gear` (0 is neutral),
+`transmission_type`, and `engine_load` (0..1). This adds no borrowed native pointers
+or alternative Lua runtime. Existing generation-safe handles, capabilities and
+query bounds remain in force.
+
+Manual gearbox control is native input: while controlling a vehicle, `-` shifts
+down and `=` shifts up. Automatic types choose their own ratios. Multiplayer sends
+a bounded direction intent to the host, which checks the actual operator and
+applies the native operation; gear/load/shift time synchronize back to clients.
+Save/load retains powertrain state. An installed gearbox that breaks or is removed
+cannot exploit the virtual automatic used for older saves without gearbox data.
+
+Native wheel torque combines engine condition/power, RPM-dependent torque, gearbox
+reduction, final drive, efficiency and tyre radius. Mass, traction, air/rolling
+resistance and grade determine resulting acceleration. The benchmark table never
+short-circuits these calculations. Engine soundpack interfaces consume the same
+RPM/load state, with three crossfaded RPM bands, operating states and legacy sound
+fallbacks. CCB's `doc/VEHICLE_POWERTRAIN.md` lists authoring details and per-engine
+research sources; `data/json/vehicleparts/road_engines.json` retains the numeric
+benchmarks and generic gearbox descriptions.
+
+The public LuaLS definitions and the three generated Platform reference inventories
+are regenerated from the candidate. A Windows six-worker game compilation is the
+local validation scope; no automated gameplay or Lua test suite is claimed here.
+
+
+### Candidate: physical drivelines and power basis
+
+[Source candidate #1400](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400):
+`5766775a58f3d8f97af5c8e4751ced7d8903e7b1`; refresh to the final merged source
+commit before merging these docs.
+
+Within the same content transaction, `content.Vehicle(options)` accepts
+`drive_layout` (`FWD`, `RWD`, `AWD`), `engine_orientation` (`longitudinal`,
+`transverse`), and `gear_selector` (`floor`, `column`). Omission inherits a copied
+prototype. An empty layout clears automatic configuration; empty orientation
+preserves explicit part directions, and an empty selector defaults to floor when
+configuring a driveline. Native finalization expands this shorthand into actual
+removable differentials, propeller shafts, transfer cases and selectors on powered
+wheeled land vehicles. These parts are included before curb-mass ballast. Existing
+saved vehicles are not rebuilt from prototype configuration.
+
+`VehiclePartPlacementOptions.direction` is a finite angle in `[0,360)` degrees,
+relative to the chassis. Native JSON per-part objects accept the same `direction`.
+Parts with the JSON flag `SELECTABLE_ORIENTATION` prompt for longitudinal (0) or
+transverse (90) installation; the physical footprint and sprite rotate together.
+The multiplayer work validator requires one of those two choices for tagged parts.
+Save/load and prototype export retain directions. Lua content authoring is separate
+from a player's validated installation intent.
+
+Engine JSON `power` and an engine part snapshot's `engine.rated_shaft_power_watts`
+mean rated shaft output before gearbox/driveline losses. Keep engine ratings in
+this field; do not enter wheel power and subtract losses again. Motion snapshots
+add `drive_layout` (`FWD`, `RWD`, `AWD`, `disconnected`), `shaft_power_watts`,
+`wheel_power_watts`, and combined gearbox/driveline `driveline_efficiency`.
+These are available-power estimates, not instantaneous throttle output. Part
+snapshots add `direction_degrees`. Existing generation-safe handles, capabilities
+and detached-copy rules remain unchanged.
+
+Acceleration and road-speed calculations apply gearbox and driveline losses once.
+The legacy multi-engine output penalty is not added again for road transmissions
+or physical drivelines. Top speed still depends on gearing/RPM, air/rolling drag,
+condition and altitude; reference acceleration never forces a benchmark result.
+Driveline efficiency and axle-load/handling constants are game approximations,
+not manufacturer measurements or a complete tyre simulation.
+
+A differential drives its wheel axle. A remote axle requires a propeller shaft;
+multiple driven axles or remote transverse drive require a transfer unit. Separate
+local electric motors can drive separate axles without a fictitious shaft. Removed
+or broken components interrupt their drive paths. The saved `DRIVELINE_REQUIRED`
+tag prevents a configured car from regaining implicit drive after parts are removed.
+Vehicles without the tag keep legacy wheel-drive compatibility. A missing/broken
+floor or column selector prevents manual and automatic shifts; an already engaged
+gear remains. Older saved cars may need a physical selector installed.
+
+The source guide `doc/VEHICLE_POWERTRAIN.md` also records glazed tailgate/frunk
+opening behavior, stable artist IDs and fallbacks, prototype research sources,
+and manual acceptance steps. The North America Old Guard sunken-helicopter lookup
+is bounded to existing nearby overmaps; lack of a suitable generated deep lake
+causes a prompt retry message without payment instead of synchronous region
+expansion. Successful missions still use the original deep-water wreck.
+
+
+### Candidate: precise tires and factory wheel fitments
+
+`VehiclePartDefinitionOptions.wheel` is declared as `VehiclePartWheelOptions`,
+including the existing rolling/contact/terrain fields and an optional `tire` table
+(`VehiclePartTireOptions`). The required dimensions are `width_mm` (100–600),
+`aspect_ratio` (15–100 percent), and `rim_diameter_in` (10–30 integer inches).
+Overall diameter is rim diameter plus two sidewalls, in metres. Optional fields
+are `type`, `rolling_coefficient` and `dry_grip`, `wet_grip`, `offroad_grip`,
+`ice_grip`. Rolling coefficient must be finite in `(0,0.1]`, grip in `(0,2]`.
+The eight type labels are `all_season`, `summer`, `performance`, `semi_slick`,
+`slick`, `winter`, `all_terrain`, `mud_terrain`. Coefficients are authored game
+approximations, not measured branded-tire data. Supplying `wheel` replaces its
+inherited slot; JSON wheel `tire: null` clears a copied tire profile.
+
+Detached part snapshots add an optional `tire` table containing these fields and
+`overall_diameter_m`. No native pointers are exposed. `content.Vehicle` and native
+vehicle JSON accept `front_tire`/`rear_tire` wheel-part IDs. Omission inherits,
+empty strings retain authored wheels, and finalization fits the actual axle parts
+before driveline and curb-mass setup. Authored parts remain available for subsequent
+inheritance/patching; existing saved vehicles are not rebuilt.
+
+Road RPM, wheel force, drag balance and automatic power shifts share the precise
+rolling radius and usable-gear calculation. Steady road resistance contributes to
+engine load even at the cruise target, including CVT ratio and sound/load state.
+Physical bounds use rotated part footprints. Tire friction affects launch, steering/handling and braking
+on dry, exposed wet, loose and icy surfaces; old wheel faults remain effective.
+The model has no detailed tire-temperature, hydroplaning or suspension simulation.
+
+The source guide records 62 assembly IDs/fallbacks, 133 representative factory
+fitments, primary sizing sources and tire stock on steel racks in commercial
+repair shops and car dealers. New fitments and rack stock require newly spawned
+vehicles/maps; existing generic automotive wheels gain representative circumference
+metadata. The exact reported top-speed case awaits gameplay verification; the
+previous compiled revision does not validate these new source changes.

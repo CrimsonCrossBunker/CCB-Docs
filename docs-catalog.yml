@@ -7429,6 +7429,13 @@ pages:
   review_interval_days: 90
   last_human_reviewer: Pending human review
   source_paths:
+  - doc/VEHICLE_POWERTRAIN.md
+  - src/lua_platform_vehicles.cpp
+  - src/lua_platform_world_content.cpp
+  - src/veh_type.cpp
+  - src/veh_type.h
+  - src/vehicle.cpp
+  - data/json/vehicleparts/tires.json
   - .github/workflows/lua-contract.yml
   - .github/workflows/matrix.yml
   - ai/test-matrix.yml
@@ -7521,7 +7528,7 @@ pages:
   translation_group: cpp.lua-bridge
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cd22ebb8d46191bfad4ba6c425972374b181b41984b8b1ba0c4791187d777e8d
+  translation_source_fingerprint: 77c820e0d2678b8bb26c516a0f0ee690768f52abd62d06da06ac8373b492201b
   prerequisites:
   - cpp.mod-loading
   depends_on: []
@@ -7536,7 +7543,7 @@ pages:
   deprecation_replacement: null
   risk_group: lua-api
   risk_level: high
-  pending_source_pr: null
+  pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400
   stale_reason: null
   nav:
     section: C++ 子系统
@@ -7559,6 +7566,13 @@ pages:
   review_interval_days: 90
   last_human_reviewer: Pending human review
   source_paths:
+  - doc/VEHICLE_POWERTRAIN.md
+  - src/lua_platform_vehicles.cpp
+  - src/lua_platform_world_content.cpp
+  - src/veh_type.cpp
+  - src/veh_type.h
+  - src/vehicle.cpp
+  - data/json/vehicleparts/tires.json
   - .github/workflows/lua-contract.yml
   - .github/workflows/matrix.yml
   - ai/test-matrix.yml
@@ -7651,7 +7665,7 @@ pages:
   translation_group: cpp.lua-bridge
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cd22ebb8d46191bfad4ba6c425972374b181b41984b8b1ba0c4791187d777e8d
+  translation_source_fingerprint: 77c820e0d2678b8bb26c516a0f0ee690768f52abd62d06da06ac8373b492201b
   prerequisites:
   - cpp.mod-loading
   depends_on: []
@@ -7666,7 +7680,7 @@ pages:
   deprecation_replacement: null
   risk_group: lua-api
   risk_level: high
-  pending_source_pr: null
+  pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400
   stale_reason: null
   nav:
     section: C++ subsystems

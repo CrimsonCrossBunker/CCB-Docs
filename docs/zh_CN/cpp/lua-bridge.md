@@ -17,6 +17,13 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: Pending human review
 source_paths:
+- doc/VEHICLE_POWERTRAIN.md
+- src/lua_platform_vehicles.cpp
+- src/lua_platform_world_content.cpp
+- src/veh_type.cpp
+- src/veh_type.h
+- src/vehicle.cpp
+- data/json/vehicleparts/tires.json
 - .github/workflows/lua-contract.yml
 - .github/workflows/matrix.yml
 - ai/test-matrix.yml
@@ -108,7 +115,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cd22ebb8d46191bfad4ba6c425972374b181b41984b8b1ba0c4791187d777e8d
+translation_source_fingerprint: 77c820e0d2678b8bb26c516a0f0ee690768f52abd62d06da06ac8373b492201b
 prerequisites:
 - cpp.mod-loading
 depends_on: []
@@ -123,7 +130,7 @@ deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
-pending_source_pr: null
+pending_source_pr: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400
 stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/lua-bridge/
 alternate_urls:
@@ -133,6 +140,20 @@ alternate_urls:
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
 source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/6093d0b60e8920c9f2c221203d662ea4e08c479d
 source_urls:
+- path: doc/VEHICLE_POWERTRAIN.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/doc/VEHICLE_POWERTRAIN.md
+- path: src/lua_platform_vehicles.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/lua_platform_vehicles.cpp
+- path: src/lua_platform_world_content.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/lua_platform_world_content.cpp
+- path: src/veh_type.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.cpp
+- path: src/veh_type.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/veh_type.h
+- path: src/vehicle.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/src/vehicle.cpp
+- path: data/json/vehicleparts/tires.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/data/json/vehicleparts/tires.json
 - path: .github/workflows/lua-contract.yml
   url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6093d0b60e8920c9f2c221203d662ea4e08c479d/.github/workflows/lua-contract.yml
 - path: .github/workflows/matrix.yml
@@ -817,3 +838,117 @@ Lua 关闭配置不能选择 `lua` 测试源码范围。两者复用游戏引擎
 生成的 JSON/EOC 清单在本批更新了源码位置、示例位置和测试数据实例计数。
 对比注册内容后，JSON 类型及 EOC 条件／效果键的集合与参数契约保持一致；
 清单刷新不代表新增了这些键的完整运行验收证据。
+
+
+## 候选接口：载具动力系统元数据与快照
+
+原动力系统接口已随 [CCB PR #1399](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1399) 合入。
+下文的实体传动系统扩展属于新的候选源码，等待合并及人工游戏验收；本页仍保持草稿。
+
+仍以 `require("ccb")` 为唯一入口。在已有的内容事务中，
+`content.VehiclePart(options)` 新增以下可选发动机字段：
+
+- `displacement_ml`、`rated_rpm`、`idle_rpm`、`redline_rpm`、`continuous_rpm`、
+  `peak_torque_nm`、`peak_torque_rpm`。
+- `typical_acceleration = { mass_kg, zero_to_100_kmh_seconds, vehicle, transmission, source }`。
+  质量必须为正整数，加速时间必须为有限正数，`transmission` 不得为空。
+  `vehicle`、`source` 是可选的来源文本。核心发动机 JSON 不保存现实车型名或网址，
+  参考配置、地区调校及估算成绩另列于开发文档。参考数据不覆盖实际车重，也不作为
+  加速度倍率。省略该表时继承复制的定义。
+- `transmission = { type, ratios, final_drive, reverse_ratio, efficiency, shift_seconds,
+  cvt_min_ratio, cvt_max_ratio }` 替换继承的变速箱元数据。类型为 `MT`、`AT`、`DCT`、
+  `AMT`、`CVT`。前进齿比为 1–18 个严格递减的有限正数；终传和倒档齿比必须为有限
+  正数；效率范围 `(0, 1]`，换挡时间范围 `[0, 1]` 秒。CVT 的连续齿比范围要求
+  0 < min <= max。省略字段采用原生默认值。
+
+`services.vehicles.parts` 为发动机部件提供分离的 `engine` 表，包含发动机元数据、
+当前 `rpm`，以及可选的 `typical_acceleration`。变速箱部件的分离快照增加
+`transmission` 表，提供实际齿比与损耗。载具 `motion` 快照新增
+`transmission_gear`（0 为空档）、`transmission_type` 和 `engine_load`（0..1）。
+不暴露借用的原生指针，不增加另一个 Lua 运行时；现有代际安全句柄、能力检查和查询
+数量边界继续适用。
+
+手动变速箱使用原生输入：控制载具时 `-` 降档、`=` 升档，自动变速箱自行选择齿比。
+联机仅发送有界的方向意图，由主机核实实际驾驶者后执行原生操作，再同步档位、负载
+和换挡时间。动力系统状态随载具存档保存。实际装过的变速箱损坏或拆除后，不能借用
+旧存档无变速箱数据时使用的虚拟自动变速箱继续驱动。
+
+原生轮端力由发动机实际状态与功率、转速对应扭矩、当前齿比、终传、效率和轮胎半径
+共同计算，实际加速度还取决于载重、抓地力、风阻、滚阻与坡度。百公里加速参考表不
+绕过这些计算。引擎声音接口读取同一套转速和负载，支持三个转速采样层的交叉混音、
+不同工况和旧声音回退。编写方法和发动机数据来源记录在 CCB 源码仓库的
+`doc/VEHICLE_POWERTRAIN.md`；`data/json/vehicleparts/road_engines.json` 仅保留基准数值
+和通用变速箱描述。
+
+公开 LuaLS 声明及三份 Platform 参考清单根据候选源码重新生成。本地验证范围为
+Windows 六核游戏编译；本节不声称已经运行自动化游戏或 Lua 测试套件。
+
+
+### 候选接口：实体传动系统与功率基准
+
+[候选源码 #1400](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/1400)：
+`5766775a58f3d8f97af5c8e4751ced7d8903e7b1`；文档合并前须刷新到源码的最终合并提交。
+
+在同一内容事务中，`content.Vehicle(options)` 接受 `drive_layout`（`FWD`、
+`RWD`、`AWD`）、`engine_orientation`（`longitudinal`、`transverse`）和
+`gear_selector`（`floor`、`column`）。省略时继承复制的原型；空驱动布局清除自动配置，
+空朝向保留逐部件方向，自动配置传动系统时空换挡机构默认为地板档把。原生原型定型阶段
+将这些字段展开为可拆装的差速器、传动轴、分动机构和换挡机构，仅适用于有动力的轮式
+陆地载具。部件质量在整备质量配重前计入；不会按新原型重建已有存档中的车辆。
+
+`VehiclePartPlacementOptions.direction` 是相对车体的有限角度，范围 `[0,360)`；
+JSON 原型的逐部件对象接受同名字段。带 `SELECTABLE_ORIENTATION` JSON 标记的部件
+安装时选择纵置（0）或横置（90），实体占地和贴图共同旋转。联机施工校验要求这类
+部件选择上述两种安装方向之一。存档和原型导出保留方向；Lua 内容定义与玩家安装
+意图的服务端校验是不同入口。
+
+发动机 JSON 的 `power` 和发动机部件快照的 `engine.rated_shaft_power_watts` 表示
+变速箱与传动系统损耗前的额定机头输出，应填写发动机额定功率，避免填入轮上功率后
+再次扣损耗。载具 motion 快照增加 `drive_layout`（`FWD`、`RWD`、`AWD` 或
+`disconnected`）、`shaft_power_watts`、`wheel_power_watts` 和包含变速箱效率的
+`driveline_efficiency`。这些是可用功率估计，不是当前油门的瞬时输出。
+部件快照另增 `direction_degrees`。原有代际安全句柄、能力检查和分离副本规则继续适用。
+
+加速和道路极速计算只扣一次变速箱及传动损耗。道路变速箱或实体传动车辆不再额外
+叠加旧的多发动机功率折扣。极速仍受齿比、转速、风阻、滚阻、状态和海拔影响；
+加速参考表不会强制实现某个成绩。传动效率、轴荷与操控系数是游戏近似，
+不代表厂商实测数据或完整轮胎仿真。
+
+差速器连接本轴车轮；远离动力源的车轴需要传动轴，多轴或横置动力源驱动远端车轴
+还需要分动机构。前后轴各有本地电机时不凭空增加传动轴。相关部件损坏或拆除会切断
+驱动路径；已有存档标签 `DRIVELINE_REQUIRED` 防止拆光后恢复隐式驱动。
+没有该标签的载具保留旧的轮驱兼容逻辑。地板档把或怀挡缺失、损坏后，手动和自动
+变速箱均不能换挡，但已挂入的档位保留；旧存档车辆可能需要安装换挡机构。
+
+源码指南 `doc/VEHICLE_POWERTRAIN.md` 同时记录玻璃尾门和前备箱的开启行为、
+稳定贴图 ID 与回退、原型资料来源和人工验收步骤。北美地图上旧卫队沉没直升机任务
+只在附近已有大地图中寻找原深水残骸地点；没有合适的已生成深湖时，立即提示探索后
+重试且不收费，不再同步扩展周边区域。成功接取仍使用原来的深水残骸。
+
+
+### 候选接口：精确轮胎尺寸与原厂配胎
+
+`VehiclePartDefinitionOptions.wheel` 声明为 `VehiclePartWheelOptions`，包含已有的
+滚阻、接触面积和地形字段，以及可选的 `tire` 表（`VehiclePartTireOptions`）。
+必填尺寸为 `width_mm`（100–600 毫米）、`aspect_ratio`（15–100%）和
+`rim_diameter_in`（10–30 整数英寸）。完整外径按轮毂直径加两侧胎壁计算并转为米。
+可选字段为 `type`、`rolling_coefficient`、`dry_grip`、`wet_grip`、
+`offroad_grip`、`ice_grip`；滚阻系数范围为有限 `(0,0.1]`，抓地系数为有限 `(0,2]`。
+八种类型标签为 `all_season`、`summer`、`performance`、`semi_slick`、`slick`、
+`winter`、`all_terrain`、`mud_terrain`。系数是作者填写的游戏近似，不代表品牌实测。
+提供 `wheel` 时替换继承的整个轮组数据；JSON 中的 `tire: null` 清除继承的轮胎配置。
+
+分离部件快照增加可选 `tire` 表，提供上述数据及 `overall_diameter_m`，不暴露原生指针。
+`content.Vehicle` 与原生载具 JSON 接受 `front_tire`、`rear_tire` 车轮部件 ID；
+省略时继承，空字符串保留原始车轮。定型阶段在传动部件和整备质量配重前安装实际
+前后轴轮组，同时保留原始定义供后续继承和修补；不会重建已有存档中的车辆。
+
+道路转速、轮端驱动力、阻力平衡和自动挡动力换挡共用精确滚动半径及可用档位计算。
+即使到达巡航目标，维持速度所需的道路阻力仍计入负载，CVT 齿比及声音工况也读取该
+负载。尺寸包围盒采用部件旋转后的实际占地。轮胎摩擦影响干地、露天雨地、松软地面和
+冰面上的起步、转向操控与制动，旧轮胎故障仍然生效；没有详细模拟胎温、水滑或悬架运动。
+
+源码指南列出 62 种总成的稳定 ID 与贴图回退、133 个代表性默认配胎、尺寸资料来源，
+以及修车店和车行钢架上的轮胎库存。默认配胎和货架库存需要新刷车辆或新生成地图；
+已有普通汽车轮获得代表性的完整轮胎外径。用户报告的具体极速案例仍需游戏复测，
+此前的编译结果不能作为这些新源码的验证结果。
