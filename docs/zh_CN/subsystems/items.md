@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: faacb38896b028aa67e3071f487530b49b0bc6f95e6f5d409f86c5813b5e1fcb
+translation_source_fingerprint: e06c58c9fd0ade3a3d1f5b8f4dbc8d753a7b24eb943175b422238e0a11fbb897
 prerequisites:
 - architecture.overview
 depends_on:
@@ -147,8 +147,11 @@ ccb.content.add(canteen)
 local ccb = require("ccb")
 
 local function inspect_item_state(item_handle)
-    local has_fire = ccb.services.items.has_flag(item_handle, "FIRE")
-    local snap = ccb.services.items.snapshot(item_handle, 16)
+    local fire_flag = ccb.services.types.id("json_flag", "FIRE")
+    local flag_res = ccb.services.items.has_flag(item_handle, fire_flag)
+    local snap_res = ccb.services.items.snapshot(item_handle, 16)
+    local has_fire = flag_res.ok and flag_res.value or false
+    local snap = snap_res.ok and snap_res.value or nil
     return has_fire, snap
 end
 ```

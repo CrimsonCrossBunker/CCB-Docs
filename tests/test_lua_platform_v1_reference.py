@@ -315,7 +315,7 @@ function SampleClass:check(target) end
 """
         parsed = parse_declarations(sample)
         self.assertEqual(set(parsed.aliases), {"FirstAlias", "SecondAlias"})
-        self.assertEqual(parsed.aliases["SecondAlias"].definition, "'c' 'd'")
+        self.assertEqual(parsed.aliases["SecondAlias"].definition, "'c' | 'd'")
         cls = parsed.classes["SampleClass"]
         self.assertEqual(cls.bases, ["BaseA", "BaseB"])
         self.assertEqual([f.name for f in cls.fields], ["first", "second", "late_field"])

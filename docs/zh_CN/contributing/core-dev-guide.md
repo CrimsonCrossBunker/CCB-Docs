@@ -49,7 +49,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 929f4958bd743b44a8d8393ac5194eccf5bb30b4ed891dba3910227b8a6d76e1
+translation_source_fingerprint: c655c3bb4dd346e09fd128b488c04ac74a33a3af3dd72609cb1378791fe527b5
 prerequisites:
 - architecture.overview
 depends_on:
@@ -162,7 +162,7 @@ CCB `src/` 实行严格的四层单向依赖墙（`L3 -> L2 -> L1 -> L0`，详�
 
 ### 代码体量与防巨石刚性红线
 
-1. **`src/` 根目录冻结（`S1 <= 5`）**：根目录仅保留 `main.cpp`、`version.cpp`、`item.h`、`prefix.h.in`、`version.h` 等入口与共享头文件，严禁向 `src/` 根目录新增任何玩法、UI 或 Lua 文件。
+1. **`src/` 根目录冻结（`S1 <= 5`）**：根目录仅保留受追踪的入口与共享文件（`main.cpp`、`version.cpp`、`item.h`、`prefix.h.in`、`resource.rc`、`lang_stats.inc`、`version.cmake`；`version.h`/`prefix.h` 为构建期生成），严禁向 `src/` 根目录新增任何玩法、UI 或 Lua 文件。
 2. **文件与函数尺寸上限**：模块化 `.cpp <= 800` 行（建议 `300–600` 行）、`.h <= 600` 行；单函数体 `<= 120` 行且控制流嵌套深度 `<= 4`（优先使用早返回与小 helper 拆分）。
 3. **预拆分铁律（Pre-Split Iron Law）**：凡修改超过 `650` 行的 `.cpp` 文件或超过 `90` 行的函数，**必须先将高内聚子职责拆分为独立 helper 或新 `<domain>_*.cpp` 领域文件，然后再添加新分支**。
 4. **组合优于头文件膨胀**：禁止向 `character.h`、`item.h`、`map.h`、`vehicle.h`、`npc.h` 堆砌新方法与跨模块 `#include`（受 `H1` 与 `T3_item_methods` 监控）。

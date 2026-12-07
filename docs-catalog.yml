@@ -1939,16 +1939,21 @@ pages:
   last_human_reviewer: LYHGLYTX
   source_paths: &id084
   - CONTRIBUTING.md
-  - doc/MOD_COMPATIBILITY.md
-  - src/mod_manager.cpp
-  - src/worldfactory.cpp
+  - data/lua/LUA_FIRST_PLATFORM.md
+  - data/lua/types/ccb_platform_v1.d.lua
+  - src/domains/systems/mod_manager.cpp
+  - src/domains/systems/mod_manager_split_lua_io.cpp
+  - src/domains/game/game_io.cpp
+  - src/domains/game/worldfactory.h
+  - src/scripting/lua_platform/lua_platform_loader.cpp
+  - tests/lua_platform_test.cpp
   - tests/worldfactory_test.cpp
   source_symbols: &id085 []
   source_queries: &id086 []
-  source_fingerprint: 33cf147d5d81a9db95a41d349697914160ba085456ceec6c035324255fb98e80
+  source_fingerprint: d7f3dc3b5a955d0efc897e826a79af8b4991a0f3cdad0866d3cff052ba2f9819
   authority: source-and-tests
-  verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-  verified_at: '2026-08-02'
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
   include_in_search: true
@@ -1956,7 +1961,7 @@ pages:
   translation_group: compatibility.mods
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cdc0443d43962c6fa7df2cf31aed0552423177b56a0132432e40c272a494f66a
+  translation_source_fingerprint: b57566ca58d0f97f62f3385b10349bbb8b1ef74e75404f0fa0fc23e81b43d184
   prerequisites: &id087
   - architecture.overview
   depends_on: &id088
@@ -1967,7 +1972,7 @@ pages:
   attribution: CCB contributors; see source paths and Git history.
   example_validation_ids: &id089
   - json-load
-  api_version: null
+  api_version: '1'
   deprecated: false
   deprecation_replacement: null
   risk_group: compatibility
@@ -1991,10 +1996,10 @@ pages:
   source_paths: *id084
   source_symbols: *id085
   source_queries: *id086
-  source_fingerprint: 33cf147d5d81a9db95a41d349697914160ba085456ceec6c035324255fb98e80
+  source_fingerprint: d7f3dc3b5a955d0efc897e826a79af8b4991a0f3cdad0866d3cff052ba2f9819
   authority: source-and-tests
-  verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-  verified_at: '2026-08-02'
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
   include_in_search: true
@@ -2002,7 +2007,7 @@ pages:
   translation_group: compatibility.mods
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cdc0443d43962c6fa7df2cf31aed0552423177b56a0132432e40c272a494f66a
+  translation_source_fingerprint: b57566ca58d0f97f62f3385b10349bbb8b1ef74e75404f0fa0fc23e81b43d184
   prerequisites: *id087
   depends_on: *id088
   redirect_from: *id003
@@ -2010,7 +2015,7 @@ pages:
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
   example_validation_ids: *id089
-  api_version: null
+  api_version: '1'
   deprecated: false
   deprecation_replacement: null
   risk_group: compatibility
@@ -2036,13 +2041,15 @@ pages:
   source_paths: &id091
   - CONTRIBUTING.md
   - GOVERNANCE.md
-  - doc/development_process.md
+  - AGENTS.md
+  - SYNC_EXCLUDED_PRS.md
+  - ai/project-map.yml
   source_symbols: &id092 []
   source_queries: &id093 []
-  source_fingerprint: 4c375b869cf79f708ca2afb69dd8dca6c6245365b3ad4682984c982e9d677fb1
+  source_fingerprint: 2e1ae46f7aabfd7e1c782a78e9bc409c0cd8037cbe40c57a12119790b4800179
   authority: governance
-  verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-  verified_at: '2026-08-02'
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
   include_in_search: true
@@ -2050,7 +2057,7 @@ pages:
   translation_group: maintenance.upstream-sync
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7879927db6623b701d64de6a3aec0cd3ecc14b6c0e248d648b7cd3cfdeffa842
+  translation_source_fingerprint: 4cfe5388fb159aa80d7f1ff9b0147cf47288766e60ba85f88cacc1fbafd60b83
   prerequisites: &id094
   - getting-started.experienced-index
   depends_on: &id095
@@ -2087,10 +2094,10 @@ pages:
   source_paths: *id091
   source_symbols: *id092
   source_queries: *id093
-  source_fingerprint: 4c375b869cf79f708ca2afb69dd8dca6c6245365b3ad4682984c982e9d677fb1
+  source_fingerprint: 2e1ae46f7aabfd7e1c782a78e9bc409c0cd8037cbe40c57a12119790b4800179
   authority: governance
-  verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-  verified_at: '2026-08-02'
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
   include_in_search: true
@@ -2098,7 +2105,7 @@ pages:
   translation_group: maintenance.upstream-sync
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7879927db6623b701d64de6a3aec0cd3ecc14b6c0e248d648b7cd3cfdeffa842
+  translation_source_fingerprint: 4cfe5388fb159aa80d7f1ff9b0147cf47288766e60ba85f88cacc1fbafd60b83
   prerequisites: *id094
   depends_on: *id095
   redirect_from: *id003
@@ -10572,7 +10579,7 @@ pages:
   translation_group: contributing.core-dev-guide
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 929f4958bd743b44a8d8393ac5194eccf5bb30b4ed891dba3910227b8a6d76e1
+  translation_source_fingerprint: c655c3bb4dd346e09fd128b488c04ac74a33a3af3dd72609cb1378791fe527b5
   prerequisites:
   - architecture.overview
   depends_on:
@@ -10646,7 +10653,7 @@ pages:
   translation_group: contributing.core-dev-guide
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 929f4958bd743b44a8d8393ac5194eccf5bb30b4ed891dba3910227b8a6d76e1
+  translation_source_fingerprint: c655c3bb4dd346e09fd128b488c04ac74a33a3af3dd72609cb1378791fe527b5
   prerequisites:
   - architecture.overview
   depends_on:
@@ -10836,7 +10843,7 @@ pages:
   translation_group: subsystems.items
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: faacb38896b028aa67e3071f487530b49b0bc6f95e6f5d409f86c5813b5e1fcb
+  translation_source_fingerprint: e06c58c9fd0ade3a3d1f5b8f4dbc8d753a7b24eb943175b422238e0a11fbb897
   prerequisites:
   - architecture.overview
   depends_on:
@@ -10899,7 +10906,7 @@ pages:
   translation_group: subsystems.items
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: faacb38896b028aa67e3071f487530b49b0bc6f95e6f5d409f86c5813b5e1fcb
+  translation_source_fingerprint: e06c58c9fd0ade3a3d1f5b8f4dbc8d753a7b24eb943175b422238e0a11fbb897
   prerequisites:
   - architecture.overview
   depends_on:
@@ -10961,7 +10968,7 @@ pages:
   translation_group: subsystems.map
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ecc13546e88bab95bd8be6fc463870b92b783d44f2026be60b5983ee0328323c
+  translation_source_fingerprint: 26f6c87ef17672d5feb6efcd561079fc165a305a2cb16c67ed7d8ac9cd749ac8
   prerequisites:
   - architecture.overview
   depends_on:
@@ -11023,7 +11030,7 @@ pages:
   translation_group: subsystems.map
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ecc13546e88bab95bd8be6fc463870b92b783d44f2026be60b5983ee0328323c
+  translation_source_fingerprint: 26f6c87ef17672d5feb6efcd561079fc165a305a2cb16c67ed7d8ac9cd749ac8
   prerequisites:
   - architecture.overview
   depends_on:
@@ -11086,7 +11093,7 @@ pages:
   translation_group: subsystems.combat
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: c0e88c92606844f07fcbd2dcd1756a251ef36049f54cd6e985f49649f3e23f0c
+  translation_source_fingerprint: c54cc18e94defcb1f979b0810ffc7a1e36951949b1fb7f645b7e0adcdeb53929
   prerequisites:
   - architecture.overview
   depends_on:
@@ -11147,7 +11154,7 @@ pages:
   translation_group: subsystems.combat
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: c0e88c92606844f07fcbd2dcd1756a251ef36049f54cd6e985f49649f3e23f0c
+  translation_source_fingerprint: c54cc18e94defcb1f979b0810ffc7a1e36951949b1fb7f645b7e0adcdeb53929
   prerequisites:
   - architecture.overview
   depends_on:
@@ -11824,7 +11831,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.active-items-buffs-and-tasks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 980326d04941479791f9387ba2cb2653444742a56569a617a0e07c4bff3dcf2e
+  translation_source_fingerprint: 856f48e986892fb3aa62f80f1eda079c217a6462544b6ee83a62338a2acd3d0f
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -11886,7 +11893,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.active-items-buffs-and-tasks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 980326d04941479791f9387ba2cb2653444742a56569a617a0e07c4bff3dcf2e
+  translation_source_fingerprint: 856f48e986892fb3aa62f80f1eda079c217a6462544b6ee83a62338a2acd3d0f
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12186,7 +12193,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.hooks-state-and-coop
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d8bb5c6b5a65a422d1eac90e67f8f4a00c3981f110efed96e5c87aa3ae5b801d
+  translation_source_fingerprint: a8f56000e033ddd5576c93641889830d50da05948d297802437eb62417d0dd3a
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   depends_on: []
@@ -12248,7 +12255,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.hooks-state-and-coop
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d8bb5c6b5a65a422d1eac90e67f8f4a00c3981f110efed96e5c87aa3ae5b801d
+  translation_source_fingerprint: a8f56000e033ddd5576c93641889830d50da05948d297802437eb62417d0dd3a
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   depends_on: []
@@ -13070,7 +13077,7 @@ pages:
   translation_group: api.lua.v1.reference.class-index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cb39e2fc88e554945247cdb43105188fec5f1b0930dc72dd9dec0646d372601c
+  translation_source_fingerprint: 0012655490ec285277b2379fa06cbd3960775e0abcb5ab624afdac19510cfbd7
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -13124,7 +13131,7 @@ pages:
   translation_group: api.lua.v1.reference.class-index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cb39e2fc88e554945247cdb43105188fec5f1b0930dc72dd9dec0646d372601c
+  translation_source_fingerprint: 0012655490ec285277b2379fa06cbd3960775e0abcb5ab624afdac19510cfbd7
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []

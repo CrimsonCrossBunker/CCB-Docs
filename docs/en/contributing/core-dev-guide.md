@@ -49,7 +49,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 929f4958bd743b44a8d8393ac5194eccf5bb30b4ed891dba3910227b8a6d76e1
+translation_source_fingerprint: c655c3bb4dd346e09fd128b488c04ac74a33a3af3dd72609cb1378791fe527b5
 prerequisites:
 - architecture.overview
 depends_on:
@@ -162,7 +162,7 @@ cmake --build out/build/pure-sim --target ccb_sim ccb_headless --parallel
 
 ### Hard Anti-Monolith Engineering Rules
 
-1. **Frozen `src/` root (`S1 <= 5`)**: Keep only entry and shared root files (`main.cpp`, `version.cpp`, `item.h`, `prefix.h.in`, `version.h`). Never add gameplay, UI, or Lua files directly under `src/`.
+1. **Frozen `src/` root (`S1 <= 5`)**: Keep only tracked root entry/shared files (`main.cpp`, `version.cpp`, `item.h`, `prefix.h.in`, `resource.rc`, `lang_stats.inc`, `version.cmake`; `version.h` and `prefix.h` are build-generated). Never add gameplay, UI, or Lua files directly under `src/`.
 2. **File and function caps**: Modular `.cpp <= 800` lines (target `300–600`), `.h <= 600` lines; single functions `<= 120` lines with nesting depth `<= 4` via early returns and helper extraction.
 3. **Pre-Split Iron Law**: Before adding branches to any `.cpp > 650` lines or any function `> 90` lines, you **must** split a cohesive sub-responsibility into a helper or new `<domain>_*.cpp` file first.
 4. **Composition over header bloat**: Do not fatten `character.h`, `item.h`, `map.h`, `vehicle.h`, or `npc.h` (`H1` and `T3_item_methods`).

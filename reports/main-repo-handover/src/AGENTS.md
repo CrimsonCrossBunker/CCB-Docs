@@ -12,7 +12,7 @@ Applies to `src/` across `L0–L3`. Read root `AGENTS.md` first; runtime behavio
 | `L2` | `src/scripting/`, `src/session/` | `L0` + `L1` (`sol2`/Lua in `scripting/`, MP/Zeus/replay in `session/`) |
 | `L3` | `src/legacy_frontends/` | `L0`–`L2` + SDL3/ImGui/audio (quarantined; `CURSES`/`ImTui` retired) |
 
-- **`src/` root frozen (`S1 <= 5`)**: Keep only entry/shared root files (`main.cpp`, `version.cpp`, `item.h`, `prefix.h.in`, `version.h`). NEVER add gameplay, UI, or Lua `.cpp`/`.h` files directly under `src/`.
+- **`src/` root frozen (`S1 <= 5`)**: Keep only tracked root entry/shared files (`main.cpp`, `version.cpp`, `item.h`, `prefix.h.in`, `resource.rc`, `lang_stats.inc`, `version.cmake`; `version.h`/`prefix.h` are build-generated). NEVER add gameplay, UI, or Lua `.cpp`/`.h` files directly under `src/`.
 - **Modular file limits**: `.cpp <= 800` lines (target `300–600`), `.h <= 600` lines (`check_arch_boundaries.py` & `check_refactor_completion.py` enforce hard limits).
 - **Function limits**: Single function `<= 120` lines and control-flow nesting depth `<= 4`; flatten branches with early returns and extracted helpers.
 

@@ -535,7 +535,15 @@ def parse_declarations(text: str) -> ParsedDeclarations:
         nonlocal active_alias_name, active_alias_parts, active_alias_doc, active_alias_line
         if active_alias_name is None:
             return
-        definition = " ".join(part for part in active_alias_parts if part).strip()
+        parts = [part.strip() for part in active_alias_parts if part.strip()]
+        definition = ""
+        for part in parts:
+            if not definition:
+                definition = part
+            elif definition.endswith("|") or part.startswith("|"):
+                definition = f"{definition} {part}"
+            else:
+                definition = f"{definition} | {part}"
         aliases[active_alias_name] = AliasDecl(
             name=active_alias_name,
             definition=definition,

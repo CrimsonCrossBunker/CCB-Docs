@@ -21,7 +21,7 @@ Always author and execute tests at the fastest tier that proves the contract:
    ```
 2. **Tier 2 (`ccb_headless` & `.lua`)**: Run deterministic simulation (`--seed <u64> --turns <n> --verify-only`), replay CLI checks (`tests/headless_cli_test.py`), and Lua Platform v1 suites (`-DCATA_TEST_SUITE=lua`) without GUI linking:
    ```sh
-   ./out/build/linux-tiles-sounds-x64/RelWithDebInfo/ccb_headless --seed 20261207 --turns 10 --verify-only
+   ./out/build/linux-tiles-sounds-x64/src/RelWithDebInfo/ccb_headless --seed 20261207 --turns 10 --verify-only
    python3 tests/headless_cli_test.py --binary <headless_bin> --basepath .
    cmake --build out/build/linux-tiles-sounds-x64 --target cata_test-tiles --parallel
    ```

@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c0e88c92606844f07fcbd2dcd1756a251ef36049f54cd6e985f49649f3e23f0c
+translation_source_fingerprint: c54cc18e94defcb1f979b0810ffc7a1e36951949b1fb7f645b7e0adcdeb53929
 prerequisites:
 - architecture.overview
 depends_on:
@@ -126,11 +126,12 @@ Lua scripts subscribe through the `IScriptHookRegistry` / `LuaScriptHookAdapter`
 local ccb = require("ccb")
 
 ccb.runtime.handler("example_combat_barrier_hook", function(payload)
-    if not payload or payload.defender == nil then
+    if not payload or payload.target == nil then
         return
     end
     local barrier = ccb.services.types.id("effect", "energy_barrier")
-    if ccb.services.effects.has(payload.defender, barrier) then
+    local has_res = ccb.services.effects.has(payload.target, barrier)
+    if has_res.ok and has_res.value then
         local hits = ccb.state.character.get("barrier_melee_blocks", 0) + 1
         ccb.state.character.set("barrier_melee_blocks", hits)
     end

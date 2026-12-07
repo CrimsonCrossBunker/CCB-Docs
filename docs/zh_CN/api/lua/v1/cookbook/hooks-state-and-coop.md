@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d8bb5c6b5a65a422d1eac90e67f8f4a00c3981f110efed96e5c87aa3ae5b801d
+translation_source_fingerprint: a8f56000e033ddd5576c93641889830d50da05948d297802437eb62417d0dd3a
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 depends_on: []
@@ -117,7 +117,7 @@ ccb.runtime.handler("cb_guard_restricted_tile", function(payload)
         return true
     end
     if ccb.state.character.get("cb_rooted", false) then
-        services.characters.add_msg_if_player(mover, "You cannot move while anchored.")
+        services.characters.add_msg_if_player(mover, "%s", "You cannot move while anchored.")
         return false
     end
     return true
@@ -132,7 +132,11 @@ ccb.runtime.handler("cb_second_wind_save", function(payload)
     end
     if not ccb.state.character.get("cb_second_wind_used", false) then
         ccb.state.character.set("cb_second_wind_used", true)
-        services.characters.add_msg_if_player(actor, "Your emergency stabilizer prevents fatal trauma!")
+        services.characters.add_msg_if_player(
+            actor,
+            "%s",
+            "Your emergency stabilizer prevents fatal trauma!"
+        )
         return false
     end
     return true

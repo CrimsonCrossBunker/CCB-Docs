@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 980326d04941479791f9387ba2cb2653444742a56569a617a0e07c4bff3dcf2e
+translation_source_fingerprint: 856f48e986892fb3aa62f80f1eda079c217a6462544b6ee83a62338a2acd3d0f
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -193,7 +193,7 @@ content.add(content.Mutation {
     active = true,
     activation_stays_on = true,
     on_activate = "cb_on_optic_activate",
-    category = { "CB_CYBER_CAT" },
+    categories = { "CB_CYBER_CAT" },
 })
 ```
 
@@ -226,7 +226,7 @@ ccb.runtime.handler("cb_check_bionic_status", function(payload)
     end
     local sum = services.bionics.summary(actor)
     if sum.ok and sum.value then
-        local power_mj = sum.value.power:value("millijoule")
+        local power_mj = sum.value.power.value
         services.messages.add("Bionic power (mJ): " .. tostring(power_mj), "info")
     end
 end, 1)

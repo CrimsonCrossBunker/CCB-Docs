@@ -20,7 +20,7 @@ Never allow `g->`, `get_map()`, `get_avatar()`, blocking `uilist`/`popup`, `std:
 - **Build**: `CMake + Ninja + CMakePresets.json` (`cmake --preset ...`, `cmake --build --preset ...`) is the sole build truth; legacy `Makefile` and `.vcxproj` are deprecated. See `build-scripts/AGENTS.md`.
 - **3-Tier Test Pyramid** (`ai/test-matrix.yml` & `tests/AGENTS.md`):
   1. Tier 1: `tests/standalone/` (`<3s`, pure `L0`/`L1` + `sim_link_probe`).
-  2. Tier 2: `ccb_headless` deterministic `--replay-play` & `.lua` tests.
+  2. Tier 2: `ccb_headless` (`--seed`/`--turns`/`--verify-only`), replay (`--replay-play`), & `.lua` tests.
   3. Tier 3: `cata_test` / `cata_test-tiles` restricted to core cross-domain integration probes.
 - **Scripting**: `require("ccb")` (Lua Platform v1, `data/lua/types/ccb_platform_v1.d.lua`) is the sole supported scripting and content-extension API. EOC (`effect_on_condition`), `game.*`, and v5 APIs are retired and banned.
 - **Reporting**: Report only commands actually run, their exit status, and skipped scopes; never extrapolate unrun checks.

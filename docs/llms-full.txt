@@ -121,7 +121,7 @@ content.add(content.Mutation {
     active = true,
     activation_stays_on = true,
     on_activate = "cb_on_optic_activate",
-    category = { "CB_CYBER_CAT" },
+    categories = { "CB_CYBER_CAT" },
 })
 ```
 
@@ -154,7 +154,7 @@ ccb.runtime.handler("cb_check_bionic_status", function(payload)
     end
     local sum = services.bionics.summary(actor)
     if sum.ok and sum.value then
-        local power_mj = sum.value.power:value("millijoule")
+        local power_mj = sum.value.power.value
         services.messages.add("Bionic power (mJ): " .. tostring(power_mj), "info")
     end
 end, 1)
@@ -324,7 +324,7 @@ content.add(content.Mutation {
     active = true,
     activation_stays_on = true,
     on_activate = "cb_on_optic_activate",
-    category = { "CB_CYBER_CAT" },
+    categories = { "CB_CYBER_CAT" },
 })
 ```
 
@@ -357,7 +357,7 @@ ccb.runtime.handler("cb_check_bionic_status", function(payload)
     end
     local sum = services.bionics.summary(actor)
     if sum.ok and sum.value then
-        local power_mj = sum.value.power:value("millijoule")
+        local power_mj = sum.value.power.value
         services.messages.add("Bionic power (mJ): " .. tostring(power_mj), "info")
     end
 end, 1)
@@ -1055,7 +1055,7 @@ ccb.runtime.handler("cb_guard_restricted_tile", function(payload)
         return true
     end
     if ccb.state.character.get("cb_rooted", false) then
-        services.characters.add_msg_if_player(mover, "You cannot move while anchored.")
+        services.characters.add_msg_if_player(mover, "%s", "You cannot move while anchored.")
         return false
     end
     return true
@@ -1070,7 +1070,11 @@ ccb.runtime.handler("cb_second_wind_save", function(payload)
     end
     if not ccb.state.character.get("cb_second_wind_used", false) then
         ccb.state.character.set("cb_second_wind_used", true)
-        services.characters.add_msg_if_player(actor, "Your emergency stabilizer prevents fatal trauma!")
+        services.characters.add_msg_if_player(
+            actor,
+            "%s",
+            "Your emergency stabilizer prevents fatal trauma!"
+        )
         return false
     end
     return true
@@ -1163,7 +1167,7 @@ ccb.runtime.handler("cb_guard_restricted_tile", function(payload)
         return true
     end
     if ccb.state.character.get("cb_rooted", false) then
-        services.characters.add_msg_if_player(mover, "You cannot move while anchored.")
+        services.characters.add_msg_if_player(mover, "%s", "You cannot move while anchored.")
         return false
     end
     return true
@@ -1178,7 +1182,11 @@ ccb.runtime.handler("cb_second_wind_save", function(payload)
     end
     if not ccb.state.character.get("cb_second_wind_used", false) then
         ccb.state.character.set("cb_second_wind_used", true)
-        services.characters.add_msg_if_player(actor, "Your emergency stabilizer prevents fatal trauma!")
+        services.characters.add_msg_if_player(
+            actor,
+            "%s",
+            "Your emergency stabilizer prevents fatal trauma!"
+        )
         return false
     end
     return true
@@ -2576,25 +2584,25 @@ This volume provides a 100% complete searchable alphabetical index of every clas
 | <!-- ccb-lua-alias:CcbCampUpgradeTarget --><code>CcbCampUpgradeTarget</code> | <code>CcbCampUpgradeCoreTarget&#124;CcbCampUpgradeExpansionTarget</code> | <code>L13466</code> |
 | <!-- ccb-lua-alias:CcbCampUpgradeTargetSnapshot --><code>CcbCampUpgradeTargetSnapshot</code> | <code>CcbCampUpgradeCoreTargetSnapshot&#124;CcbCampUpgradeExpansionTargetSnapshot</code> | <code>L13498</code> |
 | <!-- ccb-lua-alias:CcbDialogueParticipant --><code>CcbDialogueParticipant</code> | <code>GameHandle&#124;CcbDetachedDialogueParticipant</code> | <code>L12038</code> |
-| <!-- ccb-lua-alias:CcbEquipmentErrorCode --><code>CcbEquipmentErrorCode</code> | <code>&#x27;stale_runtime&#x27; &#x27;stale_world&#x27; &#x27;stale_identity&#x27; &#x27;stale_item&#x27; &#x27;stale_holder&#x27; &#x27;destroyed&#x27; &#x27;dead&#x27; &#x27;invalid_item&#x27; &#x27;invalid_identity&#x27; &#x27;invalid_charges&#x27; &#x27;wrong_kind&#x27; &#x27;wrong_subtype&#x27; &#x27;wrong_holder&#x27; &#x27;not_owned&#x27; &#x27;not_equipped&#x27; &#x27;unsupported_holder&#x27; &#x27;already_equipped&#x27; &#x27;cannot_wield&#x27; &#x27;cannot_wear&#x27; &#x27;cannot_unwield&#x27; &#x27;cannot_takeoff&#x27; &#x27;destination_rejected&#x27; &#x27;invalid_equipment&#x27; &#x27;source_changed&#x27; &#x27;operation_failed&#x27; &#x27;rollback_failed&#x27;</code> | <code>L16417</code> |
+| <!-- ccb-lua-alias:CcbEquipmentErrorCode --><code>CcbEquipmentErrorCode</code> | <code>&#x27;stale_runtime&#x27; &#124; &#x27;stale_world&#x27; &#124; &#x27;stale_identity&#x27; &#124; &#x27;stale_item&#x27; &#124; &#x27;stale_holder&#x27; &#124; &#x27;destroyed&#x27; &#124; &#x27;dead&#x27; &#124; &#x27;invalid_item&#x27; &#124; &#x27;invalid_identity&#x27; &#124; &#x27;invalid_charges&#x27; &#124; &#x27;wrong_kind&#x27; &#124; &#x27;wrong_subtype&#x27; &#124; &#x27;wrong_holder&#x27; &#124; &#x27;not_owned&#x27; &#124; &#x27;not_equipped&#x27; &#124; &#x27;unsupported_holder&#x27; &#124; &#x27;already_equipped&#x27; &#124; &#x27;cannot_wield&#x27; &#124; &#x27;cannot_wear&#x27; &#124; &#x27;cannot_unwield&#x27; &#124; &#x27;cannot_takeoff&#x27; &#124; &#x27;destination_rejected&#x27; &#124; &#x27;invalid_equipment&#x27; &#124; &#x27;source_changed&#x27; &#124; &#x27;operation_failed&#x27; &#124; &#x27;rollback_failed&#x27;</code> | <code>L16417</code> |
 | <!-- ccb-lua-alias:CcbEquipmentOperation --><code>CcbEquipmentOperation</code> | <code>&#x27;wield&#x27;&#124;&#x27;wear&#x27;&#124;&#x27;unequip&#x27;</code> | <code>L16414</code> |
 | <!-- ccb-lua-alias:CcbEquipmentStowPath --><code>CcbEquipmentStowPath</code> | <code>&#x27;weapon_bionic&#x27;&#124;&#x27;remove_weapon_i_add&#x27;</code> | <code>L16415</code> |
 | <!-- ccb-lua-alias:CcbInventoryDialogueParticipant --><code>CcbInventoryDialogueParticipant</code> | <code>&#x27;alpha&#x27;&#124;&#x27;beta&#x27;</code> | <code>L16187</code> |
-| <!-- ccb-lua-alias:CcbMartialArtPhase --><code>CcbMartialArtPhase</code> | <code>&quot;static&quot; &#124; &quot;move&quot; &#124; &quot;pause&quot; &#124; &quot;hit&quot; &#124; &quot;attack&quot; &#124; &quot;dodge&quot; &quot;block&quot; &#124; &quot;gethit&quot; &#124; &quot;miss&quot; &#124; &quot;crit&quot; &#124; &quot;kill&quot;</code> | <code>L4086</code> |
+| <!-- ccb-lua-alias:CcbMartialArtPhase --><code>CcbMartialArtPhase</code> | <code>&quot;static&quot; &#124; &quot;move&quot; &#124; &quot;pause&quot; &#124; &quot;hit&quot; &#124; &quot;attack&quot; &#124; &quot;dodge&quot; &#124; &quot;block&quot; &#124; &quot;gethit&quot; &#124; &quot;miss&quot; &#124; &quot;crit&quot; &#124; &quot;kill&quot;</code> | <code>L4086</code> |
 | <!-- ccb-lua-alias:CcbNpcDialogueStatus --><code>CcbNpcDialogueStatus</code> | <code>&#x27;not_started&#x27;&#124;&#x27;rejected&#x27;&#124;&#x27;completed&#x27;</code> | <code>L16802</code> |
-| <!-- ccb-lua-alias:CcbNpcMissionGoal --><code>CcbNpcMissionGoal</code> | <code>&#x27;MGOAL_NULL&#x27; &#x27;MGOAL_GO_TO&#x27; &#x27;MGOAL_GO_TO_TYPE&#x27; &#x27;MGOAL_FIND_ITEM&#x27; &#x27;MGOAL_FIND_ANY_ITEM&#x27; &#x27;MGOAL_FIND_ITEM_GROUP&#x27; &#x27;MGOAL_FIND_MONSTER&#x27; &#x27;MGOAL_FIND_NPC&#x27; &#x27;MGOAL_ASSASSINATE&#x27; &#x27;MGOAL_KILL_MONSTER&#x27; &#x27;MGOAL_KILL_MONSTERS&#x27; &#x27;MGOAL_KILL_MONSTER_TYPE&#x27; &#x27;MGOAL_KILL_MONSTER_SPEC&#x27; &#x27;MGOAL_KILL_NEMESIS&#x27; &#x27;MGOAL_RECRUIT_NPC&#x27; &#x27;MGOAL_RECRUIT_NPC_CLASS&#x27; &#x27;MGOAL_COMPUTER_TOGGLE&#x27; &#x27;MGOAL_TALK_TO_NPC&#x27; &#x27;MGOAL_CONDITION&#x27;</code> | <code>L16568</code> |
+| <!-- ccb-lua-alias:CcbNpcMissionGoal --><code>CcbNpcMissionGoal</code> | <code>&#x27;MGOAL_NULL&#x27; &#124; &#x27;MGOAL_GO_TO&#x27; &#124; &#x27;MGOAL_GO_TO_TYPE&#x27; &#124; &#x27;MGOAL_FIND_ITEM&#x27; &#124; &#x27;MGOAL_FIND_ANY_ITEM&#x27; &#124; &#x27;MGOAL_FIND_ITEM_GROUP&#x27; &#124; &#x27;MGOAL_FIND_MONSTER&#x27; &#124; &#x27;MGOAL_FIND_NPC&#x27; &#124; &#x27;MGOAL_ASSASSINATE&#x27; &#124; &#x27;MGOAL_KILL_MONSTER&#x27; &#124; &#x27;MGOAL_KILL_MONSTERS&#x27; &#124; &#x27;MGOAL_KILL_MONSTER_TYPE&#x27; &#124; &#x27;MGOAL_KILL_MONSTER_SPEC&#x27; &#124; &#x27;MGOAL_KILL_NEMESIS&#x27; &#124; &#x27;MGOAL_RECRUIT_NPC&#x27; &#124; &#x27;MGOAL_RECRUIT_NPC_CLASS&#x27; &#124; &#x27;MGOAL_COMPUTER_TOGGLE&#x27; &#124; &#x27;MGOAL_TALK_TO_NPC&#x27; &#124; &#x27;MGOAL_CONDITION&#x27;</code> | <code>L16568</code> |
 | <!-- ccb-lua-alias:CcbNpcMissionStatus --><code>CcbNpcMissionStatus</code> | <code>&#x27;available&#x27;&#124;&#x27;active&#x27;&#124;&#x27;success&#x27;&#124;&#x27;failure&#x27;</code> | <code>L16566</code> |
 | <!-- ccb-lua-alias:CcbNpcRefusalRequest --><code>CcbNpcRefusalRequest</code> | <code>&#x27;follow&#x27;&#124;&#x27;lead&#x27;&#124;&#x27;equipment&#x27;&#124;&#x27;training&#x27;&#124;&#x27;personal_info&#x27;</code> | <code>L16635</code> |
 | <!-- ccb-lua-alias:CcbNpcSelectedMissionPredicate --><code>CcbNpcSelectedMissionPredicate</code> | <code>&#x27;complete&#x27;&#124;&#x27;incomplete&#x27;&#124;&#x27;failed&#x27;</code> | <code>L16567</code> |
 | <!-- ccb-lua-alias:CcbOvermapNoteChange --><code>CcbOvermapNoteChange</code> | <code>CcbOvermapNoteValueChange&#124;CcbOvermapNoteClearChange</code> | <code>L535</code> |
 | <!-- ccb-lua-alias:CcbPlatformDialogueResponses --><code>CcbPlatformDialogueResponses</code> | <code>CcbPlatformDialogueResponseDescriptor[]&#124;fun(context: PlatformDialogueContext): CcbPlatformDialogueResponseDescriptor[]</code> | <code>L12400</code> |
-| <!-- ccb-lua-alias:CcbPlatformMessageType --><code>CcbPlatformMessageType</code> | <code>&#x27;neutral&#x27; &#x27;good&#x27; &#x27;bad&#x27; &#x27;mixed&#x27; &#x27;warning&#x27; &#x27;info&#x27; &#x27;debug&#x27; &#x27;headshot&#x27; &#x27;critical&#x27; &#x27;grazing&#x27;</code> | <code>L6049</code> |
-| <!-- ccb-lua-alias:CcbPlatformSoundCategory --><code>CcbPlatformSoundCategory</code> | <code>&#x27;background&#x27; &#x27;weather&#x27; &#x27;sensory&#x27; &#x27;music&#x27; &#x27;movement&#x27; &#x27;speech&#x27; &#x27;electronic_speech&#x27; &#x27;activity&#x27; &#x27;destructive_activity&#x27; &#x27;alarm&#x27; &#x27;combat&#x27; &#x27;alert&#x27; &#x27;order&#x27;</code> | <code>L7180</code> |
+| <!-- ccb-lua-alias:CcbPlatformMessageType --><code>CcbPlatformMessageType</code> | <code>&#x27;neutral&#x27; &#124; &#x27;good&#x27; &#124; &#x27;bad&#x27; &#124; &#x27;mixed&#x27; &#124; &#x27;warning&#x27; &#124; &#x27;info&#x27; &#124; &#x27;debug&#x27; &#124; &#x27;headshot&#x27; &#124; &#x27;critical&#x27; &#124; &#x27;grazing&#x27;</code> | <code>L6049</code> |
+| <!-- ccb-lua-alias:CcbPlatformSoundCategory --><code>CcbPlatformSoundCategory</code> | <code>&#x27;background&#x27; &#124; &#x27;weather&#x27; &#124; &#x27;sensory&#x27; &#124; &#x27;music&#x27; &#124; &#x27;movement&#x27; &#124; &#x27;speech&#x27; &#124; &#x27;electronic_speech&#x27; &#124; &#x27;activity&#x27; &#124; &#x27;destructive_activity&#x27; &#124; &#x27;alarm&#x27; &#124; &#x27;combat&#x27; &#124; &#x27;alert&#x27; &#124; &#x27;order&#x27;</code> | <code>L7180</code> |
 | <!-- ccb-lua-alias:CcbProgressionKind --><code>CcbProgressionKind</code> | <code>&#x27;mutation&#x27;&#124;&#x27;spell&#x27;&#124;&#x27;recipe&#x27;&#124;&#x27;bionic&#x27;</code> | <code>L18306</code> |
-| <!-- ccb-lua-alias:CcbTradeCommitErrorCode --><code>CcbTradeCommitErrorCode</code> | <code>CcbTradeCommitStaleErrorCode CcbTradeCommitRollbackErrorCode &#x27;invalid_quote&#x27; &#x27;consumed_quote&#x27; &#x27;unsupported_settlement&#x27; &#x27;unsupported_currency&#x27; &#x27;settlement_changed&#x27; &#x27;unsupported_participants&#x27; &#x27;unsupported_holder&#x27; &#x27;unsupported_item&#x27; &#x27;invalid_transaction&#x27; &#x27;invalid_quantity&#x27; &#x27;invalid_identity&#x27; &#x27;overlapping_holder&#x27; &#x27;destination_capacity&#x27; &#x27;destination_rejected&#x27; &#x27;credit_limit&#x27; &#x27;numeric_overflow&#x27; &#x27;settlement_publish_failed&#x27; &#x27;invalid_allowance&#x27; &#x27;allowance_exceeded&#x27; &#x27;invalid_price&#x27; &#x27;unsupported_lines&#x27;</code> | <code>L17141</code> |
+| <!-- ccb-lua-alias:CcbTradeCommitErrorCode --><code>CcbTradeCommitErrorCode</code> | <code>CcbTradeCommitStaleErrorCode &#124; CcbTradeCommitRollbackErrorCode &#124; &#x27;invalid_quote&#x27; &#124; &#x27;consumed_quote&#x27; &#124; &#x27;unsupported_settlement&#x27; &#124; &#x27;unsupported_currency&#x27; &#124; &#x27;settlement_changed&#x27; &#124; &#x27;unsupported_participants&#x27; &#124; &#x27;unsupported_holder&#x27; &#124; &#x27;unsupported_item&#x27; &#124; &#x27;invalid_transaction&#x27; &#124; &#x27;invalid_quantity&#x27; &#124; &#x27;invalid_identity&#x27; &#124; &#x27;overlapping_holder&#x27; &#124; &#x27;destination_capacity&#x27; &#124; &#x27;destination_rejected&#x27; &#124; &#x27;credit_limit&#x27; &#124; &#x27;numeric_overflow&#x27; &#124; &#x27;settlement_publish_failed&#x27; &#124; &#x27;invalid_allowance&#x27; &#124; &#x27;allowance_exceeded&#x27; &#124; &#x27;invalid_price&#x27; &#124; &#x27;unsupported_lines&#x27;</code> | <code>L17141</code> |
 | <!-- ccb-lua-alias:CcbTradeCommitRollbackErrorCode --><code>CcbTradeCommitRollbackErrorCode</code> | <code>&#x27;source_changed&#x27;&#124;&#x27;rollback_failed&#x27;</code> | <code>L17139</code> |
 | <!-- ccb-lua-alias:CcbTradeCommitSettlementStrategy --><code>CcbTradeCommitSettlementStrategy</code> | <code>&#x27;npc_debt&#x27;&#124;&#x27;npc_allowance&#x27;</code> | <code>L17031</code> |
-| <!-- ccb-lua-alias:CcbTradeCommitStaleErrorCode --><code>CcbTradeCommitStaleErrorCode</code> | <code>&#x27;stale_quote&#x27; &#x27;stale_runtime&#x27; &#x27;stale_world&#x27; &#x27;expired_quote&#x27; &#x27;stale_holder&#x27; &#x27;stale_participant&#x27; &#x27;stale_identity&#x27; &#x27;stale_item&#x27; &#x27;wrong_holder&#x27; &#x27;wrong_subtype&#x27; &#x27;destroyed_creature&#x27; &#x27;dead_creature&#x27; &#x27;pricing_changed&#x27; &#x27;price_changed&#x27; &#x27;faction_changed&#x27; &#x27;debt_changed&#x27; &#x27;opinion_changed&#x27; &#x27;offer_unavailable&#x27; &#x27;stale_avatar_identity&#x27;</code> | <code>L17118</code> |
+| <!-- ccb-lua-alias:CcbTradeCommitStaleErrorCode --><code>CcbTradeCommitStaleErrorCode</code> | <code>&#x27;stale_quote&#x27; &#124; &#x27;stale_runtime&#x27; &#124; &#x27;stale_world&#x27; &#124; &#x27;expired_quote&#x27; &#124; &#x27;stale_holder&#x27; &#124; &#x27;stale_participant&#x27; &#124; &#x27;stale_identity&#x27; &#124; &#x27;stale_item&#x27; &#124; &#x27;wrong_holder&#x27; &#124; &#x27;wrong_subtype&#x27; &#124; &#x27;destroyed_creature&#x27; &#124; &#x27;dead_creature&#x27; &#124; &#x27;pricing_changed&#x27; &#124; &#x27;price_changed&#x27; &#124; &#x27;faction_changed&#x27; &#124; &#x27;debt_changed&#x27; &#124; &#x27;opinion_changed&#x27; &#124; &#x27;offer_unavailable&#x27; &#124; &#x27;stale_avatar_identity&#x27;</code> | <code>L17118</code> |
 | <!-- ccb-lua-alias:CcbTradeQuoteSettlementStrategy --><code>CcbTradeQuoteSettlementStrategy</code> | <code>&#x27;cash&#x27;&#124;&#x27;npc_debt&#x27;&#124;&#x27;npc_allowance&#x27;</code> | <code>L17024</code> |
 | <!-- ccb-lua-alias:CcbTradeSettlement --><code>CcbTradeSettlement</code> | <code>CcbTradeNpcDebtSettlement&#124;CcbTradeAllowanceSettlement</code> | <code>L17042</code> |
 | <!-- ccb-lua-alias:ClimateMonthlyNormal --><code>ClimateMonthlyNormal</code> | <code>[number, number, number, number, &quot;frontal&quot;&#124;&quot;monsoon&quot;&#124;&quot;convective&quot;&#124;&quot;trade_wind&quot;]</code> | <code>L7581</code> |
@@ -2607,9 +2615,9 @@ This volume provides a 100% complete searchable alphabetical index of every clas
 | <!-- ccb-lua-alias:PlatformWeightedEntry --><code>PlatformWeightedEntry</code> | <code>string&#124;[string, integer]</code> | <code>L4896</code> |
 | <!-- ccb-lua-alias:RegionWeightedId --><code>RegionWeightedId</code> | <code>string&#124;{id:string,weight:integer}</code> | <code>L7369</code> |
 | <!-- ccb-lua-alias:StaticConstructionRequirement --><code>StaticConstructionRequirement</code> | <code>[string, integer]&#124;[string, integer, string]&#124;[string, integer, string, string]</code> | <code>L8089</code> |
-| <!-- ccb-lua-alias:StaticDialogueActorState --><code>StaticDialogueActorState</code> | <code>&#x27;male&#x27;&#124;&#x27;female&#x27;&#124;&#x27;available&#x27;&#124;&#x27;following&#x27;&#124;&#x27;friendly&#x27;&#124;&#x27;hostile&#x27; &#x27;offers_skill_training&#x27;&#124;&#x27;offers_style_training&#x27;&#124;&#x27;offers_spell_training&#x27; &#x27;mission_complete&#x27;&#124;&#x27;mission_incomplete&#x27;&#124;&#x27;mission_failed&#x27;&#124;&#x27;has_activity&#x27;&#124;&#x27;has_weapon&#x27;&#124;&#x27;outside&#x27;&#124;&#x27;is_avatar&#x27;&#124;&#x27;is_npc&#x27;&#124;&#x27;is_character&#x27;</code> | <code>L9571</code> |
+| <!-- ccb-lua-alias:StaticDialogueActorState --><code>StaticDialogueActorState</code> | <code>&#x27;male&#x27;&#124;&#x27;female&#x27;&#124;&#x27;available&#x27;&#124;&#x27;following&#x27;&#124;&#x27;friendly&#x27;&#124;&#x27;hostile&#x27; &#124; &#x27;offers_skill_training&#x27;&#124;&#x27;offers_style_training&#x27;&#124;&#x27;offers_spell_training&#x27; &#124; &#x27;mission_complete&#x27;&#124;&#x27;mission_incomplete&#x27;&#124;&#x27;mission_failed&#x27;&#124;&#x27;has_activity&#x27;&#124;&#x27;has_weapon&#x27;&#124;&#x27;outside&#x27;&#124;&#x27;is_avatar&#x27;&#124;&#x27;is_npc&#x27;&#124;&#x27;is_character&#x27;</code> | <code>L9571</code> |
 | <!-- ccb-lua-alias:StaticDialogueLine --><code>StaticDialogueLine</code> | <code>string&#124;LocalizedText&#124;StaticDialogueGenderedLine&#124;StaticDialogueRandomLine&#124;StaticDialogueJoinedLine&#124;StaticDialogueConditionalLine&#124;StaticDialogueSpecialLine&#124;StaticDialogueHandlerLine</code> | <code>L9696</code> |
-| <!-- ccb-lua-alias:StaticDialogueNativeAction --><code>StaticDialogueNativeAction</code> | <code>&#x27;assign_mission&#x27;&#124;&#x27;mission_success&#x27;&#124;&#x27;mission_failure&#x27;&#124;&#x27;clear_mission&#x27;&#124;&#x27;mission_reward&#x27; &#x27;start_trade&#x27;&#124;&#x27;assign_guard&#x27;&#124;&#x27;stop_guard&#x27;&#124;&#x27;npc_die&#x27;&#124;&#x27;wake_up&#x27;&#124;&#x27;reveal_stats&#x27;&#124;&#x27;end_conversation&#x27; &#x27;insult_combat&#x27;&#124;&#x27;give_equipment&#x27;&#124;&#x27;give_aid&#x27;&#124;&#x27;give_all_aid&#x27;&#124;&#x27;bionic_install&#x27;&#124;&#x27;bionic_remove&#x27; &#x27;follow&#x27;&#124;&#x27;follow_only&#x27;&#124;&#x27;deny_follow&#x27;&#124;&#x27;deny_lead&#x27;&#124;&#x27;deny_equipment&#x27;&#124;&#x27;deny_train&#x27;&#124;&#x27;deny_personal_info&#x27; &#x27;hostile&#x27;&#124;&#x27;flee&#x27;&#124;&#x27;leave&#x27;&#124;&#x27;stop_following&#x27;&#124;&#x27;goto_location&#x27;&#124;&#x27;stranger_neutral&#x27;&#124;&#x27;start_mugging&#x27; &#x27;player_leaving&#x27;&#124;&#x27;drop_weapon&#x27;&#124;&#x27;drop_stolen_item&#x27;&#124;&#x27;remove_stolen_status&#x27; &#x27;player_weapon_away&#x27;&#124;&#x27;player_weapon_drop&#x27;&#124;&#x27;lead_to_safety&#x27;&#124;&#x27;start_training&#x27; &#x27;start_training_npc&#x27;&#124;&#x27;start_training_seminar&#x27;&#124;&#x27;npc_rules_menu&#x27;&#124;&#x27;clear_overrides&#x27;&#124;&#x27;npc_thankful&#x27;&#124;&#x27;nothing&#x27; &#x27;dismount&#x27;&#124;&#x27;find_mount&#x27;&#124;&#x27;morale_chat_activity&#x27;&#124;&#x27;drop_items_in_place&#x27;&#124;&#x27;start_camp&#x27;&#124;&#x27;basecamp_mission&#x27; &#x27;return_to_camp_duties&#x27;&#124;&#x27;repair_bionic_limbs&#x27;&#124;&#x27;bionic_install_allies&#x27;&#124;&#x27;bionic_remove_allies&#x27; &#x27;sort_loot&#x27;&#124;&#x27;do_chop_plank&#x27;&#124;&#x27;do_vehicle_deconstruct&#x27;&#124;&#x27;do_vehicle_repair&#x27; &#x27;select_vehicle_part_service&#x27;&#124;&#x27;quote_vehicle_full_repair&#x27;&#124;&#x27;start_vehicle_full_repair&#x27; &#x27;do_chop_trees&#x27;&#124;&#x27;do_fishing&#x27;&#124;&#x27;do_construction&#x27;&#124;&#x27;do_mining&#x27;&#124;&#x27;do_mopping&#x27; &#x27;do_read&#x27;&#124;&#x27;do_eread&#x27;&#124;&#x27;do_read_repeatedly&#x27;&#124;&#x27;do_study&#x27;&#124;&#x27;do_craft&#x27; &#x27;do_butcher&#x27;&#124;&#x27;do_farming&#x27;&#124;&#x27;assign_camp&#x27;&#124;&#x27;abandon_camp&#x27; &#x27;buy_cow&#x27;&#124;&#x27;buy_chicken&#x27;&#124;&#x27;buy_horse&#x27;&#124;&#x27;lesser_give_aid&#x27;&#124;&#x27;lesser_give_all_aid&#x27; &#x27;barber_beard&#x27;&#124;&#x27;barber_hair&#x27;&#124;&#x27;buy_haircut&#x27;&#124;&#x27;buy_shave&#x27; &#x27;revert_activity&#x27;&#124;&#x27;copy_npc_rules&#x27;&#124;&#x27;set_npc_pickup&#x27;&#124;&#x27;pick_style&#x27; &#x27;do_disassembly&#x27;&#124;&#x27;distribute_food_auto&#x27; &#x27;u_bulk_trade_accept&#x27;&#124;&#x27;npc_bulk_trade_accept&#x27;&#124;&#x27;u_bulk_donate&#x27;&#124;&#x27;npc_bulk_donate&#x27; &#x27;lightning&#x27;&#124;&#x27;u_vomit&#x27;&#124;&#x27;npc_vomit&#x27;&#124;&#x27;u_marlossify&#x27;&#124;&#x27;npc_marlossify&#x27; &#x27;u_die&#x27;&#124;&#x27;u_cancel_activity&#x27;&#124;&#x27;npc_cancel_activity&#x27;&#124;&#x27;u_prevent_death&#x27;&#124;&#x27;npc_prevent_death&#x27; &#x27;next_weather&#x27;&#124;&#x27;npc_gets_item&#x27;&#124;&#x27;npc_gets_item_to_use&#x27; &#x27;u_ranged_attack&#x27;&#124;&#x27;npc_ranged_attack&#x27; &#x27;open_dialogue&#x27;&#124;&#x27;take_control&#x27;&#124;&#x27;take_control_menu&#x27; &#x27;u_make_radio_representative&#x27;&#124;&#x27;npc_make_radio_representative&#x27; &#x27;u_wants_to_talk&#x27;&#124;&#x27;npc_wants_to_talk&#x27;</code> | <code>L9704</code> |
+| <!-- ccb-lua-alias:StaticDialogueNativeAction --><code>StaticDialogueNativeAction</code> | <code>&#x27;assign_mission&#x27;&#124;&#x27;mission_success&#x27;&#124;&#x27;mission_failure&#x27;&#124;&#x27;clear_mission&#x27;&#124;&#x27;mission_reward&#x27; &#124; &#x27;start_trade&#x27;&#124;&#x27;assign_guard&#x27;&#124;&#x27;stop_guard&#x27;&#124;&#x27;npc_die&#x27;&#124;&#x27;wake_up&#x27;&#124;&#x27;reveal_stats&#x27;&#124;&#x27;end_conversation&#x27; &#124; &#x27;insult_combat&#x27;&#124;&#x27;give_equipment&#x27;&#124;&#x27;give_aid&#x27;&#124;&#x27;give_all_aid&#x27;&#124;&#x27;bionic_install&#x27;&#124;&#x27;bionic_remove&#x27; &#124; &#x27;follow&#x27;&#124;&#x27;follow_only&#x27;&#124;&#x27;deny_follow&#x27;&#124;&#x27;deny_lead&#x27;&#124;&#x27;deny_equipment&#x27;&#124;&#x27;deny_train&#x27;&#124;&#x27;deny_personal_info&#x27; &#124; &#x27;hostile&#x27;&#124;&#x27;flee&#x27;&#124;&#x27;leave&#x27;&#124;&#x27;stop_following&#x27;&#124;&#x27;goto_location&#x27;&#124;&#x27;stranger_neutral&#x27;&#124;&#x27;start_mugging&#x27; &#124; &#x27;player_leaving&#x27;&#124;&#x27;drop_weapon&#x27;&#124;&#x27;drop_stolen_item&#x27;&#124;&#x27;remove_stolen_status&#x27; &#124; &#x27;player_weapon_away&#x27;&#124;&#x27;player_weapon_drop&#x27;&#124;&#x27;lead_to_safety&#x27;&#124;&#x27;start_training&#x27; &#124; &#x27;start_training_npc&#x27;&#124;&#x27;start_training_seminar&#x27;&#124;&#x27;npc_rules_menu&#x27;&#124;&#x27;clear_overrides&#x27;&#124;&#x27;npc_thankful&#x27;&#124;&#x27;nothing&#x27; &#124; &#x27;dismount&#x27;&#124;&#x27;find_mount&#x27;&#124;&#x27;morale_chat_activity&#x27;&#124;&#x27;drop_items_in_place&#x27;&#124;&#x27;start_camp&#x27;&#124;&#x27;basecamp_mission&#x27; &#124; &#x27;return_to_camp_duties&#x27;&#124;&#x27;repair_bionic_limbs&#x27;&#124;&#x27;bionic_install_allies&#x27;&#124;&#x27;bionic_remove_allies&#x27; &#124; &#x27;sort_loot&#x27;&#124;&#x27;do_chop_plank&#x27;&#124;&#x27;do_vehicle_deconstruct&#x27;&#124;&#x27;do_vehicle_repair&#x27; &#124; &#x27;select_vehicle_part_service&#x27;&#124;&#x27;quote_vehicle_full_repair&#x27;&#124;&#x27;start_vehicle_full_repair&#x27; &#124; &#x27;do_chop_trees&#x27;&#124;&#x27;do_fishing&#x27;&#124;&#x27;do_construction&#x27;&#124;&#x27;do_mining&#x27;&#124;&#x27;do_mopping&#x27; &#124; &#x27;do_read&#x27;&#124;&#x27;do_eread&#x27;&#124;&#x27;do_read_repeatedly&#x27;&#124;&#x27;do_study&#x27;&#124;&#x27;do_craft&#x27; &#124; &#x27;do_butcher&#x27;&#124;&#x27;do_farming&#x27;&#124;&#x27;assign_camp&#x27;&#124;&#x27;abandon_camp&#x27; &#124; &#x27;buy_cow&#x27;&#124;&#x27;buy_chicken&#x27;&#124;&#x27;buy_horse&#x27;&#124;&#x27;lesser_give_aid&#x27;&#124;&#x27;lesser_give_all_aid&#x27; &#124; &#x27;barber_beard&#x27;&#124;&#x27;barber_hair&#x27;&#124;&#x27;buy_haircut&#x27;&#124;&#x27;buy_shave&#x27; &#124; &#x27;revert_activity&#x27;&#124;&#x27;copy_npc_rules&#x27;&#124;&#x27;set_npc_pickup&#x27;&#124;&#x27;pick_style&#x27; &#124; &#x27;do_disassembly&#x27;&#124;&#x27;distribute_food_auto&#x27; &#124; &#x27;u_bulk_trade_accept&#x27;&#124;&#x27;npc_bulk_trade_accept&#x27;&#124;&#x27;u_bulk_donate&#x27;&#124;&#x27;npc_bulk_donate&#x27; &#124; &#x27;lightning&#x27;&#124;&#x27;u_vomit&#x27;&#124;&#x27;npc_vomit&#x27;&#124;&#x27;u_marlossify&#x27;&#124;&#x27;npc_marlossify&#x27; &#124; &#x27;u_die&#x27;&#124;&#x27;u_cancel_activity&#x27;&#124;&#x27;npc_cancel_activity&#x27;&#124;&#x27;u_prevent_death&#x27;&#124;&#x27;npc_prevent_death&#x27; &#124; &#x27;next_weather&#x27;&#124;&#x27;npc_gets_item&#x27;&#124;&#x27;npc_gets_item_to_use&#x27; &#124; &#x27;u_ranged_attack&#x27;&#124;&#x27;npc_ranged_attack&#x27; &#124; &#x27;open_dialogue&#x27;&#124;&#x27;take_control&#x27;&#124;&#x27;take_control_menu&#x27; &#124; &#x27;u_make_radio_representative&#x27;&#124;&#x27;npc_make_radio_representative&#x27; &#124; &#x27;u_wants_to_talk&#x27;&#124;&#x27;npc_wants_to_talk&#x27;</code> | <code>L9704</code> |
 | <!-- ccb-lua-alias:StaticDialogueParticipant --><code>StaticDialogueParticipant</code> | <code>&#x27;speaker&#x27;&#124;&#x27;interlocutor&#x27;</code> | <code>L9554</code> |
 | <!-- ccb-lua-alias:StaticDialogueStringValue --><code>StaticDialogueStringValue</code> | <code>string&#124;StaticDialogueStringVariable</code> | <code>L9569</code> |
 | <!-- ccb-lua-alias:StaticItemDamage --><code>StaticItemDamage</code> | <code>StaticItemDamageUnit&#124;StaticItemDamageUnit[]</code> | <code>L9259</code> |
@@ -14200,25 +14208,25 @@ Sources: data/lua/reference/ccb_platform_api_v1.json, data/lua/types/ccb_platfor
 | <!-- ccb-lua-alias:CcbCampUpgradeTarget --><code>CcbCampUpgradeTarget</code> | <code>CcbCampUpgradeCoreTarget&#124;CcbCampUpgradeExpansionTarget</code> | <code>L13466</code> |
 | <!-- ccb-lua-alias:CcbCampUpgradeTargetSnapshot --><code>CcbCampUpgradeTargetSnapshot</code> | <code>CcbCampUpgradeCoreTargetSnapshot&#124;CcbCampUpgradeExpansionTargetSnapshot</code> | <code>L13498</code> |
 | <!-- ccb-lua-alias:CcbDialogueParticipant --><code>CcbDialogueParticipant</code> | <code>GameHandle&#124;CcbDetachedDialogueParticipant</code> | <code>L12038</code> |
-| <!-- ccb-lua-alias:CcbEquipmentErrorCode --><code>CcbEquipmentErrorCode</code> | <code>&#x27;stale_runtime&#x27; &#x27;stale_world&#x27; &#x27;stale_identity&#x27; &#x27;stale_item&#x27; &#x27;stale_holder&#x27; &#x27;destroyed&#x27; &#x27;dead&#x27; &#x27;invalid_item&#x27; &#x27;invalid_identity&#x27; &#x27;invalid_charges&#x27; &#x27;wrong_kind&#x27; &#x27;wrong_subtype&#x27; &#x27;wrong_holder&#x27; &#x27;not_owned&#x27; &#x27;not_equipped&#x27; &#x27;unsupported_holder&#x27; &#x27;already_equipped&#x27; &#x27;cannot_wield&#x27; &#x27;cannot_wear&#x27; &#x27;cannot_unwield&#x27; &#x27;cannot_takeoff&#x27; &#x27;destination_rejected&#x27; &#x27;invalid_equipment&#x27; &#x27;source_changed&#x27; &#x27;operation_failed&#x27; &#x27;rollback_failed&#x27;</code> | <code>L16417</code> |
+| <!-- ccb-lua-alias:CcbEquipmentErrorCode --><code>CcbEquipmentErrorCode</code> | <code>&#x27;stale_runtime&#x27; &#124; &#x27;stale_world&#x27; &#124; &#x27;stale_identity&#x27; &#124; &#x27;stale_item&#x27; &#124; &#x27;stale_holder&#x27; &#124; &#x27;destroyed&#x27; &#124; &#x27;dead&#x27; &#124; &#x27;invalid_item&#x27; &#124; &#x27;invalid_identity&#x27; &#124; &#x27;invalid_charges&#x27; &#124; &#x27;wrong_kind&#x27; &#124; &#x27;wrong_subtype&#x27; &#124; &#x27;wrong_holder&#x27; &#124; &#x27;not_owned&#x27; &#124; &#x27;not_equipped&#x27; &#124; &#x27;unsupported_holder&#x27; &#124; &#x27;already_equipped&#x27; &#124; &#x27;cannot_wield&#x27; &#124; &#x27;cannot_wear&#x27; &#124; &#x27;cannot_unwield&#x27; &#124; &#x27;cannot_takeoff&#x27; &#124; &#x27;destination_rejected&#x27; &#124; &#x27;invalid_equipment&#x27; &#124; &#x27;source_changed&#x27; &#124; &#x27;operation_failed&#x27; &#124; &#x27;rollback_failed&#x27;</code> | <code>L16417</code> |
 | <!-- ccb-lua-alias:CcbEquipmentOperation --><code>CcbEquipmentOperation</code> | <code>&#x27;wield&#x27;&#124;&#x27;wear&#x27;&#124;&#x27;unequip&#x27;</code> | <code>L16414</code> |
 | <!-- ccb-lua-alias:CcbEquipmentStowPath --><code>CcbEquipmentStowPath</code> | <code>&#x27;weapon_bionic&#x27;&#124;&#x27;remove_weapon_i_add&#x27;</code> | <code>L16415</code> |
 | <!-- ccb-lua-alias:CcbInventoryDialogueParticipant --><code>CcbInventoryDialogueParticipant</code> | <code>&#x27;alpha&#x27;&#124;&#x27;beta&#x27;</code> | <code>L16187</code> |
-| <!-- ccb-lua-alias:CcbMartialArtPhase --><code>CcbMartialArtPhase</code> | <code>&quot;static&quot; &#124; &quot;move&quot; &#124; &quot;pause&quot; &#124; &quot;hit&quot; &#124; &quot;attack&quot; &#124; &quot;dodge&quot; &quot;block&quot; &#124; &quot;gethit&quot; &#124; &quot;miss&quot; &#124; &quot;crit&quot; &#124; &quot;kill&quot;</code> | <code>L4086</code> |
+| <!-- ccb-lua-alias:CcbMartialArtPhase --><code>CcbMartialArtPhase</code> | <code>&quot;static&quot; &#124; &quot;move&quot; &#124; &quot;pause&quot; &#124; &quot;hit&quot; &#124; &quot;attack&quot; &#124; &quot;dodge&quot; &#124; &quot;block&quot; &#124; &quot;gethit&quot; &#124; &quot;miss&quot; &#124; &quot;crit&quot; &#124; &quot;kill&quot;</code> | <code>L4086</code> |
 | <!-- ccb-lua-alias:CcbNpcDialogueStatus --><code>CcbNpcDialogueStatus</code> | <code>&#x27;not_started&#x27;&#124;&#x27;rejected&#x27;&#124;&#x27;completed&#x27;</code> | <code>L16802</code> |
-| <!-- ccb-lua-alias:CcbNpcMissionGoal --><code>CcbNpcMissionGoal</code> | <code>&#x27;MGOAL_NULL&#x27; &#x27;MGOAL_GO_TO&#x27; &#x27;MGOAL_GO_TO_TYPE&#x27; &#x27;MGOAL_FIND_ITEM&#x27; &#x27;MGOAL_FIND_ANY_ITEM&#x27; &#x27;MGOAL_FIND_ITEM_GROUP&#x27; &#x27;MGOAL_FIND_MONSTER&#x27; &#x27;MGOAL_FIND_NPC&#x27; &#x27;MGOAL_ASSASSINATE&#x27; &#x27;MGOAL_KILL_MONSTER&#x27; &#x27;MGOAL_KILL_MONSTERS&#x27; &#x27;MGOAL_KILL_MONSTER_TYPE&#x27; &#x27;MGOAL_KILL_MONSTER_SPEC&#x27; &#x27;MGOAL_KILL_NEMESIS&#x27; &#x27;MGOAL_RECRUIT_NPC&#x27; &#x27;MGOAL_RECRUIT_NPC_CLASS&#x27; &#x27;MGOAL_COMPUTER_TOGGLE&#x27; &#x27;MGOAL_TALK_TO_NPC&#x27; &#x27;MGOAL_CONDITION&#x27;</code> | <code>L16568</code> |
+| <!-- ccb-lua-alias:CcbNpcMissionGoal --><code>CcbNpcMissionGoal</code> | <code>&#x27;MGOAL_NULL&#x27; &#124; &#x27;MGOAL_GO_TO&#x27; &#124; &#x27;MGOAL_GO_TO_TYPE&#x27; &#124; &#x27;MGOAL_FIND_ITEM&#x27; &#124; &#x27;MGOAL_FIND_ANY_ITEM&#x27; &#124; &#x27;MGOAL_FIND_ITEM_GROUP&#x27; &#124; &#x27;MGOAL_FIND_MONSTER&#x27; &#124; &#x27;MGOAL_FIND_NPC&#x27; &#124; &#x27;MGOAL_ASSASSINATE&#x27; &#124; &#x27;MGOAL_KILL_MONSTER&#x27; &#124; &#x27;MGOAL_KILL_MONSTERS&#x27; &#124; &#x27;MGOAL_KILL_MONSTER_TYPE&#x27; &#124; &#x27;MGOAL_KILL_MONSTER_SPEC&#x27; &#124; &#x27;MGOAL_KILL_NEMESIS&#x27; &#124; &#x27;MGOAL_RECRUIT_NPC&#x27; &#124; &#x27;MGOAL_RECRUIT_NPC_CLASS&#x27; &#124; &#x27;MGOAL_COMPUTER_TOGGLE&#x27; &#124; &#x27;MGOAL_TALK_TO_NPC&#x27; &#124; &#x27;MGOAL_CONDITION&#x27;</code> | <code>L16568</code> |
 | <!-- ccb-lua-alias:CcbNpcMissionStatus --><code>CcbNpcMissionStatus</code> | <code>&#x27;available&#x27;&#124;&#x27;active&#x27;&#124;&#x27;success&#x27;&#124;&#x27;failure&#x27;</code> | <code>L16566</code> |
 | <!-- ccb-lua-alias:CcbNpcRefusalRequest --><code>CcbNpcRefusalRequest</code> | <code>&#x27;follow&#x27;&#124;&#x27;lead&#x27;&#124;&#x27;equipment&#x27;&#124;&#x27;training&#x27;&#124;&#x27;personal_info&#x27;</code> | <code>L16635</code> |
 | <!-- ccb-lua-alias:CcbNpcSelectedMissionPredicate --><code>CcbNpcSelectedMissionPredicate</code> | <code>&#x27;complete&#x27;&#124;&#x27;incomplete&#x27;&#124;&#x27;failed&#x27;</code> | <code>L16567</code> |
 | <!-- ccb-lua-alias:CcbOvermapNoteChange --><code>CcbOvermapNoteChange</code> | <code>CcbOvermapNoteValueChange&#124;CcbOvermapNoteClearChange</code> | <code>L535</code> |
 | <!-- ccb-lua-alias:CcbPlatformDialogueResponses --><code>CcbPlatformDialogueResponses</code> | <code>CcbPlatformDialogueResponseDescriptor[]&#124;fun(context: PlatformDialogueContext): CcbPlatformDialogueResponseDescriptor[]</code> | <code>L12400</code> |
-| <!-- ccb-lua-alias:CcbPlatformMessageType --><code>CcbPlatformMessageType</code> | <code>&#x27;neutral&#x27; &#x27;good&#x27; &#x27;bad&#x27; &#x27;mixed&#x27; &#x27;warning&#x27; &#x27;info&#x27; &#x27;debug&#x27; &#x27;headshot&#x27; &#x27;critical&#x27; &#x27;grazing&#x27;</code> | <code>L6049</code> |
-| <!-- ccb-lua-alias:CcbPlatformSoundCategory --><code>CcbPlatformSoundCategory</code> | <code>&#x27;background&#x27; &#x27;weather&#x27; &#x27;sensory&#x27; &#x27;music&#x27; &#x27;movement&#x27; &#x27;speech&#x27; &#x27;electronic_speech&#x27; &#x27;activity&#x27; &#x27;destructive_activity&#x27; &#x27;alarm&#x27; &#x27;combat&#x27; &#x27;alert&#x27; &#x27;order&#x27;</code> | <code>L7180</code> |
+| <!-- ccb-lua-alias:CcbPlatformMessageType --><code>CcbPlatformMessageType</code> | <code>&#x27;neutral&#x27; &#124; &#x27;good&#x27; &#124; &#x27;bad&#x27; &#124; &#x27;mixed&#x27; &#124; &#x27;warning&#x27; &#124; &#x27;info&#x27; &#124; &#x27;debug&#x27; &#124; &#x27;headshot&#x27; &#124; &#x27;critical&#x27; &#124; &#x27;grazing&#x27;</code> | <code>L6049</code> |
+| <!-- ccb-lua-alias:CcbPlatformSoundCategory --><code>CcbPlatformSoundCategory</code> | <code>&#x27;background&#x27; &#124; &#x27;weather&#x27; &#124; &#x27;sensory&#x27; &#124; &#x27;music&#x27; &#124; &#x27;movement&#x27; &#124; &#x27;speech&#x27; &#124; &#x27;electronic_speech&#x27; &#124; &#x27;activity&#x27; &#124; &#x27;destructive_activity&#x27; &#124; &#x27;alarm&#x27; &#124; &#x27;combat&#x27; &#124; &#x27;alert&#x27; &#124; &#x27;order&#x27;</code> | <code>L7180</code> |
 | <!-- ccb-lua-alias:CcbProgressionKind --><code>CcbProgressionKind</code> | <code>&#x27;mutation&#x27;&#124;&#x27;spell&#x27;&#124;&#x27;recipe&#x27;&#124;&#x27;bionic&#x27;</code> | <code>L18306</code> |
-| <!-- ccb-lua-alias:CcbTradeCommitErrorCode --><code>CcbTradeCommitErrorCode</code> | <code>CcbTradeCommitStaleErrorCode CcbTradeCommitRollbackErrorCode &#x27;invalid_quote&#x27; &#x27;consumed_quote&#x27; &#x27;unsupported_settlement&#x27; &#x27;unsupported_currency&#x27; &#x27;settlement_changed&#x27; &#x27;unsupported_participants&#x27; &#x27;unsupported_holder&#x27; &#x27;unsupported_item&#x27; &#x27;invalid_transaction&#x27; &#x27;invalid_quantity&#x27; &#x27;invalid_identity&#x27; &#x27;overlapping_holder&#x27; &#x27;destination_capacity&#x27; &#x27;destination_rejected&#x27; &#x27;credit_limit&#x27; &#x27;numeric_overflow&#x27; &#x27;settlement_publish_failed&#x27; &#x27;invalid_allowance&#x27; &#x27;allowance_exceeded&#x27; &#x27;invalid_price&#x27; &#x27;unsupported_lines&#x27;</code> | <code>L17141</code> |
+| <!-- ccb-lua-alias:CcbTradeCommitErrorCode --><code>CcbTradeCommitErrorCode</code> | <code>CcbTradeCommitStaleErrorCode &#124; CcbTradeCommitRollbackErrorCode &#124; &#x27;invalid_quote&#x27; &#124; &#x27;consumed_quote&#x27; &#124; &#x27;unsupported_settlement&#x27; &#124; &#x27;unsupported_currency&#x27; &#124; &#x27;settlement_changed&#x27; &#124; &#x27;unsupported_participants&#x27; &#124; &#x27;unsupported_holder&#x27; &#124; &#x27;unsupported_item&#x27; &#124; &#x27;invalid_transaction&#x27; &#124; &#x27;invalid_quantity&#x27; &#124; &#x27;invalid_identity&#x27; &#124; &#x27;overlapping_holder&#x27; &#124; &#x27;destination_capacity&#x27; &#124; &#x27;destination_rejected&#x27; &#124; &#x27;credit_limit&#x27; &#124; &#x27;numeric_overflow&#x27; &#124; &#x27;settlement_publish_failed&#x27; &#124; &#x27;invalid_allowance&#x27; &#124; &#x27;allowance_exceeded&#x27; &#124; &#x27;invalid_price&#x27; &#124; &#x27;unsupported_lines&#x27;</code> | <code>L17141</code> |
 | <!-- ccb-lua-alias:CcbTradeCommitRollbackErrorCode --><code>CcbTradeCommitRollbackErrorCode</code> | <code>&#x27;source_changed&#x27;&#124;&#x27;rollback_failed&#x27;</code> | <code>L17139</code> |
 | <!-- ccb-lua-alias:CcbTradeCommitSettlementStrategy --><code>CcbTradeCommitSettlementStrategy</code> | <code>&#x27;npc_debt&#x27;&#124;&#x27;npc_allowance&#x27;</code> | <code>L17031</code> |
-| <!-- ccb-lua-alias:CcbTradeCommitStaleErrorCode --><code>CcbTradeCommitStaleErrorCode</code> | <code>&#x27;stale_quote&#x27; &#x27;stale_runtime&#x27; &#x27;stale_world&#x27; &#x27;expired_quote&#x27; &#x27;stale_holder&#x27; &#x27;stale_participant&#x27; &#x27;stale_identity&#x27; &#x27;stale_item&#x27; &#x27;wrong_holder&#x27; &#x27;wrong_subtype&#x27; &#x27;destroyed_creature&#x27; &#x27;dead_creature&#x27; &#x27;pricing_changed&#x27; &#x27;price_changed&#x27; &#x27;faction_changed&#x27; &#x27;debt_changed&#x27; &#x27;opinion_changed&#x27; &#x27;offer_unavailable&#x27; &#x27;stale_avatar_identity&#x27;</code> | <code>L17118</code> |
+| <!-- ccb-lua-alias:CcbTradeCommitStaleErrorCode --><code>CcbTradeCommitStaleErrorCode</code> | <code>&#x27;stale_quote&#x27; &#124; &#x27;stale_runtime&#x27; &#124; &#x27;stale_world&#x27; &#124; &#x27;expired_quote&#x27; &#124; &#x27;stale_holder&#x27; &#124; &#x27;stale_participant&#x27; &#124; &#x27;stale_identity&#x27; &#124; &#x27;stale_item&#x27; &#124; &#x27;wrong_holder&#x27; &#124; &#x27;wrong_subtype&#x27; &#124; &#x27;destroyed_creature&#x27; &#124; &#x27;dead_creature&#x27; &#124; &#x27;pricing_changed&#x27; &#124; &#x27;price_changed&#x27; &#124; &#x27;faction_changed&#x27; &#124; &#x27;debt_changed&#x27; &#124; &#x27;opinion_changed&#x27; &#124; &#x27;offer_unavailable&#x27; &#124; &#x27;stale_avatar_identity&#x27;</code> | <code>L17118</code> |
 | <!-- ccb-lua-alias:CcbTradeQuoteSettlementStrategy --><code>CcbTradeQuoteSettlementStrategy</code> | <code>&#x27;cash&#x27;&#124;&#x27;npc_debt&#x27;&#124;&#x27;npc_allowance&#x27;</code> | <code>L17024</code> |
 | <!-- ccb-lua-alias:CcbTradeSettlement --><code>CcbTradeSettlement</code> | <code>CcbTradeNpcDebtSettlement&#124;CcbTradeAllowanceSettlement</code> | <code>L17042</code> |
 | <!-- ccb-lua-alias:ClimateMonthlyNormal --><code>ClimateMonthlyNormal</code> | <code>[number, number, number, number, &quot;frontal&quot;&#124;&quot;monsoon&quot;&#124;&quot;convective&quot;&#124;&quot;trade_wind&quot;]</code> | <code>L7581</code> |
@@ -14231,9 +14239,9 @@ Sources: data/lua/reference/ccb_platform_api_v1.json, data/lua/types/ccb_platfor
 | <!-- ccb-lua-alias:PlatformWeightedEntry --><code>PlatformWeightedEntry</code> | <code>string&#124;[string, integer]</code> | <code>L4896</code> |
 | <!-- ccb-lua-alias:RegionWeightedId --><code>RegionWeightedId</code> | <code>string&#124;{id:string,weight:integer}</code> | <code>L7369</code> |
 | <!-- ccb-lua-alias:StaticConstructionRequirement --><code>StaticConstructionRequirement</code> | <code>[string, integer]&#124;[string, integer, string]&#124;[string, integer, string, string]</code> | <code>L8089</code> |
-| <!-- ccb-lua-alias:StaticDialogueActorState --><code>StaticDialogueActorState</code> | <code>&#x27;male&#x27;&#124;&#x27;female&#x27;&#124;&#x27;available&#x27;&#124;&#x27;following&#x27;&#124;&#x27;friendly&#x27;&#124;&#x27;hostile&#x27; &#x27;offers_skill_training&#x27;&#124;&#x27;offers_style_training&#x27;&#124;&#x27;offers_spell_training&#x27; &#x27;mission_complete&#x27;&#124;&#x27;mission_incomplete&#x27;&#124;&#x27;mission_failed&#x27;&#124;&#x27;has_activity&#x27;&#124;&#x27;has_weapon&#x27;&#124;&#x27;outside&#x27;&#124;&#x27;is_avatar&#x27;&#124;&#x27;is_npc&#x27;&#124;&#x27;is_character&#x27;</code> | <code>L9571</code> |
+| <!-- ccb-lua-alias:StaticDialogueActorState --><code>StaticDialogueActorState</code> | <code>&#x27;male&#x27;&#124;&#x27;female&#x27;&#124;&#x27;available&#x27;&#124;&#x27;following&#x27;&#124;&#x27;friendly&#x27;&#124;&#x27;hostile&#x27; &#124; &#x27;offers_skill_training&#x27;&#124;&#x27;offers_style_training&#x27;&#124;&#x27;offers_spell_training&#x27; &#124; &#x27;mission_complete&#x27;&#124;&#x27;mission_incomplete&#x27;&#124;&#x27;mission_failed&#x27;&#124;&#x27;has_activity&#x27;&#124;&#x27;has_weapon&#x27;&#124;&#x27;outside&#x27;&#124;&#x27;is_avatar&#x27;&#124;&#x27;is_npc&#x27;&#124;&#x27;is_character&#x27;</code> | <code>L9571</code> |
 | <!-- ccb-lua-alias:StaticDialogueLine --><code>StaticDialogueLine</code> | <code>string&#124;LocalizedText&#124;StaticDialogueGenderedLine&#124;StaticDialogueRandomLine&#124;StaticDialogueJoinedLine&#124;StaticDialogueConditionalLine&#124;StaticDialogueSpecialLine&#124;StaticDialogueHandlerLine</code> | <code>L9696</code> |
-| <!-- ccb-lua-alias:StaticDialogueNativeAction --><code>StaticDialogueNativeAction</code> | <code>&#x27;assign_mission&#x27;&#124;&#x27;mission_success&#x27;&#124;&#x27;mission_failure&#x27;&#124;&#x27;clear_mission&#x27;&#124;&#x27;mission_reward&#x27; &#x27;start_trade&#x27;&#124;&#x27;assign_guard&#x27;&#124;&#x27;stop_guard&#x27;&#124;&#x27;npc_die&#x27;&#124;&#x27;wake_up&#x27;&#124;&#x27;reveal_stats&#x27;&#124;&#x27;end_conversation&#x27; &#x27;insult_combat&#x27;&#124;&#x27;give_equipment&#x27;&#124;&#x27;give_aid&#x27;&#124;&#x27;give_all_aid&#x27;&#124;&#x27;bionic_install&#x27;&#124;&#x27;bionic_remove&#x27; &#x27;follow&#x27;&#124;&#x27;follow_only&#x27;&#124;&#x27;deny_follow&#x27;&#124;&#x27;deny_lead&#x27;&#124;&#x27;deny_equipment&#x27;&#124;&#x27;deny_train&#x27;&#124;&#x27;deny_personal_info&#x27; &#x27;hostile&#x27;&#124;&#x27;flee&#x27;&#124;&#x27;leave&#x27;&#124;&#x27;stop_following&#x27;&#124;&#x27;goto_location&#x27;&#124;&#x27;stranger_neutral&#x27;&#124;&#x27;start_mugging&#x27; &#x27;player_leaving&#x27;&#124;&#x27;drop_weapon&#x27;&#124;&#x27;drop_stolen_item&#x27;&#124;&#x27;remove_stolen_status&#x27; &#x27;player_weapon_away&#x27;&#124;&#x27;player_weapon_drop&#x27;&#124;&#x27;lead_to_safety&#x27;&#124;&#x27;start_training&#x27; &#x27;start_training_npc&#x27;&#124;&#x27;start_training_seminar&#x27;&#124;&#x27;npc_rules_menu&#x27;&#124;&#x27;clear_overrides&#x27;&#124;&#x27;npc_thankful&#x27;&#124;&#x27;nothing&#x27; &#x27;dismount&#x27;&#124;&#x27;find_mount&#x27;&#124;&#x27;morale_chat_activity&#x27;&#124;&#x27;drop_items_in_place&#x27;&#124;&#x27;start_camp&#x27;&#124;&#x27;basecamp_mission&#x27; &#x27;return_to_camp_duties&#x27;&#124;&#x27;repair_bionic_limbs&#x27;&#124;&#x27;bionic_install_allies&#x27;&#124;&#x27;bionic_remove_allies&#x27; &#x27;sort_loot&#x27;&#124;&#x27;do_chop_plank&#x27;&#124;&#x27;do_vehicle_deconstruct&#x27;&#124;&#x27;do_vehicle_repair&#x27; &#x27;select_vehicle_part_service&#x27;&#124;&#x27;quote_vehicle_full_repair&#x27;&#124;&#x27;start_vehicle_full_repair&#x27; &#x27;do_chop_trees&#x27;&#124;&#x27;do_fishing&#x27;&#124;&#x27;do_construction&#x27;&#124;&#x27;do_mining&#x27;&#124;&#x27;do_mopping&#x27; &#x27;do_read&#x27;&#124;&#x27;do_eread&#x27;&#124;&#x27;do_read_repeatedly&#x27;&#124;&#x27;do_study&#x27;&#124;&#x27;do_craft&#x27; &#x27;do_butcher&#x27;&#124;&#x27;do_farming&#x27;&#124;&#x27;assign_camp&#x27;&#124;&#x27;abandon_camp&#x27; &#x27;buy_cow&#x27;&#124;&#x27;buy_chicken&#x27;&#124;&#x27;buy_horse&#x27;&#124;&#x27;lesser_give_aid&#x27;&#124;&#x27;lesser_give_all_aid&#x27; &#x27;barber_beard&#x27;&#124;&#x27;barber_hair&#x27;&#124;&#x27;buy_haircut&#x27;&#124;&#x27;buy_shave&#x27; &#x27;revert_activity&#x27;&#124;&#x27;copy_npc_rules&#x27;&#124;&#x27;set_npc_pickup&#x27;&#124;&#x27;pick_style&#x27; &#x27;do_disassembly&#x27;&#124;&#x27;distribute_food_auto&#x27; &#x27;u_bulk_trade_accept&#x27;&#124;&#x27;npc_bulk_trade_accept&#x27;&#124;&#x27;u_bulk_donate&#x27;&#124;&#x27;npc_bulk_donate&#x27; &#x27;lightning&#x27;&#124;&#x27;u_vomit&#x27;&#124;&#x27;npc_vomit&#x27;&#124;&#x27;u_marlossify&#x27;&#124;&#x27;npc_marlossify&#x27; &#x27;u_die&#x27;&#124;&#x27;u_cancel_activity&#x27;&#124;&#x27;npc_cancel_activity&#x27;&#124;&#x27;u_prevent_death&#x27;&#124;&#x27;npc_prevent_death&#x27; &#x27;next_weather&#x27;&#124;&#x27;npc_gets_item&#x27;&#124;&#x27;npc_gets_item_to_use&#x27; &#x27;u_ranged_attack&#x27;&#124;&#x27;npc_ranged_attack&#x27; &#x27;open_dialogue&#x27;&#124;&#x27;take_control&#x27;&#124;&#x27;take_control_menu&#x27; &#x27;u_make_radio_representative&#x27;&#124;&#x27;npc_make_radio_representative&#x27; &#x27;u_wants_to_talk&#x27;&#124;&#x27;npc_wants_to_talk&#x27;</code> | <code>L9704</code> |
+| <!-- ccb-lua-alias:StaticDialogueNativeAction --><code>StaticDialogueNativeAction</code> | <code>&#x27;assign_mission&#x27;&#124;&#x27;mission_success&#x27;&#124;&#x27;mission_failure&#x27;&#124;&#x27;clear_mission&#x27;&#124;&#x27;mission_reward&#x27; &#124; &#x27;start_trade&#x27;&#124;&#x27;assign_guard&#x27;&#124;&#x27;stop_guard&#x27;&#124;&#x27;npc_die&#x27;&#124;&#x27;wake_up&#x27;&#124;&#x27;reveal_stats&#x27;&#124;&#x27;end_conversation&#x27; &#124; &#x27;insult_combat&#x27;&#124;&#x27;give_equipment&#x27;&#124;&#x27;give_aid&#x27;&#124;&#x27;give_all_aid&#x27;&#124;&#x27;bionic_install&#x27;&#124;&#x27;bionic_remove&#x27; &#124; &#x27;follow&#x27;&#124;&#x27;follow_only&#x27;&#124;&#x27;deny_follow&#x27;&#124;&#x27;deny_lead&#x27;&#124;&#x27;deny_equipment&#x27;&#124;&#x27;deny_train&#x27;&#124;&#x27;deny_personal_info&#x27; &#124; &#x27;hostile&#x27;&#124;&#x27;flee&#x27;&#124;&#x27;leave&#x27;&#124;&#x27;stop_following&#x27;&#124;&#x27;goto_location&#x27;&#124;&#x27;stranger_neutral&#x27;&#124;&#x27;start_mugging&#x27; &#124; &#x27;player_leaving&#x27;&#124;&#x27;drop_weapon&#x27;&#124;&#x27;drop_stolen_item&#x27;&#124;&#x27;remove_stolen_status&#x27; &#124; &#x27;player_weapon_away&#x27;&#124;&#x27;player_weapon_drop&#x27;&#124;&#x27;lead_to_safety&#x27;&#124;&#x27;start_training&#x27; &#124; &#x27;start_training_npc&#x27;&#124;&#x27;start_training_seminar&#x27;&#124;&#x27;npc_rules_menu&#x27;&#124;&#x27;clear_overrides&#x27;&#124;&#x27;npc_thankful&#x27;&#124;&#x27;nothing&#x27; &#124; &#x27;dismount&#x27;&#124;&#x27;find_mount&#x27;&#124;&#x27;morale_chat_activity&#x27;&#124;&#x27;drop_items_in_place&#x27;&#124;&#x27;start_camp&#x27;&#124;&#x27;basecamp_mission&#x27; &#124; &#x27;return_to_camp_duties&#x27;&#124;&#x27;repair_bionic_limbs&#x27;&#124;&#x27;bionic_install_allies&#x27;&#124;&#x27;bionic_remove_allies&#x27; &#124; &#x27;sort_loot&#x27;&#124;&#x27;do_chop_plank&#x27;&#124;&#x27;do_vehicle_deconstruct&#x27;&#124;&#x27;do_vehicle_repair&#x27; &#124; &#x27;select_vehicle_part_service&#x27;&#124;&#x27;quote_vehicle_full_repair&#x27;&#124;&#x27;start_vehicle_full_repair&#x27; &#124; &#x27;do_chop_trees&#x27;&#124;&#x27;do_fishing&#x27;&#124;&#x27;do_construction&#x27;&#124;&#x27;do_mining&#x27;&#124;&#x27;do_mopping&#x27; &#124; &#x27;do_read&#x27;&#124;&#x27;do_eread&#x27;&#124;&#x27;do_read_repeatedly&#x27;&#124;&#x27;do_study&#x27;&#124;&#x27;do_craft&#x27; &#124; &#x27;do_butcher&#x27;&#124;&#x27;do_farming&#x27;&#124;&#x27;assign_camp&#x27;&#124;&#x27;abandon_camp&#x27; &#124; &#x27;buy_cow&#x27;&#124;&#x27;buy_chicken&#x27;&#124;&#x27;buy_horse&#x27;&#124;&#x27;lesser_give_aid&#x27;&#124;&#x27;lesser_give_all_aid&#x27; &#124; &#x27;barber_beard&#x27;&#124;&#x27;barber_hair&#x27;&#124;&#x27;buy_haircut&#x27;&#124;&#x27;buy_shave&#x27; &#124; &#x27;revert_activity&#x27;&#124;&#x27;copy_npc_rules&#x27;&#124;&#x27;set_npc_pickup&#x27;&#124;&#x27;pick_style&#x27; &#124; &#x27;do_disassembly&#x27;&#124;&#x27;distribute_food_auto&#x27; &#124; &#x27;u_bulk_trade_accept&#x27;&#124;&#x27;npc_bulk_trade_accept&#x27;&#124;&#x27;u_bulk_donate&#x27;&#124;&#x27;npc_bulk_donate&#x27; &#124; &#x27;lightning&#x27;&#124;&#x27;u_vomit&#x27;&#124;&#x27;npc_vomit&#x27;&#124;&#x27;u_marlossify&#x27;&#124;&#x27;npc_marlossify&#x27; &#124; &#x27;u_die&#x27;&#124;&#x27;u_cancel_activity&#x27;&#124;&#x27;npc_cancel_activity&#x27;&#124;&#x27;u_prevent_death&#x27;&#124;&#x27;npc_prevent_death&#x27; &#124; &#x27;next_weather&#x27;&#124;&#x27;npc_gets_item&#x27;&#124;&#x27;npc_gets_item_to_use&#x27; &#124; &#x27;u_ranged_attack&#x27;&#124;&#x27;npc_ranged_attack&#x27; &#124; &#x27;open_dialogue&#x27;&#124;&#x27;take_control&#x27;&#124;&#x27;take_control_menu&#x27; &#124; &#x27;u_make_radio_representative&#x27;&#124;&#x27;npc_make_radio_representative&#x27; &#124; &#x27;u_wants_to_talk&#x27;&#124;&#x27;npc_wants_to_talk&#x27;</code> | <code>L9704</code> |
 | <!-- ccb-lua-alias:StaticDialogueParticipant --><code>StaticDialogueParticipant</code> | <code>&#x27;speaker&#x27;&#124;&#x27;interlocutor&#x27;</code> | <code>L9554</code> |
 | <!-- ccb-lua-alias:StaticDialogueStringValue --><code>StaticDialogueStringValue</code> | <code>string&#124;StaticDialogueStringVariable</code> | <code>L9569</code> |
 | <!-- ccb-lua-alias:StaticItemDamage --><code>StaticItemDamage</code> | <code>StaticItemDamageUnit&#124;StaticItemDamageUnit[]</code> | <code>L9259</code> |
@@ -59421,69 +59429,79 @@ Android 在 `android/` 目录运行：
 ## compatibility.mods [en] — Mod compatibility
 
 Canonical: https://crimsoncrossbunker.github.io/CCB-Docs/en/compatibility/mods/
-Verified commit: d32b9cc880a85480840d82cfa05d256c78a16615
-Sources: CONTRIBUTING.md, doc/MOD_COMPATIBILITY.md, src/mod_manager.cpp, src/worldfactory.cpp, tests/worldfactory_test.cpp
+Verified commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+Sources: CONTRIBUTING.md, data/lua/LUA_FIRST_PLATFORM.md, data/lua/types/ccb_platform_v1.d.lua, src/domains/systems/mod_manager.cpp, src/domains/systems/mod_manager_split_lua_io.cpp, src/domains/game/game_io.cpp, src/domains/game/worldfactory.h, src/scripting/lua_platform/lua_platform_loader.cpp, tests/lua_platform_test.cpp, tests/worldfactory_test.cpp
 
 # Mod compatibility
 
 Mod compatibility covers identifiers, dependencies, load order, optional
-interactions, save data, and public scripting contracts. It is broader than
-whether a mod's JSON parses once.
+interactions, save data, and `Lua Platform v1` public scripting contracts. It
+is broader than whether a mod's JSON parses once.
 
 ## Stable boundaries
 
 - Keep published type and object IDs stable or provide supported migration and
   obsoletion data.
-- Declare dependencies in the mod metadata; do not rely on alphabetical file
-  order or another mod being present by accident.
+- Declare dependencies in `modinfo.json` metadata; do not rely on alphabetical
+  file order or another mod being present by accident.
 - Put conditional content for another loaded mod under
   `mod_interactions/<other-mod-id>/`. Interaction content loads after ordinary
   mod content; directory IDs are case-sensitive and nested multi-mod
-  combinations are not supported by the verified implementation.
-- Treat EOC talkers, variables, and context as part of behaviour.
-- Treat the Lua manifest version, capabilities, permissions, and published v5
-  symbols as an API contract.
+  combinations are not supported by the current implementation.
+- EOC (`effect_on_condition`) has been removed from CCB and Lua v5 APIs are
+  retired; all native scripting and dynamic behaviour must use
+  `Lua Platform v1` (`mod.lua` / `main.lua` and `require("ccb")`), treating the
+  public surface in `ccb_platform_v1.d.lua` and `ccb_platform_api_v1.json` as
+  the behaviour and API contract.
+- Static JSON is retained only for underlying engine configuration and
+  compatibility object definitions; mods must not introduce EOC fields or
+  retired Lua v5 manifest fields.
 
 ## Validation
 
 Load the mod alone with its declared dependencies, then with each supported
 interaction set. Create a world, exercise the changed content, save, reload,
-and inspect the first loader error. A complete example mod should be loaded by
-CI rather than being validated only as isolated JSON files.
+and inspect the first loader error and Lua Platform v1 diagnostics. A complete
+example mod should be loaded as a whole in tests or CI rather than being
+validated only as isolated JSON files.
 
 Compatibility claims must name the CCB commit, mod versions, dependency set,
 and platform. Upstream compatibility does not automatically imply CCB
-compatibility because registrations, data, and the Lua surface can diverge.
+compatibility because registrations, JSON object definitions, and the
+`Lua Platform v1` surface can diverge.
 
 ## compatibility.mods [zh_CN] — Mod 兼容
 
 Canonical: https://crimsoncrossbunker.github.io/CCB-Docs/compatibility/mods/
-Verified commit: d32b9cc880a85480840d82cfa05d256c78a16615
-Sources: CONTRIBUTING.md, doc/MOD_COMPATIBILITY.md, src/mod_manager.cpp, src/worldfactory.cpp, tests/worldfactory_test.cpp
+Verified commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+Sources: CONTRIBUTING.md, data/lua/LUA_FIRST_PLATFORM.md, data/lua/types/ccb_platform_v1.d.lua, src/domains/systems/mod_manager.cpp, src/domains/systems/mod_manager_split_lua_io.cpp, src/domains/game/game_io.cpp, src/domains/game/worldfactory.h, src/scripting/lua_platform/lua_platform_loader.cpp, tests/lua_platform_test.cpp, tests/worldfactory_test.cpp
 
 # Mod 兼容
 
-Mod 兼容包含标识符、依赖、加载顺序、可选交互、存档数据和公共脚本契约，不只是
-“JSON 能解析一次”。
+Mod 兼容包含标识符、依赖、加载顺序、可选交互、存档数据和 `Lua Platform v1`
+公共脚本契约，不只是“JSON 能解析一次”。
 
 ## 稳定边界
 
 - 已发布 type/object ID 应保持稳定，否则提供受支持的 migration/obsoletion 数据。
-- 在 Mod 元数据中声明依赖，不依赖文件名字母顺序或另一个 Mod 偶然存在。
-- 针对另一已加载 Mod 的条件内容放在
-  `mod_interactions/<other-mod-id>/`。交互内容在普通内容之后加载；目录 ID 区分
-  大小写，verified 实现不支持嵌套的多 Mod 组合。
-- EOC talker、变量和 context 属于行为契约。
-- Lua manifest 版本、capability、permission 与公开 v5 符号属于 API 契约。
+- 在 `modinfo.json` 元数据中声明依赖，不依赖文件名字母顺序或另一个 Mod 偶然存在。
+- 针对另一已加载 Mod 的条件内容放在 `mod_interactions/<other-mod-id>/`。交互内容在
+  普通内容之后加载；目录 ID 区分大小写，当前实现不支持嵌套的多 Mod 组合。
+- CCB 已移除 EOC（`effect_on_condition`），Lua v5 接口也已退役；所有原生脚本与
+  动态行为必须通过 `Lua Platform v1`（`mod.lua` / `main.lua` 与
+  `require("ccb")`）接入，并以 `ccb_platform_v1.d.lua` /
+  `ccb_platform_api_v1.json` 定义的公共签名作为行为与 API 契约。
+- 静态 JSON 仅用于底层引擎配置与兼容性的静态对象定义，不得再引入 EOC 字段或
+  Lua v5 manifest 字段。
 
 ## 验证
 
 先用声明的依赖单独加载 Mod，再测试每个受支持交互组合。创建世界、执行变更内容、
-保存、重载并检查第一个 loader error。完整示例 Mod 应由 CI 加载，不能只逐个解析
-孤立 JSON 文件。
+保存、重载并检查第一个 loader error 与 Lua Platform v1 诊断日志。完整示例 Mod
+应作为整体由测试或 CI 加载，不能只逐个解析孤立 JSON 文件。
 
-兼容性结论必须注明 CCB commit、Mod 版本、依赖集合与平台。注册、数据和 Lua 表面
-可能分歧，因此上游兼容不自动等于 CCB 兼容。
+兼容性结论必须注明 CCB commit、Mod 版本、依赖集合与平台。注册表、JSON 对象定义与
+`Lua Platform v1` 表面会独立演进，因此上游兼容不自动等于 CCB 兼容。
 
 ## compatibility.save [en] — Save compatibility
 
@@ -59848,7 +59866,7 @@ cmake --build out/build/pure-sim --target ccb_sim ccb_headless --parallel
 
 ### Hard Anti-Monolith Engineering Rules
 
-1. **Frozen `src/` root (`S1 <= 5`)**: Keep only entry and shared root files (`main.cpp`, `version.cpp`, `item.h`, `prefix.h.in`, `version.h`). Never add gameplay, UI, or Lua files directly under `src/`.
+1. **Frozen `src/` root (`S1 <= 5`)**: Keep only tracked root entry/shared files (`main.cpp`, `version.cpp`, `item.h`, `prefix.h.in`, `resource.rc`, `lang_stats.inc`, `version.cmake`; `version.h` and `prefix.h` are build-generated). Never add gameplay, UI, or Lua files directly under `src/`.
 2. **File and function caps**: Modular `.cpp <= 800` lines (target `300–600`), `.h <= 600` lines; single functions `<= 120` lines with nesting depth `<= 4` via early returns and helper extraction.
 3. **Pre-Split Iron Law**: Before adding branches to any `.cpp > 650` lines or any function `> 90` lines, you **must** split a cohesive sub-responsibility into a helper or new `<domain>_*.cpp` file first.
 4. **Composition over header bloat**: Do not fatten `character.h`, `item.h`, `map.h`, `vehicle.h`, or `npc.h` (`H1` and `T3_item_methods`).
@@ -59975,7 +59993,7 @@ CCB `src/` 实行严格的四层单向依赖墙（`L3 -> L2 -> L1 -> L0`，详�
 
 ### 代码体量与防巨石刚性红线
 
-1. **`src/` 根目录冻结（`S1 <= 5`）**：根目录仅保留 `main.cpp`、`version.cpp`、`item.h`、`prefix.h.in`、`version.h` 等入口与共享头文件，严禁向 `src/` 根目录新增任何玩法、UI 或 Lua 文件。
+1. **`src/` 根目录冻结（`S1 <= 5`）**：根目录仅保留受追踪的入口与共享文件（`main.cpp`、`version.cpp`、`item.h`、`prefix.h.in`、`resource.rc`、`lang_stats.inc`、`version.cmake`；`version.h`/`prefix.h` 为构建期生成），严禁向 `src/` 根目录新增任何玩法、UI 或 Lua 文件。
 2. **文件与函数尺寸上限**：模块化 `.cpp <= 800` 行（建议 `300–600` 行）、`.h <= 600` 行；单函数体 `<= 120` 行且控制流嵌套深度 `<= 4`（优先使用早返回与小 helper 拆分）。
 3. **预拆分铁律（Pre-Split Iron Law）**：凡修改超过 `650` 行的 `.cpp` 文件或超过 `90` 行的函数，**必须先将高内聚子职责拆分为独立 helper 或新 `<domain>_*.cpp` 领域文件，然后再添加新分支**。
 4. **组合优于头文件膨胀**：禁止向 `character.h`、`item.h`、`map.h`、`vehicle.h`、`npc.h` 堆砌新方法与跨模块 `#include`（受 `H1` 与 `T3_item_methods` 监控）。
@@ -63874,8 +63892,8 @@ artifact，不提交源码。备份与保留机制必须包含 restore test，�
 ## maintenance.upstream-sync [en] — Upstream synchronization
 
 Canonical: https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/
-Verified commit: d32b9cc880a85480840d82cfa05d256c78a16615
-Sources: CONTRIBUTING.md, GOVERNANCE.md, doc/development_process.md
+Verified commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+Sources: CONTRIBUTING.md, GOVERNANCE.md, AGENTS.md, SYNC_EXCLUDED_PRS.md, ai/project-map.yml
 
 # Upstream synchronization
 
@@ -63885,10 +63903,12 @@ runtime behaviour.
 
 ## Record provenance before editing
 
-- source repository, PR or issue, and exact commit range;
+- source repository, PR or issue, and exact commit range (cross-checking
+  `SYNC_EXCLUDED_PRS.md`);
 - original authors and applicable license;
 - reason for the port and the CCB problem it addresses;
-- files and behaviour intentionally omitted or rewritten;
+- files and behaviour intentionally omitted or rewritten (for example, upstream
+  EOC triggers must be rewritten to `Lua Platform v1` hooks or dropped);
 - known CCB divergence and expected conflict areas.
 
 Preserve attribution in commit messages and pull-request notes. Do not collapse
@@ -63896,10 +63916,14 @@ several upstream changes into an untraceable patch.
 
 ## Review the CCB boundaries
 
-Compare registrations, data IDs, serialization, mod loading, EOC context, Lua
-v5 public contracts, UI/input, desktop/Android configuration, and tests. Search
-for later upstream fixes to the source change, but evaluate them separately.
-Passing an upstream test suite does not establish CCB compatibility.
+Compare static JSON registrations, data IDs, serialization, mod loading,
+`Lua Platform v1` (`require("ccb")`) public contracts, componentized `Character`
+boundaries, UI/input, desktop/Android configuration, and tests. Because CCB
+removed EOC and retired Lua v5 APIs—and restructured subsystems under directories
+such as `src/domains/` and `src/scripting/lua_platform/`—never port upstream
+`avatar` or `effect_on_condition` paths or symbols verbatim. Search for later
+upstream fixes to the source change, but evaluate them separately. Passing an
+upstream test suite does not establish CCB compatibility.
 
 ## Validate and document
 
@@ -63915,8 +63939,8 @@ result.
 ## maintenance.upstream-sync [zh_CN] — 上游同步
 
 Canonical: https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/
-Verified commit: d32b9cc880a85480840d82cfa05d256c78a16615
-Sources: CONTRIBUTING.md, GOVERNANCE.md, doc/development_process.md
+Verified commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+Sources: CONTRIBUTING.md, GOVERNANCE.md, AGENTS.md, SYNC_EXCLUDED_PRS.md, ai/project-map.yml
 
 # 上游同步
 
@@ -63925,19 +63949,21 @@ CCB 与其他 Cataclysm 系仓库共享历史，但不是镜像。上游 commit 
 
 ## 修改前记录来源
 
-- 来源仓库、PR/Issue 与精确 commit 范围；
+- 来源仓库、PR/Issue 与精确 commit 范围（同时核对 `SYNC_EXCLUDED_PRS.md`）；
 - 原作者和适用许可证；
 - 移植理由以及它要解决的 CCB 问题；
-- 有意省略或重写的文件与行为；
+- 有意省略或重写的文件与行为（例如上游 EOC 触发器必须改写为 `Lua Platform v1` 钩子或移除）；
 - 已知 CCB 分歧与可能冲突区域。
 
 在 commit message 和 PR 中保留署名，不要把多个上游变化压成无法追溯的补丁。
 
 ## 检查 CCB 边界
 
-比较注册、数据 ID、序列化、Mod 加载、EOC context、Lua v5 公共契约、UI/input、
-桌面/Android 配置与测试。查找来源修改之后的上游修复，但逐项评估。上游测试通过
-不能证明 CCB 兼容。
+比较静态 JSON 注册、数据 ID、序列化、Mod 加载、`Lua Platform v1`（`require("ccb")`）
+公共契约、组件化 `Character` 与平台层划分、UI/input、桌面/Android 配置与测试。
+CCB 已移除 EOC 与 Lua v5 API，且源码目录按 `src/domains/`、`src/scripting/lua_platform/`
+等子系统重构；切勿直接照搬上游 `avatar` 或 `effect_on_condition` 路径与符号。
+查找来源修改之后的上游修复并逐项评估；上游测试通过不能证明 CCB 兼容。
 
 ## 验证与记录
 
@@ -66268,11 +66294,12 @@ Lua scripts subscribe through the `IScriptHookRegistry` / `LuaScriptHookAdapter`
 local ccb = require("ccb")
 
 ccb.runtime.handler("example_combat_barrier_hook", function(payload)
-    if not payload or payload.defender == nil then
+    if not payload or payload.target == nil then
         return
     end
     local barrier = ccb.services.types.id("effect", "energy_barrier")
-    if ccb.services.effects.has(payload.defender, barrier) then
+    local has_res = ccb.services.effects.has(payload.target, barrier)
+    if has_res.ok and has_res.value then
         local hits = ccb.state.character.get("barrier_melee_blocks", 0) + 1
         ccb.state.character.set("barrier_melee_blocks", hits)
     end
@@ -66336,11 +66363,12 @@ flowchart TD
 local ccb = require("ccb")
 
 ccb.runtime.handler("example_combat_barrier_hook", function(payload)
-    if not payload or payload.defender == nil then
+    if not payload or payload.target == nil then
         return
     end
     local barrier = ccb.services.types.id("effect", "energy_barrier")
-    if ccb.services.effects.has(payload.defender, barrier) then
+    local has_res = ccb.services.effects.has(payload.target, barrier)
+    if has_res.ok and has_res.value then
         local hits = ccb.state.character.get("barrier_melee_blocks", 0) + 1
         ccb.state.character.set("barrier_melee_blocks", hits)
     end
@@ -66427,8 +66455,11 @@ At runtime, query items using generation-checked `GameHandle` values through `cc
 local ccb = require("ccb")
 
 local function inspect_item_state(item_handle)
-    local has_fire = ccb.services.items.has_flag(item_handle, "FIRE")
-    local snap = ccb.services.items.snapshot(item_handle, 16)
+    local fire_flag = ccb.services.types.id("json_flag", "FIRE")
+    local flag_res = ccb.services.items.has_flag(item_handle, fire_flag)
+    local snap_res = ccb.services.items.snapshot(item_handle, 16)
+    local has_fire = flag_res.ok and flag_res.value or false
+    local snap = snap_res.ok and snap_res.value or nil
     return has_fire, snap
 end
 ```
@@ -66511,8 +66542,11 @@ ccb.content.add(canteen)
 local ccb = require("ccb")
 
 local function inspect_item_state(item_handle)
-    local has_fire = ccb.services.items.has_flag(item_handle, "FIRE")
-    local snap = ccb.services.items.snapshot(item_handle, 16)
+    local fire_flag = ccb.services.types.id("json_flag", "FIRE")
+    local flag_res = ccb.services.items.has_flag(item_handle, fire_flag)
+    local snap_res = ccb.services.items.snapshot(item_handle, 16)
+    local has_fire = flag_res.ok and flag_res.value or false
+    local snap = snap_res.ok and snap_res.value or nil
     return has_fire, snap
 end
 ```
@@ -66568,6 +66602,22 @@ ccb.content.define_mapgen({
             "#--------+-------------#",
             "#......................#",
             "#..r........GG.........#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
             "#......................#",
             "########################",
         },
@@ -66656,6 +66706,22 @@ ccb.content.define_mapgen({
             "#--------+-------------#",
             "#......................#",
             "#..r........GG.........#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
+            "#......................#",
             "#......................#",
             "########################",
         },

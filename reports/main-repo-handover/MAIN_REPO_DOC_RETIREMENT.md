@@ -13,7 +13,7 @@
 | `doc/` root (preserved manpages + changelog spec) | 3 | **PRESERVE** | Keep `cataclysm.6`, `cataclysm-tiles.6`, `CHANGELOG_GUIDELINES.md` in repo |
 | `doc/` root (retired Markdown guides & `.txt` templates) | 25 | **RETIRE / REMOVE** | Replace/redirect to `CCB-Docs` `doc_id`s (23 `.md`, 2 `.txt`) |
 | `doc/JSON/` (dead EOC & NPC/dialogue EOC docs) | 2 | **DELETE_DEAD / ARCHIVE_STUB** | `EFFECT_ON_CONDITION.md`, `NPCs.md` -> `api.lua.platform-v1.overview` / cookbooks |
-| `doc/JSON/` & `JSON_Mapping_Guides/` (legacy JSON specs) | 44 | **RETIRE_BODY / STUB** | Route to `json.overview`, `json.inheritance-copy-from`, `json.validation`, `reference.json-object-types`, or `api.lua.v1.cookbook.*` |
+| `doc/JSON/` & `JSON_Mapping_Guides/` (legacy JSON specs) | 44 | **RETIRE_BODY / STUB** | Route to `json.overview`, `json.inheritance-copy-from`, `json.validation`, `reference.json-object-types`, or `api.lua.platform-v1.cookbook.*` |
 | `doc/c++/` root (old build & pre-refactor C++ prose) | 15 | **DELETE_DEAD / STUB** | Route to `build.overview`, `platforms.*`, `contributing.core-dev-guide`, `validation.*`, `architecture.*` |
 | `doc/c++/performance-results/` (Oct 2026 `.json` runs) | 44 | **ARCHIVE_EVIDENCE** | Move to release/benchmark archive or prune after `ai/refactor/perf-baseline.json` consolidation |
 | `doc/design-balance-lore/` (18 `.md` + 2 `.ods`) | 20 | **RETIRE / ARCHIVE** | Historical CDDA/CCB design & lore archive (outside `CCB-Docs` AI index) |
@@ -43,8 +43,8 @@
 
 | Main-Repo Path | Why Dead | `CCB-Docs` Replacement `doc_id` | Recommended Action |
 | --- | --- | --- | --- |
-| `doc/JSON/EFFECT_ON_CONDITION.md` | EOC (`effect_on_condition`) 100% removed from engine; existing stub points to retired `reference/eoc/` | `api.lua.platform-v1.overview`, `api.lua.v1.cookbook.cdda-eoc-migration`, `api.lua.v1.cookbook.active-items-buffs-and-tasks` | **DELETE** (or replace with 6-line moved-stub pointing to `api/lua/v1/overview/`) |
-| `doc/JSON/NPCs.md` | Existing stub points to retired `reference/eoc/npcs-and-dialogue/` | `api.lua.v1.cookbook.dialogue-and-missions`, `cpp.creatures` | **DELETE** (or update stub to `api/lua/v1/cookbook/dialogue-and-missions/` & `cpp/creatures/`) |
+| `doc/JSON/EFFECT_ON_CONDITION.md` | EOC (`effect_on_condition`) 100% removed from engine; existing stub points to retired `reference/eoc/` | `api.lua.platform-v1.overview`, `api.lua.platform-v1.cookbook.cdda-eoc-migration`, `api.lua.platform-v1.cookbook.active-items-buffs-and-tasks` | **DELETE** (or replace with 6-line moved-stub pointing to `api/lua/v1/overview/`) |
+| `doc/JSON/NPCs.md` | Existing stub points to retired `reference/eoc/npcs-and-dialogue/` | `api.lua.platform-v1.cookbook.dialogue-and-missions`, `cpp.creatures` | **DELETE** (or update stub to `api/lua/v1/cookbook/dialogue-and-missions/` & `cpp/creatures/`) |
 
 ### 3.2 Obsolete Pre-`CMakePresets.json` Build Docs & Devcontainer Screenshots (9 `.md` + 11 `.png`)
 
@@ -101,10 +101,10 @@ All 44 remaining files in `doc/JSON/` already carry `CCB-DOC-MOVED-START` banner
 | Group / Files | Count | `CCB-Docs` Replacement `doc_id` | Action |
 | --- | ---: | --- | --- |
 | **Core JSON System & Tooling**: `JSON_INFO.md`, `JSON_INHERITANCE.md`, `JSON_LOADING_ORDER.md`, `JSON_FLAGS.md`, `JSON_STYLE.md`, `JSON_TOOLS.md`, `OBSOLETION_AND_MIGRATION.md`, `OPTIONS.md`, `HELP_MENU.md` | 9 | `json.overview`, `json.inheritance-copy-from`, `json.validation`, `reference.json-object-types` | **DELETE / STUB** |
-| **Items, Crafting & Gear**: `ITEM.md`, `ITEM_CRAFT_AND_DISASSEMBLY.md`, `ITEM_SPAWN.md`, `ARTIFACTS.md`, `GUIDE_COMESTIBLES.md`, `PRACTICE_RECIPES.md`, `PROFICIENCY.md`, `PROFICIENCY_LIST.md`, `VITAMIN.md` | 9 | `api.lua.v1.cookbook.items-and-recipes`, `json.overview`, `reference.json-object-types` | **DELETE / STUB** |
-| **Character, Combat, Effects & Magic**: `EFFECTS_JSON.md`, `EXAMINE.md`, `MAGIC.md`, `MARTIALART_JSON.md`, `MUTATIONS.md`, `MOVE_MODE.md`, `CLIMBING.md`, `WOUNDS.md` | 8 | `api.lua.v1.cookbook.active-items-buffs-and-tasks`, `cpp.mutations`, `cpp.effects`, `reference.json-object-types` | **DELETE / STUB** |
-| **Monsters, Factions & Missions**: `MONSTERS.md`, `MONSTER_SPECIAL_ATTACKS.md`, `FACTIONS.md`, `FACTION_MISSIONS.md`, `MISSIONS_JSON.md`, `BASECAMP.md` | 6 | `api.lua.v1.cookbook.monsters-and-mapgen`, `api.lua.v1.cookbook.dialogue-and-missions`, `reference.json-object-types` | **DELETE / STUB** |
-| **Mapgen, Overmap, Regions & Vehicles**: `MAPGEN.md`, `MAP_SMASHING.md`, `OVERMAP.md`, `REGION_LAYOUT.md`, `REGION_SETTINGS.md`, `TER_FURN_TRANSFORM.md`, `VEHICLES_JSON.md`, `WEATHER_TYPE.md`, `DIMENSIONS.md`, `JSON_Mapping_Guides/Guide_for_beginning_mapgen.md`, `JSON_Mapping_Guides/Guide_for_intermediate_mapgen.md`, `JSON_Mapping_Guides/JSON_ROOF_MAPGEN.md` | 12 | `api.lua.v1.cookbook.monsters-and-mapgen`, `cpp.mapgen`, `cpp.overmap`, `cpp.vehicles`, `reference.json-object-types` | **DELETE / STUB** |
+| **Items, Crafting & Gear**: `ITEM.md`, `ITEM_CRAFT_AND_DISASSEMBLY.md`, `ITEM_SPAWN.md`, `ARTIFACTS.md`, `GUIDE_COMESTIBLES.md`, `PRACTICE_RECIPES.md`, `PROFICIENCY.md`, `PROFICIENCY_LIST.md`, `VITAMIN.md` | 9 | `api.lua.platform-v1.cookbook.items-and-recipes`, `json.overview`, `reference.json-object-types` | **DELETE / STUB** |
+| **Character, Combat, Effects & Magic**: `EFFECTS_JSON.md`, `EXAMINE.md`, `MAGIC.md`, `MARTIALART_JSON.md`, `MUTATIONS.md`, `MOVE_MODE.md`, `CLIMBING.md`, `WOUNDS.md` | 8 | `api.lua.platform-v1.cookbook.active-items-buffs-and-tasks`, `cpp.mutations`, `cpp.effects`, `reference.json-object-types` | **DELETE / STUB** |
+| **Monsters, Factions & Missions**: `MONSTERS.md`, `MONSTER_SPECIAL_ATTACKS.md`, `FACTIONS.md`, `FACTION_MISSIONS.md`, `MISSIONS_JSON.md`, `BASECAMP.md` | 6 | `api.lua.platform-v1.cookbook.monsters-and-mapgen`, `api.lua.platform-v1.cookbook.dialogue-and-missions`, `reference.json-object-types` | **DELETE / STUB** |
+| **Mapgen, Overmap, Regions & Vehicles**: `MAPGEN.md`, `MAP_SMASHING.md`, `OVERMAP.md`, `REGION_LAYOUT.md`, `REGION_SETTINGS.md`, `TER_FURN_TRANSFORM.md`, `VEHICLES_JSON.md`, `WEATHER_TYPE.md`, `DIMENSIONS.md`, `JSON_Mapping_Guides/Guide_for_beginning_mapgen.md`, `JSON_Mapping_Guides/Guide_for_intermediate_mapgen.md`, `JSON_Mapping_Guides/JSON_ROOF_MAPGEN.md` | 12 | `api.lua.platform-v1.cookbook.monsters-and-mapgen`, `cpp.mapgen`, `cpp.overmap`, `cpp.vehicles`, `reference.json-object-types` | **DELETE / STUB** |
 
 ---
 
@@ -122,7 +122,7 @@ All 44 remaining files in `doc/JSON/` already carry `CCB-DOC-MOVED-START` banner
 | `doc/WIDGETS.md`, `doc/USER_INTERFACE_AND_ACCESSIBILITY.md` | `platforms.ui`, `resources.fonts` | **DELETE / STUB** |
 | `doc/ASCII_ART.md`, `doc/GUN_NAMING_AND_INCLUSION.md`, `doc/MANUAL_OF_STYLE.md` | `json.overview` (content guidelines / `CCB-Docs` content rules) | **DELETE / STUB** |
 | `doc/ISSUE_TRIAGE.md`, `doc/FREQUENTLY_MADE_SUGGESTIONS.md`, `doc/HOWTO_MASSAGE_MA_GUN_DATA.md` | `getting-started.first-contribution` / historical archive | **DELETE / ARCHIVE** |
-| `doc/Blank_Building_Template.txt`, `doc/unicode_chars_palette.txt` | Optional static mapgen/tileset author helper (`resources.tiles` / `api.lua.v1.cookbook.monsters-and-mapgen`) | **DELETE or MOVE to `tools/`** |
+| `doc/Blank_Building_Template.txt`, `doc/unicode_chars_palette.txt` | Optional static mapgen/tileset author helper (`resources.tiles` / `api.lua.platform-v1.cookbook.monsters-and-mapgen`) | **DELETE or MOVE to `tools/`** |
 
 ### 5.2 User Guides (`doc/user-guides/`, 2 Files)
 
