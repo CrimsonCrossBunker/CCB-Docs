@@ -50,7 +50,6 @@ prerequisites:
 - json.overview
 depends_on:
 - reference.json-object-types
-- eoc.overview
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0

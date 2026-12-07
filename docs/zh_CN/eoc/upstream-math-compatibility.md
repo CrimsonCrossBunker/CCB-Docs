@@ -1,10 +1,10 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: eoc.upstream-math-compatibility
-title: 饥饿与士气数学表达式兼容草稿
+title: 饥饿与士气数学表达式兼容（已停用）
 language: zh_CN
-status: draft
-doc_type: reference
+status: archived
+doc_type: archive
 audiences:
 - new-contributor
 - experienced-contributor
@@ -18,39 +18,37 @@ reviewers:
 review_interval_days: 60
 last_human_reviewer: LYHGLYTX
 source_paths:
-- src/math_parser_diag.cpp
-- tests/upstream_math_compat_test.cpp
+- data/lua/LUA_FIRST_PLATFORM.md
+- data/lua/types/ccb_platform_v1.d.lua
+- data/reference/json/ccb_json_object_types.json
+- src/domains/game/init.cpp
+- src/domains/dialogue/dialogue_helpers.cpp
 source_symbols:
-- hunger_eval
-- hunger_ass
-- morale_eval
-source_queries:
-- hunger
-- morale
-- raw
-source_fingerprint: d1d0905fe2996375bb6944779fb44205f61432c2c5ce21c989bc09ec6fa4404c
-authority: api-contract
-verified_commit: 0719374e424bf1907dd7e9a9be2450c90aac5cfd
-verified_at: '2026-11-14'
+- DynamicDataLoader::initialize
+- run_eoc_vector
+source_queries: []
+source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+authority: historical
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 52223f83f5ed3f55e8c755b07beeb35ca04aca687994aa33164ad868deffa475
+translation_source_fingerprint: 56a774fed3a0752864f4ebfc9c39e46d0bcac3651395d30c09cb33d74edebf7e
 prerequisites:
-- eoc.overview
-depends_on:
-- eoc.talkers
+- architecture.overview
+depends_on: []
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; parser registrations, inventories, and tests remain authoritative.
+attribution: CCB contributors; archived after EOC removal at the verified commit.
 example_validation_ids: []
 api_version: contract-inventory-v1
-deprecated: false
-deprecation_replacement: null
+deprecated: true
+deprecation_replacement: api.lua.v1.overview
 risk_group: eoc
 risk_level: high
 pending_source_pr: null
@@ -61,27 +59,25 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/upstream-math-compatibility/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/eoc/upstream-math-compatibility/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/0719374e424bf1907dd7e9a9be2450c90aac5cfd
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/math_parser_diag.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0719374e424bf1907dd7e9a9be2450c90aac5cfd/src/math_parser_diag.cpp
-- path: tests/upstream_math_compat_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0719374e424bf1907dd7e9a9be2450c90aac5cfd/tests/upstream_math_compat_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28eoc.upstream-math-compatibility%29%3A+&body=Document+ID%3A+eoc.upstream-math-compatibility%0ALanguage%3A+zh_CN%0AVerified+commit%3A+0719374e424bf1907dd7e9a9be2450c90aac5cfd%0A%0ADescribe+the+documentation+problem%3A%0A
+- path: data/lua/LUA_FIRST_PLATFORM.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/LUA_FIRST_PLATFORM.md
+- path: data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+- path: data/reference/json/ccb_json_object_types.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/reference/json/ccb_json_object_types.json
+- path: src/domains/game/init.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/game/init.cpp
+- path: src/domains/dialogue/dialogue_helpers.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/dialogue/dialogue_helpers.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28eoc.upstream-math-compatibility%29%3A+&body=Document+ID%3A+eoc.upstream-math-compatibility%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 search:
   exclude: true
 ---
 
-# 饥饿与士气数学表达式兼容草稿
+# EOC 数学表达式兼容说明已停用
 
-本页记录已合并的 CCB PR #995 的源码与聚焦回归。完整同步数据需要这些注册函数；本页保持草稿，不进入正式搜索或 AI 索引。
+此网址仅用于保留旧链接，避免历史引用出现 404。EOC（`effect_on_condition`）及其数学表达式兼容层已从 CCB 引擎完全移除（`data/` 中保留 0 条 EOC 记录，`DynamicDataLoader` 已取消注册，`run_eoc_vector()` 已置空），不再适用于当前 CCB 内容与 MOD 创作。
 
-`u_hunger()` 与 `n_hunger()` 读取对应 Character 的饥饿值；赋值调用原生 `Character::set_hunger`，按整数处理。非 Character 目标赋值会失败。旧的 `val('hunger')` 读取方式仍可用。
-
-`u_morale()` 与 `n_morale()` 按 CCB 现有士气规则读取数值；`raw` 参数被接受，两个取值沿用同一 CCB 数值规则。旧的 `val('morale')` 读取方式仍可用。不要把此次移植视为恢复上游额外的士气惩罚。
-
-士气赋值的原生 talker 实现没有得到本次回归的行为证明。需要改变士气时，应核对现有受支持的士气效果或 Lua Platform v1 接口。本次证据仅覆盖士气读取，不能证明赋值生效。
-
-验收使用同配置 SDL3 Release 引擎缓存，重编受影响源文件与测试。2 个测试、20 条断言通过，随机种子 20261013：玩家/NPC 读取、饥饿赋值、旧读取接口、非 Character 拒绝，以及真实负士气夹具。没有完成整批原生重建、旧存档或全部平台验收。
-
-适配自 CDDA #88622（RenechCDDA）与 #88818（Anton Simakov），源提交保留作者和来源 SHA。只使用 CCB 的 Lua Platform v1；数学注册属于原生表达式接口，不新增 Lua 运行时。Responsible human: LYHGLYTX。
+请改用 [Lua Platform v1](../api/lua/v1/overview.md)（`require("ccb")`）编写所有数值计算与状态逻辑；底层引擎配置与遗留静态 JSON 兼容对象类型请参阅 [JSON 对象类型注册表](../reference/json-object-types.md)。

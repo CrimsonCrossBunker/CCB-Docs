@@ -13,17 +13,7 @@ contracts:
       - data/lua/reference/ccb_platform_api_v1_coverage.schema.json
     pending_source_pr: null
   json-object-types:
-    description: Detected JSON object-type registrations
+    description: Detected JSON object-type registrations for underlying engine configs and legacy static JSON compatibility
     paths:
       - data/reference/json/ccb_json_object_types.json
-    pending_source_pr: null
-  eoc-conditions:
-    description: Detected EOC condition syntaxes
-    paths:
-      - data/reference/json/ccb_eoc_conditions.json
-    pending_source_pr: null
-  eoc-effects:
-    description: Detected EOC effect syntaxes
-    paths:
-      - data/reference/json/ccb_eoc_effects.json
     pending_source_pr: null

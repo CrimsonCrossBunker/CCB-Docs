@@ -34,7 +34,7 @@ This file is sufficient for basic offline work.
 - Retired Lua pages are owned by `scripts/generate_retired_lua_pages.py`.
   Keep their original URLs and historical links, but exclude them from current
   navigation, search, and AI indexes. No v5 source checkout is required.
-- JSON/EOC registry pages under `docs/*/reference/` are additionally owned by
+- JSON object-type registry pages under `docs/*/reference/` are additionally owned by
   `scripts/generate_json_eoc_reference.py`; regenerate them from the exact CCB
   `verified_commit` instead of editing their bodies.
 - The catalog block between `BEGIN/END GENERATED LEGACY MIGRATION PAGES`, its
@@ -68,7 +68,6 @@ uv run python scripts/generate_retired_lua_pages.py --check
 uv run python scripts/generate_catalog.py --check
 uv run python scripts/check_catalog.py
 uv run python scripts/generate_json_eoc_reference.py --source-repo /path/to/CCB --check
-uv run python scripts/check_json_eoc_example_mod.py --source-repo /path/to/CCB
 uv run python scripts/generate_legacy_migration.py \
   --source-repo /path/to/CCB --check
 uv run python -m unittest discover -s tests -p 'test_*.py'

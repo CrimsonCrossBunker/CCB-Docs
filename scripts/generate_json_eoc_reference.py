@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Generate bilingual JSON/EOC reference pages from CCB contract inventories.
+"""Generate bilingual JSON object-type reference pages from CCB inventories.
 
 The CCB source repository remains authoritative.  This generator reads exact
 files from the catalog's verified commit with ``git show``; it never walks the
-source checkout and never infers contracts from build artifacts.
+source checkout and never infers contracts from build artifacts.  EOC
+condition/effect reference generation has been retired; Lua Platform v1 is the
+sole native scripting interface.
 """
 
 from __future__ import annotations
@@ -37,7 +39,6 @@ class InventorySpec:
     kind: str
     source_path: str
     count_key: str
-    expected_count: int
     outputs: dict[str, Path]
 
 
@@ -46,30 +47,9 @@ SPECS = (
         kind="json_object_types",
         source_path="data/reference/json/ccb_json_object_types.json",
         count_key="registered_types",
-        expected_count=192,
         outputs={
             "zh_CN": ROOT / "docs/zh_CN/reference/json-object-types.md",
             "en": ROOT / "docs/en/reference/json-object-types.md",
-        },
-    ),
-    InventorySpec(
-        kind="eoc_conditions",
-        source_path="data/reference/json/ccb_eoc_conditions.json",
-        count_key="public_keys",
-        expected_count=276,
-        outputs={
-            "zh_CN": ROOT / "docs/zh_CN/reference/eoc-conditions.md",
-            "en": ROOT / "docs/en/reference/eoc-conditions.md",
-        },
-    ),
-    InventorySpec(
-        kind="eoc_effects",
-        source_path="data/reference/json/ccb_eoc_effects.json",
-        count_key="public_keys",
-        expected_count=329,
-        outputs={
-            "zh_CN": ROOT / "docs/zh_CN/reference/eoc-effects.md",
-            "en": ROOT / "docs/en/reference/eoc-effects.md",
         },
     ),
 )
@@ -88,13 +68,13 @@ TEXT = {
         "source": "机器来源",
         "json_title": "JSON 对象类型注册表",
         "json_intro": (
-            "下表覆盖当前清单中的全部 192 个已注册对象类型。193 次注册包含"
-            "一个编译条件变体；类型数量按唯一 `type` 计算。"
+            "下表覆盖当前清单中的全部 {entry_count} 个已注册对象类型"
+            "（共 {registration_calls} 次注册调用；类型数量按唯一 `type` 计算）。\n\n"
+            "在当前 CCB 架构中，JSON 仅用于底层引擎配置（UI、字体、配色、键位与"
+            "原始地理信息）及遗留静态内容兼容；EOC（`effect_on_condition`）已从"
+            "引擎移除，所有可执行逻辑与新内容请优先使用 "
+            "[Lua Platform v1](../api/lua/v1/overview.md)（`require(\"ccb\")`）。"
         ),
-        "condition_title": "EOC 条件注册表",
-        "condition_intro": "下表覆盖解析器清单中的全部 276 个公开条件键。",
-        "effect_title": "EOC 效果注册表",
-        "effect_intro": "下表覆盖解析器清单中的全部 329 个公开效果键。",
         "json_headers": (
             "类型",
             "契约",
@@ -104,21 +84,6 @@ TEXT = {
             "实例",
             "文档证据",
             "源码",
-        ),
-        "eoc_headers": (
-            "键",
-            "语法 / JSON 形状",
-            "处理器",
-            "分类状态",
-            "Talker",
-            "示例候选",
-            "文档证据",
-            "源码",
-        ),
-        "legend": (
-            "分类状态顺序：`params` 参数、`values` 值类型、`defaults` 默认值、"
-            "`nesting` 嵌套、`vars` 变量、`context` 上下文。`u_`/`npc_` 仅是"
-            "历史 alpha/beta 路由别名，不能单独证明具体运行时 talker 类型。"
         ),
         "none": "无",
         "occurrences": "次词法命中",
@@ -136,16 +101,15 @@ TEXT = {
         "source": "Machine source",
         "json_title": "JSON object-type registry",
         "json_intro": (
-            "This table indexes all 192 unique registered object types in the current "
-            "inventory. The 193 registration calls include one compile-conditional "
-            "variant."
+            "This table indexes all {entry_count} unique registered object types in "
+            "the current inventory ({registration_calls} registration calls).\n\n"
+            "In the current CCB architecture, JSON is retained only for underlying "
+            "engine configuration (UI, fonts, colors, keybindings, and raw geography) "
+            "and legacy static content compatibility; EOC (`effect_on_condition`) has "
+            "been removed from the engine, and "
+            "[Lua Platform v1](../api/lua/v1/overview.md) (`require(\"ccb\")`) is "
+            "the primary authoring interface."
         ),
-        "condition_title": "EOC condition registry",
-        "condition_intro": (
-            "This table indexes all 276 public condition keys in the parser inventory."
-        ),
-        "effect_title": "EOC effect registry",
-        "effect_intro": "This table indexes all 329 public effect keys in the parser inventory.",
         "json_headers": (
             "Type",
             "Contract",
@@ -155,21 +119,6 @@ TEXT = {
             "Instances",
             "Documentation evidence",
             "Source",
-        ),
-        "eoc_headers": (
-            "Key",
-            "Syntax / JSON shape",
-            "Handler",
-            "Classification",
-            "Talker",
-            "Example candidate",
-            "Documentation evidence",
-            "Source",
-        ),
-        "legend": (
-            "Classification order: `params`, `values`, `defaults`, `nesting`, `vars`, "
-            "and `context`. `u_`/`npc_` are legacy alpha/beta routing aliases; they do "
-            "not by themselves prove a concrete runtime talker type."
         ),
         "none": "none",
         "occurrences": "lexical hits",
@@ -208,7 +157,7 @@ def catalog_source_commit() -> str:
         raise ReferenceError(f"no catalog pages declare generated_by: {GENERATOR_ID}")
     commits = {page.get("verified_commit") for page in pages}
     if len(commits) != 1 or None in commits:
-        raise ReferenceError("JSON/EOC generated pages must share one verified_commit")
+        raise ReferenceError("JSON reference generated pages must share one verified_commit")
     return commits.pop()
 
 
@@ -237,31 +186,28 @@ def validate_inventory(
     if inventory.get("inventory_kind") != spec.kind:
         raise ReferenceError(f"{spec.source_path}: inventory_kind mismatch")
     entries = inventory.get("entries", [])
-    if len(entries) != spec.expected_count:
-        raise ReferenceError(
-            f"{spec.kind}: expected {spec.expected_count} entries, found {len(entries)}"
-        )
-    summary_count = inventory.get("summary", {}).get(spec.count_key)
-    if summary_count != spec.expected_count:
+    if not entries:
+        raise ReferenceError(f"{spec.kind}: expected non-empty entries")
+    summary = inventory.get("summary", {})
+    summary_count = summary.get(spec.count_key)
+    if summary_count != len(entries):
         raise ReferenceError(
             f"{spec.kind}: summary {spec.count_key} is {summary_count}, "
-            f"expected {spec.expected_count}"
+            f"expected {len(entries)}"
         )
-    key_name = "type" if spec.kind == "json_object_types" else "key"
-    keys = [entry[key_name] for entry in entries]
+    keys = [entry["type"] for entry in entries]
     if len(keys) != len(set(keys)):
         duplicates = sorted(key for key, count in Counter(keys).items() if count > 1)
         raise ReferenceError(f"{spec.kind}: duplicate keys: {', '.join(duplicates)}")
     if keys != sorted(keys):
         raise ReferenceError(f"{spec.kind}: entries must use deterministic key order")
-    if spec.kind == "json_object_types":
-        registrations = sum(len(entry["registrations"]) for entry in entries)
-        declared = inventory["summary"].get("registration_calls")
-        if registrations != 193 or declared != 193:
-            raise ReferenceError(
-                f"json_object_types: expected 193 registration calls, "
-                f"found {registrations} (summary {declared})"
-            )
+    registrations = sum(len(entry["registrations"]) for entry in entries)
+    declared = summary.get("registration_calls")
+    if registrations != declared:
+        raise ReferenceError(
+            f"json_object_types: summary registration_calls is {declared}, "
+            f"found {registrations}"
+        )
 
 
 def load_inventories(repository: Path, commit: str) -> dict[str, dict]:
@@ -376,77 +322,24 @@ def render_json_table(inventory: dict, language: str, commit: str) -> list[str]:
     return lines
 
 
-def classification(entry: dict) -> str:
-    fields = (
-        ("params", "parameters"),
-        ("values", "value_types"),
-        ("defaults", "defaults"),
-        ("nesting", "nesting"),
-        ("vars", "variables"),
-        ("context", "context"),
-    )
-    return "; ".join(f"{name}={code(entry[key]['status'])}" for name, key in fields)
-
-
-def render_eoc_table(inventory: dict, language: str, commit: str) -> list[str]:
-    headers = TEXT[language]["eoc_headers"]
-    lines = [
-        "| " + " | ".join(headers) + " |",
-        "| " + " | ".join("---" for _ in headers) + " |",
-    ]
-    for entry in inventory["entries"]:
-        registrations = entry["parser_registrations"]
-        sources = [source_link(commit, item["source"]) for item in registrations]
-        syntax = joined_code(entry["syntaxes"], TEXT[language]["none"])
-        shapes = joined_code(entry["accepted_json_shapes"], TEXT[language]["none"])
-        marker = f"<!-- ccb-contract-entry:{inventory['inventory_kind']}:{entry['key']} -->"
-        lines.append(
-            "| "
-            + " | ".join(
-                cell(value)
-                for value in (
-                    marker + code(entry["key"]),
-                    f"{syntax}<br>{shapes}",
-                    joined_code(entry["handlers"], TEXT[language]["none"]),
-                    f"{code(entry['contract_status'])}; {classification(entry)}",
-                    code(entry["talker_semantics"]["status"]),
-                    data_reference(commit, entry["example_evidence"], language),
-                    documentation_reference(commit, entry["documentation"], language),
-                    "<br>".join(sources),
-                )
-            )
-            + " |"
-        )
-    return lines
-
-
 def render_page(inventory: dict, language: str, commit: str) -> str:
     strings = TEXT[language]
     kind = inventory["inventory_kind"]
-    if kind == "json_object_types":
-        title = strings["json_title"]
-        intro = strings["json_intro"]
-        table = render_json_table(inventory, language, commit)
-        related = (
-            "[JSON 总览](../json/overview.md)" if language == "zh_CN"
-            else "[JSON overview](../json/overview.md)"
-        )
-    elif kind == "eoc_conditions":
-        title = strings["condition_title"]
-        intro = strings["condition_intro"]
-        table = render_eoc_table(inventory, language, commit)
-        related = (
-            "[EOC 总览](../eoc/overview.md)" if language == "zh_CN"
-            else "[EOC overview](../eoc/overview.md)"
-        )
-    else:
-        title = strings["effect_title"]
-        intro = strings["effect_intro"]
-        table = render_eoc_table(inventory, language, commit)
-        related = (
-            "[EOC 总览](../eoc/overview.md)" if language == "zh_CN"
-            else "[EOC overview](../eoc/overview.md)"
-        )
+    if kind != "json_object_types":
+        raise ReferenceError(f"unsupported inventory kind: {kind}")
+    entry_count = len(inventory["entries"])
+    registration_calls = inventory["summary"]["registration_calls"]
+    title = strings["json_title"]
+    intro = strings["json_intro"].format(
+        entry_count=entry_count,
+        registration_calls=registration_calls,
+    )
+    table = render_json_table(inventory, language, commit)
+    related = (
+        "[JSON 总览](../json/overview.md) · [Lua Platform v1](../api/lua/v1/overview.md)"
+        if language == "zh_CN"
+        else "[JSON overview](../json/overview.md) · [Lua Platform v1](../api/lua/v1/overview.md)"
+    )
     summary = ", ".join(
         f"{key}={value}"
         for key, value in inventory["summary"].items()
@@ -472,8 +365,6 @@ def render_page(inventory: dict, language: str, commit: str) -> str:
         strings["boundary"],
         "",
     ]
-    if kind != "json_object_types":
-        lines.extend([strings["legend"], ""])
     lines.extend(table)
     return "\n".join(lines).rstrip() + "\n"
 
@@ -501,10 +392,10 @@ def write_outputs(outputs: dict[Path, str], check: bool) -> int:
             path.write_text(front_matter + expected_body, encoding="utf-8")
     if check and stale:
         for path in stale:
-            print(f"stale JSON/EOC reference: {path.relative_to(ROOT)}", file=sys.stderr)
+            print(f"stale JSON reference: {path.relative_to(ROOT)}", file=sys.stderr)
         return 1
     action = "checked" if check else "generated"
-    print(f"{action} {len(outputs)} bilingual JSON/EOC reference pages")
+    print(f"{action} {len(outputs)} bilingual JSON reference pages")
     return 0
 
 

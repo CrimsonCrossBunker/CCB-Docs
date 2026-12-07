@@ -19,10 +19,7 @@ validations:
     description: Repository JSON loading validation
     authority_paths: [Makefile, data/AGENTS.md]
   json-contract:
-    description: JSON object-type and EOC parser inventory generation, parity, and coverage
-    authority_paths: [tools/json_api, data/reference/json]
-  docs-json-eoc-example:
-    description: CCB-Docs complete JSON/EOC example mod structural contract validation
+    description: JSON object-type inventory generation, parity, and coverage
     authority_paths: [tools/json_api, data/reference/json]
   json-mod-load:
     description: Real CCB executable validation of a selected mod and its dependencies

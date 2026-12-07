@@ -1511,10 +1511,10 @@ pages:
   - doc/migration/markdown-inventory.schema.json
   source_symbols: &id071 []
   source_queries: &id072 []
-  source_fingerprint: 93b17cddf4342473acfcd97b3f379812e6fb70fc5f3ecda9a92f7ee6290dd68c
+  source_fingerprint: e56630bbc1ad946866b6b59d51215489a53688881831d3b732d530f5ebff7979
   authority: governance
-  verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-  verified_at: '2026-08-02'
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
   include_in_search: true
@@ -1522,7 +1522,7 @@ pages:
   translation_group: contributing.documentation-policy
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ee1276aca890ccb3f8a63b9de838456c4891374680e5cf75988966a1a860b78e
+  translation_source_fingerprint: 684bf612a1677620bc3ac82d406f92498db294e19eed91c1276ae97acd43885d
   prerequisites: &id073
   - home
   depends_on: &id074 []
@@ -1556,10 +1556,10 @@ pages:
   source_paths: *id070
   source_symbols: *id071
   source_queries: *id072
-  source_fingerprint: 93b17cddf4342473acfcd97b3f379812e6fb70fc5f3ecda9a92f7ee6290dd68c
+  source_fingerprint: e56630bbc1ad946866b6b59d51215489a53688881831d3b732d530f5ebff7979
   authority: governance
-  verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-  verified_at: '2026-08-02'
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
   include_in_search: true
@@ -1567,7 +1567,7 @@ pages:
   translation_group: contributing.documentation-policy
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ee1276aca890ccb3f8a63b9de838456c4891374680e5cf75988966a1a860b78e
+  translation_source_fingerprint: 684bf612a1677620bc3ac82d406f92498db294e19eed91c1276ae97acd43885d
   prerequisites: *id073
   depends_on: *id074
   redirect_from: *id003
@@ -4670,7 +4670,6 @@ pages:
   - json.overview
   depends_on: &id220
   - reference.json-object-types
-  - eoc.overview
   redirect_from: *id214
   supersedes: *id215
   license: CC-BY-SA-3.0
@@ -4768,14 +4767,14 @@ pages:
   - data/reference/json/ccb_json_object_types.json
   - tools/json_api/contract-inventory.schema.json
   - tools/json_api/generate_contracts.py
-  - src/init.cpp
+  - src/domains/game/init.cpp
   source_symbols: &id226
   - DynamicDataLoader::initialize
   source_queries: &id227 []
-  source_fingerprint: 0dd9bd16578af3de768ce9594ba8bba7e05819658738aee13ae2629169af2fd3
+  source_fingerprint: 361a964e0752ca844d2fc67c02a2d7766b5a2c719f194cb823b6ea24283a0120
   authority: api-contract
-  verified_commit: 7eec168e0177181990aaa9ebb5e774172d004522
-  verified_at: '2026-11-07'
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: true
   generated_by: scripts/generate_json_eoc_reference.py
   include_in_search: true
@@ -4783,7 +4782,7 @@ pages:
   translation_group: reference.json-object-types
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 20a220db6360049dee16decb45f79a7ae16eab0183b50559684f94560ced80c9
+  translation_source_fingerprint: 1aeec3c359fb1e9d3194cef0a0fcd1dec733c73684697352989ac6cc69c0421c
   prerequisites: &id228
   - json.overview
   depends_on: &id229 []
@@ -4817,10 +4816,10 @@ pages:
   source_paths: *id225
   source_symbols: *id226
   source_queries: *id227
-  source_fingerprint: 0dd9bd16578af3de768ce9594ba8bba7e05819658738aee13ae2629169af2fd3
+  source_fingerprint: 361a964e0752ca844d2fc67c02a2d7766b5a2c719f194cb823b6ea24283a0120
   authority: api-contract
-  verified_commit: 7eec168e0177181990aaa9ebb5e774172d004522
-  verified_at: '2026-11-07'
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: true
   generated_by: scripts/generate_json_eoc_reference.py
   include_in_search: true
@@ -4828,7 +4827,7 @@ pages:
   translation_group: reference.json-object-types
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 20a220db6360049dee16decb45f79a7ae16eab0183b50559684f94560ced80c9
+  translation_source_fingerprint: 1aeec3c359fb1e9d3194cef0a0fcd1dec733c73684697352989ac6cc69c0421c
   prerequisites: *id228
   depends_on: *id229
   redirect_from: *id230
@@ -4851,8 +4850,8 @@ pages:
   title: EOC 契约与生命周期
   language: zh_CN
   path: eoc/overview.md
-  status: active
-  doc_type: explanation
+  status: archived
+  doc_type: archive
   audiences: &id233
   - new-contributor
   - experienced-contributor
@@ -4866,45 +4865,38 @@ pages:
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
   source_paths: &id236
-  - data/reference/json/ccb_eoc_conditions.json
-  - data/reference/json/ccb_eoc_effects.json
-  - tools/json_api/contract-inventory.schema.json
-  - tools/json_api/generate_contracts.py
-  - tools/json_api/test_generate_contracts.py
-  - src/condition.cpp
-  - src/npctalk.cpp
-  - src/effect_on_condition.cpp
-  - src/effect_on_condition.h
-  - tests/eoc_test.cpp
-  - doc/JSON/EFFECT_ON_CONDITION.md
-  source_symbols: &id237 []
+  - data/lua/LUA_FIRST_PLATFORM.md
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/reference/json/ccb_json_object_types.json
+  - src/domains/game/init.cpp
+  - src/domains/dialogue/dialogue_helpers.cpp
+  source_symbols: &id237
+  - DynamicDataLoader::initialize
+  - run_eoc_vector
   source_queries: &id238 []
-  source_fingerprint: 222d5b2537b8fd48737895df0611cf77ec69bbfa156f29ea63fe1d7b17b21e5e
-  authority: api-contract
-  verified_commit: c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd
-  verified_at: '2026-08-12'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: eoc.overview
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 6ade8b771f3f8e8fda9e53cded6b0c1893f6023f1cd6a65c7be38ffa2b8f1146
+  translation_source_fingerprint: 6a59bdfc0d0d14057bcf059f033e41d5299872b06a42cdca2e9b82d23e02dd25
   prerequisites: &id239
-  - json.overview
-  depends_on: &id240
-  - reference.eoc-conditions
-  - reference.eoc-effects
+  - architecture.overview
+  depends_on: &id240 []
   redirect_from: &id241 []
   supersedes: &id242 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain
-    authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: &id243 []
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -4916,8 +4908,8 @@ pages:
   title: EOC contracts and lifecycle
   language: en
   path: eoc/overview.md
-  status: active
-  doc_type: explanation
+  status: archived
+  doc_type: archive
   audiences: *id233
   owners: *id234
   reviewers: *id235
@@ -4926,29 +4918,28 @@ pages:
   source_paths: *id236
   source_symbols: *id237
   source_queries: *id238
-  source_fingerprint: 222d5b2537b8fd48737895df0611cf77ec69bbfa156f29ea63fe1d7b17b21e5e
-  authority: api-contract
-  verified_commit: c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd
-  verified_at: '2026-08-12'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: eoc.overview
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 6ade8b771f3f8e8fda9e53cded6b0c1893f6023f1cd6a65c7be38ffa2b8f1146
+  translation_source_fingerprint: 6a59bdfc0d0d14057bcf059f033e41d5299872b06a42cdca2e9b82d23e02dd25
   prerequisites: *id239
   depends_on: *id240
   redirect_from: *id241
   supersedes: *id242
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain
-    authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id243
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -4960,55 +4951,38 @@ pages:
   title: EOC Talker 与 alpha/beta 路由
   language: zh_CN
   path: eoc/talkers.md
-  status: active
-  doc_type: explanation
+  status: archived
+  doc_type: archive
   audiences: *id233
   owners: *id234
   reviewers: *id235
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths:
-  - data/reference/json/ccb_eoc_conditions.json
-  - data/reference/json/ccb_eoc_effects.json
-  - tools/json_api/contract-inventory.schema.json
-  - tools/json_api/generate_contracts.py
-  - tools/json_api/test_generate_contracts.py
-  - src/condition.cpp
-  - src/npctalk.cpp
-  - src/effect_on_condition.cpp
-  - src/effect_on_condition.h
-  - tests/eoc_test.cpp
-  - doc/JSON/EFFECT_ON_CONDITION.md
-  - src/mp_inventory_activity.cpp
-  - src/talker_npc.cpp
+  source_paths: *id236
   source_symbols: *id237
   source_queries: *id238
-  source_fingerprint: d0539e8eb52a31e60bb299231ec543804be52734a5fe544a2d5117ca01d8a007
-  authority: api-contract
-  verified_commit: 6093d0b60e8920c9f2c221203d662ea4e08c479d
-  verified_at: '2026-11-15'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: eoc.talkers
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: f7a74b72ef767cf763d9777b6516e109a4cfab577e0ee6584765c65c06766472
-  prerequisites: &id244
-  - eoc.overview
-  depends_on: &id245
-  - reference.eoc-conditions
-  - reference.eoc-effects
+  translation_source_fingerprint: 7df741a896b9e6f15dce0c80af329ce62cbba8b914bc014a4116bdc5913ad2d5
+  prerequisites: *id239
+  depends_on: *id240
   redirect_from: *id241
   supersedes: *id242
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain
-    authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id243
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5020,52 +4994,38 @@ pages:
   title: EOC talkers and alpha/beta routing
   language: en
   path: eoc/talkers.md
-  status: active
-  doc_type: explanation
+  status: archived
+  doc_type: archive
   audiences: *id233
   owners: *id234
   reviewers: *id235
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths:
-  - data/reference/json/ccb_eoc_conditions.json
-  - data/reference/json/ccb_eoc_effects.json
-  - tools/json_api/contract-inventory.schema.json
-  - tools/json_api/generate_contracts.py
-  - tools/json_api/test_generate_contracts.py
-  - src/condition.cpp
-  - src/npctalk.cpp
-  - src/effect_on_condition.cpp
-  - src/effect_on_condition.h
-  - tests/eoc_test.cpp
-  - doc/JSON/EFFECT_ON_CONDITION.md
-  - src/mp_inventory_activity.cpp
-  - src/talker_npc.cpp
+  source_paths: *id236
   source_symbols: *id237
   source_queries: *id238
-  source_fingerprint: d0539e8eb52a31e60bb299231ec543804be52734a5fe544a2d5117ca01d8a007
-  authority: api-contract
-  verified_commit: 6093d0b60e8920c9f2c221203d662ea4e08c479d
-  verified_at: '2026-11-15'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: eoc.talkers
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: f7a74b72ef767cf763d9777b6516e109a4cfab577e0ee6584765c65c06766472
-  prerequisites: *id244
-  depends_on: *id245
+  translation_source_fingerprint: 7df741a896b9e6f15dce0c80af329ce62cbba8b914bc014a4116bdc5913ad2d5
+  prerequisites: *id239
+  depends_on: *id240
   redirect_from: *id241
   supersedes: *id242
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain
-    authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id243
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5077,8 +5037,8 @@ pages:
   title: EOC 变量与上下文
   language: zh_CN
   path: eoc/variables-context.md
-  status: active
-  doc_type: reference
+  status: archived
+  doc_type: archive
   audiences: *id233
   owners: *id234
   reviewers: *id235
@@ -5087,31 +5047,28 @@ pages:
   source_paths: *id236
   source_symbols: *id237
   source_queries: *id238
-  source_fingerprint: 81648d78c697a464607987d0aa2cd8c8d85f06dfa6e9a97117cdae8581ca2b90
-  authority: api-contract
-  verified_commit: 62e69a762a00ec6197ba6a829972de8dd344e9f2
-  verified_at: '2026-10-04'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: eoc.variables-context
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 068478c7ef2b5a026e7667c2af44ab7f946ac30a7b5fca22c0fab1347fadbade
-  prerequisites: &id246
-  - eoc.overview
-  depends_on: &id247
-  - eoc.talkers
+  translation_source_fingerprint: 3c500295d585e0b84e0b4c1652b2b70ec0bfc5189e283015b5faa518fdb0f856
+  prerequisites: *id239
+  depends_on: *id240
   redirect_from: *id241
   supersedes: *id242
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain
-    authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id243
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5123,8 +5080,8 @@ pages:
   title: EOC variables and context
   language: en
   path: eoc/variables-context.md
-  status: active
-  doc_type: reference
+  status: archived
+  doc_type: archive
   audiences: *id233
   owners: *id234
   reviewers: *id235
@@ -5133,29 +5090,28 @@ pages:
   source_paths: *id236
   source_symbols: *id237
   source_queries: *id238
-  source_fingerprint: 81648d78c697a464607987d0aa2cd8c8d85f06dfa6e9a97117cdae8581ca2b90
-  authority: api-contract
-  verified_commit: 62e69a762a00ec6197ba6a829972de8dd344e9f2
-  verified_at: '2026-10-04'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: eoc.variables-context
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 068478c7ef2b5a026e7667c2af44ab7f946ac30a7b5fca22c0fab1347fadbade
-  prerequisites: *id246
-  depends_on: *id247
+  translation_source_fingerprint: 3c500295d585e0b84e0b4c1652b2b70ec0bfc5189e283015b5faa518fdb0f856
+  prerequisites: *id239
+  depends_on: *id240
   redirect_from: *id241
   supersedes: *id242
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain
-    authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id243
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5167,8 +5123,8 @@ pages:
   title: EOC 条件与效果嵌套
   language: zh_CN
   path: eoc/nesting.md
-  status: active
-  doc_type: how-to
+  status: archived
+  doc_type: archive
   audiences: *id233
   owners: *id234
   reviewers: *id235
@@ -5177,31 +5133,28 @@ pages:
   source_paths: *id236
   source_symbols: *id237
   source_queries: *id238
-  source_fingerprint: 222d5b2537b8fd48737895df0611cf77ec69bbfa156f29ea63fe1d7b17b21e5e
-  authority: api-contract
-  verified_commit: c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd
-  verified_at: '2026-08-12'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: eoc.nesting
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4e8fdd81409a1c292a8d63686520b06e3357687cfa09c99965a731e0090d96d3
-  prerequisites: &id248
-  - eoc.overview
-  depends_on: &id249
-  - eoc.variables-context
+  translation_source_fingerprint: aae2dbe26ecffc8d9b02721fb5dff8063160a0d45ddf00d20846e7d20580fe7d
+  prerequisites: *id239
+  depends_on: *id240
   redirect_from: *id241
   supersedes: *id242
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain
-    authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id243
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5213,8 +5166,8 @@ pages:
   title: Nesting EOC conditions and effects
   language: en
   path: eoc/nesting.md
-  status: active
-  doc_type: how-to
+  status: archived
+  doc_type: archive
   audiences: *id233
   owners: *id234
   reviewers: *id235
@@ -5223,29 +5176,28 @@ pages:
   source_paths: *id236
   source_symbols: *id237
   source_queries: *id238
-  source_fingerprint: 222d5b2537b8fd48737895df0611cf77ec69bbfa156f29ea63fe1d7b17b21e5e
-  authority: api-contract
-  verified_commit: c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd
-  verified_at: '2026-08-12'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: eoc.nesting
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4e8fdd81409a1c292a8d63686520b06e3357687cfa09c99965a731e0090d96d3
-  prerequisites: *id248
-  depends_on: *id249
+  translation_source_fingerprint: aae2dbe26ecffc8d9b02721fb5dff8063160a0d45ddf00d20846e7d20580fe7d
+  prerequisites: *id239
+  depends_on: *id240
   redirect_from: *id241
   supersedes: *id242
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain
-    authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id243
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5257,8 +5209,8 @@ pages:
   title: EOC 条件注册表
   language: zh_CN
   path: reference/eoc-conditions.md
-  status: active
-  doc_type: generated-api
+  status: archived
+  doc_type: archive
   audiences: &id250
   - experienced-contributor
   - maintainer
@@ -5271,37 +5223,38 @@ pages:
   review_interval_days: 30
   last_human_reviewer: LYHGLYTX
   source_paths: &id253
-  - data/reference/json/ccb_eoc_conditions.json
-  - tools/json_api/contract-inventory.schema.json
-  - tools/json_api/generate_contracts.py
-  - src/condition.cpp
+  - data/lua/LUA_FIRST_PLATFORM.md
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/reference/json/ccb_json_object_types.json
+  - src/domains/game/init.cpp
+  - src/domains/dialogue/dialogue_helpers.cpp
   source_symbols: &id254
-  - conditional_t::conditional_t
+  - DynamicDataLoader::initialize
+  - run_eoc_vector
   source_queries: &id255 []
-  source_fingerprint: db430b0ac378553f51bf432ddca0147bf658e8fe8c566848358eb055a1005393
-  authority: api-contract
-  verified_commit: 7eec168e0177181990aaa9ebb5e774172d004522
-  verified_at: '2026-11-07'
-  generated: true
-  generated_by: scripts/generate_json_eoc_reference.py
-  include_in_search: true
-  include_in_ai_index: true
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
+  generated: false
+  generated_by: null
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: reference.eoc-conditions
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: de637b42a9051280a69bc823cf81409668fbc7ad6969736b98246416940c468d
+  translation_source_fingerprint: 91cdf225dd13dc990a4e9b37040033111eb2f839147fa19e1623b8b3493bf623
   prerequisites: &id256
-  - eoc.overview
+  - architecture.overview
   depends_on: &id257 []
   redirect_from: &id258 []
   supersedes: &id259 []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB source inventories; CCB contributors retain source
-    attribution.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: &id260 []
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5313,8 +5266,8 @@ pages:
   title: EOC condition registry
   language: en
   path: reference/eoc-conditions.md
-  status: active
-  doc_type: generated-api
+  status: archived
+  doc_type: archive
   audiences: *id250
   owners: *id251
   reviewers: *id252
@@ -5323,29 +5276,28 @@ pages:
   source_paths: *id253
   source_symbols: *id254
   source_queries: *id255
-  source_fingerprint: db430b0ac378553f51bf432ddca0147bf658e8fe8c566848358eb055a1005393
-  authority: api-contract
-  verified_commit: 7eec168e0177181990aaa9ebb5e774172d004522
-  verified_at: '2026-11-07'
-  generated: true
-  generated_by: scripts/generate_json_eoc_reference.py
-  include_in_search: true
-  include_in_ai_index: true
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
+  generated: false
+  generated_by: null
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: reference.eoc-conditions
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: de637b42a9051280a69bc823cf81409668fbc7ad6969736b98246416940c468d
+  translation_source_fingerprint: 91cdf225dd13dc990a4e9b37040033111eb2f839147fa19e1623b8b3493bf623
   prerequisites: *id256
   depends_on: *id257
   redirect_from: *id258
   supersedes: *id259
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB source inventories; CCB contributors retain source
-    attribution.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id260
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5357,45 +5309,38 @@ pages:
   title: EOC 效果注册表
   language: zh_CN
   path: reference/eoc-effects.md
-  status: active
-  doc_type: generated-api
+  status: archived
+  doc_type: archive
   audiences: *id250
   owners: *id251
   reviewers: *id252
   review_interval_days: 30
   last_human_reviewer: LYHGLYTX
-  source_paths: &id261
-  - data/reference/json/ccb_eoc_effects.json
-  - tools/json_api/contract-inventory.schema.json
-  - tools/json_api/generate_contracts.py
-  - src/npctalk.cpp
-  source_symbols: &id262
-  - talk_effect_t::parse_sub_effect
-  - talk_effect_t::parse_string_effect
+  source_paths: *id253
+  source_symbols: *id254
   source_queries: *id255
-  source_fingerprint: 5dd19b0b95eb3955ddb6aa57edf810106fc211bc43bd88bd4b6cfd2e99fa4e66
-  authority: api-contract
-  verified_commit: 7eec168e0177181990aaa9ebb5e774172d004522
-  verified_at: '2026-11-07'
-  generated: true
-  generated_by: scripts/generate_json_eoc_reference.py
-  include_in_search: true
-  include_in_ai_index: true
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
+  generated: false
+  generated_by: null
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: reference.eoc-effects
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 162aad057ee8e6ebf72b9a13d1a8ff3752102f183538bf29628881226f9e9ac2
+  translation_source_fingerprint: 5b6f2b633330bc7ead94734ad35c77fdb7b756c77d2517fca86affde0b5bb1ca
   prerequisites: *id256
   depends_on: *id257
   redirect_from: *id258
   supersedes: *id259
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB source inventories; CCB contributors retain source
-    attribution.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id260
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5407,39 +5352,38 @@ pages:
   title: EOC effect registry
   language: en
   path: reference/eoc-effects.md
-  status: active
-  doc_type: generated-api
+  status: archived
+  doc_type: archive
   audiences: *id250
   owners: *id251
   reviewers: *id252
   review_interval_days: 30
   last_human_reviewer: LYHGLYTX
-  source_paths: *id261
-  source_symbols: *id262
+  source_paths: *id253
+  source_symbols: *id254
   source_queries: *id255
-  source_fingerprint: 5dd19b0b95eb3955ddb6aa57edf810106fc211bc43bd88bd4b6cfd2e99fa4e66
-  authority: api-contract
-  verified_commit: 7eec168e0177181990aaa9ebb5e774172d004522
-  verified_at: '2026-11-07'
-  generated: true
-  generated_by: scripts/generate_json_eoc_reference.py
-  include_in_search: true
-  include_in_ai_index: true
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
+  generated: false
+  generated_by: null
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: reference.eoc-effects
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 162aad057ee8e6ebf72b9a13d1a8ff3752102f183538bf29628881226f9e9ac2
+  translation_source_fingerprint: 5b6f2b633330bc7ead94734ad35c77fdb7b756c77d2517fca86affde0b5bb1ca
   prerequisites: *id256
   depends_on: *id257
   redirect_from: *id258
   supersedes: *id259
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB source inventories; CCB contributors retain source
-    attribution.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id260
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -5451,8 +5395,8 @@ pages:
   title: 完整 JSON/EOC Mod 教程
   language: zh_CN
   path: mods/complete-json-eoc-mod.md
-  status: active
-  doc_type: tutorial
+  status: archived
+  doc_type: archive
   audiences: &id263
   - new-contributor
   - experienced-contributor
@@ -5463,48 +5407,39 @@ pages:
   - Documentation reviewers
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths:
-  - data/AGENTS.md
-  - data/mods/AGENTS.md
-  - doc/MODDING.md
-  - data/mods/TEST_DATA/modinfo.json
-  - data/mods/TEST_DATA/effect_on_condition.json
-  - Makefile
+  source_paths: &id266
+  - data/lua/LUA_FIRST_PLATFORM.md
+  - data/lua/types/ccb_platform_v1.d.lua
   - data/reference/json/ccb_json_object_types.json
-  - data/reference/json/ccb_eoc_conditions.json
-  - data/reference/json/ccb_eoc_effects.json
-  - data/mods/railroads/README.md
-  source_symbols: &id267 []
+  - src/domains/game/init.cpp
+  - src/domains/dialogue/dialogue_helpers.cpp
+  source_symbols: &id267
+  - DynamicDataLoader::initialize
+  - run_eoc_vector
   source_queries: &id268 []
-  source_fingerprint: b40ba2d158de84941b029fa19c214aef0dd1f40285cea5c18168ae14783ab192
-  authority: source-and-tests
-  verified_commit: 964d6e96b53d896d46fb130014b93b9791c909d9
-  verified_at: '2026-11-14'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: mods.complete-json-eoc-mod
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 38fb8761cb798c7e3358c1eba492907d2005f076be0902b1a1ee19ec7da509cb
+  translation_source_fingerprint: 0691d48f3c4c05e71efceea6115a8e34af36e5b6f55dea7c4c0174d4422998d2
   prerequisites: &id269
-  - json.overview
-  - eoc.overview
-  depends_on: &id270
-  - json.validation
-  - eoc.nesting
+  - architecture.overview
+  depends_on: &id270 []
   redirect_from: &id271 []
   supersedes: &id272 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; tutorial example is maintained in CCB-Docs.
-  example_validation_ids: &id273
-  - docs-json-eoc-example
-  - json-load
-  - json-mod-load
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
+  example_validation_ids: &id273 []
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: mods
   risk_level: high
   pending_source_pr: null
@@ -5516,48 +5451,38 @@ pages:
   title: Complete JSON/EOC mod tutorial
   language: en
   path: mods/complete-json-eoc-mod.md
-  status: active
-  doc_type: tutorial
+  status: archived
+  doc_type: archive
   audiences: *id263
   owners: *id264
   reviewers: *id265
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths:
-  - data/AGENTS.md
-  - data/mods/AGENTS.md
-  - doc/MODDING.md
-  - data/mods/TEST_DATA/modinfo.json
-  - data/mods/TEST_DATA/effect_on_condition.json
-  - Makefile
-  - data/reference/json/ccb_json_object_types.json
-  - data/reference/json/ccb_eoc_conditions.json
-  - data/reference/json/ccb_eoc_effects.json
-  - data/mods/railroads/README.md
+  source_paths: *id266
   source_symbols: *id267
   source_queries: *id268
-  source_fingerprint: b40ba2d158de84941b029fa19c214aef0dd1f40285cea5c18168ae14783ab192
-  authority: source-and-tests
-  verified_commit: 964d6e96b53d896d46fb130014b93b9791c909d9
-  verified_at: '2026-11-14'
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: mods.complete-json-eoc-mod
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 38fb8761cb798c7e3358c1eba492907d2005f076be0902b1a1ee19ec7da509cb
+  translation_source_fingerprint: 0691d48f3c4c05e71efceea6115a8e34af36e5b6f55dea7c4c0174d4422998d2
   prerequisites: *id269
   depends_on: *id270
   redirect_from: *id271
   supersedes: *id272
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; tutorial example is maintained in CCB-Docs.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: *id273
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: mods
   risk_level: high
   pending_source_pr: null
@@ -5665,47 +5590,48 @@ pages:
   title: Avatar 子系统
   language: zh_CN
   path: cpp/avatar.md
-  status: active
-  doc_type: reference
+  status: archived
+  doc_type: archive
   audiences: &id281
   - experienced-contributor
   - maintainer
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
-  last_human_reviewer: Pending human review
+  last_human_reviewer: LYHGLYTX
   source_paths: &id282
-  - src/avatar.h
-  - src/avatar.cpp
-  - src/savegame_json.cpp
-  - tests/new_character_test.cpp
+  - src/domains/character/character.h
+  - src/domains/character/character.cpp
+  - src/domains/character/character_components.h
+  - src/domains/character/player_session_state.h
+  - src/domains/character/player_session_ops_core.cpp
   source_symbols: &id283
-  - 'class avatar : public Character'
+  - 'class Character : public Creature, public visitable'
+  - struct PlayerSessionState
   source_queries: &id284 []
-  source_fingerprint: baff9146ea4183f1cf2e0de2ace20b9a1fbd1c5d6f5ea61d8fb9247021285d12
-  authority: source-and-tests
-  verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-  verified_at: '2026-08-02'
+  source_fingerprint: 0acc6391e13f9471fe5c8724ce35f9e1d965b3ac4a9e2f0ec5c83f7e321efed9
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: cpp.avatar
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: bb72d2a0ebdb8ba5fbd91491ebc59b2d83acd5be495cbf92ce2e24cf4e10897a
+  translation_source_fingerprint: 625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b
   prerequisites: &id285
   - cpp.character
   depends_on: &id286 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id287
-  - cpp-tests
+  attribution: CCB contributors; archived after avatar retirement at the verified commit.
+  example_validation_ids: &id287 []
   api_version: null
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: cpp.character
   risk_group: cpp-avatar
   risk_level: normal
   pending_source_pr: null
@@ -5717,38 +5643,38 @@ pages:
   title: Avatar subsystem
   language: en
   path: cpp/avatar.md
-  status: active
-  doc_type: reference
+  status: archived
+  doc_type: archive
   audiences: *id281
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
-  last_human_reviewer: Pending human review
+  last_human_reviewer: LYHGLYTX
   source_paths: *id282
   source_symbols: *id283
   source_queries: *id284
-  source_fingerprint: baff9146ea4183f1cf2e0de2ace20b9a1fbd1c5d6f5ea61d8fb9247021285d12
-  authority: source-and-tests
-  verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-  verified_at: '2026-08-02'
+  source_fingerprint: 0acc6391e13f9471fe5c8724ce35f9e1d965b3ac4a9e2f0ec5c83f7e321efed9
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
+  include_in_search: false
+  include_in_ai_index: false
   translation_group: cpp.avatar
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: bb72d2a0ebdb8ba5fbd91491ebc59b2d83acd5be495cbf92ce2e24cf4e10897a
+  translation_source_fingerprint: 625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b
   prerequisites: *id285
   depends_on: *id286
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; see source paths and Git history.
+  attribution: CCB contributors; archived after avatar retirement at the verified commit.
   example_validation_ids: *id287
   api_version: null
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: cpp.character
   risk_group: cpp-avatar
   risk_level: normal
   pending_source_pr: null
@@ -10767,11 +10693,11 @@ pages:
     section: JSON
     order: 157
 - id: eoc.upstream-math-compatibility
-  title: 饥饿与士气数学表达式兼容草稿
+  title: 饥饿与士气数学表达式兼容（已停用）
   language: zh_CN
   path: eoc/upstream-math-compatibility.md
-  status: draft
-  doc_type: reference
+  status: archived
+  doc_type: archive
   audiences:
   - new-contributor
   - experienced-contributor
@@ -10785,20 +10711,19 @@ pages:
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
   source_paths:
-  - src/math_parser_diag.cpp
-  - tests/upstream_math_compat_test.cpp
+  - data/lua/LUA_FIRST_PLATFORM.md
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/reference/json/ccb_json_object_types.json
+  - src/domains/game/init.cpp
+  - src/domains/dialogue/dialogue_helpers.cpp
   source_symbols:
-  - hunger_eval
-  - hunger_ass
-  - morale_eval
-  source_queries:
-  - hunger
-  - morale
-  - raw
-  source_fingerprint: d1d0905fe2996375bb6944779fb44205f61432c2c5ce21c989bc09ec6fa4404c
-  authority: api-contract
-  verified_commit: 0719374e424bf1907dd7e9a9be2450c90aac5cfd
-  verified_at: '2026-11-14'
+  - DynamicDataLoader::initialize
+  - run_eoc_vector
+  source_queries: []
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
   include_in_search: false
@@ -10806,19 +10731,18 @@ pages:
   translation_group: eoc.upstream-math-compatibility
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 52223f83f5ed3f55e8c755b07beeb35ca04aca687994aa33164ad868deffa475
+  translation_source_fingerprint: 56a774fed3a0752864f4ebfc9c39e46d0bcac3651395d30c09cb33d74edebf7e
   prerequisites:
-  - eoc.overview
-  depends_on:
-  - eoc.talkers
+  - architecture.overview
+  depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: []
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null
@@ -10827,11 +10751,11 @@ pages:
     section: EOC
     order: 154
 - id: eoc.upstream-math-compatibility
-  title: 'Draft: hunger and morale math compatibility'
+  title: Hunger and morale math compatibility (retired)
   language: en
   path: eoc/upstream-math-compatibility.md
-  status: draft
-  doc_type: reference
+  status: archived
+  doc_type: archive
   audiences:
   - new-contributor
   - experienced-contributor
@@ -10845,20 +10769,19 @@ pages:
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
   source_paths:
-  - src/math_parser_diag.cpp
-  - tests/upstream_math_compat_test.cpp
+  - data/lua/LUA_FIRST_PLATFORM.md
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/reference/json/ccb_json_object_types.json
+  - src/domains/game/init.cpp
+  - src/domains/dialogue/dialogue_helpers.cpp
   source_symbols:
-  - hunger_eval
-  - hunger_ass
-  - morale_eval
-  source_queries:
-  - hunger
-  - morale
-  - raw
-  source_fingerprint: d1d0905fe2996375bb6944779fb44205f61432c2c5ce21c989bc09ec6fa4404c
-  authority: api-contract
-  verified_commit: 0719374e424bf1907dd7e9a9be2450c90aac5cfd
-  verified_at: '2026-11-14'
+  - DynamicDataLoader::initialize
+  - run_eoc_vector
+  source_queries: []
+  source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+  authority: historical
+  verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+  verified_at: '2026-12-07'
   generated: false
   generated_by: null
   include_in_search: false
@@ -10866,19 +10789,18 @@ pages:
   translation_group: eoc.upstream-math-compatibility
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 52223f83f5ed3f55e8c755b07beeb35ca04aca687994aa33164ad868deffa475
+  translation_source_fingerprint: 56a774fed3a0752864f4ebfc9c39e46d0bcac3651395d30c09cb33d74edebf7e
   prerequisites:
-  - eoc.overview
-  depends_on:
-  - eoc.talkers
+  - architecture.overview
+  depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; parser registrations, inventories, and tests remain authoritative.
+  attribution: CCB contributors; archived after EOC removal at the verified commit.
   example_validation_ids: []
   api_version: contract-inventory-v1
-  deprecated: false
-  deprecation_replacement: null
+  deprecated: true
+  deprecation_replacement: api.lua.v1.overview
   risk_group: eoc
   risk_level: high
   pending_source_pr: null

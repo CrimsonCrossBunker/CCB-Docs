@@ -267,7 +267,7 @@
     "id": "contributing.documentation-policy",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/documentation-policy/",
-    "last_verified": "2026-08-02",
+    "last_verified": "2026-12-07",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
@@ -278,7 +278,7 @@
     "id": "contributing.documentation-policy",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
-    "last_verified": "2026-08-02",
+    "last_verified": "2026-12-07",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
@@ -327,28 +327,6 @@
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/activities/"
-    }
-  },
-  {
-    "id": "cpp.avatar",
-    "language": "en",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/",
-    "last_verified": "2026-08-02",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/"
-    }
-  },
-  {
-    "id": "cpp.avatar",
-    "language": "zh_CN",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
-    "last_verified": "2026-08-02",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/"
     }
   },
   {
@@ -770,94 +748,6 @@
     }
   },
   {
-    "id": "eoc.nesting",
-    "language": "en",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/",
-    "last_verified": "2026-08-12",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/"
-    }
-  },
-  {
-    "id": "eoc.nesting",
-    "language": "zh_CN",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-    "last_verified": "2026-08-12",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/"
-    }
-  },
-  {
-    "id": "eoc.overview",
-    "language": "en",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/",
-    "last_verified": "2026-08-12",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/"
-    }
-  },
-  {
-    "id": "eoc.overview",
-    "language": "zh_CN",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-    "last_verified": "2026-08-12",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/"
-    }
-  },
-  {
-    "id": "eoc.talkers",
-    "language": "en",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/",
-    "last_verified": "2026-11-15",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/"
-    }
-  },
-  {
-    "id": "eoc.talkers",
-    "language": "zh_CN",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-    "last_verified": "2026-11-15",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/"
-    }
-  },
-  {
-    "id": "eoc.variables-context",
-    "language": "en",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/",
-    "last_verified": "2026-10-04",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/"
-    }
-  },
-  {
-    "id": "eoc.variables-context",
-    "language": "zh_CN",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
-    "last_verified": "2026-10-04",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/"
-    }
-  },
-  {
     "id": "getting-started.common-tasks",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/common-tasks/",
@@ -1075,28 +965,6 @@
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/"
-    }
-  },
-  {
-    "id": "mods.complete-json-eoc-mod",
-    "language": "en",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/",
-    "last_verified": "2026-11-14",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/"
-    }
-  },
-  {
-    "id": "mods.complete-json-eoc-mod",
-    "language": "zh_CN",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
-    "last_verified": "2026-11-14",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/"
     }
   },
   {
@@ -1364,54 +1232,10 @@
     }
   },
   {
-    "id": "reference.eoc-conditions",
-    "language": "en",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/",
-    "last_verified": "2026-11-07",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/"
-    }
-  },
-  {
-    "id": "reference.eoc-conditions",
-    "language": "zh_CN",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-    "last_verified": "2026-11-07",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/"
-    }
-  },
-  {
-    "id": "reference.eoc-effects",
-    "language": "en",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/",
-    "last_verified": "2026-11-07",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/"
-    }
-  },
-  {
-    "id": "reference.eoc-effects",
-    "language": "zh_CN",
-    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
-    "last_verified": "2026-11-07",
-    "status": "active",
-    "alternate": {
-      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
-      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/"
-    }
-  },
-  {
     "id": "reference.json-object-types",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/json-object-types/",
-    "last_verified": "2026-11-07",
+    "last_verified": "2026-12-07",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
@@ -1422,7 +1246,7 @@
     "id": "reference.json-object-types",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
-    "last_verified": "2026-11-07",
+    "last_verified": "2026-12-07",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",

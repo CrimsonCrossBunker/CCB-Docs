@@ -18,7 +18,7 @@ review questions.
    updated in the same PR.
 4. Run `uv run python scripts/generate_catalog.py`. Do not hand-edit generated
    front matter, indexes, allowlists, redirects, or sitemap metadata.
-   For JSON/EOC reference changes, first run
+   For JSON object-type reference changes, first run
    `scripts/generate_json_eoc_reference.py` against the catalog's exact CCB
    `verified_commit`; do not edit the generated registry bodies.
    For legacy migration or archive changes, run

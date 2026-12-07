@@ -5034,17 +5034,17 @@
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "93b17cddf4342473acfcd97b3f379812e6fb70fc5f3ecda9a92f7ee6290dd68c",
+      "source_fingerprint": "e56630bbc1ad946866b6b59d51215489a53688881831d3b732d530f5ebff7979",
       "authority": "governance",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ee1276aca890ccb3f8a63b9de838456c4891374680e5cf75988966a1a860b78e",
+      "translation_source_fingerprint": "684bf612a1677620bc3ac82d406f92498db294e19eed91c1276ae97acd43885d",
       "prerequisites": [
         "home"
       ],
@@ -5094,17 +5094,17 @@
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "93b17cddf4342473acfcd97b3f379812e6fb70fc5f3ecda9a92f7ee6290dd68c",
+      "source_fingerprint": "e56630bbc1ad946866b6b59d51215489a53688881831d3b732d530f5ebff7979",
       "authority": "governance",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ee1276aca890ccb3f8a63b9de838456c4891374680e5cf75988966a1a860b78e",
+      "translation_source_fingerprint": "684bf612a1677620bc3ac82d406f92498db294e19eed91c1276ae97acd43885d",
       "prerequisites": [
         "home"
       ],
@@ -5370,8 +5370,8 @@
       "id": "cpp.avatar",
       "title": "Avatar subsystem",
       "language": "en",
-      "status": "active",
-      "doc_type": "reference",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "experienced-contributor",
         "maintainer"
@@ -5383,28 +5383,30 @@
         "Documentation reviewers"
       ],
       "review_interval_days": 120,
-      "last_human_reviewer": "Pending human review",
+      "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "src/avatar.h",
-        "src/avatar.cpp",
-        "src/savegame_json.cpp",
-        "tests/new_character_test.cpp"
+        "src/domains/character/character.h",
+        "src/domains/character/character.cpp",
+        "src/domains/character/character_components.h",
+        "src/domains/character/player_session_state.h",
+        "src/domains/character/player_session_ops_core.cpp"
       ],
       "source_symbols": [
-        "class avatar : public Character"
+        "class Character : public Creature, public visitable",
+        "struct PlayerSessionState"
       ],
       "source_queries": [],
-      "source_fingerprint": "baff9146ea4183f1cf2e0de2ace20b9a1fbd1c5d6f5ea61d8fb9247021285d12",
-      "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "source_fingerprint": "0acc6391e13f9471fe5c8724ce35f9e1d965b3ac4a9e2f0ec5c83f7e321efed9",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "bb72d2a0ebdb8ba5fbd91491ebc59b2d83acd5be495cbf92ce2e24cf4e10897a",
+      "translation_source_fingerprint": "625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b",
       "prerequisites": [
         "cpp.character"
       ],
@@ -5412,13 +5414,11 @@
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; see source paths and Git history.",
-      "example_validation_ids": [
-        "cpp-tests"
-      ],
+      "attribution": "CCB contributors; archived after avatar retirement at the verified commit.",
+      "example_validation_ids": [],
       "api_version": null,
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "cpp.character",
       "risk_group": "cpp-avatar",
       "risk_level": "normal",
       "pending_source_pr": null,
@@ -5430,8 +5430,8 @@
       "id": "cpp.avatar",
       "title": "Avatar 子系统",
       "language": "zh_CN",
-      "status": "active",
-      "doc_type": "reference",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "experienced-contributor",
         "maintainer"
@@ -5443,28 +5443,30 @@
         "Documentation reviewers"
       ],
       "review_interval_days": 120,
-      "last_human_reviewer": "Pending human review",
+      "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "src/avatar.h",
-        "src/avatar.cpp",
-        "src/savegame_json.cpp",
-        "tests/new_character_test.cpp"
+        "src/domains/character/character.h",
+        "src/domains/character/character.cpp",
+        "src/domains/character/character_components.h",
+        "src/domains/character/player_session_state.h",
+        "src/domains/character/player_session_ops_core.cpp"
       ],
       "source_symbols": [
-        "class avatar : public Character"
+        "class Character : public Creature, public visitable",
+        "struct PlayerSessionState"
       ],
       "source_queries": [],
-      "source_fingerprint": "baff9146ea4183f1cf2e0de2ace20b9a1fbd1c5d6f5ea61d8fb9247021285d12",
-      "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "source_fingerprint": "0acc6391e13f9471fe5c8724ce35f9e1d965b3ac4a9e2f0ec5c83f7e321efed9",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "bb72d2a0ebdb8ba5fbd91491ebc59b2d83acd5be495cbf92ce2e24cf4e10897a",
+      "translation_source_fingerprint": "625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b",
       "prerequisites": [
         "cpp.character"
       ],
@@ -5472,13 +5474,11 @@
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; see source paths and Git history.",
-      "example_validation_ids": [
-        "cpp-tests"
-      ],
+      "attribution": "CCB contributors; archived after avatar retirement at the verified commit.",
+      "example_validation_ids": [],
       "api_version": null,
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "cpp.character",
       "risk_group": "cpp-avatar",
       "risk_level": "normal",
       "pending_source_pr": null,
@@ -8548,8 +8548,8 @@
       "id": "eoc.nesting",
       "title": "Nesting EOC conditions and effects",
       "language": "en",
-      "status": "active",
-      "doc_type": "how-to",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -8566,45 +8566,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "tools/json_api/test_generate_contracts.py",
-        "src/condition.cpp",
-        "src/npctalk.cpp",
-        "src/effect_on_condition.cpp",
-        "src/effect_on_condition.h",
-        "tests/eoc_test.cpp",
-        "doc/JSON/EFFECT_ON_CONDITION.md"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "222d5b2537b8fd48737895df0611cf77ec69bbfa156f29ea63fe1d7b17b21e5e",
-      "authority": "api-contract",
-      "verified_commit": "c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd",
-      "verified_at": "2026-08-12",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4e8fdd81409a1c292a8d63686520b06e3357687cfa09c99965a731e0090d96d3",
+      "translation_source_fingerprint": "aae2dbe26ecffc8d9b02721fb5dff8063160a0d45ddf00d20846e7d20580fe7d",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "eoc.variables-context"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -8616,8 +8611,8 @@
       "id": "eoc.nesting",
       "title": "EOC 条件与效果嵌套",
       "language": "zh_CN",
-      "status": "active",
-      "doc_type": "how-to",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -8634,45 +8629,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "tools/json_api/test_generate_contracts.py",
-        "src/condition.cpp",
-        "src/npctalk.cpp",
-        "src/effect_on_condition.cpp",
-        "src/effect_on_condition.h",
-        "tests/eoc_test.cpp",
-        "doc/JSON/EFFECT_ON_CONDITION.md"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "222d5b2537b8fd48737895df0611cf77ec69bbfa156f29ea63fe1d7b17b21e5e",
-      "authority": "api-contract",
-      "verified_commit": "c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd",
-      "verified_at": "2026-08-12",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4e8fdd81409a1c292a8d63686520b06e3357687cfa09c99965a731e0090d96d3",
+      "translation_source_fingerprint": "aae2dbe26ecffc8d9b02721fb5dff8063160a0d45ddf00d20846e7d20580fe7d",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "eoc.variables-context"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -8684,8 +8674,8 @@
       "id": "eoc.overview",
       "title": "EOC contracts and lifecycle",
       "language": "en",
-      "status": "active",
-      "doc_type": "explanation",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -8702,46 +8692,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "tools/json_api/test_generate_contracts.py",
-        "src/condition.cpp",
-        "src/npctalk.cpp",
-        "src/effect_on_condition.cpp",
-        "src/effect_on_condition.h",
-        "tests/eoc_test.cpp",
-        "doc/JSON/EFFECT_ON_CONDITION.md"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "222d5b2537b8fd48737895df0611cf77ec69bbfa156f29ea63fe1d7b17b21e5e",
-      "authority": "api-contract",
-      "verified_commit": "c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd",
-      "verified_at": "2026-08-12",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6ade8b771f3f8e8fda9e53cded6b0c1893f6023f1cd6a65c7be38ffa2b8f1146",
+      "translation_source_fingerprint": "6a59bdfc0d0d14057bcf059f033e41d5299872b06a42cdca2e9b82d23e02dd25",
       "prerequisites": [
-        "json.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "reference.eoc-conditions",
-        "reference.eoc-effects"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -8753,8 +8737,8 @@
       "id": "eoc.overview",
       "title": "EOC 契约与生命周期",
       "language": "zh_CN",
-      "status": "active",
-      "doc_type": "explanation",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -8771,46 +8755,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "tools/json_api/test_generate_contracts.py",
-        "src/condition.cpp",
-        "src/npctalk.cpp",
-        "src/effect_on_condition.cpp",
-        "src/effect_on_condition.h",
-        "tests/eoc_test.cpp",
-        "doc/JSON/EFFECT_ON_CONDITION.md"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "222d5b2537b8fd48737895df0611cf77ec69bbfa156f29ea63fe1d7b17b21e5e",
-      "authority": "api-contract",
-      "verified_commit": "c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd",
-      "verified_at": "2026-08-12",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6ade8b771f3f8e8fda9e53cded6b0c1893f6023f1cd6a65c7be38ffa2b8f1146",
+      "translation_source_fingerprint": "6a59bdfc0d0d14057bcf059f033e41d5299872b06a42cdca2e9b82d23e02dd25",
       "prerequisites": [
-        "json.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "reference.eoc-conditions",
-        "reference.eoc-effects"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -8822,8 +8800,8 @@
       "id": "eoc.talkers",
       "title": "EOC talkers and alpha/beta routing",
       "language": "en",
-      "status": "active",
-      "doc_type": "explanation",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -8840,48 +8818,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "tools/json_api/test_generate_contracts.py",
-        "src/condition.cpp",
-        "src/npctalk.cpp",
-        "src/effect_on_condition.cpp",
-        "src/effect_on_condition.h",
-        "tests/eoc_test.cpp",
-        "doc/JSON/EFFECT_ON_CONDITION.md",
-        "src/mp_inventory_activity.cpp",
-        "src/talker_npc.cpp"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "d0539e8eb52a31e60bb299231ec543804be52734a5fe544a2d5117ca01d8a007",
-      "authority": "api-contract",
-      "verified_commit": "6093d0b60e8920c9f2c221203d662ea4e08c479d",
-      "verified_at": "2026-11-15",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f7a74b72ef767cf763d9777b6516e109a4cfab577e0ee6584765c65c06766472",
+      "translation_source_fingerprint": "7df741a896b9e6f15dce0c80af329ce62cbba8b914bc014a4116bdc5913ad2d5",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "reference.eoc-conditions",
-        "reference.eoc-effects"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -8893,8 +8863,8 @@
       "id": "eoc.talkers",
       "title": "EOC Talker 与 alpha/beta 路由",
       "language": "zh_CN",
-      "status": "active",
-      "doc_type": "explanation",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -8911,48 +8881,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "tools/json_api/test_generate_contracts.py",
-        "src/condition.cpp",
-        "src/npctalk.cpp",
-        "src/effect_on_condition.cpp",
-        "src/effect_on_condition.h",
-        "tests/eoc_test.cpp",
-        "doc/JSON/EFFECT_ON_CONDITION.md",
-        "src/mp_inventory_activity.cpp",
-        "src/talker_npc.cpp"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "d0539e8eb52a31e60bb299231ec543804be52734a5fe544a2d5117ca01d8a007",
-      "authority": "api-contract",
-      "verified_commit": "6093d0b60e8920c9f2c221203d662ea4e08c479d",
-      "verified_at": "2026-11-15",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f7a74b72ef767cf763d9777b6516e109a4cfab577e0ee6584765c65c06766472",
+      "translation_source_fingerprint": "7df741a896b9e6f15dce0c80af329ce62cbba8b914bc014a4116bdc5913ad2d5",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "reference.eoc-conditions",
-        "reference.eoc-effects"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -8962,10 +8924,10 @@
     },
     {
       "id": "eoc.upstream-math-compatibility",
-      "title": "Draft: hunger and morale math compatibility",
+      "title": "Hunger and morale math compatibility (retired)",
       "language": "en",
-      "status": "draft",
-      "doc_type": "reference",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -8982,44 +8944,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "src/math_parser_diag.cpp",
-        "tests/upstream_math_compat_test.cpp"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
       "source_symbols": [
-        "hunger_eval",
-        "hunger_ass",
-        "morale_eval"
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
       ],
-      "source_queries": [
-        "hunger",
-        "morale",
-        "raw"
-      ],
-      "source_fingerprint": "d1d0905fe2996375bb6944779fb44205f61432c2c5ce21c989bc09ec6fa4404c",
-      "authority": "api-contract",
-      "verified_commit": "0719374e424bf1907dd7e9a9be2450c90aac5cfd",
-      "verified_at": "2026-11-14",
+      "source_queries": [],
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
       "include_in_search": false,
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "52223f83f5ed3f55e8c755b07beeb35ca04aca687994aa33164ad868deffa475",
+      "translation_source_fingerprint": "56a774fed3a0752864f4ebfc9c39e46d0bcac3651395d30c09cb33d74edebf7e",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "eoc.talkers"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -9029,10 +8987,10 @@
     },
     {
       "id": "eoc.upstream-math-compatibility",
-      "title": "饥饿与士气数学表达式兼容草稿",
+      "title": "饥饿与士气数学表达式兼容（已停用）",
       "language": "zh_CN",
-      "status": "draft",
-      "doc_type": "reference",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -9049,44 +9007,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "src/math_parser_diag.cpp",
-        "tests/upstream_math_compat_test.cpp"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
       "source_symbols": [
-        "hunger_eval",
-        "hunger_ass",
-        "morale_eval"
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
       ],
-      "source_queries": [
-        "hunger",
-        "morale",
-        "raw"
-      ],
-      "source_fingerprint": "d1d0905fe2996375bb6944779fb44205f61432c2c5ce21c989bc09ec6fa4404c",
-      "authority": "api-contract",
-      "verified_commit": "0719374e424bf1907dd7e9a9be2450c90aac5cfd",
-      "verified_at": "2026-11-14",
+      "source_queries": [],
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
       "include_in_search": false,
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "52223f83f5ed3f55e8c755b07beeb35ca04aca687994aa33164ad868deffa475",
+      "translation_source_fingerprint": "56a774fed3a0752864f4ebfc9c39e46d0bcac3651395d30c09cb33d74edebf7e",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "eoc.talkers"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -9098,8 +9052,8 @@
       "id": "eoc.variables-context",
       "title": "EOC variables and context",
       "language": "en",
-      "status": "active",
-      "doc_type": "reference",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -9116,45 +9070,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "tools/json_api/test_generate_contracts.py",
-        "src/condition.cpp",
-        "src/npctalk.cpp",
-        "src/effect_on_condition.cpp",
-        "src/effect_on_condition.h",
-        "tests/eoc_test.cpp",
-        "doc/JSON/EFFECT_ON_CONDITION.md"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "81648d78c697a464607987d0aa2cd8c8d85f06dfa6e9a97117cdae8581ca2b90",
-      "authority": "api-contract",
-      "verified_commit": "62e69a762a00ec6197ba6a829972de8dd344e9f2",
-      "verified_at": "2026-10-04",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "068478c7ef2b5a026e7667c2af44ab7f946ac30a7b5fca22c0fab1347fadbade",
+      "translation_source_fingerprint": "3c500295d585e0b84e0b4c1652b2b70ec0bfc5189e283015b5faa518fdb0f856",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "eoc.talkers"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -9166,8 +9115,8 @@
       "id": "eoc.variables-context",
       "title": "EOC 变量与上下文",
       "language": "zh_CN",
-      "status": "active",
-      "doc_type": "reference",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -9184,45 +9133,40 @@
       "review_interval_days": 60,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "tools/json_api/test_generate_contracts.py",
-        "src/condition.cpp",
-        "src/npctalk.cpp",
-        "src/effect_on_condition.cpp",
-        "src/effect_on_condition.h",
-        "tests/eoc_test.cpp",
-        "doc/JSON/EFFECT_ON_CONDITION.md"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "81648d78c697a464607987d0aa2cd8c8d85f06dfa6e9a97117cdae8581ca2b90",
-      "authority": "api-contract",
-      "verified_commit": "62e69a762a00ec6197ba6a829972de8dd344e9f2",
-      "verified_at": "2026-10-04",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "068478c7ef2b5a026e7667c2af44ab7f946ac30a7b5fca22c0fab1347fadbade",
+      "translation_source_fingerprint": "3c500295d585e0b84e0b4c1652b2b70ec0bfc5189e283015b5faa518fdb0f856",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "eoc.talkers"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; parser registrations, inventories, and tests remain authoritative.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -10309,8 +10253,7 @@
         "json.overview"
       ],
       "depends_on": [
-        "reference.json-object-types",
-        "eoc.overview"
+        "reference.json-object-types"
       ],
       "redirect_from": [],
       "supersedes": [],
@@ -10385,8 +10328,7 @@
         "json.overview"
       ],
       "depends_on": [
-        "reference.json-object-types",
-        "eoc.overview"
+        "reference.json-object-types"
       ],
       "redirect_from": [],
       "supersedes": [],
@@ -10654,8 +10596,8 @@
       "id": "mods.complete-json-eoc-mod",
       "title": "Complete JSON/EOC mod tutorial",
       "language": "en",
-      "status": "active",
-      "doc_type": "tutorial",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -10670,50 +10612,40 @@
       "review_interval_days": 90,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/AGENTS.md",
-        "data/mods/AGENTS.md",
-        "doc/MODDING.md",
-        "data/mods/TEST_DATA/modinfo.json",
-        "data/mods/TEST_DATA/effect_on_condition.json",
-        "Makefile",
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
         "data/reference/json/ccb_json_object_types.json",
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "data/mods/railroads/README.md"
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "b40ba2d158de84941b029fa19c214aef0dd1f40285cea5c18168ae14783ab192",
-      "authority": "source-and-tests",
-      "verified_commit": "964d6e96b53d896d46fb130014b93b9791c909d9",
-      "verified_at": "2026-11-14",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "38fb8761cb798c7e3358c1eba492907d2005f076be0902b1a1ee19ec7da509cb",
+      "translation_source_fingerprint": "0691d48f3c4c05e71efceea6115a8e34af36e5b6f55dea7c4c0174d4422998d2",
       "prerequisites": [
-        "json.overview",
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "json.validation",
-        "eoc.nesting"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; tutorial example is maintained in CCB-Docs.",
-      "example_validation_ids": [
-        "docs-json-eoc-example",
-        "json-load",
-        "json-mod-load"
-      ],
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
+      "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "mods",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -10725,8 +10657,8 @@
       "id": "mods.complete-json-eoc-mod",
       "title": "完整 JSON/EOC Mod 教程",
       "language": "zh_CN",
-      "status": "active",
-      "doc_type": "tutorial",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "new-contributor",
         "experienced-contributor",
@@ -10741,50 +10673,40 @@
       "review_interval_days": 90,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/AGENTS.md",
-        "data/mods/AGENTS.md",
-        "doc/MODDING.md",
-        "data/mods/TEST_DATA/modinfo.json",
-        "data/mods/TEST_DATA/effect_on_condition.json",
-        "Makefile",
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
         "data/reference/json/ccb_json_object_types.json",
-        "data/reference/json/ccb_eoc_conditions.json",
-        "data/reference/json/ccb_eoc_effects.json",
-        "data/mods/railroads/README.md"
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
-      "source_symbols": [],
+      "source_symbols": [
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
+      ],
       "source_queries": [],
-      "source_fingerprint": "b40ba2d158de84941b029fa19c214aef0dd1f40285cea5c18168ae14783ab192",
-      "authority": "source-and-tests",
-      "verified_commit": "964d6e96b53d896d46fb130014b93b9791c909d9",
-      "verified_at": "2026-11-14",
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": false,
       "generated_by": null,
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "38fb8761cb798c7e3358c1eba492907d2005f076be0902b1a1ee19ec7da509cb",
+      "translation_source_fingerprint": "0691d48f3c4c05e71efceea6115a8e34af36e5b6f55dea7c4c0174d4422998d2",
       "prerequisites": [
-        "json.overview",
-        "eoc.overview"
+        "architecture.overview"
       ],
-      "depends_on": [
-        "json.validation",
-        "eoc.nesting"
-      ],
+      "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "CCB contributors; tutorial example is maintained in CCB-Docs.",
-      "example_validation_ids": [
-        "docs-json-eoc-example",
-        "json-load",
-        "json-mod-load"
-      ],
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
+      "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "mods",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -12562,8 +12484,8 @@
       "id": "reference.eoc-conditions",
       "title": "EOC condition registry",
       "language": "en",
-      "status": "active",
-      "doc_type": "generated-api",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "experienced-contributor",
         "maintainer",
@@ -12579,38 +12501,40 @@
       "review_interval_days": 30,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "src/condition.cpp"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
       "source_symbols": [
-        "conditional_t::conditional_t"
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
       ],
       "source_queries": [],
-      "source_fingerprint": "db430b0ac378553f51bf432ddca0147bf658e8fe8c566848358eb055a1005393",
-      "authority": "api-contract",
-      "verified_commit": "7eec168e0177181990aaa9ebb5e774172d004522",
-      "verified_at": "2026-11-07",
-      "generated": true,
-      "generated_by": "scripts/generate_json_eoc_reference.py",
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "de637b42a9051280a69bc823cf81409668fbc7ad6969736b98246416940c468d",
+      "translation_source_fingerprint": "91cdf225dd13dc990a4e9b37040033111eb2f839147fa19e1623b8b3493bf623",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
       "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "Generated from CCB source inventories; CCB contributors retain source attribution.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -12622,8 +12546,8 @@
       "id": "reference.eoc-conditions",
       "title": "EOC 条件注册表",
       "language": "zh_CN",
-      "status": "active",
-      "doc_type": "generated-api",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "experienced-contributor",
         "maintainer",
@@ -12639,38 +12563,40 @@
       "review_interval_days": 30,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_conditions.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "src/condition.cpp"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
       "source_symbols": [
-        "conditional_t::conditional_t"
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
       ],
       "source_queries": [],
-      "source_fingerprint": "db430b0ac378553f51bf432ddca0147bf658e8fe8c566848358eb055a1005393",
-      "authority": "api-contract",
-      "verified_commit": "7eec168e0177181990aaa9ebb5e774172d004522",
-      "verified_at": "2026-11-07",
-      "generated": true,
-      "generated_by": "scripts/generate_json_eoc_reference.py",
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "de637b42a9051280a69bc823cf81409668fbc7ad6969736b98246416940c468d",
+      "translation_source_fingerprint": "91cdf225dd13dc990a4e9b37040033111eb2f839147fa19e1623b8b3493bf623",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
       "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "Generated from CCB source inventories; CCB contributors retain source attribution.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -12682,8 +12608,8 @@
       "id": "reference.eoc-effects",
       "title": "EOC effect registry",
       "language": "en",
-      "status": "active",
-      "doc_type": "generated-api",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "experienced-contributor",
         "maintainer",
@@ -12699,39 +12625,40 @@
       "review_interval_days": 30,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "src/npctalk.cpp"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
       "source_symbols": [
-        "talk_effect_t::parse_sub_effect",
-        "talk_effect_t::parse_string_effect"
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
       ],
       "source_queries": [],
-      "source_fingerprint": "5dd19b0b95eb3955ddb6aa57edf810106fc211bc43bd88bd4b6cfd2e99fa4e66",
-      "authority": "api-contract",
-      "verified_commit": "7eec168e0177181990aaa9ebb5e774172d004522",
-      "verified_at": "2026-11-07",
-      "generated": true,
-      "generated_by": "scripts/generate_json_eoc_reference.py",
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "162aad057ee8e6ebf72b9a13d1a8ff3752102f183538bf29628881226f9e9ac2",
+      "translation_source_fingerprint": "5b6f2b633330bc7ead94734ad35c77fdb7b756c77d2517fca86affde0b5bb1ca",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
       "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "Generated from CCB source inventories; CCB contributors retain source attribution.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -12743,8 +12670,8 @@
       "id": "reference.eoc-effects",
       "title": "EOC 效果注册表",
       "language": "zh_CN",
-      "status": "active",
-      "doc_type": "generated-api",
+      "status": "archived",
+      "doc_type": "archive",
       "audiences": [
         "experienced-contributor",
         "maintainer",
@@ -12760,39 +12687,40 @@
       "review_interval_days": 30,
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
-        "data/reference/json/ccb_eoc_effects.json",
-        "tools/json_api/contract-inventory.schema.json",
-        "tools/json_api/generate_contracts.py",
-        "src/npctalk.cpp"
+        "data/lua/LUA_FIRST_PLATFORM.md",
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/reference/json/ccb_json_object_types.json",
+        "src/domains/game/init.cpp",
+        "src/domains/dialogue/dialogue_helpers.cpp"
       ],
       "source_symbols": [
-        "talk_effect_t::parse_sub_effect",
-        "talk_effect_t::parse_string_effect"
+        "DynamicDataLoader::initialize",
+        "run_eoc_vector"
       ],
       "source_queries": [],
-      "source_fingerprint": "5dd19b0b95eb3955ddb6aa57edf810106fc211bc43bd88bd4b6cfd2e99fa4e66",
-      "authority": "api-contract",
-      "verified_commit": "7eec168e0177181990aaa9ebb5e774172d004522",
-      "verified_at": "2026-11-07",
-      "generated": true,
-      "generated_by": "scripts/generate_json_eoc_reference.py",
-      "include_in_search": true,
-      "include_in_ai_index": true,
+      "source_fingerprint": "f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb",
+      "authority": "historical",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": false,
+      "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "162aad057ee8e6ebf72b9a13d1a8ff3752102f183538bf29628881226f9e9ac2",
+      "translation_source_fingerprint": "5b6f2b633330bc7ead94734ad35c77fdb7b756c77d2517fca86affde0b5bb1ca",
       "prerequisites": [
-        "eoc.overview"
+        "architecture.overview"
       ],
       "depends_on": [],
       "redirect_from": [],
       "supersedes": [],
       "license": "CC-BY-SA-3.0",
-      "attribution": "Generated from CCB source inventories; CCB contributors retain source attribution.",
+      "attribution": "CCB contributors; archived after EOC removal at the verified commit.",
       "example_validation_ids": [],
       "api_version": "contract-inventory-v1",
-      "deprecated": false,
-      "deprecation_replacement": null,
+      "deprecated": true,
+      "deprecation_replacement": "api.lua.v1.overview",
       "risk_group": "eoc",
       "risk_level": "high",
       "pending_source_pr": null,
@@ -12824,23 +12752,23 @@
         "data/reference/json/ccb_json_object_types.json",
         "tools/json_api/contract-inventory.schema.json",
         "tools/json_api/generate_contracts.py",
-        "src/init.cpp"
+        "src/domains/game/init.cpp"
       ],
       "source_symbols": [
         "DynamicDataLoader::initialize"
       ],
       "source_queries": [],
-      "source_fingerprint": "0dd9bd16578af3de768ce9594ba8bba7e05819658738aee13ae2629169af2fd3",
+      "source_fingerprint": "361a964e0752ca844d2fc67c02a2d7766b5a2c719f194cb823b6ea24283a0120",
       "authority": "api-contract",
-      "verified_commit": "7eec168e0177181990aaa9ebb5e774172d004522",
-      "verified_at": "2026-11-07",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": true,
       "generated_by": "scripts/generate_json_eoc_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "20a220db6360049dee16decb45f79a7ae16eab0183b50559684f94560ced80c9",
+      "translation_source_fingerprint": "1aeec3c359fb1e9d3194cef0a0fcd1dec733c73684697352989ac6cc69c0421c",
       "prerequisites": [
         "json.overview"
       ],
@@ -12884,23 +12812,23 @@
         "data/reference/json/ccb_json_object_types.json",
         "tools/json_api/contract-inventory.schema.json",
         "tools/json_api/generate_contracts.py",
-        "src/init.cpp"
+        "src/domains/game/init.cpp"
       ],
       "source_symbols": [
         "DynamicDataLoader::initialize"
       ],
       "source_queries": [],
-      "source_fingerprint": "0dd9bd16578af3de768ce9594ba8bba7e05819658738aee13ae2629169af2fd3",
+      "source_fingerprint": "361a964e0752ca844d2fc67c02a2d7766b5a2c719f194cb823b6ea24283a0120",
       "authority": "api-contract",
-      "verified_commit": "7eec168e0177181990aaa9ebb5e774172d004522",
-      "verified_at": "2026-11-07",
+      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
+      "verified_at": "2026-12-07",
       "generated": true,
       "generated_by": "scripts/generate_json_eoc_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "20a220db6360049dee16decb45f79a7ae16eab0183b50559684f94560ced80c9",
+      "translation_source_fingerprint": "1aeec3c359fb1e9d3194cef0a0fcd1dec733c73684697352989ac6cc69c0421c",
       "prerequisites": [
         "json.overview"
       ],
@@ -15191,7 +15119,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/responsible-human/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/character/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/crafting/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/creatures/",
@@ -15223,7 +15150,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/documentation-policy/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/responsible-human/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/activities/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/character/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/crafting/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/creatures/",
@@ -15242,10 +15168,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/save/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/ui/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/vehicles/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/common-tasks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/experienced-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/first-contribution/",
@@ -15255,7 +15177,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/json/validation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/releases/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/crash-reports/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/packaging/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/performance-profiling/",
@@ -15268,8 +15189,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/ui/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/windows/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/wsl/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/json-object-types/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/fonts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/shaders/",
@@ -15279,10 +15198,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/debugging/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/quickstart/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/testing/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/common-tasks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/experienced-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/first-contribution/",
@@ -15292,7 +15207,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/json/validation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/releases/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/crash-reports/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/packaging/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/performance-profiling/",
@@ -15305,8 +15219,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/ui/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/windows/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/wsl/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/resources/fonts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/resources/shaders/",
@@ -15331,7 +15243,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/responsible-human/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/character/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/crafting/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/creatures/",
@@ -15363,7 +15274,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/documentation-policy/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/responsible-human/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/activities/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/character/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/crafting/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/creatures/",
@@ -15382,10 +15292,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/save/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/ui/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/vehicles/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/common-tasks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/experienced-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/first-contribution/",
@@ -15395,7 +15301,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/json/validation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/releases/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/crash-reports/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/packaging/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/performance-profiling/",
@@ -15408,8 +15313,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/ui/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/windows/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/wsl/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/json-object-types/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/fonts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/shaders/",
@@ -15419,10 +15322,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/debugging/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/quickstart/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/testing/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/common-tasks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/experienced-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/first-contribution/",
@@ -15432,7 +15331,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/json/validation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/releases/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/crash-reports/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/packaging/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/performance-profiling/",
@@ -15445,8 +15343,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/ui/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/windows/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/wsl/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/resources/fonts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/resources/shaders/",
@@ -15471,7 +15367,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/responsible-human/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/character/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/crafting/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/creatures/",
@@ -15503,7 +15398,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/documentation-policy/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/responsible-human/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/activities/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/character/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/crafting/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/creatures/",
@@ -15522,10 +15416,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/save/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/ui/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/vehicles/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/common-tasks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/experienced-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/first-contribution/",
@@ -15535,7 +15425,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/json/validation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/releases/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/crash-reports/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/packaging/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/performance-profiling/",
@@ -15548,8 +15437,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/ui/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/windows/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/wsl/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/json-object-types/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/fonts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/shaders/",
@@ -15559,10 +15446,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/debugging/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/quickstart/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/testing/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/common-tasks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/experienced-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/first-contribution/",
@@ -15572,7 +15455,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/json/validation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/releases/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/crash-reports/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/packaging/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/performance-profiling/",
@@ -15585,8 +15467,6 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/ui/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/windows/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/wsl/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/resources/fonts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/resources/shaders/",
@@ -15629,6 +15509,7 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystems-deep-dive/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/core-dev-guide/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/crafting-reservations-sync/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/lua-bridge/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/native-binding-guide/",
@@ -15665,25 +15546,40 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/subsystems-deep-dive/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/core-dev-guide/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/crafting-reservations-sync/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/lua-bridge/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/native-binding-guide/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/sdl3-render-sync/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/upstream-native-sync/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/upstream-math-compatibility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/json/upstream-authoring-notes/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/upstream-content-sync/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/release-assets-sync/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/character/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/combat/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/items/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/map/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/vehicles/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/water/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/upstream-math-compatibility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/json/upstream-authoring-notes/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/mods/upstream-content-sync/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/operations/release-assets-sync/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/character/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/combat/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/items/",
@@ -15720,6 +15616,7 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/permissions/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/properties/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/ui/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/capabilities/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/changelog/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/cookbook/items/",
@@ -15747,7 +15644,24 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/operators/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/permissions/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/properties/",
-    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/ui/"
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/ui/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/upstream-math-compatibility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/upstream-math-compatibility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/"
   ],
   "redirects": {},
   "navigation": {
@@ -16033,13 +15947,6 @@
         "path": "cpp/character.md"
       },
       {
-        "id": "cpp.avatar",
-        "title": "Avatar 子系统",
-        "section": "C++ 子系统",
-        "order": 101,
-        "path": "cpp/avatar.md"
-      },
-      {
         "id": "cpp.items",
         "title": "Item 子系统",
         "section": "C++ 子系统",
@@ -16192,55 +16099,6 @@
         "section": "生成参考",
         "order": 133,
         "path": "reference/json-object-types.md"
-      },
-      {
-        "id": "eoc.overview",
-        "title": "EOC 契约与生命周期",
-        "section": "EOC",
-        "order": 140,
-        "path": "eoc/overview.md"
-      },
-      {
-        "id": "eoc.talkers",
-        "title": "EOC Talker 与 alpha/beta 路由",
-        "section": "EOC",
-        "order": 141,
-        "path": "eoc/talkers.md"
-      },
-      {
-        "id": "eoc.variables-context",
-        "title": "EOC 变量与上下文",
-        "section": "EOC",
-        "order": 142,
-        "path": "eoc/variables-context.md"
-      },
-      {
-        "id": "eoc.nesting",
-        "title": "EOC 条件与效果嵌套",
-        "section": "EOC",
-        "order": 143,
-        "path": "eoc/nesting.md"
-      },
-      {
-        "id": "reference.eoc-conditions",
-        "title": "EOC 条件注册表",
-        "section": "生成参考",
-        "order": 144,
-        "path": "reference/eoc-conditions.md"
-      },
-      {
-        "id": "reference.eoc-effects",
-        "title": "EOC 效果注册表",
-        "section": "生成参考",
-        "order": 145,
-        "path": "reference/eoc-effects.md"
-      },
-      {
-        "id": "mods.complete-json-eoc-mod",
-        "title": "完整 JSON/EOC Mod 教程",
-        "section": "Mod",
-        "order": 150,
-        "path": "mods/complete-json-eoc-mod.md"
       },
       {
         "id": "resources.translation",
@@ -16588,13 +16446,6 @@
         "path": "cpp/character.md"
       },
       {
-        "id": "cpp.avatar",
-        "title": "Avatar subsystem",
-        "section": "C++ subsystems",
-        "order": 101,
-        "path": "cpp/avatar.md"
-      },
-      {
         "id": "cpp.items",
         "title": "Items subsystem",
         "section": "C++ subsystems",
@@ -16747,55 +16598,6 @@
         "section": "Generated reference",
         "order": 133,
         "path": "reference/json-object-types.md"
-      },
-      {
-        "id": "eoc.overview",
-        "title": "EOC contracts and lifecycle",
-        "section": "EOC",
-        "order": 140,
-        "path": "eoc/overview.md"
-      },
-      {
-        "id": "eoc.talkers",
-        "title": "EOC talkers and alpha/beta routing",
-        "section": "EOC",
-        "order": 141,
-        "path": "eoc/talkers.md"
-      },
-      {
-        "id": "eoc.variables-context",
-        "title": "EOC variables and context",
-        "section": "EOC",
-        "order": 142,
-        "path": "eoc/variables-context.md"
-      },
-      {
-        "id": "eoc.nesting",
-        "title": "Nesting EOC conditions and effects",
-        "section": "EOC",
-        "order": 143,
-        "path": "eoc/nesting.md"
-      },
-      {
-        "id": "reference.eoc-conditions",
-        "title": "EOC condition registry",
-        "section": "Generated reference",
-        "order": 144,
-        "path": "reference/eoc-conditions.md"
-      },
-      {
-        "id": "reference.eoc-effects",
-        "title": "EOC effect registry",
-        "section": "Generated reference",
-        "order": 145,
-        "path": "reference/eoc-effects.md"
-      },
-      {
-        "id": "mods.complete-json-eoc-mod",
-        "title": "Complete JSON/EOC mod tutorial",
-        "section": "Mods",
-        "order": 150,
-        "path": "mods/complete-json-eoc-mod.md"
       },
       {
         "id": "resources.translation",
@@ -17131,7 +16933,7 @@
       "id": "contributing.documentation-policy",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/documentation-policy/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-07",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
@@ -17142,7 +16944,7 @@
       "id": "contributing.documentation-policy",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-07",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
@@ -17191,28 +16993,6 @@
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/",
         "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/activities/"
-      }
-    },
-    {
-      "id": "cpp.avatar",
-      "language": "en",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/",
-      "last_verified": "2026-08-02",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/"
-      }
-    },
-    {
-      "id": "cpp.avatar",
-      "language": "zh_CN",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
-      "last_verified": "2026-08-02",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/"
       }
     },
     {
@@ -17634,94 +17414,6 @@
       }
     },
     {
-      "id": "eoc.nesting",
-      "language": "en",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/",
-      "last_verified": "2026-08-12",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/"
-      }
-    },
-    {
-      "id": "eoc.nesting",
-      "language": "zh_CN",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-      "last_verified": "2026-08-12",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/"
-      }
-    },
-    {
-      "id": "eoc.overview",
-      "language": "en",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/",
-      "last_verified": "2026-08-12",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/"
-      }
-    },
-    {
-      "id": "eoc.overview",
-      "language": "zh_CN",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-      "last_verified": "2026-08-12",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/"
-      }
-    },
-    {
-      "id": "eoc.talkers",
-      "language": "en",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/",
-      "last_verified": "2026-11-15",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/"
-      }
-    },
-    {
-      "id": "eoc.talkers",
-      "language": "zh_CN",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-      "last_verified": "2026-11-15",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/"
-      }
-    },
-    {
-      "id": "eoc.variables-context",
-      "language": "en",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/",
-      "last_verified": "2026-10-04",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/"
-      }
-    },
-    {
-      "id": "eoc.variables-context",
-      "language": "zh_CN",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
-      "last_verified": "2026-10-04",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/"
-      }
-    },
-    {
       "id": "getting-started.common-tasks",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/common-tasks/",
@@ -17939,28 +17631,6 @@
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/",
         "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/"
-      }
-    },
-    {
-      "id": "mods.complete-json-eoc-mod",
-      "language": "en",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/",
-      "last_verified": "2026-11-14",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/"
-      }
-    },
-    {
-      "id": "mods.complete-json-eoc-mod",
-      "language": "zh_CN",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
-      "last_verified": "2026-11-14",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/"
       }
     },
     {
@@ -18228,54 +17898,10 @@
       }
     },
     {
-      "id": "reference.eoc-conditions",
-      "language": "en",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/",
-      "last_verified": "2026-11-07",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/"
-      }
-    },
-    {
-      "id": "reference.eoc-conditions",
-      "language": "zh_CN",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-      "last_verified": "2026-11-07",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/"
-      }
-    },
-    {
-      "id": "reference.eoc-effects",
-      "language": "en",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/",
-      "last_verified": "2026-11-07",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/"
-      }
-    },
-    {
-      "id": "reference.eoc-effects",
-      "language": "zh_CN",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
-      "last_verified": "2026-11-07",
-      "status": "active",
-      "alternate": {
-        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
-        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/"
-      }
-    },
-    {
       "id": "reference.json-object-types",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/json-object-types/",
-      "last_verified": "2026-11-07",
+      "last_verified": "2026-12-07",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
@@ -18286,7 +17912,7 @@
       "id": "reference.json-object-types",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
-      "last_verified": "2026-11-07",
+      "last_verified": "2026-12-07",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
