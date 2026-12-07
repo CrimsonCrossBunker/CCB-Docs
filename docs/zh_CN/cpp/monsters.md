@@ -15,26 +15,26 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/monster.h
-- src/monster.cpp
-- src/monstergenerator.cpp
+- src/domains/creatures/monster.h
+- src/domains/creatures/monster.cpp
+- src/domains/creatures/monstergenerator.cpp
 - tests/monster_test.cpp
 source_symbols:
 - 'class monster : public Creature'
 source_queries: []
-source_fingerprint: d32869f17e7e85b671a83a09a3b196638df5130c32eba07b8ced8fccce8118b1
+source_fingerprint: b0ac0947c851f8f1d2216609ab6ea5c8b7e1450f66c780781bd0ba9cd0f3d644
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2b25c242a79a9761e70ba5092154a44fbbb3694bf164138f53376c512c37ca5b
+translation_source_fingerprint: 21f566a0d50353d89e73314c3de9344b7677d4c7301a2182779473bbf1ade994
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -57,78 +57,69 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/monsters/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/monsters/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/monster.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/monster.h
-- path: src/monster.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/monster.cpp
-- path: src/monstergenerator.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/monstergenerator.cpp
+- path: src/domains/creatures/monster.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.h
+- path: src/domains/creatures/monster.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.cpp
+- path: src/domains/creatures/monstergenerator.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monstergenerator.cpp
 - path: tests/monster_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/monster_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.monsters%29%3A+&body=Document+ID%3A+cpp.monsters%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/monster_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.monsters%29%3A+&body=Document+ID%3A+cpp.monsters%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Monster
+# Monster 子系统
 
 ## 职责
 
-`monster` 是非 Character 的具体 creature，把 `mtype` 定义与运行时生命、移动计划、
-faction/态度、特殊攻击、物品状态、目的地和死亡行为组合起来。
+`monster`（`src/domains/creatures/monster.h`）继承自 `Creature`，将只读 `mtype` 原型与运行时生命值、移动规划、仇恨/士气、特殊攻击、携带物、目的地与死亡掉落组合为一个完整行动者实体。
 
 ## 入口点
 
-从 `src/monster.h`、`src/monster.cpp` 开始。静态 monster 定义和攻击进入
-`monstergenerator`，AI helper 与特殊攻击位于各自文件，活跃实例由
-`creature_tracker` 索引。
+- 核心声明与实现：`src/domains/creatures/monster.h`、`src/domains/creatures/monster.cpp`、`src/domains/creatures/mon_combat.cpp`、`mon_effects.cpp`、`mon_turns_death.cpp`、`monmove.cpp`、`mondeath.cpp`、`mondefense.cpp`
+- 生成器与群落：`src/domains/creatures/monstergenerator.h`、`src/domains/creatures/monstergenerator.cpp`、`src/domains/creatures/mongroup.h`、`src/domains/creatures/mongroup.cpp`
+- 索引与持久化：`src/domains/creatures/creature_tracker.cpp`、`src/domains/savegame/savegame_creature_monster.cpp`
 
 ## 数据所有权
 
-实例拥有可变 monster 状态并引用不可变 `mtype` 数据。tracker 只索引它，map 拥有
-地形；overmap group 可能拥有延迟 population 记录，而不是当前加载实例。
+实例拥有可变怪物状态并引用不可变 `mtype`（由 `MonsterGenerator` / `ContentDatabase::monsters` 持有）。`creature_tracker` 仅索引活跃实例；`overmap` / `overmapbuffer` 持有未加载延迟种群（`mongroup`）而非活跃对象。
 
 ## 依赖
 
-monster 依赖 `Creature`、monster type 注册表、faction、path、map field、effect、
-特殊攻击 actor、item、overmap population 与存档 JSON。
+依赖 `Creature`、`MonsterGenerator`、派系、寻路、`map` / `field`、特殊攻击、`item`、`overmap` 种群、`WorldRuntime&` 与存档编解码，不含 L3 前端 UI。
 
 ## 生命周期
 
-monster 被生成或读取，放入 tracker，每回合规划和行动，可能在 reality bubble 与
-overmap 表示之间移动，最后死亡或卸载回世界所有状态。
+由 `WorldRuntime` 从原型或延迟群落生成，登记至 `creature_tracker`；每回合在 `actor_turns` 阶段规划路径与特殊攻击；跨区卸载回存 `overmap` 或死亡触发 `mondeath`（同时使相关 Lua `game_handle` 失效）。
 
 ## 不变量
 
-`mtype_id` 可解析；计划使用正确坐标系；tracker 位置同步；特殊攻击已注册；加载/
-卸载不能复制实例或其 inventory。
+- `mtype_id` 必须有效；移动与寻路使用显式坐标系（禁止隐式 `get_map()`）。
+- `creature_tracker` 索引与真实坐标同步；加载/卸载不得复制怪物或其携带物。
+- Lua 特殊攻击或 AI 策略回调通过 `IScriptHookRegistry` / `IDomainScriptPort` 反转进入，不阻塞模拟线程。
 
 ## 扩展点
 
-优先使用 monster JSON 和已注册 attack actor。原生 AI 放在聚焦 helper 中并添加确定
-性测试；仅当数据无法表达时才新增虚函数或硬编码类型判断。
+优先通过 **Lua Platform v1**（`ccb.content.Monster`、特殊攻击回调、AI 策略钩子）或静态原型定义新怪物；原生特殊攻击放在 `src/domains/creatures/` 聚焦实现并附带确定性测试。
 
 ## 序列化
 
-`monster::serialize` / `deserialize` 位于 `savegame_json.cpp`；overmap 序列化覆盖延迟
-group 和存放的 monster。新字段要同时为加载与卸载形态提供安全默认值。
+`monster::serialize` / `deserialize` 与 `overmap` 延迟群落持久化位于 `src/domains/savegame/` 与 `src/domains/worldgen/`；新增持久字段必须为卸载态与加载态同时提供安全默认值。
 
-## 测试
+## 验证
 
-使用 monster behavior、attack、vision、stairs、deterministic AI、overmap 与存档相关
-测试。计划/攻击回归必须固定 RNG seed。
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "sim_creatures|ai_planner|ai_reachability_fault"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[monster]" --rng-seed 20261207
+```
 
 ## 性能
 
-寻路、目标选择、可见性和特殊攻击评估随活跃数量增长。缓存要确定且有范围，避免每个
-monster 都扫描全部 creature。
+寻路与视线是怪物回合最大热点。避免重复寻路或对远距无威胁怪物全扫描地图；使用 `ai_reachability` 与 `compute_budget` 限制预算。
 
 ## CCB 差异
 
-monster 数据、AI 和 overmap 处理是常见上游移植热点。必须用 CCB 自身 JSON 与测试
-验证；同名 ID 不能证明语义相同。
-
-## 技术债务
-
-运行时 AI、类型数据与持久化仍跨文件耦合。新修改应建立可测量的政策边界，不要继续
-增加临时状态 flag。
+CCB 将怪物实现全部迁入 `src/domains/creatures/`，支持 Lua Platform v1 行为回调反转与确定性无头调度，并修复了若干特殊攻击与联机同步不变量。

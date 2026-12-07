@@ -3,7 +3,7 @@
 id: subsystems.vehicles
 title: Vehicles and Parts Manual
 language: en
-status: stale
+status: active
 doc_type: explanation
 audiences:
 - mod-author
@@ -11,105 +11,103 @@ audiences:
 - experienced-contributor
 - maintainer
 owners:
+- CCB maintainers
 - CCB Lua API maintainers
 reviewers:
 - Documentation reviewers
 - Lua API reviewers
-review_interval_days: 60
+review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/lua/README.md
-- data/lua/manifest.schema.json
-- data/lua/types/ccb_api_v5.d.lua
-- data/lua/reference/ccb_public_api_v5.json
-- data/lua/reference/ccb_public_api_v5_coverage.json
-- tools/lua_api/README.md
+- src/domains/vehicles/vehicle.h
+- src/domains/vehicles/vehicle.cpp
+- src/domains/vehicles/veh_appliance.h
+- src/scripting/lua_platform/lua_platform_handle.h
+- data/lua/types/ccb_platform_v1.d.lua
 source_symbols:
-- Lua Mod API v5
+- class vehicle
+- retire_vehicle_handle_identity
+- CcbVehiclesApi.get
+- CcbVehiclesApi.fuels
 source_queries: []
-source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
-authority: api-contract
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+source_fingerprint: 94c9c5da0d4ab1edbf3d65a38abad16e7ba16f7d0f9a856b2790be69aa0eece4
+authority: source-and-tests
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: false
-include_in_ai_index: false
+include_in_search: true
+include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: ea40ed26f341791e0c157c046b02ca1ce4386d1ec29df2abd305f08c97d7f5fb
+translation_source_fingerprint: 069b9ecc8490d5c297fdaccf445f645f98e6f550bffcd4df9aff21dd9650ad4b
 prerequisites:
 - architecture.overview
-depends_on: []
+depends_on:
+- cpp.vehicles
+- api.lua.platform-v1.overview
 redirect_from: []
-supersedes:
-- lua.v5.overview
+supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; generated contract and source paths at the verified commit.
+attribution: CCB contributors; see source paths and Git history.
 example_validation_ids: []
-api_version: '5'
+api_version: '1'
 deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
 pending_source_pr: null
-stale_reason: Contains retired Lua API examples; Lua sections need Platform v1 source verification.
+stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/vehicles/
 alternate_urls:
   zh: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/vehicles/
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/vehicles/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/vehicles/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/lua/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/README.md
-- path: data/lua/manifest.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/manifest.schema.json
-- path: data/lua/types/ccb_api_v5.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/types/ccb_api_v5.d.lua
-- path: data/lua/reference/ccb_public_api_v5.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5.json
-- path: data/lua/reference/ccb_public_api_v5_coverage.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5_coverage.json
-- path: tools/lua_api/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tools/lua_api/README.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.vehicles%29%3A+&body=Document+ID%3A+subsystems.vehicles%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
-search:
-  exclude: true
+- path: src/domains/vehicles/vehicle.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/vehicles/vehicle.h
+- path: src/domains/vehicles/vehicle.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/vehicles/vehicle.cpp
+- path: src/domains/vehicles/veh_appliance.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/vehicles/veh_appliance.h
+- path: src/scripting/lua_platform/lua_platform_handle.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_handle.h
+- path: data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.vehicles%29%3A+&body=Document+ID%3A+subsystems.vehicles%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-> **Lua sections need revision:** This page contains removed v5 APIs or old runtime examples. Do not use its Lua examples for current development. Start with [Platform v1](../api/lua/v1/overview.md).
+# Vehicles and Parts Manual
 
-# Vehicles & Parts Manual
-
-This manual details the rigid-body vehicle physics simulation, powertrain calculations, and modular part systems in **Cataclysm: Cleanwater Bomb (CCB)**.
+This manual covers **Cataclysm: Cleanwater Bomb (CCB)**'s L1 vehicle rigid-body physics and modular part architecture (`src/domains/vehicles/`), along with **Lua Platform v1 (`ccb.services.vehicles`)** generation-checked handles and snapshots.
 
 ---
 
-## 1. Rigid-Body Vehicle Physics
+## 1. Rigid-Body & Modular Part Architecture (L1 `src/domains/vehicles/`)
 
-Vehicles in CCB operate as multi-part 2D rigid bodies:
-
-* **Center of Mass & Weight Distribution**: Parts (engines, armor plates, water tanks) dynamically shift vehicle mass and inertia tensors, directly governing roll-over tendencies during sharp turns.
-* **Powertrain & Aerodynamics**: Combines engine horsepower, torque curves, tire rolling resistance, and frontal aerodynamic drag.
-* **Traction & Ground Conditions**: Differentiates off-road vs highway tires across mud, deep water, and asphalt.
+* **Multi-part rigid body (`vehicle.h` / `vehicle.cpp`)**: Vehicles combine mounted chassis frames and `vehicle_part` slots, dynamically caching center of mass, mass distribution, aerodynamic/water drag (`vehicle_aero_water.cpp`), and power grids.
+* **Modular components & appliances**: Covers engines, batteries/alternators, liquid tanks, cargo, armor, autodrive (`vehicle_autodrive.cpp`), and deployable appliances (`veh_appliance.cpp`).
+* **Interactive & handle boundaries**: Vehicle service prompts route through `ChoiceSpec` / `ChoiceSession` without modal UI calls in L1. Lua vehicle and part `GameHandle` values are generation-checked and invalidated immediately on destruction or split via `retire_vehicle_handle_identity`.
 
 ---
 
-## 2. Modular Part Architecture (`vpart_reference`)
+## 2. Lua Platform v1 Vehicle Services (`ccb.services.vehicles`)
 
-* **Frames & Chassis**: Structural foundation.
-* **Powertrain**: Diesel/gasoline engines, electric motors, batteries, solar panels.
-* **Storage & Tanks**: Cargo trunks, vehicle freezers, and integrated fluid reservoirs.
-* **Armor & Weapon Mounts**: Composite ballistic armor and autonomous automated turrets.
+Use `ccb.services.vehicles` to inspect detached vehicle snapshots, part pages, and fuel/battery inventories (replacing retired direct methods like `vehicle:fuel_left`):
 
----
+```lua
+local ccb = require("ccb")
 
-## 3. Core APIs
+local function check_vehicle_status(veh_handle)
+    local snap_res = ccb.services.vehicles.get(veh_handle)
+    local fuel_res = ccb.services.vehicles.fuels(veh_handle)
+    if snap_res.ok and fuel_res.ok then
+        return snap_res.value, fuel_res.value
+    end
+    return nil, nil
+end
+```
 
-### `vehicle:get_speed() -> integer`
-Returns real-time vehicle velocity.
-
-### `vehicle:fuel_left(fuel_type) -> integer`
-Queries total remaining fuel or stored electrical charge.
+See [C++ Vehicles Subsystem](../cpp/vehicles.md) and [Platform v1 Services Reference](../api/lua/v1/reference/services.md).

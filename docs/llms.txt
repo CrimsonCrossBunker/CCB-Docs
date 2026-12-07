@@ -3,24 +3,58 @@
 > Generated from docs-catalog.yml; do not edit by hand.
 > Runtime and project contracts remain authoritative in the CCB source repository.
 
-- [en] Lua Platform v1: zero to running: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/
+- [en] Cookbook: Active Items, Effects, Mutations, CBMs, Spells & Tasks: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/active-items-buffs-and-tasks/
+- [zh_CN] Cookbook：主动道具、增益效果、突变、CBM、法术与定时任务: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/active-items-buffs-and-tasks/
+- [en] Cookbook: Migrating CDDA JSON + EOC to CCB Lua Platform v1: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/cdda-eoc-migration/
+- [zh_CN] Cookbook：CDDA JSON + EOC 迁入 CCB Lua 速查表: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/cdda-eoc-migration/
+- [en] Cookbook: NPC Dialogue Trees, Factions, Camps & Missions: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/dialogue-and-missions/
+- [zh_CN] Cookbook：NPC 对话树、阵营、营地与任务: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/dialogue-and-missions/
+- [en] Cookbook: Event Hooks, Interception, State & Co-op Multiplayer: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/hooks-state-and-coop/
+- [zh_CN] Cookbook：事件钩子、交互拦截、持久状态与多人协同: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/hooks-state-and-coop/
+- [en] Cookbook: Items, Armor, Multi-Pockets, Recipes & Construction: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/items-and-recipes/
+- [zh_CN] Cookbook：物品、护甲、多口袋与配方/建造: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/items-and-recipes/
+- [en] Cookbook: Monsters, Special Attacks, Item Groups & Mapgen: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/monsters-and-mapgen/
+- [zh_CN] Cookbook：怪物、特殊攻击、掉落组与地图生成: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/
+- [en] Lua Platform v1: Two-Stage Lifecycle & Runtime Architecture: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/
+- [zh_CN] Lua Platform v1：两阶段生命周期与运行时架构: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/
+- [en] Lua Platform v1: Quickstart: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/
 - [zh_CN] Lua Platform v1：从零到运行: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/
-- [en] Design principles: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/design-principles/
-- [zh_CN] 设计原则: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/design-principles/
-- [en] CCB project architecture: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/overview/
-- [zh_CN] CCB 项目架构: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/overview/
+- [en] Lua Platform v1: Complete Class and Function Index: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/class-index/
+- [zh_CN] Lua Platform v1：完整类与函数索引: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/
+- [en] Lua Platform v1: Content Definitions and Builders (ccb.content): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/
+- [zh_CN] Lua Platform v1：内容定义与构建器 (ccb.content): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/
+- [en] Lua Platform v1: NPC Dialogue System (ccb.dialogue): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/
+- [zh_CN] Lua Platform v1：NPC 对话系统 (ccb.dialogue): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/
+- [en] Lua Platform v1: Entrypoint and Core Types: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/
+- [zh_CN] Lua Platform v1：入口与核心类型: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/
+- [en] Lua Platform v1: Runtime and Event Hooks (ccb.runtime): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/
+- [zh_CN] Lua Platform v1：运行时与事件钩子 (ccb.runtime): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/
+- [en] Lua Platform v1: Domain Services (ccb.services): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/
+- [zh_CN] Lua Platform v1：领域服务接口 (ccb.services): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/
+- [en] Lua Platform v1: State, Tasks, and Presentation: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/
+- [zh_CN] Lua Platform v1：状态、任务与界面表现: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/
+- [en] Core Engine Lifecycle and Turn Loop: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/
+- [zh_CN] 核心引擎生命周期与回合循环: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/
+- [en] Design Principles and Core Extension Contracts: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/design-principles/
+- [zh_CN] 设计原则与核心扩展契约: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/design-principles/
+- [en] CCB Project Architecture and 4-Layer Boundary: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/overview/
+- [zh_CN] CCB 项目架构与四层边界: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/overview/
 - [en] Project map and authority boundaries: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/project-map/
 - [zh_CN] 项目地图与权威边界: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/project-map/
 - [en] Subsystem map: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/subsystem-map/
 - [zh_CN] 子系统地图: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystem-map/
-- [en] Building CCB: https://crimsoncrossbunker.github.io/CCB-Docs/en/build/overview/
-- [zh_CN] 构建 CCB: https://crimsoncrossbunker.github.io/CCB-Docs/build/overview/
+- [en] Core Engine Subsystems Deep Dive: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/subsystems-deep-dive/
+- [zh_CN] 核心引擎子系统深度剖析: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystems-deep-dive/
+- [en] Building CCB (CMake + Ninja + CMakePresets): https://crimsoncrossbunker.github.io/CCB-Docs/en/build/overview/
+- [zh_CN] 构建 CCB（CMake + Ninja + CMakePresets）: https://crimsoncrossbunker.github.io/CCB-Docs/build/overview/
 - [en] Mod compatibility: https://crimsoncrossbunker.github.io/CCB-Docs/en/compatibility/mods/
 - [zh_CN] Mod 兼容: https://crimsoncrossbunker.github.io/CCB-Docs/compatibility/mods/
 - [en] Save compatibility: https://crimsoncrossbunker.github.io/CCB-Docs/en/compatibility/save/
 - [zh_CN] 存档兼容: https://crimsoncrossbunker.github.io/CCB-Docs/compatibility/save/
 - [en] AI-assisted development: https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/ai-assisted-development/
 - [zh_CN] AI 辅助开发: https://crimsoncrossbunker.github.io/CCB-Docs/contributing/ai-assisted-development/
+- [en] Core Development and Contribution Guide: https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/core-dev-guide/
+- [zh_CN] 游戏本体核心开发与贡献指南: https://crimsoncrossbunker.github.io/CCB-Docs/contributing/core-dev-guide/
 - [en] Documentation policy: https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/documentation-policy/
 - [zh_CN] 文档政策: https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/
 - [en] Responsible human and AI-assisted contributions: https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/responsible-human/
@@ -43,6 +77,8 @@
 - [zh_CN] Item 子系统: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/items/
 - [en] Localization runtime: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/localization/
 - [zh_CN] 本地化运行时: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/localization/
+- [en] Native Lua Bridge: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/lua-bridge/
+- [zh_CN] 原生 Lua 桥接层: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/lua-bridge/
 - [en] Map subsystem: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/map/
 - [zh_CN] Map 子系统: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/map/
 - [en] Map generation subsystem: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/mapgen/
@@ -53,6 +89,8 @@
 - [zh_CN] Monster 子系统: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/monsters/
 - [en] Mutations subsystem: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/mutations/
 - [zh_CN] Mutation 子系统: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mutations/
+- [en] C++ Engine Native Binding and Lua Export Guide: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/native-binding-guide/
+- [zh_CN] C++ 引擎底层 Native 绑定与 Lua 导出指南: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/native-binding-guide/
 - [en] Overmap subsystem: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/overmap/
 - [zh_CN] Overmap 子系统: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/overmap/
 - [en] Item pockets subsystem: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/pockets/
@@ -63,22 +101,22 @@
 - [zh_CN] 原生 UI 子系统: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/ui/
 - [en] Vehicles subsystem: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/vehicles/
 - [zh_CN] Vehicle 子系统: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/vehicles/
-- [en] Common contribution tasks: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/common-tasks/
-- [zh_CN] 常见贡献任务: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/common-tasks/
-- [en] Experienced contributor quick index: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/experienced-index/
+- [en] Common Development & Mod Tasks: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/common-tasks/
+- [zh_CN] 常见开发与 Mod 任务速查: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/common-tasks/
+- [en] Experienced Contributor Quick Index: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/experienced-index/
 - [zh_CN] 老贡献者快速索引: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/experienced-index/
-- [en] First contribution: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/first-contribution/
-- [zh_CN] 第一次贡献: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/first-contribution/
+- [en] Your First Contribution (3-Track Onboarding): https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/first-contribution/
+- [zh_CN] 第一次贡献（三轨新人导航）: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/first-contribution/
 - [en] Security, licensing, and provenance: https://crimsoncrossbunker.github.io/CCB-Docs/en/governance/security-license/
 - [zh_CN] 安全、许可证与来源: https://crimsoncrossbunker.github.io/CCB-Docs/governance/security-license/
 - [en] CCB Developer Documentation: https://crimsoncrossbunker.github.io/CCB-Docs/en/
 - [zh_CN] CCB 开发文档: https://crimsoncrossbunker.github.io/CCB-Docs/
-- [en] JSON inheritance and copy-from: https://crimsoncrossbunker.github.io/CCB-Docs/en/json/inheritance-copy-from/
-- [zh_CN] JSON 继承与 copy-from: https://crimsoncrossbunker.github.io/CCB-Docs/json/inheritance-copy-from/
-- [en] JSON contract overview: https://crimsoncrossbunker.github.io/CCB-Docs/en/json/overview/
-- [zh_CN] JSON 契约总览: https://crimsoncrossbunker.github.io/CCB-Docs/json/overview/
+- [en] JSON inheritance and copy-from boundaries: https://crimsoncrossbunker.github.io/CCB-Docs/en/json/inheritance-copy-from/
+- [zh_CN] JSON 继承与 copy-from 边界: https://crimsoncrossbunker.github.io/CCB-Docs/json/inheritance-copy-from/
+- [en] JSON contract overview (configuration and legacy static compatibility): https://crimsoncrossbunker.github.io/CCB-Docs/en/json/overview/
+- [zh_CN] JSON 契约总览（配置与旧版静态数据兼容）: https://crimsoncrossbunker.github.io/CCB-Docs/json/overview/
 - [en] JSON validation and evidence levels: https://crimsoncrossbunker.github.io/CCB-Docs/en/json/validation/
-- [zh_CN] JSON 验证与证据等级: https://crimsoncrossbunker.github.io/CCB-Docs/json/validation/
+- [zh_CN] JSON 验证与证据分级: https://crimsoncrossbunker.github.io/CCB-Docs/json/validation/
 - [en] Release maintenance: https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/releases/
 - [zh_CN] 发布维护: https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/releases/
 - [en] Upstream synchronization: https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/
@@ -119,9 +157,21 @@
 - [zh_CN] Tileset: https://crimsoncrossbunker.github.io/CCB-Docs/resources/tiles/
 - [en] Translation workflow: https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/translation/
 - [zh_CN] 翻译流程: https://crimsoncrossbunker.github.io/CCB-Docs/resources/translation/
+- [en] Characters and Creatures Manual: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/character/
+- [zh_CN] 角色与生物系统技术手册: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/character/
+- [en] Combat and Damage Manual: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/combat/
+- [zh_CN] 战斗、伤害与护甲结算技术手册: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/combat/
+- [en] Items and Pockets Manual: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/items/
+- [zh_CN] 物品与 Pocket 容器系统技术手册: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/items/
+- [en] Map and Mapgen Manual: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/map/
+- [zh_CN] 地图与程序化生成技术手册: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/map/
+- [en] Vehicles and Parts Manual: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/vehicles/
+- [zh_CN] 车辆动力学与模块化部件系统技术手册: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/vehicles/
+- [en] Finite Water and Environment Manual: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/water/
+- [zh_CN] 有限水体与环境物理系统技术手册: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/water/
 - [en] Debugging and failure isolation: https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/debugging/
 - [zh_CN] 调试与故障定位: https://crimsoncrossbunker.github.io/CCB-Docs/validation/debugging/
 - [en] Validation quickstart: https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/quickstart/
 - [zh_CN] 验证快速入门: https://crimsoncrossbunker.github.io/CCB-Docs/validation/quickstart/
-- [en] Testing strategy: https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/testing/
-- [zh_CN] 测试策略: https://crimsoncrossbunker.github.io/CCB-Docs/validation/testing/
+- [en] 3-Tier Testing Pyramid and Verification Strategy: https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/testing/
+- [zh_CN] 三层测试金字塔与验证策略: https://crimsoncrossbunker.github.io/CCB-Docs/validation/testing/

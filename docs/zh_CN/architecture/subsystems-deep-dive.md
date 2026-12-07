@@ -1,141 +1,142 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.subsystems-deep-dive
-title: 游戏引擎核心八大子系统深度剖析
+title: 核心引擎子系统深度剖析
 language: zh_CN
-status: stale
+status: active
 doc_type: explanation
 audiences:
-- mod-author
-- api-user
 - experienced-contributor
 - maintainer
+- mod-author
+- api-user
 owners:
-- CCB Lua API maintainers
+- CCB maintainers
 reviewers:
 - Documentation reviewers
-- Lua API reviewers
-review_interval_days: 60
+review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/lua/README.md
-- data/lua/manifest.schema.json
-- data/lua/types/ccb_api_v5.d.lua
-- data/lua/reference/ccb_public_api_v5.json
-- data/lua/reference/ccb_public_api_v5_coverage.json
-- tools/lua_api/README.md
+- src/sim/world/world_runtime.h
+- src/sim/world/content_database.h
+- src/sim/world/turn_scheduler.h
+- src/sim/control/player_control_modes.h
+- src/domains/character/character.h
+- src/domains/character/player_session_state.h
+- src/domains/map/finite_water.h
+- src/scripting/lua_platform/lua_platform_handle.h
 source_symbols:
-- Lua Mod API v5
+- 'class Character : public Creature, public visitable'
+- struct PlayerSessionState
+- class player_control_modes
+- water_source_kind
+- class game_handle
 source_queries: []
-source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
-authority: api-contract
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+source_fingerprint: 5e36809fb5c602d9e62f304d627b8f8a2dfa1970aab9bafa3ea1937d1d7a9410
+authority: source-and-tests
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: false
-include_in_ai_index: false
+include_in_search: true
+include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e702f0ae0996fceeb5823bd66e23fe91ad1d6893dd54ae97234ca8f36f387b4d
+translation_source_fingerprint: 68d371102a7958f39e6ef0da5fe4b246512af4da13b6a854a3f7f4d2b91a6d83
 prerequisites:
 - architecture.overview
-depends_on: []
+depends_on:
+- architecture.design-principles
+- architecture.subsystem-map
 redirect_from: []
-supersedes:
-- lua.v5.overview
+supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; generated contract and source paths at the verified commit.
+attribution: CCB contributors; see source paths and Git history.
 example_validation_ids: []
-api_version: '5'
+api_version: null
 deprecated: false
 deprecation_replacement: null
-risk_group: lua-api
-risk_level: high
+risk_group: architecture
+risk_level: normal
 pending_source_pr: null
-stale_reason: Contains retired Lua API examples; Lua sections need Platform v1 source verification.
+stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystems-deep-dive/
 alternate_urls:
   zh: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystems-deep-dive/
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/subsystems-deep-dive/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystems-deep-dive/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/lua/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/README.md
-- path: data/lua/manifest.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/manifest.schema.json
-- path: data/lua/types/ccb_api_v5.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/types/ccb_api_v5.d.lua
-- path: data/lua/reference/ccb_public_api_v5.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5.json
-- path: data/lua/reference/ccb_public_api_v5_coverage.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5_coverage.json
-- path: tools/lua_api/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tools/lua_api/README.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.subsystems-deep-dive%29%3A+&body=Document+ID%3A+architecture.subsystems-deep-dive%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
-search:
-  exclude: true
+- path: src/sim/world/world_runtime.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/world_runtime.h
+- path: src/sim/world/content_database.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/content_database.h
+- path: src/sim/world/turn_scheduler.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/turn_scheduler.h
+- path: src/sim/control/player_control_modes.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/control/player_control_modes.h
+- path: src/domains/character/character.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/character.h
+- path: src/domains/character/player_session_state.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/player_session_state.h
+- path: src/domains/map/finite_water.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/map/finite_water.h
+- path: src/scripting/lua_platform/lua_platform_handle.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_handle.h
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.subsystems-deep-dive%29%3A+&body=Document+ID%3A+architecture.subsystems-deep-dive%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-> **Lua 内容待修订：** 本页仍含已移除的 v5 接口或旧运行时示例，不可作为当前 Lua 开发依据。请使用 [Platform v1 入门](../api/lua/v1/overview.md)。
+# 核心引擎子系统深度剖析
 
-# 游戏引擎核心八大子系统深度剖析 (Engine Subsystems Deep Dive)
-
-本文档面向 C++ 引擎开发者与高级 Mod 创作者，全景拆解 **Cataclysm: Cleanwater Bomb (CCB)** 核心引擎的 **八大关键子系统**、其类继承关系与底层数据流。
+本文面向 C++ 引擎贡献者与高级 Mod 作者，深入拆解 **Cataclysm: Cleanwater Bomb（CCB）** 重构后的四层模块边界、核心实体继承与组合模型、非阻塞命令调度以及 Lua Platform v1 桥接设计。
 
 ---
 
-## 1. 核心架构全景分层图
+## 1. 四层模块依赖总览
 
 ```mermaid
 graph TD
-    subgraph UI_Layer [🖥️ 展现与交互层]
-        UI[ui_adaptor 窗口自适应]
-        Input[input_manager 键位与触控映射]
+    subgraph L3["L3 遗留前端层 (src/legacy_frontends/)"]
+        UI["ui_adaptor / ui_prompt_hook"]
+        Input["input_manager / input_context"]
+        SDL["SDL3 渲染与着色器 / 音频"]
     end
 
-    subgraph Logic_Layer [⚙️ 核心逻辑与实体层]
-        Creatures[Creature 基类]
-        Char[Character 人物]
-        Mon[monster 怪物]
-        Items[item 物品 & Pocket 容器]
-        Activity[activity_actor 状态机]
-        Vehicles[vehicle 车辆与部件]
+    subgraph L2["L2 脚本与会话层 (src/scripting/, src/session/)"]
+        Lua["Lua Platform v1 (ordered_data_session / LuaScriptHookAdapter)"]
+        Session["live_sim_session / dev_bridge / mp_world_session"]
     end
 
-    subgraph World_Layer [🗺️ 世界、地图与物理层]
-        Map[map 局部 3D 地图缓存]
-        Submap[submap 12x12x1 网格单元]
-        Overmap[overmap 大地图索引]
-        Water[finite_water 有限水体流体]
-        Weather[weather_gen 气象模拟]
+    subgraph L1["L1 纯模拟与领域层 (ccb_sim: src/sim/, src/domains/, src/activities/)"]
+        Kernel["WorldRuntime / ContentDatabase / CommandDispatcher / TurnScheduler"]
+        Domains["Character + PlayerSessionState / item / map / finite_water / vehicle"]
+        Activities["player_activity / activity_actor"]
+        ScriptPort["IScriptHookRegistry / IDomainScriptPort"]
     end
 
-    subgraph Platform_Layer [🌙 原生脚本与扩展层]
-        Catalua[catalua_platform_runtime 运行时]
-        Handles[game_handle 代际安全句柄]
+    subgraph L0["L0 核心与协议层 (src/core/, src/protocol/)"]
+        Proto["ChoiceSpec / WorldCommand / component_schema / actor_handle"]
     end
 
-    UI --> Logic_Layer
-    Input --> Logic_Layer
-    Logic_Layer --> World_Layer
-    Platform_Layer --> Logic_Layer
-    Platform_Layer --> World_Layer
+    L3 --> L2
+    L3 --> L1
+    L2 --> L1
+    L1 --> L0
+    Lua -.实现.-> ScriptPort
 ```
 
 ---
 
-## 2. 子系统一：实体与生命系统 (Creatures & Characters)
+## 2. 同构实体模型：`Creature`、`Character` 与 `PlayerSessionState`
 
-CCB 的生物实体采用经典的面向对象多态继承结构：
+CCB 已彻底**移除 `class avatar` 继承分支**，改为“同构角色实体 + 玩家会话状态组合 + 控制权注册表”架构：
 
 ```mermaid
 classDiagram
     class Creature {
         +tripoint pos()
-        +int get_speed()
+        +int get_moves()
         +int get_hp()
         +deal_damage(damage_instance)
         +process_turn()
@@ -145,90 +146,73 @@ classDiagram
         +bodypart_map body
         +wield(item)
         +wear_item(item)
+        +WorldRuntime* world()
     }
-    class avatar {
-        +handle_input()
-        +quest_tracker
+    class PlayerSessionState {
+        +player_id local_player_id
+        +unique_ptr~map_memory~ player_map_memory
+        +vector~point_of_interest~ points_of_interest
+        +set~character_id~ follower_ids
+        +int movecounter
+    }
+    class player_control_registry {
+        +bind_world(WorldRuntime*)
+        +effective_view_center(sim_world_iface)
+        +prompts()
     }
     class npc {
         +npc_attitude attitude
-        +talk_to_player()
+        +npc_autonomy
     }
     class monster {
-        +monster_type type
+        +mtype* type
         +plan_path()
         +special_attacks
     }
 
     Creature <|-- Character
-    Character <|-- avatar
     Character <|-- npc
     Creature <|-- monster
+    Character o-- PlayerSessionState : "玩家会话态组合"
+    player_control_registry --> Character : "附身与观察者控制"
 ```
 
-* **`Creature`（基础生物类）**：封装三维坐标（`tripoint`）、基础移动速度（`moves`）、每回合生命恢复与伤害计算（`deal_damage`）。
-* **`Character`（人形角色基类）**：管理复杂的身体部位（`bodypart_map`）、耐受力、痛觉、属性与背包库存（`inventory`）。
-* **`avatar`（玩家角色）** 与 **`npc`（非玩家角色）**：分别接入输入系统与 NPC 对话/决策 AI 状态机。
-* **`monster`（怪物）**：挂载攻击 AI、仇恨与特殊攻击行为树。
+- **同构 `Character`（`src/domains/character/character.h`）**：统一承载玩家与 NPC 的属性、12 身体部位模型、穿戴、武器、制作知识与技能。
+- **`PlayerSessionState`（`src/domains/character/player_session_state.h`）**：独立持有玩家专属的地图记忆（`map_memory`）、兴趣点、随从集合、每日卡路里记录与 `local_player_id`。
+- **`player_control_modes` 与 `player_control_registry`**：管理附身角色切换、Zeus 观察者自由视角以及多角色联机控制权限。
 
 ---
 
-## 3. 子系统二：三维世界与地图缓存 (World, Maps & Submaps)
+## 3. 运行时隔离：`WorldRuntime`、`ContentDatabase` 与 `TurnScheduler`
 
-CCB 的世界管理分为大地图与局部地图两级架构：
-
-1. **三维立体坐标 `tripoint`**：由 $(x, y, z)$ 构成的整数坐标，$z$ 轴代表地下深层到高空楼层。
-2. **局部地图缓存 `map` & `submap`**：
-   - 游戏加载以 **`submap`（12 × 12 × 1 格）** 为最小数据单元。
-   - 玩家周围始终保有一个 $11 \times 11$ 个 `submap` 的滑动窗口缓存（`map`），实现跨地块无缝移动。
-3. **大地图 `overmap`**：以 $180 \times 180$ 个 Overmap Terrain（OMT，每个 OMT 对应 $2 \times 2$ 个 submap）为单位进行大尺度地理索引。
+- **`ContentDatabase`（`src/sim/world/content_database.h`）**：持有只读静态原型指针（`Item_factory`、`recipe_dictionary`、`MonsterGenerator`），加载结束后通过 `freeze(generation)` 锁定为不可变共享视图。
+- **`WorldRuntime`（`src/sim/world/world_runtime.h`）**：独占单一世界实例的全部可变状态（`TurnClock`、`SeededRandomSource`、`CalendarState`、`SimulationRegionRegistry`、`WorldMutationLog`、`CommandDispatcher`、`ChoiceSession` 与显式 `WorldRuntimeServices`）。多个 `WorldRuntime` 可在同进程内彼此完全隔离地推进 100+ 回合（`dual_world_runtime_isolation_test`）。
+- **`TurnScheduler`（`src/sim/world/turn_scheduler.h`）**：将每回合拆分为 `advance_clock`、`pre_turn_systems`、`actor_turns`、`world_systems`、`post_turn_commit` 五个显式阶段。
 
 ---
 
-## 4. 子系统三：物品与 Pocket 递归容积系统 (Items & Pockets)
+## 4. 非阻塞决策与持续活动：`ChoiceSpec` 与 `activity_actor`
 
-CCB 摒弃了传统的扁平背包，采用**基于物理容积和几何约束的 Pocket 递归树**：
-
-* **`item`**：基础物品实体，包含材质、重量、体积、耐久度与变量表（`item_vars`）。
-* **`item_pocket`**：容器口袋。一个物品可以包含 $N$ 个口袋，每个口袋具备独立的最大容积、最大重量、刚性（`rigid`）、防漏（`watertight`）与快速拔取动作消耗（`moves`）。
-* **动态递归计算**：当一件外衣内装满水壶，水壶内装满药水时，外层外衣的重量与体积会根据内层口袋**递归实时求和**。
+1. **非阻塞交互协议**：`src/protocol/command.h` 定义 `ChoiceSpec`（`confirm`、`select_one`、`select_many`、`target_coord`、`integer_input`、`text_input`）与 `ChoiceAnswer`。L1 领域与活动代码调用 `ChoiceSession::query_active(rt, spec)`，缺答案时立即返回 `CommandResult::need_choice(spec)`，彻底消除 `uilist`/`popup` 阻塞模拟线程。
+2. **持续活动（`src/activities/`）**：`player_activity` 与多态 `activity_actor` 管理跨回合制作、修理、搜刮、搬运与睡眠，支持活动中断与安全暂停/恢复（`p1_craft`、`p1_reload` 等通过持久选择队列续跑）。
 
 ---
 
-## 5. 子系统四：动作与持续活动状态机 (Activity Actors)
+## 5. 地图、有限水体与三维世界（`src/domains/map/`、`src/domains/worldgen/`）
 
-对于耗时超过 1 回合的动作（如制造装备、修理车辆、读书、建造墙体），引擎通过 `activity_actor` 状态机进行管理：
-* 状态机记录当前进度点（`moves_left`）、消耗材料与工具引用。
-* **即时中断判定**：每回合执行前检测周围威胁（如听到枪声、怪物接近或受到伤害），自动暂停活动并提示玩家，保障生存安全。
-
----
-
-## 6. 子系统五：物理场与有限水体系统 (Physics & Finite Water)
-
-* **有限水体（`finite_water.cpp`）**：
-  - 区别于传统无穷水源，CCB 的地表水与管道水具有真实的质量守恒。
-  - 水体会根据高度差流向洼地，支持水泵抽取、蒸发与水流推力计算。
-* **物理场（`field_entry`）**：
-  - 模拟火焰燃烧、浓烟扩散、有毒废气与酸液腐蚀的动态浓度衰减。
+- **三维网格与滑窗**：以 `12 × 12 × 1` 格的 `submap` 为存储单元，活跃角色或联机 `resident_region` 周围维持 `11 × 11` 个 `submap` 的 `map` 缓存；大尺度地理以 `overmap`（`180 × 180` OMT）与 `overmapbuffer` 索引。
+- **有限水体（`finite_water.{h,cpp}`）**：水体遵循体积守恒与重力流向，区分淡水/咸水与有限/无限水源（`water_source_kind`），在 `world_systems` 阶段计算水位平衡与水泵抽排。
 
 ---
 
-## 7. 子系统六：车辆物理与模块化部件 (Vehicles)
+## 6. 物品、Pocket 嵌套树与声明式编解码
 
-* **`vehicle`**：刚体车辆实体，管理发动机动力、质量分布、悬挂系统与空气动力学阻力。
-* **`vpart_reference`**：车辆部件引用（车轮、装甲板、电池组、车载储水罐），部件损毁会直接影响整车的操控性与动力输出。
-
----
-
-## 8. 子系统七：跨平台 UI 与输入适配器 (UI & Input Dispatch)
-
-* **`ui_adaptor`**：统一的窗口分层管理器，实现 UI 窗口的生命周期挂钩与脏矩形重绘。
-* **`input_manager`**：跨平台输入调度，自动将 PC 物理键盘扫描码、手柄轴输入以及 Android 触屏手势/虚拟摇杆转换为标准游戏动作（`action_id`）。
+- **递归 Pocket 容器（`src/item.h`、`src/domains/items/`）**：`item` 持有 `item_contents` 与多个 `item_pocket`，按质量（g）、体积（ml）、长度（mm）、水密（`watertight`）、刚性（`rigid`）与取放 AP 消耗递归计算容量与总重。
+- **版本化组件编解码（`src/protocol/component_schema.h`、`src/sim/world/component_codec.h`、`src/domains/savegame/character_component_codec.h`）**：以统一 schema 描述存档、联机增量快照、蓝图与 Zeus 检查字段，兼容 `legacy_alias` 与版本升级默认值。
 
 ---
 
-## 9. 子系统八：CCB Lua 0.1 原生桥接层 (Lua Platform Bridge)
+## 7. Lua Platform v1 回调反转与代际安全句柄
 
-* **Sol2 内存直连**：C++ 对象与 Lua 虚拟机通过直接内存调用通信，零中间格式。
-* **`game_handle` 安全句柄**：持有 C++ 对象的弱引用句柄与代际计数器。当 C++ 实体在游戏内销毁（如怪物死亡或物品分解）时，Lua 端持有该句柄再次调用会安全返回 `nil` 或抛出捕获异常，彻底杜绝悬垂指针导致的游戏崩溃（Crash）。
-* **Staged 事务隔离**：Mod 注册内容时在内存隔离区预载，若发生冲突或错误则秒级原子回滚，保护核心世界不受污染。
+- **回调反转（`IScriptHookRegistry` / `IDomainScriptPort`）**：L1 仅调用抽象接口，不引入任何 `sol2` 或 `lua.h` 头文件；L2 `src/scripting/lua_platform/lua_script_hook_adapter.{h,cpp}` 实现适配器并在运行时挂载。
+- **代际安全句柄（`game_handle`）**：`src/scripting/lua_platform/lua_platform_handle.{h,cpp}` 为 `Character`、`npc`、`item`、`vehicle`、`basecamp` 绑定实体身份指针与代际计数器（`runtime_generation` / `world_generation` / `item_identity_generation_`），实体销毁、重载或物品原地转换后立即使旧句柄失效并安全返回错误，杜绝悬垂指针崩溃。

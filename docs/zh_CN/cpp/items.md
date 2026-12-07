@@ -15,26 +15,27 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
 - src/item.h
-- src/item.cpp
-- src/item_contents.cpp
+- src/domains/items/item.cpp
+- src/domains/items/item_contents.cpp
+- src/domains/savegame/savegame_item_io.cpp
 - tests/item_test.cpp
 source_symbols:
 - 'class item : public visitable'
 source_queries: []
-source_fingerprint: d6d1953d58c7bdcbcabe63f1ef7104c6ff3a8d3d10f70119bf957f7d0e6f0201
+source_fingerprint: 5cddc19ad11ac0423cce515973304c17c7c56b063b86ed6d632edab1f9a903a1
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: db589b513ee116296c0ea65bf66e9e63ee7fcde871406c28f875881a0e2023d8
+translation_source_fingerprint: 712cbd2750e00d32eef0e55fbbf10b111eb929de2b54ee4476337f4dbe6d0003
 prerequisites:
 - architecture.overview
 depends_on: []
@@ -57,80 +58,74 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/items/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/items/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
 - path: src/item.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/item.h
-- path: src/item.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/item.cpp
-- path: src/item_contents.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/item_contents.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/item.h
+- path: src/domains/items/item.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/items/item.cpp
+- path: src/domains/items/item_contents.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/items/item_contents.cpp
+- path: src/domains/savegame/savegame_item_io.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/savegame/savegame_item_io.cpp
 - path: tests/item_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/item_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.items%29%3A+&body=Document+ID%3A+cpp.items%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/item_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.items%29%3A+&body=Document+ID%3A+cpp.items%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Item
+# Item 子系统
 
 ## 职责
 
-`item` 表示一个运行时物品实例：类型身份、数量、损坏、flag、变量、激活状态、制作
-状态、唯一 ID 和嵌套 `item_contents`。静态 `itype` 定义由 `item_factory` 创建，不会
-复制到每个实例中。
+`item`（`src/item.h`）建模运行时物品实例：类型身份、堆叠数量、耐久度、flag、自定义变量、激活状态、制作进度、唯一 `item_uid` 以及嵌套容器 `item_contents`。静态 `itype` 原型由 `Item_factory`（只读 `ContentDatabase::items`）持有，不会复制到每个实例。
 
 ## 入口点
 
-从 `src/item.h` 的 `class item` 开始。名称、护甲、枪械/工具/弹药、激活、劣化或转换
-分别进入对应 `item_*.cpp`；创建经过 `item_factory`，持久化进入
-`src/savegame_json.cpp`。
+- 核心头与分片实现：`src/item.h`（保留在冻结根目录）、`src/domains/items/item.cpp`、`src/domains/items/item_contents.cpp`、`src/domains/items/item_core_*.cpp`、`src/domains/items/item_gun_tool_ammo.cpp`
+- 工厂与唤醒：`src/domains/items/item_factory.cpp`、`src/domains/items/item_wakeup.cpp`
+- 持久化：`src/domains/savegame/savegame_item_io.cpp`、`src/domains/savegame/savegame_json.cpp`
 
 ## 数据所有权
 
-item 拥有实例字段和 contents；容器通过 pocket 拥有子 item；`item_location` 是可随
-移动更新的引用，不是所有权。`itype_id` 在工厂中解析不可变定义数据。
+`item` 拥有实例字段与 `item_contents`；容器通过 `item_pocket` 拥有子物品；`item_location` 是可感知所有者移动的句柄，并非所有权；`Item_factory` 拥有只读 `itype` 原型。
 
 ## 依赖
 
-物品依赖类型注册表、pocket、单位、flag、use actor、recipe、effect，以及当前持有它
-的 map/character/vehicle 容器。
+物品依赖类型注册表、`item_pocket`、单位系统、`flag`、`use_actor`、`recipe`、`effect`、以及显式传入的 `WorldRuntime&` / 持有容器（`Character`、`map`、`vehicle`），严禁依赖前端弹窗或全局 `g->`。
 
 ## 生命周期
 
-item 从类型生成，可能激活、转换、拆分、堆叠、在所有者间移动，最终被消耗或销毁。
-`safe_reference` 与持久 `item_uid` 解决不同身份问题，不能混用。
+物品由 `Item_factory` 创建或反序列化，经历激活、转换、拆分、堆叠与容器间转移，最终消耗或销毁。原地类型转换（in-place transform）必须通知 `retire_item_handle_identity` 使旧 Lua `game_handle` 立即失效。
 
 ## 不变量
 
-类型指针与 ID 一致；嵌套内容满足 pocket 约束；堆叠比较覆盖所有影响等价性的状态；
-按 charges 计数的物品遵守数量规则；移动不能留下失效 location 或重复 UID。
+- `itype` 指针与 ID 保持一致；嵌套内容严格满足所属 `item_pocket` 容量与白名单约束。
+- 堆叠等价比较覆盖所有影响外观或状态的关键字段；按 charges 计数的物品遵守数量约束。
+- 跨容器移动不得留下悬挂 `item_location` 或重复 `item_uid`。
 
 ## 扩展点
 
-内容优先通过 item JSON 和既有 use actor 增加。原生行为放入对应 item 组件，并同时
-更新 loader、formatter、存档兼容和测试。
+- 新物品与常用行为优先使用 **Lua Platform v1**（`ccb.content.Item` 与 `on_use` / `ccb.services.items`）或静态 JSON 原型。
+- 原生扩展放入 `src/domains/items/` 聚焦文件；若涉及交互确认，通过 `ChoiceSpec` / `ChoiceSession` 返回。
 
 ## 序列化
 
-`item::serialize` / `deserialize` 和 `item_contents` 持久化位于
-`src/savegame_json.cpp`。新字段必须为旧存档提供默认值；派生缓存和 safe reference
-不是持久状态。
+`item::serialize` / `deserialize` 与 `item_contents` 持久化位于 `src/domains/savegame/savegame_item_io.cpp` 与 `savegame_json.cpp`；新持久字段须提供旧存档默认值，派生缓存与 `safe_reference` 不序列化。
 
-## 测试
+## 验证
 
-按修改的不变量选择 item、contents、pocket、stacking、name、spawn、location 或
-activation 测试。任何持久实例字段都要做往返测试。
+运行 Tier 1 `sim_items` / `item_finalize_pipeline` 与 Tier 3 `item_test`：
+
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "sim_items|item_finalize_pipeline|inventory_transaction"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[item]" --rng-seed 20261207
+```
 
 ## 性能
 
-物品访问与 name/info 生成会乘以大型 inventory 的规模。热 predicate 中避免递归全扫、
-字符串格式化或重复 factory 查询；有明确失效边界时才用缓存。
+名称格式化与嵌套重量/体积查询在大型库存中会被放大。避免在热 predicate 中递归全扫或重复查询工厂；仅在具有清晰失效边界处使用缓存。
 
 ## CCB 差异
 
-CCB 的 item JSON 与运行时字段可能有意滞后、选择性移植或扩展上游契约。导入上游
-修改前必须比较 loader、存档字段和测试。
-
-## 技术债务
-
-`item` 仍是分散在许多翻译单元中的宽类型。新增功能应进入既有组件，不要再引入跨
-系统 flag 或无版本约定的变量。
+CCB 在 `src/domains/items/` 中完成了物品文件拆分、非阻塞 `ChoiceSpec` 交互解耦以及 Lua Platform v1 物品身份代数失效保护（`item_identity_generation_`）。

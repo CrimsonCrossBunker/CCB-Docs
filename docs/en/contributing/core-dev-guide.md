@@ -3,188 +3,228 @@
 id: contributing.core-dev-guide
 title: Core Development and Contribution Guide
 language: en
-status: stale
+status: active
 doc_type: how-to
 audiences:
-- mod-author
-- api-user
+- new-contributor
 - experienced-contributor
 - maintainer
 owners:
-- CCB Lua API maintainers
+- CCB maintainers
 reviewers:
 - Documentation reviewers
-- Lua API reviewers
 review_interval_days: 60
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/lua/README.md
-- data/lua/manifest.schema.json
-- data/lua/types/ccb_api_v5.d.lua
-- data/lua/reference/ccb_public_api_v5.json
-- data/lua/reference/ccb_public_api_v5_coverage.json
-- tools/lua_api/README.md
+- AGENTS.md
+- src/AGENTS.md
+- tests/AGENTS.md
+- CMakeLists.txt
+- CMakePresets.json
+- src/CMakeLists.txt
+- tests/CMakeLists.txt
+- tests/standalone/CMakeLists.txt
+- tools/agent/check_arch_boundaries.py
+- tools/agent/check_sim_link_wall.py
+- tools/agent/check_ui_blocking.py
+- tools/agent/check_include_hygiene.py
+- tools/agent/function_metrics.py
+- tools/agent/check_refactor_completion.py
 source_symbols:
-- Lua Mod API v5
-source_queries: []
-source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
-authority: api-contract
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+- WorldRuntime
+- ChoiceSpec
+- CommandDispatcher
+- ccb_headless
+- ccb_sim
+source_queries:
+- CMAKE_CXX_STANDARD 17
+- SOFT_TARGET_LINES
+source_fingerprint: 9c9e60678643d9e21477dee863bd8154e409a51e2b09d119893eb11aa8080d7c
+authority: source-and-tests
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: false
-include_in_ai_index: false
+include_in_search: true
+include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d58c6591843fbb5e8d642f293643d07cd045e445e312735e214c8f844bc6bc2a
+translation_source_fingerprint: 929f4958bd743b44a8d8393ac5194eccf5bb30b4ed891dba3910227b8a6d76e1
 prerequisites:
 - architecture.overview
-depends_on: []
+depends_on:
+- contributing.ai-assisted-development
 redirect_from: []
-supersedes:
-- lua.v5.overview
+supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; generated contract and source paths at the verified commit.
-example_validation_ids: []
-api_version: '5'
+attribution: CCB contributors; see source paths and Git history.
+example_validation_ids:
+- cmake-configure
+- cpp-format
+- agent-context
+api_version: null
 deprecated: false
 deprecation_replacement: null
-risk_group: lua-api
+risk_group: governance
 risk_level: high
 pending_source_pr: null
-stale_reason: Contains retired Lua API examples; Lua sections need Platform v1 source verification.
+stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/core-dev-guide/
 alternate_urls:
   zh: https://crimsoncrossbunker.github.io/CCB-Docs/contributing/core-dev-guide/
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/core-dev-guide/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/contributing/core-dev-guide/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/lua/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/README.md
-- path: data/lua/manifest.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/manifest.schema.json
-- path: data/lua/types/ccb_api_v5.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/types/ccb_api_v5.d.lua
-- path: data/lua/reference/ccb_public_api_v5.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5.json
-- path: data/lua/reference/ccb_public_api_v5_coverage.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5_coverage.json
-- path: tools/lua_api/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tools/lua_api/README.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.core-dev-guide%29%3A+&body=Document+ID%3A+contributing.core-dev-guide%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
-search:
-  exclude: true
+- path: AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
+- path: src/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/AGENTS.md
+- path: tests/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/AGENTS.md
+- path: CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CMakeLists.txt
+- path: CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CMakePresets.json
+- path: src/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/CMakeLists.txt
+- path: tests/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/CMakeLists.txt
+- path: tests/standalone/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/standalone/CMakeLists.txt
+- path: tools/agent/check_arch_boundaries.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_arch_boundaries.py
+- path: tools/agent/check_sim_link_wall.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_sim_link_wall.py
+- path: tools/agent/check_ui_blocking.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_ui_blocking.py
+- path: tools/agent/check_include_hygiene.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_include_hygiene.py
+- path: tools/agent/function_metrics.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/function_metrics.py
+- path: tools/agent/check_refactor_completion.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_refactor_completion.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.core-dev-guide%29%3A+&body=Document+ID%3A+contributing.core-dev-guide%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-> **Lua sections need revision:** This page contains removed v5 APIs or old runtime examples. Do not use its Lua examples for current development. Start with [Platform v1](../api/lua/v1/overview.md).
+# Core Development and Contribution Guide
 
-# Core Development & Contribution Guide
+This guide covers the end-to-end engineering workflow for **Cataclysm: Cleanwater Bomb (CCB)** core engine contributors: the authoritative `CMake + Ninja + CMakePresets.json` build pipeline, four-layer architecture wall, anti-monolith rules, three-tier test pyramid, `tools/agent/` gates, and pull-request submission.
 
-This guide describes the complete development lifecycle for contributors writing C++ engine code, fixing bugs, or implementing core mechanics for **Cataclysm: Cleanwater Bomb (CCB)**.
+> For gameplay content or script extensions, start with **Lua Platform v1** (`require("ccb")`): see [Lua Platform v1 overview](../api/lua/v1/overview.md) and [AI-assisted development](ai-assisted-development.md).
 
 ---
 
 ## 1. Environment Setup
 
-### 🐧 Linux (Ubuntu / Debian / Arch)
-```bash
-# Ubuntu / Debian
-sudo apt-get update
-sudo apt-get install -y build-essential cmake pkg-config astyle \
-    libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsdl2-mixer-dev \
-    libncursesw5-dev liblua5.4-dev libgettextpo-dev
+The modern CCB engine targets **C++17** (`CMAKE_CXX_STANDARD 17`), **SDL3 + SDL3_mixer**, and vendored **Lua 5.4 / `sol2`** (`src/lua/` and `src/sol/`). Legacy `SDL2` has been removed, and `CURSES`/`ImTui` are frozen and retired.
 
-# Arch Linux
-sudo pacman -S base-devel cmake astyle sdl2 sdl2_image sdl2_ttf sdl2_mixer ncurses lua gettext
+- **Linux (Ubuntu / Debian / Arch)**: Install `cmake` (>= 3.20), `ninja-build`, a C++17 GCC or Clang toolchain, Python 3, `gettext`, `zlib`, `astyle` (CI pins **Artistic Style Version 3.1**), and SDL3 development packages (`SDL3`, `SDL3_image`, `SDL3_ttf`, `SDL3_mixer`—or use the `linux-tiles-sounds-x64-vcpkg` preset with `vcpkg`).
+- **Windows (MSYS2 MinGW64 / MSVC + Visual Studio 2022)**: Select `windows-tiles-sounds-x64` (Ninja Multi-Config), `windows-tiles-sounds-x64-msvc`, or `windows-tiles-sounds-x64-clang-cl` from `CMakePresets.json` alongside the `msvc-full-features/` `vcpkg` manifest.
+- **Android (Gradle & NDK)**: Run `./gradlew test` and `./gradlew assembleDebug` inside `android/` (see [Android build guide](../platforms/android.md)).
+
+---
+
+## 2. Sole Build Authority: `CMake + Ninja + CMakePresets.json`
+
+`CMakePresets.json` and `CMakeLists.txt` are the sole authoritative build configuration; legacy `Makefile` and `.vcxproj` paths are deprecated and must not introduce diverging flags. See [Building CCB](../build/overview.md) and [Build validation](../validation/quickstart.md).
+
+```sh
+# validation: cmake-configure
+cmake --list-presets
+cmake --preset linux-tiles-sounds-x64
 ```
 
-### 🪟 Windows (MSVC / Visual Studio 2022)
-1. Install **Visual Studio 2022** with "Desktop development with C++" and "C++ CMake tools".
-2. Install dependencies via `vcpkg`:
-   ```cmd
-   vcpkg install sdl2 sdl2-image sdl2-ttf sdl2-mixer gettext lua
+Build the primary engine targets:
+
+```sh
+# 1. Graphical SDL3 client and zero-UI pure simulation headless runner
+cmake --build --preset linux-tiles-sounds-x64 --target cataclysm-tiles ccb_headless --parallel
+
+# 2. Pure L0/L1 simulation static library + headless runner (TILES=OFF, CURSES=OFF, HEADLESS=OFF)
+cmake -B out/build/pure-sim -G Ninja -DTILES=OFF -DCURSES=OFF -DHEADLESS=OFF -DTESTS=OFF
+cmake --build out/build/pure-sim --target ccb_sim ccb_headless --parallel
+```
+
+---
+
+## 3. Four-Layer Architecture Wall and Anti-Monolith Rules
+
+`src/` enforces a strict unidirectional dependency hierarchy (`L3 -> L2 -> L1 -> L0`; see [Architecture overview](../architecture/overview.md) and [Design principles](../architecture/design-principles.md)):
+
+| Layer | Directories | Core Responsibilities | Prohibited Dependencies |
+| --- | --- | --- | --- |
+| `L0` | `src/core/`, `src/protocol/` | Strong handles (`entity_ref`, `actor_handle`), `ChoiceSpec`, `ChoiceAnswer`, `DomainCommand`, `component_schema` | Zero gameplay globals, UI, or threads |
+| `L1` | `src/sim/`, `src/domains/*/`, `src/activities/` | `WorldRuntime&`, `ContentDatabase&`, `CommandDispatcher`, `ChoiceSession`, `IScriptHookRegistry`, `component_codec` | Zero `g->`, `get_map()`, `get_avatar()`, zero blocking UI (`U1=U2=U3=U5=0`), zero `std::thread` |
+| `L2` | `src/scripting/`, `src/session/` | Lua Platform v1 `sol2` bindings, `WorldSession`, input replay, MP/Zeus/`dev_bridge` | `domains/` must never `#include "scripting/..."` |
+| `L3` | `src/legacy_frontends/` | Quarantined legacy SDL3/ImGui/audio shells (`CURSES`/`ImTui` retired) | No new domain business logic in `legacy_frontends/` |
+
+### Hard Anti-Monolith Engineering Rules
+
+1. **Frozen `src/` root (`S1 <= 5`)**: Keep only entry and shared root files (`main.cpp`, `version.cpp`, `item.h`, `prefix.h.in`, `version.h`). Never add gameplay, UI, or Lua files directly under `src/`.
+2. **File and function caps**: Modular `.cpp <= 800` lines (target `300–600`), `.h <= 600` lines; single functions `<= 120` lines with nesting depth `<= 4` via early returns and helper extraction.
+3. **Pre-Split Iron Law**: Before adding branches to any `.cpp > 650` lines or any function `> 90` lines, you **must** split a cohesive sub-responsibility into a helper or new `<domain>_*.cpp` file first.
+4. **Composition over header bloat**: Do not fatten `character.h`, `item.h`, `map.h`, `vehicle.h`, or `npc.h` (`H1` and `T3_item_methods`).
+   - `class avatar` is retired (`T1=T2=0`): keep `Character` isomorphic, place player/session state in `PlayerSessionState` (`src/domains/character/player_session_state.h`), and route ownership through `player_control_registry`.
+   - Use versioned declarative `component_schema` / `component_codec` (`src/sim/world/component_codec.h`) uniformly across savegames, MP replication, Zeus, and blueprints.
+   - Keep zero mutable `static` or `thread_local` globals across `L0–L2`; all simulation state belongs to `WorldRuntime`.
+5. **Non-blocking choices and formatting**: `L0`/`L1` emit `ChoiceSpec` via `ChoiceSession`, and `CommandDispatcher` yields `CommandResult::need_choice` until a `ChoiceAnswer` arrives. Format **C++17** edits with **AStyle 3.1**:
+
+```sh
+# validation: cpp-format
+make astyle-check
+```
+
+---
+
+## 4. 3-Tier Fast Testing Pyramid and Debugging
+
+Always verify changes at the fastest tier that proves the contract (see [Testing strategy](../validation/testing.md) and [Debugging](../validation/debugging.md)):
+
+1. **Tier 1 — `tests/standalone/` (`< 3s`, zero game-data load)**:
+   Pure `L0`/`L1` protocol, codec, `CommandDispatcher`, `ChoiceSession`, and `sim_link_probe` targets. Place all new pure simulation and boundary tests here first:
+   ```sh
+   cmake -S tests/standalone -B out/standalone
+   cmake --build out/standalone --parallel
+   ctest --test-dir out/standalone --output-on-failure
    ```
-3. Open the project root in VS2022 and select the `x64-Release` or `x64-Debug` CMake preset.
-
-### 🤖 Android (Gradle & NDK)
-```bash
-cd android/
-./gradlew assembleDebug
-```
-
----
-
-## 2. CMake Build Workflows
-
-```bash
-# 1. Configure build directory (Tiles & Sound enabled)
-cmake -B build -DCMAKE_BUILD_TYPE=Release -DTILES=ON -DSOUND=ON
-
-# 2. Parallel compilation
-cmake --build build -j$(nproc)
-
-# 3. Launch game
-./build/cataclysm-tiles
-
-# 4. Build and run unit tests
-cmake --build build --target cata_test -j$(nproc)
-./build/tests/cata_test
-```
-
----
-
-## 3. C++20 Standards & Astyle Formatting
-
-1. **Memory Safety**: Prefer `std::unique_ptr`, `std::shared_ptr`, `std::optional`, and `game_handle` over raw pointers.
-2. **Modern Syntax**: Leverage structured bindings (`auto [k, v]`), `constexpr`, and `<ranges>`.
-3. **Astyle Formatting**:
-   ```bash
-   make astyle        # Auto-format modified sources
-   make astyle-check  # Verify compliance (CI gate)
+2. **Tier 2 — `ccb_headless` & `.lua` tests (`0s` C++ rebuild for Lua edits)**:
+   Exercise deterministic seed simulation via `ccb_headless`, CLI replay suites (`tests/headless_cli_test.py`), and Lua Platform v1 tests (`-DCATA_TEST_SUITE=lua`; see [Save compatibility](../compatibility/save.md)):
+   ```sh
+   ./out/build/pure-sim/src/ccb_headless --seed 20261207 --turns 10 --verify-only
+   python3 tests/headless_cli_test.py --binary <headless_bin> --basepath .
    ```
+3. **Tier 3 — `cata_test` / `cata_test-tiles` (Catch2 integration probes)**:
+   Restricted to core cross-domain integration and save/load round-trips. Iterate with `-DCATA_TEST_SUITE=focused -DCATA_TEST_FILES=<file>.cpp`, append focused `TEST_CASE`s to existing domain `*_test.cpp` files (`<= 600` lines per file), pin `--rng-seed`, and never write brittle ASCII whitespace or text-layout assertions.
 
 ---
 
-## 4. Writing Catch2 Unit Tests
+## 5. Decision Tree and Upstream Port Rules
 
-```cpp
-TEST_CASE( "weather_forecast_storm_intensity", "[weather]" ) {
-    tripoint test_pos( 60, 60, 0 );
-    weather_forecast forecast = weather_manager::forecast_at( test_pos, 2 );
-    
-    CHECK( forecast.wind_speed >= 0.0f );
-    CHECK( forecast.wind_speed <= 300.0f );
-}
-```
-
-Run specific test tags:
-```bash
-./build/tests/cata_test "[weather]"
-```
+- **New gameplay content or scripting**: Use **Lua Platform v1** (`require("ccb")`, `*.data.lua` + `main.lua`). Never use retired `effect_on_condition` (EOC) or `game.*`.
+- **New or modified C++ mechanics**: Route via `ai/project-map.yml` and [Project map](../architecture/project-map.md), obeying the 4-layer wall, Pre-Split Iron Law, and composition rules.
+- **Porting upstream features (CDDA / CBN)**: See [Upstream sync](../maintenance/upstream-sync.md). **Multi-thousand-line monolith merges are forbidden**: split into `< 800L` domain files first, strip `g->`/`avatar`/modal `uilist`/EOC assumptions into `WorldRuntime&`, `ChoiceSpec`, and Lua Platform v1, and preserve upstream attribution and commit ranges.
 
 ---
 
-## 5. Debugging & AddressSanitizer
+## 6. `tools/agent/` Pre-Commit Gates and PR Submission
 
-### AddressSanitizer Build:
-```bash
-cmake -B build-asan -DCMAKE_BUILD_TYPE=Debug -DENABLE_ASAN=ON
-cmake --build build-asan -j$(nproc)
+Run the matching static and boundary gates before opening or updating a pull request (see [AI-assisted development](ai-assisted-development.md)):
+
+```sh
+# validation: agent-context
+python3 tools/agent/check_arch_boundaries.py --check
+python3 tools/agent/check_ui_blocking.py --check
+python3 tools/agent/check_include_hygiene.py --manifest-only
+python3 tools/agent/check_sim_link_wall.py --link-probe
+python3 tools/agent/check_refactor_completion.py --wp
+python3 tools/agent/check_project_metadata.py
 ```
 
----
+### Pull Request Checklist
 
-## 6. Git Workflow & PR Submission
-
-1. Branch from `master` (`git checkout -b feat/my-feature`).
-2. Adhere to **Atomic Commits** with conventional commit messages (`feat(map): ...`, `fix(water): ...`).
-3. Run local checks:
-   ```bash
-   make astyle-check
-   ./build/tests/cata_test
-   python3 tools/agent/check_project_metadata.py
-   ```
-4. Open Pull Request on GitHub naming the **Responsible human**.
+1. Branch from `master` with atomic commits; never scan, read, or commit `obj-lua/` or `tests/obj-lua/`.
+2. Name a real **Responsible human** (`@github-handle`; see [Responsible human](responsible-human.md)).
+3. Complete `Documentation impact`, `Related CCB-Docs PR`, `Affected documentation IDs`, and `Generated reference impact` per `ai/docs-impact.yml` (`tools/agent/check_docs_impact.py`). Prose updates follow the [one-way sync model](documentation-policy.md) in `CCB-Docs` rather than adding new Markdown under `doc/`.
+4. Report only commands, toolchains, and scopes actually executed.

@@ -3,7 +3,7 @@
 id: subsystems.water
 title: Finite Water and Environment Manual
 language: en
-status: stale
+status: active
 doc_type: explanation
 audiences:
 - mod-author
@@ -11,117 +11,110 @@ audiences:
 - experienced-contributor
 - maintainer
 owners:
+- CCB maintainers
 - CCB Lua API maintainers
 reviewers:
 - Documentation reviewers
 - Lua API reviewers
-review_interval_days: 60
+review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/lua/README.md
-- data/lua/manifest.schema.json
-- data/lua/types/ccb_api_v5.d.lua
-- data/lua/reference/ccb_public_api_v5.json
-- data/lua/reference/ccb_public_api_v5_coverage.json
-- tools/lua_api/README.md
+- src/domains/map/finite_water.h
+- src/domains/map/finite_water.cpp
+- src/domains/map/field.cpp
+- src/domains/worldgen/weather.cpp
+- data/lua/types/ccb_platform_v1.d.lua
 source_symbols:
-- Lua Mod API v5
+- water_source_kind
+- CcbWeatherApi.current
+- CcbWeatherApi.forecast
 source_queries: []
-source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
-authority: api-contract
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+source_fingerprint: 02ab2d88f965b580fd8852d10713caef257f94996d76ebd2f4307ad61d5d6704
+authority: source-and-tests
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: false
-include_in_ai_index: false
+include_in_search: true
+include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8d9d58ba0c51f8b017d3eb285ce299da4ca738424836afbbac6ca997822d43c4
+translation_source_fingerprint: 050e9b7f3c4b61ae2189e5f34d4f2bfe45a91faff2b01f4124b734bd7a0b33fc
 prerequisites:
 - architecture.overview
-depends_on: []
+depends_on:
+- cpp.map
+- api.lua.platform-v1.overview
 redirect_from: []
-supersedes:
-- lua.v5.overview
+supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; generated contract and source paths at the verified commit.
+attribution: CCB contributors; see source paths and Git history.
 example_validation_ids: []
-api_version: '5'
+api_version: '1'
 deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
 pending_source_pr: null
-stale_reason: Contains retired Lua API examples; Lua sections need Platform v1 source verification.
+stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/water/
 alternate_urls:
   zh: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/water/
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/water/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/water/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/lua/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/README.md
-- path: data/lua/manifest.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/manifest.schema.json
-- path: data/lua/types/ccb_api_v5.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/types/ccb_api_v5.d.lua
-- path: data/lua/reference/ccb_public_api_v5.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5.json
-- path: data/lua/reference/ccb_public_api_v5_coverage.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5_coverage.json
-- path: tools/lua_api/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tools/lua_api/README.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.water%29%3A+&body=Document+ID%3A+subsystems.water%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
-search:
-  exclude: true
+- path: src/domains/map/finite_water.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/map/finite_water.h
+- path: src/domains/map/finite_water.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/map/finite_water.cpp
+- path: src/domains/map/field.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/map/field.cpp
+- path: src/domains/worldgen/weather.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/worldgen/weather.cpp
+- path: data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.water%29%3A+&body=Document+ID%3A+subsystems.water%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-> **Lua sections need revision:** This page contains removed v5 APIs or old runtime examples. Do not use its Lua examples for current development. Start with [Platform v1](../api/lua/v1/overview.md).
+# Finite Water and Environment Manual
 
-# Finite Water & Environment Manual
-
-This manual details the **Finite Water fluid simulation**, micro-weather forecasting, and environmental field diffusion mechanics in **Cataclysm: Cleanwater Bomb (CCB)**.
+This manual documents **Cataclysm: Cleanwater Bomb (CCB)**'s mass-conserving **Finite Water System (`finite_water`)**, weather simulation (`weather` / `ccb.services.weather`), and environmental field diffusion (`field` / `emit`).
 
 ---
 
-## 1. Finite Water Dynamics
+## 1. Finite Water Hydrodynamics (L1 `src/domains/map/finite_water.{h,cpp}`)
 
-Unlike traditional forks with infinite water tiles, CCB simulates water as a mass-conserving fluid grid:
+Unlike static infinite water tiles, CCB models surface and channeled water with explicit volume conservation:
 
-* **Mass Conservation**: Each tile stores precise fluid volume in milliliters. Water flows down slopes and pools in terrain depressions.
-* **Depletion & Drainage**: Pumping water genuinely lowers the water table until depleted.
-* **Precipitation & Evaporation**: Storms replenish surface water, while hot arid conditions evaporate pools.
+* **Source classification (`water_source_kind`)**: Distinguishes `none`, `fresh_infinite`, `salt_infinite`, `fresh_finite`, `salt_finite`, and `conflict` sources.
+* **Channel routing & drainage**: `finite_water` traces excavated waterways, gravity-driven flow across z-levels, pump depletion, rainfall replenishment, and sealed flood barriers.
+* **Turn execution & testing**: Hydrodynamic steps execute inside `TurnScheduler`'s `world_systems` phase without touching global `g->`, covered by `tests/finite_water_test.cpp`.
 
 ---
 
-## 2. Weather & Storm Forecast APIs
+## 2. Weather Simulation & Lua Platform v1 Weather API
 
-### `game.weather.get_storm_forecast(target_pos, forecast_hours) -> table`
+`src/domains/worldgen/weather.cpp` and `WorldRuntime` manage pressure, temperature, wind, and precipitation. Lua mods query bounded weather snapshots and forecasts via `ccb.services.weather` (replacing retired `game.weather.get_storm_forecast`):
 
-Queries meteorological storm forecasts for target coordinates within a specified window.
-
-**Parameters:**
-* `target_pos` (*Tripoint*, required): Target 3D coordinates.
-* `forecast_hours` (*integer*, required): Forecast window in hours.
-
-**Returns:**
-* *table*: Forecast structure with `has_storm` (*boolean*), `intensity` (*number*), `wind_speed` (*number*, km/h), and `predicted_turn` (*integer*).
-
-**Example:**
 ```lua
-local forecast = game.weather.get_storm_forecast(player:pos(), 6)
-if forecast.has_storm and forecast.intensity > 0.7 then
-    game.add_msg("warning", "Radar Warning: Severe storm arriving with winds up to %.1f km/h!", forecast.wind_speed)
+local ccb = require("ccb")
+
+local function check_storm_alert()
+    local cur = ccb.services.weather.current()
+    local page = ccb.services.weather.forecast({ limit = 6 })
+    if cur.lightning_active or cur.wind_speed_mph >= 35 then
+        ccb.services.message("Weather alert: severe convection or high winds detected.")
+    end
+    return cur, page
 end
 ```
 
 ---
 
-## 3. Environmental Fields & Diffusion
+## 3. Environmental Field Diffusion (`src/domains/map/field.cpp` & `emit.cpp`)
 
-* **Fire Fields (`fd_fire`)**: Consumes oxygen and flammable fuel, spreading along combustible structures.
-* **Smoke Fields (`fd_smoke`)**: Blocks long-range visibility and causes choking damage without filters.
-* **Toxic Gas (`fd_gas_vent`)**: Requires airtight NBC protection.
+Fire (`fd_fire`), smoke (`fd_smoke`), toxic vents, and acid fields propagate via `field_entry` and `emit` rules across 3D tiles, recording tile changes through `WorldMutationLog` for frontend and multiplayer consumers.
+
+See [C++ Map Subsystem](../cpp/map.md) and [Platform v1 Services Reference](../api/lua/v1/reference/services.md).

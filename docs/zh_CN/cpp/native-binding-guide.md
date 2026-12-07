@@ -1,188 +1,185 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: cpp.native-binding-guide
-title: C++ 引擎底层 Native 绑定指南
+title: C++ 引擎底层 Native 绑定与 Lua 导出指南
 language: zh_CN
-status: stale
+status: active
 doc_type: how-to
 audiences:
-- mod-author
-- api-user
 - experienced-contributor
 - maintainer
+- api-user
 owners:
+- CCB maintainers
 - CCB Lua API maintainers
 reviewers:
 - Documentation reviewers
 - Lua API reviewers
-review_interval_days: 60
+review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/lua/README.md
-- data/lua/manifest.schema.json
-- data/lua/types/ccb_api_v5.d.lua
-- data/lua/reference/ccb_public_api_v5.json
-- data/lua/reference/ccb_public_api_v5_coverage.json
+- src/sim/scripting/script_hook_registry.h
+- src/sim/scripting/domain_script_port.h
+- src/scripting/lua_platform/lua_platform_handle.h
+- src/scripting/lua_platform/lua_platform_values.h
+- src/scripting/lua_platform/lua_platform_runtime_services.cpp
+- src/scripting/lua_platform/lua_script_hook_adapter.h
+- data/lua/types/ccb_platform_v1.d.lua
 - tools/lua_api/README.md
+- tools/lua_api/generate_platform_native_inventory.py
 source_symbols:
-- Lua Mod API v5
+- resolve_exact_character
+- make_game_value_result
+- install_runtime_api
+- class IScriptHookRegistry
 source_queries: []
-source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
+source_fingerprint: 12fdd02f2a392ec68a4306760ffb5426d19ffbe23ec24ad1fe893d31ae5e6b90
 authority: api-contract
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: false
-include_in_ai_index: false
+include_in_search: true
+include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 7b3f1bdaa4c6e89a3856ed51cb2546ade48e38b3de86daf1e0cb2532c758ee98
+translation_source_fingerprint: 2e5a5a5f046e4140bce7a272fb5ee0b94d3d700aa3a5a8e59151a50923934fbe
 prerequisites:
 - architecture.overview
+- cpp.lua-bridge
 depends_on: []
 redirect_from: []
-supersedes:
-- lua.v5.overview
+supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; generated contract and source paths at the verified commit.
-example_validation_ids: []
-api_version: '5'
+attribution: CCB contributors; see source paths and Git history.
+example_validation_ids:
+- lua-contract
+api_version: '1'
 deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
 pending_source_pr: null
-stale_reason: Contains retired Lua API examples; Lua sections need Platform v1 source verification.
+stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/native-binding-guide/
 alternate_urls:
   zh: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/native-binding-guide/
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/native-binding-guide/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/native-binding-guide/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/lua/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/README.md
-- path: data/lua/manifest.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/manifest.schema.json
-- path: data/lua/types/ccb_api_v5.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/types/ccb_api_v5.d.lua
-- path: data/lua/reference/ccb_public_api_v5.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5.json
-- path: data/lua/reference/ccb_public_api_v5_coverage.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5_coverage.json
+- path: src/sim/scripting/script_hook_registry.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/scripting/script_hook_registry.h
+- path: src/sim/scripting/domain_script_port.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/scripting/domain_script_port.h
+- path: src/scripting/lua_platform/lua_platform_handle.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_handle.h
+- path: src/scripting/lua_platform/lua_platform_values.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_values.h
+- path: src/scripting/lua_platform/lua_platform_runtime_services.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime_services.cpp
+- path: src/scripting/lua_platform/lua_script_hook_adapter.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_script_hook_adapter.h
+- path: data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
 - path: tools/lua_api/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tools/lua_api/README.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.native-binding-guide%29%3A+&body=Document+ID%3A+cpp.native-binding-guide%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
-search:
-  exclude: true
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/lua_api/README.md
+- path: tools/lua_api/generate_platform_native_inventory.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/lua_api/generate_platform_native_inventory.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.native-binding-guide%29%3A+&body=Document+ID%3A+cpp.native-binding-guide%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-> **Lua 内容待修订：** 本页仍含已移除的 v5 接口或旧运行时示例，不可作为当前 Lua 开发依据。请使用 [Platform v1 入门](../api/lua/v1/overview.md)。
+# C++ 引擎底层 Native 绑定与 Lua 导出指南
 
-# C++ 引擎底层 Native 绑定与 Lua 导出指南 (Engine Native Binding Guide)
+本指南面向 CCB 引擎开发者，说明如何向 **Lua Platform v1（`require("ccb")`）** 安全导出新的 C++ 原生能力或回调挂点，同时严格遵守四层单向依赖墙与契约覆盖率门禁。
 
-本指南面向 CCB 引擎与核心子系统开发者，详尽说明如何为游戏底层的 C++ 类、方法与数据结构添加 **Sol2 原生绑定**，并将其安全地导出给 **CCB Lua 0.1** 运行时的完整标准化流程。
-
----
-
-## 1. 架构原则与安全模型
-
-在 CCB 引擎中，C++ 到 Lua 的导出必须遵循以下 3 大铁律：
-1. **代际安全句柄（Generation-Safe Handles）**：
-   - 严禁将裸 C++ 对象指针直接裸露给 Lua 长期持有。
-   - 所有动态生命周期实体（如 `Character*`、`item*`、`monster*`）必须包装在 `game_handle` 中，在每次解引用时校验 `runtime_generation` 和 `world_generation`，防止悬垂指针崩溃。
-2. **零拷贝内存直连（Zero-Copy Direct In-Memory Invocation）**：
-   - C++ 与 Lua 之间通过 Sol2 / Lua-C 虚拟机栈进行参数传递，禁止任何 JSON 字符串中转。
-3. **100% 契约覆盖率与静态类型保证**：
-   - 每一个新导出的 C++ 符号必须在 `data/lua/types/ccb_api_v5.d.lua` 中提供完整的 LuaLS 类型注解，并通过 `check_coverage.py` 门禁。
+> **已退休提示**：旧版 `ccb_api_v5.d.lua`、`catalua_*`、`require_capability` 与 `game.*` 命名空间已完全删除；唯一合法导出入口为 L2 `src/scripting/lua_platform/` 与 `data/lua/types/ccb_platform_v1.d.lua`。
 
 ---
 
-## 2. 步骤一：在 C++ 中编写原生绑定
+## 1. 四大导出铁律
 
-假设我们在 C++ 中新增了一个天气雷达系统 `weather_radar`，需要导出查询强对流风暴的方法：
+1. **严守 L1/L2 依赖反转**：
+   - 若游戏模拟（L1 `src/sim/`、`src/domains/`）需要主动回调 Lua，只能在 L1 `src/sim/scripting/`（`IScriptHookRegistry` / `IDomainScriptPort`）新增纯虚方法与值类型，再由 L2 `src/scripting/lua_platform/lua_script_hook_adapter.{h,cpp}` 实现；**L1 严禁 `#include` `sol` 或 `lua.hpp`**。
+2. **代际安全句柄（`game_handle`）与 `CcbResult` 信封**：
+   - 严禁向 Lua 返回裸 C++ 指针（`Character*`、`item*`、`vehicle*`、`monster*`）。
+   - 必须通过 `resolve_exact_character` / `resolve_exact_item_for_character` 等校验 `runtime_generation`、`world_generation` 与实体代数，并使用 `make_game_value_result` / `make_game_error_result` 包装结果。
+3. **零 JSON 中转，内存值/快照拷贝**：
+   - 使用 `sol2` 栈调用与 `src/scripting/lua_platform/lua_platform_values.h`（如 `script_value_map`、`read_optional_table`）传递有界结构化数据，禁止把内部容器裸引用暴露给 Lua 修改。
+4. **源码注册、LuaLS 声明与生成清单 100% 同步**：
+   - 每一个导出到 `ccb` 的表、函数与 `usertype` 必须同时在 `data/lua/types/ccb_platform_v1.d.lua` 完整注解，并更新生成清单与覆盖率。
+
+---
+
+## 2. 步骤一：在 `src/scripting/lua_platform/` 编写绑定
+
+按领域把实现放到 `src/scripting/lua_platform/<domain>/`（遵循 `<= 800` 行软上限），并在 `install_runtime_api` 或对应领域安装器中注册到 `ccb.services` / `ccb.content`：
 
 ```cpp
-// src/catalua_ui_weather.cpp
-#include "weather.h"
-#include "catalua_platform_content.h"
-#include <sol/sol.hpp>
+// 示例：在 src/scripting/lua_platform/<domain>/... 注册代际安全服务方法
+#include "scripting/lua_platform/lua_platform_handle.h"
+#include "scripting/lua_platform/lua_platform_sol.h"
 
-namespace catalua {
-
-// 1. 实现安全包装函数 (包含句柄与边界检查)
-sol::table get_storm_forecast(
-    lua_State *lua,
-    const game_handle &target_pos,
-    const int forecast_hours )
+namespace cata::lua_platform
 {
-    sol::state_view state( lua );
-    
-    // 权限检查: 确保调用方具备天气读取权限
-    require_capability( state, "game.read", "game.weather.get_storm_forecast" );
-    
-    // 调用底层 C++ 引擎方法 (纯内存直连)
-    const weather_forecast forecast = weather_manager::forecast_at( target_pos.pos(), forecast_hours );
-    
-    // 构造返回给 Lua 的表结构
-    sol::table result = state.create_table();
-    result["has_storm"] = forecast.has_storm;
-    result["intensity"] = forecast.intensity;
-    result["wind_speed"] = forecast.wind_speed;
-    result["predicted_turn"] = forecast.predicted_turn;
-    
-    return result;
+
+sol::table get_example_metric(
+    sol::this_state ts,
+    const game_handle &target_handle,
+    const std::function<game_handle_runtime()> &current_runtime,
+    const std::function<std::size_t()> &current_world_gen )
+{
+    sol::state_view lua( ts );
+    std::optional<game_handle_error> err;
+    Character *actor = resolve_exact_character(
+        target_handle, current_runtime(), current_world_gen(), err );
+    if( actor == nullptr ) {
+        return make_game_error_result( lua, *err );
+    }
+    return make_game_value_result( lua, sol::make_object( lua, actor->get_moves() ) );
 }
 
-// 2. 注册到 Lua 命名空间
-void register_weather_bindings( sol::state_view &lua ) {
-    sol::table weather_ns = lua["game"]["weather"].get_or_create<sol::table>();
-    
-    weather_ns["get_storm_forecast"] = &get_storm_forecast;
-}
-
-} // namespace catalua
+} // namespace cata::lua_platform
 ```
+
+注意事项：
+- 若需要修改模拟世界状态，通过 `WorldRuntime` / `WorldMutationLog` 协调，不要越过权限或写入阶段校验（`require_read` / `require_write`）。
+- 遵守 CMake `src/CMakeLists.txt` 中的 `CATA_ENABLE_LUA_PLATFORM` 条件开关与 `lua_platform_disabled.cpp` 空实现契约。
 
 ---
 
-## 3. 步骤二：编写 LuaLS 类型声明 (`.d.lua`)
+## 3. 步骤二：编写 `ccb_platform_v1.d.lua` LuaLS 声明
 
-在 `data/lua/types/ccb_api_v5.d.lua` 中添加对应的 IDE 类型提示：
+在 `data/lua/types/ccb_platform_v1.d.lua` 补充类型注解（不要写旧版 `game.*`）：
 
 ```lua
----@class WeatherForecast
----@field has_storm boolean 是否存在暴风雨
----@field intensity number 风暴强度指数 (0.0 ~ 1.0)
----@field wind_speed number 预测风速 (km/h)
----@field predicted_turn integer 预测降临的回合数
-
----查询指定坐标未来数小时的风暴气象预报
----@param target_pos Tripoint 目标三维网格坐标
----@param forecast_hours integer 预报展望小时数
----@return WeatherForecast 预报结构体
-function game.weather.get_storm_forecast(target_pos, forecast_hours) end
+---@param character GameHandle Exact live Character handle.
+---@return CcbResult result `value` is the actor's current move budget.
+function CcbCharactersApi.example_metric(character) end
 ```
 
 ---
 
-## 4. 步骤三：自动生成契约清单与覆盖率验证
+## 4. 步骤三：重新生成契约清单并运行全部门禁
 
-在终端中执行本地契约同步工具：
+在 CCB 主仓库根目录执行契约生成与全套单元测试：
 
-```bash
-# 1. 重新扫描 C++ 导出清单
-python3 tools/lua_api/generate_ccb_inventory.py
+```sh
+# 1. 重新扫描 C++ 原生注册清单
+python3 tools/lua_api/generate_platform_native_inventory.py
 
-# 2. 重新生成公共 API 契约与覆盖率
-python3 tools/lua_api/generate_public_contract.py
+# 2. 重新生成 Platform v1 公开契约与同步覆盖率
+python3 tools/lua_api/generate_platform_contract.py
+python3 tools/lua_api/generate_platform_coverage.py
 
-# 3. 运行 100% 覆盖率验证与单测 (CI 门禁)
-python3 tools/lua_api/check_coverage.py --require-complete
+# validation: lua-contract
 python3 tools/lua_api/check_luals_declarations.py
+python3 tools/lua_api/check_platform_native_inventory.py
+python3 tools/lua_api/check_platform_contract.py
+python3 tools/lua_api/check_platform_coverage.py
+python3 tools/lua_api/check_cmake_contract.py
 python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
 ```
 
-若全部通过，新导出的 C++ 方法即正式成为 **CCB Lua 0.1** 的一等公民，并在文档站重新构建时自动生成漂亮的 API 参考手册！
+最后再按三层测试金字塔运行受影响的 Tier 2（`ccb_headless`）与 Tier 3（`CATA_TEST_SUITE=lua`）C++ 回归测试，并在完成提交后从 `CCB-Docs` 执行一键单向同步。

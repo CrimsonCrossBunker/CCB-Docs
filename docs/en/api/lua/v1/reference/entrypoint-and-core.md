@@ -1,0 +1,605 @@
+---
+# GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
+id: api.lua.v1.reference.entrypoint-and-core
+title: 'Lua Platform v1: Entrypoint and Core Types'
+language: en
+status: active
+doc_type: generated-api
+audiences:
+- mod-author
+- api-user
+- experienced-contributor
+owners:
+- CCB Lua API maintainers
+reviewers:
+- Documentation reviewers
+- Lua API reviewers
+review_interval_days: 30
+last_human_reviewer: LYHGLYTX
+source_paths:
+- data/lua/reference/ccb_platform_api_v1.json
+- data/lua/types/ccb_platform_v1.d.lua
+source_symbols:
+- CcbPlatformV1
+- ModDefinition
+source_queries: []
+source_fingerprint: a92c3486b557372893925c61ea5bd60e6b736ada91dcfecf9b9d9d17dc4ccb09
+authority: api-contract
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
+generated: true
+generated_by: scripts/generate_lua_platform_v1_reference.py
+include_in_search: true
+include_in_ai_index: true
+translation_status: current
+translation_stale_since: null
+translation_source_fingerprint: 6d4e0878e6fb085a826e7f892528daeab6eaec1f8fc47bc6d98995d936851cac
+prerequisites:
+- api.lua.platform-v1.overview
+depends_on: []
+redirect_from: []
+supersedes: []
+license: CC-BY-SA-3.0
+attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
+example_validation_ids: []
+api_version: '1'
+deprecated: false
+deprecation_replacement: null
+risk_group: lua-api
+risk_level: high
+pending_source_pr: null
+stale_reason: null
+canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/
+alternate_urls:
+  zh: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/
+  en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/
+  x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/
+source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_urls:
+- path: data/lua/reference/ccb_platform_api_v1.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/reference/ccb_platform_api_v1.json
+- path: data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.entrypoint-and-core%29%3A+&body=Document+ID%3A+api.lua.v1.reference.entrypoint-and-core%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+---
+
+# Lua Platform v1: Entrypoint and Core Types
+
+> Generated from CCB Lua Platform v1 contracts and LuaLS declarations; do not edit by hand.
+> Verified commit: `3f9787e8f742d65abf6a85a51a6e99ac7bec5f31` · [Lua Platform v1 Overview](../overview.md) · [Complete Class & Function Index](class-index.md)
+
+<!-- ccb-lua-api-v1-summary: total_classes=1387 total_functions=1804 volume_classes=18 volume_functions=1 -->
+**Machine source:** `data/lua/reference/ccb_platform_api_v1.json`, `data/lua/types/ccb_platform_v1.d.lua`
+
+**Contract summary:** 1387 classes, 1804 functions, 52 type aliases, 184 native export roots (389 registration files); this volume covers 18 classes and 1 functions.
+
+**Reference Volumes:** **Lua Platform v1: Entrypoint and Core Types** · [Lua Platform v1: Content Definitions and Builders (ccb.content)](content.md) · [Lua Platform v1: Runtime and Event Hooks (ccb.runtime)](runtime-and-events.md) · [Lua Platform v1: Domain Services (ccb.services)](services.md) · [Lua Platform v1: NPC Dialogue System (ccb.dialogue)](dialogue.md) · [Lua Platform v1: State, Tasks, and Presentation](state-tasks-presentation.md) · [Lua Platform v1: Complete Class and Function Index](class-index.md)
+
+## Entrypoint and Runtime Contract
+
+The sole supported module entrypoint is `require("ccb")` (root class `CcbPlatformV1`, `platform_version = 1`). No global tables are injected (`global_tables = []`).
+
+## CcbPlatformV1 Root Namespaces
+
+| Field | Type | Target Volume |
+| --- | --- | --- |
+| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | [<code>ModDefinition</code>](#moddefinition) |
+| <code>content</code> | <code>CcbPlatformContent</code> | [<code>CcbPlatformContent</code>](content.md#ccbplatformcontent) |
+| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | [<code>CcbPlatformDialogueApi</code>](dialogue.md#ccbplatformdialogueapi) |
+| <code>platform_version</code> | <code>1</code> | <code>1</code> |
+| <code>presentation</code> | <code>CcbPlatformPresentation</code> | [<code>CcbPlatformPresentation</code>](state-tasks-presentation.md#ccbplatformpresentation) |
+| <code>runtime</code> | <code>CcbPlatformRuntime</code> | [<code>CcbPlatformRuntime</code>](runtime-and-events.md#ccbplatformruntime) |
+| <code>services</code> | <code>CcbPlatformServices</code> | [<code>CcbPlatformServices</code>](services.md#ccbplatformservices) |
+| <code>state</code> | <code>CcbPlatformState</code> | [<code>CcbPlatformState</code>](state-tasks-presentation.md#ccbplatformstate) |
+| <code>tasks</code> | <code>CcbPlatformTasks</code> | [<code>CcbPlatformTasks</code>](state-tasks-presentation.md#ccbplatformtasks) |
+
+## Native C++ Export Roots & Registration Files
+
+The contract registers **184** native export roots across **389** C++ registration source files.
+
+| Lua Name | C++ Type | Installer | Source |
+| --- | --- | --- | --- |
+| <code>AchievementDefinition</code> | <code>achievement_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:132</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L132) |
+| <code>ActivityTypeDefinition</code> | <code>activity_type_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:383</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L383) |
+| <code>AddictionTypeDefinition</code> | <code>addiction_type_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:58</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L58) |
+| <code>AmmoEffectDefinition</code> | <code>ammo_effect_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:498</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L498) |
+| <code>AmmunitionTypeDefinition</code> | <code>ammunition_type_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:645</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L645) |
+| <code>AnatomyDefinition</code> | <code>anatomy_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:222</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L222) |
+| <code>AsciiArtDefinition</code> | <code>ascii_art_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:335</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L335) |
+| <code>AttackVectorDefinition</code> | <code>attack_vector_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:97</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L97) |
+| <code>BashDamageProfileDefinition</code> | <code>bash_damage_profile_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:342</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L342) |
+| <code>BehaviorDefinition</code> | <code>behavior_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:115</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L115) |
+| <code>BionicDefinition</code> | <code>bionic_definition_handle</code> | <code>platform_v1.character_content_transaction.install_character_usertypes_abilities</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:67</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L67) |
+| <code>BlacklistDefinition</code> | <code>blacklist_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L136) |
+| <code>BodyGraphDefinition</code> | <code>body_graph_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:226</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L226) |
+| <code>BodyPartDefinition</code> | <code>body_part_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:189</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L189) |
+| <code>ButcheryRequirementDefinition</code> | <code>butchery_requirement_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:483</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L483) |
+| <code>CampExpansionToken</code> | <code>camp_expansion_token</code> | <code>shared.install_camp_api</code> | [<code>src/scripting/lua_platform/lua_platform_camps.cpp:49</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_camps.cpp#L49) |
+| <code>CampTaskToken</code> | <code>camp_task_token</code> | <code>shared.install_camp_api</code> | [<code>src/scripting/lua_platform/lua_platform_camps.cpp:18</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_camps.cpp#L18) |
+| <code>CharacterModifierDefinition</code> | <code>character_modifier_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:61</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L61) |
+| <code>CityDefinition</code> | <code>city_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_biomes_missions</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:559</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L559) |
+| <code>ClimbingAidDefinition</code> | <code>climbing_aid_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:71</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L71) |
+| <code>ClothingModDefinition</code> | <code>clothing_mod_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:345</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L345) |
+| <code>ComputerAccessContext</code> | <code>computer_access_context</code> | <code>platform_v1.install_runtime_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime_services.cpp:680</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime_services.cpp#L680) |
+| <code>ConnectGroupDefinition</code> | <code>connect_group_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:82</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L82) |
+| <code>ConstructionCategoryDefinition</code> | <code>construction_category_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:317</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L317) |
+| <code>ConstructionDefinition</code> | <code>construction_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:106</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L106) |
+| <code>ConstructionGroupDefinition</code> | <code>construction_group_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:319</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L319) |
+| <code>DamageInfoOrderDefinition</code> | <code>damage_info_order_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:326</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L326) |
+| <code>DamageTypeDefinition</code> | <code>damage_type_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:627</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L627) |
+| <code>DimensionDefinition</code> | <code>dimension_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_highways_cities</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:531</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L531) |
+| <code>DimensionRegionLayoutDefinition</code> | <code>dimension_region_layout_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_highways_cities</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L526) |
+| <code>DiseaseTypeDefinition</code> | <code>disease_type_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:55</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L55) |
+| <code>DreamDefinition</code> | <code>dream_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:130</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L130) |
+| <code>EffectTypeDefinition</code> | <code>effect_type_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L123) |
+| <code>EmissionDefinition</code> | <code>emission_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:71</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L71) |
+| <code>EnchantmentDefinition</code> | <code>enchantment_definition_handle</code> | <code>platform_v1.character_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:261</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L261) |
+| <code>EndScreenDefinition</code> | <code>end_screen_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:378</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L378) |
+| <code>EventStatisticDefinition</code> | <code>event_statistic_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:87</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L87) |
+| <code>EventTransformationDefinition</code> | <code>event_transformation_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:81</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L81) |
+| <code>ExplosionLightDefinition</code> | <code>explosion_light_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:54</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L54) |
+| <code>FactionDefinition</code> | <code>faction_handle</code> | <code>platform_v1.world_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_world_content.cpp:29</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_world_content.cpp#L29) |
+| <code>FactionMissionDefinition</code> | <code>faction_mission_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_biomes_missions</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:574</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L574) |
+| <code>FaultDefinition</code> | <code>fault_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L123) |
+| <code>FaultFixDefinition</code> | <code>fault_fix_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L127) |
+| <code>FaultGroupDefinition</code> | <code>fault_group_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:50</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L50) |
+| <code>FieldTypeDefinition</code> | <code>field_type_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:164</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L164) |
+| <code>ForestBiomeComponentDefinition</code> | <code>forest_biome_component_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_biomes_missions</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:552</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L552) |
+| <code>ForestBiomeMapgenDefinition</code> | <code>forest_biome_mapgen_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_biomes_missions</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:614</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L614) |
+| <code>FurnitureDefinition</code> | <code>furniture_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L112) |
+| <code>GameEnum</code> | <code>script_enum_value</code> | <code>shared.install_enum_value_api</code> | [<code>src/scripting/lua_platform/lua_platform_bindings_enums.cpp:518</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_bindings_enums.cpp#L518) |
+| <code>GameHandle</code> | <code>game_handle</code> | <code>shared.install_game_handle_api</code> | [<code>src/scripting/lua_platform/lua_platform_handle.cpp:692</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_handle.cpp#L692) |
+| <code>GameId</code> | <code>script_game_id</code> | <code>shared.install_value_type_api</code> | [<code>src/scripting/lua_platform/lua_platform_bindings_values.cpp:642</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_bindings_values.cpp#L642) |
+| <code>GateDefinition</code> | <code>gate_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:119</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L119) |
+| <code>HarvestDefinition</code> | <code>harvest_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:314</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L314) |
+| <code>HarvestDropTypeDefinition</code> | <code>harvest_drop_type_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:310</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L310) |
+| <code>HelpTopicDefinition</code> | <code>help_topic_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:389</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L389) |
+| <code>HitRangeDefinition</code> | <code>hit_range_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:340</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L340) |
+| <code>HordeEntityToken</code> | <code>horde_entity_token</code> | <code>shared.install_horde_api</code> | [<code>src/scripting/lua_platform/lua_platform_hordes.cpp:251</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_hordes.cpp#L251) |
+| <code>ItemActionDefinition</code> | <code>item_action_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L489) |
+| <code>ItemCategoryDefinition</code> | <code>item_category_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L648) |
+| <code>ItemDefinition</code> | <code>item_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_item_def</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:387</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L387) |
+| <code>ItemGroupDefinition</code> | <code>item_group_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:492</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L492) |
+| <code>ItemMigrationDefinition</code> | <code>item_migration_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:487</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L487) |
+| <code>ItemUseContext</code> | <code>use_context_data</code> | <code>platform_v1.install_runtime_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime_services.cpp:665</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime_services.cpp#L665) |
+| <code>JsonFlagDefinition</code> | <code>json_flag_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:618</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L618) |
+| <code>LegacyHordeToken</code> | <code>legacy_horde_token</code> | <code>shared.install_horde_api</code> | [<code>src/scripting/lua_platform/lua_platform_hordes.cpp:291</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_hordes.cpp#L291) |
+| <code>LimbScoreDefinition</code> | <code>limb_score_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L338) |
+| <code>LocalizedText</code> | <code>detail::localized_text</code> | <code>platform_v1.install_mod_definition</code> | [<code>src/scripting/lua_platform/lua_platform_loader.cpp:33</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_loader.cpp#L33) |
+| <code>MagicTypeDefinition</code> | <code>magic_type_definition_handle</code> | <code>platform_v1.character_content_transaction.install_character_usertypes_abilities</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:153</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L153) |
+| <code>MapExtraCollectionDefinition</code> | <code>map_extra_collection_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:36</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L36) |
+| <code>MapExtraDefinition</code> | <code>map_extra_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:138</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L138) |
+| <code>MapTileToken</code> | <code>map_tile_token</code> | <code>shared.install_map_api</code> | [<code>src/scripting/lua_platform/lua_platform_world.cpp:19</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_world.cpp#L19) |
+| <code>MapgenPatch</code> | <code>mapgen_patch</code> | <code>shared.install_mapgen_service_api</code> | [<code>src/scripting/lua_platform/lua_platform_mapgen.cpp:378</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_mapgen.cpp#L378) |
+| <code>MapgenUpdateToken</code> | <code>mapgen_update_token</code> | <code>shared.install_mapgen_service_api</code> | [<code>src/scripting/lua_platform/lua_platform_mapgen.cpp:351</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_mapgen.cpp#L351) |
+| <code>MartialArtDefinition</code> | <code>martial_art_definition_handle</code> | <code>platform_v1.character_content_transaction.install_character_usertypes_abilities</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:145</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L145) |
+| <code>MaterialDefinition</code> | <code>material_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:635</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L635) |
+| <code>MathFunctionDefinition</code> | <code>math_function_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:622</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L622) |
+| <code>MigrationDefinition</code> | <code>migration_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:147</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L147) |
+| <code>MissionDefinition</code> | <code>mission_definition_handle</code> | <code>platform_v1.character_content_transaction.install_character_usertypes_abilities</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:109</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L109) |
+| <code>MissionToken</code> | <code>mission_token</code> | <code>shared.install_mission_api</code> | [<code>src/scripting/lua_platform/lua_platform_missions.cpp:698</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_missions.cpp#L698) |
+| <code>ModDefinition</code> | <code>mod_definition</code> | <code>platform_v1.install_mod_definition</code> | [<code>src/scripting/lua_platform/lua_platform_loader.cpp:34</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_loader.cpp#L34) |
+| <code>MonsterAdjustmentDefinition</code> | <code>monster_adjustment_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L154) |
+| <code>MonsterAttackDefinition</code> | <code>monster_attack_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:149</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L149) |
+| <code>MonsterDefinition</code> | <code>monster_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:25</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L25) |
+| <code>MonsterFactionDefinition</code> | <code>monster_faction_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:75</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L75) |
+| <code>MonsterFlagDefinition</code> | <code>monster_flag_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:59</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L59) |
+| <code>MonsterGroupDefinition</code> | <code>monster_group_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:301</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L301) |
+| <code>MoodFaceDefinition</code> | <code>mood_face_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:323</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L323) |
+| <code>MoraleTypeDefinition</code> | <code>morale_type_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:51</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L51) |
+| <code>MovementModeDefinition</code> | <code>movement_mode_definition_handle</code> | <code>platform_v1.character_content_transaction.install_character_usertypes_abilities</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L163) |
+| <code>MutationCategoryDefinition</code> | <code>mutation_category_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:85</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L85) |
+| <code>MutationDefinition</code> | <code>mutation_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:90</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L90) |
+| <code>MutationTypeDefinition</code> | <code>mutation_type_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:79</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L79) |
+| <code>NamedColorDefinition</code> | <code>named_color_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:331</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L331) |
+| <code>NestedRecipeCategoryDefinition</code> | <code>nested_recipe_category_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:458</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L458) |
+| <code>NpcClassDefinition</code> | <code>npc_class_handle</code> | <code>platform_v1.world_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_world_content.cpp:31</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_world_content.cpp#L31) |
+| <code>NpcDefinition</code> | <code>npc_handle</code> | <code>platform_v1.world_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_world_content.cpp:33</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_world_content.cpp#L33) |
+| <code>NullValue</code> | <code>script_null_value</code> | <code>shared.install_value_type_api</code> | [<code>src/scripting/lua_platform/lua_platform_bindings_values.cpp:638</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_bindings_values.cpp#L638) |
+| <code>OmtPlaceholderDefinition</code> | <code>omt_placeholder_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_highways_cities</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:535</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L535) |
+| <code>OptionSliderDefinition</code> | <code>option_slider_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_highways_cities</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:518</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L518) |
+| <code>OverlayOrderDefinition</code> | <code>overlay_order_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:367</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L367) |
+| <code>OvermapConnectionDefinition</code> | <code>overmap_connection_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:304</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L304) |
+| <code>OvermapLandUseCodeDefinition</code> | <code>overmap_land_use_code_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:348</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L348) |
+| <code>OvermapLocationDefinition</code> | <code>overmap_location_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:33</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L33) |
+| <code>OvermapSpecialDefinition</code> | <code>special_handle</code> | <code>platform_v1.world_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_world_content.cpp:37</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_world_content.cpp#L37) |
+| <code>OvermapTerrainDefinition</code> | <code>omt_handle</code> | <code>platform_v1.world_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_world_content.cpp:35</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_world_content.cpp#L35) |
+| <code>OvermapTileToken</code> | <code>overmap_tile_token</code> | <code>shared.install_overmap_api</code> | [<code>src/scripting/lua_platform/lua_platform_overmap.cpp:398</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_overmap.cpp#L398) |
+| <code>OvermapVisionDefinition</code> | <code>overmap_vision_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:29</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L29) |
+| <code>PlantLifecycleDefinition</code> | <code>plant_lifecycle_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:454</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L454) |
+| <code>PlatformCanvasContext</code> | <code>platform_canvas_context</code> | <code>platform_v1.install_runtime_dialogue_presentation_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime_dialogue.cpp:274</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime_dialogue.cpp#L274) |
+| <code>PlatformDialogueContext</code> | <code>platform_dialogue_context</code> | <code>platform_v1.install_runtime_dialogue_presentation_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime_dialogue.cpp:291</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime_dialogue.cpp#L291) |
+| <code>PlaylistDefinition</code> | <code>playlist_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:398</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L398) |
+| <code>PointCoord</code> | <code>script_point_coord</code> | <code>shared.install_coordinate_value_api</code> | [<code>src/scripting/lua_platform/lua_platform_bindings_coords.cpp:495</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_bindings_coords.cpp#L495) |
+| <code>PostProcessGeneratorDefinition</code> | <code>post_process_generator_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:288</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L288) |
+| <code>ProfessionDefinition</code> | <code>profession_definition_handle</code> | <code>platform_v1.character_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:226</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L226) |
+| <code>ProfessionGroupDefinition</code> | <code>profession_group_definition_handle</code> | <code>platform_v1.character_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:246</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L246) |
+| <code>ProfessionItemBonusDefinition</code> | <code>profession_item_bonus_definition_handle</code> | <code>platform_v1.character_content_transaction.install_character_usertypes_abilities</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:126</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L126) |
+| <code>ProfessionItemSubstitutionDefinition</code> | <code>profession_item_substitution_definition_handle</code> | <code>platform_v1.character_content_transaction.install_character_usertypes_abilities</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:122</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L122) |
+| <code>ProficiencyCategoryDefinition</code> | <code>proficiency_category_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:656</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L656) |
+| <code>ProficiencyDefinition</code> | <code>proficiency_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:659</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L659) |
+| <code>RecipeCategoryDefinition</code> | <code>crafting_category_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:652</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L652) |
+| <code>RecipeDefinition</code> | <code>recipe_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:427</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L427) |
+| <code>RecipeGroupDefinition</code> | <code>recipe_group_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:473</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L473) |
+| <code>RegionSettingsCityDefinition</code> | <code>region_settings_city_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_biomes_missions</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:594</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L594) |
+| <code>RegionSettingsDefinition</code> | <code>region_settings_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_highways_cities</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:481</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L481) |
+| <code>RegionSettingsForestDefinition</code> | <code>region_settings_forest_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:673</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L673) |
+| <code>RegionSettingsForestMapgenDefinition</code> | <code>region_settings_forest_mapgen_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:700</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L700) |
+| <code>RegionSettingsForestTrailDefinition</code> | <code>region_settings_forest_trail_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:716</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L716) |
+| <code>RegionSettingsHighwayDefinition</code> | <code>region_settings_highway_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_highways_cities</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:449</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L449) |
+| <code>RegionSettingsLakeDefinition</code> | <code>region_settings_lake_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L649) |
+| <code>RegionSettingsMapExtrasDefinition</code> | <code>region_settings_map_extras_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:705</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L705) |
+| <code>RegionSettingsOceanDefinition</code> | <code>region_settings_ocean_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:662</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L662) |
+| <code>RegionSettingsRavineDefinition</code> | <code>region_settings_ravine_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:642</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L642) |
+| <code>RegionSettingsRiverDefinition</code> | <code>region_settings_river_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L690) |
+| <code>RegionSettingsTerrainFurnitureDefinition</code> | <code>region_settings_terrain_furniture_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L710) |
+| <code>RegionTerrainFurnitureDefinition</code> | <code>region_terrain_furniture_definition_handle</code> | <code>platform_v1.worldgen_content_transaction.install_worldgen_usertypes_biomes_missions</code> | [<code>src/scripting/lua_platform/lua_platform_content_worldgen.cpp:543</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_worldgen.cpp#L543) |
+| <code>RelicProcgenDefinition</code> | <code>relic_procgen_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:90</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L90) |
+| <code>RequirementDefinition</code> | <code>requirement_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:463</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L463) |
+| <code>RotatableSymbolDefinition</code> | <code>rotatable_symbol_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:333</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L333) |
+| <code>ScenarioDefinition</code> | <code>scenario_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L292) |
+| <code>ScentTypeDefinition</code> | <code>scent_type_definition_handle</code> | <code>platform_v1.items_content_transaction.install_items_usertypes_recipes_groups</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:479</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L479) |
+| <code>ScoreDefinition</code> | <code>score_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:364</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L364) |
+| <code>ScriptMapgenContext</code> | <code>script_mapgen_context</code> | <code>shared.install_script_mapgen_context_api</code> | [<code>src/scripting/lua_platform/lua_platform_mapgen.cpp:409</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_mapgen.cpp#L409) |
+| <code>ShopkeeperDefinition</code> | <code>shopkeeper_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:148</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L148) |
+| <code>SkillDefinition</code> | <code>skill_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:599</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L599) |
+| <code>SkillDisplayDefinition</code> | <code>skill_display_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:596</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L596) |
+| <code>SnippetCategoryDefinition</code> | <code>snippet_category_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:393</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L393) |
+| <code>SoundEffectDefinition</code> | <code>sound_effect_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:402</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L402) |
+| <code>SpeciesDefinition</code> | <code>species_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_creatures_usertypes_monsters_mutations</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:62</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L62) |
+| <code>SpeechPoolDefinition</code> | <code>speech_pool_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:374</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L374) |
+| <code>SpeedDescriptionDefinition</code> | <code>speed_description_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:307</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L307) |
+| <code>SpellDefinition</code> | <code>spell_definition_handle</code> | <code>platform_v1.character_content_transaction.install_character_usertypes_abilities</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:91</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L91) |
+| <code>StartLocationDefinition</code> | <code>start_location_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:66</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L66) |
+| <code>StaticDialogueAction</code> | <code>loader_detail::static_dialogue_action</code> | <code>platform_v1.initialize_state</code> | [<code>src/scripting/lua_platform/lua_platform_loader.cpp:196</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_loader.cpp#L196) |
+| <code>StaticDialoguePredicate</code> | <code>loader_detail::static_dialogue_predicate</code> | <code>platform_v1.initialize_state</code> | [<code>src/scripting/lua_platform/lua_platform_loader.cpp:194</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_loader.cpp#L194) |
+| <code>SubBodyPartDefinition</code> | <code>sub_body_part_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L171) |
+| <code>TechniqueDefinition</code> | <code>technique_definition_handle</code> | <code>platform_v1.character_content_transaction.install_character_usertypes_abilities</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:130</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L130) |
+| <code>TerrainDefinition</code> | <code>terrain_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:116</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L116) |
+| <code>TerrainTransformDefinition</code> | <code>terrain_transform_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L285) |
+| <code>TimeDuration</code> | <code>script_time_duration</code> | <code>shared.install_value_type_api</code> | [<code>src/scripting/lua_platform/lua_platform_bindings_values.cpp:673</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_bindings_values.cpp#L673) |
+| <code>TimePoint</code> | <code>script_time_point</code> | <code>shared.install_value_type_api</code> | [<code>src/scripting/lua_platform/lua_platform_bindings_values.cpp:691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_bindings_values.cpp#L691) |
+| <code>ToolQualityDefinition</code> | <code>tool_quality_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L592) |
+| <code>TradeQuoteToken</code> | <code>trade_quote_token</code> | <code>shared.install_trade_api</code> | [<code>src/scripting/lua_platform/lua_platform_trade.cpp:195</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_trade.cpp#L195) |
+| <code>TraitGroupDefinition</code> | <code>trait_group_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:152</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L152) |
+| <code>TrapDefinition</code> | <code>trap_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:102</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L102) |
+| <code>TripointCoord</code> | <code>script_tripoint_coord</code> | <code>shared.install_coordinate_value_api</code> | [<code>src/scripting/lua_platform/lua_platform_bindings_coords.cpp:532</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_bindings_coords.cpp#L532) |
+| <code>UnitValue</code> | <code>script_unit_value</code> | <code>shared.install_value_type_api</code> | [<code>src/scripting/lua_platform/lua_platform_bindings_values.cpp:653</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_bindings_values.cpp#L653) |
+| <code>VehicleColorPaletteDefinition</code> | <code>vehicle_color_palette_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:297</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L297) |
+| <code>VehicleDefinition</code> | <code>vehicle_handle</code> | <code>platform_v1.world_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_world_content.cpp:41</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_world_content.cpp#L41) |
+| <code>VehicleGroupDefinition</code> | <code>vehicle_group_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:40</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L40) |
+| <code>VehiclePartCategoryDefinition</code> | <code>vehicle_part_category_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:329</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L329) |
+| <code>VehiclePartDefinition</code> | <code>vpart_handle</code> | <code>platform_v1.world_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_world_content.cpp:39</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_world_content.cpp#L39) |
+| <code>VehiclePartLocationDefinition</code> | <code>vehicle_part_location_definition_handle</code> | <code>platform_v1.content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:321</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L321) |
+| <code>VehiclePlacementDefinition</code> | <code>vehicle_placement_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:43</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L43) |
+| <code>VehicleSpawnDefinition</code> | <code>vehicle_spawn_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:47</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L47) |
+| <code>VitaminDefinition</code> | <code>vitamin_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:610</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L610) |
+| <code>WeakpointSetDefinition</code> | <code>weakpoint_set_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:155</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L155) |
+| <code>WeaponCategoryDefinition</code> | <code>weapon_category_definition_handle</code> | <code>platform_v1.items_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_items.cpp:664</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_items.cpp#L664) |
+| <code>WeatherGeneratorDefinition</code> | <code>weather_generator_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L142) |
+| <code>WeatherTypeDefinition</code> | <code>weather_type_definition_handle</code> | <code>platform_v1.content_transaction.install_core_content_usertypes_mechanics</code> | [<code>src/scripting/lua_platform/lua_platform_runtime.cpp:75</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.cpp#L75) |
+| <code>WidgetDefinition</code> | <code>widget_definition_handle</code> | <code>platform_v1.character_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_character.cpp:250</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_character.cpp#L250) |
+| <code>WoundDefinition</code> | <code>wound_type_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:178</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L178) |
+| <code>WoundFixDefinition</code> | <code>wound_fix_definition_handle</code> | <code>platform_v1.creatures_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_creatures.cpp:211</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_creatures.cpp#L211) |
+| <code>ZoneToken</code> | <code>script_zone_token</code> | <code>shared.install_zone_api</code> | [<code>src/scripting/lua_platform/lua_platform_zones.cpp:271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_zones.cpp#L271) |
+| <code>ZoneTypeDefinition</code> | <code>zone_type_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:371</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L371) |
+
+## Core Contracts and Value Types
+
+### CcbPlatformV1
+
+<!-- ccb-lua-class:CcbPlatformV1 -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18839</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L18839)
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>platform_version</code> | <code>1</code> | none |
+| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | none |
+| <code>content</code> | <code>CcbPlatformContent</code> | none |
+| <code>runtime</code> | <code>CcbPlatformRuntime</code> | none |
+| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | none |
+| <code>state</code> | <code>CcbPlatformState</code> | none |
+| <code>tasks</code> | <code>CcbPlatformTasks</code> | none |
+| <code>presentation</code> | <code>CcbPlatformPresentation</code> | none |
+| <code>services</code> | <code>CcbPlatformServices</code> | none |
+
+### ModDefinition
+
+<!-- ccb-lua-class:ModDefinition -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:667</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L667)
+
+**Fields (19):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>data_path</code> | <code>string</code> | none |
+| <code>load_with_data</code> | <code>boolean</code> | none |
+| <code>ordered_data_files</code> | <code>boolean</code> | none |
+| <code>id</code> | <code>string</code> | none |
+| <code>name</code> | <code>string</code> | none |
+| <code>version</code> | <code>string</code> | none |
+| <code>entry</code> | <code>string</code> | none |
+| <code>dependencies</code> | <code>string[]</code> | none |
+| <code>authors</code> | <code>string[]</code> | none |
+| <code>description</code> | <code>string</code> | none |
+| <code>category</code> | <code>string</code> | none |
+| <code>core</code> | <code>boolean</code> | none |
+| <code>conflicts</code> | <code>string[]</code> | none |
+| <code>maintainers</code> | <code>string[]</code> | none |
+| <code>loading_images</code> | <code>string[]</code> | none |
+| <code>disable_other_loading_screens</code> | <code>boolean</code> | none |
+| <code>obsolete</code> | <code>boolean</code> | none |
+| <code>world_options</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | none |
+| <code>interaction_world_options</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | none |
+
+### ModDefinitionOptions
+
+<!-- ccb-lua-class:ModDefinitionOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:646</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L646)
+
+**Fields (19):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>data_path?</code> | <code>string</code> | Native and ordered content directory relative to the Mod root. The entry and its modules resolve from the Mod root. |
+| <code>id?</code> | <code>string</code> | Stable 1-256-byte Mod id without `#`; defaults to the root directory name when omitted. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | 1-512-byte display name; defaults to the resolved Mod id. |
+| <code>version?</code> | <code>string</code> | 1-128-byte author-defined Mod version. |
+| <code>entry?</code> | <code>string</code> | Root-relative entry path of at most 4096 bytes; defaults to main.lua. A Mod declaring static data files or world options can omit main.lua. |
+| <code>load_with_data?</code> | <code>boolean</code> | Execute the static entry in native Mod and companion order during world loading. |
+| <code>ordered_data_files?</code> | <code>boolean</code> | Load .data.lua static definition files among JSON files under the Mod's data directory and active companion directories. The regular entry keeps its usual phase. |
+| <code>dependencies?</code> | <code>string[]</code> | Dense one-based array of at most 256 unique stable Mod ids loaded before this Mod. |
+| <code>authors?</code> | <code>string[]</code> | Dense one-based array of unique author names. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing Mod description of at most 4096 bytes. |
+| <code>category?</code> | <code>string</code> | Existing Mod-list category id. |
+| <code>core?</code> | <code>boolean</code> | Whether this is a core Mod. |
+| <code>conflicts?</code> | <code>string[]</code> | Stable Mod IDs incompatible with this Mod. |
+| <code>maintainers?</code> | <code>string[]</code> | Maintainer names. |
+| <code>loading_images?</code> | <code>string[]</code> | Loading image filenames relative to the Mod tree. |
+| <code>disable_other_loading_screens?</code> | <code>boolean</code> | Use this Mod's loading images in place of other loading screens. |
+| <code>obsolete?</code> | <code>boolean</code> | Keep the Mod available to existing saves only. |
+| <code>world_options?</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | World or external options applied after this Mod's JSON and before the next Mod. Later Mod and interaction overrides retain priority. |
+| <code>interaction_world_options?</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | Options keyed by active companion Mod id; applied after the JSON for that companion in native interaction order. |
+
+### CcbResult
+
+<!-- ccb-lua-class:CcbResult -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L10)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>ok</code> | <code>boolean</code> | True only when `value` is present. |
+| <code>value?</code> | <code>any</code> | Detached value returned by the Platform operation. |
+| <code>error?</code> | <code>CcbPlatformResultError</code> | Present when the exact handle or value was rejected. |
+
+### CcbPlatformResultError
+
+<!-- ccb-lua-class:CcbPlatformResultError -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L6)
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>code</code> | <code>string</code> | Stable fail-closed error code. |
+| <code>message</code> | <code>string</code> | Human-readable diagnostic. |
+
+### GameHandle
+
+<!-- ccb-lua-class:GameHandle -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:240</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L240)
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>kind</code> | <code>&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;vehicle&#x27;&#124;&#x27;vehicle_part&#x27;&#124;&#x27;camp&#x27;&#124;&#x27;none&#x27;</code> | Broad native storage kind. |
+| <code>subtype</code> | <code>&#x27;avatar&#x27;&#124;&#x27;character&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;vehicle&#x27;&#124;&#x27;vehicle_part&#x27;&#124;&#x27;camp&#x27;</code> | Diagnostic subtype hint; exact domain APIs validate the live subtype again. |
+| <code>locator</code> | <code>table&lt;string, any&gt;</code> | Bounded locator copied from native identity data. |
+| <code>identity_generation</code> | <code>integer</code> | Native identity generation; changes when the referenced object is replaced, relocated, unloaded, or retired. |
+| <code>is_valid</code> | <code>fun(self: GameHandle): boolean</code> | False after owner/runtime/world/entity invalidation. |
+| <code>status</code> | <code>fun(self: GameHandle): CcbResult</code> | Typed status with a fail-closed error when stale, dead, or destroyed. |
+
+### CcbHandlesApi
+
+<!-- ccb-lua-class:CcbHandlesApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:640</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L640)
+
+**Methods and Functions (1):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbHandlesApi.avatar --><code>CcbHandlesApi.avatar()</code> | none | <code>GameHandle</code> | none |
+
+### GameId
+
+<!-- ccb-lua-class:GameId -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L15)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>kind</code> | <code>string</code> | Native typed-id kind. |
+| <code>value</code> | <code>string</code> | Stable string id. |
+| <code>is_null</code> | <code>fun(self: GameId): boolean</code> | none |
+| <code>is_valid</code> | <code>fun(self: GameId): boolean</code> | none |
+
+**Operators:** <code>eq(GameId): boolean</code>
+
+### GameEnum
+
+<!-- ccb-lua-class:GameEnum -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:22</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L22)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>kind</code> | <code>string</code> | Native enum kind. |
+| <code>name</code> | <code>string</code> | Stable enum name. |
+| <code>ordinal</code> | <code>integer</code> | Native enum ordinal. |
+
+**Operators:** <code>eq(GameEnum): boolean</code>
+
+### PointCoord
+
+<!-- ccb-lua-class:PointCoord -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:28</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L28)
+
+**Fields (18):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>origin</code> | <code>string</code> | Coordinate origin tag. |
+| <code>scale</code> | <code>string</code> | Coordinate scale tag. |
+| <code>type</code> | <code>string</code> | Native coordinate type. |
+| <code>x</code> | <code>integer</code> | none |
+| <code>y</code> | <code>integer</code> | none |
+| <code>xy</code> | <code>fun(self: PointCoord): PointCoord</code> | none |
+| <code>add</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | none |
+| <code>subtract</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | none |
+| <code>scale_by</code> | <code>fun(self: PointCoord, factor: integer): PointCoord</code> | none |
+| <code>compare</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | none |
+| <code>square_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | none |
+| <code>game_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | Uses the game's square/trigonometric distance setting, retaining native float rounding and integer truncation; wide axes do not overflow native ints. |
+| <code>manhattan_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | none |
+| <code>euclidean_distance</code> | <code>fun(self: PointCoord, other: PointCoord): number</code> | none |
+| <code>project_to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | none |
+| <code>project_remain</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | none |
+| <code>project_combine</code> | <code>fun(self: PointCoord, remainder: PointCoord): PointCoord</code> | none |
+| <code>to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | none |
+
+**Operators:** <code>add(PointCoord): PointCoord</code>, <code>sub(PointCoord): PointCoord</code>, <code>mul(integer): PointCoord</code>, <code>unm: PointCoord</code>, <code>eq(PointCoord): boolean</code>
+
+### TripointCoord
+
+<!-- ccb-lua-class:TripointCoord -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:54</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L54) · **Inherits:** [<code>PointCoord</code>](#pointcoord)
+
+**Fields (11):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>game_distance</code> | <code>fun(self: TripointCoord, other: TripointCoord): integer</code> | none |
+| <code>z</code> | <code>integer</code> | none |
+| <code>xy</code> | <code>fun(self: TripointCoord): PointCoord</code> | none |
+| <code>add</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | none |
+| <code>subtract</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | none |
+| <code>mirror_around</code> | <code>fun(self: TripointCoord, center: TripointCoord): TripointCoord</code> | Reflects self around center (2 * center - self), retaining matching origin and scale. Uses wide intermediates; rejects mixed coordinate frames and out-of-range final axes. |
+| <code>scale_by</code> | <code>fun(self: TripointCoord, factor: integer): TripointCoord</code> | none |
+| <code>project_to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | none |
+| <code>project_remain</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | none |
+| <code>project_combine</code> | <code>fun(self: TripointCoord, remainder: TripointCoord): TripointCoord</code> | none |
+| <code>to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | none |
+
+### TimeDuration
+
+<!-- ccb-lua-class:TimeDuration -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:101</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L101)
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>turns</code> | <code>integer</code> | none |
+| <code>value</code> | <code>integer</code> | none |
+| <code>display</code> | <code>fun(self: TimeDuration): string</code> | none |
+| <code>compare</code> | <code>fun(self: TimeDuration, other: TimeDuration): integer</code> | none |
+| <code>scale</code> | <code>fun(self: TimeDuration, factor: number): TimeDuration</code> | none |
+| <code>divide</code> | <code>fun(self: TimeDuration, divisor: number): TimeDuration</code> | none |
+
+**Operators:** <code>add(TimeDuration): TimeDuration</code>, <code>sub(TimeDuration): TimeDuration</code>, <code>mul(number): TimeDuration</code>, <code>div(number): TimeDuration</code>, <code>unm: TimeDuration</code>, <code>eq(TimeDuration): boolean</code>
+
+### TimePoint
+
+<!-- ccb-lua-class:TimePoint -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:115</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L115)
+
+**Fields (14):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>turn</code> | <code>integer</code> | none |
+| <code>display</code> | <code>fun(self: TimePoint): string</code> | none |
+| <code>compare</code> | <code>fun(self: TimePoint, other: TimePoint): integer</code> | none |
+| <code>hour_of_day</code> | <code>fun(self: TimePoint): integer</code> | none |
+| <code>minute_of_hour</code> | <code>fun(self: TimePoint): integer</code> | none |
+| <code>second_of_minute</code> | <code>fun(self: TimePoint): integer</code> | none |
+| <code>season</code> | <code>fun(self: TimePoint): string</code> | none |
+| <code>moon_phase</code> | <code>fun(self: TimePoint): string</code> | none |
+| <code>sunrise</code> | <code>fun(self: TimePoint): TimePoint</code> | none |
+| <code>sunset</code> | <code>fun(self: TimePoint): TimePoint</code> | none |
+| <code>is_dawn</code> | <code>fun(self: TimePoint): boolean</code> | none |
+| <code>is_day</code> | <code>fun(self: TimePoint): boolean</code> | none |
+| <code>is_dusk</code> | <code>fun(self: TimePoint): boolean</code> | none |
+| <code>is_night</code> | <code>fun(self: TimePoint): boolean</code> | none |
+
+**Operators:** <code>add(TimeDuration): TimePoint</code>, <code>sub(TimePoint|TimeDuration): TimeDuration|TimePoint</code>, <code>eq(TimePoint): boolean</code>
+
+### UnitValue
+
+<!-- ccb-lua-class:UnitValue -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:164</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L164)
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>kind</code> | <code>string</code> | Native unit kind. |
+| <code>value</code> | <code>number</code> | none |
+| <code>canonical_unit</code> | <code>string</code> | none |
+| <code>is_integral</code> | <code>boolean</code> | none |
+| <code>add</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | none |
+| <code>subtract</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | none |
+| <code>scale</code> | <code>fun(self: UnitValue, factor: number): UnitValue</code> | none |
+| <code>compare</code> | <code>fun(self: UnitValue, other: UnitValue): integer</code> | none |
+
+**Operators:** <code>add(UnitValue): UnitValue</code>, <code>sub(UnitValue): UnitValue</code>, <code>eq(UnitValue): boolean</code>
+
+### LocalizedText
+
+<!-- ccb-lua-class:LocalizedText -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:703</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L703)
+
+Immutable deferred translation value for native text fields declared to accept it. Each field declaration determines whether plural text is accepted. Plain strings retain that field's existing behavior.
+
+### NullValue
+
+<!-- ccb-lua-class:NullValue -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L17526)
+
+Explicit present empty value. Unlike nil it occupies a table/state key. Compare with services.types.null; tostring yields the empty string.
+
+### CcbPlatformAbsoluteMapSquarePayload
+
+<!-- ccb-lua-class:CcbPlatformAbsoluteMapSquarePayload -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:695</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L695)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>coordinate_space</code> | <code>&#x27;abs_ms&#x27;</code> | Literal native space tag. |
+| <code>x</code> | <code>integer</code> | Absolute map-square x coordinate. |
+| <code>y</code> | <code>integer</code> | Absolute map-square y coordinate. |
+| <code>z</code> | <code>integer</code> | Absolute map-square z coordinate. |
+
+### CcbPlatformBubbleMapSquarePayload
+
+<!-- ccb-lua-class:CcbPlatformBubbleMapSquarePayload -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:689</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua#L689)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>coordinate_space</code> | <code>&#x27;bub_ms&#x27;</code> | Literal native space tag. |
+| <code>x</code> | <code>integer</code> | Bubble map-square x coordinate. |
+| <code>y</code> | <code>integer</code> | Bubble map-square y coordinate. |
+| <code>z</code> | <code>integer</code> | Bubble map-square z coordinate. |

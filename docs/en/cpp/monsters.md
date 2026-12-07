@@ -15,26 +15,26 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/monster.h
-- src/monster.cpp
-- src/monstergenerator.cpp
+- src/domains/creatures/monster.h
+- src/domains/creatures/monster.cpp
+- src/domains/creatures/monstergenerator.cpp
 - tests/monster_test.cpp
 source_symbols:
 - 'class monster : public Creature'
 source_queries: []
-source_fingerprint: d32869f17e7e85b671a83a09a3b196638df5130c32eba07b8ced8fccce8118b1
+source_fingerprint: b0ac0947c851f8f1d2216609ab6ea5c8b7e1450f66c780781bd0ba9cd0f3d644
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2b25c242a79a9761e70ba5092154a44fbbb3694bf164138f53376c512c37ca5b
+translation_source_fingerprint: 21f566a0d50353d89e73314c3de9344b7677d4c7301a2182779473bbf1ade994
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -57,84 +57,69 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/monsters/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/monsters/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/monster.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/monster.h
-- path: src/monster.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/monster.cpp
-- path: src/monstergenerator.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/monstergenerator.cpp
+- path: src/domains/creatures/monster.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.h
+- path: src/domains/creatures/monster.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.cpp
+- path: src/domains/creatures/monstergenerator.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monstergenerator.cpp
 - path: tests/monster_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/monster_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.monsters%29%3A+&body=Document+ID%3A+cpp.monsters%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/monster_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.monsters%29%3A+&body=Document+ID%3A+cpp.monsters%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Monsters
+# Monsters subsystem
 
-## Responsibility
+## Responsibilities
 
-`monster` is the concrete non-character creature. It combines a `mtype` definition with
-runtime health, movement plans, faction/attitude state, special attacks, inventory and
-equipment-like state, destinations, and death behavior.
+`monster` (`src/domains/creatures/monster.h`) subclasses `Creature`, combining immutable `mtype` definitions with runtime HP, movement planning, aggression/morale, special attacks, carried items, destinations, and death drops.
 
 ## Entry points
 
-Begin at `src/monster.h` and `src/monster.cpp`. Static monster definitions and attacks enter
-through `monstergenerator`; AI helpers and special attacks live in their focused files; active
-instances are indexed by `creature_tracker`.
+- Core class & domain splits: `src/domains/creatures/monster.h`, `src/domains/creatures/monster.cpp`, `src/domains/creatures/mon_combat.cpp`, `mon_effects.cpp`, `mon_turns_death.cpp`, `monmove.cpp`, `mondeath.cpp`, `mondefense.cpp`
+- Prototypes & groups: `src/domains/creatures/monstergenerator.h`, `src/domains/creatures/monstergenerator.cpp`, `src/domains/creatures/mongroup.h`, `src/domains/creatures/mongroup.cpp`
+- Indexing & persistence: `src/domains/creatures/creature_tracker.cpp`, `src/domains/savegame/savegame_creature_monster.cpp`
 
 ## Data ownership
 
-The instance owns mutable monster state and references immutable `mtype` data. The tracker
-indexes it; the map owns terrain; overmap groups may own deferred population records rather
-than this loaded instance.
+Each instance owns mutable monster state and references immutable `mtype` definitions in `MonsterGenerator` (`ContentDatabase::monsters`). `creature_tracker` only indexes loaded instances; `overmap` stores unloaded `mongroup` population data separately.
 
 ## Dependencies
 
-Monsters depend on `Creature`, monster type registries, factions, paths, map fields, effects,
-special-attack actors, items, overmap population, and save JSON.
+Depends on `Creature`, `MonsterGenerator`, factions, pathfinding, `map` / `field`, special attack handlers, `item`, overmap populations, `WorldRuntime&`, and savegame codecs, with zero L3 frontend coupling.
 
 ## Lifecycle
 
-A monster is generated or loaded, placed into the tracker, plans and acts each turn, may move
-between reality bubbles and overmap representation, then dies or unloads into owning world
-state.
+Spawned or loaded into `WorldRuntime`, indexed by `creature_tracker`, stepped during `actor_turns`, and either unloaded back to overmap population or destroyed via `mondeath` (invalidating active Lua `game_handle`s).
 
 ## Invariants
 
-The `mtype_id` resolves; plans use valid coordinate spaces; tracker position stays synchronized;
-special attacks are registered; and unload/load cannot duplicate either an instance or its
-inventory.
+- `mtype_id` resolves cleanly; pathfinding uses explicit map references rather than global `get_map()`.
+- `creature_tracker` positions stay synchronized; loading/unloading never duplicates monsters or items.
+- Lua special attacks and AI policy callbacks enter through `IScriptHookRegistry` / `IDomainScriptPort` without blocking.
 
 ## Extension points
 
-Prefer monster JSON and registered attack actors. Native AI belongs in focused helpers with a
-deterministic test; add a new virtual or hard-coded type check only when data cannot represent
-the rule.
+Author new monsters and custom attack/AI hooks via **Lua Platform v1** (`ccb.content.Monster` and runtime handlers); place native special attacks in focused modules under `src/domains/creatures/` with deterministic tests.
 
 ## Serialization
 
-`monster::serialize` / `deserialize` live in `savegame_json.cpp`; overmap serialization covers
-deferred groups and stored monsters. New fields need safe defaults across both loaded and
-unloaded forms.
+`monster::serialize` / `deserialize` and unloaded overmap groups persist in `src/domains/savegame/` and `src/domains/worldgen/`. New persistent fields must support both active and unloaded defaults.
 
-## Tests
+## Validation
 
-Use monster behavior, attack, vision, stairs, deterministic AI, overmap, and save-sensitive
-tests. Fix the RNG seed for plan/attack regressions.
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "sim_creatures|ai_planner|ai_reachability_fault"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[monster]" --rng-seed 20261207
+```
 
 ## Performance
 
-Pathfinding, target selection, visibility, and special-attack evaluation scale with active
-population. Keep deterministic caches scoped and avoid a full creature scan per monster.
+Pathfinding and sightlines dominate monster turn budgets. Guard expensive scans with `ai_reachability` and `compute_budget`.
 
-## CCB divergence
+## CCB differences
 
-Monster data, AI, and overmap handling are common upstream-port hotspots. CCB behavior must be
-validated with its own JSON and tests; matching IDs do not prove matching semantics.
-
-## Technical debt
-
-Runtime AI, type data, and persistence still have cross-file coupling. New work should expose a
-measurable policy boundary instead of adding another ad-hoc state flag.
+CCB modularized monster logic under `src/domains/creatures/`, routed scripted special attacks through `IScriptHookRegistry`, and runs deterministic monster turns in `ccb_headless`.

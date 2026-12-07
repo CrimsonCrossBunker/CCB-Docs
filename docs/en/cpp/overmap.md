@@ -15,26 +15,26 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/overmap.h
-- src/overmap.cpp
-- src/overmapbuffer.cpp
+- src/domains/worldgen/overmap.h
+- src/domains/worldgen/overmap.cpp
+- src/domains/systems/overmapbuffer.cpp
 - tests/overmap_test.cpp
 source_symbols:
 - class overmap
 source_queries: []
-source_fingerprint: 4f1c926269074f731ddaf35e690803968df3af0b87142ae1d011333e858511ef
+source_fingerprint: c6fa80968587514a3c97eb6d7d8d4ca80a9dfe31d918623c843030fb3d3ca87a
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: ee342328cb87cb48e7d7df8792b3ad573fb8d7b4a9057e89b21dd743436eb6d0
+translation_source_fingerprint: bc85ddc19d178ad7c296bcd9f9c178eb191fd0356e6a776df3d965ccd9417f3e
 prerequisites:
 - architecture.overview
 depends_on:
@@ -58,81 +58,69 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/overmap/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/overmap/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/overmap.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/overmap.h
-- path: src/overmap.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/overmap.cpp
-- path: src/overmapbuffer.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/overmapbuffer.cpp
+- path: src/domains/worldgen/overmap.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/worldgen/overmap.h
+- path: src/domains/worldgen/overmap.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/worldgen/overmap.cpp
+- path: src/domains/systems/overmapbuffer.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/overmapbuffer.cpp
 - path: tests/overmap_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/overmap_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.overmap%29%3A+&body=Document+ID%3A+cpp.overmap%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/overmap_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.overmap%29%3A+&body=Document+ID%3A+cpp.overmap%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Overmap
+# Overmap subsystem
 
-## Responsibility
+## Responsibilities
 
-`overmap` stores one large-scale world region: overmap terrain, cities, roads and connections,
-special placements, monster groups, NPC/camp references, notes, visibility, and regional world
-generation state. `overmapbuffer` coordinates regions.
+`overmap` (`src/domains/worldgen/overmap.h`) stores a macro-scale world sector (`180 x 180` OMTs): overmap terrain (`oter`), cities, road/river connections, specials, deferred monster groups (`mongroup`), NPC/camp references, notes, and regional generation state. Multi-sector access routes through `overmapbuffer` (`src/domains/systems/overmapbuffer.cpp`) bound to `WorldRuntime` rather than a process-global singleton.
 
 ## Entry points
 
-Read `src/overmap.h` and focused `overmap_*.cpp` files. Region retrieval and cross-boundary
-queries enter through `overmapbuffer`; `overmap::save`, `serialize`, and `unserialize` define
-the persistence boundary.
+- Core class & generators: `src/domains/worldgen/overmap.h`, `src/domains/worldgen/overmap.cpp`, `src/domains/worldgen/overmap_*.cpp`
+- Sector buffer: `src/domains/systems/overmapbuffer.h`, `src/domains/systems/overmapbuffer.cpp`
+- Persistence: `src/domains/savegame/savegame.cpp`
 
 ## Data ownership
 
-An overmap owns regional terrain layers and deferred world-scale records. The buffer owns or
-caches loaded overmap objects. A loaded reality-bubble monster is not the same ownership form
-as an overmap monster-group entry.
+`overmap` owns macro terrain layers, special placements, and deferred population groups; `overmapbuffer` (attached via `WorldRuntimeServices::overmaps`) caches loaded sectors. Active bubble monsters live in `creature_tracker` and must never duplicate deferred `overmap` entries.
 
 ## Dependencies
 
-Overmap depends on absolute overmap coordinates, terrain/special/connection registries,
-regional settings, mapgen placement, monster groups, cities, weather, NPCs, and world storage.
+Depends on absolute overmap coordinates (`tripoint_abs_omt`), `oter`/`overmap_special` registries, `regional_settings`, `mapgen`, city layout, weather, camps, and savegame storage—zero L3 UI dependencies.
 
 ## Lifecycle
 
-A region is generated or loaded, linked to neighboring regions, queried and updated while the
-world runs, then serialized and evicted according to buffer policy.
+Generated or loaded on demand, linked across adjacent sectors for roads/waterways, queried during travel/exploration, and serialized/evicted per buffer lifetime.
 
 ## Invariants
 
-Absolute coordinates identify the correct region and local cell; connections agree at region
-borders; unique specials obey placement state; and loaded/unloaded creature transitions do not
-duplicate population.
+- Absolute OMT coordinates resolve deterministically to sector and local cell indices with continuous border connections.
+- Unique specials respect global placement tracking.
+- Loading/unloading entities between overmap groups and local bubbles never duplicates or drops actors.
 
 ## Extension points
 
-Prefer JSON overmap terrain, specials, locations, and connections. Native generation belongs in
-a focused module with deterministic placement tests and explicit neighboring-region behavior.
+Use **Lua Platform v1** (`ccb.content.define_fixed_overmap_special`, `define_mutable_overmap_special`, `ccb.services.overmap`) or passive static definitions; place native algorithms in `src/domains/worldgen/` with seeded placement tests.
 
 ## Serialization
 
-`src/savegame.cpp` persists terrain layers, groups, NPC/camp data, notes, and global overmap
-state. Caches and generated summaries are rebuildable; new durable fields need old-save defaults.
+Terrain layers, monster groups, NPC/camp refs, and notes serialize in `src/domains/savegame/savegame.cpp`; derived summaries and lookup caches rebuild on load.
 
-## Tests
+## Validation
 
-Use overmap, noise, connection, cache, special-placement, and worldfactory tests. Generation
-regressions must report a seed and test region boundaries.
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "world_runtime"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[overmap]" --rng-seed 20261207
+```
 
 ## Performance
 
-World travel and generation can touch many regions. Avoid forcing loads for read-only queries,
-and keep map-data summaries and route searches bounded.
+Long-range overmap searches can trigger synchronous sector generation; bound search radii and generation budgets carefully.
 
-## CCB divergence
+## CCB differences
 
-CCB's overmap generation and POI handling have project-specific fixes and selective upstream
-ports. Validate deletion, placement, and persistence against current CCB tests and data.
-
-## Technical debt
-
-Generation, runtime queries, UI data, and persistence still meet in a broad regional object.
-Preserve buffer ownership and split work by responsibility rather than adding global scans.
+CCB moved `overmap` to `src/domains/worldgen/`, moved `overmapbuffer` to `src/domains/systems/` bound onto `WorldRuntime`, and eliminated the global `overmap_buffer` singleton (`G1 = 0`).

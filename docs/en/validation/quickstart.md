@@ -19,27 +19,30 @@ last_human_reviewer: LYHGLYTX
 source_paths:
 - AGENTS.md
 - ai/test-matrix.yml
-- Makefile
 - CMakePresets.json
+- tests/standalone/CMakeLists.txt
+- src/session/headless_main.cpp
 - android/gradlew
-source_symbols: []
+source_symbols:
+- sim_link_probe_test
+- ccb_headless
 source_queries:
-- Basic discovery and validation
 - 'kind: test_matrix'
-source_fingerprint: d1b661988bbefdc6a1ada27a2d8ddadd6917ce70a231fbb74de159b1aab87d50
+source_fingerprint: d5b6a7c5cca01a573b3fb9f8345083ab6616ea049108f0ccfb55f25609151ab1
 authority: build-config
-verified_commit: 3053bf160578e46c1692a89c60594aa1acc6a276
-verified_at: '2026-09-05'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1f2d23c42c6848d0880ee05681b48e4bfbfdd78c33d1c7a797e740f5d25747df
+translation_source_fingerprint: 3fd79983aadb84aac83efc4b971b1cb74109cf652470f8f1439b265013779720
 prerequisites:
 - architecture.project-map
-depends_on: []
+depends_on:
+- validation.testing
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
@@ -63,53 +66,70 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/quickstart/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/validation/quickstart/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3053bf160578e46c1692a89c60594aa1acc6a276
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3053bf160578e46c1692a89c60594aa1acc6a276/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
 - path: ai/test-matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3053bf160578e46c1692a89c60594aa1acc6a276/ai/test-matrix.yml
-- path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3053bf160578e46c1692a89c60594aa1acc6a276/Makefile
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/test-matrix.yml
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3053bf160578e46c1692a89c60594aa1acc6a276/CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CMakePresets.json
+- path: tests/standalone/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/standalone/CMakeLists.txt
+- path: src/session/headless_main.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/headless_main.cpp
 - path: android/gradlew
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3053bf160578e46c1692a89c60594aa1acc6a276/android/gradlew
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28validation.quickstart%29%3A+&body=Document+ID%3A+validation.quickstart%0ALanguage%3A+en%0AVerified+commit%3A+3053bf160578e46c1692a89c60594aa1acc6a276%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/android/gradlew
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28validation.quickstart%29%3A+&body=Document+ID%3A+validation.quickstart%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Build and validation quickstart
+# Validation quickstart
 
-CCB CI, CMake, Makefile, Gradle, and repository scripts define validation
-behaviour. This page is only a routing aid. If a command here conflicts with a
-build file, mark this page stale and repair it against the build contract.
+Build validation and test behavior in CCB are governed by `CMakeLists.txt`, `CMakePresets.json`, `ai/test-matrix.yml`, `tools/agent/`, `tools/lua_api/`, and CI workflows. This page provides the fastest **narrow-to-wide** routing entry point.
 
-## Choose the smallest sufficient check first
+## Build validation and smallest sufficient check
 
-| Changed area | First check | Notes |
+| Changed Area | First Check (Tier / Gate) | Typical Cost & Notes |
 | --- | --- | --- |
-| Agent/governance metadata | `python3 tools/agent/check_project_metadata.py` | Then run the `tools/agent` unit tests |
-| C++ | `make astyle-check` | Behaviour changes also need focused Catch2 tests |
-| C++ tests | `make -j2 tests` | Then run `./tests/cata_test "filter"` |
-| JSON | `make -j2 json-check` | Also run the repository formatter on changed files |
-| Lua contract | `check_luals_declarations.py` and `check_platform_coverage.py` | Check schema, registration, and declaration changes |
-| CMake | `cmake --preset linux-x64` | Use an existing repository preset |
-| Android | `cd android && ./gradlew test` | Requires a configured Android SDK |
+| Architecture layers / headers / metadata | `check_arch_boundaries.py`, `check_ui_blocking.py`, `check_project_metadata.py` | `< 3s`; checks L0–L3 DAG, zero blocking UI, file line budgets, and metadata |
+| L0/L1 pure simulation & protocol | **Tier 1**: `tests/standalone/` (`ctest --test-dir out/standalone`) | `< 3s`, `< 50 MB` RAM; links zero SDL3 or Lua |
+| Lua Mods / headless replay | **Tier 2**: `./ccb_headless --seed 424242 --turns 20` and `mod_sdk.py check` | **`0s` C++ recompile** for Lua behavior changes |
+| Lua Platform v1 public contract | `python3 -m unittest discover -s tools/lua_api -p 'test_*.py'` | `< 5s`; verifies LuaLS declarations, native inventory, CMake ABI, and coverage |
+| Underlying JSON configs / static compat | `python3 tools/json_api/generate_contracts.py --check` | Verifies JSON object-type registry and schema parity |
+| Full engine integration behavior | **Tier 3**: `cata_test-tiles "<focused filter>"` | Restricted to cross-domain integration probes; always record `--rng-seed` |
+| CMake Presets / Android | `cmake --preset linux-tiles-sounds-x64` / `cd android && ./gradlew test` | Run when build presets or Android packaging/JNI change |
 
-The complete routing data lives in `ai/test-matrix.yml`. If an expensive or
-platform-specific check lacks dependencies, report why it was skipped. Never
-claim a check passed when it did not run.
+## Standard Validation Commands
 
-## Record validation results
+```sh
+# validation: agent-context
+python3 tools/agent/check_project_metadata.py
+python3 -m unittest discover -s tools/agent -p 'test_*.py'
 
-A pull request records:
+# validation: cpp-format
+python3 tools/agent/check_arch_boundaries.py --check --strict-target
+python3 tools/agent/check_ui_blocking.py --check
 
-1. the exact commands that ran;
-2. focused test filters or names;
-3. results and any relevant RNG seed;
-4. skipped checks and reasons;
-5. scenarios reviewers should verify separately.
+# validation: cpp-tests
+cmake -S tests/standalone -B out/standalone -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build out/standalone --parallel 2
+ctest --test-dir out/standalone --output-on-failure
 
-Documentation-impact automation is advisory in Phase 0/1. It does not replace
-source tests and does not block an ordinary source pull request because of
-unrelated documentation debt.
+# validation: json-load
+python3 tools/json_api/generate_contracts.py --check
+
+# validation: lua-contract
+python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
+```
+
+## Recording Validation Results
+
+Every PR must record truthfully:
+
+1. Exact commands and CMake preset executed;
+2. Test target (`tests/standalone`, `ccb_headless`, or focused `cata_test-tiles` filter) and RNG seed;
+3. Observed outcomes (Passed / Failed);
+4. Unrun checks and reasons (never claim Linux results cover Windows/MSVC/Android);
+5. Named `Responsible human`.
+
+See [3-Tier Testing Pyramid and Verification Strategy](testing.md) for full policies and [Debugging and Failure Isolation](debugging.md) for triage.
