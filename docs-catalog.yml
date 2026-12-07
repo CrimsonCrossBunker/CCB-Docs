@@ -1961,7 +1961,7 @@ pages:
   translation_group: compatibility.mods
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b57566ca58d0f97f62f3385b10349bbb8b1ef74e75404f0fa0fc23e81b43d184
+  translation_source_fingerprint: cb91bb4551318c0de5d9390e212f7680895bc6dd6c8d7910a86eb95d63caee56
   prerequisites: &id087
   - architecture.overview
   depends_on: &id088
@@ -2007,7 +2007,7 @@ pages:
   translation_group: compatibility.mods
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b57566ca58d0f97f62f3385b10349bbb8b1ef74e75404f0fa0fc23e81b43d184
+  translation_source_fingerprint: cb91bb4551318c0de5d9390e212f7680895bc6dd6c8d7910a86eb95d63caee56
   prerequisites: *id087
   depends_on: *id088
   redirect_from: *id003

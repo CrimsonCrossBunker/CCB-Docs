@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b57566ca58d0f97f62f3385b10349bbb8b1ef74e75404f0fa0fc23e81b43d184
+translation_source_fingerprint: cb91bb4551318c0de5d9390e212f7680895bc6dd6c8d7910a86eb95d63caee56
 prerequisites:
 - architecture.overview
 depends_on:
@@ -98,8 +98,10 @@ is broader than whether a mod's JSON parses once.
 
 - Keep published type and object IDs stable or provide supported migration and
   obsoletion data.
-- Declare dependencies in `modinfo.json` metadata; do not rely on alphabetical
-  file order or another mod being present by accident.
+- Declare dependencies explicitly via `dependencies` in `mod.lua`
+  (`ccb.ModDefinition`); do not rely on alphabetical file order or another mod
+  being present by accident. `modinfo.json` is retired for new mods and retained
+  only for legacy or test compatibility.
 - Put conditional content for another loaded mod under
   `mod_interactions/<other-mod-id>/`. Interaction content loads after ordinary
   mod content; directory IDs are case-sensitive and nested multi-mod

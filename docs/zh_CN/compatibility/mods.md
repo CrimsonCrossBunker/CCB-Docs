@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b57566ca58d0f97f62f3385b10349bbb8b1ef74e75404f0fa0fc23e81b43d184
+translation_source_fingerprint: cb91bb4551318c0de5d9390e212f7680895bc6dd6c8d7910a86eb95d63caee56
 prerequisites:
 - architecture.overview
 depends_on:
@@ -96,7 +96,7 @@ Mod 兼容包含标识符、依赖、加载顺序、可选交互、存档数据�
 ## 稳定边界
 
 - 已发布 type/object ID 应保持稳定，否则提供受支持的 migration/obsoletion 数据。
-- 在 `modinfo.json` 元数据中声明依赖，不依赖文件名字母顺序或另一个 Mod 偶然存在。
+- 在 `mod.lua` 中通过 `ccb.ModDefinition` 的 `dependencies` 字段显式声明依赖，不依赖文件名字母顺序或另一个 Mod 偶然存在；`modinfo.json` 已对新 Mod 退役，仅保留给历史或测试数据兼容。
 - 针对另一已加载 Mod 的条件内容放在 `mod_interactions/<other-mod-id>/`。交互内容在
   普通内容之后加载；目录 ID 区分大小写，当前实现不支持嵌套的多 Mod 组合。
 - CCB 已移除 EOC（`effect_on_condition`），Lua v5 接口也已退役；所有原生脚本与
