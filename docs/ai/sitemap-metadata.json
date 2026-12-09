@@ -179,7 +179,7 @@
     "id": "api.lua.v1.reference.class-index",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/class-index/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
@@ -190,7 +190,7 @@
     "id": "api.lua.v1.reference.class-index",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
@@ -201,7 +201,7 @@
     "id": "api.lua.v1.reference.content",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
@@ -212,7 +212,7 @@
     "id": "api.lua.v1.reference.content",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
@@ -223,7 +223,7 @@
     "id": "api.lua.v1.reference.dialogue",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
@@ -234,7 +234,7 @@
     "id": "api.lua.v1.reference.dialogue",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
@@ -245,7 +245,7 @@
     "id": "api.lua.v1.reference.entrypoint-and-core",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
@@ -256,7 +256,7 @@
     "id": "api.lua.v1.reference.entrypoint-and-core",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
@@ -267,7 +267,7 @@
     "id": "api.lua.v1.reference.runtime-and-events",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
@@ -278,7 +278,7 @@
     "id": "api.lua.v1.reference.runtime-and-events",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
@@ -289,7 +289,7 @@
     "id": "api.lua.v1.reference.services",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
@@ -300,7 +300,7 @@
     "id": "api.lua.v1.reference.services",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
@@ -311,7 +311,7 @@
     "id": "api.lua.v1.reference.state-tasks-presentation",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
@@ -322,7 +322,7 @@
     "id": "api.lua.v1.reference.state-tasks-presentation",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
@@ -1565,7 +1565,7 @@
     "id": "reference.json-object-types",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/json-object-types/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
@@ -1576,7 +1576,7 @@
     "id": "reference.json-object-types",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-10",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
