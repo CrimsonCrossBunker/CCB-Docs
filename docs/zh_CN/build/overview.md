@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8ddbbf7c03285e1436b747b4e0739e41d759998bb6eaa8e3fc61373b8c5d9f39
+translation_source_fingerprint: a4112f41cc7e61d29520b7bf39939e47880b7533e22d30efca1be79d150d6784
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -157,5 +157,6 @@ Android 在 `android/` 目录运行：
 - **必须 Out-of-Tree 构建**：`CMakePresets.json` 将构建目录固定在 `out/build/${presetName}`；禁止在源码树内生成构建产物。
 - **严禁触碰 `obj-lua/`**：本地缓存目录 `obj-lua/` 与 `tests/obj-lua/` 禁止扫描、索引、修改或写入忽略规则。
 - **单一事实来源**：不得为了兼容过期教程而在独立脚本中添加与 `CMakePresets.json` 分歧的编译宏；多平台结果须在各自目标平台上实测验证。
+- **运行时图形驱动切换变量**：可通过 `SDL_RENDER_DRIVER` 覆写 SDL 渲染后端驱动列表，通过 `SDL_GPU_DRIVER`（例如 `vulkan` 或 `direct3d12`）在启动时强制指定 GPU 后端（优先于图形设置选项）。
 
 下一步请查看[平台矩阵](../platforms/matrix.md)、[验证快速入门](../validation/quickstart.md)与[三层测试金字塔](../validation/testing.md)。

@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: bc85ddc19d178ad7c296bcd9f9c178eb191fd0356e6a776df3d965ccd9417f3e
+translation_source_fingerprint: 7685214c499901c1cd4474d08ee32d15b567817f121468f004aff259f2d18d7b
 prerequisites:
 - architecture.overview
 depends_on:
@@ -124,3 +124,8 @@ ctest --test-dir out/standalone --output-on-failure -R "world_runtime"
 ## CCB 差异
 
 CCB 将 `overmap` 归入 `src/domains/worldgen/`，将 `overmapbuffer` 迁入 `src/domains/systems/` 并绑定至 `WorldRuntime`，消灭了全局 `overmap_buffer` 单例耦合（`G1 = 0`）。
+
+## Atlas 高速公路服务区匝道与地基引用规则
+
+- **Atlas 高速服务区与加速/减速匝道**：受控通行 Atlas 高速公路在服务侧布置成对出入口匝道，沿加减速渐变段接入服务区内部通道口；服务区池（`Gas Station`、`Rural Gas Station`、`Rest_Area`、`s_lot`）在铺路前预留地块并跨越规划桶查询接入几何，农村互通在确认最远 64 格纯陆路连通后方生成匝道。
+- **建筑地基引用收敛**：地基参考链仅在当前 OMT 属于 `structure` 时继续沿邻接 `structure` 追踪；农田可共享特殊建筑实例参数槽，但不再向农舍跨田传递地基参照。

@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 61061f9df4b9952d28240b82ab556c77960a44966a74848a439c9063fb89270b
+translation_source_fingerprint: 8ef227d6eb88eb4e40cfcf30236e4bfbf018727632f65ef1806ea592309dfe41
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -112,3 +112,18 @@ atlas 尺寸、texture 数、fallback chain 与重复 variant lookup 会影响�
 
 每个导入 sprite 都需要兼容 license/attribution。“来自上游 tileset”不是充分来源；记录
 source repository/path、可得作者、license 与转换。
+
+## 亚格载具（1/8 网格）与渲染层级（Z-Ordering）
+
+`"grid_scale": 8` 载具以 `1/8` 格局部坐标安装部件，并按连续旋转角与亚格枢轴偏移渲染：
+
+- **贴图查找优先级**：依次查找 `vp_subtile_<id>_<variant>` -> 从右向左截断 variant -> `vp_subtile_<id>`，再查找标准 `vp_<id>*`，并沿 `looks_like` 链重复；带 `VEHICLE_SHELL` 标志的外壳不会退回通用 `roof` 方块，仅当存在显式 `vp_subtile_<id>` 或 `vp_<id>` 时绘制。
+- **朝向与自动缩放**：基础/索引 `0` 贴图必须**朝北（`0°` 向上）**（数组按 `[N, E, S, W]` 或 `[N/S, E/W]` 排列），`fg` 与单张 `bg` 随车体连续旋转。已按 `1/8` 比例绘制的贴图可设 `"subtile_scale": false`；否则默认依据 `vehicle::effective_sub_size` 自动缩放传统 `1x1` 贴图。
+- **语义子层（`vehicle_z_order`）**：按 `(vehicle_z_order, screen_y)` 升序绘制（默认车架 `50`、车轮 `60`、座椅/货舱 `70`、引擎盖/前备箱 `71`、障碍门 `72`、翼子板/车壁/车窗 `73`、车灯 `74`），开关/损坏状态通过 `additional_tiles` 读取。
+
+## 色彩分级遮罩（`color_grading_mask`）与冰冻僵尸变体
+
+物品、怪物、地形与家具定义均支持可选 `color_grading_mask`（如 `{ "color": "#64A0EB", "intensity": 0.35, "opacity": 0.8 }`；地形与家具的 `opacity` 仅可省略或设为 `1`），在 2D 与实验性 3D 渲染器中于光照/夜视/记忆着色之前应用。
+
+- 在 `copy-from` 中，省略即继承、`{}` 为恒等遮罩、`null` 清除继承。在 Lua（`ccb.content.Item`/`Monster`/`Terrain`/`Furniture`）中可传入 `color_grading_mask` 表；运行时可通过 `ccb.services.items` 与 `ccb.services.creatures` 的 `get_color_grading_mask` / `set_color_grading_mask` 读写实例覆写。
+- 天气冰冻的肉体僵尸优先请求 `frozen` 变体（如 `mon_zombie_var_frozen`，骑乘时为 `rid_<monster_id>_var_frozen`）；若图集未提供专用冰冻贴图，渲染器自动叠加 `#64A0EB`（强度 `0.35`）冷色遮罩作为回退。

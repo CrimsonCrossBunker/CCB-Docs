@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e06c58c9fd0ade3a3d1f5b8f4dbc8d753a7b24eb943175b422238e0a11fbb897
+translation_source_fingerprint: 3c5920489ae15be7c24d00860c6ccd910a99a44b4200398ccaf7f958382a9198
 prerequisites:
 - architecture.overview
 depends_on:
@@ -157,3 +157,11 @@ end
 ```
 
 See [C++ Items Subsystem](../cpp/items.md), [C++ Item Pockets Subsystem](../cpp/pockets.md), and [Items & Recipes Cookbook](../api/lua/v1/cookbook/items-and-recipes.md).
+
+---
+
+## 4. Pet Equipment, Storage Cargo & Visual Grading
+
+* **Animal armor & carried load**: Pet armor uses the animal's armor slot, contributes to `mountable_weight_ratio` carried load, and exposes resistance stats in the mount equipment UI (`padded_armor_horse` provides a lightweight starter option).
+* **Intact container storage & `ACT_PET_TRANSFER`**: Pet storage equipment can be equipped/removed with its contained items intact. Confirmed cargo moves run as an interruptible `ACT_PET_TRANSFER` activity that re-validates each item before transfer.
+* **Color grading**: Items accept `color_grading_mask` (applied per sprite layer before lighting; worn equipment without its own mask inherits its wearer's unless `{}` is specified). See [Tilesets](../resources/tiles.md).

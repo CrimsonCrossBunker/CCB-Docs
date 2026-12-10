@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 26f6c87ef17672d5feb6efcd561079fc165a305a2cb16c67ed7d8ac9cd749ac8
+translation_source_fingerprint: c12b937cf2966b54eb2f5880dfc3a829e0a8a119c7c1a6aa6afb535b4706aa32
 prerequisites:
 - architecture.overview
 depends_on:
@@ -173,3 +173,10 @@ end
 ```
 
 C++ 侧地图与世界生成契约见 [C++ Map 子系统](../cpp/map.md)、[C++ Overmap 子系统](../cpp/overmap.md)、[C++ Mapgen 子系统](../cpp/mapgen.md)及[怪物与 Mapgen 实战](../api/lua/v1/cookbook/monsters-and-mapgen.md)。
+
+---
+
+## 4. 作物气候水分、`soil_source` 与天气户外暴露
+
+* **`crop_climate` 与 `soil_source`**：带有 `crop_climate` 的种子按种植盆系数缩放需水量，雨水直接补充土壤水分库存（灌溉仅补足缺口），水分与生长在整点对齐小时步长上积分（只读保留未完小时、变更前先结算），并通过 `soil_source`（`terrain` / `substrate` / `inherit`）选择土壤水文参数。
+* **天气户外暴露约束**：降水与户外强风降低怪物听力并抬高嗅觉追踪阈值；生物冰冻/失温休眠规则详见 [C++ Monster 子系统](../cpp/monsters.md)。

@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 069b9ecc8490d5c297fdaccf445f645f98e6f550bffcd4df9aff21dd9650ad4b
+translation_source_fingerprint: 496b71597af254c655a1b3308a0d2dde97ef8ed60813faa46960e7ab2868688f
 prerequisites:
 - architecture.overview
 depends_on:
@@ -109,5 +109,17 @@ local function check_vehicle_status(veh_handle)
     return nil, nil
 end
 ```
+
+---
+
+## 3. Road Vehicle Powertrains, Drivelines, Tires & Exhaust Systems
+
+* **Sub-tile vehicles (`"grid_scale": 8`) & tubular frames**: Stock vehicles use 1/8-tile coordinates around `(0, 0)` with `"sub_size": [length, width]` footprints, `"VEHICLE_SHELL"` outer bodies, openable frunks/`ENGINE_HOOD` panels, and compact frames (`xlframe_narrow` `5x1`, `xlframe_small`/`foldxlframe_small` `5x4`). Unobstructed bare structural frames provide standing passenger mounts on sub-tile vehicles without marking frames `BOARDABLE`.
+* **Transmissions & gearing (`TRANSMISSION`)**: Engines model `idle_rpm` (default `750`), `redline_rpm`, `continuous_rpm`, piecewise torque curves, and optional `typical_acceleration` benchmarks (`mass_kg`, `zero_to_100_kmh_seconds`, `transmission`). Supported gearbox types are `MT` (manual `-` down / `=` up, stall risk in tall gears, mechanical over-rev damage), `AT`, `DCT`, `AMT` (`^` menu switches `AMT-A`/`AMT-M`), and continuous `CVT` (`cvt_min_ratio`/`cvt_max_ratio`).
+* **Physical drivelines & orientation**: `drive_layout` (`FWD`/`RWD`/`AWD`), `engine_orientation` (`longitudinal`/`transverse`), `gear_selector` (`floor`/`column`), `SELECTABLE_ORIENTATION` (`0°`/`90°`), `axle_differential`, `drive_shaft`, `transfer_case`, and `gear_shifter*` assemble explicit mechanical drivelines (`DRIVELINE_REQUIRED` saved tag). Acceleration transfers launch grip rearward between front/rear driven axles.
+* **Tires (`"tire"` + `front_tire`/`rear_tire`)**: Full circumference is computed from `width_mm`, `aspect_ratio`, and `rim_diameter_in`; compounds (`all_season`, `summer`, `performance`, `semi_slick`, `slick`, `winter`, `all_terrain`, `mud_terrain`) specify `rolling_coefficient` and surface-dependent `dry_grip`/`wet_grip`/`offroad_grip`/`ice_grip`.
+* **Curb-mass ballast & connected exhausts**: `curb_mass` ballast applies after factory fitments (`atlas_cabin_hvac` replaces duplicate `integrated_cooler`) and connected combustion exhaust routing (`exhaust_pipe`, `exhaust_pipe_short`, `muffler_motorcycle`).
+* **Cabin glass & door locks**: Seated occupant shots trace cabin glass footprints accurately (skipping rolled-down/broken/open-panel glass). Monsters able to open doors cannot unlock vehicle locks, and opening linked panels never unlocks adjacent locked doors implicitly.
+* **Audio interfaces & Lua Platform v1**: Soundpacks can author RPM/load-layered `vehicle_engine_internal`/`vehicle_engine_external` (`<engine_id>/<state>/<low|mid|high>`, shift/start/stop transients) with legacy loop pitch fallbacks. In Lua (`ccb.content.VehiclePart` / `Vehicle`), configure `typical_acceleration`, `transmission`, `wheel.tire`, `front_tire`/`rear_tire`, and `VehiclePartPlacementOptions.direction`; detached snapshots in `ccb.services.vehicles` expose live `rpm`, `drive_layout`, `shaft_power_watts`, `wheel_power_watts`, `driveline_efficiency`, `direction_degrees`, and `tire.overall_diameter_m`.
 
 See [C++ Vehicles Subsystem](../cpp/vehicles.md) and [Platform v1 Services Reference](../api/lua/v1/reference/services.md).

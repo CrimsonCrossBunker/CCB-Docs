@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8ddbbf7c03285e1436b747b4e0739e41d759998bb6eaa8e3fc61373b8c5d9f39
+translation_source_fingerprint: a4112f41cc7e61d29520b7bf39939e47880b7533e22d30efca1be79d150d6784
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -157,5 +157,6 @@ Run Android checks inside `android/`:
 - **Always build out-of-tree**: `CMakePresets.json` places artifacts under `out/build/${presetName}`; never pollute the source tree.
 - **Never touch `obj-lua/`**: Local cache directories `obj-lua/` and `tests/obj-lua/` must never be scanned, indexed, modified, or added to ignore files.
 - **Single source of truth**: Never invent diverging compile flags outside `CMakePresets.json`, and never substitute Linux build results for Windows, MSVC, or Android verification.
+- **Runtime graphics switches**: Set `SDL_RENDER_DRIVER` to override the SDL renderer backend driver list, and `SDL_GPU_DRIVER` (for example `vulkan` or `direct3d12`) to override the Graphics settings GPU backend option.
 
 Continue to [Platform Matrix](../platforms/matrix.md), [Validation Quickstart](../validation/quickstart.md), and [3-Tier Testing Pyramid](../validation/testing.md).

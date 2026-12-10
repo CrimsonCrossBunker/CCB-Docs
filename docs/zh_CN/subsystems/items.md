@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e06c58c9fd0ade3a3d1f5b8f4dbc8d753a7b24eb943175b422238e0a11fbb897
+translation_source_fingerprint: 3c5920489ae15be7c24d00860c6ccd910a99a44b4200398ccaf7f958382a9198
 prerequisites:
 - architecture.overview
 depends_on:
@@ -157,3 +157,11 @@ end
 ```
 
 关于递归失效边界、物品移动事务与测试入口，请参阅 [C++ Item 子系统](../cpp/items.md)、[C++ Item pocket 子系统](../cpp/pockets.md)与[物品与配方实战](../api/lua/v1/cookbook/items-and-recipes.md)。
+
+---
+
+## 4. 坐骑装备、容器储物与视觉着色遮罩
+
+* **动物护甲与负重核算**：动物护甲占用坐骑护甲槽位并计入 `mountable_weight_ratio` 总负荷，在动物装备界面显示护甲抗性及完整描述（如 `padded_armor_horse` 轻量选项）。
+* **容器完整保留与 `ACT_PET_TRANSFER`**：坐骑储物装备装卸时保留内部已有物品，不再强行清空袋内道具；动物储物界面确认的物品转移通过可中断活动 `ACT_PET_TRANSFER` 逐件重校验执行。
+* **色彩分级遮罩**：物品支持 `color_grading_mask`（在光照之前逐层着色；无独立遮罩的穿戴装备默认继承穿戴者遮罩，除非设 `{}` 显式禁用）。详见 [Tileset 手册](../resources/tiles.md)。

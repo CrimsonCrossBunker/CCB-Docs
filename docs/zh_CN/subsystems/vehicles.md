@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 069b9ecc8490d5c297fdaccf445f645f98e6f550bffcd4df9aff21dd9650ad4b
+translation_source_fingerprint: 496b71597af254c655a1b3308a0d2dde97ef8ed60813faa46960e7ab2868688f
 prerequisites:
 - architecture.overview
 depends_on:
@@ -109,5 +109,17 @@ local function check_vehicle_status(veh_handle)
     return nil, nil
 end
 ```
+
+---
+
+## 3. 道路载具动力总成、传动轴系、轮胎与排气系统
+
+* **亚格载具（`"grid_scale": 8`）与小型管状车架**：标准载具在 `(0, 0)` 局部坐标下按 `1/8` 格坐标装配，部件通过 `"sub_size": [length, width]` 定义旋转前的占用尺度；新增 `"VEHICLE_SHELL"` 外壳体、可开启前备箱（frunk）与紧凑车架（`xlframe_narrow` `5x1`、`xlframe_small`/`foldxlframe_small` `5x4`）。无遮挡的结构裸车架可在亚格载具上作为乘客站立位，而无需为车架添加 `BOARDABLE`。
+* **变速箱与齿比模型（`TRANSMISSION`）**：引擎支持 `idle_rpm`（默认 `750`）、`redline_rpm`、`continuous_rpm`、分段扭矩曲线及参考标定 `typical_acceleration`（`mass_kg`、`zero_to_100_kmh_seconds`、`transmission`）。变速箱支持 `MT`（`-` 降档/`=` 升档，高档起步熄火与机械超转损伤）、`AT`、`DCT`、`AMT`（`^` 控制菜单切换 `AMT-A`/`AMT-M`）与无级 `CVT`（`cvt_min_ratio`/`cvt_max_ratio`）。
+* **物理传动系与安装方向**：通过 `drive_layout`（`FWD`/`RWD`/`AWD`）、`engine_orientation`（`longitudinal`/`transverse`）、`gear_selector`（`floor`/`column`）、`SELECTABLE_ORIENTATION`（`0°`/`90°`）与实体部件 `axle_differential`、`drive_shaft`、`transfer_case`、`gear_shifter*` 装配传动系（已装配物理传动件的载具记录 `DRIVELINE_REQUIRED` 标签）。起步抓地力随前/后驱动轴与重心载荷转移计算。
+* **轮胎几何与配方（`"tire"` + `front_tire`/`rear_tire`）**：依据 `width_mm`、`aspect_ratio`、`rim_diameter_in` 计算完整轮胎周长，并按橡胶配方区分 `rolling_coefficient` 及分路面 `dry_grip`/`wet_grip`/`offroad_grip`/`ice_grip`。
+* **整备质量配重与连通排气**：原厂轮胎与连通排气管（`exhaust_pipe`、`exhaust_pipe_short`、`muffler_motorcycle`）装配完毕后再计算 `curb_mass` 配重（配备 `atlas_cabin_hvac` 的原型不再重复安装 `integrated_cooler`）。
+* **乘员舱玻璃与门锁安全**：乘员在车内射击准确检测座舱车窗足迹（跳过降下、破碎或随车门开启的玻璃）；可开门的怪物无法解锁载具门锁，打开联动面板也不会隐式解锁其他锁定车门。
+* **引擎音效接口与 Lua Platform v1**：音效包支持 `vehicle_engine_internal`/`vehicle_engine_external`（`<engine_id>/<state>/<low|mid|high>` 分频段与 `shift`/`start`/`stop` 瞬态），同时兼容旧版连续变调回退。在 `ccb.content.VehiclePart`/`Vehicle` 中可声明 `typical_acceleration`、`transmission`、`wheel.tire`、`front_tire`/`rear_tire` 与 placement `direction`；`ccb.services.vehicles` 快照暴露实时 `rpm`、`drive_layout`、`shaft_power_watts`、`wheel_power_watts`、`driveline_efficiency`、`direction_degrees` 与 `tire.overall_diameter_m`。
 
 关于载具分裂、脏标记缓存、存档持久化与 C++ 扩展点，请参阅 [C++ Vehicle 子系统](../cpp/vehicles.md)与 [Platform v1 服务参考](../api/lua/v1/reference/services.md)。

@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 26f6c87ef17672d5feb6efcd561079fc165a305a2cb16c67ed7d8ac9cd749ac8
+translation_source_fingerprint: c12b937cf2966b54eb2f5880dfc3a829e0a8a119c7c1a6aa6afb535b4706aa32
 prerequisites:
 - architecture.overview
 depends_on:
@@ -173,3 +173,10 @@ end
 ```
 
 See [C++ Map Subsystem](../cpp/map.md), [C++ Overmap Subsystem](../cpp/overmap.md), [C++ Mapgen Subsystem](../cpp/mapgen.md), and [Monsters & Mapgen Cookbook](../api/lua/v1/cookbook/monsters-and-mapgen.md).
+
+---
+
+## 4. Crop Climate Moisture, Soil Sources & Weather Exposure
+
+* **`crop_climate` & `soil_source`**: Seeds with `crop_climate` scale water demand via the planter's multiplier, receive rain directly into soil reserves, integrate moisture and growth on clock-aligned hourly steps (retaining partial progress on reads and settling before mutations), and resolve soil hydraulics from `terrain`, `substrate`, or `inherit` via `soil_source`.
+* **Outdoor monster exposure**: Weather visibility (`sight_penalty`) and `sound_attn` follow outdoor transparency; rain and strong outdoor wind weaken monster hearing and raise scent thresholds while freezing/torpor rules stay governed per creature class (see [C++ Monsters Subsystem](../cpp/monsters.md)).

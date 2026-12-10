@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 21f566a0d50353d89e73314c3de9344b7677d4c7301a2182779473bbf1ade994
+translation_source_fingerprint: da19608dde6030d59414527bfb0ca633f569629fc74394e6a6f0402ea7d34552
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -123,3 +123,9 @@ Pathfinding and sightlines dominate monster turn budgets. Guard expensive scans 
 ## CCB differences
 
 CCB modularized monster logic under `src/domains/creatures/`, routed scripted special attacks through `IScriptHookRegistry`, and runs deterministic monster turns in `ccb_headless`.
+
+## Weather exposure, winter dormancy & mount rules
+
+- **Thermal & weather response**: Living `WARM` animals never enter zombie freezing; `COLDPROOF` exempts creatures from weather freezing and torpor. Flesh zombies cool with a 2-hour base time constant (`4x` slower sheltered): `< 0°C` reduces speed/sight by 25%, `<= -8°C` prevents move/attack/dodge/sound-tracking, `<= -15°C` makes flesh brittle (bash `1.20x`/`1.50x`, cut `0.65x`/`0.50x`, other edged `0.80x`/`0.65x`; smashing via **B** with heavy bludgeon or ice axe/pickaxe). `COLD_BLOODED` ectotherms cool with a 30-minute base constant (`< 15°C` half speed / `-25%` sight; `< 2°C` reversible torpor until `> 8°C`). `HIBERNATES` mammals (black bears, bats, chipmunks, groundhogs) seek shelter within 12 tiles in autumn/winter `< 5°C` and wake at `>= 10°C`, injury, or loud sound. Rain and strong outdoor wind also degrade monster hearing and scent thresholds outdoors.
+- **Mount capacity & Wild Charge**: `mountable_weight_ratio` (default `0.2`) checks combined load of animal gear, container cargo, legacy cargo, and mounted rider weight; overloaded mounts move slower and cannot charge. Wild Charge is available while trotting on an animal mount with 2 clear run-up tiles.
+- **Grab sequences**: Special attacks support `grab_sequence: true` on paired grabbing and follow-up non-grabbing attacks so a successful hold chains into a follow-up starting on the next turn.

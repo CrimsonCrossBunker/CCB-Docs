@@ -25,7 +25,7 @@ source_symbols:
 source_queries: []
 source_fingerprint: 649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3
 authority: api-contract
-verified_commit: 6e8240a5a160b7cefd2e244b9acfe9415b775195
+verified_commit: 606ccdcedd18d4afee1ed6b54db4a5b95370756d
 verified_at: '2026-12-10'
 generated: true
 generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5f416090520cb3a01fbc190f1816588a31811d0bf8321bd6863781018e634dcf
+translation_source_fingerprint: 4e20f7a9a40f748638dfdef4ab20c34a57b41c0a9d7035479c9c1f245700b9c0
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -55,19 +55,19 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/6e8240a5a160b7cefd2e244b9acfe9415b775195
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/606ccdcedd18d4afee1ed6b54db4a5b95370756d
 source_urls:
 - path: data/lua/reference/ccb_platform_api_v1.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/reference/ccb_platform_api_v1.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/reference/ccb_platform_api_v1.json
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.state-tasks-presentation%29%3A+&body=Document+ID%3A+api.lua.v1.reference.state-tasks-presentation%0ALanguage%3A+en%0AVerified+commit%3A+6e8240a5a160b7cefd2e244b9acfe9415b775195%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.state-tasks-presentation%29%3A+&body=Document+ID%3A+api.lua.v1.reference.state-tasks-presentation%0ALanguage%3A+en%0AVerified+commit%3A+606ccdcedd18d4afee1ed6b54db4a5b95370756d%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Lua Platform v1: State, Tasks, and Presentation
 
 > Generated from CCB Lua Platform v1 contracts and LuaLS declarations; do not edit by hand.
-> Verified commit: `6e8240a5a160b7cefd2e244b9acfe9415b775195` · [Lua Platform v1 Overview](../overview.md) · [Complete Class & Function Index](class-index.md)
+> Verified commit: `606ccdcedd18d4afee1ed6b54db4a5b95370756d` · [Lua Platform v1 Overview](../overview.md) · [Complete Class & Function Index](class-index.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1408 total_functions=1813 volume_classes=17 volume_functions=29 -->
 **Machine source:** `data/lua/reference/ccb_platform_api_v1.json`, `data/lua/types/ccb_platform_v1.d.lua`
@@ -83,7 +83,7 @@ This volume documents Mod-scoped persistent key-value storage `ccb.state` (`worl
 ### CcbPlatformState
 
 <!-- ccb-lua-class:CcbPlatformState -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12667</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12667)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12667</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12667)
 
 **Fields (2):**
 
@@ -95,7 +95,7 @@ This volume documents Mod-scoped persistent key-value storage `ccb.state` (`worl
 ### CcbPlatformStateScope
 
 <!-- ccb-lua-class:CcbPlatformStateScope -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12648)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12648)
 
 **Methods and Functions (3):**
 
@@ -108,7 +108,7 @@ This volume documents Mod-scoped persistent key-value storage `ccb.state` (`worl
 ### CcbPlatformStateKeyPage
 
 <!-- ccb-lua-class:CcbPlatformStateKeyPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12639</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12639)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12639</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12639)
 
 **Fields (7):**
 
@@ -125,7 +125,7 @@ This volume documents Mod-scoped persistent key-value storage `ccb.state` (`worl
 ### CcbPlatformTasks
 
 <!-- ccb-lua-class:CcbPlatformTasks -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12730)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12730)
 
 **Methods and Functions (11):**
 
@@ -146,7 +146,7 @@ This volume documents Mod-scoped persistent key-value storage `ccb.state` (`worl
 ### PlatformTaskPayload
 
 <!-- ccb-lua-class:PlatformTaskPayload -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12671</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12671)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12671</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12671)
 
 **Fields (17):**
 
@@ -173,7 +173,7 @@ This volume documents Mod-scoped persistent key-value storage `ccb.state` (`worl
 ### PlatformTaskMigration
 
 <!-- ccb-lua-class:PlatformTaskMigration -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12622</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12622)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12622</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12622)
 
 **Fields (5):**
 
@@ -188,7 +188,7 @@ This volume documents Mod-scoped persistent key-value storage `ccb.state` (`worl
 ### CcbPlatformTaskSnapshot
 
 <!-- ccb-lua-class:CcbPlatformTaskSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12699)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12699)
 
 Detached task data: later cancellation or scheduling does not change this snapshot.
 
@@ -222,7 +222,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### CcbPlatformTaskPage
 
 <!-- ccb-lua-class:CcbPlatformTaskPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12723</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12723)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12723</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12723)
 
 **Fields (5):**
 
@@ -237,7 +237,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### CcbPlatformTaskParticipantDescriptor
 
 <!-- ccb-lua-class:CcbPlatformTaskParticipantDescriptor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12690)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12690)
 
 **Fields (6):**
 
@@ -253,7 +253,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### CcbPlatformPresentation
 
 <!-- ccb-lua-class:CcbPlatformPresentation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12856</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12856)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12856</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12856)
 
 **Methods and Functions (9):**
 
@@ -272,7 +272,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### PlatformCanvasOptions
 
 <!-- ccb-lua-class:PlatformCanvasOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12797</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12797)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12797</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12797)
 
 **Fields (5):**
 
@@ -287,7 +287,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### PlatformCanvasContext
 
 <!-- ccb-lua-class:PlatformCanvasContext -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12804</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12804)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12804</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12804)
 
 **Fields (4):**
 
@@ -312,7 +312,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### PlatformChoice
 
 <!-- ccb-lua-class:PlatformChoice -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12783</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12783)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12783</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12783)
 
 **Fields (5):**
 
@@ -327,7 +327,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### PlatformTextInputOptions
 
 <!-- ccb-lua-class:PlatformTextInputOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12790</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12790)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12790</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12790)
 
 **Fields (5):**
 
@@ -342,7 +342,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### PlatformInteractionNumberInputResult
 
 <!-- ccb-lua-class:PlatformInteractionNumberInputResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12956</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12956)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12956</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12956)
 
 **Fields (3):**
 
@@ -355,7 +355,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### PlatformInteractionTextInputOptions
 
 <!-- ccb-lua-class:PlatformInteractionTextInputOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12938</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12938)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12938</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12938)
 
 **Fields (5):**
 
@@ -370,7 +370,7 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 ### PlatformInteractionTextInputResult
 
 <!-- ccb-lua-class:PlatformInteractionTextInputResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12945</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6e8240a5a160b7cefd2e244b9acfe9415b775195/data/lua/types/ccb_platform_v1.d.lua#L12945)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12945</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/606ccdcedd18d4afee1ed6b54db4a5b95370756d/data/lua/types/ccb_platform_v1.d.lua#L12945)
 
 **Fields (3):**
 

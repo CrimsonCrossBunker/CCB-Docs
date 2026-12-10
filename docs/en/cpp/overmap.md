@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: bc85ddc19d178ad7c296bcd9f9c178eb191fd0356e6a776df3d965ccd9417f3e
+translation_source_fingerprint: 7685214c499901c1cd4474d08ee32d15b567817f121468f004aff259f2d18d7b
 prerequisites:
 - architecture.overview
 depends_on:
@@ -124,3 +124,8 @@ Long-range overmap searches can trigger synchronous sector generation; bound sea
 ## CCB differences
 
 CCB moved `overmap` to `src/domains/worldgen/`, moved `overmapbuffer` to `src/domains/systems/` bound onto `WorldRuntime`, and eliminated the global `overmap_buffer` singleton (`G1 = 0`).
+
+## Atlas highway service ramps & foundation references
+
+- **Atlas highway service sites & slip ramps**: Controlled-access Atlas highways place a pair of slip ramps on each served side connected through acceleration/deceleration tapers to the facility's circulation mouths. Deterministic service selection (`Gas Station`, `Rural Gas Station`, `Rest_Area`, `s_lot`) reserves the plot ahead of terrain stamping, suppresses redundant existing-road stubs, avoids water/urban interiors/grade crossings, and checks neighboring planning buckets. Rural interchanges search up to 64 land OMTs before emitting ramp pairs.
+- **Building foundation references**: Foundation tracing only traverses adjacent `structure` OMTs when the current terrain is a `structure`; farm fields share special-instance argument slots with farmhouses without pulling the farmhouse foundation reference across fields.

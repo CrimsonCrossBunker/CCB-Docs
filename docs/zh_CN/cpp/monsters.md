@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 21f566a0d50353d89e73314c3de9344b7677d4c7301a2182779473bbf1ade994
+translation_source_fingerprint: da19608dde6030d59414527bfb0ca633f569629fc74394e6a6f0402ea7d34552
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -123,3 +123,9 @@ ctest --test-dir out/standalone --output-on-failure -R "sim_creatures|ai_planner
 ## CCB 差异
 
 CCB 将怪物实现全部迁入 `src/domains/creatures/`，支持 Lua Platform v1 行为回调反转与确定性无头调度，并修复了若干特殊攻击与联机同步不变量。
+
+## 天气暴露、冬季休眠、骑乘负重与连续抓取机制
+
+- **体温与天气暴露规则**：`WARM` 恒温动物不会进入僵尸冻僵；`COLDPROOF` 免疫天气冻结与冷休克。肉体僵尸按约 2 小时基础热时间常数降温（遮蔽下放慢 4 倍）：`< 0°C` 降速与降视距 25%，`<= -8°C` 无法移动/攻击/闪避/追声，`<= -15°C` 肉体变脆（钝击 `1.20x`/`1.50x`、斩击 `0.65x`/`0.50x`、其它利器 `0.80x`/`0.65x`；可用重钝器或冰镐通过 **B** 菜单直接碎尸）。`COLD_BLOODED` 变温生物按 30 分钟常数降温（`< 15°C` 移速减半、视距降 25%，`< 2°C` 进入可逆冷僵直至回暖至 `> 8°C`）。`HIBERNATES` 哺乳动物（黑熊、蝙蝠、花栗鼠、土拨鼠）在秋冬 `< 5°C` 时于 12 格已加载地图内寻巢冬眠，遇 `>= 10°C`、受伤或巨响苏醒。户外降雨和强风还会削弱怪物听力与嗅觉追踪。
+- **骑乘负重与野性冲锋（Wild Charge）**：`mountable_weight_ratio`（默认 `0.2`）校验兽具、容器货物与骑手体态总负荷；超重坐骑移速降低且无法冲锋。动物坐骑小跑状态下满足两格净空助跑即可发动 Wild Charge。
+- **连续抓取攻击（`grab_sequence`）**：特殊攻击支持成对设置 `grab_sequence: true`，抓持成功后下一回合可自动衔接非抓取后续招式。
