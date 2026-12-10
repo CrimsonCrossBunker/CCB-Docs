@@ -24,17 +24,17 @@ source_paths:
 source_symbols:
 - 'class monster : public Creature'
 source_queries: []
-source_fingerprint: b0ac0947c851f8f1d2216609ab6ea5c8b7e1450f66c780781bd0ba9cd0f3d644
+source_fingerprint: 924ec03c2080d77a140a09773a3c07fc5b74aadfc3b91f01c319fa65013a267e
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 30b15ca42267748e090ab6c88a68eade0b53b10c
+verified_at: '2026-12-11'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: da19608dde6030d59414527bfb0ca633f569629fc74394e6a6f0402ea7d34552
+translation_source_fingerprint: f719fe4e0e2471641d17be51067839dfc826a53870ad7cf60e408f048e3756d6
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -57,17 +57,17 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/monsters/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/monsters/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/30b15ca42267748e090ab6c88a68eade0b53b10c
 source_urls:
 - path: src/domains/creatures/monster.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/src/domains/creatures/monster.h
 - path: src/domains/creatures/monster.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/src/domains/creatures/monster.cpp
 - path: src/domains/creatures/monstergenerator.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monstergenerator.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/src/domains/creatures/monstergenerator.cpp
 - path: tests/monster_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/monster_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.monsters%29%3A+&body=Document+ID%3A+cpp.monsters%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/tests/monster_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.monsters%29%3A+&body=Document+ID%3A+cpp.monsters%0ALanguage%3A+en%0AVerified+commit%3A+30b15ca42267748e090ab6c88a68eade0b53b10c%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Monsters subsystem
@@ -126,6 +126,6 @@ CCB modularized monster logic under `src/domains/creatures/`, routed scripted sp
 
 ## Weather exposure, winter dormancy & mount rules
 
-- **Thermal & weather response**: Living `WARM` animals never enter zombie freezing; `COLDPROOF` exempts creatures from weather freezing and torpor. Flesh zombies cool with a 2-hour base time constant (`4x` slower sheltered): `< 0°C` reduces speed/sight by 25%, `<= -8°C` prevents move/attack/dodge/sound-tracking, `<= -15°C` makes flesh brittle (bash `1.20x`/`1.50x`, cut `0.65x`/`0.50x`, other edged `0.80x`/`0.65x`; smashing via **B** with heavy bludgeon or ice axe/pickaxe). `COLD_BLOODED` ectotherms cool with a 30-minute base constant (`< 15°C` half speed / `-25%` sight; `< 2°C` reversible torpor until `> 8°C`). `HIBERNATES` mammals (black bears, bats, chipmunks, groundhogs) seek shelter within 12 tiles in autumn/winter `< 5°C` and wake at `>= 10°C`, injury, or loud sound. Rain and strong outdoor wind also degrade monster hearing and scent thresholds outdoors.
+- **Thermal & weather response**: Living `WARM` animals never enter zombie freezing; `COLDPROOF` and `FIREY` (plus hallucinations) are exempt from weather freezing and torpor. Zombies in `SPECIES_ZOMBIE` cool gradually regardless of material overrides (including bone-armored, howling waif, and plant-tissue zombies) with a size-dependent two-hour base thermal time constant (`4x` slower sheltered): `< 0°C` reduces speed/sight by 25%, `<= -8°C` prevents move/attack/shriek/dodge/sound-tracking (enforced by the shared action and shriek checks), and `<= -15°C` makes tissue brittle (bash `1.20x`/`1.50x`, cut `0.65x`/`0.50x`, other edged `0.80x`/`0.65x`). The **B** menu smashes adjacent living frozen zombies when wielding a **hammer**, heavy bludgeon, or suitable ice axe/pickaxe—displaying estimated seconds and action points up front, scaling full-body work with tool force/speed, strength, bashing & survival/first-aid skills, volume, armor, freezing stage, and existing damage, and paying turns incrementally before each impact until shattered into unrevivable pulp. Both ambient and directly placed mapgen monsters initialize bounded 48-hour world-weather history; `weather_exposure_version` triggers catch-up on pre-existing saves, evolution/splitting upgrades preserve body temperature and frozen state, and newly revived corpses keep updated temperature (including refrigeration/freezer storage). `COLD_BLOODED` ectotherms cool with a 30-minute base constant (`< 15°C` half speed / `-25%` sight; `< 2°C` reversible torpor until `> 8°C`). `HIBERNATES` mammals (black bears, bats, chipmunks, groundhogs) seek shelter within 12 tiles in autumn/winter `< 5°C` and wake at `>= 10°C`, injury, or loud sound. Rain and strong outdoor wind also degrade monster hearing and scent thresholds outdoors.
 - **Mount capacity & Wild Charge**: `mountable_weight_ratio` (default `0.2`) checks combined load of animal gear, container cargo, legacy cargo, and mounted rider weight; overloaded mounts move slower and cannot charge. Wild Charge is available while trotting on an animal mount with 2 clear run-up tiles.
 - **Grab sequences**: Special attacks support `grab_sequence: true` on paired grabbing and follow-up non-grabbing attacks so a successful hold chains into a follow-up starting on the next turn.

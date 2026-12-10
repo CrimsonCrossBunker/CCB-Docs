@@ -24,17 +24,17 @@ source_paths:
 source_symbols:
 - 'class monster : public Creature'
 source_queries: []
-source_fingerprint: b0ac0947c851f8f1d2216609ab6ea5c8b7e1450f66c780781bd0ba9cd0f3d644
+source_fingerprint: 924ec03c2080d77a140a09773a3c07fc5b74aadfc3b91f01c319fa65013a267e
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 30b15ca42267748e090ab6c88a68eade0b53b10c
+verified_at: '2026-12-11'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: da19608dde6030d59414527bfb0ca633f569629fc74394e6a6f0402ea7d34552
+translation_source_fingerprint: f719fe4e0e2471641d17be51067839dfc826a53870ad7cf60e408f048e3756d6
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -57,17 +57,17 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/monsters/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/monsters/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/30b15ca42267748e090ab6c88a68eade0b53b10c
 source_urls:
 - path: src/domains/creatures/monster.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/src/domains/creatures/monster.h
 - path: src/domains/creatures/monster.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/src/domains/creatures/monster.cpp
 - path: src/domains/creatures/monstergenerator.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monstergenerator.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/src/domains/creatures/monstergenerator.cpp
 - path: tests/monster_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/monster_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.monsters%29%3A+&body=Document+ID%3A+cpp.monsters%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/tests/monster_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.monsters%29%3A+&body=Document+ID%3A+cpp.monsters%0ALanguage%3A+zh_CN%0AVerified+commit%3A+30b15ca42267748e090ab6c88a68eade0b53b10c%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Monster 子系统
@@ -126,6 +126,6 @@ CCB 将怪物实现全部迁入 `src/domains/creatures/`，支持 Lua Platform v
 
 ## 天气暴露、冬季休眠、骑乘负重与连续抓取机制
 
-- **体温与天气暴露规则**：`WARM` 恒温动物不会进入僵尸冻僵；`COLDPROOF` 免疫天气冻结与冷休克。肉体僵尸按约 2 小时基础热时间常数降温（遮蔽下放慢 4 倍）：`< 0°C` 降速与降视距 25%，`<= -8°C` 无法移动/攻击/闪避/追声，`<= -15°C` 肉体变脆（钝击 `1.20x`/`1.50x`、斩击 `0.65x`/`0.50x`、其它利器 `0.80x`/`0.65x`；可用重钝器或冰镐通过 **B** 菜单直接碎尸）。`COLD_BLOODED` 变温生物按 30 分钟常数降温（`< 15°C` 移速减半、视距降 25%，`< 2°C` 进入可逆冷僵直至回暖至 `> 8°C`）。`HIBERNATES` 哺乳动物（黑熊、蝙蝠、花栗鼠、土拨鼠）在秋冬 `< 5°C` 时于 12 格已加载地图内寻巢冬眠，遇 `>= 10°C`、受伤或巨响苏醒。户外降雨和强风还会削弱怪物听力与嗅觉追踪。
+- **体温与天气暴露规则**：`WARM` 恒温动物不会进入僵尸冻僵；`COLDPROOF`、`FIREY` 与幻觉生物免疫天气冻结与冷休克。`SPECIES_ZOMBIE` 僵尸无论材质覆盖为何（包括骨甲僵尸、哀嚎游魂与植物组织僵尸）均按体型相关的约 2 小时基础热时间常数随环境降温（遮蔽下放慢 4 倍）：`< 0°C` 降速与降视距 25%，`<= -8°C` 无法移动/攻击/尖啸/闪避/追声（由共享行动校验与尖啸特殊攻击统一拦截），`<= -15°C` 组织变脆（钝击 `1.20x`/`1.50x`、斩击 `0.65x`/`0.50x`、其它利器 `0.80x`/`0.65x`）。持有**锤子（hammer）**、重钝器或合适冰镐/十字镐时，可通过 **B** 菜单对相邻可见且未彻底死亡的冰冻僵尸直接碎尸；目标菜单会预先估算所需秒数与行动点，工时随武器冲击力/攻速、力量、钝击与生存/急救技能、体型、护甲、冻结阶段及已受伤害比例缩放，按回合逐帧扣除后再造成伤害，致死即粉碎为不可复活肉泥。环境刷怪与直接放置的 mapgen 怪物均按最多 48 小时历史天气初始化暴露史，`weather_exposure_version` 标记可为旧存档补算曾被材质过滤跳过的僵尸体温，进化与分裂升级保留体温及冻结状态，复活尸体亦保留经过温史（含冷藏/冷冻柜）更新后的真实体温。`COLD_BLOODED` 变温生物按 30 分钟常数降温（`< 15°C` 移速减半、视距降 25%，`< 2°C` 进入可逆冷僵直至回暖至 `> 8°C`）。`HIBERNATES` 哺乳动物（黑熊、蝙蝠、花栗鼠、土拨鼠）在秋冬 `< 5°C` 时于 12 格已加载地图内寻巢冬眠，遇 `>= 10°C`、受伤或巨响苏醒。户外降雨和强风还会削弱怪物听力与嗅觉追踪。
 - **骑乘负重与野性冲锋（Wild Charge）**：`mountable_weight_ratio`（默认 `0.2`）校验兽具、容器货物与骑手体态总负荷；超重坐骑移速降低且无法冲锋。动物坐骑小跑状态下满足两格净空助跑即可发动 Wild Charge。
 - **连续抓取攻击（`grab_sequence`）**：特殊攻击支持成对设置 `grab_sequence: true`，抓持成功后下一回合可自动衔接非抓取后续招式。
