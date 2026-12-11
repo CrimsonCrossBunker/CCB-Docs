@@ -25,7 +25,7 @@ source_symbols:
 source_queries: []
 source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
 authority: api-contract
-verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
 verified_at: '2026-12-11'
 generated: true
 generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5401b9801ae321d9717ba18ab0ebde2a2d2377436394ac4518c9f5fbb08eedc9
+translation_source_fingerprint: 1c22c0411c57bef25d182f3d284a07ea29bbb35412224a36ed0a4fff2a78148d
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -55,19 +55,19 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/0633f611845a8675eac2cc7725a237a14c2f676f
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/735a883b2af2037c81bbb6d43ee0340f7a7d0135
 source_urls:
 - path: data/lua/reference/ccb_platform_api_v1.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/reference/ccb_platform_api_v1.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/reference/ccb_platform_api_v1.json
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.dialogue%29%3A+&body=Document+ID%3A+api.lua.v1.reference.dialogue%0ALanguage%3A+en%0AVerified+commit%3A+0633f611845a8675eac2cc7725a237a14c2f676f%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.dialogue%29%3A+&body=Document+ID%3A+api.lua.v1.reference.dialogue%0ALanguage%3A+en%0AVerified+commit%3A+735a883b2af2037c81bbb6d43ee0340f7a7d0135%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Lua Platform v1: NPC Dialogue System (ccb.dialogue)
 
 > Generated from CCB Lua Platform v1 contracts and LuaLS declarations; do not edit by hand.
-> Verified commit: `0633f611845a8675eac2cc7725a237a14c2f676f` · [Lua Platform v1 Overview](../overview.md) · [Complete Class & Function Index](class-index.md)
+> Verified commit: `735a883b2af2037c81bbb6d43ee0340f7a7d0135` · [Lua Platform v1 Overview](../overview.md) · [Complete Class & Function Index](class-index.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1408 total_functions=1813 volume_classes=41 volume_functions=84 -->
 **Machine source:** `data/lua/reference/ccb_platform_api_v1.json`, `data/lua/types/ccb_platform_v1.d.lua`
@@ -83,7 +83,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueApi
 
 <!-- ccb-lua-class:CcbPlatformDialogueApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12599</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12599)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12599</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12599)
 
 **Methods and Functions (3):**
 
@@ -96,7 +96,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### PlatformDialogueContext
 
 <!-- ccb-lua-class:PlatformDialogueContext -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12360</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12360)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12360</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12360)
 
 **Methods and Functions (37):**
 
@@ -143,7 +143,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### StaticDialogueActions
 
 <!-- ccb-lua-class:StaticDialogueActions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9877</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9877)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9877</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9877)
 
 **Methods and Functions (24):**
 
@@ -177,7 +177,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### StaticDialoguePredicates
 
 <!-- ccb-lua-class:StaticDialoguePredicates -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9705</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9705)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9705</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9705)
 
 **Methods and Functions (18):**
 
@@ -205,7 +205,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbDetachedDialogueParticipant
 
 <!-- ccb-lua-class:CcbDetachedDialogueParticipant -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12199</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12199)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12199</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12199)
 
 **Fields (3):**
 
@@ -218,7 +218,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbInventoryConsumeDialogueSumValue
 
 <!-- ccb-lua-class:CcbInventoryConsumeDialogueSumValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16422</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L16422)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16422</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L16422)
 
 **Fields (5):**
 
@@ -233,7 +233,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbNpcDialogueActionsApi
 
 <!-- ccb-lua-class:CcbNpcDialogueActionsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17035</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L17035)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17035</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L17035)
 
 **Methods and Functions (2):**
 
@@ -245,7 +245,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbNpcDialogueMissions
 
 <!-- ccb-lua-class:CcbNpcDialogueMissions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16793</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L16793)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16793</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L16793)
 
 **Fields (4):**
 
@@ -259,7 +259,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbNpcDialogueResult
 
 <!-- ccb-lua-class:CcbNpcDialogueResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L17046)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L17046)
 
 **Fields (3):**
 
@@ -272,7 +272,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueDeferredTranslation
 
 <!-- ccb-lua-class:CcbPlatformDialogueDeferredTranslation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12557)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12557)
 
 **Fields (1):**
 
@@ -283,7 +283,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueEndHook
 
 <!-- ccb-lua-class:CcbPlatformDialogueEndHook -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12221</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12221)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12221</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12221)
 
 **Fields (5):**
 
@@ -298,7 +298,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueExtensionDescriptor
 
 <!-- ccb-lua-class:CcbPlatformDialogueExtensionDescriptor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12587</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12587)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12587</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12587)
 
 **Fields (3):**
 
@@ -311,7 +311,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueLimits
 
 <!-- ccb-lua-class:CcbPlatformDialogueLimits -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12592)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12592)
 
 **Fields (5):**
 
@@ -326,7 +326,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueOptionHook
 
 <!-- ccb-lua-class:CcbPlatformDialogueOptionHook -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12213</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12213)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12213</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12213)
 
 **Fields (6):**
 
@@ -342,7 +342,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueRenderHook
 
 <!-- ccb-lua-class:CcbPlatformDialogueRenderHook -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12613</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12613)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12613</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12613)
 
 **Fields (8):**
 
@@ -360,7 +360,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueResponse
 
 <!-- ccb-lua-class:CcbPlatformDialogueResponse -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12356</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12356)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12356</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12356)
 
 **Fields (2):**
 
@@ -372,7 +372,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueResponseDescriptor
 
 <!-- ccb-lua-class:CcbPlatformDialogueResponseDescriptor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12560</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12560)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12560</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12560)
 
 **Fields (13):**
 
@@ -395,7 +395,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueStartHook
 
 <!-- ccb-lua-class:CcbPlatformDialogueStartHook -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12206)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12206)
 
 **Fields (5):**
 
@@ -410,7 +410,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueTopicDescriptor
 
 <!-- ccb-lua-class:CcbPlatformDialogueTopicDescriptor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12578</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L12578)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12578</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L12578)
 
 **Fields (6):**
 
@@ -426,14 +426,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### StaticDialogueAction
 
 <!-- ccb-lua-class:StaticDialogueAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9864</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9864)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9864</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9864)
 
 A native effect usable in an ordered dialogue definition.
 
 ### StaticDialogueConditionalLine
 
 <!-- ccb-lua-class:StaticDialogueConditionalLine -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9815</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9815)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9815</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9815)
 
 **Fields (3):**
 
@@ -446,7 +446,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueEffectOptions
 
 <!-- ccb-lua-class:StaticDialogueEffectOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9866</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9866)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9866</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9866)
 
 **Fields (5):**
 
@@ -461,7 +461,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueEntryRule
 
 <!-- ccb-lua-class:StaticDialogueEntryRule -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10071</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L10071)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10071</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L10071)
 
 **Fields (5):**
 
@@ -476,7 +476,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueGenderedLine
 
 <!-- ccb-lua-class:StaticDialogueGenderedLine -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9805</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9805)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9805</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9805)
 
 **Fields (2):**
 
@@ -488,7 +488,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueHandlerLine
 
 <!-- ccb-lua-class:StaticDialogueHandlerLine -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9823)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9823)
 
 **Fields (1):**
 
@@ -499,7 +499,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueJoinedLine
 
 <!-- ccb-lua-class:StaticDialogueJoinedLine -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9812)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9812)
 
 **Fields (1):**
 
@@ -510,7 +510,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueLocalizedVariable
 
 <!-- ccb-lua-class:StaticDialogueLocalizedVariable -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9696</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9696) · **Inherits:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9696</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9696) · **Inherits:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
 
 **Fields (1):**
 
@@ -521,7 +521,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueMissionResult
 
 <!-- ccb-lua-class:StaticDialogueMissionResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9873</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9873)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9873</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9873)
 
 **Fields (2):**
 
@@ -533,7 +533,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueOpinion
 
 <!-- ccb-lua-class:StaticDialogueOpinion -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10022</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L10022)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10022</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L10022)
 
 **Fields (6):**
 
@@ -549,7 +549,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueOutcome
 
 <!-- ccb-lua-class:StaticDialogueOutcome -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10030</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L10030)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10030</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L10030)
 
 **Fields (5):**
 
@@ -564,7 +564,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialoguePetOptions
 
 <!-- ccb-lua-class:StaticDialoguePetOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9992)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9992)
 
 **Fields (4):**
 
@@ -578,14 +578,14 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialoguePredicate
 
 <!-- ccb-lua-class:StaticDialoguePredicate -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9687</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9687)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9687</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9687)
 
 A native predicate usable in ordered dialogue definitions.
 
 ### StaticDialogueRandomLine
 
 <!-- ccb-lua-class:StaticDialogueRandomLine -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9809</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9809)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9809</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9809)
 
 **Fields (1):**
 
@@ -596,7 +596,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueRepeatReply
 
 <!-- ccb-lua-class:StaticDialogueRepeatReply -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10064</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L10064)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10064</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L10064)
 
 **Fields (5):**
 
@@ -611,7 +611,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueReply
 
 <!-- ccb-lua-class:StaticDialogueReply -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L10048) · **Inherits:** [<code>StaticDialogueOutcome</code>](#staticdialogueoutcome)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L10048) · **Inherits:** [<code>StaticDialogueOutcome</code>](#staticdialogueoutcome)
 
 **Fields (14):**
 
@@ -635,7 +635,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueSpecialLine
 
 <!-- ccb-lua-class:StaticDialogueSpecialLine -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9820</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9820)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9820</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9820)
 
 **Fields (1):**
 
@@ -646,7 +646,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueStringVariable
 
 <!-- ccb-lua-class:StaticDialogueStringVariable -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9693</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9693) · **Inherits:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9693</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9693) · **Inherits:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
 
 **Fields (1):**
 
@@ -657,7 +657,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueTopicOptions
 
 <!-- ccb-lua-class:StaticDialogueTopicOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10078</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L10078)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10078</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L10078)
 
 **Fields (7):**
 
@@ -674,7 +674,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueTrial
 
 <!-- ccb-lua-class:StaticDialogueTrial -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10041</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L10041)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10041</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L10041)
 
 **Fields (5):**
 
@@ -689,7 +689,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueTrialModifier
 
 <!-- ccb-lua-class:StaticDialogueTrialModifier -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10037</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L10037)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10037</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L10037)
 
 **Fields (2):**
 
@@ -701,7 +701,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueVariable
 
 <!-- ccb-lua-class:StaticDialogueVariable -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9689</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/0633f611845a8675eac2cc7725a237a14c2f676f/data/lua/types/ccb_platform_v1.d.lua#L9689)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9689</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/735a883b2af2037c81bbb6d43ee0340f7a7d0135/data/lua/types/ccb_platform_v1.d.lua#L9689)
 
 **Fields (2):**
 

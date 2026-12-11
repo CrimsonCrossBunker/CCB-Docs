@@ -5095,7 +5095,7 @@ pages:
   source_queries: &id227 []
   source_fingerprint: c4d2e0bb318a320b8549f15d21c07469af14a42ef5d54a74f4068395a8a8f894
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_json_eoc_reference.py
@@ -5104,7 +5104,7 @@ pages:
   translation_group: reference.json-object-types
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 6125f876efd7d552d36ecb31ba4f21cba2706b22a36b5d703cbbd0b47f8f58df
+  translation_source_fingerprint: 3b4200b670ad712e3642b12d89146e3ec56a1afdbb48d3e32ca7664f042ee4be
   prerequisites: &id228
   - json.overview
   depends_on: &id229 []
@@ -5140,7 +5140,7 @@ pages:
   source_queries: *id227
   source_fingerprint: c4d2e0bb318a320b8549f15d21c07469af14a42ef5d54a74f4068395a8a8f894
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_json_eoc_reference.py
@@ -5149,7 +5149,7 @@ pages:
   translation_group: reference.json-object-types
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 6125f876efd7d552d36ecb31ba4f21cba2706b22a36b5d703cbbd0b47f8f58df
+  translation_source_fingerprint: 3b4200b670ad712e3642b12d89146e3ec56a1afdbb48d3e32ca7664f042ee4be
   prerequisites: *id228
   depends_on: *id229
   redirect_from: *id230
@@ -12420,7 +12420,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12429,7 +12429,7 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7c1921f3ea1838b38001ac7754e2ac438d15c83f19a5fe39191a3e8c3a0756a3
+  translation_source_fingerprint: be2d20455084742271c198069796bdeb363756854915994d1013e93e5c041de9
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12474,7 +12474,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12483,7 +12483,7 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7c1921f3ea1838b38001ac7754e2ac438d15c83f19a5fe39191a3e8c3a0756a3
+  translation_source_fingerprint: be2d20455084742271c198069796bdeb363756854915994d1013e93e5c041de9
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12528,7 +12528,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12537,7 +12537,7 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 02ef9b90c114e18fa429cd1c010c234cf60305b87bd713b2d88fb423a1e04e21
+  translation_source_fingerprint: f6ee5cd8239c5982411da2e04b4bf8da6c897f8900794fc8cac4093761d145d8
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12582,7 +12582,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12591,7 +12591,7 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 02ef9b90c114e18fa429cd1c010c234cf60305b87bd713b2d88fb423a1e04e21
+  translation_source_fingerprint: f6ee5cd8239c5982411da2e04b4bf8da6c897f8900794fc8cac4093761d145d8
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12636,7 +12636,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12645,7 +12645,7 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 22e75eef9796d0d07a920b01db23e080b1609a3dffa7573d80926da95d89b5c6
+  translation_source_fingerprint: 05b840355f2bcb9df4016c549a31cbb8298429a4a000925a3344d8acafef0093
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12690,7 +12690,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12699,7 +12699,7 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 22e75eef9796d0d07a920b01db23e080b1609a3dffa7573d80926da95d89b5c6
+  translation_source_fingerprint: 05b840355f2bcb9df4016c549a31cbb8298429a4a000925a3344d8acafef0093
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12744,7 +12744,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12753,7 +12753,7 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e49f679f686638e544357f2257cc8f39906e21a1d10b4727e111e33e878e2fd9
+  translation_source_fingerprint: c29d0d4b8b0d97afeca6591ceb920a7e76d7e243246c9fdbb3eb4608dd87fa18
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12798,7 +12798,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12807,7 +12807,7 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e49f679f686638e544357f2257cc8f39906e21a1d10b4727e111e33e878e2fd9
+  translation_source_fingerprint: c29d0d4b8b0d97afeca6591ceb920a7e76d7e243246c9fdbb3eb4608dd87fa18
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12852,7 +12852,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12861,7 +12861,7 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5401b9801ae321d9717ba18ab0ebde2a2d2377436394ac4518c9f5fbb08eedc9
+  translation_source_fingerprint: 1c22c0411c57bef25d182f3d284a07ea29bbb35412224a36ed0a4fff2a78148d
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12906,7 +12906,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12915,7 +12915,7 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5401b9801ae321d9717ba18ab0ebde2a2d2377436394ac4518c9f5fbb08eedc9
+  translation_source_fingerprint: 1c22c0411c57bef25d182f3d284a07ea29bbb35412224a36ed0a4fff2a78148d
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12960,7 +12960,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12969,7 +12969,7 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e41fffcee58c5779e391d3ec9ba96f193fab6dae936bd2618e761ab05719ba43
+  translation_source_fingerprint: 7f8f605d738280b3593e6c357213ef92b7a434c6e5b7f677b3976b408987e9da
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -13014,7 +13014,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -13023,7 +13023,7 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e41fffcee58c5779e391d3ec9ba96f193fab6dae936bd2618e761ab05719ba43
+  translation_source_fingerprint: 7f8f605d738280b3593e6c357213ef92b7a434c6e5b7f677b3976b408987e9da
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -13068,7 +13068,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -13077,7 +13077,7 @@ pages:
   translation_group: api.lua.v1.reference.class-index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ee68784398e999a05f0187e726b5429504e35a64569dc2c894a7b7817eb4fc46
+  translation_source_fingerprint: dbe037899c28e2d80be91da5236062193f63266034d649ea9f523164ade7981e
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -13122,7 +13122,7 @@ pages:
   source_queries: []
   source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
   authority: api-contract
-  verified_commit: 0633f611845a8675eac2cc7725a237a14c2f676f
+  verified_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
   verified_at: '2026-12-11'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -13131,7 +13131,7 @@ pages:
   translation_group: api.lua.v1.reference.class-index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ee68784398e999a05f0187e726b5429504e35a64569dc2c894a7b7817eb4fc46
+  translation_source_fingerprint: dbe037899c28e2d80be91da5236062193f63266034d649ea9f523164ade7981e
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
