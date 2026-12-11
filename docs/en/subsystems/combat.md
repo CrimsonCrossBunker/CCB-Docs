@@ -3,7 +3,7 @@
 id: subsystems.combat
 title: Combat and Damage Manual
 language: en
-status: stale
+status: active
 doc_type: explanation
 audiences:
 - mod-author
@@ -11,127 +11,133 @@ audiences:
 - experienced-contributor
 - maintainer
 owners:
+- CCB maintainers
 - CCB Lua API maintainers
 reviewers:
 - Documentation reviewers
 - Lua API reviewers
-review_interval_days: 60
+review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/lua/README.md
-- data/lua/manifest.schema.json
-- data/lua/types/ccb_api_v5.d.lua
-- data/lua/reference/ccb_public_api_v5.json
-- data/lua/reference/ccb_public_api_v5_coverage.json
-- tools/lua_api/README.md
+- src/domains/combat/combat_system.h
+- src/domains/combat/damage.h
+- src/domains/combat/melee_attack.cpp
+- src/domains/combat/ballistics.cpp
+- data/lua/types/ccb_platform_v1.d.lua
+- data/mods/Lua_First_Example/main.lua
 source_symbols:
-- Lua Mod API v5
+- on_creature_melee_attacked
+- struct damage_instance
 source_queries: []
-source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
-authority: api-contract
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+source_fingerprint: bf791e3b2c7263dd85c8b820b61045691e1312115b035452ea7fc447cdda8425
+authority: source-and-tests
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: false
-include_in_ai_index: false
+include_in_search: true
+include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: dd9f52d118e7d3a1921e8dfe04d2479b996d5b8852005f2c501da06d10126dc1
+translation_source_fingerprint: c54cc18e94defcb1f979b0810ffc7a1e36951949b1fb7f645b7e0adcdeb53929
 prerequisites:
 - architecture.overview
-depends_on: []
+depends_on:
+- api.lua.platform-v1.overview
 redirect_from: []
-supersedes:
-- lua.v5.overview
+supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; generated contract and source paths at the verified commit.
+attribution: CCB contributors; see source paths and Git history.
 example_validation_ids: []
-api_version: '5'
+api_version: '1'
 deprecated: false
 deprecation_replacement: null
 risk_group: lua-api
 risk_level: high
 pending_source_pr: null
-stale_reason: Contains retired Lua API examples; Lua sections need Platform v1 source verification.
+stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/combat/
 alternate_urls:
   zh: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/combat/
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/combat/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/combat/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/lua/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/README.md
-- path: data/lua/manifest.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/manifest.schema.json
-- path: data/lua/types/ccb_api_v5.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/types/ccb_api_v5.d.lua
-- path: data/lua/reference/ccb_public_api_v5.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5.json
-- path: data/lua/reference/ccb_public_api_v5_coverage.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5_coverage.json
-- path: tools/lua_api/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tools/lua_api/README.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.combat%29%3A+&body=Document+ID%3A+subsystems.combat%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
-search:
-  exclude: true
+- path: src/domains/combat/combat_system.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/combat_system.h
+- path: src/domains/combat/damage.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/damage.h
+- path: src/domains/combat/melee_attack.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/melee_attack.cpp
+- path: src/domains/combat/ballistics.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/ballistics.cpp
+- path: data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+- path: data/mods/Lua_First_Example/main.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/Lua_First_Example/main.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.combat%29%3A+&body=Document+ID%3A+subsystems.combat%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-> **Lua sections need revision:** This page contains removed v5 APIs or old runtime examples. Do not use its Lua examples for current development. Start with [Platform v1](../api/lua/v1/overview.md).
+# Combat and Damage Manual
 
-# Combat & Damage Manual
-
-This manual details the combat mechanics, multi-type damage calculations, armor coverage checks, and mitigation algorithms in **Cataclysm: Cleanwater Bomb (CCB)**.
+This manual explains the post-refactor **Cataclysm: Cleanwater Bomb (CCB)** combat pipeline in L1 (`src/domains/combat/`), damage types, coverage and armor absorption, and how **Lua Platform v1 (`ccb.runtime.hook` / `ccb.services.characters`)** subscribes safely to combat hooks.
 
 ---
 
-## 1. Damage Types System
+## 1. L1 Combat Boundaries (`src/domains/combat/`)
 
-| Damage Type ID | Name | Physical Behavior & Characteristics |
-| :--- | :--- | :--- |
-| `"bash"` | Blunt Impact | Shockwave damage. Bypasses flexible fabrics to cause fractures and internal bleeding. |
-| `"cut"` | Edge Slicing | Blocked by hard plates. Severe bleeding upon flesh penetration. |
-| `"pierce"` | Puncture | Concentrated force that bypasses armor joints. |
-| `"bullet"` | Ballistic | Kinetic impact from high-velocity projectiles. Mitigated by ballistic inserts. |
-| `"acid"` | Corrosive | Chemical breakdown that degrades gear durability. |
-| `"electric"` | Conductive | Causes muscle spasms, weapon drops, and stuns. Amplified by metals. |
-| `"heat"` | Thermal | Ignites flammable gear and causes burn injuries. |
+All combat resolution operates through explicit `WorldRuntime&`, `Creature` / `Character` references, and `WorldMutationLog`:
+
+* **`damage.h` / `damage.cpp`**: Defines `damage_type`, `damage_instance`, and `dealt_damage_instance`.
+* **`combat_system.h` / `combat_system.cpp` & `melee_attack.cpp`**: Resolves melee hit rolls, dodge, block, martial arts techniques, and body part selection. Any interactive confirmation (such as collateral warning prompts) uses `ChoiceSpec` / `ChoiceSession` rather than modal popups.
+* **`ballistics.cpp` / `ranged.cpp` / `dispersion.cpp`**: Handles projectile dispersion, recoil, and line-of-fire traversal.
+* **`explosion.cpp` / `turret.cpp`**: Handles blast waves, shrapnel, and automated turret targeting.
 
 ---
 
-## 2. Armor Resolution Pipeline
+## 2. Damage Types and Armor Resolution Pipeline
+
+| Damage Type | Physical Behavior |
+| --- | --- |
+| `"bash"` | Blunt kinetic impact; can bruise or fracture even through flexible outer layers |
+| `"cut"` | Edged slashing; resisted strongly by rigid plates, causes bleeding on penetration |
+| `"pierce"` | Concentrated point penetration through armor gaps |
+| `"bullet"` | High-velocity projectile energy mitigated by ballistic plates |
+| `"acid"` / `"electric"` / `"heat"` | Chemical degradation, conductive shock, and thermal burns |
 
 ```mermaid
 flowchart TD
-    Attack[💥 Incoming Attack Damage & Type] --> RollCoverage{🎲 Roll against Armor Coverage %}
-    RollCoverage -- Armor Hit --> ArmorAbsorption[🛡️ Armor Absorption: Mitigate Cut/Bash/Bullet]
-    RollCoverage -- Missed Armor Joint --> RawFlesh[🩸 Strike Unprotected Flesh]
-    ArmorAbsorption --> ResidualDamage[Compute Residual Damage]
-    ResidualDamage --> BodyDamage[💥 Deduct Body Part HP & Apply Bleed/Fracture]
+    Attack["Attack initiated: damage_instance"] --> RollCoverage{"Roll body-part armor coverage"}
+    RollCoverage -- "Hits armor layer" --> ArmorAbsorption["Absorb & degrade outer-to-inner armor"]
+    RollCoverage -- "Bypasses coverage" --> RawFlesh["Direct hit on exposed body part"]
+    ArmorAbsorption --> ResidualDamage["Compute residual penetrating damage"]
+    ResidualDamage --> BodyDamage["Apply HP loss & emit WorldMutationLog event"]
     RawFlesh --> BodyDamage
 ```
 
-1. **Coverage Roll**: Random roll $(1 \sim 100)$ against armor `coverage` percentage.
-2. **Layer Stacking**: Damage passes sequentially from outer tactical carriers to inner undergarments.
-3. **Armor Wear**: High-impact strikes wear down structural durability.
-
 ---
 
-## 3. Intercepting Damage with Lua Hooks
+## 3. Lua Platform v1 Combat Hooks (`ccb.runtime.hook`)
+
+Lua scripts subscribe through the `IScriptHookRegistry` / `LuaScriptHookAdapter` callback inversion boundary using `ccb.runtime.hook` (replacing retired `game.hooks.on`):
 
 ```lua
-game.hooks.on("on_damage_calculate", function(context)
-    local defender = context.defender
-    local damage_instance = context.damage
-    
-    if defender:has_effect("energy_barrier") then
-        damage_instance:mult_damage("bullet", 0.5)
-        damage_instance:mult_damage("cut", 0.5)
-        game.add_msg("info", "The energy shield flashes, deflecting incoming kinetic energy!")
+local ccb = require("ccb")
+
+ccb.runtime.handler("example_combat_barrier_hook", function(payload)
+    if not payload or payload.target == nil then
+        return
     end
-    
-    return true
-end)
+    local barrier = ccb.services.types.id("effect", "energy_barrier")
+    local has_res = ccb.services.effects.has(payload.target, barrier)
+    if has_res.ok and has_res.value then
+        local hits = ccb.state.character.get("barrier_melee_blocks", 0) + 1
+        ccb.state.character.set("barrier_melee_blocks", hits)
+    end
+end, 1)
+
+ccb.runtime.hook("on_creature_melee_attacked", "example_combat_barrier_hook")
 ```
+
+See [Platform v1 Runtime & Events Reference](../api/lua/v1/reference/runtime-and-events.md) and [Hooks, State & Co-op Cookbook](../api/lua/v1/cookbook/hooks-state-and-coop.md).

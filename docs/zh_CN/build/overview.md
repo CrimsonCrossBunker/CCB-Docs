@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: build.overview
-title: 构建 CCB
+title: 构建 CCB（CMake + Ninja + CMakePresets）
 language: zh_CN
 status: active
 doc_type: how-to
@@ -16,25 +16,31 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
-- Makefile
+- CMakeLists.txt
 - CMakePresets.json
+- src/CMakeLists.txt
+- tests/CMakeLists.txt
+- tests/standalone/CMakeLists.txt
 - android/gradlew
 - android/build.gradle
 - .github/workflows/matrix.yml
-- CMakeLists.txt
-source_symbols: []
-source_queries: []
-source_fingerprint: 4ea5d8a6d7e907ed3a54890d6b535f3c79a41f4b14043fafd6ddfc6f0bded1f4
+source_symbols:
+- ccb_sim
+- ccb_headless
+- linux-tiles-sounds-x64
+source_queries:
+- CATA_ENABLE_LUA_PLATFORM
+source_fingerprint: 033f1b701a1f254431b382bad8fe0b6f13b3844370fa50e9271bdfd285bb55da
 authority: build-config
-verified_commit: 27d8ba1776f0cda979048c562a2379d4393beb80
-verified_at: '2026-11-14'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 00bfd096819317162b7d3953883dcfb276209505946d88ca83a81066fbadb21c
+translation_source_fingerprint: a4112f41cc7e61d29520b7bf39939e47880b7533e22d30efca1be79d150d6784
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -64,64 +70,77 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/build/overview/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/build/overview/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/27d8ba1776f0cda979048c562a2379d4393beb80
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/Makefile
-- path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/CMakePresets.json
-- path: android/gradlew
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/android/gradlew
-- path: android/build.gradle
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/android/build.gradle
-- path: .github/workflows/matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/workflows/matrix.yml
 - path: CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/CMakeLists.txt
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28build.overview%29%3A+&body=Document+ID%3A+build.overview%0ALanguage%3A+zh_CN%0AVerified+commit%3A+27d8ba1776f0cda979048c562a2379d4393beb80%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CMakeLists.txt
+- path: CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CMakePresets.json
+- path: src/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/CMakeLists.txt
+- path: tests/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/CMakeLists.txt
+- path: tests/standalone/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/standalone/CMakeLists.txt
+- path: android/gradlew
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/android/gradlew
+- path: android/build.gradle
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/android/build.gradle
+- path: .github/workflows/matrix.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/.github/workflows/matrix.yml
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28build.overview%29%3A+&body=Document+ID%3A+build.overview%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 构建 CCB
+# 构建 CCB（CMake + Ninja + CMakePresets）
 
-构建行为由当前仓库的 Makefile、CMake、Gradle 与 CI 定义。本页解释入口和选择
-方式；复制命令前仍应检查对应文件，因为依赖版本和 feature flag 会变化。
+**`CMake + Ninja + CMakePresets.json` 是 CCB 唯一的权威构建系统。** 传统 `Makefile`、Windows `.vcxproj` 工程文件以及终端 `CURSES` / `ImTui` 前端已进入冻结/退役状态；桌面图形版统一基于 **SDL3 >= 3.4.0** 构建，纯模拟与自动化验证统一构建 **`ccb_sim`**、**`ccb_headless`** 与 **`tests/standalone`**。
 
-## 选择构建系统
+## 构建目标分层
 
-| 场景 | 首选入口 | 说明 |
+`src/CMakeLists.txt` 与 `tests/standalone/CMakeLists.txt` 按四层架构划分编译目标，编译期即拦截反向依赖：
+
+| CMake 目标 | 层级范围 | 产物说明 |
 | --- | --- | --- |
-| Linux 快速开发 | `make` | 与大量格式、JSON、测试目标共用同一入口 |
-| 跨平台/IDE/clangd | CMake preset | `cmake --list-presets` 查看仓库当前 preset |
-| Windows MSYS2 | Windows CMake preset 或维护中的 MSYS2 流程 | 在目标 shell 验证，不把 Linux 结果当成 Windows 结果 |
-| MSVC | vcpkg/MSVC 文档与 CI | 编译器、依赖和警告差异必须由 MSVC 检查覆盖 |
-| Android | `android/gradlew` | 需要 Android SDK/NDK；签名与发布凭据不进仓库 |
+| `ccb_core` / `ccb_protocol` | L0 | `src/core/`、`src/protocol/` C++17 接口目标，零模拟状态与 UI 依赖 |
+| `ccb_sim` | L0 + L1 | 静态库，打包 `core`、`protocol`、`sim`、`domains`、`activities`（零 SDL3/ImGui/curses） |
+| `ccb_headless` | L0 + L1 + L2 | 纯无头可执行程序（`src/session/headless_main.cpp` + `scripting` + `session`），链接 `ccb_sim` |
+| `cataclysm-tiles` | L0–L3 | 桌面 SDL3 + ImGui 图形客户端（含 `compile_shaders` 生成 `.spv`/`.dxil`/`.msl`） |
+| `tests/standalone` | Tier 1 | 31 个纯 L0/L1 独立 CTest 目标（含 `sim_link_probe_test`），无需链接 UI 或 Lua |
+| `cata_test-tiles` | Tier 3 | Catch2 核心集成测试，支持 `CATA_TEST_SUITE=all\|lua\|focused` 与 `CATA_TEST_FILES` |
 
-本次文档核验在 Linux、源码 commit
-`2c899a3db790e11a6ff44d91f319064b1ee65d2a` 上实际运行了：
+## 权威 Preset 一览（`CMakePresets.json`）
+
+| 平台与场景 | Preset 名称 | 生成器 / 说明 |
+| --- | --- | --- |
+| Linux（SDL3 + 音频 + 测试） | `linux-tiles-sounds-x64` | `Ninja Multi-Config`，`TILES=True SOUND=True CURSES=False TESTS=True` |
+| Linux + vcpkg | `linux-tiles-sounds-x64-vcpkg` | 继承 `linux-tiles-sounds-x64`，接入 `$VCPKG_ROOT` |
+| Linux 过渡终端（已冻结） | `linux-x64` | `Ninja Multi-Config`，仅作遗留兼容观察 |
+| Windows MSYS2（SDL3 + 音频） | `windows-tiles-sounds-x64` | `Ninja Multi-Config`，静态链接 MinGW64 |
+| Windows MSVC / ClangCL | `windows-tiles-sounds-x64-msvc` / `windows-tiles-sounds-x64-clang-cl` | Visual Studio / ClangCL + `vcpkg` |
+| Android | `android/gradlew` + `android/app/jni/CMakeLists.txt` | Android SDK/NDK Gradle 构建 |
+
+## 常用构建与验证命令
 
 ```sh
 # validation: cmake-configure
 cmake --list-presets
+cmake --preset linux-tiles-sounds-x64
 ```
 
-输出包含 `linux-x64`、tiles/sounds Linux preset，以及 Windows MSYS2 preset。
-这只验证 preset 可发现性，不代表已完成编译。
-
-## 常用入口
+按层级构建核心产物与运行门禁：
 
 ```sh
 # validation: cpp-format
-make astyle-check
+python3 tools/agent/check_arch_boundaries.py --check --strict-target
 
 # validation: cpp-tests
-make -j2 tests
-./tests/cata_test "<focused filter>"
+cmake -S tests/standalone -B out/standalone -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build out/standalone --parallel 2
+ctest --test-dir out/standalone --output-on-failure
+cmake --build --preset linux-tiles-sounds-x64 --target ccb_headless cataclysm-tiles
 
 # validation: json-load
-make -j2 json-check
-
-# validation: cmake-configure
-cmake --preset linux-x64
+python3 tools/json_api/generate_contracts.py --check
 ```
 
 Android 在 `android/` 目录运行：
@@ -132,25 +151,12 @@ Android 在 `android/` 目录运行：
 ./gradlew assembleDebug
 ```
 
-这些是权威构建入口中的命令示例。执行者必须记录实际平台、依赖、结果及跳过项；
-本站构建并没有替代 Windows、MSVC 或 Android 的真实平台验证。
+## 关键配置与安全边界
 
-## 关键配置边界
+- **`CATA_ENABLE_LUA_PLATFORM` 强制开启**：根目录 `CMakeLists.txt` 要求 `CATA_ENABLE_LUA_PLATFORM=ON`；`src/lua/*.c` 必须以 `LANGUAGE C` 编译，C++ 侧通过 `src/sol/config.hpp`（`SOL_BUILD_CXX_MODE=1`）按 C linkage 调用，禁止定义 `SOL_USE_CXX_LUA`。
+- **必须 Out-of-Tree 构建**：`CMakePresets.json` 将构建目录固定在 `out/build/${presetName}`；禁止在源码树内生成构建产物。
+- **严禁触碰 `obj-lua/`**：本地缓存目录 `obj-lua/` 与 `tests/obj-lua/` 禁止扫描、索引、修改或写入忽略规则。
+- **单一事实来源**：不得为了兼容过期教程而在独立脚本中添加与 `CMakePresets.json` 分歧的编译宏；多平台结果须在各自目标平台上实测验证。
+- **运行时图形驱动切换变量**：可通过 `SDL_RENDER_DRIVER` 覆写 SDL 渲染后端驱动列表，通过 `SDL_GPU_DRIVER`（例如 `vulkan` 或 `direct3d12`）在启动时强制指定 GPU 后端（优先于图形设置选项）。
 
-- `CATA_ENABLE_LUA_PLATFORM` 在 CCB 的 Make、CMake 和 Android 配置中默认启用。
-- 桌面和 Android 的受维护图形构建统一使用 SDL3 >= 3.4.0。Curses 与 headless
-  仍不依赖 SDL；Linux 通过不能代替其他目标平台验收。
-- Tiles、sound、localization 与 Lua 会改变依赖或制品；PR 应说明使用的组合。
-- CMake 必须 out-of-tree；大型索引、Doxygen HTML、ctags 与编译数据库只作为
-  本地/CI artifact，不提交仓库。
-
-## 构建失败的定位顺序
-
-1. 保存完整命令、首个失败目标和编译器/Gradle 版本。
-2. 判断是配置、下载/依赖、编译、链接、资源复制还是测试失败。
-3. 与 CI 中相同平台和 feature 组合比较，而不是只比较最后一行错误。
-4. 清理仅限明确的构建目录；不要删除工作树或未跟踪用户文件。
-5. 修复后重跑失败目标，再运行受影响子系统的验证。
-
-更细的选择见[平台矩阵](../platforms/matrix.md)与
-[验证快速入门](../validation/quickstart.md)。
+下一步请查看[平台矩阵](../platforms/matrix.md)、[验证快速入门](../validation/quickstart.md)与[三层测试金字塔](../validation/testing.md)。

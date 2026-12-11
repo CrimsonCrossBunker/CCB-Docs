@@ -1,0 +1,62 @@
+schema_version: 1
+source_repository: CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
+source_commit: 735a883b2af2037c81bbb6d43ee0340f7a7d0135
+verified_at: '2026-12-11'
+api_contract_path: data/lua/reference/ccb_platform_api_v1.json
+api_schema_path: data/lua/reference/ccb_platform_api_v1.schema.json
+declarations_path: data/lua/types/ccb_platform_v1.d.lua
+generator: scripts/generate_lua_platform_v1_reference.py
+api_version: '1'
+nav_sections:
+  zh_CN: Lua Platform v1 API 参考
+  en: Lua Platform v1 API Reference
+volumes:
+  - id: api.lua.v1.reference.entrypoint-and-core
+    slug: entrypoint-and-core
+    path: api/lua/v1/reference/entrypoint-and-core.md
+    order: 20
+    title:
+      zh_CN: Lua Platform v1：入口与核心类型
+      en: 'Lua Platform v1: Entrypoint and Core Types'
+  - id: api.lua.v1.reference.content
+    slug: content
+    path: api/lua/v1/reference/content.md
+    order: 21
+    title:
+      zh_CN: Lua Platform v1：内容定义与构建器 (ccb.content)
+      en: 'Lua Platform v1: Content Definitions and Builders (ccb.content)'
+  - id: api.lua.v1.reference.runtime-and-events
+    slug: runtime-and-events
+    path: api/lua/v1/reference/runtime-and-events.md
+    order: 22
+    title:
+      zh_CN: Lua Platform v1：运行时与事件钩子 (ccb.runtime)
+      en: 'Lua Platform v1: Runtime and Event Hooks (ccb.runtime)'
+  - id: api.lua.v1.reference.services
+    slug: services
+    path: api/lua/v1/reference/services.md
+    order: 23
+    title:
+      zh_CN: Lua Platform v1：领域服务接口 (ccb.services)
+      en: 'Lua Platform v1: Domain Services (ccb.services)'
+  - id: api.lua.v1.reference.dialogue
+    slug: dialogue
+    path: api/lua/v1/reference/dialogue.md
+    order: 24
+    title:
+      zh_CN: Lua Platform v1：NPC 对话系统 (ccb.dialogue)
+      en: 'Lua Platform v1: NPC Dialogue System (ccb.dialogue)'
+  - id: api.lua.v1.reference.state-tasks-presentation
+    slug: state-tasks-presentation
+    path: api/lua/v1/reference/state-tasks-presentation.md
+    order: 25
+    title:
+      zh_CN: Lua Platform v1：状态、任务与界面表现
+      en: 'Lua Platform v1: State, Tasks, and Presentation'
+  - id: api.lua.v1.reference.class-index
+    slug: class-index
+    path: api/lua/v1/reference/class-index.md
+    order: 26
+    title:
+      zh_CN: Lua Platform v1：完整类与函数索引
+      en: 'Lua Platform v1: Complete Class and Function Index'

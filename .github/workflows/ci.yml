@@ -32,25 +32,41 @@ jobs:
       - name: Sync locked dependencies
         run: uv sync --frozen
 
-      - name: Resolve JSON/EOC source commit from catalog
-        id: json-eoc-source
+      - name: Resolve JSON reference source commit from catalog
+        id: json-reference-source
         run: echo "commit=$(uv run python scripts/generate_json_eoc_reference.py --print-source-commit)" >> "$GITHUB_OUTPUT"
 
-      - name: Check out authoritative CCB JSON/EOC contracts
+      - name: Check out authoritative CCB JSON contracts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-          ref: ${{ steps.json-eoc-source.outputs.commit }}
-          path: .source/ccb-json-eoc
+          ref: ${{ steps.json-reference-source.outputs.commit }}
+          path: .source/ccb-json
           fetch-depth: 1
           sparse-checkout: |
             data/reference/json
             tools/json_api
 
-      - name: Check generated JSON/EOC reference and example mod
-        run: |
-          uv run python scripts/generate_json_eoc_reference.py --source-repo .source/ccb-json-eoc --check
-          uv run python scripts/check_json_eoc_example_mod.py --source-repo .source/ccb-json-eoc
+      - name: Check generated JSON object-type reference
+        run: uv run python scripts/generate_json_eoc_reference.py --source-repo .source/ccb-json --check
+
+      - name: Resolve Lua Platform v1 source commit from config
+        id: lua-v1-source
+        run: echo "commit=$(uv run python scripts/generate_lua_platform_v1_reference.py --print-source-commit)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out authoritative CCB Lua Platform v1 contracts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
+          ref: ${{ steps.lua-v1-source.outputs.commit }}
+          path: .source/ccb-lua-v1
+          fetch-depth: 1
+          sparse-checkout: |
+            data/lua/reference
+            data/lua/types
+
+      - name: Check generated Lua Platform v1 reference
+        run: uv run python scripts/generate_lua_platform_v1_reference.py --source-repo .source/ccb-lua-v1 --check
 
       - name: Check generated catalog output
         run: uv run python scripts/generate_catalog.py --check

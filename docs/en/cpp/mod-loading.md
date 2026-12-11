@@ -14,27 +14,30 @@ owners:
 - CCB maintainers
 reviewers:
 - Documentation reviewers
-review_interval_days: 90
-last_human_reviewer: Pending human review
+review_interval_days: 120
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/mod_manager.h
-- src/mod_manager.cpp
-- src/worldfactory.cpp
+- src/domains/systems/mod_manager.h
+- src/domains/systems/mod_manager.cpp
+- src/domains/systems/mod_id_compat.h
+- src/legacy_frontends/worldfactory.cpp
+- src/scripting/lua_platform/lua_platform_loader.h
 - tests/worldfactory_test.cpp
 source_symbols:
 - class mod_manager
+- class ordered_data_session
 source_queries: []
-source_fingerprint: ff3eec7e585a12184cf37c37516cf7763596e38751f9ae58ff38a67f7106a9a7
+source_fingerprint: 3a9e10f2b411dcaba416d08339b29b132983564548386946e3409c452c59bc43
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6a5379b1d791d0685dd13a81b84bff6f036d60fd00f92f78e1e3b782671038b8
+translation_source_fingerprint: bd90ffb606f8c500310ff8f4a9e4fc72798eacc3cdc645e334dea3201ec9d1cf
 prerequisites:
 - compatibility.mods
 depends_on:
@@ -60,82 +63,78 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/mod-loading/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mod-loading/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/mod_manager.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/mod_manager.h
-- path: src/mod_manager.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/mod_manager.cpp
-- path: src/worldfactory.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/worldfactory.cpp
+- path: src/domains/systems/mod_manager.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/mod_manager.h
+- path: src/domains/systems/mod_manager.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/mod_manager.cpp
+- path: src/domains/systems/mod_id_compat.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/mod_id_compat.h
+- path: src/legacy_frontends/worldfactory.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/worldfactory.cpp
+- path: src/scripting/lua_platform/lua_platform_loader.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_loader.h
 - path: tests/worldfactory_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/worldfactory_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.mod-loading%29%3A+&body=Document+ID%3A+cpp.mod-loading%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/worldfactory_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.mod-loading%29%3A+&body=Document+ID%3A+cpp.mod-loading%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Mod loading
+# Mod-loading subsystem
 
-## Responsibility
+## Responsibilities
 
-`mod_manager` discovers `MOD_INFO`, builds the dependency graph, selects usable/default mods,
-records each world's ordered active list, applies declared mod migrations/removals, and supplies
-the ordered source set to data loading.
+`mod_manager` (`src/domains/systems/mod_manager.h`) discovers core and external mods (`modinfo.json` and optional `mod.lua` returning `ccb.ModDefinition`), builds the dependency graph, normalizes canonical core ID `ccb` alongside legacy alias `dda`, applies mod migration/obsoletion rules, and feeds ordered source sets to static loaders and **Lua Platform v1**.
 
 ## Entry points
 
-Read `src/mod_manager.h` and `src/mod_manager.cpp`. `refresh_mod_list`, `load_modfile`,
-`load_mods_list`, `check_mods_list`, and `worldfactory` world creation/loading are the main
-entry points.
+- Manager & ID compatibility: `src/domains/systems/mod_manager.{h,cpp}`, `src/domains/systems/mod_id_compat.h`
+- Trusted-code notice & world wiring: `src/legacy_frontends/worldfactory.cpp`, `src/domains/game/game_io.cpp`
+- Lua Platform v1 loader: `src/scripting/lua_platform/lua_platform_loader.{h,cpp}` (`ordered_data_session`, `read_mod_definition`, `prepare_mods`)
 
 ## Data ownership
 
-The manager owns discovered `MOD_INFORMATION`, dependency state, and migration maps. A `WORLD`
-owns its active ordered mod IDs. Individual factories own objects loaded from those mod paths.
+`mod_manager` owns discovered `MOD_INFORMATION` records, dependency trees, and migration tables; `WORLD` owns the ordered active mod list (`mods.json`); `ContentDatabase` and per-mod `lua_State` instances own loaded definitions and script state.
 
 ## Dependencies
 
-Mod loading depends on filesystem paths, `modinfo.json`, dependency-tree rules, worldfactory,
-JSON dispatch, stable IDs, obsoletion/migration data, localization, and optional Lua manifests.
+Depends on filesystem paths, `modinfo.json`/`mod.lua`, topological dependency sorting, localization, trusted-code risk notification callbacks, and `lua_platform_loader`. **EOC has been removed**; all scripted mods load strictly via `Lua Platform v1` (`require("ccb")`).
 
 ## Lifecycle
 
-Startup discovers core and user mod directories, validates metadata and dependencies, a world
-chooses an ordered set, missing/renamed mods are reconciled, then data and scripts load in that
-order; the list persists with the world.
+Construct `mod_manager` with execution-risk notice callback -> scan `data/mods/` and user mod directories (`read_mod_definition`) -> validate acyclic dependencies and topological order -> run ordered static `*.data.lua` (`ordered_data_session`) and passive JSON -> prepare and commit isolated per-mod `lua_State` runtimes (rolling back on error).
 
 ## Invariants
 
-Mod IDs are unique and valid; a mod cannot depend on itself; dependencies precede dependents;
-the world order has no duplicates; missing mods require an explicit migration or user decision;
-and source attribution retains its mod origin.
+- Canonical core ID is `ccb`; legacy `dda` dependencies and saved world entries normalize and deduplicate cleanly without loading a second core.
+- Mod IDs are unique, self-dependencies are forbidden, and dependencies always precede dependents.
+- The trusted-code risk notice executes before evaluating `mod.lua`.
 
 ## Extension points
 
-Express metadata, dependencies, conflicts, obsoletion, and migration in data. New loader phases
-must preserve deterministic order, failure diagnostics, source attribution, and world checks.
+Express mod metadata, dependencies, conflicts, and migrations in `mod.lua` (`ccb.ModDefinition`) or `modinfo.json`; new loader phases must preserve deterministic order, provenance, and `--check-mods` / `ccb_headless --verify-only` checks.
 
 ## Serialization
 
-`mods.json` stores the world's ordered mod IDs; manager registries are rediscovered. Renames or
-removals need migration entries so existing worlds are not silently rewritten or corrupted.
+`mods.json` stores the world's ordered mod ID list (canonicalizing `ccb` on save); discovered metadata and dependency graphs rebuild at startup.
 
-## Tests
+## Validation
 
-Use `tests/worldfactory_test.cpp`, JSON loading, dependency errors, duplicate IDs, missing mods,
-migrations, conflicts, and a complete example-mod load. Include Lua manifest validation when a
-mod contains Lua.
+```sh
+# validation: cpp-tests
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[mod_manager]" --rng-seed 20261207
+
+# validation: json-load
+python3 tools/json_api/generate_contracts.py --check
+
+# validation: lua-contract
+python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
+```
 
 ## Performance
 
-Discovery and JSON load are startup costs. Avoid repeated directory traversal, unstable sorting,
-and reloading whole registries for one metadata query.
+Startup and `--check-mods` throughput depend on mod loading; `ordered_data_session` shares one Lua VM across static files and leverages bytecode/static FlexBuffer caches (`flush_bytecode_cache`, `flush_static_fb_cache`).
 
-## CCB divergence
+## CCB differences
 
-CCB's bundled mods, migration tables, Lua v5 manifests, and accepted upstream content form its
-own compatibility set. Do not substitute another project's default mod list or load policy.
-
-## Technical debt
-
-Discovery, user decisions, dependency resolution, and data loading are coupled through startup.
-Future separation must preserve exact order and diagnostics before changing behavior.
+CCB standardized the core ID as `ccb` (with `dda` alias support), adopted two-stage `Lua Platform v1` loading with atomic candidate rollback, and retired all EOC mod loading paths.

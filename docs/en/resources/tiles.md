@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 61061f9df4b9952d28240b82ab556c77960a44966a74848a439c9063fb89270b
+translation_source_fingerprint: 8ef227d6eb88eb4e40cfcf30236e4bfbf018727632f65ef1806ea592309dfe41
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -115,3 +115,18 @@ can be a release/CI artifact when the repository workflow treats it as generated
 Every imported sprite needs compatible licensing and attribution. “From an upstream tileset”
 is not sufficient provenance: record source repository/path, author where available, license,
 and transformation.
+
+## Sub-tile Vehicles (1/8-Grid) & Z-Ordering
+
+Vehicles with `"grid_scale": 8` place parts in `1/8`-tile local units and render with continuous rotation and sub-tile pivot offsets:
+
+- **Lookup priority**: Checks `vp_subtile_<id>_<variant>` -> right-to-left truncation -> `vp_subtile_<id>`, then standard `vp_<id>*`, then repeats along `looks_like`. Parts flagged `VEHICLE_SHELL` skip generic `looks_like: roof` fallbacks and only render when an explicit `vp_subtile_<id>` or `vp_<id>` entry exists.
+- **Canonical orientation & scaling**: Base/index `0` sprites must face **North (`0°` / Up)** (`[N, E, S, W]` or `[N/S, E/W]`); both `fg` and `bg` rotate with the chassis. Set `"subtile_scale": false` on pre-proportioned `1/8`-grid sprites; otherwise legacy `1x1` sprites auto-scale from `vehicle::effective_sub_size`.
+- **Semantic layers (`vehicle_z_order`)**: Parts sort by `(vehicle_z_order, screen_y)` (stock defaults: frames `50`, wheels `60`, seats/cargo `70`, hoods/frunks `71`, obstacle doors `72`, quarterpanels/walls/windows `73`, lights `74`). Open/broken panels resolve via `additional_tiles`.
+
+## Color Grading Masks (`color_grading_mask`) & Frozen Zombies
+
+Items, monsters, terrain, and furniture accept an optional `color_grading_mask` object (`{ "color": "#64A0EB", "intensity": 0.35, "opacity": 0.8 }`; `opacity` must be omitted or `1` on terrain/furniture) applied before scene lighting, night vision, and map-memory shaders in both 2D and experimental 3D renderers.
+
+- With `copy-from`, omitting inherits, `{}` sets an identity mask, and `null` clears inheritance. In Lua (`ccb.content.Item`/`Monster`/`Terrain`/`Furniture`), supply `color_grading_mask` as a table; query/mutate runtime overrides on live items and creatures via `ccb.services.items` and `ccb.services.creatures` `get_color_grading_mask` / `set_color_grading_mask`.
+- Weather-frozen flesh zombies request the `frozen` variant (`mon_zombie_var_frozen`, or `rid_<monster_id>_var_frozen` when mounted); when absent, the renderer automatically tints the regular sprite with `#64A0EB` at `0.35` intensity.

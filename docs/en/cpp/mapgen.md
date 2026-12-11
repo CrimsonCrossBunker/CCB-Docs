@@ -15,27 +15,28 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/mapgen.h
-- src/mapgen.cpp
-- src/mapgendata.h
+- src/domains/worldgen/mapgen.h
+- src/domains/worldgen/mapgen.cpp
+- src/domains/systems/mapgendata.h
+- src/scripting/lua_platform/lua_platform_mapgen_dispatch.h
 - tests/mapgen_function_test.cpp
 source_symbols:
 - class mapgen_function
 - class mapgendata
 source_queries: []
-source_fingerprint: 0b3c8ae0393e04b93c3f693b6ff48eff6c2b478d5e88afd88c806b8d4afc08bb
+source_fingerprint: c8eaf18042e91d53392d9f76dcd2eb9b5696182da82ec7be39a1cc682308e6e7
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 7dd843b71a513b99479857a00e50c756f7716a3ae595bfd1ce01960c03946165
+translation_source_fingerprint: 559434b2a8f413e0d5006c81d3590f23f720bd5667ceb342f381e59631f928e1
 prerequisites:
 - cpp.map
 - cpp.overmap
@@ -60,82 +61,74 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/mapgen/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mapgen/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/mapgen.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/mapgen.h
-- path: src/mapgen.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/mapgen.cpp
-- path: src/mapgendata.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/mapgendata.h
+- path: src/domains/worldgen/mapgen.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/worldgen/mapgen.h
+- path: src/domains/worldgen/mapgen.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/worldgen/mapgen.cpp
+- path: src/domains/systems/mapgendata.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/mapgendata.h
+- path: src/scripting/lua_platform/lua_platform_mapgen_dispatch.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_mapgen_dispatch.h
 - path: tests/mapgen_function_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/mapgen_function_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.mapgen%29%3A+&body=Document+ID%3A+cpp.mapgen%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/mapgen_function_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.mapgen%29%3A+&body=Document+ID%3A+cpp.mapgen%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Map generation
+# Map generation subsystem
 
-## Responsibility
+## Responsibilities
 
-Mapgen turns overmap terrain and regional context into submap contents. It dispatches built-in
-or JSON mapgen functions, palettes, nested chunks, parameters, joins, rotations, placements,
-and post-processing through `mapgendata`.
+`mapgen` (`src/domains/worldgen/mapgen.h`) converts `overmap` terrain and regional context into `submap` grid contents via `mapgendata` (`src/domains/systems/mapgendata.h`), dispatching built-in C++ generators, passive static/Lua `define_mapgen` blueprints, palettes, nested chunks, rotations, and post-processors. Scripted mapgen callbacks invert through L1 `IScriptHookRegistry::invoke_mapgen_hook` into L2 `lua_platform_mapgen_dispatch`.
 
 ## Entry points
 
-Start in `src/mapgen.h`, `src/mapgen.cpp`, and `src/mapgendata.h`. JSON implementations derive
-from `mapgen_function_json_base`; primitives and post-processing live in focused modules;
-asynchronous orchestration is isolated in `mapgen_async`.
+- Core engine & generators: `src/domains/worldgen/mapgen.h`, `src/domains/worldgen/mapgen.cpp`, `src/domains/worldgen/mapgen_functions.cpp`, `src/domains/worldgen/mapgen_palette.cpp`
+- Generation context: `src/domains/systems/mapgendata.h`
+- Lua Platform v1 dispatch: `src/scripting/lua_platform/lua_platform_mapgen_dispatch.{h,cpp}`
 
 ## Data ownership
 
-Registries own mapgen definitions and palettes. A `mapgendata` instance carries one generation
-context and writes into a target `map`; generated terrain, furniture, items, fields, and
-vehicles then belong to the produced submaps.
+Static registries own `mapgen_function` and palette definitions; a single invocation constructs a scoped `mapgendata` context writing into a target `map`, after which the target `submap` owns all generated terrain, furniture, items, fields, and vehicles.
 
 ## Dependencies
 
-Mapgen depends on overmap terrain and specials, region settings, map data registries, RNG,
-coordinates, JSON loaders, palettes, and validators for spawned entities.
+Depends on overmap terrain/specials, `regional_settings`, map data registries, `SeededRandomSource`/RNG, coordinate transforms, palette resolution, and `IScriptHookRegistry`.
 
 ## Lifecycle
 
-Definitions load and finalize, a request selects an implementation and context, generation
-places and transforms content, post-processing enforces regional rules, and the finished
-submaps join normal map persistence.
+Static definitions and `ccb.content.define_mapgen` load and finalize at startup; exploration triggers generator selection and placement; post-processors apply regional rules; resulting `submap`s persist via standard map saves.
 
 ## Invariants
 
-Mapgen IDs and nested references resolve; joins and rotations use the intended orientation;
-coordinates stay inside the target; unique placement rules hold; and a fixed seed reproduces
-the same contract where determinism is expected.
+- All `mapgen` IDs, palettes, and nested chunks resolve acyclically.
+- Joins, rotations, and writes stay strictly within target grid bounds.
+- Fixed seeds reproduce deterministic outputs; scripted hooks run cleanly through the callback inversion port.
 
 ## Extension points
 
-Prefer JSON mapgen, palettes, nested mapgen, and parameters. Add a built-in generator only for
-algorithms data cannot express, register it centrally, and provide seeded tests.
+- Author buildings, palettes, and post-processors in **Lua Platform v1** (`ccb.content.define_mapgen`, `define_mapgen_palette`, `PostProcessGenerator`).
+- Add built-in C++ generators under `src/domains/worldgen/` only when data layouts cannot express the algorithm, paired with seeded tests.
 
 ## Serialization
 
-Mapgen definitions are source data, not save records. `mapgen_arguments` can serialize where a
-deferred request needs persistence; generated submaps persist through normal map saving.
+Static `mapgen` definitions do not enter savegames; deferred `mapgen_arguments` serialize when needed, and realized `submap`s persist normally.
 
-## Tests
+## Validation
 
-Use function, vehicle placement, post-process, remove-NPC/vehicle, rotation, special, and JSON
-load tests. Record the seed and inspect every orientation affected.
+```sh
+# validation: cpp-tests
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[mapgen]" --rng-seed 20261207
+
+# validation: json-load
+python3 tools/json_api/generate_contracts.py --check
+```
 
 ## Performance
 
-Generation may run during exploration and can block play. Avoid repeated registry scans and
-unbounded rejection loops; profile large or nested generators and asynchronous handoff.
+Exploration mapgen executes synchronously on sector entry; avoid repeated registry scans or unbounded rejection loops.
 
-## CCB divergence
+## CCB differences
 
-CCB's data set and selective worldgen ports define its mapgen behavior. Upstream JSON may rely
-on loaders, parameters, or post-processing not present here and must be validated, not copied.
-
-## Technical debt
-
-Built-in and JSON generators share mutable map context but differ in validation. Move common
-invariants into validators without changing generation output accidentally.
+CCB moved worldgen into `src/domains/worldgen/`, isolated Lua mapgen hooks behind `IScriptHookRegistry::invoke_mapgen_hook`, and supports typed `define_mapgen` authoring in Lua Platform v1.

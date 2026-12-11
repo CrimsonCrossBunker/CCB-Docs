@@ -11,9 +11,65 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/cookbook/monsters/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/cookbook/monsters/"
   },
+  "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/active-items-buffs-and-tasks/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/active-items-buffs-and-tasks/"
+  },
+  "api.lua.platform-v1.cookbook.cdda-eoc-migration": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/cdda-eoc-migration/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/cdda-eoc-migration/"
+  },
+  "api.lua.platform-v1.cookbook.dialogue-and-missions": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/dialogue-and-missions/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/dialogue-and-missions/"
+  },
+  "api.lua.platform-v1.cookbook.hooks-state-and-coop": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/hooks-state-and-coop/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/hooks-state-and-coop/"
+  },
+  "api.lua.platform-v1.cookbook.items-and-recipes": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/items-and-recipes/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/items-and-recipes/"
+  },
+  "api.lua.platform-v1.cookbook.monsters-and-mapgen": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/monsters-and-mapgen/"
+  },
+  "api.lua.platform-v1.lifecycle-and-architecture": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/"
+  },
   "api.lua.platform-v1.overview": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/"
+  },
+  "api.lua.v1.reference.class-index": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/class-index/"
+  },
+  "api.lua.v1.reference.content": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/"
+  },
+  "api.lua.v1.reference.dialogue": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/"
+  },
+  "api.lua.v1.reference.entrypoint-and-core": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/"
+  },
+  "api.lua.v1.reference.runtime-and-events": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/"
+  },
+  "api.lua.v1.reference.services": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/"
+  },
+  "api.lua.v1.reference.state-tasks-presentation": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/"
   },
   "api.lua.v5.capabilities": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/capabilities/",

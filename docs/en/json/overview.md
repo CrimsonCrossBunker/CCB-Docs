@@ -1,14 +1,13 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: json.overview
-title: JSON contract overview
+title: JSON contract overview (configuration and legacy static compatibility)
 language: en
 status: active
 doc_type: explanation
 audiences:
 - new-contributor
 - experienced-contributor
-- maintainer
 - mod-author
 owners:
 - CCB maintainers
@@ -17,31 +16,32 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/reference/json/ccb_json_object_types.json
-- tools/json_api/contract-inventory.schema.json
-- tools/json_api/generate_contracts.py
-- tools/json_api/test_generate_contracts.py
-- src/init.cpp
-- src/generic_factory.h
-- tests/json_load_test.cpp
-- doc/JSON/JSON_INHERITANCE.md
-- doc/JSON/JSON_STYLE.md
-- src/item_factory.cpp
-- src/ballistics.cpp
+- src/domains/game/init.cpp
+- src/domains/systems/json_loader.cpp
+- src/domains/systems/generic_factory.h
+- src/domains/items/item_factory_slots_gear.cpp
+- src/domains/combat/ranged_throwing.cpp
 - doc/JSON/ITEM.md
-source_symbols: []
-source_queries: []
-source_fingerprint: 134be158bba0c4aa5e155cce4989db6397ddee95156090e86c2c6369dbc29c89
+- data/reference/json/ccb_json_object_types.json
+- tools/json_api/test_generate_contracts.py
+source_symbols:
+- DynamicDataLoader
+- thrown_recovery_chance
+- throw_correction_data
+source_queries:
+- DynamicDataLoader
+- test_effect_on_condition_object_type_retired
+source_fingerprint: 792b33d81d6e8461d4f30bacc974bc538601e1cedfd310106247aa1cdd8759e0
 authority: api-contract
-verified_commit: 9626297348a55661ae1c37ffa3dee43060440c58
-verified_at: '2026-11-13'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 72fea1f5abae2802e936ffcb671612d807d92d803af9c964b7f67f5d3ffbfb7d
+translation_source_fingerprint: 14abbf98a8cf750ba2d05a9996b39474e3287166ab3ee9f260046d4d8552a5ed
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -50,7 +50,7 @@ depends_on:
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; source contracts and Git history remain authoritative.
+attribution: CCB contributors; see source paths and Git history.
 example_validation_ids: []
 api_version: contract-inventory-v1
 deprecated: false
@@ -65,96 +65,76 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/json/overview/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/json/overview/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/9626297348a55661ae1c37ffa3dee43060440c58
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/reference/json/ccb_json_object_types.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/data/reference/json/ccb_json_object_types.json
-- path: tools/json_api/contract-inventory.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/tools/json_api/contract-inventory.schema.json
-- path: tools/json_api/generate_contracts.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/tools/json_api/generate_contracts.py
-- path: tools/json_api/test_generate_contracts.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/tools/json_api/test_generate_contracts.py
-- path: src/init.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/src/init.cpp
-- path: src/generic_factory.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/src/generic_factory.h
-- path: tests/json_load_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/tests/json_load_test.cpp
-- path: doc/JSON/JSON_INHERITANCE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/doc/JSON/JSON_INHERITANCE.md
-- path: doc/JSON/JSON_STYLE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/doc/JSON/JSON_STYLE.md
-- path: src/item_factory.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/src/item_factory.cpp
-- path: src/ballistics.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/src/ballistics.cpp
+- path: src/domains/game/init.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/game/init.cpp
+- path: src/domains/systems/json_loader.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/json_loader.cpp
+- path: src/domains/systems/generic_factory.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/generic_factory.h
+- path: src/domains/items/item_factory_slots_gear.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/items/item_factory_slots_gear.cpp
+- path: src/domains/combat/ranged_throwing.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/ranged_throwing.cpp
 - path: doc/JSON/ITEM.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/doc/JSON/ITEM.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28json.overview%29%3A+&body=Document+ID%3A+json.overview%0ALanguage%3A+en%0AVerified+commit%3A+9626297348a55661ae1c37ffa3dee43060440c58%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md
+- path: data/reference/json/ccb_json_object_types.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/reference/json/ccb_json_object_types.json
+- path: tools/json_api/test_generate_contracts.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/json_api/test_generate_contracts.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28json.overview%29%3A+&body=Document+ID%3A+json.overview%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# JSON contract overview
+# JSON contract overview (configuration and legacy static compatibility)
 
-CCB's JSON contract is not defined by one universal Schema. Runtime loaders and tests define
-behaviour; `DynamicDataLoader` registrations define top-level `type` dispatch; schemas,
-validators, and generated inventories record the subset that machines can prove. Legacy prose
-and data examples are leads, not overrides for those contracts.
+**CCB's native content definition and gameplay scripting language is [Lua Platform v1](../api/lua/v1/overview.md) (`require("ccb")`, `*.data.lua`, and `main.lua`).** `effect_on_condition` (EOC) has been completely removed and retired from the dynamic object-type registry. New mods, items, monsters, recipes, dialogue, and mission logic should be authored in Lua rather than JSON or EOC. If you are porting JSON + EOC content from CDDA, start with the [CDDA JSON + EOC migration cookbook](../api/lua/v1/cookbook/cdda-eoc-migration.md).
+
+In modern CCB, JSON serves a **secondary infrastructure role** limited to two areas:
+
+1. **Engine configuration and raw geography/styling resources**: non-scripting files such as `data/json/ui`, `data/raw/keybindings.json`, `data/raw/keybindings/`, `data/raw/colors.json`, `data/raw/color_themes/`, `data/raw/imgui_styles/`, `data/raw/north_america_*` geographic profiles, and font configuration metadata.
+2. **Legacy static content compatibility**: `DynamicDataLoader` entry points retained for legacy static JSON definitions that have not yet migrated to `*.data.lua` (for example, remaining static `mapgen`, `furniture_and_terrain`, `region_settings`, or `vehicles` records).
+
+CCB's JSON contract is not defined by a single universal schema. Runtime loaders (anchored around `src/domains/game/init.cpp`) and Catch2 tests define behavior; `DynamicDataLoader` registrations define top-level `type` dispatch; generated inventories and unit tests capture the subset that can be proved mechanically.
 
 ## Content contracts and save metadata
 
-The object-type inventory on this page covers content-loading entry points. JSON in world saves,
-character saves, and multiplayer messages belongs to the corresponding persistence or protocol
-format. Using JSON does not make it a top-level `type` that a Mod can place in its data directory,
-and does not imply support for `copy-from`.
+The [JSON object-type registry](../reference/json-object-types.md) indexes `DynamicDataLoader` content-loading entry points. JSON used in world saves, character saves, settings files, or multiplayer protocol payloads belongs to those persistence or wire formats. Using `.json` does not turn an internal file into a top-level mod `type` or imply support for `copy-from`.
 
-Changes to such internal metadata need save, load, legacy-data migration, and relevant multiplayer
-checks. Determine public JSON contract impact from content registrations and generated inventories,
-not just a file extension or source filename.
+Changes to internal persistence or config metadata still require save/load, migration, and multiplayer checks. Determine public JSON contract impact from actual `DynamicDataLoader` registrations and generated inventories rather than filenames alone.
 
 ## Current machine coverage
 
-- The [JSON object-type registry](../reference/json-object-types.md) indexes 190 unique
-  registered types and 191 registration calls.
-- 183 registered types have top-level instance candidates among 6,731 audited tracked JSON files.
-- Seven registered types have no instance candidate; the inventory found no observed, unregistered
-  top-level string type.
-- All 190 general Schema statuses are `none`; the registry must not be presented as a complete
-  game JSON Schema.
-- Field contracts are `unclassified` for 189 types and currently `partial` for
-  `effect_on_condition`.
+Per `tools/json_api/generate_contracts.py` audited at commit `3f9787e8f742d65abf6a85a51a6e99ac7bec5f31`:
 
-These figures describe the generated inventories at commit
-`71f403ecea0dcf16be8fe93c661acbe2a4906cc6`. They do not claim that every field, default,
-inheritance rule, or cross-ID reference has been classified.
+- The [JSON object-type registry](../reference/json-object-types.md) indexes **192** unique registered `type` entries across **193** registration calls.
+- Only **73** registered types still have top-level JSON instances across **97** tracked JSON files (**1,136** top-level objects total); the rest have migrated to `*.data.lua` or currently have zero JSON instances.
+- Zero unregistered top-level string types and zero objects missing a string `type` field were found.
+- `effect_on_condition` is retired and explicitly asserted absent from `json_object_types` by `tools/json_api/test_generate_contracts.py`.
+- All 192 registered types report `schema: none` (`schema_complete_types = 0`); the registry does not claim full field or cross-reference completeness.
 
 ## How an object acquires meaning
 
-1. The JSON parser proves that the file syntax and root container are readable.
-2. A top-level object's string `type` enters registry dispatch.
-3. Its loader or factory decides mandatory and optional fields, defaults, and errors in source.
-4. Factory finalization/checks and cross-reference validation may reject it later.
-5. Runtime tests prove specific behaviour and compatibility.
+1. The JSON parser (`src/domains/systems/json_loader.cpp`) proves only syntax and root container readability.
+2. A top-level object's string `type` enters `DynamicDataLoader` dispatch.
+3. Its C++ loader or `generic_factory` (`src/domains/systems/generic_factory.h`) enforces mandatory fields, optional fields, defaults, and load errors.
+4. Factory finalization and cross-reference checks may still reject the object later.
+5. Runtime tests prove concrete gameplay behavior and save compatibility.
 
-An occurrence in data is therefore only lexical instance evidence. A mention in legacy prose is
-also only `lexical_only` evidence. Confirm a field in the loader, tests, and validators named by
-the registry.
+An occurrence in legacy data or prose is only lexical evidence; confirm field behavior in the loader and tests named by the registry.
 
-## Where to start
+## Reference example: legacy thrown-item fields
 
-### Thrown-item fields
+While new items belong in `*.data.lua` via `ccb.content.Item`, if you are auditing legacy `itype` loading rules or porting item definitions:
 
-`thrown_recovery_chance` gives the percentage chance that a thrown item survives to drop or embed in its target. It accepts values from 0 to 100 and defaults to 100. A failed recovery check destroys the item and spills its contents. Ammunition's `recovery_chance` and effects such as glass shattering are resolved separately.
+- `thrown_recovery_chance` sets the percentage chance (`0`–`100`, default `100`) that a thrown item survives impact instead of being destroyed and spilling its contents. Ammunition `recovery_chance` and special shatter effects still resolve separately.
+- `throw_correction_data` configures corrections while an item is wielded: when selectors are set, a projectile must satisfy either `required_flag` or `allow_ammotype`, plus weight, volume, and length bounds (counted per single charge for charge-counted items). Field details remain documented in [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections).
 
-`throw_correction_data` describes corrections applied while an item is wielded. When selectors are configured, a projectile qualifies by matching either `required_flag` or `allow_ammotype`. It must also meet every configured weight, volume, and length limit. Weight and volume use a single charge for items counted by charges. The [item JSON definition](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/9626297348a55661ae1c37ffa3dee43060440c58/doc/JSON/ITEM.md#throw-corrections) lists the fields, defaults, and inheritance rules.
+## Related pages
 
-### Related pages
+- Authoring new content or gameplay logic: start at [Lua Platform v1 overview](../api/lua/v1/overview.md).
+- Porting CDDA JSON + EOC mods: read [CDDA JSON + EOC migration](../api/lua/v1/cookbook/cdda-eoc-migration.md).
+- Checking whether a `type` is still registered in C++: consult [JSON object-type registry](../reference/json-object-types.md).
+- Maintaining remaining static JSON files: read [JSON inheritance and copy-from](inheritance-copy-from.md) and [JSON validation and evidence levels](validation.md).
 
-- To determine whether a `type` is registered, use the [generated registry](../reference/json-object-types.md).
-- Before changing inherited objects, read [inheritance and copy-from](inheritance-copy-from.md).
-- Before submitting, follow [JSON validation and evidence levels](validation.md).
-- For EOCs, start with [EOC contracts and lifecycle](../eoc/overview.md).
-- For a reproducible fixture, use the [complete JSON/EOC mod tutorial](../mods/complete-json-eoc-mod.md).
-
-If this page conflicts with an inventory, Schema, registration, or test, mark the page stale and
-repair it. Do not change runtime contracts merely to match prose.
+If this page conflicts with generated inventories, source registrations, or Catch2 tests, fix the prose rather than changing runtime contracts.

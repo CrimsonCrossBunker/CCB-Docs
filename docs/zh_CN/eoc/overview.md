@@ -3,8 +3,8 @@
 id: eoc.overview
 title: EOC 契约与生命周期
 language: zh_CN
-status: active
-doc_type: explanation
+status: archived
+doc_type: archive
 audiences:
 - new-contributor
 - experienced-contributor
@@ -18,43 +18,37 @@ reviewers:
 review_interval_days: 60
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/reference/json/ccb_eoc_conditions.json
-- data/reference/json/ccb_eoc_effects.json
-- tools/json_api/contract-inventory.schema.json
-- tools/json_api/generate_contracts.py
-- tools/json_api/test_generate_contracts.py
-- src/condition.cpp
-- src/npctalk.cpp
-- src/effect_on_condition.cpp
-- src/effect_on_condition.h
-- tests/eoc_test.cpp
-- doc/JSON/EFFECT_ON_CONDITION.md
-source_symbols: []
+- data/lua/LUA_FIRST_PLATFORM.md
+- data/lua/types/ccb_platform_v1.d.lua
+- data/reference/json/ccb_json_object_types.json
+- src/domains/game/init.cpp
+- src/domains/dialogue/dialogue_helpers.cpp
+source_symbols:
+- DynamicDataLoader::initialize
+- run_eoc_vector
 source_queries: []
-source_fingerprint: 222d5b2537b8fd48737895df0611cf77ec69bbfa156f29ea63fe1d7b17b21e5e
-authority: api-contract
-verified_commit: c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd
-verified_at: '2026-08-12'
+source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+authority: historical
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: true
-include_in_ai_index: true
+include_in_search: false
+include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6ade8b771f3f8e8fda9e53cded6b0c1893f6023f1cd6a65c7be38ffa2b8f1146
+translation_source_fingerprint: 6a59bdfc0d0d14057bcf059f033e41d5299872b06a42cdca2e9b82d23e02dd25
 prerequisites:
-- json.overview
-depends_on:
-- reference.eoc-conditions
-- reference.eoc-effects
+- architecture.overview
+depends_on: []
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; parser registrations, inventories, and tests remain authoritative.
+attribution: CCB contributors; archived after EOC removal at the verified commit.
 example_validation_ids: []
 api_version: contract-inventory-v1
-deprecated: false
-deprecation_replacement: null
+deprecated: true
+deprecation_replacement: api.lua.v1.overview
 risk_group: eoc
 risk_level: high
 pending_source_pr: null
@@ -65,62 +59,25 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/reference/json/ccb_eoc_conditions.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/data/reference/json/ccb_eoc_conditions.json
-- path: data/reference/json/ccb_eoc_effects.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/data/reference/json/ccb_eoc_effects.json
-- path: tools/json_api/contract-inventory.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/tools/json_api/contract-inventory.schema.json
-- path: tools/json_api/generate_contracts.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/tools/json_api/generate_contracts.py
-- path: tools/json_api/test_generate_contracts.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/tools/json_api/test_generate_contracts.py
-- path: src/condition.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/src/condition.cpp
-- path: src/npctalk.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/src/npctalk.cpp
-- path: src/effect_on_condition.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/src/effect_on_condition.cpp
-- path: src/effect_on_condition.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/src/effect_on_condition.h
-- path: tests/eoc_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/tests/eoc_test.cpp
-- path: doc/JSON/EFFECT_ON_CONDITION.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd/doc/JSON/EFFECT_ON_CONDITION.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28eoc.overview%29%3A+&body=Document+ID%3A+eoc.overview%0ALanguage%3A+zh_CN%0AVerified+commit%3A+c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd%0A%0ADescribe+the+documentation+problem%3A%0A
+- path: data/lua/LUA_FIRST_PLATFORM.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/LUA_FIRST_PLATFORM.md
+- path: data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+- path: data/reference/json/ccb_json_object_types.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/reference/json/ccb_json_object_types.json
+- path: src/domains/game/init.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/game/init.cpp
+- path: src/domains/dialogue/dialogue_helpers.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/dialogue/dialogue_helpers.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28eoc.overview%29%3A+&body=Document+ID%3A+eoc.overview%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+search:
+  exclude: true
 ---
 
-# EOC 契约与生命周期
+# EOC 契约与生命周期已停用
 
-EOC（effect on condition）把条件解析、效果解析和触发生命周期组合起来。当前机器清单
-分别索引[275 个条件键](../reference/eoc-conditions.md)和
-[310 个效果键](../reference/eoc-effects.md)。注册覆盖完整，但 handler 级参数分类仍不完整。
+此网址仅用于保留旧链接，避免历史引用出现 404。EOC（`effect_on_condition`）已从 CCB 引擎完全移除（`data/` 中保留 0 条 EOC 记录，`DynamicDataLoader` 已取消注册，`run_eoc_vector()` 已置空），不再适用于当前 CCB 内容与 MOD 创作。
 
-## `effect_on_condition` 对象
-
-源码清单已把该对象的字段契约标为 `partial`：
-
-- `id` 是明确的 mandatory 字段。
-- `eoc_type` 可选；无 `recurrence` 时默认 activation，有 `recurrence` 时走 recurring 规则。
-- `condition`、`deactivate_condition`、`effect`、`false_effect` 由存在性分支读取。
-- `global` 和 `run_for_npcs` 有 `false` 默认值。
-- `required_event` 只在 `EVENT` 分支中 mandatory；不能脱离分支把它解释为所有 EOC 都必填。
-
-生命周期类型来自 `effect_on_condition.h/.cpp`：`ACTIVATION`、`RECURRING`、
-`AVATAR_DEATH`、`NPC_DEATH`、`PREVENT_DEATH` 和 `EVENT`。每种类型的 talker 和上下文
-来源不同，必须查对应触发路径和测试。
-
-## 解析边界
-
-- 条件按“第一个匹配解析器获胜”的顺序分派。未知对象条件抛出 `JsonError`；未知字符串
-  条件生成恒 false predicate。
-- 效果容器接受 string、object 或 array，并同样按首个匹配解析器分派；未知效果抛出
-  `JsonError`。
-- 条件清单只有 `and`、`or`、`not` 三个逻辑键完全分类；其余 272 个为 `partial`。
-- 310 个效果键全部为 `partial`。这不表示它们不可用，只表示参数、默认值、嵌套、talker、
-  变量或上下文尚未全部获得源码级分类。
-
-继续阅读 [Talker 路由](talkers.md)、[变量与上下文](variables-context.md)、
-[嵌套规则](nesting.md)，并用[完整示例 Mod](../mods/complete-json-eoc-mod.md)建立最小验证链。
+请改用 [Lua Platform v1](../api/lua/v1/overview.md)（`require("ccb")`）编写所有行为逻辑；底层引擎配置与遗留静态 JSON 兼容对象类型请参阅 [JSON 对象类型注册表](../reference/json-object-types.md)。
