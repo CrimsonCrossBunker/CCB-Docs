@@ -1493,7 +1493,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -1501,7 +1501,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "3eb44aa0986a509dab9b7323ec88faff37fda2a0bac4463a67c9c6f03bee7c53",
+      "translation_source_fingerprint": "a773b12d6017061787bf087a1218a7c35686d12cd71b6e9b90711d1909182077",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1552,7 +1552,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -1560,7 +1560,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "3eb44aa0986a509dab9b7323ec88faff37fda2a0bac4463a67c9c6f03bee7c53",
+      "translation_source_fingerprint": "a773b12d6017061787bf087a1218a7c35686d12cd71b6e9b90711d1909182077",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1611,7 +1611,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -1619,7 +1619,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6336f6bee69aff1012cfb4a9bb8128f64ffa92a41d395f6dd6f4eb3a85327996",
+      "translation_source_fingerprint": "30cf28f8fc852764e51f8b7d22b359a0c6e3eccd33f5377936f5b1f0b732907b",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1670,7 +1670,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -1678,7 +1678,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6336f6bee69aff1012cfb4a9bb8128f64ffa92a41d395f6dd6f4eb3a85327996",
+      "translation_source_fingerprint": "30cf28f8fc852764e51f8b7d22b359a0c6e3eccd33f5377936f5b1f0b732907b",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1729,7 +1729,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -1737,7 +1737,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "98a73ef895c94ba1ae7d1913a1055fce853e02f5389e3a6fe69abfb2146e835e",
+      "translation_source_fingerprint": "2d5c9354181565e77f1b5d1a458e919ef8d3a699782e334b3a85273840999863",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1788,7 +1788,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -1796,7 +1796,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "98a73ef895c94ba1ae7d1913a1055fce853e02f5389e3a6fe69abfb2146e835e",
+      "translation_source_fingerprint": "2d5c9354181565e77f1b5d1a458e919ef8d3a699782e334b3a85273840999863",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1847,7 +1847,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -1855,7 +1855,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "7441659c29e23e767a9bd6b15e0ef0a272f2881e670501e54328302aa0efbe71",
+      "translation_source_fingerprint": "c72dc60cd8a80619792cc45f3cc7e7c7e21f4031bc870cf91e3c07a011c114d5",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1906,7 +1906,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -1914,7 +1914,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "7441659c29e23e767a9bd6b15e0ef0a272f2881e670501e54328302aa0efbe71",
+      "translation_source_fingerprint": "c72dc60cd8a80619792cc45f3cc7e7c7e21f4031bc870cf91e3c07a011c114d5",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1965,7 +1965,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -1973,7 +1973,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e63db554211ae27555dfeace707be83e5d7f447bd93fec629244271b24a13169",
+      "translation_source_fingerprint": "50a4a0b817b61fbc8ce01acbf899000862ed5c91c33c9c89cac96ee4dede091f",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2024,7 +2024,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -2032,7 +2032,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e63db554211ae27555dfeace707be83e5d7f447bd93fec629244271b24a13169",
+      "translation_source_fingerprint": "50a4a0b817b61fbc8ce01acbf899000862ed5c91c33c9c89cac96ee4dede091f",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2083,7 +2083,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -2091,7 +2091,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "13bb84480620e3e612525732387d3a77ca8a0db0410b7383a753f87671d8b626",
+      "translation_source_fingerprint": "c0426367a382be013f66e19f444deda1ae1903abe0276d010438b5185fd0de04",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2142,7 +2142,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -2150,7 +2150,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "13bb84480620e3e612525732387d3a77ca8a0db0410b7383a753f87671d8b626",
+      "translation_source_fingerprint": "c0426367a382be013f66e19f444deda1ae1903abe0276d010438b5185fd0de04",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2201,7 +2201,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -2209,7 +2209,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "774e6c6e63e2191b93120259ab6c35b8b7e0506dd320dc703df50dd37792ce4b",
+      "translation_source_fingerprint": "99ce5ca67290b3f300307c4c8ac324087b564afec7fa47d1f8db11fe3df0ae44",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2260,7 +2260,7 @@
       "source_queries": [],
       "source_fingerprint": "649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
@@ -2268,7 +2268,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "774e6c6e63e2191b93120259ab6c35b8b7e0506dd320dc703df50dd37792ce4b",
+      "translation_source_fingerprint": "99ce5ca67290b3f300307c4c8ac324087b564afec7fa47d1f8db11fe3df0ae44",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -14718,7 +14718,7 @@
       "source_queries": [],
       "source_fingerprint": "adb16c7548d921ced55e8170b154ae0a8783bf17e3da9fc7f0591a83c385f876",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_json_eoc_reference.py",
@@ -14726,7 +14726,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ecca719b35fb8cde5bd159acef8170f2dfaf7123d1f3085f34dfddb38c118539",
+      "translation_source_fingerprint": "41ac7888404a636b3a8dd73a228d18e8dabfc431a50051bfafa90c875ce44019",
       "prerequisites": [
         "json.overview"
       ],
@@ -14778,7 +14778,7 @@
       "source_queries": [],
       "source_fingerprint": "adb16c7548d921ced55e8170b154ae0a8783bf17e3da9fc7f0591a83c385f876",
       "authority": "api-contract",
-      "verified_commit": "1abe77f1cc75f59595d50ba9e8c9769ac08bf74d",
+      "verified_commit": "6d28660a8c9c8333dfbbaf54271838f71013bf47",
       "verified_at": "2026-12-11",
       "generated": true,
       "generated_by": "scripts/generate_json_eoc_reference.py",
@@ -14786,7 +14786,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ecca719b35fb8cde5bd159acef8170f2dfaf7123d1f3085f34dfddb38c118539",
+      "translation_source_fingerprint": "41ac7888404a636b3a8dd73a228d18e8dabfc431a50051bfafa90c875ce44019",
       "prerequisites": [
         "json.overview"
       ],
