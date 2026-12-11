@@ -25,7 +25,7 @@ source_symbols:
 source_queries: []
 source_fingerprint: 649879b38f2774c04b752b486cc4f5ddb677df047cd850196e860bff079470e3
 authority: api-contract
-verified_commit: 30b15ca42267748e090ab6c88a68eade0b53b10c
+verified_commit: 7ddad3956430397830a6ec159e025f1f2451f308
 verified_at: '2026-12-11'
 generated: true
 generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4dfdfac310bd3ccd12fb23c40e2fbc2082be5dc624e9797d5278de1d6ffc675d
+translation_source_fingerprint: 01daa17fd1c3cfc579395d49db083a2bfe898f4bc916e24479c41a84aa1228d1
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -55,19 +55,19 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/30b15ca42267748e090ab6c88a68eade0b53b10c
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/7ddad3956430397830a6ec159e025f1f2451f308
 source_urls:
 - path: data/lua/reference/ccb_platform_api_v1.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/reference/ccb_platform_api_v1.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/reference/ccb_platform_api_v1.json
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.content%29%3A+&body=Document+ID%3A+api.lua.v1.reference.content%0ALanguage%3A+zh_CN%0AVerified+commit%3A+30b15ca42267748e090ab6c88a68eade0b53b10c%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.content%29%3A+&body=Document+ID%3A+api.lua.v1.reference.content%0ALanguage%3A+zh_CN%0AVerified+commit%3A+7ddad3956430397830a6ec159e025f1f2451f308%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Lua Platform v1：内容定义与构建器 (ccb.content)
 
 > 本页由 CCB Lua Platform v1 契约清单与 LuaLS 声明自动生成，请勿手工编辑。
-> 验证提交: `30b15ca42267748e090ab6c88a68eade0b53b10c` · [Lua Platform v1 总览](../overview.md) · [完整类与函数索引](class-index.md)
+> 验证提交: `7ddad3956430397830a6ec159e025f1f2451f308` · [Lua Platform v1 总览](../overview.md) · [完整类与函数索引](class-index.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1408 total_functions=1813 volume_classes=341 volume_functions=1011 -->
 **机器来源:** `data/lua/reference/ccb_platform_api_v1.json`, `data/lua/types/ccb_platform_v1.d.lua`
@@ -83,7 +83,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformContent
 
 <!-- ccb-lua-class:CcbPlatformContent -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7359</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7359)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7359</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7359)
 
 **字段 (3):**
 
@@ -503,7 +503,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### ScriptMapgenContext
 
 <!-- ccb-lua-class:ScriptMapgenContext -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12976</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L12976)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12976</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L12976)
 
 Callback-scoped mapgen transaction context. A callback transaction failure automatically rolls back its mapgen mutations. Ordinary `services` write operations are prohibited from mapgen callbacks; use this context's transactional operations instead.
 
@@ -574,7 +574,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapgenPatch
 
 <!-- ccb-lua-class:MapgenPatch -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13363</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L13363)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13363</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L13363)
 
 **方法与函数 (14):**
 
@@ -598,7 +598,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AchievementDefinition
 
 <!-- ccb-lua-class:AchievementDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4388)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4388)
 
 **字段 (1):**
 
@@ -615,7 +615,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AchievementDefinitionOptions
 
 <!-- ccb-lua-class:AchievementDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4382</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4382)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4382</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4382)
 
 **字段 (4):**
 
@@ -629,7 +629,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ActivityTypeDefinition
 
 <!-- ccb-lua-class:ActivityTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3733</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3733)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3733</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3733)
 
 **字段 (1):**
 
@@ -648,7 +648,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ActivityTypeDefinitionOptions
 
 <!-- ccb-lua-class:ActivityTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3700</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3700)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3700</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3700)
 
 **字段 (13):**
 
@@ -671,7 +671,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AddictionTypeDefinition
 
 <!-- ccb-lua-class:AddictionTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3412)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3412)
 
 **字段 (1):**
 
@@ -688,7 +688,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AddictionTypeDefinitionOptions
 
 <!-- ccb-lua-class:AddictionTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3397</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3397)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3397</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3397)
 
 **字段 (7):**
 
@@ -705,7 +705,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AmmoEffectDefinition
 
 <!-- ccb-lua-class:AmmoEffectDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3347</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3347)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3347</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3347)
 
 **字段 (1):**
 
@@ -733,7 +733,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AmmoEffectDefinitionOptions
 
 <!-- ccb-lua-class:AmmoEffectDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3285)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3285)
 
 **字段 (2):**
 
@@ -745,7 +745,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AmmunitionTypeDefinition
 
 <!-- ccb-lua-class:AmmunitionTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5978</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5978)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5978</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5978)
 
 **字段 (1):**
 
@@ -756,7 +756,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AmmunitionTypeDefinitionOptions
 
 <!-- ccb-lua-class:AmmunitionTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5973)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5973)
 
 **字段 (3):**
 
@@ -769,7 +769,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AnatomyDefinition
 
 <!-- ccb-lua-class:AnatomyDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2690)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2690)
 
 **字段 (1):**
 
@@ -786,7 +786,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AnatomyDefinitionOptions
 
 <!-- ccb-lua-class:AnatomyDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2688)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2688)
 
 **字段 (1):**
 
@@ -797,7 +797,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ArmorDefinitionOptions
 
 <!-- ccb-lua-class:ArmorDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1028</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1028)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1028</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1028)
 
 **字段 (2):**
 
@@ -809,7 +809,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ArmorPortionDefinitionOptions
 
 <!-- ccb-lua-class:ArmorPortionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1037</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1037)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1037</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1037)
 
 **字段 (7):**
 
@@ -826,7 +826,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AsciiArtDefinition
 
 <!-- ccb-lua-class:AsciiArtDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3075</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3075)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3075</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3075)
 
 **字段 (1):**
 
@@ -843,7 +843,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AsciiArtDefinitionOptions
 
 <!-- ccb-lua-class:AsciiArtDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3072</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3072)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3072</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3072)
 
 **字段 (1):**
 
@@ -854,7 +854,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AttackVectorDefinition
 
 <!-- ccb-lua-class:AttackVectorDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3837</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3837)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3837</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3837)
 
 **字段 (1):**
 
@@ -875,7 +875,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AttackVectorDefinitionOptions
 
 <!-- ccb-lua-class:AttackVectorDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3829</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3829)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3829</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3829)
 
 **字段 (6):**
 
@@ -891,7 +891,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BashDamageProfileDefinition
 
 <!-- ccb-lua-class:BashDamageProfileDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3103</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3103)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3103</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3103)
 
 **字段 (1):**
 
@@ -908,7 +908,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BashDamageProfileDefinitionOptions
 
 <!-- ccb-lua-class:BashDamageProfileDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3100</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3100)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3100</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3100)
 
 **字段 (1):**
 
@@ -919,7 +919,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BehaviorDefinition
 
 <!-- ccb-lua-class:BehaviorDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2017</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2017)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2017</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2017)
 
 **字段 (1):**
 
@@ -940,7 +940,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BehaviorDefinitionOptions
 
 <!-- ccb-lua-class:BehaviorDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2006</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2006)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2006</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2006)
 
 **字段 (3):**
 
@@ -953,7 +953,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BionicDefinition
 
 <!-- ccb-lua-class:BionicDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6465</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6465)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6465</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6465)
 
 **字段 (22):**
 
@@ -985,7 +985,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BionicDefinitionOptions
 
 <!-- ccb-lua-class:BionicDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6735</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6735)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6735</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6735)
 
 **字段 (6):**
 
@@ -1001,7 +1001,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BlacklistDefinition
 
 <!-- ccb-lua-class:BlacklistDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4406</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4406)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4406</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4406)
 
 **方法与函数 (3):**
 
@@ -1014,7 +1014,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BlacklistDefinitionOptions
 
 <!-- ccb-lua-class:BlacklistDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4401</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4401)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4401</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4401)
 
 **字段 (3):**
 
@@ -1027,7 +1027,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BodyGraphDefinition
 
 <!-- ccb-lua-class:BodyGraphDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2710)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2710)
 
 **字段 (1):**
 
@@ -1045,7 +1045,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BodyGraphDefinitionOptions
 
 <!-- ccb-lua-class:BodyGraphDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2703</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2703)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2703</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2703)
 
 **字段 (6):**
 
@@ -1061,7 +1061,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BodyPartDefinition
 
 <!-- ccb-lua-class:BodyPartDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2600</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2600)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2600</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2600)
 
 **字段 (9):**
 
@@ -1096,7 +1096,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BodyPartDefinitionOptions
 
 <!-- ccb-lua-class:BodyPartDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2548</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2548)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2548</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2548)
 
 **字段 (50):**
 
@@ -1156,7 +1156,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BookDefinitionOptions
 
 <!-- ccb-lua-class:BookDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1000)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1000)
 
 **字段 (11):**
 
@@ -1177,7 +1177,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ButcheryRequirementDefinition
 
 <!-- ccb-lua-class:ButcheryRequirementDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1788</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1788)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1788</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1788)
 
 **字段 (1):**
 
@@ -1194,7 +1194,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ButcheryRequirementDefinitionOptions
 
 <!-- ccb-lua-class:ButcheryRequirementDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1785</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1785)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1785</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1785)
 
 **字段 (1):**
 
@@ -1205,7 +1205,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### CharacterModifierDefinition
 
 <!-- ccb-lua-class:CharacterModifierDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3430</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3430)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3430</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3430)
 
 **字段 (1):**
 
@@ -1222,7 +1222,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### CharacterModifierDefinitionOptions
 
 <!-- ccb-lua-class:CharacterModifierDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3420</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3420)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3420</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3420)
 
 **字段 (3):**
 
@@ -1235,7 +1235,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### CityDefinition
 
 <!-- ccb-lua-class:CityDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5426)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5426)
 
 **字段 (1):**
 
@@ -1257,7 +1257,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### CityDefinitionOptions
 
 <!-- ccb-lua-class:CityDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5417</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5417)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5417</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5417)
 
 **字段 (7):**
 
@@ -1274,7 +1274,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ClimbingAidDefinition
 
 <!-- ccb-lua-class:ClimbingAidDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3501</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3501)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3501</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3501)
 
 **字段 (1):**
 
@@ -1294,7 +1294,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ClimbingAidDefinitionOptions
 
 <!-- ccb-lua-class:ClimbingAidDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3474)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3474)
 
 **字段 (2):**
 
@@ -1306,7 +1306,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ClothingModDefinition
 
 <!-- ccb-lua-class:ClothingModDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3126</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3126)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3126</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3126)
 
 **字段 (1):**
 
@@ -1323,7 +1323,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ClothingModDefinitionOptions
 
 <!-- ccb-lua-class:ClothingModDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3112)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3112)
 
 **字段 (6):**
 
@@ -1339,7 +1339,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ComestibleDefinitionOptions
 
 <!-- ccb-lua-class:ComestibleDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L973)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L973)
 
 **字段 (9):**
 
@@ -1358,7 +1358,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConductDefinitionOptions
 
 <!-- ccb-lua-class:ConductDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4396)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4396)
 
 **字段 (3):**
 
@@ -1371,7 +1371,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConnectGroupDefinition
 
 <!-- ccb-lua-class:ConnectGroupDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2967</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2967)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2967</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2967)
 
 **字段 (1):**
 
@@ -1382,7 +1382,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConnectGroupDefinitionOptions
 
 <!-- ccb-lua-class:ConnectGroupDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2964</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2964)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2964</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2964)
 
 **字段 (1):**
 
@@ -1393,7 +1393,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionCategoryDefinition
 
 <!-- ccb-lua-class:ConstructionCategoryDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2994</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2994)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2994</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2994)
 
 **字段 (1):**
 
@@ -1404,7 +1404,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionCategoryDefinitionOptions
 
 <!-- ccb-lua-class:ConstructionCategoryDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2990</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2990)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2990</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2990)
 
 **字段 (2):**
 
@@ -1416,7 +1416,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionDefinition
 
 <!-- ccb-lua-class:ConstructionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4161</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4161)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4161</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4161)
 
 **字段 (1):**
 
@@ -1438,7 +1438,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionDefinitionOptions
 
 <!-- ccb-lua-class:ConstructionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4150)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4150)
 
 **字段 (9):**
 
@@ -1457,7 +1457,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionGroupDefinition
 
 <!-- ccb-lua-class:ConstructionGroupDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3002</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3002)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3002</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3002)
 
 **字段 (1):**
 
@@ -1468,7 +1468,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionGroupDefinitionOptions
 
 <!-- ccb-lua-class:ConstructionGroupDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2998</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2998)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2998</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2998)
 
 **字段 (2):**
 
@@ -1480,7 +1480,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DamageInfoOrderDefinition
 
 <!-- ccb-lua-class:DamageInfoOrderDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3034</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3034)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3034</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3034)
 
 **字段 (1):**
 
@@ -1497,7 +1497,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DamageInfoOrderDefinitionOptions
 
 <!-- ccb-lua-class:DamageInfoOrderDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3029</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3029)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3029</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3029)
 
 **字段 (3):**
 
@@ -1510,7 +1510,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DamageTypeDefinition
 
 <!-- ccb-lua-class:DamageTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5868)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5868)
 
 **字段 (1):**
 
@@ -1531,7 +1531,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DamageTypeDefinitionOptions
 
 <!-- ccb-lua-class:DamageTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5850)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5850)
 
 **字段 (16):**
 
@@ -1557,7 +1557,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DimensionDefinition
 
 <!-- ccb-lua-class:DimensionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5330</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5330)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5330</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5330)
 
 **字段 (1):**
 
@@ -1574,7 +1574,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DimensionDefinitionOptions
 
 <!-- ccb-lua-class:DimensionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5326</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5326)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5326</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5326)
 
 **字段 (2):**
 
@@ -1586,7 +1586,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DimensionRegionLayoutDefinition
 
 <!-- ccb-lua-class:DimensionRegionLayoutDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5314</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5314)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5314</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5314)
 
 **字段 (1):**
 
@@ -1604,7 +1604,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DimensionRegionLayoutDefinitionOptions
 
 <!-- ccb-lua-class:DimensionRegionLayoutDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5309</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5309)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5309</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5309)
 
 **字段 (3):**
 
@@ -1617,7 +1617,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DiseaseTypeDefinition
 
 <!-- ccb-lua-class:DiseaseTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2873</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2873)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2873</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2873)
 
 **字段 (1):**
 
@@ -1634,7 +1634,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DiseaseTypeDefinitionOptions
 
 <!-- ccb-lua-class:DiseaseTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2864</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2864)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2864</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2864)
 
 **字段 (7):**
 
@@ -1651,7 +1651,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DreamDefinition
 
 <!-- ccb-lua-class:DreamDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4375</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4375)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4375</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4375)
 
 **方法与函数 (1):**
 
@@ -1662,7 +1662,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DreamDefinitionOptions
 
 <!-- ccb-lua-class:DreamDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4371</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4371)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4371</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4371)
 
 **字段 (2):**
 
@@ -1674,7 +1674,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EffectTypeDefinition
 
 <!-- ccb-lua-class:EffectTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2134)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2134)
 
 **字段 (1):**
 
@@ -1713,7 +1713,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EffectTypeDefinitionOptions
 
 <!-- ccb-lua-class:EffectTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2103</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2103)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2103</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2103)
 
 **字段 (29):**
 
@@ -1752,7 +1752,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EmissionDefinition
 
 <!-- ccb-lua-class:EmissionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2934</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2934)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2934</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2934)
 
 **字段 (1):**
 
@@ -1769,7 +1769,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EmissionDefinitionOptions
 
 <!-- ccb-lua-class:EmissionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2916</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2916)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2916</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2916)
 
 **字段 (5):**
 
@@ -1784,7 +1784,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EnchantmentDefinition
 
 <!-- ccb-lua-class:EnchantmentDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6522</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6522)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6522</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6522)
 
 **字段 (18):**
 
@@ -1812,7 +1812,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EnchantmentDefinitionOptions
 
 <!-- ccb-lua-class:EnchantmentDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6925)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6925)
 
 **字段 (7):**
 
@@ -1829,7 +1829,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EndScreenDefinition
 
 <!-- ccb-lua-class:EndScreenDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3686</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3686)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3686</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3686)
 
 **字段 (1):**
 
@@ -1847,7 +1847,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EndScreenDefinitionOptions
 
 <!-- ccb-lua-class:EndScreenDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3672</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3672)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3672</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3672)
 
 **字段 (4):**
 
@@ -1861,7 +1861,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EventStatisticDefinition
 
 <!-- ccb-lua-class:EventStatisticDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6542)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6542)
 
 **字段 (1):**
 
@@ -1872,7 +1872,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EventTransformationDefinition
 
 <!-- ccb-lua-class:EventTransformationDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6545</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6545)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6545</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6545)
 
 **字段 (10):**
 
@@ -1892,7 +1892,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ExplosionLightDefinition
 
 <!-- ccb-lua-class:ExplosionLightDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3257</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3257)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3257</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3257)
 
 **字段 (1):**
 
@@ -1913,7 +1913,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ExplosionLightDefinitionOptions
 
 <!-- ccb-lua-class:ExplosionLightDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3231</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3231)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3231</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3231)
 
 **字段 (1):**
 
@@ -1924,7 +1924,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ExternalOptionDefinitionOptions
 
 <!-- ccb-lua-class:ExternalOptionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7392</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7392)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7392</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7392)
 
 **字段 (3):**
 
@@ -1937,7 +1937,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FactionDefinition
 
 <!-- ccb-lua-class:FactionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6135</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6135)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6135</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6135)
 
 **字段 (1):**
 
@@ -1948,7 +1948,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FactionDefinitionOptions
 
 <!-- ccb-lua-class:FactionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6114</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6114)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6114</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6114)
 
 **字段 (19):**
 
@@ -1977,7 +1977,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FactionMissionDefinition
 
 <!-- ccb-lua-class:FactionMissionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5472</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5472)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5472</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5472)
 
 **字段 (1):**
 
@@ -2010,7 +2010,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FactionMissionDefinitionOptions
 
 <!-- ccb-lua-class:FactionMissionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5456)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5456)
 
 **字段 (14):**
 
@@ -2034,7 +2034,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultDefinition
 
 <!-- ccb-lua-class:FaultDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4330</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4330)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4330</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4330)
 
 **字段 (1):**
 
@@ -2053,7 +2053,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultDefinitionOptions
 
 <!-- ccb-lua-class:FaultDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4311</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4311)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4311</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4311)
 
 **字段 (17):**
 
@@ -2080,7 +2080,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultFixDefinition
 
 <!-- ccb-lua-class:FaultFixDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4354)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4354)
 
 **字段 (1):**
 
@@ -2099,7 +2099,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultFixDefinitionOptions
 
 <!-- ccb-lua-class:FaultFixDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4346</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4346)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4346</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4346)
 
 **字段 (6):**
 
@@ -2115,7 +2115,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultGroupDefinition
 
 <!-- ccb-lua-class:FaultGroupDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3222</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3222)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3222</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3222)
 
 **字段 (1):**
 
@@ -2132,7 +2132,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultGroupDefinitionOptions
 
 <!-- ccb-lua-class:FaultGroupDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3219</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3219)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3219</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3219)
 
 **字段 (1):**
 
@@ -2143,7 +2143,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FieldTypeDefinition
 
 <!-- ccb-lua-class:FieldTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2377)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2377)
 
 **字段 (1):**
 
@@ -2163,7 +2163,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FieldTypeDefinitionOptions
 
 <!-- ccb-lua-class:FieldTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2350)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2350)
 
 **字段 (25):**
 
@@ -2198,7 +2198,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ForestBiomeComponentDefinition
 
 <!-- ccb-lua-class:ForestBiomeComponentDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5395</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5395)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5395</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5395)
 
 **字段 (1):**
 
@@ -2218,7 +2218,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ForestBiomeComponentDefinitionOptions
 
 <!-- ccb-lua-class:ForestBiomeComponentDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5389</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5389)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5389</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5389)
 
 **字段 (4):**
 
@@ -2232,7 +2232,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ForestBiomeMapgenDefinition
 
 <!-- ccb-lua-class:ForestBiomeMapgenDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5651)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5651)
 
 **字段 (1):**
 
@@ -2262,7 +2262,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ForestBiomeMapgenDefinitionOptions
 
 <!-- ccb-lua-class:ForestBiomeMapgenDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5640</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5640)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5640</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5640)
 
 **字段 (9):**
 
@@ -2281,7 +2281,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FurnitureDefinition
 
 <!-- ccb-lua-class:FurnitureDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4242</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4242)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4242</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4242)
 
 **字段 (1):**
 
@@ -2299,7 +2299,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FurnitureDefinitionOptions
 
 <!-- ccb-lua-class:FurnitureDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4215)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4215)
 
 **字段 (25):**
 
@@ -2334,7 +2334,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### GateDefinition
 
 <!-- ccb-lua-class:GateDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4303</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4303)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4303</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4303)
 
 **字段 (1):**
 
@@ -2351,7 +2351,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### GateDefinitionOptions
 
 <!-- ccb-lua-class:GateDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4292)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4292)
 
 **字段 (9):**
 
@@ -2370,7 +2370,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HarvestDefinition
 
 <!-- ccb-lua-class:HarvestDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1988</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1988)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1988</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1988)
 
 **字段 (1):**
 
@@ -2389,7 +2389,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HarvestDefinitionOptions
 
 <!-- ccb-lua-class:HarvestDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1972</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1972)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1972</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1972)
 
 **字段 (4):**
 
@@ -2403,7 +2403,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HarvestDropTypeDefinition
 
 <!-- ccb-lua-class:HarvestDropTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1964</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1964)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1964</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1964)
 
 **字段 (1):**
 
@@ -2420,7 +2420,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HarvestDropTypeDefinitionOptions
 
 <!-- ccb-lua-class:HarvestDropTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1953</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1953)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1953</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1953)
 
 **字段 (9):**
 
@@ -2439,7 +2439,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HelpTopicDefinition
 
 <!-- ccb-lua-class:HelpTopicDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3754</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3754)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3754</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3754)
 
 **字段 (1):**
 
@@ -2456,7 +2456,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HelpTopicDefinitionOptions
 
 <!-- ccb-lua-class:HelpTopicDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3749</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3749)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3749</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3749)
 
 **字段 (3):**
 
@@ -2469,7 +2469,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HitRangeDefinition
 
 <!-- ccb-lua-class:HitRangeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3096</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3096)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3096</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3096)
 
 **字段 (1):**
 
@@ -2480,7 +2480,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HitRangeDefinitionOptions
 
 <!-- ccb-lua-class:HitRangeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3093</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3093)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3093</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3093)
 
 **字段 (1):**
 
@@ -2491,7 +2491,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemActionDefinition
 
 <!-- ccb-lua-class:ItemActionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1803)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1803)
 
 **字段 (1):**
 
@@ -2502,7 +2502,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemActionDefinitionOptions
 
 <!-- ccb-lua-class:ItemActionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1799</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1799)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1799</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1799)
 
 **字段 (2):**
 
@@ -2514,7 +2514,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemAmmunitionDefinitionOptions
 
 <!-- ccb-lua-class:ItemAmmunitionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:959</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L959)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:959</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L959)
 
 **字段 (7):**
 
@@ -2531,7 +2531,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemCategoryDefinition
 
 <!-- ccb-lua-class:ItemCategoryDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5990</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5990)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5990</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5990)
 
 **字段 (1):**
 
@@ -2548,7 +2548,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemCategoryDefinitionOptions
 
 <!-- ccb-lua-class:ItemCategoryDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5982</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5982)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5982</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5982)
 
 **字段 (6):**
 
@@ -2564,7 +2564,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemDefinition
 
 <!-- ccb-lua-class:ItemDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:767</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L767)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:767</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L767)
 
 **字段 (1):**
 
@@ -2648,7 +2648,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemDefinitionOptions
 
 <!-- ccb-lua-class:ItemDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:717</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L717)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:717</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L717)
 
 **字段 (48):**
 
@@ -2706,7 +2706,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemGroupDefinition
 
 <!-- ccb-lua-class:ItemGroupDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2404)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2404)
 
 **字段 (1):**
 
@@ -2725,7 +2725,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemGroupDefinitionOptions
 
 <!-- ccb-lua-class:ItemGroupDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2394</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2394)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2394</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2394)
 
 **字段 (8):**
 
@@ -2743,12 +2743,12 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemMigrationDefinition
 
 <!-- ccb-lua-class:ItemMigrationDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4504</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4504)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4504</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4504)
 
 ### ItemMigrationDefinitionOptions
 
 <!-- ccb-lua-class:ItemMigrationDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4493)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4493)
 
 **字段 (9):**
 
@@ -2767,7 +2767,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemVariantDefinitionOptions
 
 <!-- ccb-lua-class:ItemVariantDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:932</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L932)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:932</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L932)
 
 **字段 (9):**
 
@@ -2786,7 +2786,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### JsonFlagDefinition
 
 <!-- ccb-lua-class:JsonFlagDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5842</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5842)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5842</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5842)
 
 **字段 (1):**
 
@@ -2803,7 +2803,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### JsonFlagDefinitionOptions
 
 <!-- ccb-lua-class:JsonFlagDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5830)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5830)
 
 **字段 (10):**
 
@@ -2823,7 +2823,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### LimbScoreDefinition
 
 <!-- ccb-lua-class:LimbScoreDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3089</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3089)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3089</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3089)
 
 **字段 (1):**
 
@@ -2834,7 +2834,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### LimbScoreDefinitionOptions
 
 <!-- ccb-lua-class:LimbScoreDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3083)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3083)
 
 **字段 (4):**
 
@@ -2848,7 +2848,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MagazineWellDefinitionOptions
 
 <!-- ccb-lua-class:MagazineWellDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1415</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1415) · **继承:** [<code>ItemSizedPocketOptions</code>](class-index.md#itemsizedpocketoptions)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1415</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1415) · **继承:** [<code>ItemSizedPocketOptions</code>](class-index.md#itemsizedpocketoptions)
 
 **字段 (1):**
 
@@ -2859,7 +2859,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MagicTypeDefinition
 
 <!-- ccb-lua-class:MagicTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4577</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4577)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4577</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4577)
 
 **字段 (1):**
 
@@ -2882,7 +2882,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MagicTypeDefinitionOptions
 
 <!-- ccb-lua-class:MagicTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4567</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4567)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4567</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4567)
 
 **字段 (8):**
 
@@ -2900,7 +2900,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapExtraCollectionDefinition
 
 <!-- ccb-lua-class:MapExtraCollectionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3198</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3198)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3198</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3198)
 
 **字段 (1):**
 
@@ -2917,7 +2917,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapExtraCollectionDefinitionOptions
 
 <!-- ccb-lua-class:MapExtraCollectionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3194</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3194)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3194</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3194)
 
 **字段 (2):**
 
@@ -2929,7 +2929,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapExtraDefinition
 
 <!-- ccb-lua-class:MapExtraDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4434</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4434)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4434</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4434)
 
 **字段 (1):**
 
@@ -2946,7 +2946,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapExtraDefinitionOptions
 
 <!-- ccb-lua-class:MapExtraDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4423</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4423)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4423</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4423)
 
 **字段 (9):**
 
@@ -2965,7 +2965,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapTileToken
 
 <!-- ccb-lua-class:MapTileToken -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:249</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L249)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:249</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L249)
 
 **字段 (5):**
 
@@ -2980,7 +2980,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapgenTransactionFootprint
 
 <!-- ccb-lua-class:MapgenTransactionFootprint -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13316</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L13316)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13316</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L13316)
 
 **字段 (7):**
 
@@ -2997,7 +2997,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapgenTransactionResult
 
 <!-- ccb-lua-class:MapgenTransactionResult -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13325</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L13325)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13325</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L13325)
 
 **字段 (6):**
 
@@ -3013,7 +3013,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapgenUpdateToken
 
 <!-- ccb-lua-class:MapgenUpdateToken -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13309</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L13309)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13309</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L13309)
 
 **字段 (5):**
 
@@ -3028,7 +3028,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MartialArtDefinition
 
 <!-- ccb-lua-class:MartialArtDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4068</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4068)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4068</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4068)
 
 **字段 (1):**
 
@@ -3049,7 +3049,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MartialArtDefinitionOptions
 
 <!-- ccb-lua-class:MartialArtDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4048)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4048)
 
 **字段 (18):**
 
@@ -3077,7 +3077,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MaterialDefinition
 
 <!-- ccb-lua-class:MaterialDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5926</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5926)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5926</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5926)
 
 **字段 (1):**
 
@@ -3100,7 +3100,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MaterialDefinitionOptions
 
 <!-- ccb-lua-class:MaterialDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5902</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5902)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5902</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5902)
 
 **字段 (22):**
 
@@ -3132,7 +3132,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MathFunctionDefinition
 
 <!-- ccb-lua-class:MathFunctionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6557)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6557)
 
 **字段 (3):**
 
@@ -3145,12 +3145,12 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MigrationDefinition
 
 <!-- ccb-lua-class:MigrationDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4486</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4486)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4486</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4486)
 
 ### MigrationDefinitionOptions
 
 <!-- ccb-lua-class:MigrationDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4481</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4481)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4481</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4481)
 
 **字段 (3):**
 
@@ -3163,7 +3163,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MissionDefinition
 
 <!-- ccb-lua-class:MissionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6569</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6569)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6569</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6569)
 
 **字段 (7):**
 
@@ -3189,7 +3189,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MissionDefinitionOptions
 
 <!-- ccb-lua-class:MissionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7007</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7007)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7007</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7007)
 
 **字段 (10):**
 
@@ -3209,7 +3209,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ModMigrationDefinitionOptions
 
 <!-- ccb-lua-class:ModMigrationDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7661</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7661)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7661</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7661)
 
 **字段 (3):**
 
@@ -3222,12 +3222,12 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterAdjustmentDefinition
 
 <!-- ccb-lua-class:MonsterAdjustmentDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4523</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4523)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4523</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4523)
 
 ### MonsterAdjustmentDefinitionOptions
 
 <!-- ccb-lua-class:MonsterAdjustmentDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4515)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4515)
 
 **字段 (6):**
 
@@ -3243,7 +3243,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterAttackDefinition
 
 <!-- ccb-lua-class:MonsterAttackDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2085</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2085)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2085</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2085)
 
 **字段 (1):**
 
@@ -3262,7 +3262,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterAttackDefinitionOptions
 
 <!-- ccb-lua-class:MonsterAttackDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2047</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2047)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2047</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2047)
 
 **字段 (3):**
 
@@ -3275,7 +3275,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterDefenseDefinitionOptions
 
 <!-- ccb-lua-class:MonsterDefenseDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2722</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2722)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2722</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2722)
 
 **字段 (2):**
 
@@ -3287,7 +3287,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterDefinition
 
 <!-- ccb-lua-class:MonsterDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2772</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2772)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2772</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2772)
 
 **字段 (4):**
 
@@ -3326,7 +3326,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterDefinitionOptions
 
 <!-- ccb-lua-class:MonsterDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2726</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2726)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2726</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2726)
 
 **字段 (44):**
 
@@ -3380,7 +3380,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterFactionDefinition
 
 <!-- ccb-lua-class:MonsterFactionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2946</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2946)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2946</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2946)
 
 **字段 (1):**
 
@@ -3397,7 +3397,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterFactionDefinitionOptions
 
 <!-- ccb-lua-class:MonsterFactionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2942</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2942)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2942</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2942)
 
 **字段 (2):**
 
@@ -3409,7 +3409,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterFlagDefinition
 
 <!-- ccb-lua-class:MonsterFlagDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2884</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2884)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2884</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2884)
 
 **字段 (1):**
 
@@ -3420,7 +3420,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterFlagDefinitionOptions
 
 <!-- ccb-lua-class:MonsterFlagDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2881</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2881)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2881</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2881)
 
 **字段 (1):**
 
@@ -3431,7 +3431,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterGroupDefinition
 
 <!-- ccb-lua-class:MonsterGroupDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1904</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1904)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1904</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1904)
 
 **字段 (1):**
 
@@ -3449,7 +3449,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterGroupDefinitionOptions
 
 <!-- ccb-lua-class:MonsterGroupDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1884</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1884)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1884</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1884)
 
 **字段 (5):**
 
@@ -3464,7 +3464,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MoodFaceDefinition
 
 <!-- ccb-lua-class:MoodFaceDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3020</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3020)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3020</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3020)
 
 **字段 (1):**
 
@@ -3481,7 +3481,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MoodFaceDefinitionOptions
 
 <!-- ccb-lua-class:MoodFaceDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3017</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3017)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3017</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3017)
 
 **字段 (1):**
 
@@ -3492,7 +3492,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MoraleTypeDefinition
 
 <!-- ccb-lua-class:MoraleTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2859</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2859)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2859</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2859)
 
 **字段 (2):**
 
@@ -3504,7 +3504,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MoraleTypeDefinitionOptions
 
 <!-- ccb-lua-class:MoraleTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2854</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2854)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2854</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2854)
 
 **字段 (3):**
 
@@ -3517,7 +3517,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MovementModeDefinition
 
 <!-- ccb-lua-class:MovementModeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4632</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4632)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4632</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4632)
 
 **字段 (1):**
 
@@ -3534,7 +3534,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MovementModeDefinitionOptions
 
 <!-- ccb-lua-class:MovementModeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4610</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4610)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4610</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4610)
 
 **字段 (15):**
 
@@ -3559,7 +3559,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationCategoryDefinition
 
 <!-- ccb-lua-class:MutationCategoryDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2984</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2984)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2984</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2984)
 
 **字段 (3):**
 
@@ -3572,7 +3572,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationCategoryDefinitionOptions
 
 <!-- ccb-lua-class:MutationCategoryDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2971</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2971)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2971</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2971)
 
 **字段 (11):**
 
@@ -3593,7 +3593,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationDefinition
 
 <!-- ccb-lua-class:MutationDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6597</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6597)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6597</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6597)
 
 **字段 (16):**
 
@@ -3619,7 +3619,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationDefinitionOptions
 
 <!-- ccb-lua-class:MutationDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7027</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7027)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7027</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7027)
 
 **字段 (10):**
 
@@ -3639,7 +3639,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationTypeDefinition
 
 <!-- ccb-lua-class:MutationTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2960</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2960)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2960</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2960)
 
 **字段 (1):**
 
@@ -3650,7 +3650,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationTypeDefinitionOptions
 
 <!-- ccb-lua-class:MutationTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2957</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2957)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2957</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2957)
 
 **字段 (1):**
 
@@ -3661,7 +3661,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NamedColorDefinition
 
 <!-- ccb-lua-class:NamedColorDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3061</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3061)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3061</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3061)
 
 **字段 (1):**
 
@@ -3672,7 +3672,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NamedColorDefinitionOptions
 
 <!-- ccb-lua-class:NamedColorDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3054</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3054)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3054</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3054)
 
 **字段 (5):**
 
@@ -3687,7 +3687,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NestedRecipeCategoryDefinition
 
 <!-- ccb-lua-class:NestedRecipeCategoryDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1681</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1681)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1681</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1681)
 
 **字段 (1):**
 
@@ -3705,7 +3705,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NestedRecipeCategoryDefinitionOptions
 
 <!-- ccb-lua-class:NestedRecipeCategoryDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1671</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1671)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1671</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1671)
 
 **字段 (8):**
 
@@ -3723,7 +3723,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NpcClassDefinition
 
 <!-- ccb-lua-class:NpcClassDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6188</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6188)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6188</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6188)
 
 **字段 (1):**
 
@@ -3734,7 +3734,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NpcClassDefinitionOptions
 
 <!-- ccb-lua-class:NpcClassDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6167</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6167)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6167</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6167)
 
 **字段 (19):**
 
@@ -3763,7 +3763,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NpcDefinition
 
 <!-- ccb-lua-class:NpcDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6212</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6212)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6212</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6212)
 
 **字段 (1):**
 
@@ -3774,7 +3774,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NpcDefinitionOptions
 
 <!-- ccb-lua-class:NpcDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6194</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6194)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6194</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6194)
 
 **字段 (16):**
 
@@ -3800,7 +3800,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OmtPlaceholderDefinition
 
 <!-- ccb-lua-class:OmtPlaceholderDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5342</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5342)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5342</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5342)
 
 **字段 (1):**
 
@@ -3817,7 +3817,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OmtPlaceholderDefinitionOptions
 
 <!-- ccb-lua-class:OmtPlaceholderDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5338)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5338)
 
 **字段 (2):**
 
@@ -3829,7 +3829,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OptionSliderDefinition
 
 <!-- ccb-lua-class:OptionSliderDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5285)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5285)
 
 **字段 (1):**
 
@@ -3850,7 +3850,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OptionSliderDefinitionOptions
 
 <!-- ccb-lua-class:OptionSliderDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5278</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5278)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5278</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5278)
 
 **字段 (5):**
 
@@ -3865,7 +3865,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedAmmunitionTypeOptions
 
 <!-- ccb-lua-class:OrderedAmmunitionTypeOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7420</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7420)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7420</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7420)
 
 **字段 (3):**
 
@@ -3878,7 +3878,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedMagicType
 
 <!-- ccb-lua-class:OrderedMagicType -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7584</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7584)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7584</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7584)
 
 **字段 (14):**
 
@@ -3902,7 +3902,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedMapExtraCollectionOptions
 
 <!-- ccb-lua-class:OrderedMapExtraCollectionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7633</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7633)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7633</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7633)
 
 **字段 (5):**
 
@@ -3917,7 +3917,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedMapExtraGenerator
 
 <!-- ccb-lua-class:OrderedMapExtraGenerator -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7438</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7438)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7438</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7438)
 
 **字段 (2):**
 
@@ -3929,7 +3929,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedMapExtraOptions
 
 <!-- ccb-lua-class:OrderedMapExtraOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7442</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7442)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7442</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7442)
 
 **字段 (11):**
 
@@ -3950,7 +3950,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsForest
 
 <!-- ccb-lua-class:OrderedRegionSettingsForest -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7512</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7512)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7512</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7512)
 
 **字段 (10):**
 
@@ -3970,7 +3970,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsForestMapgen
 
 <!-- ccb-lua-class:OrderedRegionSettingsForestMapgen -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7543</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7543)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7543</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7543)
 
 **字段 (4):**
 
@@ -3984,7 +3984,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsForestTrail
 
 <!-- ccb-lua-class:OrderedRegionSettingsForestTrail -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7527</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7527)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7527</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7527)
 
 **字段 (11):**
 
@@ -4005,7 +4005,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsLake
 
 <!-- ccb-lua-class:OrderedRegionSettingsLake -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7473</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7473)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7473</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7473)
 
 **字段 (7):**
 
@@ -4022,7 +4022,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsMapExtras
 
 <!-- ccb-lua-class:OrderedRegionSettingsMapExtras -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7573)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7573)
 
 **字段 (5):**
 
@@ -4037,7 +4037,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsOcean
 
 <!-- ccb-lua-class:OrderedRegionSettingsOcean -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7485</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7485)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7485</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7485)
 
 **字段 (10):**
 
@@ -4057,7 +4057,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsRavine
 
 <!-- ccb-lua-class:OrderedRegionSettingsRavine -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7500)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7500)
 
 **字段 (7):**
 
@@ -4074,7 +4074,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsRiver
 
 <!-- ccb-lua-class:OrderedRegionSettingsRiver -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7461)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7461)
 
 **字段 (7):**
 
@@ -4091,7 +4091,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsTerrainFurniture
 
 <!-- ccb-lua-class:OrderedRegionSettingsTerrainFurniture -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7552</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7552)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7552</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7552)
 
 **字段 (3):**
 
@@ -4104,7 +4104,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionTerrainFurniture
 
 <!-- ccb-lua-class:OrderedRegionTerrainFurniture -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7560</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7560)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7560</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7560)
 
 **字段 (8):**
 
@@ -4122,7 +4122,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedSpellStat
 
 <!-- ccb-lua-class:OrderedSpellStat -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:19347</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L19347)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:19347</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L19347)
 
 **字段 (2):**
 
@@ -4134,7 +4134,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedVehiclePartLocationOptions
 
 <!-- ccb-lua-class:OrderedVehiclePartLocationOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7428</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7428)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7428</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7428)
 
 **字段 (5):**
 
@@ -4149,7 +4149,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OverlayOrderDefinition
 
 <!-- ccb-lua-class:OverlayOrderDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3639</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3639)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3639</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3639)
 
 **字段 (1):**
 
@@ -4166,7 +4166,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapConnectionDefinition
 
 <!-- ccb-lua-class:OvermapConnectionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1929)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1929)
 
 **字段 (1):**
 
@@ -4183,7 +4183,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapConnectionDefinitionOptions
 
 <!-- ccb-lua-class:OvermapConnectionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1926</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1926)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1926</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1926)
 
 **字段 (1):**
 
@@ -4194,7 +4194,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapLandUseCodeDefinition
 
 <!-- ccb-lua-class:OvermapLandUseCodeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3142)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3142)
 
 **字段 (1):**
 
@@ -4205,7 +4205,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapLandUseCodeDefinitionOptions
 
 <!-- ccb-lua-class:OvermapLandUseCodeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3134)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3134)
 
 **字段 (6):**
 
@@ -4221,7 +4221,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapLocationDefinition
 
 <!-- ccb-lua-class:OvermapLocationDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3171)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3171)
 
 **字段 (1):**
 
@@ -4239,7 +4239,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapLocationDefinitionOptions
 
 <!-- ccb-lua-class:OvermapLocationDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3166</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3166)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3166</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3166)
 
 **字段 (3):**
 
@@ -4252,7 +4252,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapSpecialDefinition
 
 <!-- ccb-lua-class:OvermapSpecialDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6273)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6273)
 
 **字段 (1):**
 
@@ -4263,7 +4263,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapSpecialDefinitionOptions
 
 <!-- ccb-lua-class:OvermapSpecialDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6257</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6257)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6257</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6257)
 
 **字段 (14):**
 
@@ -4287,7 +4287,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapTerrainDefinition
 
 <!-- ccb-lua-class:OvermapTerrainDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6230</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6230)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6230</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6230)
 
 **字段 (1):**
 
@@ -4298,7 +4298,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapTerrainDefinitionOptions
 
 <!-- ccb-lua-class:OvermapTerrainDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6216</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6216)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6216</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6216)
 
 **字段 (12):**
 
@@ -4320,7 +4320,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapTileToken
 
 <!-- ccb-lua-class:OvermapTileToken -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L256)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L256)
 
 **字段 (6):**
 
@@ -4338,7 +4338,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapVisionDefinition
 
 <!-- ccb-lua-class:OvermapVisionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3155</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3155)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3155</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3155)
 
 **字段 (1):**
 
@@ -4356,7 +4356,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapVisionDefinitionOptions
 
 <!-- ccb-lua-class:OvermapVisionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3146</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3146)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3146</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3146)
 
 **字段 (1):**
 
@@ -4367,7 +4367,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### PlantLifecycleDefinition
 
 <!-- ccb-lua-class:PlantLifecycleDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6615</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6615)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6615</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6615)
 
 **字段 (2):**
 
@@ -4379,7 +4379,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### PlaylistDefinition
 
 <!-- ccb-lua-class:PlaylistDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3795)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3795)
 
 **字段 (1):**
 
@@ -4396,7 +4396,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### PlaylistDefinitionOptions
 
 <!-- ccb-lua-class:PlaylistDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3791</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3791)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3791</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3791)
 
 **字段 (2):**
 
@@ -4408,7 +4408,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### PostProcessGeneratorDefinition
 
 <!-- ccb-lua-class:PostProcessGeneratorDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6619</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6619)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6619</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6619)
 
 **字段 (2):**
 
@@ -4420,7 +4420,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionDefinition
 
 <!-- ccb-lua-class:ProfessionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6623</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6623)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6623</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6623)
 
 **字段 (18):**
 
@@ -4448,7 +4448,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionDefinitionOptions
 
 <!-- ccb-lua-class:ProfessionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7084</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7084)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7084</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7084)
 
 **字段 (8):**
 
@@ -4466,7 +4466,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionGroupDefinition
 
 <!-- ccb-lua-class:ProfessionGroupDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3186</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3186)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3186</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3186)
 
 **字段 (1):**
 
@@ -4483,7 +4483,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionGroupDefinitionOptions
 
 <!-- ccb-lua-class:ProfessionGroupDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3183</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3183)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3183</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3183)
 
 **字段 (1):**
 
@@ -4494,7 +4494,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionItemBonusDefinition
 
 <!-- ccb-lua-class:ProfessionItemBonusDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6643</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6643)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6643</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6643)
 
 **字段 (2):**
 
@@ -4506,7 +4506,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionItemSubstitutionDefinition
 
 <!-- ccb-lua-class:ProfessionItemSubstitutionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6647</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6647)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6647</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6647)
 
 **字段 (2):**
 
@@ -4518,7 +4518,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProficiencyCategoryDefinition
 
 <!-- ccb-lua-class:ProficiencyCategoryDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6020</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6020)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6020</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6020)
 
 **字段 (1):**
 
@@ -4529,7 +4529,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProficiencyCategoryDefinitionOptions
 
 <!-- ccb-lua-class:ProficiencyCategoryDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6015</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6015)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6015</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6015)
 
 **字段 (3):**
 
@@ -4542,7 +4542,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProficiencyDefinition
 
 <!-- ccb-lua-class:ProficiencyDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6038</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6038)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6038</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6038)
 
 **字段 (1):**
 
@@ -4560,7 +4560,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProficiencyDefinitionOptions
 
 <!-- ccb-lua-class:ProficiencyDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6024</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6024)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6024</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6024)
 
 **字段 (12):**
 
@@ -4582,7 +4582,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeCategoryDefinition
 
 <!-- ccb-lua-class:RecipeCategoryDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6007</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6007)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6007</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6007)
 
 **字段 (1):**
 
@@ -4599,7 +4599,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeCategoryDefinitionOptions
 
 <!-- ccb-lua-class:RecipeCategoryDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6000)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6000)
 
 **字段 (5):**
 
@@ -4614,7 +4614,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeDefinition
 
 <!-- ccb-lua-class:RecipeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1479</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1479)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1479</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1479)
 
 **字段 (1):**
 
@@ -4654,7 +4654,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeDefinitionOptions
 
 <!-- ccb-lua-class:RecipeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1442</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1442)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1442</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1442)
 
 **字段 (28):**
 
@@ -4692,7 +4692,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeGroupDefinition
 
 <!-- ccb-lua-class:RecipeGroupDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1753)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1753)
 
 **字段 (1):**
 
@@ -4711,7 +4711,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeGroupDefinitionOptions
 
 <!-- ccb-lua-class:RecipeGroupDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1749</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1749)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1749</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1749)
 
 **字段 (2):**
 
@@ -4723,7 +4723,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsCityDefinition
 
 <!-- ccb-lua-class:RegionSettingsCityDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5562</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5562)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5562</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5562)
 
 **字段 (1):**
 
@@ -4756,7 +4756,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsCityDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsCityDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5544</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5544)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5544</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5544)
 
 **字段 (16):**
 
@@ -4782,7 +4782,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsDefinition
 
 <!-- ccb-lua-class:RegionSettingsDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5136)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5136)
 
 **字段 (1):**
 
@@ -4829,7 +4829,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5107</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5107)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5107</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5107)
 
 **字段 (27):**
 
@@ -4866,7 +4866,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestDefinition
 
 <!-- ccb-lua-class:RegionSettingsForestDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4795)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4795)
 
 **字段 (1):**
 
@@ -4890,7 +4890,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsForestDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4783</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4783)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4783</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4783)
 
 **字段 (10):**
 
@@ -4910,7 +4910,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestMapgenDefinition
 
 <!-- ccb-lua-class:RegionSettingsForestMapgenDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4867</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4867)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4867</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4867)
 
 **字段 (1):**
 
@@ -4928,7 +4928,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestMapgenDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsForestMapgenDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4863)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4863)
 
 **字段 (2):**
 
@@ -4940,7 +4940,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestTrailDefinition
 
 <!-- ccb-lua-class:RegionSettingsForestTrailDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4925)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4925)
 
 **字段 (1):**
 
@@ -4966,7 +4966,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestTrailDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsForestTrailDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4913)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4913)
 
 **字段 (10):**
 
@@ -4986,7 +4986,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsHighwayDefinition
 
 <!-- ccb-lua-class:RegionSettingsHighwayDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4996</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4996)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4996</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4996)
 
 **字段 (1):**
 
@@ -5024,7 +5024,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsHighwayDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsHighwayDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4971</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4971)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4971</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4971)
 
 **字段 (23):**
 
@@ -5057,7 +5057,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsLakeDefinition
 
 <!-- ccb-lua-class:RegionSettingsLakeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4690)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4690)
 
 **字段 (1):**
 
@@ -5083,7 +5083,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsLakeDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsLakeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4673</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4673)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4673</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4673)
 
 **字段 (15):**
 
@@ -5108,7 +5108,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsMapExtrasDefinition
 
 <!-- ccb-lua-class:RegionSettingsMapExtrasDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4883</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4883)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4883</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4883)
 
 **字段 (1):**
 
@@ -5126,7 +5126,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsMapExtrasDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsMapExtrasDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4879</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4879)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4879</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4879)
 
 **字段 (2):**
 
@@ -5138,7 +5138,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsOceanDefinition
 
 <!-- ccb-lua-class:RegionSettingsOceanDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4747</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4747)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4747</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4747)
 
 **字段 (1):**
 
@@ -5162,7 +5162,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsOceanDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsOceanDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4736</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4736)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4736</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4736)
 
 **字段 (9):**
 
@@ -5181,7 +5181,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsRavineDefinition
 
 <!-- ccb-lua-class:RegionSettingsRavineDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4648)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4648)
 
 **字段 (1):**
 
@@ -5201,7 +5201,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsRavineDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsRavineDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4641</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4641)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4641</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4641)
 
 **字段 (5):**
 
@@ -5216,7 +5216,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsRiverDefinition
 
 <!-- ccb-lua-class:RegionSettingsRiverDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4839</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4839)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4839</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4839)
 
 **字段 (1):**
 
@@ -5237,7 +5237,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsRiverDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsRiverDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4831</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4831)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4831</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4831)
 
 **字段 (6):**
 
@@ -5253,7 +5253,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsTerrainFurnitureDefinition
 
 <!-- ccb-lua-class:RegionSettingsTerrainFurnitureDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4899</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4899)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4899</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4899)
 
 **字段 (1):**
 
@@ -5271,7 +5271,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsTerrainFurnitureDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsTerrainFurnitureDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4895</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4895)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4895</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4895)
 
 **字段 (2):**
 
@@ -5283,7 +5283,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionTerrainFurnitureDefinition
 
 <!-- ccb-lua-class:RegionTerrainFurnitureDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5357</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5357)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5357</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5357)
 
 **字段 (1):**
 
@@ -5305,7 +5305,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionTerrainFurnitureDefinitionOptions
 
 <!-- ccb-lua-class:RegionTerrainFurnitureDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5350)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5350)
 
 **字段 (5):**
 
@@ -5320,7 +5320,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RelicProcgenDefinition
 
 <!-- ccb-lua-class:RelicProcgenDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6651)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6651)
 
 **字段 (9):**
 
@@ -5339,7 +5339,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RequirementDefinition
 
 <!-- ccb-lua-class:RequirementDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1709</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1709)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1709</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1709)
 
 **字段 (1):**
 
@@ -5362,7 +5362,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RequirementDefinitionOptions
 
 <!-- ccb-lua-class:RequirementDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1695</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1695)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1695</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1695)
 
 **字段 (2):**
 
@@ -5374,7 +5374,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RotatableSymbolDefinition
 
 <!-- ccb-lua-class:RotatableSymbolDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3068</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3068)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3068</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3068)
 
 **字段 (1):**
 
@@ -5385,7 +5385,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RotatableSymbolDefinitionOptions
 
 <!-- ccb-lua-class:RotatableSymbolDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3065)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3065)
 
 **字段 (1):**
 
@@ -5396,7 +5396,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScenarioDefinition
 
 <!-- ccb-lua-class:ScenarioDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1835</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1835)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1835</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1835)
 
 **字段 (1):**
 
@@ -5420,7 +5420,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScenarioDefinitionOptions
 
 <!-- ccb-lua-class:ScenarioDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1807</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1807)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1807</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1807)
 
 **字段 (24):**
 
@@ -5454,7 +5454,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScentTypeDefinition
 
 <!-- ccb-lua-class:ScentTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1777</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1777)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1777</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1777)
 
 **字段 (1):**
 
@@ -5471,7 +5471,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScentTypeDefinitionOptions
 
 <!-- ccb-lua-class:ScentTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1774</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1774)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1774</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1774)
 
 **字段 (1):**
 
@@ -5482,7 +5482,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScoreDefinition
 
 <!-- ccb-lua-class:ScoreDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3635</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3635)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3635</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3635)
 
 **字段 (1):**
 
@@ -5493,7 +5493,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScoreDefinitionOptions
 
 <!-- ccb-lua-class:ScoreDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3630</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3630)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3630</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3630)
 
 **字段 (3):**
 
@@ -5506,7 +5506,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ShopkeeperDefinition
 
 <!-- ccb-lua-class:ShopkeeperDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4555</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4555)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4555</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4555)
 
 **字段 (1):**
 
@@ -5523,7 +5523,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ShopkeeperDefinitionOptions
 
 <!-- ccb-lua-class:ShopkeeperDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4544</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4544)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4544</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4544)
 
 **字段 (5):**
 
@@ -5538,7 +5538,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SkillDefinition
 
 <!-- ccb-lua-class:SkillDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5748</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5748)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5748</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5748)
 
 **字段 (1):**
 
@@ -5562,7 +5562,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SkillDefinitionOptions
 
 <!-- ccb-lua-class:SkillDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5738</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5738)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5738</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5738)
 
 **字段 (8):**
 
@@ -5580,7 +5580,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SkillDisplayDefinition
 
 <!-- ccb-lua-class:SkillDisplayDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5734</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5734)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5734</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5734)
 
 **字段 (1):**
 
@@ -5591,7 +5591,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SkillDisplayDefinitionOptions
 
 <!-- ccb-lua-class:SkillDisplayDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5730)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5730)
 
 **字段 (2):**
 
@@ -5603,7 +5603,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SnippetCategoryDefinition
 
 <!-- ccb-lua-class:SnippetCategoryDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3778</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3778)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3778</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3778)
 
 **字段 (1):**
 
@@ -5621,7 +5621,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SnippetCategoryDefinitionOptions
 
 <!-- ccb-lua-class:SnippetCategoryDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3762</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3762)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3762</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3762)
 
 **字段 (1):**
 
@@ -5632,7 +5632,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SoundEffectDefinition
 
 <!-- ccb-lua-class:SoundEffectDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3812)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3812)
 
 **字段 (1):**
 
@@ -5649,7 +5649,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SoundEffectDefinitionOptions
 
 <!-- ccb-lua-class:SoundEffectDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3804</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3804)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3804</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3804)
 
 **字段 (6):**
 
@@ -5665,7 +5665,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SoundEffectPreloadDefinitionOptions
 
 <!-- ccb-lua-class:SoundEffectPreloadDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3822</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3822)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3822</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3822)
 
 **字段 (5):**
 
@@ -5680,7 +5680,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeciesDefinition
 
 <!-- ccb-lua-class:SpeciesDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2894</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2894)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2894</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2894)
 
 **字段 (3):**
 
@@ -5702,7 +5702,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeciesDefinitionOptions
 
 <!-- ccb-lua-class:SpeciesDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2888</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2888)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2888</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2888)
 
 **字段 (4):**
 
@@ -5716,7 +5716,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeechPoolDefinition
 
 <!-- ccb-lua-class:SpeechPoolDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3663</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3663)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3663</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3663)
 
 **字段 (1):**
 
@@ -5733,7 +5733,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeechPoolDefinitionOptions
 
 <!-- ccb-lua-class:SpeechPoolDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3660</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3660)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3660</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3660)
 
 **字段 (1):**
 
@@ -5744,7 +5744,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeedDescriptionDefinition
 
 <!-- ccb-lua-class:SpeedDescriptionDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1944</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1944)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1944</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1944)
 
 **字段 (1):**
 
@@ -5761,7 +5761,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeedDescriptionDefinitionOptions
 
 <!-- ccb-lua-class:SpeedDescriptionDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1941</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1941)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1941</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1941)
 
 **字段 (1):**
 
@@ -5772,7 +5772,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpellDefinition
 
 <!-- ccb-lua-class:SpellDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6662</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6662)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6662</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6662)
 
 **字段 (16):**
 
@@ -5798,7 +5798,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpellDefinitionOptions
 
 <!-- ccb-lua-class:SpellDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7117</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L7117)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:7117</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L7117)
 
 **字段 (9):**
 
@@ -5817,7 +5817,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### StartLocationDefinition
 
 <!-- ccb-lua-class:StartLocationDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3446</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3446)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3446</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3446)
 
 **字段 (1):**
 
@@ -5838,7 +5838,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### StartLocationDefinitionOptions
 
 <!-- ccb-lua-class:StartLocationDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3438</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3438)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3438</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3438)
 
 **字段 (2):**
 
@@ -5850,7 +5850,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### StaticMapgenDefinitionOptions
 
 <!-- ccb-lua-class:StaticMapgenDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:11034</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L11034)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:11034</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L11034)
 
 **字段 (4):**
 
@@ -5864,7 +5864,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### StaticWidgetConditions
 
 <!-- ccb-lua-class:StaticWidgetConditions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:8099</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L8099)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:8099</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L8099)
 
 **字段 (2):**
 
@@ -5876,7 +5876,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SubBodyPartDefinition
 
 <!-- ccb-lua-class:SubBodyPartDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2471</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2471)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2471</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2471)
 
 **字段 (3):**
 
@@ -5896,7 +5896,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SubBodyPartDefinitionOptions
 
 <!-- ccb-lua-class:SubBodyPartDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2459</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2459)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2459</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2459)
 
 **字段 (10):**
 
@@ -5916,7 +5916,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TechniqueDefinition
 
 <!-- ccb-lua-class:TechniqueDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3997</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3997)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3997</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3997)
 
 **字段 (1):**
 
@@ -5944,7 +5944,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TechniqueDefinitionOptions
 
 <!-- ccb-lua-class:TechniqueDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3862</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3862)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3862</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3862)
 
 **字段 (44):**
 
@@ -5998,7 +5998,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TerrainDefinition
 
 <!-- ccb-lua-class:TerrainDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4281)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4281)
 
 **字段 (1):**
 
@@ -6016,7 +6016,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TerrainDefinitionOptions
 
 <!-- ccb-lua-class:TerrainDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4253</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4253)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4253</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4253)
 
 **字段 (26):**
 
@@ -6052,7 +6052,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TerrainTransformDefinition
 
 <!-- ccb-lua-class:TerrainTransformDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6688)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6688)
 
 **字段 (5):**
 
@@ -6067,7 +6067,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ToolDefinitionOptions
 
 <!-- ccb-lua-class:ToolDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1399</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1399)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1399</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1399)
 
 **字段 (9):**
 
@@ -6086,7 +6086,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ToolQualityDefinition
 
 <!-- ccb-lua-class:ToolQualityDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5721</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5721)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5721</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5721)
 
 **字段 (1):**
 
@@ -6103,7 +6103,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ToolQualityDefinitionOptions
 
 <!-- ccb-lua-class:ToolQualityDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5717</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5717)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5717</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5717)
 
 **字段 (2):**
 
@@ -6115,7 +6115,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TraitGroupDefinition
 
 <!-- ccb-lua-class:TraitGroupDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4510</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4510)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4510</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4510)
 
 **字段 (1):**
 
@@ -6133,7 +6133,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TraitGroupDefinitionOptions
 
 <!-- ccb-lua-class:TraitGroupDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4507</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4507)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4507</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4507)
 
 **字段 (1):**
 
@@ -6144,7 +6144,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TrapDefinition
 
 <!-- ccb-lua-class:TrapDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4125)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4125)
 
 **字段 (1):**
 
@@ -6163,7 +6163,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TrapDefinitionOptions
 
 <!-- ccb-lua-class:TrapDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4102</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4102)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4102</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4102)
 
 **字段 (21):**
 
@@ -6194,7 +6194,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleColorPaletteDefinition
 
 <!-- ccb-lua-class:VehicleColorPaletteDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1875</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1875)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1875</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1875)
 
 **字段 (1):**
 
@@ -6211,7 +6211,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleColorPaletteDefinitionOptions
 
 <!-- ccb-lua-class:VehicleColorPaletteDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L1872)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:1872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L1872)
 
 **字段 (1):**
 
@@ -6222,7 +6222,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleDefinition
 
 <!-- ccb-lua-class:VehicleDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6461)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6461)
 
 **字段 (1):**
 
@@ -6233,7 +6233,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleDefinitionOptions
 
 <!-- ccb-lua-class:VehicleDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6440</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6440)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6440</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6440)
 
 **字段 (15):**
 
@@ -6258,7 +6258,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleGroupDefinition
 
 <!-- ccb-lua-class:VehicleGroupDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3210</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3210)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3210</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3210)
 
 **字段 (1):**
 
@@ -6275,7 +6275,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleGroupDefinitionOptions
 
 <!-- ccb-lua-class:VehicleGroupDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3207</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3207)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3207</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3207)
 
 **字段 (1):**
 
@@ -6286,7 +6286,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartCategoryDefinition
 
 <!-- ccb-lua-class:VehiclePartCategoryDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3050</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3050)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3050</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3050)
 
 **字段 (1):**
 
@@ -6297,7 +6297,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartCategoryDefinitionOptions
 
 <!-- ccb-lua-class:VehiclePartCategoryDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3044</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3044)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3044</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3044)
 
 **字段 (4):**
 
@@ -6311,7 +6311,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartDefinition
 
 <!-- ccb-lua-class:VehiclePartDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6408)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6408)
 
 **字段 (1):**
 
@@ -6322,7 +6322,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartDefinitionOptions
 
 <!-- ccb-lua-class:VehiclePartDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6353</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6353)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6353</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6353)
 
 **字段 (53):**
 
@@ -6385,7 +6385,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartLocationDefinition
 
 <!-- ccb-lua-class:VehiclePartLocationDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3013</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3013)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3013</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3013)
 
 **字段 (1):**
 
@@ -6396,7 +6396,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartLocationDefinitionOptions
 
 <!-- ccb-lua-class:VehiclePartLocationDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3006</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3006)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3006</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3006)
 
 **字段 (5):**
 
@@ -6411,7 +6411,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePlacementDefinition
 
 <!-- ccb-lua-class:VehiclePlacementDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6695</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6695)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6695</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6695)
 
 **字段 (2):**
 
@@ -6423,7 +6423,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleSpawnDefinition
 
 <!-- ccb-lua-class:VehicleSpawnDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6699)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6699)
 
 **字段 (3):**
 
@@ -6436,7 +6436,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VitaminDefinition
 
 <!-- ccb-lua-class:VitaminDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5803)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5803)
 
 **字段 (1):**
 
@@ -6457,7 +6457,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VitaminDefinitionOptions
 
 <!-- ccb-lua-class:VitaminDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5793</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L5793)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:5793</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L5793)
 
 **字段 (8):**
 
@@ -6475,7 +6475,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeakpointDefinitionOptions
 
 <!-- ccb-lua-class:WeakpointDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2270</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2270)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2270</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2270)
 
 **字段 (5):**
 
@@ -6490,7 +6490,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeakpointSetDefinition
 
 <!-- ccb-lua-class:WeakpointSetDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2292)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2292)
 
 **字段 (1):**
 
@@ -6512,7 +6512,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeakpointSetDefinitionOptions
 
 <!-- ccb-lua-class:WeakpointSetDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2289)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2289)
 
 **字段 (1):**
 
@@ -6523,7 +6523,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeaponCategoryDefinition
 
 <!-- ccb-lua-class:WeaponCategoryDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6056</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6056)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6056</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6056)
 
 **字段 (1):**
 
@@ -6540,7 +6540,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeaponCategoryDefinitionOptions
 
 <!-- ccb-lua-class:WeaponCategoryDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6052</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6052)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6052</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6052)
 
 **字段 (2):**
 
@@ -6552,7 +6552,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeatherGeneratorDefinition
 
 <!-- ccb-lua-class:WeatherGeneratorDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4461)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4461)
 
 **字段 (1):**
 
@@ -6572,7 +6572,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeatherGeneratorDefinitionOptions
 
 <!-- ccb-lua-class:WeatherGeneratorDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4442</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L4442)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:4442</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L4442)
 
 **字段 (17):**
 
@@ -6599,7 +6599,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeatherTypeDefinition
 
 <!-- ccb-lua-class:WeatherTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3594</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3594)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3594</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3594)
 
 **字段 (1):**
 
@@ -6622,7 +6622,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeatherTypeDefinitionOptions
 
 <!-- ccb-lua-class:WeatherTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3521</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3521)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3521</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3521)
 
 **字段 (19):**
 
@@ -6651,7 +6651,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WidgetClauseDefinitionOptions
 
 <!-- ccb-lua-class:WidgetClauseDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6704</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6704)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6704</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6704)
 
 **字段 (10):**
 
@@ -6671,7 +6671,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WidgetDefinition
 
 <!-- ccb-lua-class:WidgetDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6724</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6724)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6724</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6724)
 
 **字段 (9):**
 
@@ -6690,7 +6690,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WidgetDefinitionOptions
 
 <!-- ccb-lua-class:WidgetDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6716</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L6716)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:6716</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L6716)
 
 **字段 (6):**
 
@@ -6706,7 +6706,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WoundDefinition
 
 <!-- ccb-lua-class:WoundDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2500)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2500)
 
 **字段 (4):**
 
@@ -6730,7 +6730,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WoundDefinitionOptions
 
 <!-- ccb-lua-class:WoundDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2484</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2484)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2484</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2484)
 
 **字段 (14):**
 
@@ -6754,7 +6754,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WoundFixDefinition
 
 <!-- ccb-lua-class:WoundFixDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2662</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2662)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2662</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2662)
 
 **字段 (4):**
 
@@ -6778,7 +6778,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WoundFixDefinitionOptions
 
 <!-- ccb-lua-class:WoundFixDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2654</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L2654)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:2654</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L2654)
 
 **字段 (6):**
 
@@ -6794,7 +6794,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ZoneToken
 
 <!-- ccb-lua-class:ZoneToken -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:14924</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L14924)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:14924</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L14924)
 
 **字段 (11):**
 
@@ -6815,7 +6815,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ZoneTypeDefinition
 
 <!-- ccb-lua-class:ZoneTypeDefinition -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3656</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3656)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3656</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3656)
 
 **字段 (1):**
 
@@ -6826,7 +6826,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ZoneTypeDefinitionOptions
 
 <!-- ccb-lua-class:ZoneTypeDefinitionOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/30b15ca42267748e090ab6c88a68eade0b53b10c/data/lua/types/ccb_platform_v1.d.lua#L3648)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:3648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/7ddad3956430397830a6ec159e025f1f2451f308/data/lua/types/ccb_platform_v1.d.lua#L3648)
 
 **字段 (6):**
 
