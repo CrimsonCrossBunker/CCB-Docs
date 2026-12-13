@@ -27,7 +27,7 @@ jobs:
     env:
       CCB_SOURCE_DIR: .source/ccb
       CCB_BUILD_DIR: .build/ccb-headless
-      CCB_RUNTIME_BINARY: .build/ccb-headless/src/cataclysm
+      CCB_RUNTIME_BINARY: .build/ccb-headless/src/ccb_headless
       CCB_RUNTIME_USER_DIR: .build/runtime-user
     steps:
       - name: Check out CCB-Docs
@@ -103,7 +103,7 @@ jobs:
             -DCATA_CCACHE=OFF \
             2>&1 | tee .build/logs/ccb-configure.log
           cmake --build "$CCB_BUILD_DIR" \
-            --target cataclysm \
+            --target ccb_headless \
             --parallel 2 \
             2>&1 | tee .build/logs/ccb-build.log
           test -x "$CCB_RUNTIME_BINARY"

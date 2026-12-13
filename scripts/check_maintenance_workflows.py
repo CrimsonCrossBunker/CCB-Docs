@@ -420,7 +420,7 @@ def validate_runtime_example_workflow(
     for token in (
         'cmake -S "$CCB_SOURCE_DIR" -B "$CCB_BUILD_DIR"',
         'cmake --build "$CCB_BUILD_DIR"',
-        "--target cataclysm",
+        "--target ccb_headless",
         "--parallel 2",
         "tee .build/logs/ccb-configure.log",
         "tee .build/logs/ccb-build.log",

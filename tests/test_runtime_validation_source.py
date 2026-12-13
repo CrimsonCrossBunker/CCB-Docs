@@ -11,6 +11,10 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from generate_lua_platform_v1_reference import (  # noqa: E402
+    CONFIG_PATH as LUA_CONFIG_PATH,
+    load_config as load_lua_config,
+)
 from resolve_runtime_validation_source import (  # noqa: E402
     CONFIG_PATH,
     RuntimeValidationSourceError,
@@ -21,9 +25,10 @@ from resolve_runtime_validation_source import (  # noqa: E402
 class RuntimeValidationSourceTests(unittest.TestCase):
     def test_checked_in_source_pin_is_valid(self) -> None:
         config = load_source_config()
+        lua_config = load_lua_config(LUA_CONFIG_PATH)
         self.assertEqual(
             config["source_commit"],
-            "b3e34fe53aafb94982bb032b09df0a4a551dfb5b",
+            lua_config["source_commit"],
         )
         self.assertIsNone(config["pending_source_pr"])
         self.assertEqual(config["build_backend"], "cmake_headless")

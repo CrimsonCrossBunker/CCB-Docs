@@ -79,6 +79,24 @@ def update_lua_config_text(
     return "".join(updated)
 
 
+def update_runtime_validation_config_text(config_text: str, commit: str) -> str:
+    """Return updated config/runtime-example-validation.yml text."""
+    lines = config_text.splitlines(keepends=True)
+    saw_commit = False
+    updated: list[str] = []
+    for line in lines:
+        ending = "\r\n" if line.endswith("\r\n") else "\n" if line.endswith("\n") else ""
+        stripped = line.rstrip("\r\n")
+        if stripped.startswith("source_commit:"):
+            updated.append(f"source_commit: {commit}{ending}")
+            saw_commit = True
+        else:
+            updated.append(line)
+    if not saw_commit:
+        raise SyncError("runtime-example-validation.yml is missing source_commit")
+    return "".join(updated)
+
+
 def _catalog_layout(
     text: str,
 ) -> tuple[
@@ -275,6 +293,18 @@ def verify_sync_state(
             f"{config['source_commit']}, expected {commit}"
         )
 
+    runtime_config_path = root / "config/runtime-example-validation.yml"
+    if runtime_config_path.is_file():
+        runtime_config = yaml.safe_load(runtime_config_path.read_text(encoding="utf-8"))
+        actual_runtime_commit = (
+            runtime_config.get("source_commit") if isinstance(runtime_config, dict) else None
+        )
+        if actual_runtime_commit != commit:
+            errors.append(
+                f"config/runtime-example-validation.yml: source_commit is "
+                f"{actual_runtime_commit}, expected {commit}"
+            )
+
     catalog = load_catalog(catalog_path)
     pages = synced_catalog_pages(catalog)
     for page in pages:
@@ -350,6 +380,17 @@ def sync_from_source(
 
     config_text = config_path.read_text(encoding="utf-8")
     new_config_text = update_lua_config_text(config_text, commit, verified_at)
+    runtime_config_path = root / "config/runtime-example-validation.yml"
+    runtime_config_text = (
+        runtime_config_path.read_text(encoding="utf-8")
+        if runtime_config_path.is_file()
+        else None
+    )
+    new_runtime_config_text = (
+        update_runtime_validation_config_text(runtime_config_text, commit)
+        if runtime_config_text is not None
+        else None
+    )
     catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
     pages = synced_catalog_pages(catalog)
     metadata_updates = compute_source_metadata_updates(pages, source_repo, commit, verified_at)
@@ -357,6 +398,10 @@ def sync_from_source(
     if dry_run:
         print(f"[dry-run] target commit: {commit} (verified_at: {verified_at})")
         print(f"[dry-run] config changed: {new_config_text != config_text}")
+        print(
+            "[dry-run] runtime validation config changed: "
+            f"{new_runtime_config_text != runtime_config_text}"
+        )
         print(f"[dry-run] catalog entries requiring source update: {len(metadata_updates)}")
         for key in sorted(metadata_updates):
             print(f"[dry-run]   would update {key[0]} ({key[1]}): {sorted(metadata_updates[key])}")
@@ -364,6 +409,11 @@ def sync_from_source(
 
     if new_config_text != config_text:
         config_path.write_text(new_config_text, encoding="utf-8")
+    if (
+        new_runtime_config_text is not None
+        and new_runtime_config_text != runtime_config_text
+    ):
+        runtime_config_path.write_text(new_runtime_config_text, encoding="utf-8")
     apply_catalog_field_updates(catalog_path, metadata_updates)
 
     python = sys.executable
