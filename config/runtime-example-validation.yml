@@ -1,6 +1,6 @@
 schema_version: 1
 source_repository: CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit: b03b9ecb6f2c8086f7e93efa767cbe6527f1be8c
+source_commit: eee29a1f067d7477f055af0f203c69f0f09504c2
 pending_source_pr: null
 build_backend: cmake_headless
 command_timeout_seconds: 300

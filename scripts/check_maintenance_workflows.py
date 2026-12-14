@@ -398,13 +398,22 @@ def validate_runtime_example_workflow(
     if build_runtime_contract_run != expected_cmake_contract:
         errors.append(f"{name}: pinned CCB build/runtime contract check is missing")
 
+    tools_run = str(
+        named_steps.get("Install fast headless build tools", {}).get("run", "")
+    )
+    for package in ("ninja-build", "ccache"):
+        if package not in tools_run:
+            errors.append(f"{name}: fast headless build tools step is missing {package}")
+
     build_run = str(
         named_steps.get("Build the release headless executable with Lua enabled", {}).get(
             "run", ""
         )
     )
     for flag in (
+        "-G Ninja",
         "-DCMAKE_BUILD_TYPE=Release",
+        "'-DCMAKE_CXX_FLAGS_RELEASE=-O0 -DNDEBUG'",
         "-DHEADLESS=ON",
         "-DCURSES=OFF",
         "-DTILES=OFF",
@@ -413,7 +422,9 @@ def validate_runtime_example_workflow(
         "-DTESTS=OFF",
         "-DCATA_ENABLE_LUA_PLATFORM=ON",
         "-DUSE_PREFIX_DATA_DIR=OFF",
-        "-DCATA_CCACHE=OFF",
+        "-DCATA_PCH=ON",
+        "-DCATA_DEBUG_SYMBOLS=OFF",
+        "-DCATA_CCACHE=ON",
     ):
         if flag not in build_run:
             errors.append(f"{name}: headless CCB build is missing {flag}")
@@ -421,7 +432,7 @@ def validate_runtime_example_workflow(
         'cmake -S "$CCB_SOURCE_DIR" -B "$CCB_BUILD_DIR"',
         'cmake --build "$CCB_BUILD_DIR"',
         "--target ccb_headless",
-        "--parallel 2",
+        "--parallel 3",
         "tee .build/logs/ccb-configure.log",
         "tee .build/logs/ccb-build.log",
         'test -x "$CCB_RUNTIME_BINARY"',
