@@ -1,6 +1,6 @@
 schema_version: 1
 source_repository: CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit: 131b4fbd69872a0de51ab52ec37d77b79584ea9f
+source_commit: b03b9ecb6f2c8086f7e93efa767cbe6527f1be8c
 verified_at: '2026-12-14'
 api_contract_path: data/lua/reference/ccb_platform_api_v1.json
 api_schema_path: data/lua/reference/ccb_platform_api_v1.schema.json
