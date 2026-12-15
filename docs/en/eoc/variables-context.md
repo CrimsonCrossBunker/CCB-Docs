@@ -3,8 +3,8 @@
 id: eoc.variables-context
 title: EOC variables and context
 language: en
-status: active
-doc_type: reference
+status: archived
+doc_type: archive
 audiences:
 - new-contributor
 - experienced-contributor
@@ -18,42 +18,37 @@ reviewers:
 review_interval_days: 60
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/reference/json/ccb_eoc_conditions.json
-- data/reference/json/ccb_eoc_effects.json
-- tools/json_api/contract-inventory.schema.json
-- tools/json_api/generate_contracts.py
-- tools/json_api/test_generate_contracts.py
-- src/condition.cpp
-- src/npctalk.cpp
-- src/effect_on_condition.cpp
-- src/effect_on_condition.h
-- tests/eoc_test.cpp
-- doc/JSON/EFFECT_ON_CONDITION.md
-source_symbols: []
+- data/lua/LUA_FIRST_PLATFORM.md
+- data/lua/types/ccb_platform_v1.d.lua
+- data/reference/json/ccb_json_object_types.json
+- src/domains/game/init.cpp
+- src/domains/dialogue/dialogue_helpers.cpp
+source_symbols:
+- DynamicDataLoader::initialize
+- run_eoc_vector
 source_queries: []
-source_fingerprint: 81648d78c697a464607987d0aa2cd8c8d85f06dfa6e9a97117cdae8581ca2b90
-authority: api-contract
-verified_commit: 62e69a762a00ec6197ba6a829972de8dd344e9f2
-verified_at: '2026-10-04'
+source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
+authority: historical
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: true
-include_in_ai_index: true
+include_in_search: false
+include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 068478c7ef2b5a026e7667c2af44ab7f946ac30a7b5fca22c0fab1347fadbade
+translation_source_fingerprint: 3c500295d585e0b84e0b4c1652b2b70ec0bfc5189e283015b5faa518fdb0f856
 prerequisites:
-- eoc.overview
-depends_on:
-- eoc.talkers
+- architecture.overview
+depends_on: []
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; parser registrations, inventories, and tests remain authoritative.
+attribution: CCB contributors; archived after EOC removal at the verified commit.
 example_validation_ids: []
 api_version: contract-inventory-v1
-deprecated: false
-deprecation_replacement: null
+deprecated: true
+deprecation_replacement: api.lua.v1.overview
 risk_group: eoc
 risk_level: high
 pending_source_pr: null
@@ -64,68 +59,25 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/62e69a762a00ec6197ba6a829972de8dd344e9f2
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/reference/json/ccb_eoc_conditions.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/data/reference/json/ccb_eoc_conditions.json
-- path: data/reference/json/ccb_eoc_effects.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/data/reference/json/ccb_eoc_effects.json
-- path: tools/json_api/contract-inventory.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/tools/json_api/contract-inventory.schema.json
-- path: tools/json_api/generate_contracts.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/tools/json_api/generate_contracts.py
-- path: tools/json_api/test_generate_contracts.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/tools/json_api/test_generate_contracts.py
-- path: src/condition.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/src/condition.cpp
-- path: src/npctalk.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/src/npctalk.cpp
-- path: src/effect_on_condition.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/src/effect_on_condition.cpp
-- path: src/effect_on_condition.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/src/effect_on_condition.h
-- path: tests/eoc_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/tests/eoc_test.cpp
-- path: doc/JSON/EFFECT_ON_CONDITION.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/62e69a762a00ec6197ba6a829972de8dd344e9f2/doc/JSON/EFFECT_ON_CONDITION.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28eoc.variables-context%29%3A+&body=Document+ID%3A+eoc.variables-context%0ALanguage%3A+en%0AVerified+commit%3A+62e69a762a00ec6197ba6a829972de8dd344e9f2%0A%0ADescribe+the+documentation+problem%3A%0A
+- path: data/lua/LUA_FIRST_PLATFORM.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/LUA_FIRST_PLATFORM.md
+- path: data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+- path: data/reference/json/ccb_json_object_types.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/reference/json/ccb_json_object_types.json
+- path: src/domains/game/init.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/game/init.cpp
+- path: src/domains/dialogue/dialogue_helpers.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/dialogue/dialogue_helpers.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28eoc.variables-context%29%3A+&body=Document+ID%3A+eoc.variables-context%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+search:
+  exclude: true
 ---
 
-# EOC variables and context
+# EOC variables and context have been retired
 
-The machine inventories prove that the common variable parser recognizes these scopes:
+This URL is preserved only to prevent 404 errors on historical links. EOC (`effect_on_condition`) and its variable/context system have been completely removed from the CCB engine (0 EOC records in `data/`, unregistered from `DynamicDataLoader`, and `run_eoc_vector()` emptied), and cannot be used for current CCB content or Mod authoring.
 
-| Scope | Boundary |
-| --- | --- |
-| `u_val` | A variable name associated with alpha routing; the prefix does not prove a concrete talker type |
-| `npc_val` | A variable name associated with beta routing; also historical naming |
-| `global_val` | The global variable namespace |
-| `var_val` | An indirect variable reference |
-| `context_val` | A context value passed through the current EOC/dialogue call chain |
-
-The inventories also prove use of value helpers including `value_or_var`, `value_or_var_pair`,
-`dbl_or_var`, `duration_or_var`, `str_or_var`, `translation_or_var`, and `eoc_math`. They do not
-prove that every condition or effect accepts every scope or value type.
-
-## Context discipline
-
-- Treat `context_val` as a call protocol: writer and reader must agree on name, type, and lifetime.
-- Before nesting an EOC, check whether the call interface forwards variables; do not assume every
-  effect propagates context automatically.
-- For EVENT EOCs, inspect how event fields map into context before consuming a key.
-- Prefix mod variables stably to avoid collisions with core or other mods in global scope.
-- Validate expression, string interpolation, and structured variable-object parser paths separately.
-
-The handler-level variable contract remains `unclassified` for 272 of 275 conditions and all 306
-effects. `known_global_scopes` in generated reference is a global parser capability, not a
-per-key allowlist.
-
-## Coordinate and timer implementations shared with Lua (PR #937 merged)
-
-[CCB #937](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/pull/937)
-uses the native coordinate reflection method for EOC `mirror_coordinates` and the native
-due-time calculation for `place_override`, `revert_location`, and `copy_location`. The existing
-additional one-second due-time offset is preserved. Lua operations and EOC use the same
-underlying methods; source and native tests define their ranges and extreme-value behavior.
-This does not introduce an EOC authoring compatibility layer or establish automatic conversion
-of all older content. See [Native Lua bridge](../cpp/lua-bridge.md) for the acceptance boundary.
+Use [Lua Platform v1](../api/lua/v1/overview.md) (`require("ccb")`) for all executable behaviour and persistent state; for underlying engine configuration and legacy static JSON compatibility types, see the [JSON object-type registry](../reference/json-object-types.md).

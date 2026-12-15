@@ -37,7 +37,11 @@ def evaluate_case(case: dict, payload: dict) -> bool:
     for document in payload.get("docs", []):
         if document.get("location") != case["expected_location"]:
             continue
-        haystack = f"{document.get('title', '')} {document.get('text', '')}".casefold()
+        haystack = (
+            f"{document.get('title', '')} {document.get('text', '')}"
+            .replace("\u200b", "")
+            .casefold()
+        )
         return all(term in haystack for term in terms)
     return False
 

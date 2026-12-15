@@ -1,6 +1,8 @@
 :root {
   --md-default-bg-color: #ffffff;
   --md-default-fg-color: #1b1f1d;
+  --md-default-fg-color--light: #595959;
+  --md-code-hl-comment-color: #595959;
   --md-primary-fg-color: #087d5b;
   --md-accent-fg-color: #006b55;
   --ccb-border-color: rgb(8 125 91 / 28%);
@@ -9,6 +11,11 @@
   --ccb-warning-fg: #5e4500;
   --ccb-danger-bg: #fff0f0;
   --ccb-danger-fg: #7d1616;
+}
+
+[data-md-color-scheme='default'] {
+  --md-default-fg-color--light: #595959;
+  --md-code-hl-comment-color: #595959;
 }
 
 [data-md-color-scheme='slate'] {

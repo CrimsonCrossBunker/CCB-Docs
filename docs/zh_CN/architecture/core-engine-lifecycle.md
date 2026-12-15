@@ -1,202 +1,186 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.core-engine-lifecycle
-title: 游戏引擎生命周期与主循环深度剖析
+title: 核心引擎生命周期与回合循环
 language: zh_CN
-status: stale
+status: active
 doc_type: explanation
 audiences:
-- mod-author
-- api-user
 - experienced-contributor
 - maintainer
+- api-user
 owners:
-- CCB Lua API maintainers
+- CCB maintainers
 reviewers:
 - Documentation reviewers
-- Lua API reviewers
-review_interval_days: 60
+review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/lua/README.md
-- data/lua/manifest.schema.json
-- data/lua/types/ccb_api_v5.d.lua
-- data/lua/reference/ccb_public_api_v5.json
-- data/lua/reference/ccb_public_api_v5_coverage.json
-- tools/lua_api/README.md
+- src/main.cpp
+- src/session/headless_main.cpp
+- src/sim/world/world_runtime.h
+- src/sim/world/turn_scheduler.h
+- src/sim/world/command_dispatcher.h
+- src/sim/world/choice_session.h
+- src/scripting/lua_platform/lua_platform_loader.h
+- src/scripting/lua_platform/lua_script_hook_adapter.h
 source_symbols:
-- Lua Mod API v5
+- class WorldRuntime
+- class TurnScheduler
+- class CommandDispatcher
+- class ordered_data_session
+- mount_lua_script_hook_registry
 source_queries: []
-source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
-authority: api-contract
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+source_fingerprint: 7d1ad0a86a1b59e1187f823d72e5d3e9ed167ace49459d806c471baf85996a9d
+authority: source-and-tests
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: false
-include_in_ai_index: false
+include_in_search: true
+include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 7a3f0327a2d25c9a9fe4883996b14a96f48a74a3d5f98d67054b29a4c10c63c9
+translation_source_fingerprint: b0d643abb6aa47548287b529c7f9495da2be54e8da03b0739fd441f23210648d
 prerequisites:
 - architecture.overview
-depends_on: []
+depends_on:
+- architecture.design-principles
 redirect_from: []
-supersedes:
-- lua.v5.overview
+supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; generated contract and source paths at the verified commit.
+attribution: CCB contributors; see source paths and Git history.
 example_validation_ids: []
-api_version: '5'
+api_version: null
 deprecated: false
 deprecation_replacement: null
-risk_group: lua-api
-risk_level: high
+risk_group: architecture
+risk_level: normal
 pending_source_pr: null
-stale_reason: Contains retired Lua API examples; Lua sections need Platform v1 source verification.
+stale_reason: null
 canonical_url: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/
 alternate_urls:
   zh: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/lua/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/README.md
-- path: data/lua/manifest.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/manifest.schema.json
-- path: data/lua/types/ccb_api_v5.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/types/ccb_api_v5.d.lua
-- path: data/lua/reference/ccb_public_api_v5.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5.json
-- path: data/lua/reference/ccb_public_api_v5_coverage.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/lua/reference/ccb_public_api_v5_coverage.json
-- path: tools/lua_api/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tools/lua_api/README.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.core-engine-lifecycle%29%3A+&body=Document+ID%3A+architecture.core-engine-lifecycle%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
-search:
-  exclude: true
+- path: src/main.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/main.cpp
+- path: src/session/headless_main.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/headless_main.cpp
+- path: src/sim/world/world_runtime.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/world_runtime.h
+- path: src/sim/world/turn_scheduler.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/turn_scheduler.h
+- path: src/sim/world/command_dispatcher.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/command_dispatcher.h
+- path: src/sim/world/choice_session.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/choice_session.h
+- path: src/scripting/lua_platform/lua_platform_loader.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_loader.h
+- path: src/scripting/lua_platform/lua_script_hook_adapter.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_script_hook_adapter.h
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.core-engine-lifecycle%29%3A+&body=Document+ID%3A+architecture.core-engine-lifecycle%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-> **Lua 内容待修订：** 本页仍含已移除的 v5 接口或旧运行时示例，不可作为当前 Lua 开发依据。请使用 [Platform v1 入门](../api/lua/v1/overview.md)。
+# 核心引擎生命周期与回合循环
 
-# 游戏引擎生命周期与主循环深度剖析 (Engine Lifecycle & Main Loop)
-
-本文档深入剖析 **Cataclysm: Cleanwater Bomb (CCB)** 游戏引擎从程序启动、数据加载、世界初始化到每回合主循环（Main Turn Loop）与退出保存的完整底层生命周期与控制流。
+本文档说明 **Cataclysm: Cleanwater Bomb（CCB）** 在四层架构重构后的完整引擎生命周期：从进程引导、静态内容装载、Lua Platform v1 挂载、`WorldRuntime` 初始化，到基于 `CommandDispatcher` + `ChoiceSession` + `TurnScheduler` 的非阻塞回合推进，以及声明式存档与安全退出。
 
 ---
 
-## 1. 引擎全局生命周期全景图
+## 1. 四层生命周期全景图
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Boot as 🚀 main.cpp (引导入口)
-    participant Loader as 📦 DynamicDataLoader (数据加载器)
-    participant LuaVM as 🌙 Lua 0.1 Runtime (Lua 运行时)
-    participant Game as 🎮 game (核心游戏单例)
-    participant World as 🗺️ map / overmap (世界与地图)
-    participant UI as 🖥️ UI / Render (渲染管线)
+    participant Entry as "入口: main.cpp / headless_main.cpp"
+    participant Data as "静态数据: DynamicDataLoader / ContentDatabase"
+    participant Lua as "L2 脚本: ordered_data_session / lua_platform"
+    participant Sim as "L1 运行时: WorldRuntime / TurnScheduler"
+    participant Session as "L2 会话: live_sim_session / CommandDispatcher"
+    participant View as "L3 前端或无头输出: ui_adaptor / IViewportPresentationPort"
 
-    Note over Boot: 1. 启动与基础子系统初始化
-    Boot->>Boot: 初始化日志、SDL2/Curses、多语言与命令行参数
-    Boot->>Loader: 加载核心配置与所有 Mod 静态定义
-    Loader->>LuaVM: 扫描 Mod 目录并事务性预载 main.lua
+    Entry->>Entry: 初始化分配器(cata_allocator)、日志、本地化与命令行参数
+    Entry->>Data: 加载核心配置与 Mod 静态定义，随后调用 ContentDatabase::freeze()
+    Entry->>Lua: 执行 *.data.lua (ordered_data_session) 与各 Mod 独立 lua_State
+    Entry->>Sim: 构建 WorldRuntime(WorldRuntimeServices, seed) 与 player_control_modes
+    Lua->>Sim: mount_lua_script_hook_registry(&rt) 注入 IScriptHookRegistry
+    Sim->>Lua: 经 IScriptHookRegistry 触发 world_ready
 
-    Note over Game: 2. 世界加载与游戏初始化
-    Boot->>Game: game::init() / 创建或读取世界存档
-    Game->>World: 加载大地图 (overmap) 与 3D 局部子地图 (submaps)
-    Game->>LuaVM: 触发 "game_load" 原生生命周期事件
-
-    Note over Game,UI: 3. 核心主循环 (Main Loop)
-    loop 每回合 / 每次玩家交互 (game::process_turn)
-        UI->>Game: 捕获玩家输入 (input_manager)
-        Game->>Game: 调度玩家行动 (handle_action) 并消耗动作点数 (AP)
-        Game->>Game: 推进全局实体 Tick (Creatures, NPCs, Monsters)
-        Game->>World: 环境步进 (有限水体模拟, 天气演变, 气味/温度场)
-        Game->>LuaVM: 广播回合事件 (events.emit / Hooks 拦截)
-        Game->>UI: 触发 UI 适配器刷新 (ui_adaptor::redraw)
+    loop 每回合交互与模拟步进
+        View->>Session: 提交 WorldCommand / 响应 ChoiceSpec
+        Session->>Sim: CommandDispatcher::dispatch(runtime, log, cmd)
+        alt 需要玩家选择
+            Sim-->>Session: 返回 CommandResult::need_choice(ChoiceSpec)
+            View-->>Session: 收集 ChoiceAnswer 并重入派发
+        else 规则可提交
+            Sim->>Sim: TurnScheduler::execute_turn(wr, hooks) 五阶段推进
+            Sim->>Lua: 经 IScriptHookRegistry 分派同步钩子与计划任务
+            Sim-->>View: 发布 WorldMutationLog / 更新视图快照
+        end
     end
 
-    Note over Game: 4. 安全退出与持久化
-    Game->>World: 序列化地图与实体数据 (原子写入 savegame)
-    Game->>LuaVM: 触发 "game_save" 与虚拟机清理
-    Game->>Boot: 释放 SDL2 / 音频 / 线程池资源
+    Entry->>Sim: component_codec / savegame 原子持久化世界与 Lua 状态
+    Entry->>Lua: unmount_lua_script_hook_registry(&rt) 并 lua_platform::shutdown()
 ```
 
 ---
 
-## 2. 阶段一：引导启动与多阶段数据装载 (Bootstrap & Loading Pipeline)
+## 2. 阶段一：进程引导与双模式入口
 
-程序的入口位于 `src/main.cpp`，按严格的先后顺序初始化底层子系统：
+CCB 区分图形桌面入口与纯模拟无头入口：
 
-### 1. 基础运行时初始化
-* **日志与崩溃追踪**：初始化 `debug.cpp` 与 Crash Handler 信号监听。
-* **图形与音频后端**：SDL2 窗口创建、OpenGL/Direct3D 渲染上下文绑定或 Curses 字符终端初始化。
-* **本地化支持**：加载 `gettext` 翻译与本地字体渲染表。
-
-### 2. 多阶段内容加载 (`DynamicDataLoader`)
-* **Core 数据层**：加载基础地形、家具、物品原型、技能与天气配置。
-* **Mod 依赖拓扑排序**：解析所有已启用 Mod 的依赖关系图，确保前置依赖优先加载。
-* **Lua 0.1 运行时装载**：
-  * 初始化 `sol::state` 主虚拟机。
-  * 注册核心命名空间（`game.*`, `map.*`, `player.*`, `ui.*`, `events.*`）。
-  * 扫描各 Mod 根目录下的 `main.lua`，以 **Staged 事务隔离模式** 执行预载；若发生语法或逻辑异常，自动执行原子回滚并输出错误诊断。
+- **图形桌面入口（`src/main.cpp` → `cataclysm-tiles`）**：初始化 `cata::init_allocator()`、诊断日志、多语言目录、`SDL3` 图形/音频后端（L3 `src/legacy_frontends/`）、主菜单与 `live_sim_session`。
+- **纯无头入口（`src/session/headless_main.cpp` → `ccb_headless`）**：仅链接 L0/L1（`ccb_sim`）与 L2（`src/scripting/`、`src/session/`），完全不链接 SDL3、ImGui 或 curses；通过 `--seed`、`--turns`、`--datadir`、`--user-dir`、`--verify-only` 调用 `ccb::sim::execute_headless_simulation(...)` 进行确定性模拟或 Mod 校验。
 
 ---
 
-## 3. 阶段二：核心回合主循环 (`game::process_turn`)
+## 3. 阶段二：只读 `ContentDatabase` 与两阶段 Lua 装载
 
-CCB 是一个**基于动作点数（Action Points, AP）的半离散回合制游戏**。游戏的主循环在 `game::process_turn()` 中驱动：
+静态内容与可执行 Mod 内容按严格顺序进入只读原型层与隔离运行时：
 
-```cpp
-// 核心主循环逻辑伪代码解析 (src/game.cpp)
-void game::do_turn() {
-    while( is_game_running() ) {
-        // 1. 处理玩家输入与交互
-        if( avatar.get_moves() <= 0 ) {
-            handle_user_input(); // 阻塞等待玩家按键或触屏操作
-        }
-        
-        // 2. 推进玩家动作点数与活动状态
-        avatar.process_turn();
-        
-        // 3. 推进世界中所有活跃实体 (Monsters, NPCs)
-        for( monster &critter : active_monsters ) {
-            critter.process_turn();
-            if( critter.get_moves() > 0 ) {
-                critter.move(); // 执行 AI 寻路与攻击
-            }
-        }
-        
-        // 4. 环境物理场演进
-        map.process_fields();        // 毒雾、火焰、烟雾扩散
-        weather.process();           // 风速、降水、雷暴计算
-        finite_water.simulate_step();// 有限水体流体动力学演进
-        
-        // 5. 广播 Lua 原生事件
-        catalua_events::emit_turn_end( calendar::turn );
-        
-        // 6. 渲染管线刷新
-        ui_adaptor::redraw_all();
-    }
-}
-```
+1. **Mod 拓扑解析（`src/domains/systems/mod_manager.cpp`）**：发现核心包 `ccb`（兼容 `dda` 别名）与启用 Mod 的依赖拓扑顺序；在读取可执行 `mod.lua` 前告知受信任代码执行策略。
+2. **有序数据阶段（`ordered_data_session`）**：`src/scripting/lua_platform/lua_platform_loader.cpp` 先通过 `load_core_content()` 与 `ordered_data_session` 在共享有序 Lua VM 中运行 `*.data.lua`，调用 `ccb.content.*` 与底层 JSON 配置共同构建静态注册表。全部静态定义校验与 `finalize` 完成后，通过 `ContentDatabase::freeze(generation)` 冻结为跨世界只读视图。
+3. **每 Mod 隔离运行时**：为每个启用 Mod 创建独立的 Lua 5.4 `lua_State`（`prepare_mods`），安装 package-local `require("ccb")` 表，并以可回滚候选态准备 `main.lua`；提交后通过 `mount_lua_script_hook_registry(&rt)` 把 L2 的 `LuaScriptHookAdapter` 与 `LuaDomainScriptPortAdapter` 绑定到 L1 `WorldRuntime`。
+   - 当以无脚本模式或独立测试运行 `ccb_sim` 时，L1 默认使用 `NullScriptHookRegistry`，完全不依赖 Lua 符号。
 
 ---
 
-## 4. 阶段三：环境物理模拟与有限水体
+## 4. 阶段三：`WorldRuntime`、非阻塞命令与五阶段回合循环
 
-在每回合的物理推进阶段，CCB 具备区别于传统分支的高精度物理模拟：
-* **有限水体（Finite Water System）**：水体不再是无限刷新的静态标记，而是具备体积守恒的流体网格。地势高低差和重力会驱动水流向低洼处扩散，并在抽水、蒸发或堵塞时动态增减。
-* **视线算法（Shadowcasting）**：通过三维八分体射线追踪算法实时计算光照衰减与视野阻挡，精确处理跨 $z$ 轴高低差视线。
+### 4.1 实例化世界状态
+
+每个活跃世界对应一个 `ccb::sim::WorldRuntime`（`src/sim/world/world_runtime.h`），独立持有：
+- `TurnClock`、`SeededRandomSource`、`CalendarState` 与 `DistractionSettings`（不再依赖进程全局静态变量）；
+- `SimulationRegionRegistry` 与活跃 `map` / `overmapbuffer`；
+- `CommandDispatcher`、`ChoiceSession`、`WorldMutationLog` 与 `TurnScheduler`；
+- 绑定到 `Character` 与 `PlayerSessionState` 的控制权状态（`player_control_registry` 与 `player_control_modes`）。
+
+### 4.2 非阻塞命令与 `ChoiceSpec` 交互
+
+在旧设计中，模拟函数遇到询问时直接调用阻塞弹窗；在重构后的架构中：
+
+1. 调用方（本地输入、回放系统、联机服务或 Zeus/MCP 工具）构造 `ccb::protocol::WorldCommand` 并交给 `CommandDispatcher::dispatch(runtime, log, cmd)`。
+2. L1 领域处理器通过 `ChoiceSession::query_active(rt, spec)` 或 `consume_active(rt, spec)` 查询交互答案；若尚未提供对应 `ChoiceAnswer`，处理器不修改任何状态并提前返回，`CommandDispatcher` 返回 `CommandResult::need_choice(spec)`。
+3. L2/L3 适配器将 `ChoiceSpec` 渲染为前端提示或从重放队列读取答案，随后携带 `ChoiceAnswer` 重入执行直至 `CommandStatus::applied`。
+
+### 4.3 `TurnScheduler` 五阶段步进
+
+单次回合执行由 `ccb::sim::TurnScheduler::execute_turn(wr, hooks)`（`src/sim/world/turn_scheduler.h`）按严格位掩码顺序推进 5 个阶段：
+
+1. `TurnPhase::advance_clock`：推进 `TurnClock` 与季节/昼夜状态；
+2. `TurnPhase::pre_turn_systems`：处理预回合状态失效、活动中断检查与环境准备；
+3. `TurnPhase::actor_turns`：按动作点数（AP）推进同构 `Character`、`npc`、`monster` 与 `player_activity` / `activity_actor`；
+4. `TurnPhase::world_systems`：步进物理场（`field`）、有限水体（`finite_water`）、天气（`weather`）、物品唤醒与车辆物理；
+5. `TurnPhase::post_turn_commit`：提交 `WorldMutationLog` 事件流、分发 `IScriptHookRegistry` 回合事件与到期 `ccb.tasks`、并通知 `IViewportPresentationPort` / `ui_adaptor` 刷新视图。
 
 ---
 
-## 5. 阶段四：安全存档与资源析构
+## 5. 阶段四：声明式持久化与安全关机
 
-当玩家选择保存或退出时：
-1. **原子写入（Atomic File Write）**：存档首先写入临时文件 `.tmp`，在完全校验 CRC 校验码无误后重命名覆盖，防止断电导致存档损坏。
-2. **Lua 状态序列化**：Mod 通过 `state.character` 或 `state.world` 存储的自定义表数据会被一并打包压缩存入存档流。
-3. **安全关机**：释放所有 Sol2 句柄池、清理 Submap 内存缓存并安全退出主进程。
+1. **原子存档**：`src/domains/savegame/` 通过版本化 `component_schema<T>`（`character_component_codec`）与 `savegame` 原子写入世界、地图块、`Character`、`PlayerSessionState` 与活跃实体，拒绝写死未版本化的临时缓存。
+2. **Lua 持久状态与任务**：`ccb.state` 与 `ccb.tasks` 随对应作用域安全写入，保留 `last_task_id` 计数防重复。
+3. **卸载与析构**：依次解除 `live_sim_session` 绑定、调用 `unmount_lua_script_hook_registry(&rt)` 与 `cata::lua_platform::shutdown()`，最后释放 `WorldRuntime` 与前端后端资源。

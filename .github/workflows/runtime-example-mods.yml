@@ -27,8 +27,12 @@ jobs:
     env:
       CCB_SOURCE_DIR: .source/ccb
       CCB_BUILD_DIR: .build/ccb-headless
-      CCB_RUNTIME_BINARY: .build/ccb-headless/src/cataclysm
+      CCB_RUNTIME_BINARY: .build/ccb-headless/src/ccb_headless
       CCB_RUNTIME_USER_DIR: .build/runtime-user
+      CCACHE_DIR: ${{ github.workspace }}/.build/ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_MAXSIZE: 2G
+      CCACHE_SLOPPINESS: pch_defines,time_macros
     steps:
       - name: Check out CCB-Docs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -85,13 +89,29 @@ jobs:
       - name: Validate the pinned CCB build and runtime contracts
         run: python3 "$CCB_SOURCE_DIR/tools/lua_api/check_cmake_contract.py"
 
+      - name: Install fast headless build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build ccache
+
+      - name: Restore compiler cache
+        id: compiler-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ccb-headless-runtime-examples-v1-${{ steps.runtime-source.outputs.commit }}
+          restore-keys: |
+            ccb-headless-runtime-examples-v1-
+
       - name: Build the release headless executable with Lua enabled
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p .build/logs
-          cmake -S "$CCB_SOURCE_DIR" -B "$CCB_BUILD_DIR" \
+          ccache --zero-stats
+          cmake -S "$CCB_SOURCE_DIR" -B "$CCB_BUILD_DIR" -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
+            '-DCMAKE_CXX_FLAGS_RELEASE=-O0 -DNDEBUG' \
             -DHEADLESS=ON \
             -DCURSES=OFF \
             -DTILES=OFF \
@@ -100,13 +120,23 @@ jobs:
             -DTESTS=OFF \
             -DCATA_ENABLE_LUA_PLATFORM=ON \
             -DUSE_PREFIX_DATA_DIR=OFF \
-            -DCATA_CCACHE=OFF \
+            -DCATA_PCH=ON \
+            -DCATA_DEBUG_SYMBOLS=OFF \
+            -DCATA_CCACHE=ON \
             2>&1 | tee .build/logs/ccb-configure.log
           cmake --build "$CCB_BUILD_DIR" \
-            --target cataclysm \
-            --parallel 2 \
+            --target ccb_headless \
+            --parallel 3 \
             2>&1 | tee .build/logs/ccb-build.log
+          ccache --show-stats
           test -x "$CCB_RUNTIME_BINARY"
+
+      - name: Save compiler cache
+        if: ${{ always() && !cancelled() && steps.compiler-cache.outcome == 'success' && steps.compiler-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ steps.compiler-cache.outputs.cache-primary-key }}
 
       - name: Install both maintained examples as user Mods
         shell: bash

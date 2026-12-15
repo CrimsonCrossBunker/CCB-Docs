@@ -14,26 +14,28 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/crafting.h
-- src/crafting.cpp
-- src/craft_command.h
+- src/domains/crafting/crafting.h
+- src/domains/crafting/crafting.cpp
+- src/domains/crafting/craft_command.h
+- src/domains/crafting/craft_reservation.h
+- src/activities/p1_craft.cpp
 - tests/crafting_test.cpp
 source_symbols:
 - class craft_command
 source_queries: []
-source_fingerprint: 6a0103d0d82160158e816f25c0ecaa11fa3c7c84fdac85f214eca5538595d42f
+source_fingerprint: 5426d49e76ae61a66d4fe358e6fd3b7a162f30d0944ed3799743bf352a75a3cd
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6c119fe070dc1bedf79c5cf26341ce81984e28e46e4732baf7f04c8e26ba9c24
+translation_source_fingerprint: ed2eeb5ef232810914546ef28b0d857eea4fc00c913eec21c96e2947f378c96d
 prerequisites:
 - cpp.character
 - cpp.inventory
@@ -58,82 +60,77 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/crafting/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/crafting/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/crafting.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/crafting.h
-- path: src/crafting.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/crafting.cpp
-- path: src/craft_command.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/craft_command.h
+- path: src/domains/crafting/crafting.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/crafting/crafting.h
+- path: src/domains/crafting/crafting.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/crafting/crafting.cpp
+- path: src/domains/crafting/craft_command.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/crafting/craft_command.h
+- path: src/domains/crafting/craft_reservation.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/crafting/craft_reservation.h
+- path: src/activities/p1_craft.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/activities/p1_craft.cpp
 - path: tests/crafting_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/crafting_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.crafting%29%3A+&body=Document+ID%3A+cpp.crafting%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/crafting_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.crafting%29%3A+&body=Document+ID%3A+cpp.crafting%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Crafting
+# Crafting subsystem
 
-## Responsibility
+## Responsibilities
 
-Crafting resolves recipe knowledge, component/tool requirements, accessible inventories,
-batch/time calculations, selections, work progress, and creation or disassembly of item
-results. `craft_command` records a chosen execution plan.
+Crafting (`src/domains/crafting/`) resolves recipe knowledge, component/tool requirements, accessible inventory assembly, batching/duration math, tool/material reservations (`craft_reservation`), crafting/uncrafting progression, and `craft_command` execution plans. GUI rendering is quarantined in L3 `src/legacy_frontends/crafting_gui.cpp`.
 
 ## Entry points
 
-Start with `src/crafting.h`, `src/crafting.cpp`, and `src/craft_command.h`. Character-specific
-access is in `character_crafting.cpp`, presentation in `crafting_gui.cpp`, and static recipe
-contracts in recipe and requirement loaders.
+- Core & commands: `src/domains/crafting/crafting.h`, `src/domains/crafting/crafting.cpp`, `src/domains/crafting/craft_command.h`, `src/domains/crafting/craft_command.cpp`
+- Reservations & temp inventory: `src/domains/crafting/craft_reservation.h`, `src/domains/crafting/craft_reservation_search.cpp`, `src/domains/crafting/temp_crafting_inventory.cpp`, `src/domains/crafting/craft_inventory.cpp`
+- Character & activity stepping: `src/domains/character/char_crafting_ops.h`, `src/activities/p1_craft.cpp`
+- L3 UI: `src/legacy_frontends/crafting_gui.cpp`
 
 ## Data ownership
 
-Registries own recipes and requirements. Characters and nearby containers own source items;
-temporary crafting inventories are views. An in-progress craft item owns selected components
-and progress needed to resume work.
+`recipe_dictionary` (`ContentDatabase::recipes`) owns immutable recipes and requirement tables. `Character` and nearby containers own source items while `temp_crafting_inventory` provides a transient query view; in-progress craft items and `p1_craft` own selected components and explicit `old_step`/`old_step_progress` rollback state.
 
 ## Dependencies
 
-Crafting depends on recipes, requirement data, item locations and pockets, skills,
-proficiencies, qualities, map/vehicle inventories, activities, calories and time.
+Depends on recipes, requirement alternatives, `item_location`/`item_pocket`, skills, proficiencies, tool qualities, `clzones`, `player_activity`, `WorldRuntime&`, and `ChoiceSession`, with zero blocking popups inside L1 crafting logic.
 
 ## Lifecycle
 
-Recipes load and finalize; a character builds an accessible inventory, checks knowledge and
-requirements, chooses components, starts an activity, advances work, then completes, aborts,
-or resumes the craft.
+Recipes load and finalize; `Character` builds a temporary crafting inventory, checks requirements and reservations, resolves component choices via `craft_command` / `ChoiceSpec`, starts a `player_activity`, and advances via `p1_craft` with safe pause/resume and rollback on failure.
 
 ## Invariants
 
-Selections satisfy the exact requirement alternative; consumed items still belong to valid
-locations; batch math and progress use consistent units; completion cannot consume twice; and
-resume data matches the recipe and components.
+- Independent tools stored inside worn pockets reserve individually without hiding sibling tools.
+- Consumed items maintain valid `item_location`; batching and progress never double-consume components.
+- Failure paths roll back `old_step` and `old_step_progress` cleanly; temporary inventory views never serialize.
 
 ## Extension points
 
-Add recipes and requirements in JSON. Native extensions should add a reusable requirement or
-activity rule rather than a recipe-ID special case, and must cover UI and non-UI callers.
+Author recipes and crafting speed/result hooks via **Lua Platform v1** (`ccb.content.Recipe`, runtime hooks) or passive static definitions; place native extensions in focused `src/domains/crafting/` modules using `ChoiceSpec` for prompts.
 
 ## Serialization
 
-`craft_command` selections and in-progress craft data have serialization in the native save
-layer. Persist IDs and selected components, not temporary inventory caches or UI filters.
+`craft_command` selections and in-progress craft items persist in savegames; `temp_crafting_inventory` and GUI filters rebuild dynamically.
 
-## Tests
+## Validation
 
-Use crafting, requirements, temporary-inventory, uncraft, GUI, attention, proficiency, and
-activity tests. Cover competing alternatives and interrupted/resumed work.
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "inventory_transaction"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[crafting]" --rng-seed 20261207
+
+# validation: json-load
+python3 tools/json_api/generate_contracts.py --check
+```
 
 ## Performance
 
-Recipe filtering repeatedly queries large inventories. Reuse scoped requirement caches and
-avoid rebuilding map-wide crafting inventories for each displayed recipe.
+Recipe filtering queries large inventories repeatedly; reuse scoped requirement snapshots and reservation indices rather than rescanning per part.
 
-## CCB divergence
+## CCB differences
 
-CCB recipes and crafting behaviors may differ from upstream even when recipe IDs match. Ports
-must load CCB data and validate requirement, duration, and resume semantics.
-
-## Technical debt
-
-Requirement solving, UI selection, and activity execution cross several layers. Keep their
-contracts explicit and do not let UI state become execution authority.
+CCB modularized crafting across `src/domains/crafting/` and `src/activities/p1_craft.cpp`, adding independent pocket-tool reservation, explicit craft rollback, Lua Platform v1 hooks, and non-blocking `ChoiceSpec` prompt routing.

@@ -15,26 +15,26 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/mutation.h
-- src/mutation.cpp
-- src/mutation_data.cpp
+- src/domains/character/mutation.h
+- src/domains/character/mutation.cpp
+- src/domains/character/mutation_data.cpp
 - tests/mutation_test.cpp
 source_symbols:
 - struct mutation_branch
 source_queries: []
-source_fingerprint: eb2d2057e6b418e5c330673786e0225fd459e9ddbb88eed4f36fcbda0999a62f
+source_fingerprint: 0a8f1a89ee8cc79137eeb17c8f5c875afdae3eba7cfe63c4f26314bfaed08316
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2aadbb74e5fdcf96f4c4b7ce41f07df7bd791454e4507658cdf854cd5b387e8e
+translation_source_fingerprint: 969f6519745287053ff5f0060366f708c24fc585aa6265d4cf4ae33bc285c360
 prerequisites:
 - cpp.character
 depends_on: []
@@ -58,82 +58,70 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/mutations/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mutations/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/mutation.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/mutation.h
-- path: src/mutation.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/mutation.cpp
-- path: src/mutation_data.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/mutation_data.cpp
+- path: src/domains/character/mutation.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/mutation.h
+- path: src/domains/character/mutation.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/mutation.cpp
+- path: src/domains/character/mutation_data.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/mutation_data.cpp
 - path: tests/mutation_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/mutation_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.mutations%29%3A+&body=Document+ID%3A+cpp.mutations%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/mutation_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.mutations%29%3A+&body=Document+ID%3A+cpp.mutations%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Mutations
+# Mutations subsystem
 
-## Responsibility
+## Responsibilities
 
-The mutation subsystem defines mutation types and branches, prerequisites and conflicts,
-categories, variants, enchantments, attacks, body changes, activation, acquisition, removal,
-and how traits modify a character.
+The mutation subsystem (`src/domains/character/mutation*`) models `mutation_branch` prototypes, prerequisite/cancel/conflict graphs, mutation categories, variants, enchantments, extra attacks, limb changes, active toggling, and trait effects on isomorphic `Character`.
 
 ## Entry points
 
-Read `src/mutation.h`, `src/mutation.cpp`, and `src/mutation_data.cpp`. JSON loads into
-`mutation_branch` and related registries; character application and UI live in focused mutation
-and character files.
+- Core declarations & data loading: `src/domains/character/mutation.h`, `src/domains/character/mutation.cpp`, `src/domains/character/mutation_data.cpp`, `src/domains/character/mutation_type.cpp`
+- Modular splits: `src/domains/character/mutation_split_activation.cpp`, `mutation_split_mutate.cpp`, `mutation_split_removal.cpp`, `mutation_split_towards.cpp`, `src/domains/character/char_mutations_limbs.cpp`, `char_mutations_ops.h`
 
 ## Data ownership
 
-Registries own immutable mutation definitions. A `Character` owns acquired trait state,
-variants, activation and charges; caches derived from traits belong to the character and must
-be invalidated through normal mutation APIs.
+Static registries own immutable `mutation_branch` and category definitions. `Character` instances own acquired traits, variants, activation flags, and power costs, along with derived limb and modifier caches invalidated through mutation APIs.
 
 ## Dependencies
 
-Mutations depend on JSON IDs, body parts, enchantments, effects, vitamins, items, martial arts,
-spells, character stats, events, and save migration.
+Depends on static IDs, body parts, enchantments, `effect`, vitamins, items, martial arts, spells, `WorldRuntime&`, `ChoiceSession`, and savegame migrations. **EOC (`effect_on_condition`) has been removed** and plays no part in mutation triggers.
 
 ## Lifecycle
 
-Definitions load, check, and finalize; mutation selection resolves prerequisites/conflicts and
-category rules; character state applies or removes the trait; active mutations process costs;
-the result persists with the character.
+Definitions load, validate graph edges, and finalize; characters gain, evolve (`mutate_towards`), activate, or lose traits via native logic or `ccb.services.mutations`; state persists with `Character`.
 
 ## Invariants
 
-Referenced IDs resolve; prerequisite/conflict graphs remain valid; trait state and derived
-body/stat caches agree; activation costs cannot underflow; and variant identity survives save
-round trips.
+- All prerequisite, cancel, and conflict edges resolve cleanly.
+- Trait changes invalidate limb, encumbrance, armor, and enchantment caches; activation costs cannot underflow.
+- Variant identities survive save/load roundtrips, and interactive decisions use `ChoiceSpec`.
 
 ## Extension points
 
-Prefer mutation JSON, EOC, enchantment, and existing mutation effects. Native code is warranted
-only for a reusable behavior not expressible by data, with graph validation and character tests.
+Author new mutations and active behaviors via **Lua Platform v1** (`ccb.content.Mutation`, `ccb.services.mutations`); place reusable engine mechanics in focused `src/domains/character/mutation_split_*.cpp` files.
 
 ## Serialization
 
-Definitions deserialize from data; acquired traits and their state serialize in the character
-save. New durable state needs defaults and migration for old trait representations.
+Acquired traits, variants, and activation state serialize with `Character` in `src/domains/savegame/`; new persistent fields require legacy defaults and `trait_migration`.
 
-## Tests
+## Validation
 
-Use mutation tests plus character modifier, body, enchantment, vitamin, effect, and save-related
-tests. Cover acquire/remove symmetry and every prerequisite/conflict edge changed.
+```sh
+# validation: cpp-tests
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[mutation],[lua][platform]" --rng-seed 20261207
+
+# validation: json-load
+python3 tools/json_api/generate_contracts.py --check
+```
 
 ## Performance
 
-Trait-derived calculations occur in character update and UI paths. Invalidate narrow caches
-when the mutation set changes instead of rescanning every definition each turn.
+Trait modifier aggregation sits on attribute refresh hot paths; invalidate narrow caches only when the trait set actually changes.
 
-## CCB divergence
+## CCB differences
 
-CCB mutation data and legacy mod IDs are compatibility boundaries. Upstream mutations require
-dependency-graph, body-part, and save review against the CCB data set.
-
-## Technical debt
-
-Mutation effects span data, character caches, UI, and hard-coded hooks. New work should migrate
-reusable behavior toward declarative contracts without silently changing existing traits.
+CCB decomposed mutations under `src/domains/character/mutation*.cpp`, eliminated EOC dependencies, and routes scripted mutation lifecycle behavior through `Lua Platform v1`.

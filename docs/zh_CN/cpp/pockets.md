@@ -14,26 +14,26 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/item_pocket.h
-- src/item_pocket.cpp
-- src/savegame_json.cpp
+- src/domains/items/item_pocket.h
+- src/domains/items/item_pocket.cpp
+- src/domains/savegame/savegame_json.cpp
 - tests/item_pocket_test.cpp
 source_symbols:
 - class item_pocket
 source_queries: []
-source_fingerprint: 98aacfc7461dbd18a5fe0cd9f77e9c1af844e04a471e409a529f998891e695b1
+source_fingerprint: 2b5e9922b3abe75206541db5f4b05dad591419d90568f88a48eff355afa15144
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 15058334dbe3ae0dbae6295a3e42f60413af03077ce74702b078e9eb348cd07f
+translation_source_fingerprint: cdda0f4310565abaddb678a2be29d53cb01652fa482bad19fa519f3f384ebcdd
 prerequisites:
 - cpp.items
 depends_on:
@@ -57,78 +57,70 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/pockets/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/pockets/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/item_pocket.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/item_pocket.h
-- path: src/item_pocket.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/item_pocket.cpp
-- path: src/savegame_json.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/savegame_json.cpp
+- path: src/domains/items/item_pocket.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/items/item_pocket.h
+- path: src/domains/items/item_pocket.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/items/item_pocket.cpp
+- path: src/domains/savegame/savegame_json.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/savegame/savegame_json.cpp
 - path: tests/item_pocket_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/item_pocket_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.pockets%29%3A+&body=Document+ID%3A+cpp.pockets%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/item_pocket_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.pockets%29%3A+&body=Document+ID%3A+cpp.pockets%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Item pocket
+# Item pocket 子系统
 
 ## 职责
 
-`item_pocket` 对一个隔层实施存储约束：类型、体积、重量、长度、液体/气体密封、弹药
-兼容、flag、优先级、白名单和嵌套内容。
+`item_pocket`（`src/domains/items/item_pocket.h`）对容器的单个隔层实施物理与逻辑约束：类型（普通容器、弹匣、枪套、电子存储等）、容积、重量、长度、水密/气密、弹药与旗标限制、白名单/黑名单与递归嵌套物品持有。
 
 ## 入口点
 
-从 `src/item_pocket.h`、`src/item_pocket.cpp` 开始；父级编排在
-`item_contents.cpp`，存档在 `savegame_json.cpp`，插入行为由
-`tests/item_pocket_test.cpp` 覆盖。
+- 口袋定义与实现：`src/domains/items/item_pocket.h`、`src/domains/items/item_pocket.cpp`、`src/domains/items/item_contents.h`、`src/domains/items/item_contents.cpp`
+- 持久化：`src/domains/savegame/savegame_item_io.cpp`、`src/domains/savegame/savegame_json.cpp`
+- 回归测试：`tests/item_pocket_test.cpp`
 
 ## 数据所有权
 
-pocket 拥有放入其中的 item，以及 favorite settings 和运行时状态。静态容量/配置来自
-父物品类型上的 pocket data。
+外层 `item` 通过 `item_contents` 拥有 `item_pocket` 集合；每个 `item_pocket` 拥有其直接装入的子物品并向上传播体积/重量缓存失效。
 
 ## 依赖
 
-它依赖 item 尺寸与相态、单位、ammo type、item location、父 contents、执行移动的
-Character 和 JSON pocket 定义。
+依赖 `item`、公制单位（克/毫克/毫升/毫米）、`pocket_type`、`flag`、弹药/工具定义与序列化器，不依赖前端 UI。
 
 ## 生命周期
 
-pocket 从 item type 数据构建，接收和移除 item，密封/解封，更新 favorite settings，
-并随父 item 保存。父物品转换时可能迁移或洒出内容。
+口袋规格随静态 `itype` 原型加载，随具体物品实例构造；装入/取出物品时检验约束并更新父级缓存；读档时按类型与设置重建隔离状态。
 
 ## 不变量
 
-插入必须返回有意义的 `contain_code`；每次变更后容量和相态约束仍成立；item 只有一个
-所有者；递归容纳不能成环；sealed 状态与 pocket 能力一致。
+- 所有嵌套物品之和不得突破非例外口袋的体积、重量与长度上限；密封/水密约束对流体生效。
+- 禁止出现循环包含（物品直接或间接装入自身）；跨层移动必须先移除旧所有者。
+- 穿戴容器内的独立子物品在工具预留与转移检查中保持独立身份边界。
 
 ## 扩展点
 
-新约束应加入集中 containment 检查，并提供可诊断原因。偏好行为放在
-`favorite_settings`，不要在 inventory UI 特判。
+- 新容器口袋优先通过 **Lua Platform v1**（`ItemDefinition:container_pocket` / `magazine_pocket` / `file_storage_pocket`）或静态原型配置。
+- 原生扩展集中在 `src/domains/items/item_pocket.cpp` 与 `item_contents.cpp`，严禁在约束判定中插入阻塞 UI 提示。
 
 ## 序列化
 
-`item_pocket`、favorite settings 和 pocket data 在 `savegame_json.cpp` 读取。缺失
-字段需有稳定默认值，迁移必须保留内容或明确拒绝。
+口袋内容与玩家/默认设置（如自动拾取过滤与密封状态）随宿主物品在 `src/domains/savegame/` 中持久化；派生的总体积与总重量缓存不存档。
 
-## 测试
+## 验证
 
-覆盖每个新成功/失败 code、嵌套 pocket、液体、重量/体积限制、白名单优先级、密封和
-序列化往返。
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "sim_items|inventory_transaction"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[pocket]" --rng-seed 20261207
+```
 
 ## 性能
 
-自动拾取与物品整理会评估很多 pocket。可行性检查应尽量不分配，并避免反复遍历嵌套
-内容。
+多层嵌套容器的体积、重量与检索开销呈树形放大；修改内容物时须通过局部脏标记向父级传递，避免全树重算。
 
 ## CCB 差异
 
-pocket 规则是存档和 Mod 可见契约。上游 pocket 变化要作为迁移审查，并以 CCB JSON
-定义和测试为准，不能假设约束相同。
-
-## 技术债务
-
-容纳、偏好政策与序列化集中在宽类型中。新代码应把纯可行性判断同变更和 UI 决策
-分开。
+CCB 针对独立穿戴工具预留、流体水密限制与 Lua Platform v1 口袋构建器强化了边界测试，移植上游变更前需对照 `tests/item_pocket_test.cpp`。

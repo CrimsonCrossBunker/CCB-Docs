@@ -8,7 +8,6 @@ doc_type: how-to
 audiences:
 - new-contributor
 - experienced-contributor
-- maintainer
 - mod-author
 owners:
 - CCB maintainers
@@ -17,44 +16,45 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
-- data/reference/json/ccb_json_object_types.json
-- tools/json_api/contract-inventory.schema.json
 - tools/json_api/generate_contracts.py
 - tools/json_api/test_generate_contracts.py
-- src/init.cpp
-- src/generic_factory.h
-- tests/json_load_test.cpp
-- doc/JSON/JSON_INHERITANCE.md
-- doc/JSON/JSON_STYLE.md
-- src/sling.cpp
-- src/ballistics.cpp
-- src/ranged.cpp
-- tests/staff_sling_test.cpp
-- tests/shotgun_tubes_test.cpp
 - tools/agent/generate_lua_first_replacement_ledger.py
 - tools/agent/check_lua_first_replacement_ledger.py
-source_symbols: []
-source_queries: []
-source_fingerprint: 784d00ad7b17d742d93df409e3157ea2e6caaa89b5961d07996f99b4163cbd24
+- Makefile
+- src/domains/combat/sling.cpp
+- src/domains/combat/ballistics.cpp
+- src/domains/combat/ranged_gun_fire.cpp
+- src/domains/combat/ranged_throwing.cpp
+- tests/staff_sling_test.cpp
+- tests/shotgun_tubes_test.cpp
+- data/json/items/gun/shot.data.lua
+source_symbols:
+- json_object_types
+- ksg_aux_shotgun
+- SLING_LAUNCHER
+source_queries:
+- json-check
+- STOP_ON_CONTACT
+- test_effect_on_condition_object_type_retired
+source_fingerprint: 128e8b5384ca11d0142580b371606512393010bf9b107dedd601fc32a7d9e291
 authority: api-contract
-verified_commit: 34200a2ffcdaaf925cf2381bf900d2c753cd1a6c
-verified_at: '2026-11-14'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 54889c9b658a71a6f61db044ee1618de4612b6ecf0740401c1fac047c129eafc
+translation_source_fingerprint: a52d17d9b931e00cff2e9a154940c93e20453a657cc7e56a78b363df7d7229b8
 prerequisites:
 - json.overview
 depends_on:
 - reference.json-object-types
-- eoc.overview
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; source contracts and Git history remain authoritative.
+attribution: CCB contributors; see source paths and Git history.
 example_validation_ids:
 - json-contract
 - json-load
@@ -71,57 +71,48 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/json/validation/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/json/validation/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: data/reference/json/ccb_json_object_types.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/data/reference/json/ccb_json_object_types.json
-- path: tools/json_api/contract-inventory.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/tools/json_api/contract-inventory.schema.json
 - path: tools/json_api/generate_contracts.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/tools/json_api/generate_contracts.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/json_api/generate_contracts.py
 - path: tools/json_api/test_generate_contracts.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/tools/json_api/test_generate_contracts.py
-- path: src/init.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/src/init.cpp
-- path: src/generic_factory.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/src/generic_factory.h
-- path: tests/json_load_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/tests/json_load_test.cpp
-- path: doc/JSON/JSON_INHERITANCE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/doc/JSON/JSON_INHERITANCE.md
-- path: doc/JSON/JSON_STYLE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/doc/JSON/JSON_STYLE.md
-- path: src/sling.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/src/sling.cpp
-- path: src/ballistics.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/src/ballistics.cpp
-- path: src/ranged.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/src/ranged.cpp
-- path: tests/staff_sling_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/tests/staff_sling_test.cpp
-- path: tests/shotgun_tubes_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/tests/shotgun_tubes_test.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/json_api/test_generate_contracts.py
 - path: tools/agent/generate_lua_first_replacement_ledger.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/tools/agent/generate_lua_first_replacement_ledger.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/generate_lua_first_replacement_ledger.py
 - path: tools/agent/check_lua_first_replacement_ledger.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/34200a2ffcdaaf925cf2381bf900d2c753cd1a6c/tools/agent/check_lua_first_replacement_ledger.py
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28json.validation%29%3A+&body=Document+ID%3A+json.validation%0ALanguage%3A+en%0AVerified+commit%3A+34200a2ffcdaaf925cf2381bf900d2c753cd1a6c%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_lua_first_replacement_ledger.py
+- path: Makefile
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/Makefile
+- path: src/domains/combat/sling.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/sling.cpp
+- path: src/domains/combat/ballistics.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/ballistics.cpp
+- path: src/domains/combat/ranged_gun_fire.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/ranged_gun_fire.cpp
+- path: src/domains/combat/ranged_throwing.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/ranged_throwing.cpp
+- path: tests/staff_sling_test.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/staff_sling_test.cpp
+- path: tests/shotgun_tubes_test.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/shotgun_tubes_test.cpp
+- path: data/json/items/gun/shot.data.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/json/items/gun/shot.data.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28json.validation%29%3A+&body=Document+ID%3A+json.validation%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # JSON validation and evidence levels
 
-Different checks prove different facts. Do not report “parses” as “fully loads,” and do not use
-lexical occurrence counts as evidence that a field is required.
+For new mods, items, monsters, and gameplay behavior, author and validate in [Lua Platform v1](../api/lua/v1/overview.md) using `--check-mods` / `ccb_headless` rather than legacy JSON or removed EOC definitions. This page covers validation order and evidence levels for remaining engine configuration JSON and legacy static JSON compatibility files.
 
-## Recommended order
+Different checks prove different facts. Do not report “parses cleanly” as “fully loads,” and do not treat lexical occurrence counts as proof that a field is mandatory.
 
-1. Run the repository JSON formatter to prove canonical project formatting.
-2. Regenerate contract inventories and run their Schema, count, source-location, and example-pointer tests.
-3. Run `json-check`. The current `chkjson` checks object/array syntax and a top-level string `type`
-   under `data/json`; it is not a full semantic invocation of every loader.
-4. Build the test program. Test startup loads core/test data; then run focused Catch2 tests for the type.
-5. For an external mod, load it in a real CCB executable and test world; record version,
-   dependencies, and logs.
+## Recommended validation order
+
+1. Format modified legacy JSON files with the repository formatter to confirm canonical style.
+2. Run contract-inventory checks and unit tests to verify `DynamicDataLoader` registrations, source pointers, and retired-type boundaries (including the assertion that `effect_on_condition` remains absent from `json_object_types`).
+3. Run `json-check` (`chkjson`), which validates object/array syntax and top-level string `type` keys under `data/json`; it does not execute full C++ semantic loading for every type.
+4. Build and run focused Catch2 tests (test startup loads core `*.data.lua` and legacy JSON data, then exercises targeted regression cases).
+5. When maintaining legacy mods that still carry static JSON overrides, load them in a real CCB executable or `ccb_headless` world and record version, dependencies, and logs.
 
 Run these from the CCB source root:
 
@@ -137,15 +128,15 @@ make -j2 json-check
 
 | Marker | What it proves | What it does not prove |
 | --- | --- | --- |
-| `mandatory` / `optional` | Explicit field-read evidence in a loader | Every conditional and cross-field constraint |
-| `partial` | A subset of the contract is classified | That omitted fields are safe or optional |
-| `unclassified` | No publishable source classification yet | That the field does not exist |
-| `lexical_only` | Matching text exists in data or legacy prose | A minimal valid example, requiredness, or equal semantics |
-| `schema: none` | No general validator-backed Schema is recorded | That the loader performs no validation |
+| `mandatory` / `optional` | Explicit field-read evidence in a C++ loader | Every conditional branch or cross-field rule |
+| `partial` | A subset of contract fields has machine classification | Omitted fields are safe or optional |
+| `unclassified` | No publishable source field classification yet | That the field does not exist in C++ |
+| `lexical_only` | Matching text exists in legacy data or prose | Minimal valid example, requiredness, or equivalent semantics |
+| `schema: none` | No validator-backed universal schema is recorded | That the C++ loader skips validation |
 
-The generator reads only version-controlled paths returned by `git ls-files`. Inventories record registrations, source fingerprints, and observed data-instance counts. These changes have different meanings: item values, vehicle parts, and other JSON content can change a fingerprint or instance count without adding an object type or changing a field contract.
+`tools/json_api/generate_contracts.py` scans only version-controlled files from `git ls-files`, recording registrations, source fingerprints, and observed static JSON instance counts. Updating numeric values or data files changes fingerprints or instance counts without adding a new `type` or changing field contracts.
 
-After changing data or source read by the inventory, regenerate from the same revision, then run `--check` and the relevant tests. If the baseline inventory was already stale, distinguish the baseline census refresh from the behavior change in the PR. If the replacement ledger references those inventories, update its linked fingerprints through its generator afterward. Never edit generated inventories or reference pages by hand.
+After editing tracked JSON data or loader source, regenerate inventories on the same revision and re-run `--check` plus its unit suite. If the Lua-first replacement ledger references those inventories, refresh it via its generator as well—never edit generated inventories or generated reference tables by hand:
 
 ```sh
 python3 tools/json_api/generate_contracts.py
@@ -154,30 +145,18 @@ python3 tools/json_api/generate_contracts.py --check
 python3 tools/agent/check_lua_first_replacement_ledger.py
 ```
 
-PRs that refresh inventories must still complete the documentation fields required by the current impact rules. Keep the companion documentation PR in draft until its source PR merges, then verify the final source commit. Generated checks do not establish gameplay acceptance.
+PRs that refresh inventories must still follow `ai/docs-impact.yml`. Keep the companion `CCB-Docs` PR in draft until the source PR merges, then verify against the final source commit. Passing generated checks alone does not establish gameplay acceptance.
 
+## Regression example: sling-ready ammunition
 
-## Validation example: sling-ready ammunition
+Direct staff-sling launching uses the `SLING_LAUNCHER` flag. Compatible ammunition requires `SLING_AMMO` and a `transform` use action with a clear target. The six existing sling-ready grenades and Molotov cocktails retain their item IDs and manual activation rules. Wield the sling and fire to consume one carried round (prompting when multiple ammo types exist); cancelling targeting does not pull ammo, ignite a fuse, or spend moves.
 
-Direct staff-sling launching uses the `SLING_LAUNCHER` flag. Compatible ammunition must have `SLING_AMMO` and a `transform` use action with a specific target. The six existing sling-ready grenades and Molotov cocktails retain their item IDs and manual activation rules. Wield the sling and use the fire action to retrieve one carried round; choose first when multiple ammunition types are available. Cancelling targeting does not retrieve ammunition, ignite a fuse, or spend moves.
+After confirmation, the item's `transform` action handles ignition requirements, damaged-item activation failures, and fuses; only the wielded requirement is waived for launching. Already-active rounds, ammo on the ground or held by others, and rounds inside magazines or sealed pockets cannot be launched directly. Cost is 200 preparation moves plus throwing and retrieval costs (Molotovs retain extra ignition moves).
 
-After confirmation, the existing transformation handles ignition resources, damaged-item activation failures, and the fuse. Only the requirement to wield the ammunition is waived for launching. Already active rounds, ammunition on the ground or carried by someone else, and rounds inside magazines or sealed pockets cannot be launched directly. The cost is 200 preparation moves plus the existing throwing and retrieval costs; Molotov cocktails retain their additional ignition cost.
+`STOP_ON_CONTACT` applies only to direct sling launches, dropping the projectile at the first above-water creature or impassable obstacle along its trajectory without allowing a dodged round through to the rear rank. Ordinary hand throwing does not apply `STOP_ON_CONTACT`. Sources live in `src/domains/combat/sling.cpp`, `src/domains/combat/ballistics.cpp`, `src/domains/combat/ranged_gun_fire.cpp`, and `src/domains/combat/ranged_throwing.cpp`; Catch2 regressions live in `tests/staff_sling_test.cpp`.
 
-`STOP_ON_CONTACT` applies only to direct launches. The projectile falls at the first above-water creature or impassable obstacle on its actual trajectory. Projectile hit checks still determine impact damage; avoiding damage does not let the round pass through to the rear rank. Grenades detonate as dropped active items when their original fuse expires, without copying immediate ammunition explosion effects. Molotov cocktails retain ignition on impact. Ordinary hand throwing does not add this flag.
+## Regression example: twin tubes and firing modes
 
-Validation should cover native data loading, single-round consumption, cancellation and missing ignition resources, walls and intervening creatures, timed detonation, and manual activation. Sources are `src/sling.cpp`, `src/ballistics.cpp`, and `src/ranged.cpp`; regressions are in `tests/staff_sling_test.cpp`.
+The KSG manages two independent 7-shell tubes through the main gun and `ksg_aux_shotgun` (now defined in `data/json/items/gun/shot.data.lua`). Changing `clip_size` alone does not alter effective capacity; check ammunition bounds in pocket data as well, and preserve 14 legacy combined shells as 7 + 7 without duplicating the second tube.
 
-## Regression checks for twin tubes and firing modes
-
-The KSG uses its main gun and `ksg_aux_shotgun` for two independently selected tubes,
-with seven shells in each. Changing `clip_size` alone does not change the effective
-capacity: inspect the ammunition limits in `pocket_data`. Restoring the auxiliary tube
-also requires removing its replacement migration and testing creation, independent reloads,
-ammunition selection, firing consumption, and save/reload. Do not duplicate an existing
-tube; preserve fourteen shells from the old combined magazine as seven plus seven.
-
-Exercise DP-12 double mode through `fire_gun`: consume two shells normally and fire only
-one when one remains. This sequential mode retains per-shot recoil; two barrels alone do
-not justify the simultaneous `VOLLEY` flag. The source `[shotgun_tubes]` tests cover these
-behaviors. Native focused acceptance does not establish Android interaction or a complete
-release build.
+Exercise DP-12 double mode through `fire_gun`: fire two shells normally and one shell when only one remains, preserving sequential per-shot recoil rather than applying simultaneous `VOLLEY`. Catch2 `[shotgun_tubes]` tests in `tests/shotgun_tubes_test.cpp` cover these invariants; passing native tests does not replace Android interaction or full release testing.

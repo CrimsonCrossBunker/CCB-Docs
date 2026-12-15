@@ -13,27 +13,29 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/input.h
-- src/input.cpp
-- src/input_context.h
-- src/input_context.cpp
+- src/legacy_frontends/input/input.h
+- src/legacy_frontends/input/input.cpp
+- src/legacy_frontends/input/input_context.h
+- src/legacy_frontends/input/input_context.cpp
+- src/session/input_replay.h
+- src/session/command_router.h
 source_symbols:
 - class input_manager
 - class input_context
 source_queries: []
-source_fingerprint: 517e97772085ae0bdf4e750e8d5007318066d896a10d97db1bf19d1d0df6e8fb
+source_fingerprint: ac4ae3978ce5847b5f9cab72c507cc60b98a84498ab15dc373407fa0c69753f0
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 3bdd53fc0ad79269644357795cb27552b94730daf07b899cc3ef4cb450d7dd94
+translation_source_fingerprint: 8dd3f57043bb58a7f9f48c705e29d25ff7868b1b979ab61f614d06cbc476db22
 prerequisites:
 - architecture.overview
 depends_on: []
@@ -56,81 +58,73 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/input/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/input/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/input.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/input.h
-- path: src/input.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/input.cpp
-- path: src/input_context.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/input_context.h
-- path: src/input_context.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/input_context.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.input%29%3A+&body=Document+ID%3A+cpp.input%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+- path: src/legacy_frontends/input/input.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/input/input.h
+- path: src/legacy_frontends/input/input.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/input/input.cpp
+- path: src/legacy_frontends/input/input_context.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/input/input_context.h
+- path: src/legacy_frontends/input/input_context.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/input/input_context.cpp
+- path: src/session/input_replay.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/input_replay.h
+- path: src/session/command_router.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/command_router.h
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.input%29%3A+&body=Document+ID%3A+cpp.input%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Input
+# Input subsystem
 
-## Responsibility
+## Responsibilities
 
-`input_manager` loads and stores physical bindings and normalizes keyboard, mouse, gamepad,
-touch/backend events. `input_context` registers semantic actions for one UI and resolves an
-event into an action, including help, conflicts, timeout, directions, and text input.
+Input and action routing spans L3 (`src/legacy_frontends/input/`), L2 (`src/session/`), and L0 (`src/protocol/`): `input_manager` loads/saves keybindings and normalizes platform events (keyboard, mouse, gamepad, Android touch); `input_context` translates events into semantic action IDs; L2 `command_router` and `input_replay` convert intents and recordings into typed `WorldCommand` / `ChoiceAnswer` envelopes routed to L1 `CommandDispatcher`.
 
 ## Entry points
 
-Read `src/input.h`, `src/input.cpp`, `src/input_context.h`, and `src/input_context.cpp`. Initialize
-the manager once, construct a named context, register every accepted action, then call
-`handle_input` and branch on the returned action ID.
+- L3 input & contexts: `src/legacy_frontends/input/input.{h,cpp}`, `src/legacy_frontends/input/input_context.{h,cpp}`, `action_dispatch.{h,cpp}`, `handle_action.cpp`
+- L2 replay & routing: `src/session/input_replay.{h,cpp}`, `src/session/command_router.{h,cpp}`
+- L0 protocol contracts: `src/protocol/command.h`, `src/protocol/commands.h`, `src/protocol/play_commands.h`
 
 ## Data ownership
 
-The global manager owns loaded binding maps and backend key-name mappings. A local context owns
-its registered action set and transient input mode; UI code owns the meaning and resulting
-state transition.
+`input_manager` owns global binding tables; scoped `input_context` instances own accepted action sets and transient input modes; recording/replay state lives in `input_replay` (`CATA_REPLAY 2` + `PROFILE_SEED`). Simulation code never owns raw hardware key events.
 
 ## Dependencies
 
-Input depends on platform event backends, keybinding JSON, translation of action names, UI
-mode, options, SDL/curses codes, Android mode, and optional Lua UI routing.
+L3 `input` depends on SDL3/Android backends, keybinding JSON, localized action names, and `live_sim_session`. In reverse, **L1 `src/sim/`, `src/domains/`, and `src/activities/` must never include `input.h` or call `get_input_event()`** (enforced by `check_arch_boundaries.py`).
 
 ## Lifecycle
 
-Defaults and user overrides load at startup; a UI creates and configures a context; backend
-events normalize and resolve; the context is destroyed; changed global mappings can be saved.
+Loads default and user keybindings -> UI opens a scoped `input_context` -> normalizes `input_event` into semantic actions or `ChoiceAnswer` -> dispatches via `dispatch_interactive_command` / `CommandDispatcher::dispatch` -> resets local mode when `input_context` leaves scope.
 
 ## Invariants
 
-Action IDs are stable strings; every handled action is registered; context overrides fall back
-according to manager policy; portable key names round trip; and timeout/edit modes reset when
-their context exits.
+- Action IDs are stable strings; handled actions are explicitly registered on the active context.
+- Interactive replay consumes `ChoiceSession` answers in FIFO order and honors cancellation (`is_cancelled` / ESC) without pre-replay state mutations.
+- `CATA_REPLAY 2` runs deterministically in standalone tests without a full game UI build.
 
 ## Extension points
 
-Add a semantic action to the narrowest context and update default bindings/data. Platform
-backends should emit normalized `input_event`s, not hard-code gameplay commands.
+Add new semantic actions to the narrowest `input_context` and update default bindings; encapsulate gameplay mutations as typed L0 `WorldCommand` handlers in `CommandDispatcher` rather than mutating simulation state directly inside `handle_action.cpp`.
 
 ## Serialization
 
-Bindings are user configuration written by `input_manager::save`, not world-save state. Local
-contexts, queued events, timeouts, and focus are ephemeral.
+User keybinding overrides persist via `input_manager::save` in config storage rather than world saves; scoped contexts, queued events, and timeouts are transient.
 
-## Tests
+## Validation
 
-Exercise the affected UI plus binding load/save, conflict, fallback, portable-name, mouse/touch,
-and backend mode behavior. Manual checks must name the platform and input device.
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "input_replay_protocol|command_framework"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[input]" --rng-seed 20261207
+```
 
 ## Performance
 
-Input handling is latency-sensitive. Avoid rescanning all actions per event, blocking work in a
-redraw callback, and unnecessary polling outside the manager's timeout model.
+Input latency is user-visible; avoid per-event full scans of global action tables or blocking poll loops inside redraw callbacks.
 
-## CCB divergence
+## CCB differences
 
-CCB routes input across native, Lua UI, Android new UI, and legacy modes. An upstream binding or
-context port must preserve action IDs and all enabled routing branches.
-
-## Technical debt
-
-Global mappings and multiple platform code systems make implicit assumptions easy. New code
-should use portable names and semantic actions rather than raw key integers.
+CCB isolated input files in L3 `src/legacy_frontends/input/`, placed `input_replay` and `command_router` in L2 `src/session/`, routed SP/MP/replay actions through `dispatch_interactive_command` and `ChoiceSpec`, and retired legacy `CURSES` input paths.

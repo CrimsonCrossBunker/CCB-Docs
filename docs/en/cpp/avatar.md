@@ -3,8 +3,8 @@
 id: cpp.avatar
 title: Avatar subsystem
 language: en
-status: active
-doc_type: reference
+status: archived
+doc_type: archive
 audiences:
 - experienced-contributor
 - maintainer
@@ -13,38 +13,39 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/avatar.h
-- src/avatar.cpp
-- src/savegame_json.cpp
-- tests/new_character_test.cpp
+- src/domains/character/character.h
+- src/domains/character/character.cpp
+- src/domains/character/character_components.h
+- src/domains/character/player_session_state.h
+- src/domains/character/player_session_ops_core.cpp
 source_symbols:
-- 'class avatar : public Character'
+- 'class Character : public Creature, public visitable'
+- struct PlayerSessionState
 source_queries: []
-source_fingerprint: baff9146ea4183f1cf2e0de2ace20b9a1fbd1c5d6f5ea61d8fb9247021285d12
-authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+source_fingerprint: 0acc6391e13f9471fe5c8724ce35f9e1d965b3ac4a9e2f0ec5c83f7e321efed9
+authority: historical
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
-include_in_search: true
-include_in_ai_index: true
+include_in_search: false
+include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: bb72d2a0ebdb8ba5fbd91491ebc59b2d83acd5be495cbf92ce2e24cf4e10897a
+translation_source_fingerprint: 625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b
 prerequisites:
 - cpp.character
 depends_on: []
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
-attribution: CCB contributors; see source paths and Git history.
-example_validation_ids:
-- cpp-tests
+attribution: CCB contributors; archived after avatar retirement at the verified commit.
+example_validation_ids: []
 api_version: null
-deprecated: false
-deprecation_replacement: null
+deprecated: true
+deprecation_replacement: cpp.character
 risk_group: cpp-avatar
 risk_level: normal
 pending_source_pr: null
@@ -55,83 +56,25 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/avatar/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/avatar/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/avatar.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/avatar.h
-- path: src/avatar.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/avatar.cpp
-- path: src/savegame_json.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/savegame_json.cpp
-- path: tests/new_character_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/new_character_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.avatar%29%3A+&body=Document+ID%3A+cpp.avatar%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+- path: src/domains/character/character.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/character.h
+- path: src/domains/character/character.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/character.cpp
+- path: src/domains/character/character_components.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/character_components.h
+- path: src/domains/character/player_session_state.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/player_session_state.h
+- path: src/domains/character/player_session_ops_core.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/player_session_ops_core.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.avatar%29%3A+&body=Document+ID%3A+cpp.avatar%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+search:
+  exclude: true
 ---
 
-# Avatar
+# Avatar subsystem has been retired
 
-## Responsibility
+This URL is preserved only to prevent 404 errors on historical links. `class avatar` has been removed from CCB source; player state and behaviour are now unified and split into componentized `Character` and `PlayerSessionState`.
 
-`avatar` is the concrete, player-controlled `Character`. It adds character creation,
-templates, player identity, map memory, control transfer, UI-facing state, and the top-level
-player serialization used by a world save.
-
-## Entry points
-
-Read `src/avatar.h` and `src/avatar.cpp`; creation and player commands continue through
-`newcharacter.cpp` and `avatar_action.cpp`. `avatar::serialize`, `avatar::deserialize`,
-`save_map_memory`, and `control_npc` define high-risk boundaries.
-
-## Data ownership
-
-The avatar owns player-only state and a stable save ID. It owns map-memory data through its
-memory object, but references the current map, world, creatures, and UI services managed by
-their respective systems.
-
-## Dependencies
-
-It depends on `Character`, world/save services, map memory, input and UI state, missions,
-factions, and character-creation registries. Player actions must use normal map and activity
-interfaces rather than mutate distant state directly.
-
-## Lifecycle
-
-An avatar is created or loaded, initialized for its character type, attached to a world, and
-updated as the controlled actor. `control_npc` deliberately swaps control while preserving the
-old actor as an NPC.
-
-## Invariants
-
-There is one controlled avatar context; its save ID must remain stable; map memory must use
-absolute coordinates; and control transfer must not duplicate character IDs or item ownership.
-
-## Extension points
-
-Add player-only commands in `avatar_action.cpp`, creation policy in the creation flow, and UI
-state only when it cannot live in a local adaptor. Shared actor behavior belongs in
-`Character`, not in `avatar`.
-
-## Serialization
-
-`src/savegame_json.cpp` implements the concrete player record. Explicitly non-serialized UI
-state, including the zone-sort viewport lock, must stay reconstructible after load.
-
-## Tests
-
-Use new-character tests plus focused tests for the shared subsystem touched. Save-sensitive
-changes need a load of missing/old fields and a round trip, not merely a JSON snapshot.
-
-## Performance
-
-Avoid placing full-world queries or repeated map-memory scans in player-turn or redraw paths.
-Cache only with a clear invalidation event.
-
-## CCB divergence
-
-CCB has player-facing UI and Lua integration that may not exist or may differ upstream. Port
-avatar changes by behavior and save fields, never by assuming class-name parity.
-
-## Technical debt
-
-Player-only state still spans creation, game, UI, and save translation units. Prefer small,
-testable moves toward explicit services rather than expanding global avatar access.
+See the [Character subsystem](character.md) for the current character and player-session implementation (`src/domains/character/character.h` and `src/domains/character/player_session_state.h`).

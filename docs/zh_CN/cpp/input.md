@@ -13,27 +13,29 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/input.h
-- src/input.cpp
-- src/input_context.h
-- src/input_context.cpp
+- src/legacy_frontends/input/input.h
+- src/legacy_frontends/input/input.cpp
+- src/legacy_frontends/input/input_context.h
+- src/legacy_frontends/input/input_context.cpp
+- src/session/input_replay.h
+- src/session/command_router.h
 source_symbols:
 - class input_manager
 - class input_context
 source_queries: []
-source_fingerprint: 517e97772085ae0bdf4e750e8d5007318066d896a10d97db1bf19d1d0df6e8fb
+source_fingerprint: ac4ae3978ce5847b5f9cab72c507cc60b98a84498ab15dc373407fa0c69753f0
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 3bdd53fc0ad79269644357795cb27552b94730daf07b899cc3ef4cb450d7dd94
+translation_source_fingerprint: 8dd3f57043bb58a7f9f48c705e29d25ff7868b1b979ab61f614d06cbc476db22
 prerequisites:
 - architecture.overview
 depends_on: []
@@ -56,79 +58,73 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/input/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/input/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/input.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/input.h
-- path: src/input.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/input.cpp
-- path: src/input_context.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/input_context.h
-- path: src/input_context.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/input_context.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.input%29%3A+&body=Document+ID%3A+cpp.input%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+- path: src/legacy_frontends/input/input.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/input/input.h
+- path: src/legacy_frontends/input/input.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/input/input.cpp
+- path: src/legacy_frontends/input/input_context.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/input/input_context.h
+- path: src/legacy_frontends/input/input_context.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/input/input_context.cpp
+- path: src/session/input_replay.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/input_replay.h
+- path: src/session/command_router.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/command_router.h
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.input%29%3A+&body=Document+ID%3A+cpp.input%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 输入
+# Input 子系统
 
 ## 职责
 
-`input_manager` 加载/保存物理 binding，并规范化 keyboard、mouse、gamepad、touch/backend
-event；`input_context` 为一个 UI 注册语义 action，把 event 解析为 action，同时处理 help、
-conflict、timeout、direction 与文本输入。
+输入与动作路由横跨 L3（`src/legacy_frontends/input/`）、L2（`src/session/`）与 L0（`src/protocol/`）：`input_manager` 加载/保存按键绑定并规范化平台事件（键盘、鼠标、手柄、Android 触控）；`input_context` 把事件映射为语义 action；L2 `command_router` 与 `input_replay` 将用户动作或重放序列转为强类型 `WorldCommand` / `ChoiceAnswer`，经 `CommandDispatcher` 驱动 L1 模拟。
 
 ## 入口点
 
-阅读 `src/input.h`、`src/input.cpp`、`src/input_context.h`、`src/input_context.cpp`。manager
-只初始化一次；构造命名 context，注册接受的所有 action，再调用 `handle_input` 并按返回
-action ID 分派。
+- L3 输入与上下文：`src/legacy_frontends/input/input.{h,cpp}`、`src/legacy_frontends/input/input_context.{h,cpp}`、`action_dispatch.{h,cpp}`、`handle_action.cpp`
+- L2 录制回放与命令路由：`src/session/input_replay.{h,cpp}`、`src/session/command_router.{h,cpp}`
+- L0 协议契约：`src/protocol/command.h`、`src/protocol/commands.h`、`src/protocol/play_commands.h`
 
 ## 数据所有权
 
-全局 manager 拥有已加载 binding map 与 backend key-name map。局部 context 拥有注册的
-action set 与临时 input mode；UI 代码拥有 action 的含义和状态转移。
+`input_manager` 拥有全局键位映射；局部 `input_context` 拥有当前界面注册的语义 action 集与临时输入模式；输入录制与回放状态由 `input_replay`（使用 `CATA_REPLAY 2` 与 `PROFILE_SEED`）拥有，模拟核心不直接持有底层按键事件。
 
 ## 依赖
 
-input 依赖平台 event backend、keybinding JSON、action 名翻译、UI mode、option、SDL/
-curses code、Android mode 与可选 Lua UI routing。
+L3 `input` 依赖 SDL3/Android 事件后端、键位配置 JSON、本地化 action 标签与 `live_sim_session`；反向方向上，**L1 `src/sim/`、`src/domains/` 与 `src/activities/` 严禁包含 `input.h` 或调用 `get_input_event()`**（由 `check_arch_boundaries.py` 强制禁止）。
 
 ## 生命周期
 
-启动时加载默认值/用户 override；UI 创建配置 context；backend event 规范化并解析；
-context 析构；变化的全局 mapping 可保存。
+启动时加载默认与用户键位覆盖 → 前端界面创建局部 `input_context` → 规范化 `input_event` 并解析为动作或 `ChoiceAnswer` → 单人/联机分发层调用 `dispatch_interactive_command` / `CommandDispatcher::dispatch` 执行 → `input_context` 析构时复位局部模式。
 
 ## 不变量
 
-action ID 是稳定字符串；处理的 action 均已注册；context override 按 manager 政策回退；
-portable key name 可往返；timeout/edit mode 随 context 退出复位。
+- action ID 是稳定语义字符串，所有被处理的动作必须先在对应 `input_context` 注册。
+- 交互动作在触发 `ChoiceSession` 重入时采用 FIFO 消费与严格取消（`is_cancelled` / ESC）语义，防止前序状态残留或错误扣减移动点。
+- `CATA_REPLAY 2` 重放协议可在无图形界面下在 `tests/standalone/` 与 `ccb_headless` 中独立验证。
 
 ## 扩展点
 
-语义 action 加到最窄 context，并更新默认 binding/data。平台 backend 应产生规范化
-`input_event`，不能硬编码玩法命令。
+新增语义动作应注册在最窄作用域的 `input_context` 并同步默认键位；把真实玩法状态变更封装为 L0 `WorldCommand`（在 `CommandDispatcher` 处理），严禁直接在 `handle_action.cpp` 或 `action_*.cpp` 中写裸模拟状态（`g->`）。
 
 ## 序列化
 
-binding 是 `input_manager::save` 写入的用户配置，不属于 world save。局部 context、
-排队 event、timeout 与 focus 都是临时状态。
+键位覆盖通过 `input_manager::save` 写入用户配置目录，不进入游戏世界存档；局部 `input_context`、队列事件与超时状态均为临时对象。
 
-## 测试
+## 验证
 
-测试受影响 UI 及 binding load/save、conflict、fallback、portable-name、mouse/touch 和
-backend mode。手工检查必须说明平台与输入设备。
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "input_replay_protocol|command_framework"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[input]" --rng-seed 20261207
+```
 
 ## 性能
 
-input 对延迟敏感。避免每个 event 重扫所有 action、在 redraw callback 阻塞，以及绕开
-manager timeout 模型的多余 polling。
+输入处理对延迟高度敏感；避免在每帧或每次按键遍历全部全局动作表，禁止在重绘回调中阻塞轮询输入。
 
 ## CCB 差异
 
-CCB 在 native、Lua UI、Android new UI 与 legacy mode 间路由输入。上游 binding/context
-移植必须保持 action ID 与所有启用 routing 分支。
-
-## 技术债务
-
-全局 mapping 与多套平台 code 容易产生隐式假设。新代码应使用 portable name 和语义
-action，而非原始 key integer。
+CCB 将 `input` 隔离至 L3 `src/legacy_frontends/input/`，将 `input_replay` 与 `command_router` 独立到 L2 `src/session/`，通过 `dispatch_interactive_command` 与 `ChoiceSpec` 打通单人、联机与回放输入路径，并淘汰了终端 `CURSES` 输入路径。

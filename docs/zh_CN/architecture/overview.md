@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.overview
-title: CCB 项目架构
+title: CCB 项目架构与四层边界
 language: zh_CN
 status: active
 doc_type: explanation
@@ -19,26 +19,31 @@ last_human_reviewer: LYHGLYTX
 source_paths:
 - AGENTS.md
 - ai/project-map.yml
-- src/AGENTS.md
-- data/AGENTS.md
-- tests/AGENTS.md
-source_symbols: []
-source_queries: []
-source_fingerprint: 2fcaa70cf7c9ac3329ddd620fa52c7e410a6d8f9848a2538d6aee0fce0439374
+- src/CMakeLists.txt
+- src/core/arch_layer.h
+- src/sim/world/world_runtime.h
+- tools/agent/check_arch_boundaries.py
+source_symbols:
+- class WorldRuntime
+- LAYER_RANKS
+source_queries:
+- 'kind: project_map'
+source_fingerprint: 14fd68d0fcfeab830a4a28806e69d3e8ef69222ae5721e90713476f25572caf8
 authority: docs-explanation
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d4ca77032fb59a245876f6d2e67bfd4c3f77cc29f08ab6f13083d5a6df85e512
+translation_source_fingerprint: e77c34517da8d5d199fd453f4f972d9005b52c7e16379f441ff1106435564646
 prerequisites:
 - home
 depends_on:
 - architecture.project-map
+- architecture.design-principles
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
@@ -58,50 +63,67 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/overview/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/overview/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
 - path: ai/project-map.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/ai/project-map.yml
-- path: src/AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/AGENTS.md
-- path: data/AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/AGENTS.md
-- path: tests/AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/AGENTS.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.overview%29%3A+&body=Document+ID%3A+architecture.overview%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/project-map.yml
+- path: src/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/CMakeLists.txt
+- path: src/core/arch_layer.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/core/arch_layer.h
+- path: src/sim/world/world_runtime.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/world_runtime.h
+- path: tools/agent/check_arch_boundaries.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_arch_boundaries.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.overview%29%3A+&body=Document+ID%3A+architecture.overview%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# CCB 项目架构
+# CCB 项目架构与四层边界
 
-CCB 是数据驱动的 C++ 游戏。C++ 引擎负责对象生命周期、地图与存档、核心模拟、UI
-和加载流程；JSON 定义大量游戏内容；EOC 在 JSON 中表达条件化行为；Lua Platform v1
-通过 `require("ccb")` 为 MOD 提供公共接口。旧 v5 已移除，不适用于当前 Candidate。
+Cataclysm: Cleanwater Bomb（CCB）采用**四层单向依赖架构（L0–L3）**与 **Lua-first Platform v1** 脚本模型。原生 C++ 引擎负责强类型协议、纯模拟世界运行时、各游戏领域逻辑、资源装载与跨平台前端适配；**EOC（`effect_on_condition`）已从引擎彻底移除**，所有可扩展内容与运行期行为均通过 `require("ccb")` 进入唯一的 `Lua Platform v1` 运行时。
 
-## 层次与依赖方向
+## 四层单向依赖墙（L0 → L3）
 
-1. **构建与平台层**：Make、CMake、Gradle、CI 和打包脚本决定可用工具链与产物。
-2. **原生运行时**：`src/` 拥有对象、模拟、UI、序列化和 native Lua bridge。
-3. **数据契约**：`data/json/`、`data/core/` 和 `data/mods/` 由注册器、工厂和验证器加载。
-4. **脚本契约**：Lua Platform v1 的 ModDefinition、LuaLS 声明、native 注册和生成清单必须一致。
-5. **验证层**：`tests/` 与仓库工具验证运行时、数据、公开契约和生成边界。
+依赖方向严格单向向下：**高层可包含并调用低层，低层严禁反向包含高层或链接 UI/前端库**。
 
-依赖通常从数据和脚本进入已注册的引擎接口。不要让说明文档成为新的运行时契约，
-也不要为了匹配旧文档而改变源码语义。
+```mermaid
+flowchart TD
+    L3["L3 遗留前端层: src/legacy_frontends/ (SDL3 / ImGui / 音频 / 菜单)"] --> L2
+    L3 --> L1
+    L2["L2 脚本与会话层: src/scripting/ (Lua Platform v1) + src/session/ (WorldSession / MP / Zeus)"] --> L1
+    L1["L1 纯模拟与领域层: src/sim/ + src/domains/ + src/activities/ (编译为 ccb_sim / ccb_headless)"] --> L0
+    L0["L0 核心与协议层: src/core/ + src/protocol/ (ChoiceSpec / WorldCommand / 强类型 ID)"]
+```
 
-## 数据所有权
+| 层级 | 目录 | 核心类型与职责 | 编译与隔离边界 |
+| --- | --- | --- | --- |
+| **L0** | `src/core/`、`src/protocol/` | `ccb::core::status`、前置声明 `*_fwd.h`、`ChoiceSpec`、`ChoiceAnswer`、`WorldCommand`、`CommandResult`、`control_command_envelope`、`component_schema`、`actor_handle` | C++17 接口/基础库（`ccb_core`、`ccb_protocol`），零模拟状态与 UI 依赖 |
+| **L1** | `src/sim/`、`src/domains/`、`src/activities/` | `WorldRuntime`、`ContentDatabase`、`CommandDispatcher`、`ChoiceSession`、`TurnScheduler`、`WorldMutationLog`、`IScriptHookRegistry`、`IDomainScriptPort`、`component_codec`、`sim_session`、`player_control_modes`、19 个 `src/domains/*` 领域与活动状态机 | **零 UI、零 `g->`、零 `avatar`、零多线程同步原语**；可独立编译为静态库 `ccb_sim` 与纯无头程序 `ccb_headless` |
+| **L2** | `src/scripting/`、`src/session/` | `src/scripting/lua_platform/`（Sol2 原生绑定、`ordered_data_session`、`LuaScriptHookAdapter`、代际安全 `game_handle`）、`src/session/`（`live_sim_session`、`live_dialogue_session`、`dev_bridge`、`input_replay`、`multiplayer/mp_world_session`） | 通过 `IScriptHookRegistry` / `IDomainScriptPort` 向 L1 注入回调；可链接 `libsol`，不得包含 L3 遗留渲染/弹窗头文件 |
+| **L3** | `src/legacy_frontends/` | SDL3 渲染与着色器、ImGui、音频、`ui_adaptor`、`input_manager`、菜单与对话框消费 `ChoiceSpec` | 隔离在 `legacy_frontends/`；终端 `CURSES` 与 `ImTui` 已冻结/退役 |
+| **根目录** | `src/` | 仅保留入口与少数共享文件（`main.cpp`、`item.h`、`version.cpp`、`version.cmake`、`resource.rc`） | 根级文件数量冻结在 `<= 5` 边界内，禁止新增根级实现文件 |
 
-- C++ 类型拥有运行时状态和序列化不变量。
-- JSON ID 是跨数据、存档和 Mod 的兼容边界；重命名需要迁移或 obsolete 记录。
-- EOC 的 talker、变量与 context 决定求值语义，不能只按字段名字猜测。
-- Lua Platform v1 的公共符号以 `ccb_platform_v1.d.lua` 和原生注册为准；MOD 是受信任代码，不再使用旧 v5 的 capability manifest。
-- 生成文件由源契约推导，应更新生成器或源，不应直接修补输出。
+## 四张核心扩展契约卡
 
-## 扩展点
+所有新增引擎功能与领域修改均受以下四项硬契约约束（详见[设计原则与核心扩展契约](design-principles.md)）：
 
-内容优先使用现有 JSON 类型、EOC 或受支持的 Lua API。只有当数据接口无法表达所需
-行为时才扩展 C++，并同时检查注册、验证、序列化、测试和文档影响。
+1. **四层边界与 `ccb_sim` 链接墙**：`tools/agent/check_arch_boundaries.py` 强制校验单向包含、`<= 800` 行软上限与 `<= 1000` 行硬上限；`tools/agent/check_sim_link_wall.py` 校验 `ccb_sim` 目标文件对前端与 SDL/ImGui/curses 符号未解析引用 `B0 = 0`。
+2. **显式 `WorldRuntime&` 与只读 `ContentDatabase&`**：废除 `g->`、`get_map()`、`get_avatar()` 与 `overmap_buffer` 等可变全局单例；可变世界状态归属 `WorldRuntime` 实例，静态只读定义由冻结后的 `ContentDatabase` 持有。
+3. **同构 `Character` + `PlayerSessionState` 与非阻塞 `ChoiceSpec`**：废除 `class avatar`；玩家与 NPC 共用 `Character`，玩家专属会话数据存入 `PlayerSessionState` 并由 `player_control_registry` / `player_control_modes` 绑定控制权；模拟逻辑通过 `ChoiceSession::query_active` 产出 `ChoiceSpec` 并以 `CommandResult::need_choice` 非阻塞返回（`U1=U2=U3=U5=0`）。
+4. **版本化声明式组件编解码与 `IScriptHookRegistry` 回调反转**：存档、联机同步、Zeus 检查与蓝图共用 `component_schema<T>` / `component_codec`；L1 通过 `IScriptHookRegistry` 与 `IDomainScriptPort` 调用脚本，使独立测试与无脚本运行保持零 Lua 依赖。
 
-CCB 会选择性移植 CDDA、CBN 和其他兼容来源，但保留自己的行为、数据与 Lua API。
-评审时必须明确“共同祖先行为”“上游新行为”和“CCB 有意差异”。
+## 数据、脚本与验证边界
+
+- **Lua Platform v1 是唯一可执行内容与 Mod 语言**：通过 `local ccb = require("ccb")` 接入；先在共享有序虚拟机执行 `*.data.lua` / `ccb.content.*`，再在每个 Mod 独立的受信任 `lua_State` 运行 `main.lua`（见 [Lua Platform v1 总览](../api/lua/v1/overview.md)）。
+- **JSON 退居底层配置与静态兼容数据**：仅保留引擎 UI/字体/颜色/键位/地理参数及遗留静态内容兼容注册（见 [JSON 契约总览](../json/overview.md)）。
+- **三层验证与架构门禁**：按 `tests/standalone/`（Tier 1）→ `ccb_headless` 与 Lua 契约测试（Tier 2）→ `cata_test` 核心集成（Tier 3）分级验证（见[测试策略](../validation/testing.md)）。
+
+```sh
+# validation: agent-context
+python3 tools/agent/check_project_metadata.py
+python3 tools/agent/check_arch_boundaries.py --check --strict-target
+```
+
+CCB 会选择性移植兼容来源，并在 PR 中明确“共同行为”“上游变化”与“CCB 有意分歧”，由具名 `Responsible human` 承担审阅责任。

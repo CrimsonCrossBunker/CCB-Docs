@@ -13,26 +13,28 @@ owners:
 - CCB maintainers
 reviewers:
 - Documentation reviewers
-review_interval_days: 120
+review_interval_days: 90
 last_human_reviewer: LYHGLYTX
 source_paths:
 - CONTRIBUTING.md
-- doc/c++/TESTING.md
-- doc/c++/PERFORMANCE.md
-- tests/AGENTS.md
-source_symbols: []
+- tests/standalone/README.md
+- src/session/headless_main.cpp
+- tools/lua_api/inspect_state.py
+- tools/agent/check_arch_boundaries.py
+source_symbols:
+- execute_headless_simulation
 source_queries: []
-source_fingerprint: 8cc0e93ec043f412856cf743667eb73c65c2281e4338795ce20d5a4f37650d41
+source_fingerprint: 21fd3cb6c989092329140ff24cf9dc6bfa71be08c8224a681bd4590d0adffe3b
 authority: docs-explanation
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4a57412f7e4b828dd4ade96cb3d3fdb4bab31f077759c40f2e9cb0472d7445f8
+translation_source_fingerprint: a12834366f9abebcbe8dcc42c403bbf17231f907af94714051fd22f9de021742
 prerequisites:
 - validation.testing
 depends_on: []
@@ -54,63 +56,60 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/debugging/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/validation/debugging/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
 - path: CONTRIBUTING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/CONTRIBUTING.md
-- path: doc/c++/TESTING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/c++/TESTING.md
-- path: doc/c++/PERFORMANCE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/c++/PERFORMANCE.md
-- path: tests/AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/AGENTS.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28validation.debugging%29%3A+&body=Document+ID%3A+validation.debugging%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CONTRIBUTING.md
+- path: tests/standalone/README.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/standalone/README.md
+- path: src/session/headless_main.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/headless_main.cpp
+- path: tools/lua_api/inspect_state.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/lua_api/inspect_state.py
+- path: tools/agent/check_arch_boundaries.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_arch_boundaries.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28validation.debugging%29%3A+&body=Document+ID%3A+validation.debugging%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # 调试与故障定位
 
-高质量调试先固定现象和边界，再选择工具。不要从最后一行日志直接猜修复，也
-不要为了“消除报错”改变无关游戏行为。
+高质量调试先固定可复现场景与架构层级，再选择对应工具，不要只凭最后一行日志猜测修复。
 
-## 建立可复现案例
+## 1. 建立最小可复现上下文
 
-记录以下最小上下文：
+定位问题前先记录以下信息：
 
-- CCB commit、平台、编译器和构建选项；
-- 世界、存档或 MOD 组合，以及是否能在新世界复现；
-- 精确操作序列、预期行为和实际行为；
-- `debug.log` 的相关时间段、堆栈、断言与首个错误；
-- 测试 filter、RNG seed、重复次数和是否只在优化构建出现。
+- CCB commit、`CMakePresets.json` preset、编译器与构建选项；
+- 复现所需的世界/存档副本、启用 Mod 列表，以及能否在 `./ccb_headless --seed <seed> --turns <n>` 下稳定重现；
+- `debug.log` 中的首个错误、`ChoiceSpec` 挂起记录或 `WorldMutationLog` 事件序列；
+- 测试过滤器、RNG seed 与复现次数。
 
-先在干净的受支持配置复现，再逐个加入 MOD 或资源包。不要删除原存档；在副本
-上测试迁移或恢复。
+在干净配置下先复现，再逐个叠加 Mod 或资源包；永远在存档副本上调试迁移或恢复，不要删除用户原存档。
 
-## 按失败阶段定位
+## 2. 按阶段与层级定位
 
-| 阶段 | 先检查 | 证据 |
+| 失败阶段 | 首选检查工具与入口 | 关键证据 |
 | --- | --- | --- |
-| 配置 | preset、依赖、feature flag | 完整配置命令与首个错误 |
-| 编译/链接 | 首个失败 translation unit、符号、库顺序 | 编译器原始诊断 |
-| 启动/加载 | JSON/MOD 顺序、Schema、资源路径 | `debug.log` 与最小数据集 |
-| 运行时 | 调用栈、对象生命周期、不变量 | 聚焦测试或 debugger backtrace |
-| 保存/加载 | save version、迁移、失效 ID | 存档副本与回归测试 |
-| 性能 | 可重复 workload、release build | profile，不凭体感优化 |
+| **CMake 配置** | `cmake --preset <name>`、检查 `CATA_ENABLE_LUA_PLATFORM=ON` 与 vcpkg/系统依赖 | 完整配置命令与首个 CMake 错误 |
+| **架构与链接墙** | `python3 tools/agent/check_arch_boundaries.py --check --strict-target`、`check_sim_link_wall.py` | 违规 `#include`、超标行数或 `B0` 未解析前端符号 |
+| **编译 / ABI 链接** | 核对 `src/lua/*.c` 是否为 `LANGUAGE C`、禁止 `SOL_USE_CXX_LUA` | 首个失败翻译单元与完整链接器诊断 |
+| **Mod / 数据加载** | `cataclysm-tiles --check-mods`、`./ccb_headless --verify-only`、`tools/lua_api/inspect_state.py` | 首个加载失败 Mod/阶段、LuaLS 诊断与状态快照 |
+| **纯模拟 / 回合逻辑** | **Tier 1** `tests/standalone/`（开启 ASan/UBSan）与 **Tier 2** `ccb_headless` | `WorldMutationLog` 事件、`ChoiceSession` 重入轨迹与堆栈 |
+| **交互与前端渲染** | `ui_prompt_hook`、`live_sim_session`、`SDL3` backend 日志；Android 保留 `logcat` | 阻塞审计 `check_ui_blocking.py` 与前端消息栈 |
+| **存档 / 编解码** | `component_codec_test`、`refactor_save_roundtrip_test`、`schema_version` | 存档版本号、字段默认值与迁移前后差异 |
 
-## 工具选择
+## 3. 实用调试工具
 
-- 使用 `rg` 从日志文本、动作 ID、JSON type 或断言定位注册与调用者。
-- 用 Catch2 filter 把问题固定成回归测试，然后再扩大测试范围。
-- native 崩溃使用目标平台 debugger 和符号化 backtrace；Android 同时保存
-  logcat 与 native 崩溃信息。
-- 性能问题先按 `doc/c++/PERFORMANCE.md` 的原则测量热点；不要提交大型 profile、
-  clangd index、ctags 或 Doxygen HTML。
+- **静态检查与状态检视**：
+  - 使用 `rg` 从报错文本、事件 ID 或断言快速定位 `src/domains/<domain>/`、`src/sim/` 与 `src/scripting/lua_platform/`（严禁扫描 `obj-lua/`）。
+  - 使用 `python3 tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]` 只读检查持久 Lua 状态与计划任务。
+- **内存与未定义行为检查**：在 `tests/standalone/` 使用 `-DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"` 复现越界或悬垂句柄，耗时远低于全游戏重编。
+- **性能剖析**：按[性能剖析](../operations/performance-profiling.md)先固定 workload 与 Release 构建，勿将大型 profile 或编译数据库提交仓库。
 
-## 常见误区
+## 4. 常见误区
 
-- 后续 error 可能只是第一个 loader 错误的连锁反应。
-- Debug 与 Release 的未初始化状态、断言和优化行为可能不同。
-- 上游已经修复不等于能直接 cherry-pick；先检查 CCB 分歧和兼容性。
-- 文档命令过期时应标记页面 stale 并修正文档，不能改构建脚本迁就旧教程。
+- 后续海量错误往往是首个静态定义加载失败的连锁反应，务必修首个根因。
+- 严禁用放大超时或插入阻塞休眠掩盖死锁与零移动点死循环。
+- 上游 PR 已修复不代表可直接 cherry-pick，必须检查四层隔离、同构 `Character`、`ChoiceSpec` 与 Lua Platform v1 契约边界。
 
-完成调试后，把最小重现转成测试，运行[测试策略](testing.md)中的受影响层级，
-并在 PR 中分别报告已运行和未运行的平台检查。
+修复后将最小重现固化到对应层级的回归测试中，按[三层测试金字塔](testing.md)完成验证并如实报告。

@@ -15,26 +15,27 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
 - src/item.h
-- src/item.cpp
-- src/item_contents.cpp
+- src/domains/items/item.cpp
+- src/domains/items/item_contents.cpp
+- src/domains/savegame/savegame_item_io.cpp
 - tests/item_test.cpp
 source_symbols:
 - 'class item : public visitable'
 source_queries: []
-source_fingerprint: d6d1953d58c7bdcbcabe63f1ef7104c6ff3a8d3d10f70119bf957f7d0e6f0201
+source_fingerprint: 5cddc19ad11ac0423cce515973304c17c7c56b063b86ed6d632edab1f9a903a1
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: db589b513ee116296c0ea65bf66e9e63ee7fcde871406c28f875881a0e2023d8
+translation_source_fingerprint: 712cbd2750e00d32eef0e55fbbf10b111eb929de2b54ee4476337f4dbe6d0003
 prerequisites:
 - architecture.overview
 depends_on: []
@@ -57,84 +58,74 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/items/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/items/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
 - path: src/item.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/item.h
-- path: src/item.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/item.cpp
-- path: src/item_contents.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/item_contents.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/item.h
+- path: src/domains/items/item.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/items/item.cpp
+- path: src/domains/items/item_contents.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/items/item_contents.cpp
+- path: src/domains/savegame/savegame_item_io.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/savegame/savegame_item_io.cpp
 - path: tests/item_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/item_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.items%29%3A+&body=Document+ID%3A+cpp.items%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/item_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.items%29%3A+&body=Document+ID%3A+cpp.items%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Items
+# Items subsystem
 
-## Responsibility
+## Responsibilities
 
-`item` represents one runtime item instance: type identity, charges, damage, flags, variables,
-active state, craft state, unique ID, and nested `item_contents`. Static `itype` definitions
-are created by `item_factory`; they are not copied into each instance.
+`item` (`src/item.h`) models a runtime item instance: prototype identity, stack count/charges, damage, flags, item variables, active state, crafting progress, persistent `item_uid`, and nested `item_contents`. Immutable `itype` definitions live in `Item_factory` (exposed via read-only `ContentDatabase::items`) and are never copied per instance.
 
 ## Entry points
 
-Begin with `class item` in `src/item.h`. Use the focused `item_*.cpp` file for naming, armor,
-gun/tool/ammo, activation, degradation, or transformation behavior; creation enters through
-`item_factory` and persistence through `src/savegame_json.cpp`.
+- Core header & modular splits: `src/item.h` (tracked at frozen root), `src/domains/items/item.cpp`, `src/domains/items/item_contents.cpp`, `src/domains/items/item_core_*.cpp`, `src/domains/items/item_gun_tool_ammo.cpp`
+- Factory & wakeups: `src/domains/items/item_factory.cpp`, `src/domains/items/item_wakeup.cpp`
+- Persistence: `src/domains/savegame/savegame_item_io.cpp`, `src/domains/savegame/savegame_json.cpp`
 
 ## Data ownership
 
-An item owns its instance fields and contents. Containers own child items through pockets;
-`item_location` is a relocatable reference, not ownership. `itype_id` resolves immutable
-definition data in the factory.
+An `item` owns its instance fields and `item_contents`; containers own child items through `item_pocket`; `item_location` is a tracked reference rather than ownership; `Item_factory` owns immutable `itype` definitions.
 
 ## Dependencies
 
-Items depend on type registries, pockets, units, flags, use actors, recipes, effects, and the
-map/character/vehicle container that currently holds them.
+Depends on type registries, `item_pocket`, metric units, flags, use actors, recipes, effects, and explicit `WorldRuntime&` or owning holders (`Character`, `map`, `vehicle`), with zero frontend UI or `g->` dependencies.
 
 ## Lifecycle
 
-Items are spawned from a type, may activate, transform, split, stack, move between owners, and
-eventually be consumed or destroyed. `safe_reference` and persistent `item_uid` cover distinct
-identity needs and must not be conflated.
+Items are instantiated via `Item_factory` or deserialization, then activated, transformed, split, stacked, moved between holders, and eventually consumed or destroyed. In-place type transforms must invoke `retire_item_handle_identity` so stale Lua `game_handle` references fail safely.
 
 ## Invariants
 
-Type pointers and IDs agree; nested contents satisfy pocket constraints; stacking compares all
-state that affects equivalence; charge-counted items follow their quantity rules; and moves do
-not leave stale locations or duplicate UIDs.
+- Prototype pointer and `itype_id` match; nested items obey `item_pocket` constraints.
+- Stacking equivalence covers every state-relevant field; charge-counted items preserve count rules.
+- Transfers never leave dangling `item_location` objects or duplicate `item_uid` values.
 
 ## Extension points
 
-Add content through item JSON and existing use actors where possible. Native behavior belongs
-in the focused item component, with loader, formatter, save compatibility, and tests updated
-together.
+- Author new items and active uses via **Lua Platform v1** (`ccb.content.Item`, `on_use`, `ccb.services.items`) or passive static JSON prototypes.
+- Add native C++ helpers inside focused modules in `src/domains/items/`, routing any user decisions through `ChoiceSpec` / `ChoiceSession`.
 
 ## Serialization
 
-`item::serialize` / `deserialize` and `item_contents` persistence live in
-`src/savegame_json.cpp`. New fields need defaults for old saves; derived caches and safe
-references are not durable state.
+`item::serialize` / `deserialize` and `item_contents` live in `src/domains/savegame/savegame_item_io.cpp` and `savegame_json.cpp`. Provide safe defaults for legacy saves; never serialize derived caches or `safe_reference` state.
 
-## Tests
+## Validation
 
-Select item, contents, pocket, stacking, name, spawn, location, or activation tests according
-to the invariant changed. Round-trip any durable instance field.
+Run Tier 1 item standalone tests and focused `cata_test-tiles`:
+
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "sim_items|item_finalize_pipeline|inventory_transaction"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[item]" --rng-seed 20261207
+```
 
 ## Performance
 
-Item visits and name/info generation multiply across large inventories. Avoid recursive scans,
-string formatting, or factory lookup in hot predicates when a scoped cached value exists.
+Item naming and recursive pocket volume/weight queries scale across large inventories. Avoid redundant factory lookups or unguarded recursive scans inside hot predicates.
 
-## CCB divergence
+## CCB differences
 
-CCB item JSON and runtime state may intentionally lag, port, or extend upstream contracts.
-Compare loaders, save fields, and tests before importing an upstream item change.
-
-## Technical debt
-
-`item` remains a broad type split across many translation units. Keep new features in existing
-components and resist adding another cross-cutting flag or unversioned variable convention.
+CCB modularized item implementations under `src/domains/items/`, decoupled prompts via `ChoiceSpec`, and enforces Lua generation invalidation (`item_identity_generation_`) on in-place transforms.

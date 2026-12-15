@@ -13,26 +13,29 @@ owners:
 reviewers:
 - Documentation reviewers
 review_interval_days: 120
-last_human_reviewer: Pending human review
+last_human_reviewer: LYHGLYTX
 source_paths:
-- src/player_activity.h
-- src/activity_actor.h
-- src/activity_actor.cpp
+- src/activities/player_activity.h
+- src/activities/activity_actor.h
+- src/activities/activity_actor.cpp
+- src/activities/activity_host_context.h
+- src/sim/world/choice_session.h
 - tests/activity_tracker_test.cpp
 source_symbols:
 - class activity_actor
+- class ChoiceSession
 source_queries: []
-source_fingerprint: 8a0b60ebcca4a10e9695716c3962cd5192ef75b64eb2be044c6f323f6aa9e101
+source_fingerprint: 229219f0ad1880522a601385b42cfb5676edf4e05d47fa59b07a1908557d7b7d
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+verified_at: '2026-12-07'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 17895565fe1a2250932afd4b8c8594f9f562f3e02c9d6aa4fa53eff5395b7355
+translation_source_fingerprint: 429a313eb019409f9461a26528c9f51fea3d0d9b044faf346084c75127896d26
 prerequisites:
 - cpp.character
 depends_on: []
@@ -56,79 +59,73 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/activities/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
 source_urls:
-- path: src/player_activity.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/player_activity.h
-- path: src/activity_actor.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/activity_actor.h
-- path: src/activity_actor.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/activity_actor.cpp
+- path: src/activities/player_activity.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/activities/player_activity.h
+- path: src/activities/activity_actor.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/activities/activity_actor.h
+- path: src/activities/activity_actor.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/activities/activity_actor.cpp
+- path: src/activities/activity_host_context.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/activities/activity_host_context.h
+- path: src/sim/world/choice_session.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/choice_session.h
 - path: tests/activity_tracker_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/activity_tracker_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.activities%29%3A+&body=Document+ID%3A+cpp.activities%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/activity_tracker_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.activities%29%3A+&body=Document+ID%3A+cpp.activities%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Activity
+# Activity 子系统
 
 ## 职责
 
-activity 表示跨 move/turn 的工作。`player_activity` 保存调度、进度、target、value、
-resume 状态与可选多态 `activity_actor`；actor 实现拥有 start、每回合、finish、cancel
-与序列化行为。
+activity（`src/activities/`）建模跨越多个移动点或回合的持续动作。`player_activity` 保存调度进度、目标、数值、恢复信息与多态 `activity_actor`；各分片 actor 实现拥有 `start`、每回合步进（`do_turn`）、中断暂停/恢复（`pause`/`resume`）、`finish`、`cancel` 与序列化逻辑。**所有活动内部交互已迁移为非阻塞 `ChoiceSpec` / `ChoiceSession`**。
 
 ## 入口点
 
-阅读 `src/player_activity.h`、`src/activity_actor.h` 及其实现，再看聚焦的
-`activity_actor_definitions.h`。旧 handler 仍在 `activity_handlers`，调度/backlog 使用
-`activity_tracker`。
+- 核心抽象与跟踪器：`src/activities/player_activity.{h,cpp}`、`src/activities/activity_actor.{h,cpp}`、`src/activities/activity_tracker.{h,cpp}`、`src/activities/activity_host_context.h`
+- Actor 定义与拆分实现：`src/activities/actor_defs_*.h`、`src/activities/p1_*.cpp`、`src/activities/p2_*.cpp`、`src/activities/repair_*.cpp`、`chopping_activity.*`、`travel_activity.*`
+- 非阻塞决策队列：`src/sim/world/choice_session.h`（`WorldRuntime::activity_choices()`）
 
 ## 数据所有权
 
-`Character` 通过 tracker 拥有当前与排队 activity。`player_activity` 拥有可 clone 的
-actor 与稳定 item location/target，但不拥有目标 item 或 map tile 本身。
+同构 `Character` 通过 `activity_tracker` 拥有当前与排队的 `player_activity`。`player_activity` 拥有可克隆的 `activity_actor` 与稳定的 `item_location` / 目标坐标，但并不拥有目标物品或地图瓦片本身。
 
 ## 依赖
 
-activity 依赖 Character、item location、坐标、activity type 定义、inventory 有效性、
-move point、UI interrupt、event 与存档 JSON。
+依赖 `Character`、`activity_host_context`、`WorldRuntime&`、`ChoiceSession`、`item_location`、坐标、`activity_type`、分心打断规则（`WorldRuntime::DistractionSettings`）与存档序列化；**严禁在 `src/activities/` 中直接调用阻塞 `uilist` 或 `popup`**。
 
 ## 生命周期
 
-activity 构造并分配；actor `start` 一次；`do_turn` 推进；interrupt 可 suspend/cancel；
-兼容工作可 resume；`finish` 或取消执行清理，然后 tracker 继续。
+构造并分配至 `Character`；`start` 初始化一次；`TurnScheduler` 推进 `do_turn`；遇到分心事件或缺失交互决策时安全暂停或通过 `ChoiceSession::consume_active` 弹出 `ChoiceSpec` 等待回复；最终执行 `finish` 或 `cancel` 清理并移交 `activity_tracker` 下一项。
 
 ## 不变量
 
-actor type 与 activity ID 一致；clone 保留具体行为；使用前检查 target；总 move 与剩余
-工作一致；cancel 完成必要清理；resume 只比较兼容 actor。
+- `activity_actor::get_type()` 与所在 `player_activity` ID 严格一致；`clone()` 完整复制子状态。
+- 每步使用目标前验证 `item_location` 与目标坐标有效性，且不允许零移动点死循环。
+- 活动中断、暂停恢复与取消必须保持资源/材料账本一致（如 `p1_craft` 回滚保护、`p1_reload` 续跑）。
 
 ## 扩展点
 
-新的长耗时行为应实现 `activity_actor` 并注册 deserializer。UI 选择留在 actor 外，
-持久执行输入放进 actor；不要再增加 legacy handler。
+新长耗时动作应继承 `activity_actor` 放入 `src/activities/` 独立小文件（`<= 800` 行），通过 `activity_host_context` 与 `ChoiceSession` 交互，并注册反序列化器。
 
 ## 序列化
 
-`player_activity` 在 `savegame_json.cpp` 序列化；每个 actor 必须保存自定义数据并注册
-对应 deserializer。旧 actor payload 要有默认或迁移。
+`player_activity` 与注册的 `activity_actor` 在 `src/activities/activity_actor_split_deserialize.cpp` 与 `src/domains/savegame/` 序列化；`ChoiceSession` 中的挂起请求不代替真实持久化字段。
 
-## 测试
+## 验证
 
-使用 activity tracker/scheduling 和聚焦行为测试，覆盖 start、单回合、完成、取消、
-suspend/resume、无效 target、clone 与存档往返。
+```sh
+# validation: cpp-tests
+ctest --test-dir out/standalone --output-on-failure -R "sim_prompts|world_runtime"
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[activity]" --rng-seed 20261207
+```
 
 ## 性能
 
-activity 每回合执行，并可能验证 inventory。能安全自行管理无效 item 清理的 actor 应
-使用已有 override，避免反复昂贵扫描。
+每回合都会推进活跃活动并检查分心条件；使用 `WorldRuntime` 持有的中断轮询时间戳，避免每微步重复全扫描周围怪物与物理场。
 
 ## CCB 差异
 
-CCB 同时保留 actor 与 legacy activity 路径。上游 actor 移植必须匹配当前 CCB ID 映射、
-存档 payload、interrupt 和 inventory 规则。
-
-## 技术债务
-
-legacy handler 与 actor activity 并存。应逐项迁移并保持存档兼容，不能重编号或悄然
-重解释旧 ID。
+CCB 将全部活动迁入独立的 L1 `src/activities/` 目录，移除了全局 `activity_interrupt_poll_time_` 静态变量，启用了零移动点安全完成/暂停恢复，并实现 `ChoiceSpec` 全覆盖（`U1=U2=U3=U5=0`）。

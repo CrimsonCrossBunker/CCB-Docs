@@ -1,6 +1,6 @@
 schema_version: 1
 source_repository: CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit: b3e34fe53aafb94982bb032b09df0a4a551dfb5b
+source_commit: eee29a1f067d7477f055af0f203c69f0f09504c2
 pending_source_pr: null
 build_backend: cmake_headless
 command_timeout_seconds: 300
@@ -15,11 +15,12 @@ workflow_trigger_paths:
 validator_paths:
   - src/CMakeLists.txt
   - src/lua/CMakeLists.txt
-  - src/lua_platform_loader.cpp
-  - src/lua_platform_loader.h
-  - src/lua_platform_runtime.cpp
-  - src/game_io.cpp
   - src/main.cpp
+  - src/scripting/lua_platform/lua_platform_loader.cpp
+  - src/scripting/lua_platform/lua_platform_loader.h
+  - src/scripting/lua_platform/lua_platform_services.cpp
+  - src/domains/game/game_io.cpp
+  - src/session/headless_main.cpp
   - tests/lua_platform_test.cpp
   - tools/lua_api/check_cmake_contract.py
   - tools/lua_api/test_check_cmake_contract.py
