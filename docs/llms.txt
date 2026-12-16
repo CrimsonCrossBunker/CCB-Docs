@@ -15,6 +15,8 @@
 - [zh_CN] Cookbook：物品、护甲、多口袋与配方/建造: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/items-and-recipes/
 - [en] Cookbook: Monsters, Special Attacks, Item Groups & Mapgen: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/monsters-and-mapgen/
 - [zh_CN] Cookbook：怪物、特殊攻击、掉落组与地图生成: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/
+- [en] Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula Handlers: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/
+- [zh_CN] Cookbook：第三方 Mod 迁移至原生 Hook、类型化规则与公式处理器: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/
 - [en] Lua Platform v1: Two-Stage Lifecycle & Runtime Architecture: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/
 - [zh_CN] Lua Platform v1：两阶段生命周期与运行时架构: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/
 - [en] Lua Platform v1: Quickstart: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/
@@ -23,14 +25,20 @@
 - [zh_CN] Lua Platform v1：完整类与函数索引: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/
 - [en] Lua Platform v1: Content Definitions and Builders (ccb.content): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/
 - [zh_CN] Lua Platform v1：内容定义与构建器 (ccb.content): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/
+- [en] Declarative Dialogue, Missions, & Widget Predicates Reference: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/
+- [zh_CN] 声明式对话、任务与 Widget 谓词动作参考: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/
 - [en] Lua Platform v1: NPC Dialogue System (ccb.dialogue): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/
 - [zh_CN] Lua Platform v1：NPC 对话系统 (ccb.dialogue): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/
 - [en] Lua Platform v1: Entrypoint and Core Types: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/
 - [zh_CN] Lua Platform v1：入口与核心类型: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/
+- [en] Native Hook Engine, Standard Modules & Domain Handlers Reference: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/
+- [zh_CN] 原生 Hook 引擎、标准库模块与领域处理器参考: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/
 - [en] Lua Platform v1: Runtime and Event Hooks (ccb.runtime): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/
 - [zh_CN] Lua Platform v1：运行时与事件钩子 (ccb.runtime): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/
 - [en] Lua Platform v1: Domain Services (ccb.services): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/
 - [zh_CN] Lua Platform v1：领域服务接口 (ccb.services): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/
+- [en] Domain Services Calibration, Return Envelopes & Stage E Contract Reference: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/
+- [zh_CN] 领域服务校准、返回值信封与 Stage E 契约参考: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/
 - [en] Lua Platform v1: State, Tasks, and Presentation: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/
 - [zh_CN] Lua Platform v1：状态、任务与界面表现: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/
 - [en] Core Engine Lifecycle and Turn Loop: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/

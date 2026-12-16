@@ -35,6 +35,10 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/monsters-and-mapgen/"
   },
+  "api.lua.platform-v1.cookbook.native-hooks-migration": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/"
+  },
   "api.lua.platform-v1.lifecycle-and-architecture": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/"
@@ -51,6 +55,10 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/"
   },
+  "api.lua.v1.reference.declarative-dialogue": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/"
+  },
   "api.lua.v1.reference.dialogue": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/"
@@ -59,6 +67,10 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/"
   },
+  "api.lua.v1.reference.native-hooks": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/"
+  },
   "api.lua.v1.reference.runtime-and-events": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/"
@@ -66,6 +78,10 @@
   "api.lua.v1.reference.services": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/"
+  },
+  "api.lua.v1.reference.services-contracts": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
   },
   "api.lua.v1.reference.state-tasks-presentation": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",

@@ -85,6 +85,13 @@
       "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
     },
     {
+      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+      "title": "Cookbook：第三方 Mod 迁移至原生 Hook、类型化规则与公式处理器",
+      "section": "CCB Lua Platform v1",
+      "order": 18,
+      "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+    },
+    {
       "id": "api.lua.v1.reference.entrypoint-and-core",
       "title": "Lua Platform v1：入口与核心类型",
       "section": "Lua Platform v1 API 参考",
@@ -132,6 +139,27 @@
       "section": "Lua Platform v1 API 参考",
       "order": 26,
       "path": "api/lua/v1/reference/class-index.md"
+    },
+    {
+      "id": "api.lua.v1.reference.native-hooks",
+      "title": "原生 Hook 引擎、标准库模块与领域处理器参考",
+      "section": "Lua Platform v1 API 参考",
+      "order": 27,
+      "path": "api/lua/v1/reference/native-hooks.md"
+    },
+    {
+      "id": "api.lua.v1.reference.declarative-dialogue",
+      "title": "声明式对话、任务与 Widget 谓词动作参考",
+      "section": "Lua Platform v1 API 参考",
+      "order": 28,
+      "path": "api/lua/v1/reference/declarative-dialogue.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-contracts",
+      "title": "领域服务校准、返回值信封与 Stage E 契约参考",
+      "section": "Lua Platform v1 API 参考",
+      "order": 29,
+      "path": "api/lua/v1/reference/services-contracts.md"
     },
     {
       "id": "architecture.overview",
@@ -689,6 +717,13 @@
       "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
     },
     {
+      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+      "title": "Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula Handlers",
+      "section": "CCB Lua Platform v1",
+      "order": 18,
+      "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+    },
+    {
       "id": "api.lua.v1.reference.entrypoint-and-core",
       "title": "Lua Platform v1: Entrypoint and Core Types",
       "section": "Lua Platform v1 API Reference",
@@ -736,6 +771,27 @@
       "section": "Lua Platform v1 API Reference",
       "order": 26,
       "path": "api/lua/v1/reference/class-index.md"
+    },
+    {
+      "id": "api.lua.v1.reference.native-hooks",
+      "title": "Native Hook Engine, Standard Modules & Domain Handlers Reference",
+      "section": "Lua Platform v1 API Reference",
+      "order": 27,
+      "path": "api/lua/v1/reference/native-hooks.md"
+    },
+    {
+      "id": "api.lua.v1.reference.declarative-dialogue",
+      "title": "Declarative Dialogue, Missions, & Widget Predicates Reference",
+      "section": "Lua Platform v1 API Reference",
+      "order": 28,
+      "path": "api/lua/v1/reference/declarative-dialogue.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-contracts",
+      "title": "Domain Services Calibration, Return Envelopes & Stage E Contract Reference",
+      "section": "Lua Platform v1 API Reference",
+      "order": 29,
+      "path": "api/lua/v1/reference/services-contracts.md"
     },
     {
       "id": "architecture.overview",
