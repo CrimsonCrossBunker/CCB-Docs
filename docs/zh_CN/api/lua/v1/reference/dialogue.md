@@ -23,9 +23,9 @@ source_symbols:
 - CcbPlatformV1
 - ModDefinition
 source_queries: []
-source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
 authority: api-contract
-verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
 verified_at: '2026-12-16'
 generated: true
 generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 692490a7aa5c1c28a3642ddcd28326edf7e646430418c9a88ddd2b7cfa925cc4
+translation_source_fingerprint: 8538386eb3687cebad31fd7c1dfc0581e086594cd02e2cb391e10c7e60a4e3da
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -55,24 +55,24 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/6fcb4dc9389451a22f23a1322134ce9b4a416300
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/51d8531eed168fba4b86eeb6bb1a5a72e6da947d
 source_urls:
 - path: data/lua/reference/ccb_platform_api_v1.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/reference/ccb_platform_api_v1.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/reference/ccb_platform_api_v1.json
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.dialogue%29%3A+&body=Document+ID%3A+api.lua.v1.reference.dialogue%0ALanguage%3A+zh_CN%0AVerified+commit%3A+6fcb4dc9389451a22f23a1322134ce9b4a416300%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.dialogue%29%3A+&body=Document+ID%3A+api.lua.v1.reference.dialogue%0ALanguage%3A+zh_CN%0AVerified+commit%3A+51d8531eed168fba4b86eeb6bb1a5a72e6da947d%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Lua Platform v1：NPC 对话系统 (ccb.dialogue)
 
 > 本页由 CCB Lua Platform v1 契约清单与 LuaLS 声明自动生成，请勿手工编辑。
-> 验证提交: `6fcb4dc9389451a22f23a1322134ce9b4a416300` · [Lua Platform v1 总览](../overview.md) · [完整类与函数索引](class-index.md)
+> 验证提交: `51d8531eed168fba4b86eeb6bb1a5a72e6da947d` · [Lua Platform v1 总览](../overview.md) · [完整类与函数索引](class-index.md)
 
-<!-- ccb-lua-api-v1-summary: total_classes=1471 total_functions=2072 volume_classes=41 volume_functions=85 -->
+<!-- ccb-lua-api-v1-summary: total_classes=1492 total_functions=2095 volume_classes=41 volume_functions=85 -->
 **机器来源:** `data/lua/reference/ccb_platform_api_v1.json`, `data/lua/types/ccb_platform_v1.d.lua`
 
-**契约总览:** 全量 1471 个类、2072 个函数、54 个类型别名、183 个原生导出根（403 个注册源文件）；本卷收录 41 个类、85 个函数。
+**契约总览:** 全量 1492 个类、2095 个函数、55 个类型别名、183 个原生导出根（409 个注册源文件）；本卷收录 41 个类、85 个函数。
 
 **参考分卷导航:** [Lua Platform v1：入口与核心类型](entrypoint-and-core.md) · [Lua Platform v1：内容定义与构建器 (ccb.content)](content.md) · [Lua Platform v1：运行时与事件钩子 (ccb.runtime)](runtime-and-events.md) · [Lua Platform v1：领域服务接口 (ccb.services)](services.md) · **Lua Platform v1：NPC 对话系统 (ccb.dialogue)** · [Lua Platform v1：状态、任务与界面表现](state-tasks-presentation.md) · [Lua Platform v1：完整类与函数索引](class-index.md)
 
@@ -83,7 +83,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueApi
 
 <!-- ccb-lua-class:CcbPlatformDialogueApi -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13029</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13029)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13030</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L13030)
 
 **方法与函数 (3):**
 
@@ -96,7 +96,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### PlatformDialogueContext
 
 <!-- ccb-lua-class:PlatformDialogueContext -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12785</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12785)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12786</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L12786)
 
 **方法与函数 (38):**
 
@@ -144,7 +144,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### StaticDialogueActions
 
 <!-- ccb-lua-class:StaticDialogueActions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10313</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10313)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10313</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10313)
 
 **方法与函数 (24):**
 
@@ -178,7 +178,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### StaticDialoguePredicates
 
 <!-- ccb-lua-class:StaticDialoguePredicates -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10141</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10141)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10141</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10141)
 
 **方法与函数 (18):**
 
@@ -206,7 +206,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbDetachedDialogueParticipant
 
 <!-- ccb-lua-class:CcbDetachedDialogueParticipant -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12635</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12635)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12636</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L12636)
 
 **字段 (3):**
 
@@ -219,7 +219,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbInventoryConsumeDialogueSumValue
 
 <!-- ccb-lua-class:CcbInventoryConsumeDialogueSumValue -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:17495</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17495)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:17498</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L17498)
 
 **字段 (5):**
 
@@ -234,7 +234,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbNpcDialogueActionsApi
 
 <!-- ccb-lua-class:CcbNpcDialogueActionsApi -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:18108</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18108)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:18111</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L18111)
 
 **方法与函数 (2):**
 
@@ -246,7 +246,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbNpcDialogueMissions
 
 <!-- ccb-lua-class:CcbNpcDialogueMissions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:17866</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17866)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:17869</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L17869)
 
 **字段 (4):**
 
@@ -260,7 +260,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbNpcDialogueResult
 
 <!-- ccb-lua-class:CcbNpcDialogueResult -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:18119</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18119)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:18122</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L18122)
 
 **字段 (3):**
 
@@ -273,7 +273,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueDeferredTranslation
 
 <!-- ccb-lua-class:CcbPlatformDialogueDeferredTranslation -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12987</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12987)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12988</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L12988)
 
 **字段 (1):**
 
@@ -284,7 +284,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueEndHook
 
 <!-- ccb-lua-class:CcbPlatformDialogueEndHook -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12657</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12657)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12658</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L12658)
 
 **字段 (5):**
 
@@ -299,7 +299,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueExtensionDescriptor
 
 <!-- ccb-lua-class:CcbPlatformDialogueExtensionDescriptor -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13017</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13017)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13018</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L13018)
 
 **字段 (3):**
 
@@ -312,7 +312,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueLimits
 
 <!-- ccb-lua-class:CcbPlatformDialogueLimits -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13022</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13022)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13023</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L13023)
 
 **字段 (5):**
 
@@ -327,7 +327,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueOptionHook
 
 <!-- ccb-lua-class:CcbPlatformDialogueOptionHook -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12649)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12650</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L12650)
 
 **字段 (6):**
 
@@ -343,7 +343,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueRenderHook
 
 <!-- ccb-lua-class:CcbPlatformDialogueRenderHook -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13043</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13043)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13044</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L13044)
 
 **字段 (8):**
 
@@ -361,7 +361,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueResponse
 
 <!-- ccb-lua-class:CcbPlatformDialogueResponse -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12781</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12781)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12782</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L12782)
 
 **字段 (2):**
 
@@ -373,7 +373,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueResponseDescriptor
 
 <!-- ccb-lua-class:CcbPlatformDialogueResponseDescriptor -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12990</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12990)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12991</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L12991)
 
 **字段 (13):**
 
@@ -396,7 +396,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueStartHook
 
 <!-- ccb-lua-class:CcbPlatformDialogueStartHook -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12642</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12642)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:12643</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L12643)
 
 **字段 (5):**
 
@@ -411,7 +411,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformDialogueTopicDescriptor
 
 <!-- ccb-lua-class:CcbPlatformDialogueTopicDescriptor -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13008)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:13009</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L13009)
 
 **字段 (6):**
 
@@ -427,14 +427,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### StaticDialogueAction
 
 <!-- ccb-lua-class:StaticDialogueAction -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10300</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10300)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10300</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10300)
 
 A native effect usable in an ordered dialogue definition.
 
 ### StaticDialogueConditionalLine
 
 <!-- ccb-lua-class:StaticDialogueConditionalLine -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10251</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10251)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10251</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10251)
 
 **字段 (3):**
 
@@ -447,7 +447,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueEffectOptions
 
 <!-- ccb-lua-class:StaticDialogueEffectOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10302</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10302)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10302</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10302)
 
 **字段 (5):**
 
@@ -462,7 +462,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueEntryRule
 
 <!-- ccb-lua-class:StaticDialogueEntryRule -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10507</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10507)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10507</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10507)
 
 **字段 (5):**
 
@@ -477,7 +477,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueGenderedLine
 
 <!-- ccb-lua-class:StaticDialogueGenderedLine -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10241</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10241)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10241</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10241)
 
 **字段 (2):**
 
@@ -489,7 +489,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueHandlerLine
 
 <!-- ccb-lua-class:StaticDialogueHandlerLine -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10259</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10259)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10259</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10259)
 
 **字段 (1):**
 
@@ -500,7 +500,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueJoinedLine
 
 <!-- ccb-lua-class:StaticDialogueJoinedLine -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10248</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10248)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10248</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10248)
 
 **字段 (1):**
 
@@ -511,7 +511,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueLocalizedVariable
 
 <!-- ccb-lua-class:StaticDialogueLocalizedVariable -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10132</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10132) · **继承:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10132</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10132) · **继承:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
 
 **字段 (1):**
 
@@ -522,7 +522,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueMissionResult
 
 <!-- ccb-lua-class:StaticDialogueMissionResult -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10309</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10309)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10309</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10309)
 
 **字段 (2):**
 
@@ -534,7 +534,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueOpinion
 
 <!-- ccb-lua-class:StaticDialogueOpinion -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10458</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10458)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10458</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10458)
 
 **字段 (6):**
 
@@ -550,7 +550,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialogueOutcome
 
 <!-- ccb-lua-class:StaticDialogueOutcome -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10466</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10466)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10466</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10466)
 
 **字段 (5):**
 
@@ -565,7 +565,7 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialoguePetOptions
 
 <!-- ccb-lua-class:StaticDialoguePetOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10428</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10428)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10428</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10428)
 
 **字段 (4):**
 
@@ -579,14 +579,14 @@ A native effect usable in an ordered dialogue definition.
 ### StaticDialoguePredicate
 
 <!-- ccb-lua-class:StaticDialoguePredicate -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10123)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10123)
 
 A native predicate usable in ordered dialogue definitions.
 
 ### StaticDialogueRandomLine
 
 <!-- ccb-lua-class:StaticDialogueRandomLine -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10245</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10245)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10245</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10245)
 
 **字段 (1):**
 
@@ -597,7 +597,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueRepeatReply
 
 <!-- ccb-lua-class:StaticDialogueRepeatReply -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10500)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10500)
 
 **字段 (5):**
 
@@ -612,7 +612,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueReply
 
 <!-- ccb-lua-class:StaticDialogueReply -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10484</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10484) · **继承:** [<code>StaticDialogueOutcome</code>](#staticdialogueoutcome)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10484</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10484) · **继承:** [<code>StaticDialogueOutcome</code>](#staticdialogueoutcome)
 
 **字段 (14):**
 
@@ -636,7 +636,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueSpecialLine
 
 <!-- ccb-lua-class:StaticDialogueSpecialLine -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10256)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10256)
 
 **字段 (1):**
 
@@ -647,7 +647,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueStringVariable
 
 <!-- ccb-lua-class:StaticDialogueStringVariable -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10129</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10129) · **继承:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10129</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10129) · **继承:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
 
 **字段 (1):**
 
@@ -658,7 +658,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueTopicOptions
 
 <!-- ccb-lua-class:StaticDialogueTopicOptions -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10514</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10514)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10514</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10514)
 
 **字段 (7):**
 
@@ -675,7 +675,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueTrial
 
 <!-- ccb-lua-class:StaticDialogueTrial -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10477</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10477)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10477</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10477)
 
 **字段 (5):**
 
@@ -690,7 +690,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueTrialModifier
 
 <!-- ccb-lua-class:StaticDialogueTrialModifier -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10473</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10473)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10473</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10473)
 
 **字段 (2):**
 
@@ -702,7 +702,7 @@ A native predicate usable in ordered dialogue definitions.
 ### StaticDialogueVariable
 
 <!-- ccb-lua-class:StaticDialogueVariable -->
-**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L10125)
+**源码声明:** [<code>data/lua/types/ccb_platform_v1.d.lua:10125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/51d8531eed168fba4b86eeb6bb1a5a72e6da947d/data/lua/types/ccb_platform_v1.d.lua#L10125)
 
 **字段 (2):**
 

@@ -5093,9 +5093,9 @@ pages:
   source_symbols: &id226
   - DynamicDataLoader::initialize
   source_queries: &id227 []
-  source_fingerprint: ba8a09690d0bbcfd10c00a2ea797dec25c8266c98fa92bf2cf91589b75c11aed
+  source_fingerprint: cb69745f0db14608e583f763dcb26a95cd3235326decb9d6ccad4e0a21800a9c
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_json_eoc_reference.py
@@ -5104,7 +5104,7 @@ pages:
   translation_group: reference.json-object-types
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: bb1adbaad66e360dddfdaffabfe320b783f32ed5f08718a47aec4579e6a5551e
+  translation_source_fingerprint: 46f293fc65e4999987010acdc4030300f2a9ccfb83e58de0476e0bc777544161
   prerequisites: &id228
   - json.overview
   depends_on: &id229 []
@@ -5138,9 +5138,9 @@ pages:
   source_paths: *id225
   source_symbols: *id226
   source_queries: *id227
-  source_fingerprint: ba8a09690d0bbcfd10c00a2ea797dec25c8266c98fa92bf2cf91589b75c11aed
+  source_fingerprint: cb69745f0db14608e583f763dcb26a95cd3235326decb9d6ccad4e0a21800a9c
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_json_eoc_reference.py
@@ -5149,7 +5149,7 @@ pages:
   translation_group: reference.json-object-types
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: bb1adbaad66e360dddfdaffabfe320b783f32ed5f08718a47aec4579e6a5551e
+  translation_source_fingerprint: 46f293fc65e4999987010acdc4030300f2a9ccfb83e58de0476e0bc777544161
   prerequisites: *id228
   depends_on: *id229
   redirect_from: *id230
@@ -12418,9 +12418,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12429,7 +12429,7 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a8b17d77fb3dacddc84c03c6c3e4976d078cc1283aa17540dbe8b111645f8800
+  translation_source_fingerprint: b28fac2bd77876360e22bbb5ba02befa96675b7b769d67abc064cca723ac8a70
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12472,9 +12472,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12483,7 +12483,7 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a8b17d77fb3dacddc84c03c6c3e4976d078cc1283aa17540dbe8b111645f8800
+  translation_source_fingerprint: b28fac2bd77876360e22bbb5ba02befa96675b7b769d67abc064cca723ac8a70
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12526,9 +12526,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12537,7 +12537,7 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1bd3fa07e304fc329914994eb53d15e28930464b83017d49f7ce982ea14638a6
+  translation_source_fingerprint: febeb3d62ae4a03b12fce8bb1c16ed48458ce9467b8a80c59df806657a967ab0
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12580,9 +12580,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12591,7 +12591,7 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1bd3fa07e304fc329914994eb53d15e28930464b83017d49f7ce982ea14638a6
+  translation_source_fingerprint: febeb3d62ae4a03b12fce8bb1c16ed48458ce9467b8a80c59df806657a967ab0
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12634,9 +12634,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12645,7 +12645,7 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: bd77f41d8371a602b37718e331cf9c7259dc541a2d77eaf1978d67befba68c1e
+  translation_source_fingerprint: 723c558124c47ec84b240ed7dc880e22c9a873efd63799f46816d7c16450ea00
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12688,9 +12688,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12699,7 +12699,7 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: bd77f41d8371a602b37718e331cf9c7259dc541a2d77eaf1978d67befba68c1e
+  translation_source_fingerprint: 723c558124c47ec84b240ed7dc880e22c9a873efd63799f46816d7c16450ea00
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12742,9 +12742,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12753,7 +12753,7 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 0a705dab98e937039f3877808e37e9fcb3f734c9d30db4682bf415d631959a4e
+  translation_source_fingerprint: 4cd89a2cb405fa15e1d2644eedba2e7cb7b40578aaff3944e67f855821d7a890
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12796,9 +12796,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12807,7 +12807,7 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 0a705dab98e937039f3877808e37e9fcb3f734c9d30db4682bf415d631959a4e
+  translation_source_fingerprint: 4cd89a2cb405fa15e1d2644eedba2e7cb7b40578aaff3944e67f855821d7a890
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12850,9 +12850,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12861,7 +12861,7 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 692490a7aa5c1c28a3642ddcd28326edf7e646430418c9a88ddd2b7cfa925cc4
+  translation_source_fingerprint: 8538386eb3687cebad31fd7c1dfc0581e086594cd02e2cb391e10c7e60a4e3da
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12904,9 +12904,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12915,7 +12915,7 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 692490a7aa5c1c28a3642ddcd28326edf7e646430418c9a88ddd2b7cfa925cc4
+  translation_source_fingerprint: 8538386eb3687cebad31fd7c1dfc0581e086594cd02e2cb391e10c7e60a4e3da
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -12958,9 +12958,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -12969,7 +12969,7 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 33044c8333c5a739dd6755d495a833027b33c0b50779bea1c0b6d3e3f1002cdb
+  translation_source_fingerprint: 1d5acda8429edfc73a5560ba9fc56ff45a95bcfc6f4136096f40328c8bb5a2db
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -13012,9 +13012,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -13023,7 +13023,7 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 33044c8333c5a739dd6755d495a833027b33c0b50779bea1c0b6d3e3f1002cdb
+  translation_source_fingerprint: 1d5acda8429edfc73a5560ba9fc56ff45a95bcfc6f4136096f40328c8bb5a2db
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -13066,9 +13066,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -13077,7 +13077,7 @@ pages:
   translation_group: api.lua.v1.reference.class-index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 6055a85ae6a0cbb6d6a057908d66762857640b7d87e73dfc43d4ac05de4ce85c
+  translation_source_fingerprint: 6f14319e2bbe5a8b09fb4363dbfa93050939e9f784cddf60fafd15d588e6b5d9
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -13120,9 +13120,9 @@ pages:
   - CcbPlatformV1
   - ModDefinition
   source_queries: []
-  source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
+  source_fingerprint: 8de69d25c97be3869a14b92984d512ea7828fe3f18d5212c4c4c518da0f2cb59
   authority: api-contract
-  verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+  verified_commit: 51d8531eed168fba4b86eeb6bb1a5a72e6da947d
   verified_at: '2026-12-16'
   generated: true
   generated_by: scripts/generate_lua_platform_v1_reference.py
@@ -13131,7 +13131,7 @@ pages:
   translation_group: api.lua.v1.reference.class-index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 6055a85ae6a0cbb6d6a057908d66762857640b7d87e73dfc43d4ac05de4ce85c
+  translation_source_fingerprint: 6f14319e2bbe5a8b09fb4363dbfa93050939e9f784cddf60fafd15d588e6b5d9
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
