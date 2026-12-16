@@ -23,17 +23,17 @@ source_symbols:
 - CcbPlatformV1
 - ModDefinition
 source_queries: []
-source_fingerprint: 5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e
+source_fingerprint: 3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41
 authority: api-contract
-verified_commit: eee29a1f067d7477f055af0f203c69f0f09504c2
-verified_at: '2026-12-14'
+verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+verified_at: '2026-12-16'
 generated: true
 generated_by: scripts/generate_lua_platform_v1_reference.py
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0808bdd4ca2f2244e42cdc7376435a70164f259a426e8f2111f0bbb144aae065
+translation_source_fingerprint: 0a705dab98e937039f3877808e37e9fcb3f734c9d30db4682bf415d631959a4e
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -55,24 +55,24 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/eee29a1f067d7477f055af0f203c69f0f09504c2
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/6fcb4dc9389451a22f23a1322134ce9b4a416300
 source_urls:
 - path: data/lua/reference/ccb_platform_api_v1.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/reference/ccb_platform_api_v1.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/reference/ccb_platform_api_v1.json
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.services%29%3A+&body=Document+ID%3A+api.lua.v1.reference.services%0ALanguage%3A+en%0AVerified+commit%3A+eee29a1f067d7477f055af0f203c69f0f09504c2%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.services%29%3A+&body=Document+ID%3A+api.lua.v1.reference.services%0ALanguage%3A+en%0AVerified+commit%3A+6fcb4dc9389451a22f23a1322134ce9b4a416300%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Lua Platform v1: Domain Services (ccb.services)
 
 > Generated from CCB Lua Platform v1 contracts and LuaLS declarations; do not edit by hand.
-> Verified commit: `eee29a1f067d7477f055af0f203c69f0f09504c2` · [Lua Platform v1 Overview](../overview.md) · [Complete Class & Function Index](class-index.md)
+> Verified commit: `6fcb4dc9389451a22f23a1322134ce9b4a416300` · [Lua Platform v1 Overview](../overview.md) · [Complete Class & Function Index](class-index.md)
 
-<!-- ccb-lua-api-v1-summary: total_classes=1408 total_functions=1813 volume_classes=428 volume_functions=669 -->
+<!-- ccb-lua-api-v1-summary: total_classes=1471 total_functions=2072 volume_classes=491 volume_functions=928 -->
 **Machine source:** `data/lua/reference/ccb_platform_api_v1.json`, `data/lua/types/ccb_platform_v1.d.lua`
 
-**Contract summary:** 1408 classes, 1813 functions, 53 type aliases, 184 native export roots (391 registration files); this volume covers 428 classes and 669 functions.
+**Contract summary:** 1471 classes, 2072 functions, 54 type aliases, 183 native export roots (403 registration files); this volume covers 491 classes and 928 functions.
 
 **Reference Volumes:** [Lua Platform v1: Entrypoint and Core Types](entrypoint-and-core.md) · [Lua Platform v1: Content Definitions and Builders (ccb.content)](content.md) · [Lua Platform v1: Runtime and Event Hooks (ccb.runtime)](runtime-and-events.md) · **Lua Platform v1: Domain Services (ccb.services)** · [Lua Platform v1: NPC Dialogue System (ccb.dialogue)](dialogue.md) · [Lua Platform v1: State, Tasks, and Presentation](state-tasks-presentation.md) · [Lua Platform v1: Complete Class and Function Index](class-index.md)
 
@@ -89,59 +89,62 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>ccb.services.tileset</code> | [<code>CcbPlatformTilesetApi</code>](#ccbplatformtilesetapi) | 2 |
 | <code>ccb.services.achievements</code> | [<code>CcbPlatformAchievementsApi</code>](#ccbplatformachievementsapi) | 1 |
 | <code>ccb.services.activities</code> | [<code>CcbPlatformActivitiesApi</code>](#ccbplatformactivitiesapi) | 20 |
-| <code>ccb.services.addictions</code> | <code>CcbAddictionsApi</code> | 0 |
-| <code>ccb.services.bionics</code> | [<code>CcbPlatformBionicsApi</code>](#ccbplatformbionicsapi) | 3 |
+| <code>ccb.services.addictions</code> | [<code>CcbAddictionsApi</code>](#ccbaddictionsapi) | 8 |
+| <code>ccb.services.bionics</code> | [<code>CcbPlatformBionicsApi</code>](#ccbplatformbionicsapi) | 14 |
 | <code>ccb.services.camps</code> | [<code>CcbCampsApi</code>](#ccbcampsapi) | 10 |
-| <code>ccb.services.characters</code> | [<code>CcbCharactersApi</code>](#ccbcharactersapi) | 44 |
-| <code>ccb.services.constants</code> | <code>CcbConstantsApi</code> | 0 |
-| <code>ccb.services.coords</code> | [<code>CcbCoordsApi</code>](#ccbcoordsapi) | 5 |
+| <code>ccb.services.characters</code> | [<code>CcbCharactersApi</code>](#ccbcharactersapi) | 60 |
+| <code>ccb.services.constants</code> | [<code>CcbConstantsApi</code>](#ccbconstantsapi) | 1 |
+| <code>ccb.services.coords</code> | [<code>CcbCoordsApi</code>](#ccbcoordsapi) | 45 |
 | <code>ccb.services.crafting</code> | [<code>CcbCraftingApi</code>](#ccbcraftingapi) | 1 |
 | <code>ccb.services.creatures</code> | [<code>CcbCreaturesApi</code>](#ccbcreaturesapi) | 17 |
-| <code>ccb.services.effects</code> | [<code>CcbEffectsApi</code>](#ccbeffectsapi) | 5 |
-| <code>ccb.services.enums</code> | <code>CcbEnumsApi</code> | 0 |
+| <code>ccb.services.effects</code> | [<code>CcbEffectsApi</code>](#ccbeffectsapi) | 8 |
+| <code>ccb.services.enums</code> | [<code>CcbEnumsApi</code>](#ccbenumsapi) | 5 |
 | <code>ccb.services.factions</code> | [<code>CcbFactionsApi</code>](#ccbfactionsapi) | 15 |
-| <code>ccb.services.followers</code> | <code>CcbFollowersApi</code> | 0 |
+| <code>ccb.services.followers</code> | [<code>CcbFollowersApi</code>](#ccbfollowersapi) | 3 |
 | <code>ccb.services.handles</code> | [<code>CcbHandlesApi</code>](entrypoint-and-core.md#ccbhandlesapi) | 1 |
 | <code>ccb.services.interaction</code> | [<code>CcbPlatformInteractionApi</code>](#ccbplatforminteractionapi) | 4 |
 | <code>ccb.services.hordes</code> | [<code>CcbHordesApi</code>](#ccbhordesapi) | 17 |
 | <code>ccb.services.inventory</code> | [<code>CcbPlatformInventoryApi</code>](#ccbplatforminventoryapi) | 2 |
 | <code>ccb.services.items</code> | [<code>CcbItemsApi</code>](#ccbitemsapi) | 29 |
 | <code>ccb.services.item_categories</code> | [<code>CcbItemCategoriesApi</code>](#ccbitemcategoriesapi) | 3 |
-| <code>ccb.services.martial_arts</code> | [<code>CcbPlatformMartialArtsApi</code>](#ccbplatformmartialartsapi) | 6 |
-| <code>ccb.services.messages</code> | [<code>CcbPlatformMessagesApi</code>](#ccbplatformmessagesapi) | 3 |
+| <code>ccb.services.martial_arts</code> | [<code>CcbPlatformMartialArtsApi</code>](#ccbplatformmartialartsapi) | 15 |
+| <code>ccb.services.messages</code> | [<code>CcbPlatformMessagesApi</code>](#ccbplatformmessagesapi) | 4 |
 | <code>ccb.services.missions</code> | [<code>CcbMissionsApi</code>](#ccbmissionsapi) | 21 |
+| <code>ccb.services.mods</code> | [<code>CcbModsApi</code>](#ccbmodsapi) | 2 |
 | <code>ccb.services.morale</code> | [<code>CcbPlatformMoraleApi</code>](#ccbplatformmoraleapi) | 2 |
 | <code>ccb.services.mapgen</code> | [<code>CcbMapgenApi</code>](#ccbmapgenapi) | 10 |
 | <code>ccb.services.map</code> | [<code>CcbMapApi</code>](#ccbmapapi) | 4 |
-| <code>ccb.services.mutations</code> | [<code>CcbMutationsApi</code>](#ccbmutationsapi) | 19 |
-| <code>ccb.services.needs</code> | [<code>CcbNeedsApi</code>](#ccbneedsapi) | 12 |
+| <code>ccb.services.mutations</code> | [<code>CcbMutationsApi</code>](#ccbmutationsapi) | 23 |
+| <code>ccb.services.needs</code> | [<code>CcbNeedsApi</code>](#ccbneedsapi) | 28 |
 | <code>ccb.services.npcs</code> | [<code>CcbNpcsApi</code>](#ccbnpcsapi) | 55 |
-| <code>ccb.services.overmap</code> | [<code>CcbOvermapApi</code>](#ccbovermapapi) | 11 |
-| <code>ccb.services.proficiencies</code> | [<code>CcbProficienciesApi</code>](#ccbproficienciesapi) | 5 |
+| <code>ccb.services.options</code> | [<code>CcbOptionsApi</code>](#ccboptionsapi) | 1 |
+| <code>ccb.services.overmap</code> | [<code>CcbOvermapApi</code>](#ccbovermapapi) | 20 |
+| <code>ccb.services.proficiencies</code> | [<code>CcbProficienciesApi</code>](#ccbproficienciesapi) | 12 |
 | <code>ccb.services.progression</code> | [<code>CcbPlatformProgressionApi</code>](#ccbplatformprogressionapi) | 1 |
 | <code>ccb.services.random</code> | [<code>CcbPlatformRandomApi</code>](#ccbplatformrandomapi) | 10 |
-| <code>ccb.services.recipes</code> | [<code>CcbPlatformRecipesApi</code>](#ccbplatformrecipesapi) | 10 |
-| <code>ccb.services.relocation</code> | [<code>CcbRelocationApi</code>](#ccbrelocationapi) | 10 |
-| <code>ccb.services.requirements</code> | [<code>CcbRequirementsApi</code>](#ccbrequirementsapi) | 3 |
-| <code>ccb.services.registry</code> | [<code>CcbRegistryApi</code>](#ccbregistryapi) | 3 |
-| <code>ccb.services.serde</code> | <code>CcbSerdeApi</code> | 0 |
-| <code>ccb.services.skills</code> | [<code>CcbSkillsApi</code>](#ccbskillsapi) | 5 |
-| <code>ccb.services.sound</code> | [<code>CcbPlatformSoundApi</code>](#ccbplatformsoundapi) | 3 |
-| <code>ccb.services.monsters</code> | [<code>CcbMonstersApi</code>](#ccbmonstersapi) | 9 |
-| <code>ccb.services.spawns</code> | [<code>CcbSpawnsApi</code>](#ccbspawnsapi) | 5 |
-| <code>ccb.services.spells</code> | [<code>CcbSpellsApi</code>](#ccbspellsapi) | 14 |
-| <code>ccb.services.statistics</code> | <code>CcbStatisticsApi</code> | 0 |
-| <code>ccb.services.targeting</code> | [<code>CcbTargetingApi</code>](#ccbtargetingapi) | 3 |
-| <code>ccb.services.time</code> | [<code>CcbTimeApi</code>](#ccbtimeapi) | 7 |
+| <code>ccb.services.recipes</code> | [<code>CcbPlatformRecipesApi</code>](#ccbplatformrecipesapi) | 11 |
+| <code>ccb.services.relocation</code> | [<code>CcbRelocationApi</code>](#ccbrelocationapi) | 12 |
+| <code>ccb.services.requirements</code> | [<code>CcbRequirementsApi</code>](#ccbrequirementsapi) | 4 |
+| <code>ccb.services.registry</code> | [<code>CcbRegistryApi</code>](#ccbregistryapi) | 5 |
+| <code>ccb.services.safety</code> | [<code>CcbSafetyApi</code>](#ccbsafetyapi) | 1 |
+| <code>ccb.services.serde</code> | [<code>CcbSerdeApi</code>](#ccbserdeapi) | 3 |
+| <code>ccb.services.skills</code> | [<code>CcbSkillsApi</code>](#ccbskillsapi) | 10 |
+| <code>ccb.services.sound</code> | [<code>CcbPlatformSoundApi</code>](#ccbplatformsoundapi) | 6 |
+| <code>ccb.services.monsters</code> | [<code>CcbMonstersApi</code>](#ccbmonstersapi) | 13 |
+| <code>ccb.services.spawns</code> | [<code>CcbSpawnsApi</code>](#ccbspawnsapi) | 9 |
+| <code>ccb.services.spells</code> | [<code>CcbSpellsApi</code>](#ccbspellsapi) | 31 |
+| <code>ccb.services.statistics</code> | [<code>CcbStatisticsApi</code>](#ccbstatisticsapi) | 10 |
+| <code>ccb.services.targeting</code> | [<code>CcbTargetingApi</code>](#ccbtargetingapi) | 10 |
+| <code>ccb.services.time</code> | [<code>CcbTimeApi</code>](#ccbtimeapi) | 13 |
 | <code>ccb.services.trade</code> | [<code>CcbTradeApi</code>](#ccbtradeapi) | 7 |
 | <code>ccb.services.types</code> | [<code>CcbTypesApi</code>](#ccbtypesapi) | 2 |
-| <code>ccb.services.units</code> | <code>CcbUnitsApi</code> | 0 |
+| <code>ccb.services.units</code> | [<code>CcbUnitsApi</code>](#ccbunitsapi) | 3 |
 | <code>ccb.services.variables</code> | [<code>CcbVariablesApi</code>](#ccbvariablesapi) | 19 |
 | <code>ccb.services.vehicles</code> | [<code>CcbVehiclesApi</code>](#ccbvehiclesapi) | 22 |
-| <code>ccb.services.vitamins</code> | [<code>CcbVitaminsApi</code>](#ccbvitaminsapi) | 1 |
+| <code>ccb.services.vitamins</code> | [<code>CcbVitaminsApi</code>](#ccbvitaminsapi) | 7 |
 | <code>ccb.services.weather</code> | [<code>CcbWeatherApi</code>](#ccbweatherapi) | 21 |
 | <code>ccb.services.wounds</code> | [<code>CcbPlatformWoundsApi</code>](#ccbplatformwoundsapi) | 5 |
-| <code>ccb.services.world</code> | [<code>CcbWorldApi</code>](#ccbworldapi) | 11 |
+| <code>ccb.services.world</code> | [<code>CcbWorldApi</code>](#ccbworldapi) | 25 |
 | <code>ccb.services.zones</code> | [<code>CcbZonesApi</code>](#ccbzonesapi) | 12 |
 | <code>ccb.services.gameplay</code> | [<code>CcbPlatformGameplayApi</code>](#ccbplatformgameplayapi) | 0 |
 | <code>ccb.services.equipment</code> | [<code>CcbEquipmentApi</code>](#ccbequipmentapi) | 4 |
@@ -151,9 +154,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbPlatformServices
 
 <!-- ccb-lua-class:CcbPlatformServices -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15418</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15418)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16370)
 
-**Fields (63):**
+**Fields (66):**
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -185,12 +188,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>martial_arts</code> | <code>CcbPlatformMartialArtsApi</code> | none |
 | <code>messages</code> | <code>CcbPlatformMessagesApi</code> | none |
 | <code>missions</code> | <code>CcbMissionsApi</code> | none |
+| <code>mods</code> | <code>CcbModsApi</code> | none |
 | <code>morale</code> | <code>CcbPlatformMoraleApi</code> | none |
 | <code>mapgen</code> | <code>CcbMapgenApi</code> | none |
 | <code>map</code> | <code>CcbMapApi</code> | Token-gated loaded map tile snapshots and edits. |
 | <code>mutations</code> | <code>CcbMutationsApi</code> | none |
 | <code>needs</code> | <code>CcbNeedsApi</code> | none |
 | <code>npcs</code> | <code>CcbNpcsApi</code> | none |
+| <code>options</code> | <code>CcbOptionsApi</code> | none |
 | <code>overmap</code> | <code>CcbOvermapApi</code> | none |
 | <code>proficiencies</code> | <code>CcbProficienciesApi</code> | none |
 | <code>progression</code> | <code>CcbPlatformProgressionApi</code> | none |
@@ -199,6 +204,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>relocation</code> | <code>CcbRelocationApi</code> | none |
 | <code>requirements</code> | <code>CcbRequirementsApi</code> | none |
 | <code>registry</code> | <code>CcbRegistryApi</code> | Read-only native definition registry. |
+| <code>safety</code> | <code>CcbSafetyApi</code> | none |
 | <code>serde</code> | <code>CcbSerdeApi</code> | none |
 | <code>skills</code> | <code>CcbSkillsApi</code> | none |
 | <code>sound</code> | <code>CcbPlatformSoundApi</code> | none |
@@ -251,7 +257,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CampBlueprintNeeds
 
 <!-- ccb-lua-class:CampBlueprintNeeds -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1631</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L1631)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2039</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L2039)
 
 **Fields (5):**
 
@@ -266,7 +272,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CampBlueprintOptions
 
 <!-- ccb-lua-class:CampBlueprintOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1638</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L1638)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L2046)
 
 **Fields (9):**
 
@@ -285,7 +291,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CampBlueprintToken
 
 <!-- ccb-lua-class:CampBlueprintToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1627</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L1627)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2035</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L2035)
 
 **Fields (2):**
 
@@ -297,7 +303,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CampExpansionToken
 
 <!-- ccb-lua-class:CampExpansionToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13594</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13594)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14081</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14081)
 
 **Fields (8):**
 
@@ -315,7 +321,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CampMigrationOptions
 
 <!-- ccb-lua-class:CampMigrationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7657</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7657)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8093</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L8093)
 
 **Fields (3):**
 
@@ -328,7 +334,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CampTaskToken
 
 <!-- ccb-lua-class:CampTaskToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13729</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13729)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14216</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14216)
 
 **Fields (11):**
 
@@ -346,10 +352,87 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>worker_identity_generation</code> | <code>integer</code> | Persisted worker identity generation. |
 | <code>is_valid</code> | <code>fun(self: CampTaskToken): boolean</code> | False after runtime/world/camp/actor/task retirement. |
 
+### CcbAchievementQueryOptions
+
+<!-- ccb-lua-class:CcbAchievementQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18649)
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
+| <code>conduct?</code> | <code>boolean</code> | Filter conduct achievements. |
+| <code>manually_given?</code> | <code>boolean</code> | Filter manually-given achievements. |
+| <code>completion?</code> | <code>string</code> | Filter completion status. |
+| <code>valid?</code> | <code>boolean</code> | Filter valid achievements. |
+
+### CcbAchievementsApi
+
+<!-- ccb-lua-class:CcbAchievementsApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18658</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18658)
+
+**Methods and Functions (7):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbAchievementsApi.definition --><code>CcbAchievementsApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;achievement&gt;. | <code>table</code> — Detached achievement definition snapshot. | none |
+| <!-- ccb-lua-function:CcbAchievementsApi.definitions --><code>CcbAchievementsApi.definitions(options)</code> | <code>options?</code>: <code>CcbAchievementQueryOptions</code> | <code>table</code> — Detached bounded page of achievement definitions. | none |
+| <!-- ccb-lua-function:CcbAchievementsApi.get --><code>CcbAchievementsApi.get(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;achievement&gt;. | <code>CcbResult</code> — result `value` is a detached live achievement state snapshot. | none |
+| <!-- ccb-lua-function:CcbAchievementsApi.list --><code>CcbAchievementsApi.list(options)</code> | <code>options?</code>: <code>CcbAchievementQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of live achievement state snapshots. | none |
+| <!-- ccb-lua-function:CcbAchievementsApi.report --><code>CcbAchievementsApi.report(id, completion)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;achievement&gt;.<br><code>completion</code>: <code>string</code> — Completion status reported for a manual achievement. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbAchievementsApi.reset --><code>CcbAchievementsApi.reset(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;achievement&gt;. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbAchievementsApi.set_enabled --><code>CcbAchievementsApi.set_enabled(enabled)</code> | <code>enabled</code>: <code>boolean</code> — Enable or disable achievement tracking. | <code>CcbResult</code> | none |
+
+### CcbAddictionQueryOptions
+
+<!-- ccb-lua-class:CcbAddictionQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16163)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
+
+### CcbAddictionSetAdjustments
+
+<!-- ccb-lua-class:CcbAddictionSetAdjustments -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16168</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16168)
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>intensity?</code> | <code>integer</code> | Target addiction intensity. |
+| <code>sated?</code> | <code>integer</code> | Target sated duration/ticks. |
+
+### CcbAddictionsApi
+
+<!-- ccb-lua-class:CcbAddictionsApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16172</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16172)
+
+**Methods and Functions (8):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbAddictionsApi.definition --><code>CcbAddictionsApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;addiction&gt;. | <code>table</code> — Detached addiction definition snapshot. | none |
+| <!-- ccb-lua-function:CcbAddictionsApi.definitions --><code>CcbAddictionsApi.definitions(options)</code> | <code>options?</code>: <code>CcbAddictionQueryOptions</code> | <code>table</code> — Detached bounded page of registered addiction definitions. | none |
+| <!-- ccb-lua-function:CcbAddictionsApi.expose --><code>CcbAddictionsApi.expose(character, id, strength)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;addiction&gt;.<br><code>strength</code>: <code>integer</code> — Exposure strength. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbAddictionsApi.get --><code>CcbAddictionsApi.get(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;addiction&gt;. | <code>CcbResult</code> — result `value` is a detached addiction state snapshot. | none |
+| <!-- ccb-lua-function:CcbAddictionsApi.list --><code>CcbAddictionsApi.list(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>options?</code>: <code>CcbAddictionQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of active addiction snapshots. | none |
+| <!-- ccb-lua-function:CcbAddictionsApi.remove --><code>CcbAddictionsApi.remove(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;addiction&gt;. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbAddictionsApi.run_effect --><code>CcbAddictionsApi.run_effect(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;addiction&gt;. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbAddictionsApi.set --><code>CcbAddictionsApi.set(character, id, adjustments)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;addiction&gt;.<br><code>adjustments</code>: <code>CcbAddictionSetAdjustments</code> | <code>CcbResult</code> | none |
+
 ### CcbAvatarTeleportOptions
 
 <!-- ccb-lua-class:CcbAvatarTeleportOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14554</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14554)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15290</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15290)
 
 **Fields (2):**
 
@@ -361,7 +444,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbAvatarTeleportResult
 
 <!-- ccb-lua-class:CcbAvatarTeleportResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14566</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14566) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15302</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15302) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (2):**
 
@@ -373,7 +456,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbAvatarTeleportValue
 
 <!-- ccb-lua-class:CcbAvatarTeleportValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14558</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14558)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15294</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15294)
 
 **Fields (6):**
 
@@ -386,10 +469,23 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>position</code> | <code>TripointCoord</code> | Current absolute map-square position after the attempt. |
 | <code>overmap_terrain</code> | <code>TripointCoord</code> | Absolute overmap-terrain position derived from the current map-square position. |
 
+### CcbBionicConfigureOptions
+
+<!-- ccb-lua-class:CcbBionicConfigureOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19556</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19556)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>auto_shutdown?</code> | <code>boolean</code> | Whether the bionic shuts down automatically at low power. |
+| <code>safe_fuel_threshold?</code> | <code>number</code> | Safe fuel threshold percentage. |
+| <code>show_sprite?</code> | <code>boolean</code> | Whether to render the bionic sprite. |
+
 ### CcbBionicDefinition
 
 <!-- ccb-lua-class:CcbBionicDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17730)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18942</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18942)
 
 Bionic definition field shape confirmed by current migration sources. Other snapshot fields are not declared here until their Lua contract is audited.
 
@@ -399,10 +495,23 @@ Bionic definition field shape confirmed by current migration sources. Other snap
 | --- | --- | --- |
 | <code>name</code> | <code>string</code> | Localized display name. |
 
+### CcbBionicDefinitionQueryOptions
+
+<!-- ccb-lua-class:CcbBionicDefinitionQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19551</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19551)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
+
 ### CcbBionicsApi
 
 <!-- ccb-lua-class:CcbBionicsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17733</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17733)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18945</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18945)
 
 **Methods and Functions (5):**
 
@@ -417,7 +526,7 @@ Bionic definition field shape confirmed by current migration sources. Other snap
 ### CcbBodyPartIdResult
 
 <!-- ccb-lua-class:CcbBodyPartIdResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14034</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14034) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14521</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14521) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 by the same generation-safe native layer used by `ccb.services.characters`.
 
@@ -430,7 +539,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbBodyPartsResult
 
 <!-- ccb-lua-class:CcbBodyPartsResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14037</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14037) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14524</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14524) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -441,7 +550,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbBoundedItemList
 
 <!-- ccb-lua-class:CcbBoundedItemList -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18836</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18836)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20362</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20362)
 
 **Fields (5):**
 
@@ -456,7 +565,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampCreateOptions
 
 <!-- ccb-lua-class:CcbCampCreateOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13973)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14460</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14460)
 
 **Fields (1):**
 
@@ -467,7 +576,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampExpansionDirection
 
 <!-- ccb-lua-class:CcbCampExpansionDirection -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13858</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13858)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14345</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14345)
 
 **Fields (2):**
 
@@ -479,7 +588,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampExpansionPage
 
 <!-- ccb-lua-class:CcbCampExpansionPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13879</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13879)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14366</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14366)
 
 **Fields (8):**
 
@@ -497,7 +606,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampExpansionPageOptions
 
 <!-- ccb-lua-class:CcbCampExpansionPageOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13875</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13875)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14362</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14362)
 
 **Fields (2):**
 
@@ -509,7 +618,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampExpansionSnapshot
 
 <!-- ccb-lua-class:CcbCampExpansionSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13862</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13862)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14349</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14349)
 
 **Fields (11):**
 
@@ -530,7 +639,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampExpansionsApi
 
 <!-- ccb-lua-class:CcbCampExpansionsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13889</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13889)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14376</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14376)
 
 **Methods and Functions (4):**
 
@@ -544,7 +653,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampFoodApi
 
 <!-- ccb-lua-class:CcbCampFoodApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13579</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13579)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14066</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14066)
 
 **Methods and Functions (2):**
 
@@ -556,7 +665,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampFoodMutation
 
 <!-- ccb-lua-class:CcbCampFoodMutation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13570</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13570)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14057)
 
 **Fields (7):**
 
@@ -573,7 +682,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampFoodSnapshot
 
 <!-- ccb-lua-class:CcbCampFoodSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13525</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13525)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14012</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14012)
 
 **Fields (2):**
 
@@ -585,7 +694,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampInventoryApi
 
 <!-- ccb-lua-class:CcbCampInventoryApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13932</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13932)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14419</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14419)
 
 **Methods and Functions (1):**
 
@@ -596,7 +705,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampListOptions
 
 <!-- ccb-lua-class:CcbCampListOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13941</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13941)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14428</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14428)
 
 **Fields (2):**
 
@@ -608,7 +717,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampListPage
 
 <!-- ccb-lua-class:CcbCampListPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13957</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13957)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14444</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14444)
 
 **Fields (6):**
 
@@ -624,7 +733,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampRecipeEscrowItemSnapshot
 
 <!-- ccb-lua-class:CcbCampRecipeEscrowItemSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13705</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13705)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14192</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14192)
 
 **Fields (8):**
 
@@ -642,7 +751,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampRecipeEscrowPage
 
 <!-- ccb-lua-class:CcbCampRecipeEscrowPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13715</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13715)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14202</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14202)
 
 **Fields (6):**
 
@@ -658,7 +767,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampRecipeHolder
 
 <!-- ccb-lua-class:CcbCampRecipeHolder -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13619</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13619)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14106</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14106)
 
 **Fields (3):**
 
@@ -671,7 +780,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampRecipeHolderSnapshot
 
 <!-- ccb-lua-class:CcbCampRecipeHolderSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13699)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14186</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14186)
 
 **Fields (4):**
 
@@ -685,7 +794,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampRecipeItemRequest
 
 <!-- ccb-lua-class:CcbCampRecipeItemRequest -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13693</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13693)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14180</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14180)
 
 **Fields (4):**
 
@@ -699,7 +808,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampRecipeWorkDescriptor
 
 <!-- ccb-lua-class:CcbCampRecipeWorkDescriptor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13624</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13624)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14111</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14111)
 
 **Fields (5):**
 
@@ -714,7 +823,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampRecipeWorkSnapshot
 
 <!-- ccb-lua-class:CcbCampRecipeWorkSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13661</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13661)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14148</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14148)
 
 **Fields (5):**
 
@@ -729,7 +838,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampResourceChange
 
 <!-- ccb-lua-class:CcbCampResourceChange -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13521</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13521)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14008)
 
 **Fields (2):**
 
@@ -741,7 +850,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampResourceEntry
 
 <!-- ccb-lua-class:CcbCampResourceEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13515)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14002</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14002)
 
 **Fields (4):**
 
@@ -755,7 +864,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampResourcePage
 
 <!-- ccb-lua-class:CcbCampResourcePage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13529</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13529)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14016</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14016)
 
 **Fields (9):**
 
@@ -774,7 +883,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampResourceWorkChange
 
 <!-- ccb-lua-class:CcbCampResourceWorkChange -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13608</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13608)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14095</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14095)
 
 **Fields (2):**
 
@@ -786,7 +895,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampResourceWorkDescriptor
 
 <!-- ccb-lua-class:CcbCampResourceWorkDescriptor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13612</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13612)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14099</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14099)
 
 **Fields (5):**
 
@@ -801,7 +910,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampResourcesApi
 
 <!-- ccb-lua-class:CcbCampResourcesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13541</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13541)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14028</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14028)
 
 **Methods and Functions (4):**
 
@@ -815,7 +924,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampSnapshot
 
 <!-- ccb-lua-class:CcbCampSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13945</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13945)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14432</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14432)
 
 **Fields (10):**
 
@@ -835,7 +944,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampStorageTile
 
 <!-- ccb-lua-class:CcbCampStorageTile -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13918</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13918)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14405</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14405)
 
 **Fields (1):**
 
@@ -846,7 +955,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampStorageTilePage
 
 <!-- ccb-lua-class:CcbCampStorageTilePage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13921</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13921)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14408)
 
 **Fields (9):**
 
@@ -865,7 +974,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampTaskPage
 
 <!-- ccb-lua-class:CcbCampTaskPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13767</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13767)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14254</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14254)
 
 **Fields (10):**
 
@@ -885,7 +994,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampTaskReservation
 
 <!-- ccb-lua-class:CcbCampTaskReservation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13723</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13723)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14210</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14210)
 
 **Fields (4):**
 
@@ -899,7 +1008,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampTaskSnapshot
 
 <!-- ccb-lua-class:CcbCampTaskSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13742</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13742)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14229</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14229)
 
 **Fields (23):**
 
@@ -932,7 +1041,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampTasksApi
 
 <!-- ccb-lua-class:CcbCampTasksApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13779</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13779)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14266</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14266)
 
 **Methods and Functions (10):**
 
@@ -952,7 +1061,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampUpgradeCoreTarget
 
 <!-- ccb-lua-class:CcbCampUpgradeCoreTarget -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13637)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14124</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14124)
 
 **Fields (5):**
 
@@ -967,7 +1076,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampUpgradeCoreTargetSnapshot
 
 <!-- ccb-lua-class:CcbCampUpgradeCoreTargetSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13668</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13668)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14155</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14155)
 
 **Fields (5):**
 
@@ -982,7 +1091,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampUpgradeExpansionTarget
 
 <!-- ccb-lua-class:CcbCampUpgradeExpansionTarget -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13644</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13644)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14131</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14131)
 
 **Fields (5):**
 
@@ -997,7 +1106,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampUpgradeExpansionTargetSnapshot
 
 <!-- ccb-lua-class:CcbCampUpgradeExpansionTargetSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13675</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13675)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14162</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14162)
 
 **Fields (6):**
 
@@ -1013,7 +1122,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampUpgradeMapgenArgument
 
 <!-- ccb-lua-class:CcbCampUpgradeMapgenArgument -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13631</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13631)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14118</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14118)
 
 **Fields (2):**
 
@@ -1025,7 +1134,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampUpgradeWorkDescriptor
 
 <!-- ccb-lua-class:CcbCampUpgradeWorkDescriptor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13653</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13653)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14140</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14140)
 
 **Fields (6):**
 
@@ -1041,7 +1150,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampUpgradeWorkSnapshot
 
 <!-- ccb-lua-class:CcbCampUpgradeWorkSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13685</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13685)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14172</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14172)
 
 **Fields (6):**
 
@@ -1057,7 +1166,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCampsApi
 
 <!-- ccb-lua-class:CcbCampsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13965</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13965)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14452</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14452)
 
 **Fields (5):**
 
@@ -1087,7 +1196,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCharacterActivityStateSnapshot
 
 <!-- ccb-lua-class:CcbCharacterActivityStateSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18777</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18777)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20236)
 
 **Fields (3):**
 
@@ -1100,7 +1209,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCharacterAdjustmentResult
 
 <!-- ccb-lua-class:CcbCharacterAdjustmentResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14104</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14104) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14591</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14591) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -1111,7 +1220,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCharacterAdjustmentValue
 
 <!-- ccb-lua-class:CcbCharacterAdjustmentValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14100</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14100)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14587</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14587)
 
 **Fields (2):**
 
@@ -1123,7 +1232,7 @@ by the same generation-safe native layer used by `ccb.services.characters`.
 ### CcbCharacterAdjustments
 
 <!-- ccb-lua-class:CcbCharacterAdjustments -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14087</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14087)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14574</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14574)
 
 Only the listed fields are accepted; each supplied integer must be within [-1000000, 1000000] (except `cash`, which accepts [-1000000000, 1000000000]).
 
@@ -1143,10 +1252,41 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>stored_kcal?</code> | <code>integer</code> | Stored-calorie delta. |
 | <code>cash?</code> | <code>integer</code> | Cash delta in cents (bounded to ±1000000000). |
 
+### CcbCharacterAttackOptions
+
+<!-- ccb-lua-class:CcbCharacterAttackOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14864</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14864)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>allow_special?</code> | <code>boolean</code> | Allow special attack triggers. |
+| <code>allow_unarmed?</code> | <code>boolean</code> | Allow unarmed attack fallback. |
+| <code>forced_movecost?</code> | <code>integer</code> | Override native move cost for the attack. |
+
+### CcbCharacterAttributeMutation
+
+<!-- ccb-lua-class:CcbCharacterAttributeMutation -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14904</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14904)
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>strength_base?</code> | <code>integer</code> | Base strength value or delta. |
+| <code>dexterity_base?</code> | <code>integer</code> | Base dexterity value or delta. |
+| <code>intelligence_base?</code> | <code>integer</code> | Base intelligence value or delta. |
+| <code>perception_base?</code> | <code>integer</code> | Base perception value or delta. |
+| <code>strength_bonus?</code> | <code>integer</code> | Bonus strength value or delta. |
+| <code>dexterity_bonus?</code> | <code>integer</code> | Bonus dexterity value or delta. |
+| <code>intelligence_bonus?</code> | <code>integer</code> | Bonus intelligence value or delta. |
+| <code>perception_bonus?</code> | <code>integer</code> | Bonus perception value or delta. |
+
 ### CcbCharacterAttributesSnapshot
 
 <!-- ccb-lua-class:CcbCharacterAttributesSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18812)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20336</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20336)
 
 **Fields (12):**
 
@@ -1165,10 +1305,28 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>perception_bonus</code> | <code>integer</code> | Native perception bonus. |
 | <code>intelligence_bonus</code> | <code>integer</code> | Native intelligence bonus. |
 
+### CcbCharacterBodyPartChoiceOptions
+
+<!-- ccb-lua-class:CcbCharacterBodyPartChoiceOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14894</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14894)
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>title?</code> | <code>string</code> | Prompt title. |
+| <code>source?</code> | <code>string</code> | Selection source mode. |
+| <code>body_part?</code> | <code>GameId</code> | Explicit pre-selected GameId&lt;body_part&gt;. |
+| <code>wounded?</code> | <code>boolean</code> | Restrict to wounded body parts. |
+| <code>types?</code> | <code>string[]</code> | Allowed body-part type names. |
+| <code>exclude_types?</code> | <code>string[]</code> | Excluded body-part type names. |
+| <code>flags?</code> | <code>string[]</code> | Required body-part flags. |
+| <code>exclude_flags?</code> | <code>string[]</code> | Excluded body-part flags. |
+
 ### CcbCharacterBodyPartPickOptions
 
 <!-- ccb-lua-class:CcbCharacterBodyPartPickOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14210</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14210)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14697</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14697)
 
 **Fields (7):**
 
@@ -1182,10 +1340,24 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>title?</code> | <code>string</code> | Accepted but ignored by the non-interactive picker. |
 | <code>allow_cancel?</code> | <code>boolean</code> | Accepted but ignored by the non-interactive picker. |
 
+### CcbCharacterCarryingSnapshot
+
+<!-- ccb-lua-class:CcbCharacterCarryingSnapshot -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20282</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20282)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>weight_grams</code> | <code>integer</code> | none |
+| <code>weight_capacity_grams</code> | <code>integer</code> | none |
+| <code>free_weight_capacity_grams</code> | <code>integer</code> | none |
+| <code>volume_ml</code> | <code>integer</code> | none |
+
 ### CcbCharacterCastSpellOptions
 
 <!-- ccb-lua-class:CcbCharacterCastSpellOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14394</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14394)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15030</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15030)
 
 **Fields (7):**
 
@@ -1202,19 +1374,43 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterCombatSnapshot
 
 <!-- ccb-lua-class:CcbCharacterCombatSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18785</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18785)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20244</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20244)
 
-**Fields (2):**
+**Fields (13):**
 
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>dodge</code> | <code>number</code> | Effective native dodge, including current bonuses and penalties. |
+| <code>dodge_base</code> | <code>number</code> | Base native dodge. |
+| <code>hit</code> | <code>number</code> | Effective native hit modifier. |
+| <code>hit_base</code> | <code>number</code> | Base native hit modifier. |
+| <code>melee</code> | <code>number</code> | Effective melee skill/modifier. |
+| <code>blocks_left</code> | <code>integer</code> | Remaining blocks this turn. |
+| <code>dodges_left</code> | <code>integer</code> | Remaining dodges this turn. |
+| <code>working_arms</code> | <code>integer</code> | Working arm count. |
+| <code>working_legs</code> | <code>integer</code> | Working leg count. |
+| <code>attack_speed</code> | <code>integer</code> | Move cost for attacking with current weapon. |
 | <code>artifact_resonance</code> | <code>number</code> | Raw native cached artifact-resonance modifier; truncate toward zero for the Character's integer resonance. |
+| <code>ugliness</code> | <code>integer</code> | Effective ugliness score. |
+| <code>vision_range</code> | <code>integer</code> | Unimpaired sight range. |
+
+### CcbCharacterCountNearbyOptions
+
+<!-- ccb-lua-class:CcbCharacterCountNearbyOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14889</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14889)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>radius?</code> | <code>integer</code> | Native search radius in map squares. |
+| <code>attitude?</code> | <code>&#x27;any&#x27;&#124;&#x27;hostile&#x27;&#124;&#x27;friendly&#x27;&#124;&#x27;allies&#x27;&#124;&#x27;enemies&#x27;</code> | Relative attitude filter. |
+| <code>allow_hallucinations?</code> | <code>boolean</code> | Include hallucination characters. |
 
 ### CcbCharacterDamageOptions
 
 <!-- ccb-lua-class:CcbCharacterDamageOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14112)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14599</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14599)
 
 **Fields (8):**
 
@@ -1232,7 +1428,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterDemographicsUpdate
 
 <!-- ccb-lua-class:CcbCharacterDemographicsUpdate -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14262)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14749</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14749)
 
 **Fields (3):**
 
@@ -1245,7 +1441,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterDieOptions
 
 <!-- ccb-lua-class:CcbCharacterDieOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14409</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14409)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15045</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15045)
 
 **Fields (3):**
 
@@ -1258,19 +1454,42 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterEnvironmentSnapshot
 
 <!-- ccb-lua-class:CcbCharacterEnvironmentSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18826)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20350)
 
-**Fields (2):**
+**Fields (4):**
 
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>outside</code> | <code>boolean</code> | Native is_creature_outside result, including its surface-z check. |
 | <code>safe_space</code> | <code>boolean</code> | Native overmap safe-state combined with NPC danger-cache safety. |
+| <code>climate_control_heat</code> | <code>integer</code> | Effective heating climate control strength. |
+| <code>climate_control_chill</code> | <code>integer</code> | Effective cooling climate control strength. |
+
+### CcbCharacterExplosionOptions
+
+<!-- ccb-lua-class:CcbCharacterExplosionOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14876</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14876)
+
+**Fields (11):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>power?</code> | <code>number</code> | Explosion power. |
+| <code>distance_factor?</code> | <code>number</code> | Distance falloff factor. |
+| <code>max_noise?</code> | <code>integer</code> | Maximum noise generated by the explosion. |
+| <code>fire?</code> | <code>boolean</code> | Whether the explosion creates fire. |
+| <code>flashbang?</code> | <code>boolean</code> | Trigger flashbang effect instead of standard blast. |
+| <code>flashbang_radius?</code> | <code>integer</code> | Flashbang radius. |
+| <code>flashbang_avatar_is_immune?</code> | <code>boolean</code> | Whether the avatar is immune to the flashbang. |
+| <code>emp_blast?</code> | <code>boolean</code> | Trigger EMP blast. |
+| <code>scrambler_blast?</code> | <code>boolean</code> | Trigger scrambler blast. |
+| <code>shrapnel?</code> | <code>table&lt;string, any&gt;</code> | Optional shrapnel parameters. |
+| <code>target?</code> | <code>TripointCoord</code> | Explicit absolute map-square explosion origin. |
 
 ### CcbCharacterGenderResult
 
 <!-- ccb-lua-class:CcbCharacterGenderResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14314</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14314) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14801</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14801) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -1278,22 +1497,44 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | --- | --- | --- |
 | <code>value?</code> | <code>CcbCharacterGender</code> | none |
 
-### CcbCharacterMovementSnapshot
+### CcbCharacterKnockbackOptions
 
-<!-- ccb-lua-class:CcbCharacterMovementSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18769</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18769)
+<!-- ccb-lua-class:CcbCharacterKnockbackOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14869</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14869)
 
-**Fields (2):**
+**Fields (5):**
 
 | Field | Type | Description |
 | --- | --- | --- |
+| <code>force?</code> | <code>integer</code> | Knockback distance/force. |
+| <code>stun?</code> | <code>integer</code> | Stun duration applied to knocked-back target. |
+| <code>dam_mult?</code> | <code>integer</code> | Damage multiplier applied on collision. |
+| <code>target?</code> | <code>TripointCoord</code> | Explicit absolute map-square target tile; defaults to creature position. |
+| <code>direction?</code> | <code>TripointCoord</code> | Explicit absolute map-square source direction tile; defaults to creature position (random direction if equal to target). |
+
+### CcbCharacterMovementSnapshot
+
+<!-- ccb-lua-class:CcbCharacterMovementSnapshot -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20218</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20218)
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Active movement mode id. |
+| <code>name</code> | <code>string</code> | Localized active movement mode name. |
+| <code>speed</code> | <code>integer</code> | Current effective speed. |
+| <code>speed_base</code> | <code>integer</code> | Base speed. |
+| <code>speed_bonus</code> | <code>integer</code> | Speed bonus. |
+| <code>mounted</code> | <code>boolean</code> | none |
 | <code>driving</code> | <code>boolean</code> | Native absolute-position vehicle query converted to the Character's map square; true only when that vehicle is moving and the Character controls it. |
+| <code>in_vehicle</code> | <code>boolean</code> | none |
 | <code>controlling_vehicle</code> | <code>boolean</code> | Native bubble-position vehicle query; true when the Character controls the vehicle at its map square, whether or not it is moving. |
 
 ### CcbCharacterMutableState
 
 <!-- ccb-lua-class:CcbCharacterMutableState -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14072</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14072)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14559</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14559)
 
 **Fields (11):**
 
@@ -1314,44 +1555,116 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterNearbyOptions
 
 <!-- ccb-lua-class:CcbCharacterNearbyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:178</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L178)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:425</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L425)
 
-**Fields (3):**
+**Fields (9):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>offset?</code> | <code>integer</code> | none |
-| <code>limit?</code> | <code>integer</code> | none |
-| <code>radius?</code> | <code>integer</code> | none |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset; defaults to 0. |
+| <code>limit?</code> | <code>integer</code> | Maximum entries returned (1..256). |
+| <code>radius?</code> | <code>integer</code> | Search radius in map squares. |
+| <code>visible_only?</code> | <code>boolean</code> | Restrict to creatures visible to the observer. |
+| <code>include_avatar?</code> | <code>boolean</code> | Include the avatar in results. |
+| <code>include_hallucinations?</code> | <code>boolean</code> | Include hallucination creatures. |
+| <code>kind?</code> | <code>&#x27;any&#x27;&#124;&#x27;character&#x27;&#124;&#x27;avatar&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;</code> | Creature kind filter. |
+| <code>attitude?</code> | <code>&#x27;any&#x27;&#124;&#x27;hostile&#x27;</code> | Attitude filter relative to observer. |
+| <code>origin?</code> | <code>TripointCoord</code> | Explicit absolute map-square search origin; defaults to observer position. |
+
+### CcbCharacterNearbyPage
+
+<!-- ccb-lua-class:CcbCharacterNearbyPage -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14848</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14848)
+
+**Fields (14):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>items</code> | <code>table[]</code> | Dense bounded array of nearby character entries (`handle`, `snapshot`, etc.). |
+| <code>total</code> | <code>integer</code> | Total matching characters before pagination. |
+| <code>returned</code> | <code>integer</code> | Number of entries returned in `items`. |
+| <code>offset</code> | <code>integer</code> | Requested pagination offset. |
+| <code>radius</code> | <code>integer</code> | Effective search radius. |
+| <code>limit</code> | <code>integer</code> | Effective page size limit. |
+| <code>kind</code> | <code>string</code> | Applied creature kind filter. |
+| <code>attitude</code> | <code>string</code> | Applied attitude filter. |
+| <code>origin</code> | <code>TripointCoord</code> | Absolute map-square search origin. |
+| <code>visible_only</code> | <code>boolean</code> | Whether results were filtered by observer vision. |
+| <code>include_avatar</code> | <code>boolean</code> | Whether the avatar was eligible. |
+| <code>include_hallucinations</code> | <code>boolean</code> | Whether hallucinations were eligible. |
+| <code>has_more</code> | <code>boolean</code> | Whether more matches remain beyond this page. |
+| <code>truncated</code> | <code>boolean</code> | Whether the full match set exceeded this page. |
+
+### CcbCharacterNeedsSnapshot
+
+<!-- ccb-lua-class:CcbCharacterNeedsSnapshot -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20259</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20259)
+
+**Fields (21):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>stamina</code> | <code>integer</code> | none |
+| <code>stamina_max</code> | <code>integer</code> | none |
+| <code>hunger</code> | <code>integer</code> | none |
+| <code>thirst</code> | <code>integer</code> | none |
+| <code>sleepiness</code> | <code>integer</code> | none |
+| <code>sleep_deprivation</code> | <code>integer</code> | none |
+| <code>instant_thirst</code> | <code>integer</code> | none |
+| <code>oxygen</code> | <code>integer</code> | none |
+| <code>oxygen_max</code> | <code>integer</code> | none |
+| <code>stimulant</code> | <code>integer</code> | none |
+| <code>stored_kcal</code> | <code>integer</code> | none |
+| <code>healthy_kcal</code> | <code>integer</code> | none |
+| <code>kcal_percent</code> | <code>number</code> | none |
+| <code>focus</code> | <code>integer</code> | none |
+| <code>effective_focus</code> | <code>integer</code> | none |
+| <code>morale</code> | <code>integer</code> | none |
+| <code>radiation</code> | <code>integer</code> | none |
+| <code>painkiller</code> | <code>integer</code> | none |
+| <code>lifestyle</code> | <code>integer</code> | none |
+| <code>daily_health</code> | <code>integer</code> | none |
+| <code>health_tally</code> | <code>integer</code> | none |
 
 ### CcbCharacterNpcStateSnapshot
 
 <!-- ccb-lua-class:CcbCharacterNpcStateSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18773</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18773)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20229</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20229)
 
-**Fields (2):**
+**Fields (5):**
 
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>present</code> | <code>boolean</code> | Whether the Character is an NPC. |
+| <code>enemy?</code> | <code>boolean</code> | Present for NPCs. |
 | <code>following?</code> | <code>boolean</code> | Present for NPCs; native FOLLOW or WAIT attitude. |
+| <code>player_ally?</code> | <code>boolean</code> | Present for NPCs. |
+| <code>marked_for_death?</code> | <code>boolean</code> | Present for NPCs. |
 
 ### CcbCharacterSensesSnapshot
 
 <!-- ccb-lua-class:CcbCharacterSensesSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18765</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18765)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20206)
 
-**Fields (2):**
+**Fields (10):**
 
 | Field | Type | Description |
 | --- | --- | --- |
+| <code>blind</code> | <code>boolean</code> | none |
+| <code>deaf</code> | <code>boolean</code> | none |
+| <code>invisible</code> | <code>boolean</code> | none |
+| <code>quiet</code> | <code>boolean</code> | none |
+| <code>stealthy</code> | <code>boolean</code> | none |
 | <code>can_see</code> | <code>boolean</code> | Native Character visibility state: not blind and either awake or flagged SEESLEEP. |
+| <code>has_watch</code> | <code>boolean</code> | none |
+| <code>has_alarm_clock</code> | <code>boolean</code> | none |
+| <code>fine_detail_vision_modifier</code> | <code>number</code> | none |
 | <code>fine_detail_vision_legacy</code> | <code>integer</code> | Native fine-detail vision modifier rounded up for activity visibility checks. |
 
 ### CcbCharacterSetGenderResult
 
 <!-- ccb-lua-class:CcbCharacterSetGenderResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14321</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14321) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14808</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14808) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -1362,7 +1675,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterSetGenderValue
 
 <!-- ccb-lua-class:CcbCharacterSetGenderValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14317</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14317)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14804</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14804)
 
 **Fields (2):**
 
@@ -1374,12 +1687,25 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterSnapshot
 
 <!-- ccb-lua-class:CcbCharacterSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18789</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18789)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20288</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20288)
 
-**Fields (21):**
+**Fields (46):**
 
 | Field | Type | Description |
 | --- | --- | --- |
+| <code>creature?</code> | <code>CcbCreatureSnapshot</code> | Present in `services.characters.snapshot`. |
+| <code>id?</code> | <code>integer</code> | Native character_id; present in `services.characters.snapshot`. |
+| <code>avatar?</code> | <code>boolean</code> | Present in `services.characters.snapshot`. |
+| <code>npc?</code> | <code>boolean</code> | Present in `services.characters.snapshot`. |
+| <code>male?</code> | <code>boolean</code> | Present in `services.characters.snapshot`. |
+| <code>cash?</code> | <code>integer</code> | Present in `services.characters.snapshot`. |
+| <code>faction_id?</code> | <code>string</code> | Present in `services.characters.snapshot`. |
+| <code>demographics?</code> | <code>table&lt;string, any&gt;</code> | Present in `services.characters.snapshot`. |
+| <code>progression?</code> | <code>{ kill_xp: integer }</code> | Present in `services.characters.snapshot`. |
+| <code>needs?</code> | <code>CcbCharacterNeedsSnapshot</code> | Present in `services.characters.snapshot`. |
+| <code>carrying?</code> | <code>CcbCharacterCarryingSnapshot</code> | Present in `services.characters.snapshot`. |
+| <code>temperature?</code> | <code>table&lt;string, any&gt;</code> | Present in `services.characters.snapshot`. |
+| <code>body_parts?</code> | <code>table[]</code> | Present in `services.characters.snapshot`. |
 | <code>combat</code> | <code>CcbCharacterCombatSnapshot</code> | none |
 | <code>name</code> | <code>string</code> | none |
 | <code>x</code> | <code>integer</code> | none |
@@ -1394,6 +1720,18 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>hunger</code> | <code>integer</code> | none |
 | <code>thirst</code> | <code>integer</code> | none |
 | <code>sleepiness</code> | <code>integer</code> | none |
+| <code>morale?</code> | <code>integer</code> | Present in quick world character snapshot. |
+| <code>stored_kcal?</code> | <code>integer</code> | Present in quick world character snapshot. |
+| <code>healthy_kcal?</code> | <code>integer</code> | Present in quick world character snapshot. |
+| <code>kcal_percent?</code> | <code>number</code> | Present in quick world character snapshot. |
+| <code>radiation?</code> | <code>integer</code> | Present in quick world character snapshot. |
+| <code>bionic_power_kj?</code> | <code>number</code> | Present in quick world character snapshot. |
+| <code>bionic_power_max_kj?</code> | <code>number</code> | Present in quick world character snapshot. |
+| <code>movement_mode_id?</code> | <code>string</code> | Present in quick world character snapshot. |
+| <code>movement_mode_name?</code> | <code>string</code> | Present in quick world character snapshot. |
+| <code>desired_movement_mode_id?</code> | <code>string</code> | Present in quick world character snapshot. |
+| <code>desired_movement_mode_name?</code> | <code>string</code> | Present in quick world character snapshot. |
+| <code>movement_mode_pending?</code> | <code>boolean</code> | Present in quick world character snapshot. |
 | <code>stats</code> | <code>CcbCharacterAttributesSnapshot</code> | none |
 | <code>senses</code> | <code>CcbCharacterSensesSnapshot</code> | none |
 | <code>environment</code> | <code>CcbCharacterEnvironmentSnapshot</code> | none |
@@ -1405,12 +1743,12 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterTeleportOptions
 
 <!-- ccb-lua-class:CcbCharacterTeleportOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14574</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14574) · **Inherits:** [<code>CcbAvatarTeleportOptions</code>](#ccbavatarteleportoptions)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15318</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15318) · **Inherits:** [<code>CcbAvatarTeleportOptions</code>](#ccbavatarteleportoptions)
 
 ### CcbCharacterTeleportResult
 
 <!-- ccb-lua-class:CcbCharacterTeleportResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14584</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14584) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15328</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15328) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (2):**
 
@@ -1422,7 +1760,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterTeleportValue
 
 <!-- ccb-lua-class:CcbCharacterTeleportValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14576</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14576)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15320</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15320)
 
 **Fields (6):**
 
@@ -1438,7 +1776,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterTrainingOffers
 
 <!-- ccb-lua-class:CcbCharacterTrainingOffers -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14058</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14058)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14545</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14545)
 
 **Fields (9):**
 
@@ -1457,7 +1795,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterTrainingOffersResult
 
 <!-- ccb-lua-class:CcbCharacterTrainingOffersResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14069) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14556</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14556) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -1468,7 +1806,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharacterTravelSnapshot
 
 <!-- ccb-lua-class:CcbCharacterTravelSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18782</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18782)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20241</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20241)
 
 **Fields (1):**
 
@@ -1479,9 +1817,9 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCharactersApi
 
 <!-- ccb-lua-class:CcbCharactersApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14109</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14109)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14596</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14596)
 
-**Methods and Functions (44):**
+**Methods and Functions (60):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1490,12 +1828,18 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbCharactersApi.add_msg_if_player --><code>CcbCharactersApi.add_msg_if_player(character, translated_format, argument)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>translated_format</code>: <code>string</code> — Already translated format string, at most 8192 UTF-8 bytes.<br><code>argument</code>: <code>string</code> — Single string formatting argument, at most 8192 UTF-8 bytes. | <code>CcbResult</code> — result value is true when the exact Character accepted the native call. | Send one string argument through the exact Character's native player-only message hook. The format string must already be translated and follows native add_msg_if_player(format, argument) semantics. NPC hooks are no-ops; messages are not broadcast through the global messages service. |
 | <!-- ccb-lua-function:CcbCharactersApi.add_wet --><code>CcbCharactersApi.add_wet(character, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle; monsters are rejected.<br><code>amount</code>: <code>integer</code> — Native int amount after dbl_or_var truncation; service range is -1000000..1000000. | <code>CcbResult</code> — result `value` is true when the native wetness routine ran. | Apply native wetness rules, including rain protection and periodic checks. |
 | <!-- ccb-lua-function:CcbCharactersApi.adjust --><code>CcbCharactersApi.adjust(character, adjustments)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>adjustments</code>: <code>CcbCharacterAdjustments</code> | <code>CcbCharacterAdjustmentResult</code> — result | Apply bounded integer deltas to an exact live Character. |
+| <!-- ccb-lua-function:CcbCharactersApi.armor --><code>CcbCharactersApi.armor(character, damage_type, body_part)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>damage_type</code>: <code>GameId</code> — GameId&lt;damage_type&gt;.<br><code>body_part</code>: <code>GameId</code> — GameId&lt;body_part&gt;. | <code>CcbResult</code> — result `value` is the native armor protection value. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.attack --><code>CcbCharactersApi.attack(attacker, target, technique, options)</code> | <code>attacker</code>: <code>GameHandle</code> — Character handle performing the attack.<br><code>target</code>: <code>GameHandle</code> — Any live Creature handle to attack.<br><code>technique</code>: <code>string</code> — Literal martial-art technique id; empty means no forced technique.<br><code>options?</code>: <code>CcbCharacterAttackOptions</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.avatar --><code>CcbCharactersApi.avatar()</code> | none | <code>GameHandle</code> — player Generation-checked player handle. | Return the actual game avatar, independently of dialogue participants. |
 | <!-- ccb-lua-function:CcbCharactersApi.body_parts --><code>CcbCharactersApi.body_parts(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle. | <code>CcbBodyPartsResult</code> | Return a detached complete list without sorting or truncation; the unqualified part is not included. |
+| <!-- ccb-lua-function:CcbCharactersApi.by_id --><code>CcbCharactersApi.by_id(id)</code> | <code>id</code>: <code>integer</code> — Stable native character_id integer. | <code>CcbResult</code> — result `value` is the matching live Character GameHandle. | none |
+| <!-- ccb-lua-function:CcbCharactersApi.can_see_location --><code>CcbCharactersApi.can_see_location(observer, position)</code> | <code>observer</code>: <code>GameHandle</code> — Exact live Character observer handle.<br><code>position</code>: <code>TripointCoord</code> — Absolute map-square position to check visibility for. | <code>CcbResult</code> — result `value` is boolean. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.cast_spell --><code>CcbCharactersApi.cast_spell(character, spell, options)</code> | <code>character</code>: <code>GameHandle</code> — Character caster.<br><code>spell</code>: <code>GameId</code> — GameId&lt;spell&gt; to construct as a native fake spell.<br><code>options?</code>: <code>CcbCharacterCastSpellOptions</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbCharactersApi.choose_body_part --><code>CcbCharactersApi.choose_body_part(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>options?</code>: <code>CcbCharacterBodyPartChoiceOptions</code> | <code>CcbResult</code> — result `value` contains the chosen body-part GameId or cancellation state. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.choose_technique --><code>CcbCharactersApi.choose_technique(attacker, target, options)</code> | <code>attacker</code>: <code>GameHandle</code> — Exact live Character.<br><code>target</code>: <code>GameHandle</code> — Exact live Creature.<br><code>options?</code>: <code>CcbTechniqueChoiceOptions</code> | <code>CcbTechniqueChoiceResult</code> | Select through native combat rules in an active write callback; does not execute the attack. |
 | <!-- ccb-lua-function:CcbCharactersApi.consumption_count --><code>CcbCharactersApi.consumption_count(character, item, window)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>item?</code>: <code>GameId</code> — GameId&lt;item&gt;. Omit to count all items.<br><code>window?</code>: <code>TimeDuration</code> — Defaults to 48 hours. | <code>CcbResult</code> — result value is the number of matching events. | Count recorded consumption events in the native history window. Item matching includes eats_like aliases. |
+| <!-- ccb-lua-function:CcbCharactersApi.count_nearby --><code>CcbCharactersApi.count_nearby(origin, observer, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Absolute map-square center.<br><code>observer?</code>: <code>GameHandle</code> — Optional observer Character handle for attitude filtering.<br><code>options?</code>: <code>CcbCharacterCountNearbyOptions</code> | <code>CcbResult</code> — result `value` is the integer count of matching nearby characters. | none |
+| <!-- ccb-lua-function:CcbCharactersApi.coverage --><code>CcbCharactersApi.coverage(character, body_part)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>body_part</code>: <code>GameId</code> — GameId&lt;body_part&gt;. | <code>CcbResult</code> — result `value` is the native armor coverage percentage. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.damage --><code>CcbCharactersApi.damage(character, damage_type, amount, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character; native damage source is the Character itself.<br><code>damage_type</code>: <code>GameId</code> — GameId&lt;damage_type&gt;<br><code>amount</code>: <code>number</code> — Finite -1000000..1000000.<br><code>options?</code>: <code>CcbCharacterDamageOptions</code> | <code>CcbDamageResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.die --><code>CcbCharactersApi.die(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Character to kill through native death rules.<br><code>options?</code>: <code>CcbCharacterDieOptions</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.drop_weapon --><code>CcbCharactersApi.drop_weapon(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar Character handle. | <code>CcbResult</code> — result `value.dropped` is true when a physical wielded item was present. | Immediately drop this exact avatar's wielded item with the native deliberate-drop behavior. |
@@ -1504,6 +1848,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbCharactersApi.explosion --><code>CcbCharactersApi.explosion(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Character supplying the explosion source and default position.<br><code>options?</code>: <code>CcbCharacterExplosionOptions</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.get_gender --><code>CcbCharactersApi.get_gender(character)</code> | <code>character</code>: <code>GameHandle</code> | <code>CcbCharacterGenderResult</code> | Read the exact live Character's gender. |
 | <!-- ccb-lua-function:CcbCharactersApi.has_flag --><code>CcbCharactersApi.has_flag(character, flag)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>flag</code>: <code>GameId</code> — GameId&lt;json_flag&gt;. MUTATION_THRESHOLD checks the native threshold state. | <code>CcbResult</code> — result `value` is the native flag membership. | none |
+| <!-- ccb-lua-function:CcbCharactersApi.has_part_temp --><code>CcbCharactersApi.has_part_temp(character, body_part, minimum)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>body_part</code>: <code>GameId</code> — GameId&lt;body_part&gt;.<br><code>minimum</code>: <code>number</code> — Minimum temperature threshold. | <code>CcbResult</code> — result `value` is boolean. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.has_profession --><code>CcbCharactersApi.has_profession(character, profession_id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>profession_id</code>: <code>string</code> — Native profession id. | <code>CcbResult</code> — result `value` is boolean. | Tests the Character's profession or a matching hobby. |
 | <!-- ccb-lua-function:CcbCharactersApi.heal --><code>CcbCharactersApi.heal(character, body_part, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>body_part</code>: <code>GameId</code> — GameId&lt;body_part&gt; present on the Character.<br><code>amount</code>: <code>integer</code> — 1..10000. | <code>CcbHealingResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.heal_all --><code>CcbCharactersApi.heal_all(character, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>amount</code>: <code>integer</code> — Native healing amount applied to all body parts. | <code>CcbResult</code> | none |
@@ -1512,28 +1857,37 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbCharactersApi.hp_max --><code>CcbCharactersApi.hp_max(character, body_part)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>body_part</code>: <code>GameId</code> — Registered GameId&lt;body_part&gt;; current anatomy membership is not required. | <code>CcbResult</code> — result value is the native maximum HP for the requested part. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.hurt_all --><code>CcbCharactersApi.hurt_all(character, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>amount</code>: <code>integer</code> — Native damage amount applied to all body parts without an attacker. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.intimidation --><code>CcbCharactersApi.intimidation(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character; no implicit dialogue participant. | <code>CcbResult</code> — result `value` is the current integer score; unavailable/stale handles return an error. | Read native intimidation, including weapons, stimulants, drunkenness and enchantment modifiers. |
+| <!-- ccb-lua-function:CcbCharactersApi.is_alive --><code>CcbCharactersApi.is_alive(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle. | <code>CcbResult</code> — result `value` is boolean. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.is_in_vehicle --><code>CcbCharactersApi.is_in_vehicle(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle. | <code>CcbResult</code> — result `value` is true when a vehicle occupies character.pos_bub(). | Query vehicle occupancy at the Character's current map square, matching the native vehicle-at-position lookup. This may differ from snapshot movement.in_vehicle, which is a cached passenger flag. |
 | <!-- ccb-lua-function:CcbCharactersApi.is_safe --><code>CcbCharactersApi.is_safe(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle. | <code>CcbResult</code> — result `value` is the NPC danger-cache safety result; non-NPC Characters return true. | none |
+| <!-- ccb-lua-function:CcbCharactersApi.is_underwater --><code>CcbCharactersApi.is_underwater(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle. | <code>CcbResult</code> — result `value` is boolean. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.kill_experience --><code>CcbCharactersApi.kill_experience(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character. | <code>CcbResult</code> — result value is the Character's native signed kill-experience counter. | none |
-| <!-- ccb-lua-function:CcbCharactersApi.knockback --><code>CcbCharactersApi.knockback(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Character to knock back.<br><code>options?</code>: <code>CcbCharacterKnockbackOptions</code> | <code>CcbResult</code> | none |
-| <!-- ccb-lua-function:CcbCharactersApi.nearby --><code>CcbCharactersApi.nearby(observer, options)</code> | <code>observer</code>: <code>GameHandle</code> — Exact live Character observer handle.<br><code>options?</code>: <code>CcbCharacterNearbyOptions</code> | <code>CcbResult</code> — result | none |
+| <!-- ccb-lua-function:CcbCharactersApi.knockback --><code>CcbCharactersApi.knockback(creature, options)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle (Character or monster) to knock back.<br><code>options?</code>: <code>CcbCharacterKnockbackOptions</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbCharactersApi.limb_score --><code>CcbCharactersApi.limb_score(character, score, body_part_type)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>score</code>: <code>GameId</code> — GameId&lt;limb_score&gt;.<br><code>body_part_type?</code>: <code>string</code> — Optional body-part type filter. | <code>CcbResult</code> — result `value` is the effective limb score number. | none |
+| <!-- ccb-lua-function:CcbCharactersApi.modify_attributes --><code>CcbCharactersApi.modify_attributes(character, deltas)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>deltas</code>: <code>CcbCharacterAttributeMutation</code> | <code>CcbResult</code> — result `value` contains before and after attribute snapshots. | none |
+| <!-- ccb-lua-function:CcbCharactersApi.modify_kill_xp --><code>CcbCharactersApi.modify_kill_xp(character, delta)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>delta</code>: <code>integer</code> — Signed kill XP delta. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbCharactersApi.nearby --><code>CcbCharactersApi.nearby(observer, options)</code> | <code>observer</code>: <code>GameHandle</code> — Exact live Character observer handle.<br><code>options?</code>: <code>CcbCharacterNearbyOptions</code> | <code>CcbCharacterNearbyPage&#124;CcbResult</code> — page Returns a bare CcbCharacterNearbyPage on valid handle, or a CcbResult error envelope (`ok = false`) on invalid handle. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.open_topic --><code>CcbCharactersApi.open_topic(character, topic)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>topic</code>: <code>string</code> — Nonempty native dialogue-topic id, with no extra byte limit. | <code>CcbResult</code> — result value is true when the topic conversation opened, false for a non-Avatar Character. | Open a native topic-only conversation for the exact Avatar. NPC Characters keep the native no-op behavior. No dialogue participant or Avatar fallback is inferred for a stale or invalid handle. |
 | <!-- ccb-lua-function:CcbCharactersApi.pick_body_part --><code>CcbCharactersApi.pick_body_part(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>options?</code>: <code>CcbCharacterBodyPartPickOptions</code> | <code>CcbResult</code> — result `value` contains accepted, cancelled, body_part, candidates, interactive and optional wounded. | Select a uniform random main body part without opening a UI; an empty candidate set returns `no_match`. |
 | <!-- ccb-lua-function:CcbCharactersApi.prevent_death --><code>CcbCharactersApi.prevent_death(character)</code> | <code>character</code>: <code>GameHandle</code> — Character whose vital parts should be restored through the virtual hook. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.random_body_part --><code>CcbCharactersApi.random_body_part(character, main_parts_only)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>main_parts_only?</code>: <code>boolean</code> — Map the weighted selection to its main part; defaults to false. | <code>CcbBodyPartIdResult</code> | Select using the character anatomy weights. Unlike pick_body_part, this is not uniform over parts. |
 | <!-- ccb-lua-function:CcbCharactersApi.ranged_attack --><code>CcbCharactersApi.ranged_attack(attacker, target)</code> | <code>attacker</code>: <code>GameHandle</code> — Character handle with the wielded firearm.<br><code>target</code>: <code>GameHandle</code> — Any live Creature handle at which to fire. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.recalculate_enchantments --><code>CcbCharactersApi.recalculate_enchantments(character)</code> | <code>character</code>: <code>GameHandle</code> — Character whose native enchantment cache should be rebuilt. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbCharactersApi.set_attributes --><code>CcbCharactersApi.set_attributes(character, values)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>values</code>: <code>CcbCharacterAttributeMutation</code> | <code>CcbResult</code> — result `value` contains before and after attribute snapshots. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.set_demographics --><code>CcbCharactersApi.set_demographics(character, updates)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>updates</code>: <code>CcbCharacterDemographicsUpdate</code> — At least one field is required. | <code>CcbResult</code> — result `value.before` and `value.after` contain demographic snapshots. | Update age, base height or the saved gender flag of an exact Character. |
+| <!-- ccb-lua-function:CcbCharactersApi.set_faction_relationship --><code>CcbCharactersApi.set_faction_relationship(source, target, relationship, enabled)</code> | <code>source</code>: <code>GameHandle</code> — Exact live source Character handle.<br><code>target</code>: <code>GameHandle</code> — Exact live target Character handle.<br><code>relationship</code>: <code>string</code> — Native faction relationship rule id.<br><code>enabled</code>: <code>boolean</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.set_gender --><code>CcbCharactersApi.set_gender(character, gender)</code> | <code>character</code>: <code>GameHandle</code><br><code>gender</code>: <code>CcbCharacterGender</code> — Only 'male' and 'female' are accepted. | <code>CcbCharacterSetGenderResult</code> | Set the exact live Character's gender and notify on changes only. Returns a handle error if an observer removes or invalidates the Character. |
 | <!-- ccb-lua-function:CcbCharactersApi.set_hp --><code>CcbCharactersApi.set_hp(character, body_part, hp, native_fallback)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>body_part</code>: <code>GameId</code> — Registered GameId&lt;body_part&gt;; must be present unless native_fallback is true.<br><code>hp</code>: <code>integer</code> — Native signed-int HP value.<br><code>native_fallback?</code>: <code>boolean</code> — Use the native best-match anatomy lookup, including equivalent or secondary parts. | <code>CcbResult</code> — result value contains body_part, before, after, maximum and changed. | Assign raw HP directly without healing, affliction removal or a maximum-HP clamp. |
 | <!-- ccb-lua-function:CcbCharactersApi.set_hp_group --><code>CcbCharactersApi.set_hp_group(character, group, hp)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>group</code>: <code>&#x27;ALL&#x27;&#124;&#x27;ALL_MAJOR&#x27;&#124;&#x27;ALL_MINOR&#x27;</code><br><code>hp</code>: <code>integer</code> — Native signed-int raw HP value. | <code>CcbResult</code> — result `value` includes group, value_per_part, parts, before and after. | Set each selected body's raw HP to the same value; this does not clamp to maximum HP or add a healing delta. |
+| <!-- ccb-lua-function:CcbCharactersApi.set_kill_xp --><code>CcbCharactersApi.set_kill_xp(character, value)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>value</code>: <code>integer</code> — Target kill XP value. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbCharactersApi.set_movement_mode --><code>CcbCharactersApi.set_movement_mode(character, mode)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>mode</code>: <code>GameId</code> — GameId&lt;movement_mode&gt;. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbCharactersApi.snapshot --><code>CcbCharactersApi.snapshot(character, body_part_limit)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle; subtype and lifecycle are checked before access.<br><code>body_part_limit?</code>: <code>integer</code> | <code>CcbResult</code> — result `value` is a detached CcbCharacterSnapshot. | none |
 | <!-- ccb-lua-function:CcbCharactersApi.training_offers --><code>CcbCharactersApi.training_offers(trainer, student)</code> | <code>trainer</code>: <code>GameHandle</code> — Exact live trainer Character handle.<br><code>student</code>: <code>GameHandle</code> — Exact live student Character handle. | <code>CcbCharacterTrainingOffersResult</code> | Query native offers between two exact Character handles; counts are complete even if lists are truncated. |
 
 ### CcbColorGradingMask
 
 <!-- ccb-lua-class:CcbColorGradingMask -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16270</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16270)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17343</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17343)
 
 **Fields (3):**
 
@@ -1543,25 +1897,82 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>intensity?</code> | <code>number</code> | Finite 0..1 blend with the vehicle-paint recoloring result; defaults to 1. |
 | <code>opacity?</code> | <code>number</code> | Finite 0..1 multiplier of the source sprite alpha; defaults to 1. |
 
-### CcbCoordsApi
+### CcbConstantsApi
 
-<!-- ccb-lua-class:CcbCoordsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:70</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L70)
+<!-- ccb-lua-class:CcbConstantsApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16215)
 
-**Methods and Functions (5):**
+**Methods and Functions (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbConstantsApi.snapshot --><code>CcbConstantsApi.snapshot()</code> | none | <code>table</code> — Detached engine constants snapshot (map sizes, z-levels, coordinate scales, timing). | none |
+
+### CcbCoordsApi
+
+<!-- ccb-lua-class:CcbCoordsApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:71</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L71)
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>max_range_points</code> | <code>integer</code> | Maximum number of points returned by line, rectangle, or box ranges. |
+
+**Methods and Functions (45):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbCoordsApi.box --><code>CcbCoordsApi.box(from, to, max_points)</code> | <code>from</code>: <code>TripointCoord</code> — Inclusive box corner.<br><code>to</code>: <code>TripointCoord</code> — Inclusive opposite corner in the same frame.<br><code>max_points</code>: <code>integer</code> — Positive cap bounded by max_range_points. | <code>TripointCoord[]</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.kinds --><code>CcbCoordsApi.kinds()</code> | none | <code>string[]</code> — Supported named coordinate frame tags. | none |
+| <!-- ccb-lua-function:CcbCoordsApi.line --><code>CcbCoordsApi.line(from, to, max_points)</code> | <code>from</code>: <code>PointCoord&#124;TripointCoord</code> — Inclusive line start.<br><code>to</code>: <code>PointCoord&#124;TripointCoord</code> — Inclusive line end in the same frame.<br><code>max_points</code>: <code>integer</code> — Positive cap bounded by max_range_points. | <code>(PointCoord&#124;TripointCoord)[]</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point --><code>CcbCoordsApi.point(origin, scale, x, y)</code> | <code>origin</code>: <code>string</code> — Coordinate origin tag (e.g. 'abs', 'rel', 'bub', 'om', 'omt', 'sm').<br><code>scale</code>: <code>string</code> — Coordinate scale tag (e.g. 'ms', 'sm', 'omt', 'om', 'seg').<br><code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_abs_ms --><code>CcbCoordsApi.point_abs_ms(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_abs_om --><code>CcbCoordsApi.point_abs_om(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_abs_omt --><code>CcbCoordsApi.point_abs_omt(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_abs_seg --><code>CcbCoordsApi.point_abs_seg(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_abs_sm --><code>CcbCoordsApi.point_abs_sm(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_bub_ms --><code>CcbCoordsApi.point_bub_ms(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_bub_sm --><code>CcbCoordsApi.point_bub_sm(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_om_ms --><code>CcbCoordsApi.point_om_ms(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_om_omt --><code>CcbCoordsApi.point_om_omt(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_om_sm --><code>CcbCoordsApi.point_om_sm(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_omt_ms --><code>CcbCoordsApi.point_omt_ms(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_omt_sm --><code>CcbCoordsApi.point_omt_sm(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_rel_ms --><code>CcbCoordsApi.point_rel_ms(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_rel_om --><code>CcbCoordsApi.point_rel_om(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_rel_omt --><code>CcbCoordsApi.point_rel_omt(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_rel_seg --><code>CcbCoordsApi.point_rel_seg(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_rel_sm --><code>CcbCoordsApi.point_rel_sm(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.point_sm_ms --><code>CcbCoordsApi.point_sm_ms(x, y)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code> | <code>PointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.project_combine --><code>CcbCoordsApi.project_combine(coarse, remainder)</code> | <code>coarse</code>: <code>PointCoord&#124;TripointCoord</code> — Coarse coordinate.<br><code>remainder</code>: <code>PointCoord&#124;TripointCoord</code> — Fine remainder coordinate matching the coarse scale. | <code>PointCoord&#124;TripointCoord</code> — Combined fine coordinate. | none |
+| <!-- ccb-lua-function:CcbCoordsApi.project_remain --><code>CcbCoordsApi.project_remain(value, scale)</code> | <code>value</code>: <code>PointCoord&#124;TripointCoord</code><br><code>scale</code>: <code>string</code> — Target coarse coordinate scale. | <code>PointCoord&#124;TripointCoord</code> — Remainder coordinate within the target scale. | none |
 | <!-- ccb-lua-function:CcbCoordsApi.project_to --><code>CcbCoordsApi.project_to(value, scale)</code> | <code>value</code>: <code>PointCoord&#124;TripointCoord</code><br><code>scale</code>: <code>string</code> — Target coordinate scale. | <code>PointCoord&#124;TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.rectangle --><code>CcbCoordsApi.rectangle(from, to, max_points)</code> | <code>from</code>: <code>PointCoord</code> — Inclusive rectangle corner.<br><code>to</code>: <code>PointCoord</code> — Inclusive opposite corner in the same frame.<br><code>max_points</code>: <code>integer</code> — Positive cap bounded by max_range_points. | <code>PointCoord[]</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint --><code>CcbCoordsApi.tripoint(origin, scale, x, y, z)</code> | <code>origin</code>: <code>string</code> — Coordinate origin tag.<br><code>scale</code>: <code>string</code> — Coordinate scale tag.<br><code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
 | <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_ms --><code>CcbCoordsApi.tripoint_abs_ms(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> — Absolute map-square coordinate. | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_om --><code>CcbCoordsApi.tripoint_abs_om(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
 | <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_omt --><code>CcbCoordsApi.tripoint_abs_omt(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> — Absolute overmap-terrain coordinate. | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_seg --><code>CcbCoordsApi.tripoint_abs_seg(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_sm --><code>CcbCoordsApi.tripoint_abs_sm(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_bub_ms --><code>CcbCoordsApi.tripoint_bub_ms(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_bub_sm --><code>CcbCoordsApi.tripoint_bub_sm(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_om_ms --><code>CcbCoordsApi.tripoint_om_ms(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_om_omt --><code>CcbCoordsApi.tripoint_om_omt(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_om_sm --><code>CcbCoordsApi.tripoint_om_sm(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_omt_ms --><code>CcbCoordsApi.tripoint_omt_ms(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_omt_sm --><code>CcbCoordsApi.tripoint_omt_sm(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
 | <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_ms --><code>CcbCoordsApi.tripoint_rel_ms(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> — Relative map-square offset. | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_om --><code>CcbCoordsApi.tripoint_rel_om(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
 | <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_omt --><code>CcbCoordsApi.tripoint_rel_omt(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> — Relative overmap-terrain offset. | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_seg --><code>CcbCoordsApi.tripoint_rel_seg(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_sm --><code>CcbCoordsApi.tripoint_rel_sm(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
+| <!-- ccb-lua-function:CcbCoordsApi.tripoint_sm_ms --><code>CcbCoordsApi.tripoint_sm_ms(x, y, z)</code> | <code>x</code>: <code>integer</code><br><code>y</code>: <code>integer</code><br><code>z</code>: <code>integer</code> | <code>TripointCoord</code> | none |
 
 ### CcbCraftingApi
 
 <!-- ccb-lua-class:CcbCraftingApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18303</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18303)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19678</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19678)
 
 **Methods and Functions (1):**
 
@@ -1572,7 +1983,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCraftingStartResult
 
 <!-- ccb-lua-class:CcbCraftingStartResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18300</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18300) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19675</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19675) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -1583,7 +1994,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCraftingStartValue
 
 <!-- ccb-lua-class:CcbCraftingStartValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18293</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18293)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19668</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19668)
 
 **Fields (5):**
 
@@ -1598,7 +2009,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCreatureDamageOptions
 
 <!-- ccb-lua-class:CcbCreatureDamageOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14122</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14122) · **Inherits:** [<code>CcbCharacterDamageOptions</code>](#ccbcharacterdamageoptions)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14609</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14609) · **Inherits:** [<code>CcbCharacterDamageOptions</code>](#ccbcharacterdamageoptions)
 
 **Fields (1):**
 
@@ -1609,22 +2020,52 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCreatureNearbyOptions
 
 <!-- ccb-lua-class:CcbCreatureNearbyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L236)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L489)
 
-**Fields (3):**
+**Fields (9):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>offset?</code> | <code>integer</code> | none |
-| <code>limit?</code> | <code>integer</code> | none |
-| <code>radius?</code> | <code>integer</code> | none |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset; defaults to 0. |
+| <code>limit?</code> | <code>integer</code> | Maximum entries returned (1..256). |
+| <code>radius?</code> | <code>integer</code> | Search radius in map squares. |
+| <code>visible_only?</code> | <code>boolean</code> | Restrict to creatures visible to the observer. |
+| <code>include_avatar?</code> | <code>boolean</code> | Include the avatar in results. |
+| <code>include_hallucinations?</code> | <code>boolean</code> | Include hallucination creatures. |
+| <code>kind?</code> | <code>&#x27;any&#x27;&#124;&#x27;character&#x27;&#124;&#x27;avatar&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;</code> | Creature kind filter. |
+| <code>attitude?</code> | <code>&#x27;any&#x27;&#124;&#x27;hostile&#x27;</code> | Attitude filter relative to observer. |
+| <code>origin?</code> | <code>TripointCoord</code> | Explicit absolute map-square search origin; defaults to observer position. |
+
+### CcbCreatureNearbyPage
+
+<!-- ccb-lua-class:CcbCreatureNearbyPage -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20408)
+
+**Fields (14):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>items</code> | <code>table[]</code> | Dense bounded array of nearby creature entries (`handle`, `snapshot`, etc.). |
+| <code>total</code> | <code>integer</code> | Total matching creatures before pagination. |
+| <code>returned</code> | <code>integer</code> | Number of entries returned in `items`. |
+| <code>offset</code> | <code>integer</code> | Requested pagination offset. |
+| <code>radius</code> | <code>integer</code> | Effective search radius. |
+| <code>limit</code> | <code>integer</code> | Effective page size limit. |
+| <code>kind</code> | <code>string</code> | Applied creature kind filter. |
+| <code>attitude</code> | <code>string</code> | Applied attitude filter. |
+| <code>origin</code> | <code>TripointCoord</code> | Absolute map-square search origin. |
+| <code>visible_only</code> | <code>boolean</code> | Whether results were filtered by observer vision. |
+| <code>include_avatar</code> | <code>boolean</code> | Whether the avatar was eligible. |
+| <code>include_hallucinations</code> | <code>boolean</code> | Whether hallucinations were eligible. |
+| <code>has_more</code> | <code>boolean</code> | Whether more matches remain beyond this page. |
+| <code>truncated</code> | <code>boolean</code> | Whether the full match set exceeded this page. |
 
 ### CcbCreatureSnapshot
 
 <!-- ccb-lua-class:CcbCreatureSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18843</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18843)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20369</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20369)
 
-**Fields (14):**
+**Fields (37):**
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1639,14 +2080,37 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>distance?</code> | <code>integer</code> | Present only when a separate observer was supplied. |
 | <code>attitude?</code> | <code>string</code> | Present only when a separate observer was supplied. |
 | <code>dead</code> | <code>boolean</code> | none |
+| <code>hallucination</code> | <code>boolean</code> | none |
 | <code>hp</code> | <code>integer</code> | none |
 | <code>hp_max</code> | <code>integer</code> | none |
+| <code>hp_percent</code> | <code>integer</code> | none |
+| <code>moves</code> | <code>integer</code> | none |
+| <code>pain</code> | <code>integer</code> | none |
 | <code>perceived_pain</code> | <code>integer</code> | Native perceived pain after applicable pain relief. |
+| <code>speed</code> | <code>integer</code> | none |
+| <code>power_rating</code> | <code>number</code> | none |
+| <code>speed_rating</code> | <code>number</code> | none |
+| <code>ranged_target_size</code> | <code>number</code> | none |
+| <code>underwater</code> | <code>boolean</code> | none |
+| <code>on_ground</code> | <code>boolean</code> | none |
+| <code>digging</code> | <code>boolean</code> | none |
+| <code>warm</code> | <code>boolean</code> | none |
+| <code>has_weapon</code> | <code>boolean</code> | none |
+| <code>effect_count</code> | <code>integer</code> | none |
+| <code>type_id</code> | <code>string</code> | Monster type id for monsters; empty string for characters. |
+| <code>friendly?</code> | <code>boolean</code> | Whether the creature is friendly (monsters and non-hostile characters). |
+| <code>friendly_value?</code> | <code>integer</code> | Raw monster friendliness counter; present for monsters. |
+| <code>anger?</code> | <code>integer</code> | Raw monster anger value; present for monsters. |
+| <code>morale?</code> | <code>integer</code> | Raw monster morale value; present for monsters. |
+| <code>difficulty?</code> | <code>number</code> | Monster difficulty rating; present for monsters. |
+| <code>grab_strength?</code> | <code>integer</code> | Monster grab strength; present for monsters. |
+| <code>size_index?</code> | <code>integer</code> | Numeric monster size index; present for monsters. |
+| <code>vision_range?</code> | <code>integer</code> | Monster sight range; present for monsters. |
 
 ### CcbCreatureTeleportResult
 
 <!-- ccb-lua-class:CcbCreatureTeleportResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14610</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14610) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15354) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (2):**
 
@@ -1658,7 +2122,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCreatureTeleportValue
 
 <!-- ccb-lua-class:CcbCreatureTeleportValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14602</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14602)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15346</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15346)
 
 **Fields (6):**
 
@@ -1674,7 +2138,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbCreaturesApi
 
 <!-- ccb-lua-class:CcbCreaturesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18859</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18859)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20424</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20424)
 
 **Methods and Functions (17):**
 
@@ -1691,17 +2155,17 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbCreaturesApi.has_line_of_sight --><code>CcbCreaturesApi.has_line_of_sight(observer, target)</code> | <code>observer</code>: <code>GameHandle</code> — Exact live Creature observer handle.<br><code>target</code>: <code>GameHandle</code> — Exact live Creature target handle. | <code>CcbResult</code> — result `value` is boolean from coordinate-only map::sees at MAX_VIEW_DISTANCE. | none |
 | <!-- ccb-lua-function:CcbCreaturesApi.has_species --><code>CcbCreaturesApi.has_species(creature, species)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle.<br><code>species</code>: <code>GameId</code> — GameId&lt;species&gt;. | <code>CcbResult</code> — result `value` is the native species membership. | none |
 | <!-- ccb-lua-function:CcbCreaturesApi.heal --><code>CcbCreaturesApi.heal(target, body_part, amount)</code> | <code>target</code>: <code>GameHandle</code> — Exact live avatar, NPC or monster.<br><code>body_part</code>: <code>GameId</code> — GameId&lt;body_part&gt; present on the target.<br><code>amount</code>: <code>integer</code> — 1..10000. | <code>CcbHealingResult</code> — result Uses native healing; monster healing affects aggregate HP. | none |
-| <!-- ccb-lua-function:CcbCreaturesApi.nearby --><code>CcbCreaturesApi.nearby(observer, options)</code> | <code>observer</code>: <code>GameHandle</code> — Exact live Character observer handle.<br><code>options?</code>: <code>CcbCreatureNearbyOptions</code> — Query limits and filters; results contain generation-safe handles and detached values. | <code>CcbResult</code> — result | none |
+| <!-- ccb-lua-function:CcbCreaturesApi.nearby --><code>CcbCreaturesApi.nearby(observer, options)</code> | <code>observer</code>: <code>GameHandle</code> — Exact live Character observer handle.<br><code>options?</code>: <code>CcbCreatureNearbyOptions</code> — Query limits and filters; results contain generation-safe handles and detached values. | <code>CcbCreatureNearbyPage&#124;CcbResult</code> — page Returns a bare CcbCreatureNearbyPage on valid handle, or a CcbResult error envelope (`ok = false`) on invalid handle or unavailable map. | none |
 | <!-- ccb-lua-function:CcbCreaturesApi.player_can_see --><code>CcbCreaturesApi.player_can_see(target)</code> | <code>target</code>: <code>GameHandle</code> — Exact live Creature target handle. | <code>CcbResult</code> — result `value` is boolean from the active player view; this can differ from an avatar Creature's own vision. | none |
 | <!-- ccb-lua-function:CcbCreaturesApi.set_color_grading_mask --><code>CcbCreaturesApi.set_color_grading_mask(handle, mask)</code> | <code>handle</code>: <code>GameHandle</code> — Exact live avatar, NPC or monster.<br><code>mask?</code>: <code>CcbColorGradingMask</code> — Nil restores the type default; an empty table installs an identity override. | <code>CcbResult</code> — result `value` is the effective CcbColorGradingMask or nil after the saved instance update. | none |
 | <!-- ccb-lua-function:CcbCreaturesApi.snapshot --><code>CcbCreaturesApi.snapshot(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact live Creature handle. | <code>CcbResult</code> — result `value` is a detached CcbCreatureSnapshot; stale or dead handles fail closed. | none |
-| <!-- ccb-lua-function:CcbCreaturesApi.visible_monsters --><code>CcbCreaturesApi.visible_monsters(observer, direction)</code> | <code>observer</code>: <code>GameHandle</code> — Exact live avatar handle; NPC/monster/other Character handles fail closed.<br><code>direction</code>: <code>string</code> — One of N/NE/E/SE/S/SW/W/NW/L. | <code>CcbVisibleMonsterSummary</code> | none |
+| <!-- ccb-lua-function:CcbCreaturesApi.visible_monsters --><code>CcbCreaturesApi.visible_monsters(observer, direction)</code> | <code>observer</code>: <code>GameHandle</code> — Exact live avatar handle; NPC/monster/other Character handles fail closed.<br><code>direction</code>: <code>string</code> — One of N/NE/E/SE/S/SW/W/NW/L. | <code>CcbVisibleMonsterSummary&#124;CcbResult</code> — summary Returns a bare CcbVisibleMonsterSummary on valid avatar handle, or a CcbResult error envelope (`ok = false`) on invalid/non-avatar handle. | none |
 | <!-- ccb-lua-function:CcbCreaturesApi.volume_ml --><code>CcbCreaturesApi.volume_ml(creature)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle. | <code>CcbResult</code> — result `value` is native volume in milliliters. | Use total volume, including carried and wielded items for Characters. |
 
 ### CcbDamageResult
 
 <!-- ccb-lua-class:CcbDamageResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14136) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14623</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14623) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -1712,7 +2176,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbDamageValue
 
 <!-- ccb-lua-class:CcbDamageValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14125)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14612</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14612)
 
 **Fields (9):**
 
@@ -1731,7 +2195,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEffectAddOptions
 
 <!-- ccb-lua-class:CcbEffectAddOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17643</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17643)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18815</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18815)
 
 **Fields (4):**
 
@@ -1745,7 +2209,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEffectRelatedIdPage
 
 <!-- ccb-lua-class:CcbEffectRelatedIdPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17982</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17982)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19194</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19194)
 
 **Fields (4):**
 
@@ -1759,7 +2223,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEffectResistanceIds
 
 <!-- ccb-lua-class:CcbEffectResistanceIds -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17988</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17988)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19200</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19200)
 
 **Fields (2):**
 
@@ -1771,9 +2235,9 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEffectSnapshot
 
 <!-- ccb-lua-class:CcbEffectSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17992)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19204</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19204)
 
-**Fields (22):**
+**Fields (23):**
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1799,11 +2263,12 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>body_part?</code> | <code>GameId</code> | GameId&lt;body_part&gt;; absent for an unqualified effect. |
 | <code>resisted_by</code> | <code>CcbEffectResistanceIds</code> | none |
 | <code>blocks_effects</code> | <code>CcbEffectRelatedIdPage</code> | none |
+| <code>removes_effects</code> | <code>CcbEffectRelatedIdPage</code> | none |
 
 ### CcbEffectSnapshotResult
 
 <!-- ccb-lua-class:CcbEffectSnapshotResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18016</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18016) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19236) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -1811,25 +2276,58 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | --- | --- | --- |
 | <code>value?</code> | <code>CcbEffectSnapshot</code> | none |
 
+### CcbEffectUpdateOptions
+
+<!-- ccb-lua-class:CcbEffectUpdateOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19229</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19229)
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>body_part?</code> | <code>GameId</code> | Optional GameId&lt;body_part&gt;. |
+| <code>duration?</code> | <code>TimeDuration</code> | Target or updated duration. |
+| <code>intensity?</code> | <code>integer</code> | Target intensity. |
+| <code>permanent?</code> | <code>boolean</code> | Whether the effect is permanent. |
+| <code>force?</code> | <code>boolean</code> | Apply even when resisted. |
+
 ### CcbEffectsApi
 
 <!-- ccb-lua-class:CcbEffectsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18019</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18019)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19239</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19239)
+
+**Methods and Functions (8):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbEffectsApi.add --><code>CcbEffectsApi.add(creature, effect, duration, options)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code><br><code>duration</code>: <code>TimeDuration</code> — Native signed int turn range<br><code>options?</code>: <code>CcbEffectAddOptions</code> | <code>CcbResult</code> | Apply an effect through native Creature rules. Nonpositive duration is preserved; it still applies immediately and expires when native effect processing runs. (-2147483648 through 2147483647); effect definition applies its own maximum duration. |
+| <!-- ccb-lua-function:CcbEffectsApi.adjust_intensity --><code>CcbEffectsApi.adjust_intensity(creature, effect, delta, body_part)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code> — GameId&lt;effect&gt;.<br><code>delta</code>: <code>integer</code> — Signed intensity delta.<br><code>body_part?</code>: <code>GameId</code> — Optional GameId&lt;body_part&gt;. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbEffectsApi.exact_intensity --><code>CcbEffectsApi.exact_intensity(creature, effect, body_part)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle.<br><code>effect</code>: <code>GameId</code> — GameId&lt;effect&gt;. Unknown effect IDs count as absent.<br><code>body_part?</code>: <code>GameId</code> — GameId&lt;body_part&gt;. | <code>CcbResult</code> — result `value` is native intensity or nil if absent. | Inspect the effect for one exact body part. Omit the part for whole-body effects. |
+| <!-- ccb-lua-function:CcbEffectsApi.get --><code>CcbEffectsApi.get(creature, effect, body_part)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code> — GameId&lt;effect&gt;.<br><code>body_part?</code>: <code>GameId</code> — Registered part ID; current anatomy membership is not required. Omit for native unqualified lookup. | <code>CcbEffectSnapshotResult</code> | Read a detached effect snapshot. Absence returns not_found; other failures must not be treated as absence. |
+| <!-- ccb-lua-function:CcbEffectsApi.has --><code>CcbEffectsApi.has(creature, effect, body_part, intensity)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code><br><code>body_part?</code>: <code>GameId</code> — Registered part ID; current anatomy membership is not required. Omit to use native bp_null lookup, which matches effects on any body part.<br><code>intensity?</code>: <code>number</code> — Finite minimum intensity from -1000000 through 1000000. | <code>CcbResult</code> — result `value` is boolean. | Inspect one effect on the explicit Creature; compose any-of queries with Lua `or`. |
+| <!-- ccb-lua-function:CcbEffectsApi.list --><code>CcbEffectsApi.list(creature, limit)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>limit?</code>: <code>integer</code> — Maximum number of active effect snapshots returned. | <code>CcbResult</code> — result `value` is a bounded page of detached CcbEffectSnapshot entries. | none |
+| <!-- ccb-lua-function:CcbEffectsApi.remove --><code>CcbEffectsApi.remove(creature, effect, body_part)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code><br><code>body_part?</code>: <code>GameId</code> — Registered part ID; need not match current anatomy. Omit to use native bp_null, which removes all instances. | <code>CcbResult</code> — result `value` is whether any instance was removed. | Remove an effect by native body-part semantics; bp_null removes all instances. |
+| <!-- ccb-lua-function:CcbEffectsApi.update --><code>CcbEffectsApi.update(creature, effect, options)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code> — GameId&lt;effect&gt;.<br><code>options</code>: <code>CcbEffectUpdateOptions</code> | <code>CcbResult</code> | none |
+
+### CcbEnumsApi
+
+<!-- ccb-lua-class:CcbEnumsApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16221</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16221)
 
 **Methods and Functions (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbEffectsApi.add --><code>CcbEffectsApi.add(creature, effect, duration, options)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code><br><code>duration</code>: <code>TimeDuration</code> — Native signed int turn range<br><code>options?</code>: <code>CcbEffectAddOptions</code> | <code>CcbResult</code> | Apply an effect through native Creature rules. Nonpositive duration is preserved; it still applies immediately and expires when native effect processing runs. (-2147483648 through 2147483647); effect definition applies its own maximum duration. |
-| <!-- ccb-lua-function:CcbEffectsApi.exact_intensity --><code>CcbEffectsApi.exact_intensity(creature, effect, body_part)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle.<br><code>effect</code>: <code>GameId</code> — GameId&lt;effect&gt;. Unknown effect IDs count as absent.<br><code>body_part?</code>: <code>GameId</code> — GameId&lt;body_part&gt;. | <code>CcbResult</code> — result `value` is native intensity or nil if absent. | Inspect the effect for one exact body part. Omit the part for whole-body effects. |
-| <!-- ccb-lua-function:CcbEffectsApi.get --><code>CcbEffectsApi.get(creature, effect, body_part)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code> — GameId&lt;effect&gt;.<br><code>body_part?</code>: <code>GameId</code> — Registered part ID; current anatomy membership is not required. Omit for native unqualified lookup. | <code>CcbEffectSnapshotResult</code> | Read a detached effect snapshot. Absence returns not_found; other failures must not be treated as absence. |
-| <!-- ccb-lua-function:CcbEffectsApi.has --><code>CcbEffectsApi.has(creature, effect, body_part, intensity)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code><br><code>body_part?</code>: <code>GameId</code> — Registered part ID; current anatomy membership is not required. Omit to use native bp_null lookup, which matches effects on any body part.<br><code>intensity?</code>: <code>number</code> — Finite minimum intensity from -1000000 through 1000000. | <code>CcbResult</code> — result `value` is boolean. | Inspect one effect on the explicit Creature; compose any-of queries with Lua `or`. |
-| <!-- ccb-lua-function:CcbEffectsApi.remove --><code>CcbEffectsApi.remove(creature, effect, body_part)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle; Character or monster.<br><code>effect</code>: <code>GameId</code><br><code>body_part?</code>: <code>GameId</code> — Registered part ID; need not match current anatomy. Omit to use native bp_null, which removes all instances. | <code>CcbResult</code> — result `value` is whether any instance was removed. | Remove an effect by native body-part semantics; bp_null removes all instances. |
+| <!-- ccb-lua-function:CcbEnumsApi.describe --><code>CcbEnumsApi.describe(kind)</code> | <code>kind</code>: <code>string</code> — Native enum kind name. | <code>table</code> — Detached descriptor for the enum kind. | none |
+| <!-- ccb-lua-function:CcbEnumsApi.has --><code>CcbEnumsApi.has(kind, name)</code> | <code>kind</code>: <code>string</code> — Native enum kind name.<br><code>name</code>: <code>string</code> — Enum value name to test. | <code>boolean</code> | none |
+| <!-- ccb-lua-function:CcbEnumsApi.kinds --><code>CcbEnumsApi.kinds()</code> | none | <code>string[]</code> — Supported native enum kind names. | none |
+| <!-- ccb-lua-function:CcbEnumsApi.value --><code>CcbEnumsApi.value(kind, name)</code> | <code>kind</code>: <code>string</code> — Native enum kind name.<br><code>name</code>: <code>string</code> — Enum value name. | <code>GameEnum</code> | none |
+| <!-- ccb-lua-function:CcbEnumsApi.values --><code>CcbEnumsApi.values(kind, offset, limit)</code> | <code>kind</code>: <code>string</code> — Native enum kind name.<br><code>offset?</code>: <code>integer</code> — Non-negative page offset.<br><code>limit?</code>: <code>integer</code> — Bounded page limit. | <code>table</code> — Detached bounded page of enum value names. | none |
 
 ### CcbEquipmentApi
 
 <!-- ccb-lua-class:CcbEquipmentApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16723</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16723)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17796</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17796)
 
 **Methods and Functions (4):**
 
@@ -1843,7 +2341,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEquipmentDisplacedItem
 
 <!-- ccb-lua-class:CcbEquipmentDisplacedItem -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16690)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17763</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17763)
 
 **Fields (4):**
 
@@ -1857,7 +2355,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEquipmentError
 
 <!-- ccb-lua-class:CcbEquipmentError -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16687</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16687) · **Inherits:** [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17760</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17760) · **Inherits:** [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror)
 
 **Fields (1):**
 
@@ -1868,7 +2366,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEquipmentResult
 
 <!-- ccb-lua-class:CcbEquipmentResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16710) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17783</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17783) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (2):**
 
@@ -1880,7 +2378,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEquipmentStowResult
 
 <!-- ccb-lua-class:CcbEquipmentStowResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16719</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16719) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17792</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17792) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (2):**
 
@@ -1892,7 +2390,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEquipmentStowValue
 
 <!-- ccb-lua-class:CcbEquipmentStowValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16714</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16714)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17787</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17787)
 
 **Fields (3):**
 
@@ -1905,7 +2403,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbEquipmentValue
 
 <!-- ccb-lua-class:CcbEquipmentValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16696</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16696)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17769</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17769)
 
 **Fields (12):**
 
@@ -1927,7 +2425,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFactionPage
 
 <!-- ccb-lua-class:CcbFactionPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15975</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15975)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16949)
 
 **Fields (6):**
 
@@ -1943,7 +2441,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFactionPolicy
 
 <!-- ccb-lua-class:CcbFactionPolicy -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15955</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15955)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16929)
 
 **Fields (4):**
 
@@ -1957,7 +2455,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFactionPolicyOptions
 
 <!-- ccb-lua-class:CcbFactionPolicyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:212</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L212)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:465</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L465)
 
 **Fields (2):**
 
@@ -1969,7 +2467,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFactionQueryOptions
 
 <!-- ccb-lua-class:CcbFactionQueryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:207</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L207)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:460</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L460)
 
 **Fields (3):**
 
@@ -1982,7 +2480,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFactionRelationshipOptions
 
 <!-- ccb-lua-class:CcbFactionRelationshipOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:216</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L216)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:469</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L469)
 
 **Fields (5):**
 
@@ -1997,7 +2495,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFactionReputation
 
 <!-- ccb-lua-class:CcbFactionReputation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15940</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15940)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16914</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16914)
 
 **Fields (5):**
 
@@ -2012,7 +2510,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFactionResources
 
 <!-- ccb-lua-class:CcbFactionResources -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15947</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15947)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16921</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16921)
 
 **Fields (6):**
 
@@ -2028,7 +2526,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFactionSnapshot
 
 <!-- ccb-lua-class:CcbFactionSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15961</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15961)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16935</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16935)
 
 **Fields (12):**
 
@@ -2050,7 +2548,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFactionsApi
 
 <!-- ccb-lua-class:CcbFactionsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16069)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17142)
 
 **Methods and Functions (15):**
 
@@ -2075,7 +2573,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbFakeSpellOptions
 
 <!-- ccb-lua-class:CcbFakeSpellOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6945</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L6945)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7350)
 
 **Fields (5):**
 
@@ -2087,10 +2585,23 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>npc_trigger_message?</code> | <code>string&#124;LocalizedText</code> | none |
 | <code>[string]</code> | <code>any</code> | none |
 
+### CcbFollowersApi
+
+<!-- ccb-lua-class:CcbFollowersApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16247</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16247)
+
+**Methods and Functions (3):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbFollowersApi.add --><code>CcbFollowersApi.add(npc)</code> | <code>npc</code>: <code>GameHandle</code> — Exact live NPC handle to add to the follower roster. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbFollowersApi.list --><code>CcbFollowersApi.list()</code> | none | <code>CcbResult</code> — result `value` is a detached list of persistent follower NPC snapshots/handles. | none |
+| <!-- ccb-lua-function:CcbFollowersApi.remove --><code>CcbFollowersApi.remove(npc)</code> | <code>npc</code>: <code>GameHandle</code> — Exact live NPC handle to remove from the follower roster. | <code>CcbResult</code> | none |
+
 ### CcbGameplayOptionSnapshot
 
 <!-- ccb-lua-class:CcbGameplayOptionSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7212</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7212)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7618</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7618)
 
 **Fields (10):**
 
@@ -2107,10 +2618,27 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>hidden</code> | <code>boolean</code> | none |
 | <code>prerequisite_satisfied</code> | <code>boolean</code> | none |
 
+### CcbHallucinationSpawnOptions
+
+<!-- ccb-lua-class:CcbHallucinationSpawnOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20787</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20787)
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>monster?</code> | <code>GameId</code> | Optional explicit GameId&lt;monster&gt; to hallucinate. |
+| <code>min_radius?</code> | <code>integer</code> | Minimum placement radius (0..60). |
+| <code>max_radius?</code> | <code>integer</code> | Maximum placement radius (0..60). |
+| <code>outdoor_only?</code> | <code>boolean</code> | Restrict placement to outdoor tiles. |
+| <code>indoor_only?</code> | <code>boolean</code> | Restrict placement to indoor tiles. |
+| <code>open_air_allowed?</code> | <code>boolean</code> | Permit open-air placement. |
+| <code>lifespan?</code> | <code>TimeDuration&#124;{minimum:TimeDuration,maximum:TimeDuration}</code> | Optional hallucination lifespan. |
+
 ### CcbHealingResult
 
 <!-- ccb-lua-class:CcbHealingResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14147</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14147) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14634</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14634) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -2121,7 +2649,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHealingValue
 
 <!-- ccb-lua-class:CcbHealingValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14139</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14139)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14626</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14626)
 
 **Fields (6):**
 
@@ -2137,7 +2665,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHealthDeltas
 
 <!-- ccb-lua-class:CcbHealthDeltas -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16034</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16034)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17107</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17107)
 
 **Fields (4):**
 
@@ -2148,10 +2676,42 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>daily_health_cap?</code> | <code>integer</code> | Native daily health cap within -200..200; requires daily_health. |
 | <code>health_tally?</code> | <code>integer</code> | Native health tally delta within -1000000..1000000. |
 
+### CcbHooksNative
+
+<!-- ccb-lua-class:CcbHooksNative -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21930</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L21930)
+
+**Methods and Functions (22):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbHooksNative.call_by_id --><code>CcbHooksNative.call_by_id(id, p, caller_chain)</code> | <code>id</code>: <code>string</code><br><code>p</code>: <code>table&lt;string, any&gt;</code><br><code>caller_chain?</code>: <code>string[]</code> | <code>...</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.call_slot --><code>CcbHooksNative.call_slot(slot_id, p, caller_chain)</code> | <code>slot_id</code>: <code>integer</code><br><code>p</code>: <code>table&lt;string, any&gt;</code><br><code>caller_chain?</code>: <code>string[]</code> | <code>...</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.emit_by_id --><code>CcbHooksNative.emit_by_id(id, p, caller_chain)</code> | <code>id</code>: <code>string</code><br><code>p</code>: <code>table&lt;string, any&gt;</code><br><code>caller_chain?</code>: <code>string[]</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.emit_slot --><code>CcbHooksNative.emit_slot(slot_id, p, caller_chain)</code> | <code>slot_id</code>: <code>integer</code><br><code>p</code>: <code>table&lt;string, any&gt;</code><br><code>caller_chain?</code>: <code>string[]</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.eval_when_by_id --><code>CcbHooksNative.eval_when_by_id(id, p, caller_chain)</code> | <code>id</code>: <code>string</code><br><code>p</code>: <code>table&lt;string, any&gt;</code><br><code>caller_chain?</code>: <code>string[]</code> | <code>any</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.eval_when_slot --><code>CcbHooksNative.eval_when_slot(slot_id, p, caller_chain)</code> | <code>slot_id</code>: <code>integer</code><br><code>p</code>: <code>table&lt;string, any&gt;</code><br><code>caller_chain?</code>: <code>string[]</code> | <code>any</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.is_dev_mode --><code>CcbHooksNative.is_dev_mode()</code> | none | <code>boolean</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.is_frozen --><code>CcbHooksNative.is_frozen()</code> | none | <code>boolean</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.max_depth --><code>CcbHooksNative.max_depth()</code> | none | <code>integer</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.normalize_prefix --><code>CcbHooksNative.normalize_prefix(mod_id)</code> | <code>mod_id</code>: <code>string</code> | <code>string</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.query_by_id --><code>CcbHooksNative.query_by_id(id, p, caller_chain)</code> | <code>id</code>: <code>string</code><br><code>p</code>: <code>table&lt;string, any&gt;</code><br><code>caller_chain?</code>: <code>string[]</code> | <code>...</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.query_slot --><code>CcbHooksNative.query_slot(slot_id, p, caller_chain)</code> | <code>slot_id</code>: <code>integer</code><br><code>p</code>: <code>table&lt;string, any&gt;</code><br><code>caller_chain?</code>: <code>string[]</code> | <code>...</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.register_character_recurring --><code>CcbHooksNative.register_character_recurring(opts)</code> | <code>opts</code>: <code>CcbNativeHookCharacterRecurringSpec</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.register_define --><code>CcbHooksNative.register_define(spec)</code> | <code>spec</code>: <code>CcbNativeHookDefineSpec</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.register_on --><code>CcbHooksNative.register_on(id, fn)</code> | <code>id</code>: <code>string</code><br><code>fn</code>: <code>fun(p: table&lt;string, any&gt;)</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.register_override --><code>CcbHooksNative.register_override(id, spec)</code> | <code>id</code>: <code>string</code><br><code>spec</code>: <code>CcbNativeHookOverrideSpec</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.register_wrap --><code>CcbHooksNative.register_wrap(id, fn)</code> | <code>id</code>: <code>string</code><br><code>fn</code>: <code>fun(next_fn: fun(p: table&lt;string, any&gt;): ..., p: table&lt;string, any&gt;): ...</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.schedule_hook_task --><code>CcbHooksNative.schedule_hook_task(turns, hook_id, args, opts)</code> | <code>turns</code>: <code>integer</code><br><code>hook_id</code>: <code>string</code><br><code>args?</code>: <code>table&lt;string, any&gt;</code><br><code>opts?</code>: <code>CcbNativeHookScheduleOpts</code> | <code>integer</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.set_entry_depth_sink --><code>CcbHooksNative.set_entry_depth_sink(sink)</code> | <code>sink</code>: <code>fun(depth: integer, chain?: string[])</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.slot_of --><code>CcbHooksNative.slot_of(id)</code> | <code>id</code>: <code>string</code> | <code>integer&#124;nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.throw_depth_error --><code>CcbHooksNative.throw_depth_error(chain, overflow_hook)</code> | <code>chain</code>: <code>string[]&#124;string</code><br><code>overflow_hook?</code>: <code>string</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbHooksNative.with_purity --><code>CcbHooksNative.with_purity(fn)</code> | <code>fn</code>: <code>fun(): ...</code> | <code>...</code> | none |
+
 ### CcbHordeAlertResult
 
 <!-- ccb-lua-class:CcbHordeAlertResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15239</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15239)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15984</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15984)
 
 **Fields (3):**
 
@@ -2164,7 +2724,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeDefinition
 
 <!-- ccb-lua-class:CcbHordeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15311</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15311)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16056</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16056)
 
 **Fields (9):**
 
@@ -2183,7 +2743,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeDefinitionEntry
 
 <!-- ccb-lua-class:CcbHordeDefinitionEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15282</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15282)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16027</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16027)
 
 **Fields (11):**
 
@@ -2204,7 +2764,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeDefinitionEntryPage
 
 <!-- ccb-lua-class:CcbHordeDefinitionEntryPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15295</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15295)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16040</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16040)
 
 **Fields (6):**
 
@@ -2220,7 +2780,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeDefinitionPage
 
 <!-- ccb-lua-class:CcbHordeDefinitionPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15303</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15303)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16048)
 
 **Fields (6):**
 
@@ -2236,7 +2796,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeDefinitionSummary
 
 <!-- ccb-lua-class:CcbHordeDefinitionSummary -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15268</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15268)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16013</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16013)
 
 **Fields (5):**
 
@@ -2251,7 +2811,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeEntityCreateResult
 
 <!-- ccb-lua-class:CcbHordeEntityCreateResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15244</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15244) · **Inherits:** [<code>CcbHordeEntitySnapshot</code>](#ccbhordeentitysnapshot)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15989</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15989) · **Inherits:** [<code>CcbHordeEntitySnapshot</code>](#ccbhordeentitysnapshot)
 
 **Fields (1):**
 
@@ -2262,7 +2822,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeEntityPage
 
 <!-- ccb-lua-class:CcbHordeEntityPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15170</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15170)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15915</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15915)
 
 **Fields (11):**
 
@@ -2283,7 +2843,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeEntityQueryOptions
 
 <!-- ccb-lua-class:CcbHordeEntityQueryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15125) · **Inherits:** [<code>CcbHordePageOptions</code>](#ccbhordepageoptions)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15870</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15870) · **Inherits:** [<code>CcbHordePageOptions</code>](#ccbhordepageoptions)
 
 **Fields (4):**
 
@@ -2297,7 +2857,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeEntityRemoveResult
 
 <!-- ccb-lua-class:CcbHordeEntityRemoveResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15255</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15255) · **Inherits:** [<code>CcbHordeEntitySnapshot</code>](#ccbhordeentitysnapshot)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16000) · **Inherits:** [<code>CcbHordeEntitySnapshot</code>](#ccbhordeentitysnapshot)
 
 **Fields (2):**
 
@@ -2309,7 +2869,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeEntitySnapshot
 
 <!-- ccb-lua-class:CcbHordeEntitySnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15156</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15156)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15901)
 
 **Fields (12):**
 
@@ -2331,7 +2891,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyGroupCreateResult
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupCreateResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15252</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15252) · **Inherits:** [<code>CcbHordeLegacyGroupSnapshot</code>](#ccbhordelegacygroupsnapshot)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15997</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15997) · **Inherits:** [<code>CcbHordeLegacyGroupSnapshot</code>](#ccbhordelegacygroupsnapshot)
 
 **Fields (1):**
 
@@ -2342,7 +2902,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyGroupOptions
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15136)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15881</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15881)
 
 **Fields (9):**
 
@@ -2361,7 +2921,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyGroupPage
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15213</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15213)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15958</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15958)
 
 **Fields (11):**
 
@@ -2382,7 +2942,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyGroupRemoveResult
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupRemoveResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15264</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15264) · **Inherits:** [<code>CcbHordeLegacyGroupSnapshot</code>](#ccbhordelegacygroupsnapshot)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16009</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16009) · **Inherits:** [<code>CcbHordeLegacyGroupSnapshot</code>](#ccbhordelegacygroupsnapshot)
 
 **Fields (2):**
 
@@ -2394,7 +2954,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyGroupSnapshot
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15195</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15195)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15940</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15940)
 
 **Fields (16):**
 
@@ -2420,7 +2980,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyGroupUpdateOptions
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupUpdateOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15147</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15147)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15892</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15892)
 
 **Fields (7):**
 
@@ -2437,7 +2997,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyGroupUpdateResult
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupUpdateResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15247</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15247)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15992)
 
 **Fields (3):**
 
@@ -2450,7 +3010,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyMonsterPage
 
 <!-- ccb-lua-class:CcbHordeLegacyMonsterPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15188</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15188)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15933</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15933)
 
 **Fields (5):**
 
@@ -2465,7 +3025,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyMonsterSnapshot
 
 <!-- ccb-lua-class:CcbHordeLegacyMonsterSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15183</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15183)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15928</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15928)
 
 **Fields (3):**
 
@@ -2478,7 +3038,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLegacyQueryOptions
 
 <!-- ccb-lua-class:CcbHordeLegacyQueryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15131</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15131) · **Inherits:** [<code>CcbHordePageOptions</code>](#ccbhordepageoptions)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15876</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15876) · **Inherits:** [<code>CcbHordePageOptions</code>](#ccbhordepageoptions)
 
 **Fields (3):**
 
@@ -2491,7 +3051,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeLimits
 
 <!-- ccb-lua-class:CcbHordeLimits -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15088</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15088)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15833</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15833)
 
 **Fields (9):**
 
@@ -2510,7 +3070,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeMonsterPage
 
 <!-- ccb-lua-class:CcbHordeMonsterPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15322</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15322)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16067</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16067)
 
 **Fields (8):**
 
@@ -2528,7 +3088,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeMonsterQuery
 
 <!-- ccb-lua-class:CcbHordeMonsterQuery -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15347</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15347) · **Inherits:** [<code>CcbHordePageOptions</code>](#ccbhordepageoptions)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16092</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16092) · **Inherits:** [<code>CcbHordePageOptions</code>](#ccbhordepageoptions)
 
 **Fields (1):**
 
@@ -2539,7 +3099,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordePageOptions
 
 <!-- ccb-lua-class:CcbHordePageOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15121</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15121)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15866</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15866)
 
 **Fields (2):**
 
@@ -2551,7 +3111,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeSignalResult
 
 <!-- ccb-lua-class:CcbHordeSignalResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15259</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15259)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16004</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16004)
 
 **Fields (3):**
 
@@ -2564,7 +3124,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeStringPage
 
 <!-- ccb-lua-class:CcbHordeStringPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15275</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15275)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16020</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16020)
 
 **Fields (5):**
 
@@ -2579,7 +3139,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordeSummary
 
 <!-- ccb-lua-class:CcbHordeSummary -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15226</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15226)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15971</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15971)
 
 **Fields (11):**
 
@@ -2600,7 +3160,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbHordesApi
 
 <!-- ccb-lua-class:CcbHordesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15332</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15332)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16077</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16077)
 
 **Methods and Functions (17):**
 
@@ -2627,7 +3187,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbInventoryApi
 
 <!-- ccb-lua-class:CcbInventoryApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16415</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16415)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17488</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17488)
 
 **Methods and Functions (34):**
 
@@ -2671,7 +3231,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbInventoryChoiceOptions
 
 <!-- ccb-lua-class:CcbInventoryChoiceOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:223</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L223)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:476</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L476)
 
 **Fields (2):**
 
@@ -2683,7 +3243,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbInventoryConsumeByTypeResult
 
 <!-- ccb-lua-class:CcbInventoryConsumeByTypeResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16602</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16602)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17675</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17675)
 
 **Fields (4):**
 
@@ -2697,7 +3257,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbInventoryConsumeSumEntry
 
 <!-- ccb-lua-class:CcbInventoryConsumeSumEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16418</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16418)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17491</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17491)
 
 **Fields (2):**
 
@@ -2709,7 +3269,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbInventoryGiveOptions
 
 <!-- ccb-lua-class:CcbInventoryGiveOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:227</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L227)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L480)
 
 **Fields (2):**
 
@@ -2721,7 +3281,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbInventoryReceiptOptions
 
 <!-- ccb-lua-class:CcbInventoryReceiptOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16578</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16578)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17651)
 
 **Fields (2):**
 
@@ -2733,7 +3293,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbInventorySumEntry
 
 <!-- ccb-lua-class:CcbInventorySumEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16507</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16507)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17580</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17580)
 
 **Fields (2):**
 
@@ -2745,7 +3305,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbInventoryTransferByTypeResult
 
 <!-- ccb-lua-class:CcbInventoryTransferByTypeResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16626</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16626)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17699)
 
 **Fields (6):**
 
@@ -2761,7 +3321,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbInventoryWeaponState
 
 <!-- ccb-lua-class:CcbInventoryWeaponState -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16431</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16431)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17504</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17504)
 
 **Fields (5):**
 
@@ -2776,7 +3336,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemActivationOptions
 
 <!-- ccb-lua-class:CcbItemActivationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16195</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16195)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17268</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17268)
 
 **Fields (1):**
 
@@ -2787,7 +3347,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemActivationResult
 
 <!-- ccb-lua-class:CcbItemActivationResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16198</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16198)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17271)
 
 **Fields (6):**
 
@@ -2803,7 +3363,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemActivityResult
 
 <!-- ccb-lua-class:CcbItemActivityResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16206)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17279</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17279)
 
 **Fields (4):**
 
@@ -2817,7 +3377,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemCategoriesApi
 
 <!-- ccb-lua-class:CcbItemCategoriesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16254</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16254)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17327</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17327)
 
 **Methods and Functions (3):**
 
@@ -2830,7 +3390,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemCategorySpawnRateBatchResult
 
 <!-- ccb-lua-class:CcbItemCategorySpawnRateBatchResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16250</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16250)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17323</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17323)
 
 **Fields (2):**
 
@@ -2842,7 +3402,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemCategorySpawnRateOptions
 
 <!-- ccb-lua-class:CcbItemCategorySpawnRateOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16240</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16240)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17313</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17313)
 
 **Fields (2):**
 
@@ -2854,7 +3414,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemCategorySpawnRateResult
 
 <!-- ccb-lua-class:CcbItemCategorySpawnRateResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16244</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16244)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17317</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17317)
 
 **Fields (4):**
 
@@ -2868,7 +3428,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemFaultOptions
 
 <!-- ccb-lua-class:CcbItemFaultOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16233</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16233)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17306</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17306)
 
 **Fields (3):**
 
@@ -2881,7 +3441,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemHolder
 
 <!-- ccb-lua-class:CcbItemHolder -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16141</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16141)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17214</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17214)
 
 **Fields (8):**
 
@@ -2899,7 +3459,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemPageContinuation
 
 <!-- ccb-lua-class:CcbItemPageContinuation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16132</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16132)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17205</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17205)
 
 **Fields (7):**
 
@@ -2916,7 +3476,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemPageEntry
 
 <!-- ccb-lua-class:CcbItemPageEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16151</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16151)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17224</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17224)
 
 **Fields (6):**
 
@@ -2932,7 +3492,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemPageResult
 
 <!-- ccb-lua-class:CcbItemPageResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16159</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16159)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17232</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17232)
 
 **Fields (11):**
 
@@ -2953,7 +3513,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemRelocationValue
 
 <!-- ccb-lua-class:CcbItemRelocationValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14633</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14633)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15377)
 
 **Fields (9):**
 
@@ -2972,7 +3532,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemTransferResult
 
 <!-- ccb-lua-class:CcbItemTransferResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16222</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16222)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17295</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17295)
 
 **Fields (9):**
 
@@ -2991,7 +3551,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemTransformOptions
 
 <!-- ccb-lua-class:CcbItemTransformOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16183</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16183)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17256)
 
 **Fields (3):**
 
@@ -3004,7 +3564,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemTransformResult
 
 <!-- ccb-lua-class:CcbItemTransformResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16188</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16188)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17261</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17261)
 
 **Fields (5):**
 
@@ -3019,7 +3579,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemUpdateOptions
 
 <!-- ccb-lua-class:CcbItemUpdateOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16172</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16172)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17245</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17245)
 
 **Fields (9):**
 
@@ -3038,7 +3598,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbItemsApi
 
 <!-- ccb-lua-class:CcbItemsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16275</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16275)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17348</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17348)
 
 **Methods and Functions (29):**
 
@@ -3077,7 +3637,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapApi
 
 <!-- ccb-lua-class:CcbMapApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:302</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L302)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:561</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L561)
 
 **Methods and Functions (4):**
 
@@ -3091,7 +3651,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapColorGradingMask
 
 <!-- ccb-lua-class:CcbMapColorGradingMask -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4210</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L4210)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4618</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L4618)
 
 **Fields (2):**
 
@@ -3103,7 +3663,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapSnapshotOptions
 
 <!-- ccb-lua-class:CcbMapSnapshotOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:298</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L298)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L557)
 
 **Fields (2):**
 
@@ -3115,7 +3675,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapTileChanges
 
 <!-- ccb-lua-class:CcbMapTileChanges -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:288</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L288)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:547</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L547)
 
 **Fields (8):**
 
@@ -3133,7 +3693,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapTileFieldChange
 
 <!-- ccb-lua-class:CcbMapTileFieldChange -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L281)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:540</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L540)
 
 **Fields (5):**
 
@@ -3148,7 +3708,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapTileSnapshot
 
 <!-- ccb-lua-class:CcbMapTileSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:265</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L265)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:524</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L524)
 
 **Fields (14):**
 
@@ -3172,7 +3732,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapgenApi
 
 <!-- ccb-lua-class:CcbMapgenApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13466</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13466)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13953</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13953)
 
 **Methods and Functions (10):**
 
@@ -3192,7 +3752,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapgenApplyOptions
 
 <!-- ccb-lua-class:CcbMapgenApplyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13348</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13348)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13835</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13835)
 
 **Fields (1):**
 
@@ -3203,7 +3763,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapgenRunOptions
 
 <!-- ccb-lua-class:CcbMapgenRunOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13459</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13459)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13946</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13946)
 
 **Fields (3):**
 
@@ -3216,7 +3776,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapgenTransactionError
 
 <!-- ccb-lua-class:CcbMapgenTransactionError -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13336</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13336) · **Inherits:** [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13823) · **Inherits:** [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror)
 
 **Fields (6):**
 
@@ -3232,7 +3792,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMapgenTransactionResult
 
 <!-- ccb-lua-class:CcbMapgenTransactionResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13344</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13344) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13831</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13831) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (2):**
 
@@ -3241,10 +3801,36 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>value?</code> | <code>MapgenTransactionResult</code> | Present only when the transaction commits with `state = 'committed'`. |
 | <code>error?</code> | <code>CcbMapgenTransactionError</code> | Present for rejected, rolled-back, or rollback-failed transactions. |
 
+### CcbMartialArtQueryOptions
+
+<!-- ccb-lua-class:CcbMartialArtQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19845</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19845)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
+
+### CcbMartialArtStateQueryOptions
+
+<!-- ccb-lua-class:CcbMartialArtStateQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19850)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>teachable_only?</code> | <code>boolean</code> | Restrict to teachable styles. |
+
 ### CcbMartialArtsApi
 
 <!-- ccb-lua-class:CcbMartialArtsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18456)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19837</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19837)
 
 **Methods and Functions (1):**
 
@@ -3255,7 +3841,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMissionActiveOptions
 
 <!-- ccb-lua-class:CcbMissionActiveOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:203</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L203)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L456)
 
 **Fields (2):**
 
@@ -3267,7 +3853,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMissionActivePage
 
 <!-- ccb-lua-class:CcbMissionActivePage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15832</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15832)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16806</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16806)
 
 **Fields (7):**
 
@@ -3284,7 +3870,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMissionMutation
 
 <!-- ccb-lua-class:CcbMissionMutation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15841)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16815</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16815)
 
 **Fields (9):**
 
@@ -3303,7 +3889,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMissionPage
 
 <!-- ccb-lua-class:CcbMissionPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15822</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15822)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16796</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16796)
 
 **Fields (8):**
 
@@ -3321,7 +3907,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMissionQueryOptions
 
 <!-- ccb-lua-class:CcbMissionQueryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:198</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L198)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:451</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L451)
 
 **Fields (3):**
 
@@ -3334,7 +3920,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMissionSnapshot
 
 <!-- ccb-lua-class:CcbMissionSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15799</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15799)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16773</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16773)
 
 **Fields (21):**
 
@@ -3365,7 +3951,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMissionsApi
 
 <!-- ccb-lua-class:CcbMissionsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15852</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15852)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16826)
 
 **Methods and Functions (21):**
 
@@ -3393,10 +3979,22 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbMissionsApi.set_target --><code>CcbMissionsApi.set_target(owner, token, position)</code> | <code>owner</code>: <code>GameHandle</code> — Exact Character holding the active mission.<br><code>token</code>: <code>MissionToken</code> — Exact mission-instance token.<br><code>position</code>: <code>TripointCoord</code> — Absolute overmap-terrain target. | <code>CcbResult</code> — result `value` is the assigned target position. | none |
 | <!-- ccb-lua-function:CcbMissionsApi.step_complete --><code>CcbMissionsApi.step_complete(owner, token, step)</code> | <code>owner</code>: <code>GameHandle</code> — Exact avatar owner.<br><code>token</code>: <code>MissionToken</code> — Exact mission-instance token.<br><code>step</code>: <code>integer</code> — Bounded native step. | <code>CcbResult</code> — result `value` is a CcbMissionMutation. | none |
 
+### CcbModsApi
+
+<!-- ccb-lua-class:CcbModsApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16261</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16261)
+
+**Methods and Functions (2):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbModsApi.active --><code>CcbModsApi.active()</code> | none | <code>string[]</code> — Active mod identifiers in load order. | none |
+| <!-- ccb-lua-function:CcbModsApi.is_active --><code>CcbModsApi.is_active(id)</code> | <code>id</code>: <code>string</code> — Mod identifier. | <code>boolean</code> | none |
+
 ### CcbMonsterDeathOptions
 
 <!-- ccb-lua-class:CcbMonsterDeathOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19252</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19252)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20922</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20922)
 
 **Fields (2):**
 
@@ -3408,7 +4006,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMonsterDispositionOptions
 
 <!-- ccb-lua-class:CcbMonsterDispositionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19273)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20943</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20943)
 
 **Fields (3):**
 
@@ -3421,7 +4019,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMonsterPopulationOptions
 
 <!-- ccb-lua-class:CcbMonsterPopulationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19163)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20833</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20833)
 
 **Fields (10):**
 
@@ -3438,29 +4036,57 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>temporary_drop_items?</code> | <code>boolean</code> | Allow temporary real monsters to leave native items/corpses; defaults to false. |
 | <code>lifespan?</code> | <code>TimeDuration&#124;{minimum:TimeDuration,maximum:TimeDuration}</code> | A constant or inclusive native integer range within 0 turns..10000 days. A range draws after each accepted placement, before hallucination creation or after real-monster creation; equal endpoints still draw. Zero uses the native non-temporary/default-hallucination policy. Positive real-monster lifetimes set native summon time and drop policy. |
 
+### CcbMonsterSpawnOptions
+
+<!-- ccb-lua-class:CcbMonsterSpawnOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20771</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20771)
+
+**Fields (14):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>min_radius?</code> | <code>integer</code> | Minimum placement radius (0..60). |
+| <code>max_radius?</code> | <code>integer</code> | Maximum placement radius (0..60). |
+| <code>outdoor_only?</code> | <code>boolean</code> | Restrict placement to outdoor tiles. |
+| <code>indoor_only?</code> | <code>boolean</code> | Restrict placement to indoor tiles. |
+| <code>open_air_allowed?</code> | <code>boolean</code> | Permit open-air placement. |
+| <code>upgrade?</code> | <code>boolean</code> | Apply native monster upgrade after placement. |
+| <code>friendly?</code> | <code>boolean</code> | Set permanent friendliness on spawn. |
+| <code>pet?</code> | <code>boolean</code> | Mark the spawned monster as a player pet. |
+| <code>pacified?</code> | <code>boolean</code> | Mark the spawned monster as pacified. |
+| <code>hallucination?</code> | <code>boolean</code> | Spawn as a hallucination. |
+| <code>temporary_drop_items?</code> | <code>boolean</code> | Allow temporary spawned monsters to drop items/corpses. |
+| <code>name?</code> | <code>string</code> | Optional custom name for the monster. |
+| <code>summoner?</code> | <code>GameHandle</code> | Optional summoner Creature handle. |
+| <code>lifespan?</code> | <code>TimeDuration&#124;{minimum:TimeDuration,maximum:TimeDuration}</code> | Optional summon/hallucination lifespan. |
+
 ### CcbMonstersApi
 
 <!-- ccb-lua-class:CcbMonstersApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19209</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19209)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20879</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20879)
 
-**Methods and Functions (9):**
+**Methods and Functions (13):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
 | <!-- ccb-lua-function:CcbMonstersApi.cast_spell --><code>CcbMonstersApi.cast_spell(monster, spell, options)</code> | <code>monster</code>: <code>GameHandle</code> — Exact live Monster.<br><code>spell</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>options?</code>: <code>CcbCharacterCastSpellOptions</code> | <code>CcbResult</code> | Cast a native fake spell from a live monster. With no target, use the caster's tile. |
+| <!-- ccb-lua-function:CcbMonstersApi.count_groups_nearby --><code>CcbMonstersApi.count_groups_nearby(origin, groups, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Absolute map-square center.<br><code>groups</code>: <code>GameId&#124;GameId[]</code> — Single GameId&lt;monster_group&gt; or dense array of monster group IDs.<br><code>options?</code>: <code>CcbNearbyMonsterCountOptions</code> | <code>CcbResult</code> — result `value` is the matching monster count. | none |
 | <!-- ccb-lua-function:CcbMonstersApi.count_nearby --><code>CcbMonstersApi.count_nearby(origin, ids, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Absolute map-square center.<br><code>ids?</code>: <code>GameId[]</code> — Dense array of at most 256 registered GameId&lt;monster&gt; values.<br><code>options?</code>: <code>CcbNearbyMonsterCountOptions</code> | <code>CcbResult</code> — result value is the native selected count. | Count the complete native creature selection without pagination. Nil/empty IDs match every monster type. |
+| <!-- ccb-lua-function:CcbMonstersApi.count_species_nearby --><code>CcbMonstersApi.count_species_nearby(origin, species, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Absolute map-square center.<br><code>species</code>: <code>GameId&#124;GameId[]</code> — Single GameId&lt;species&gt; or dense array of species IDs.<br><code>options?</code>: <code>CcbNearbyMonsterCountOptions</code> | <code>CcbResult</code> — result `value` is the matching monster count. | none |
 | <!-- ccb-lua-function:CcbMonstersApi.die --><code>CcbMonstersApi.die(monster, options)</code> | <code>monster</code>: <code>GameHandle</code> — Exact live Monster belonging to the active native scene.<br><code>options?</code>: <code>CcbMonsterDeathOptions</code> | <code>CcbResult</code> — result value contains dead, changed and the explicitly requested flags; no removed Monster handle is fabricated. | Enter native Monster death, including its native death callbacks and events. Storage is retained until the detached result is produced, even if a death callback removes it from the scene. |
+| <!-- ccb-lua-function:CcbMonstersApi.modify_disposition --><code>CcbMonstersApi.modify_disposition(monster, deltas)</code> | <code>monster</code>: <code>GameHandle</code> — Exact live monster.<br><code>deltas</code>: <code>CcbMonsterDispositionOptions</code> — Signed anger, morale, and friendly deltas. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbMonstersApi.nearby --><code>CcbMonstersApi.nearby(origin, radius, ids)</code> | <code>origin</code>: <code>TripointCoord</code> — Absolute map-square center.<br><code>radius</code>: <code>integer</code> — Native game distance in 0..1000.<br><code>ids?</code>: <code>GameId[]</code> — Dense array of at most 256 registered GameId&lt;monster&gt; values. Nil or empty matches all. | <code>CcbNearbyMonstersResult</code> — result | Return live monsters on the origin's z-level in native tracker order. |
 | <!-- ccb-lua-function:CcbMonstersApi.seeing_position --><code>CcbMonstersApi.seeing_position(position, radius)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square position.<br><code>radius</code>: <code>integer</code> — Native distance, 0 through 1000. | <code>GameHandle[]</code> — monsters | Return same-z monsters that can see the tile, in native creature iteration order. |
 | <!-- ccb-lua-function:CcbMonstersApi.set_disposition --><code>CcbMonstersApi.set_disposition(monster, values)</code> | <code>monster</code>: <code>GameHandle</code> — Exact live monster.<br><code>values</code>: <code>CcbMonsterDispositionOptions</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbMonstersApi.set_friendly --><code>CcbMonstersApi.set_friendly(monster, friendly)</code> | <code>monster</code>: <code>GameHandle</code> — Exact live monster.<br><code>friendly</code>: <code>boolean</code> — True sets permanent friendliness (-1); false sets 0. | <code>CcbResult</code> — result | none |
 | <!-- ccb-lua-function:CcbMonstersApi.set_hp --><code>CcbMonstersApi.set_hp(monster, hp)</code> | <code>monster</code>: <code>GameHandle</code> — Exact live Monster.<br><code>hp</code>: <code>integer</code> — Native signed integer. | <code>CcbResult</code> — result The assigned HP. | Assign raw aggregate monster HP through the native setter, without clamping or running healing effects. |
+| <!-- ccb-lua-function:CcbMonstersApi.set_summon --><code>CcbMonstersApi.set_summon(monster, lifespan, summoner, temporary_drop_items)</code> | <code>monster</code>: <code>GameHandle</code> — Exact live monster.<br><code>lifespan</code>: <code>TimeDuration</code> — Summon lifespan duration.<br><code>summoner?</code>: <code>GameHandle</code> — Optional summoner Creature handle.<br><code>temporary_drop_items?</code>: <code>boolean</code> — Whether the temporary summon drops items/corpse on death. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbMonstersApi.type_has_flag --><code>CcbMonstersApi.type_has_flag(monster_type, flag)</code> | <code>monster_type</code>: <code>GameId</code> — GameId&lt;monster&gt;.<br><code>flag</code>: <code>GameId</code> — GameId&lt;monster_flag&gt;. | <code>boolean</code> | Read a flag from the registered monster type, including after the individual monster's death. |
 
 ### CcbMoraleAddOptions
 
 <!-- ccb-lua-class:CcbMoraleAddOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17651)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18823)
 
 **Fields (3):**
 
@@ -3473,7 +4099,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMoraleApi
 
 <!-- ccb-lua-class:CcbMoraleApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17710)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18922</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18922)
 
 **Methods and Functions (2):**
 
@@ -3485,7 +4111,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMovementModesSnapshot
 
 <!-- ccb-lua-class:CcbMovementModesSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18830)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20356</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20356)
 
 **Fields (4):**
 
@@ -3499,7 +4125,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMutationAttackOptions
 
 <!-- ccb-lua-class:CcbMutationAttackOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7057)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7459</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7459)
 
 **Fields (5):**
 
@@ -3514,7 +4140,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMutationComfortOptions
 
 <!-- ccb-lua-class:CcbMutationComfortOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7071</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7071)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7474)
 
 **Fields (4):**
 
@@ -3528,7 +4154,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMutationDefinitionQuery
 
 <!-- ccb-lua-class:CcbMutationDefinitionQuery -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18091</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18091)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19403</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19403)
 
 **Fields (3):**
 
@@ -3541,12 +4167,13 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMutationReflexCondition
 
 <!-- ccb-lua-class:CcbMutationReflexCondition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7064</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7064)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7466</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7466)
 
-**Fields (5):**
+**Fields (6):**
 
 | Field | Type | Description |
 | --- | --- | --- |
+| <code>handler?</code> | <code>string</code> | Named boolean reflex handler evaluated for this condition. |
 | <code>message_on?</code> | <code>string&#124;LocalizedText</code> | none |
 | <code>msg_on?</code> | <code>string&#124;LocalizedText</code> | none |
 | <code>message_off?</code> | <code>string&#124;LocalizedText</code> | none |
@@ -3556,7 +4183,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMutationReflexOptions
 
 <!-- ccb-lua-class:CcbMutationReflexOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7077</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7077)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7480)
 
 **Fields (1):**
 
@@ -3564,10 +4191,23 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | --- | --- | --- |
 | <code>conditions</code> | <code>CcbMutationReflexCondition[]</code> | none |
 
+### CcbMutationStateQueryOptions
+
+<!-- ccb-lua-class:CcbMutationStateQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19375</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19375)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
+
 ### CcbMutationTransformOptions
 
 <!-- ccb-lua-class:CcbMutationTransformOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7051</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7051)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7453</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7453)
 
 **Fields (4):**
 
@@ -3581,7 +4221,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMutationTypeRemoval
 
 <!-- ccb-lua-class:CcbMutationTypeRemoval -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17638</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17638)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18810</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18810)
 
 **Fields (3):**
 
@@ -3594,7 +4234,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMutationVariantOptions
 
 <!-- ccb-lua-class:CcbMutationVariantOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7045</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7045)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7447</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7447)
 
 **Fields (4):**
 
@@ -3608,15 +4248,17 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbMutationsApi
 
 <!-- ccb-lua-class:CcbMutationsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18088</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18088)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19380</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19380)
 
-**Methods and Functions (19):**
+**Methods and Functions (23):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
 | <!-- ccb-lua-function:CcbMutationsApi.category_count --><code>CcbMutationsApi.category_count(character, category, count_type, owned_only)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle.<br><code>category</code>: <code>GameId</code> — GameId&lt;mutation_category&gt;.<br><code>count_type?</code>: <code>&quot;POSITIVE&quot;&#124;&quot;NEGATIVE&quot;&#124;&quot;ALL&quot;</code> — Defaults to ALL.<br><code>owned_only?</code>: <code>boolean</code> — Count currently held mutations rather than all entries in the category; defaults to false. | <code>CcbResult</code> — result `value` is the native mutation count. | Count native mutation-category entries. With owned_only, count the Character's held mutations. |
+| <!-- ccb-lua-function:CcbMutationsApi.definition --><code>CcbMutationsApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;mutation&gt;. | <code>table</code> — Detached mutation definition snapshot. | none |
 | <!-- ccb-lua-function:CcbMutationsApi.definitions --><code>CcbMutationsApi.definitions(options)</code> | <code>options?</code>: <code>CcbMutationDefinitionQuery</code> | <code>table</code> — page Contains items, total, offset, limit, returned and has_more; each item has a mutation GameId in id. | Read detached mutation definitions in pages, optionally preserving native registry order. |
 | <!-- ccb-lua-function:CcbMutationsApi.erase --><code>CcbMutationsApi.erase(character, mutation)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle; runtime-callback write only.<br><code>mutation</code>: <code>GameId</code> — GameId&lt;mutation&gt;. | <code>CcbResult</code> — result `value` contains existed, present and base_trait. | Clear native mutation state, retaining base-trait bookkeeping and adding no loss event. An absent mutation is accepted; native unset hooks and cache updates still run as applicable. |
+| <!-- ccb-lua-function:CcbMutationsApi.get --><code>CcbMutationsApi.get(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;mutation&gt;. | <code>CcbResult</code> — result `value` is a detached mutation state snapshot. | none |
 | <!-- ccb-lua-function:CcbMutationsApi.grant --><code>CcbMutationsApi.grant(character, mutation, variant)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle; runtime-callback write only.<br><code>mutation</code>: <code>GameId</code> — GameId&lt;mutation&gt;.<br><code>variant?</code>: <code>string</code> — Optional known variant id. | <code>CcbResult</code> — result `value` is a detached mutation state snapshot. | Grant a new permanent mutation without clearing other mutations sharing its types. An existing mutation returns already_present; success emits gains_mutation. |
 | <!-- ccb-lua-function:CcbMutationsApi.has --><code>CcbMutationsApi.has(character, mutation)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle.<br><code>mutation</code>: <code>GameId</code> — GameId&lt;mutation&gt;. | <code>CcbResult</code> — result `value` is boolean. | Read whether the explicit Character has a mutation; compose multiple queries with Lua `or`. |
 | <!-- ccb-lua-function:CcbMutationsApi.has_id_text --><code>CcbMutationsApi.has_id_text(character, id_text)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle.<br><code>id_text</code>: <code>string</code> — Raw native mutation ID text; no GameId length or character validation is applied. | <code>CcbResult</code> — result `value` is boolean. | Read a Character's mutation cache by the exact native ID text used by native `has_trait` and `has_any_trait` predicates. Unknown text returns false like Character::has_trait. Long and control-containing text is passed through unchanged. |
@@ -3624,6 +4266,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbMutationsApi.is_purifiable --><code>CcbMutationsApi.is_purifiable(character, mutation)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle.<br><code>mutation</code>: <code>GameId</code> — GameId&lt;mutation&gt;. | <code>CcbResult</code> — result `value` is boolean; stale handles return an error envelope. | Read the explicit Character's current purifiability, including intrinsic overrides. This is not the static mutation definition's purifiable flag. |
 | <!-- ccb-lua-function:CcbMutationsApi.is_purifiable_id_text --><code>CcbMutationsApi.is_purifiable_id_text(character, id_text)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle.<br><code>id_text</code>: <code>string</code> — Raw native mutation ID text, without GameId validation. | <code>CcbResult</code> — result `value` is boolean; stale handles return an error envelope. | Read purifiability with the exact native ID text used by EOC conditions. Unknown text returns false; long and control-containing text passes through unchanged. This includes the definition flag and the Character's intrinsic override. |
 | <!-- ccb-lua-function:CcbMutationsApi.is_visible_to --><code>CcbMutationsApi.is_visible_to(observed, observer, mutation)</code> | <code>observed</code>: <code>GameHandle</code> — Character whose mutation is inspected.<br><code>observer</code>: <code>GameHandle</code> — Character performing the observation.<br><code>mutation</code>: <code>GameId</code> — GameId&lt;mutation&gt;. | <code>CcbResult</code> — result `value` is boolean. | Check a mutation's visibility to the explicit observer, including the native visibility threshold. |
+| <!-- ccb-lua-function:CcbMutationsApi.list --><code>CcbMutationsApi.list(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle.<br><code>options?</code>: <code>CcbMutationStateQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of active mutation state snapshots. | none |
 | <!-- ccb-lua-function:CcbMutationsApi.mutate --><code>CcbMutationsApi.mutate(character, true_random_chance, use_vitamins)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle; runtime-callback write only.<br><code>true_random_chance?</code>: <code>integer</code> — Non-negative chance from 0 through 1000000; defaults to 0.<br><code>use_vitamins?</code>: <code>boolean</code> — Defaults to true. | <code>CcbResult</code> — result `value` contains changed, before_count and after_count. | Invoke native random mutation selection for the explicit Character. |
 | <!-- ccb-lua-function:CcbMutationsApi.mutate_category --><code>CcbMutationsApi.mutate_category(character, category, use_vitamins, true_random)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle; runtime-callback write only.<br><code>category?</code>: <code>GameId</code> — GameId&lt;mutation_category&gt;; nil selects any category.<br><code>use_vitamins?</code>: <code>boolean</code> — Defaults to true.<br><code>true_random?</code>: <code>boolean</code> — Defaults to false. | <code>CcbResult</code> — result `value` contains changed, before_count and after_count. | Invoke native category mutation selection for the explicit Character. |
 | <!-- ccb-lua-function:CcbMutationsApi.mutate_towards --><code>CcbMutationsApi.mutate_towards(character, mutation, category, use_vitamins)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle; runtime-callback write only.<br><code>mutation</code>: <code>GameId</code> — Valid GameId&lt;mutation&gt;.<br><code>category?</code>: <code>GameId</code> — Optional GameId&lt;mutation_category&gt;; nil uses native default category selection.<br><code>use_vitamins?</code>: <code>boolean</code> — Defaults to true. | <code>CcbResult</code> — result `value` contains changed, before_count, after_count and accepted. | Mutate the explicit Character toward a permanent mutation using native rules. |
@@ -3633,11 +4276,103 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbMutationsApi.replace --><code>CcbMutationsApi.replace(character, mutation, variant)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle; runtime-callback write only.<br><code>mutation</code>: <code>GameId</code> — GameId&lt;mutation&gt;.<br><code>variant?</code>: <code>string</code> — Native variant selection; unknown or omitted variants use native fallback. | <code>CcbResult</code> — result `value` contains present and variant. | Replace other mutations sharing any type, then apply the requested mutation using native set semantics. Keeps base-trait bookkeeping and adds no gain/loss events; native hooks still apply. |
 | <!-- ccb-lua-function:CcbMutationsApi.set_active --><code>CcbMutationsApi.set_active(character, mutation, active, retrigger)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle; runtime-callback write only.<br><code>mutation</code>: <code>GameId</code> — GameId&lt;mutation&gt;.<br><code>active</code>: <code>boolean</code><br><code>retrigger?</code>: <code>boolean</code> — Invoke activation/deactivation again even if already in the requested state; defaults to false. Repeated calls may consume resources or run callbacks. | <code>CcbResult</code> — result `value` contains before, after, requested, accepted and present. | Request an activatable permanent mutation's state, skipping an already-satisfied state. Not-permanent or non-activatable mutations return errors; accepted indicates the resulting state. |
 | <!-- ccb-lua-function:CcbMutationsApi.set_purifiable --><code>CcbMutationsApi.set_purifiable(character, mutation, purifiable)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle.<br><code>mutation</code>: <code>GameId</code> — GameId&lt;mutation&gt;.<br><code>purifiable</code>: <code>boolean</code> | <code>CcbResult</code> — result `value` contains present, before, after and changed booleans. | Set a present mutation's intrinsic purifiability override; runtime-callback write only. Absent mutations are unchanged. The definition's own non-purifiable flag still applies. |
+| <!-- ccb-lua-function:CcbMutationsApi.set_variant --><code>CcbMutationsApi.set_variant(character, id, variant)</code> | <code>character</code>: <code>GameHandle</code> — Exact avatar or NPC handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;mutation&gt;.<br><code>variant</code>: <code>string</code> — Variant identifier for the mutation. | <code>CcbResult</code> | none |
+
+### CcbNativeHookCharacterRecurringSpec
+
+<!-- ccb-lua-class:CcbNativeHookCharacterRecurringSpec -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21898</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L21898)
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>hook_id</code> | <code>string</code> | none |
+| <code>interval</code> | <code>integer&#124;fun(p: table&lt;string, any&gt;): integer</code> | none |
+| <code>deact_key?</code> | <code>string</code> | none |
+| <code>legacy_due_key?</code> | <code>string</code> | none |
+| <code>avatar_only?</code> | <code>boolean</code> | none |
+
+### CcbNativeHookDefineSpec
+
+<!-- ccb-lua-class:CcbNativeHookDefineSpec -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21887</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L21887)
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Canonical hook ID (`<prefix>:<domain>.<action>`). |
+| <code>kind</code> | <code>&#x27;action&#x27;&#124;&#x27;query&#x27;&#124;&#x27;event&#x27;</code> | none |
+| <code>params</code> | <code>table&lt;string, any&gt;</code> | Parameter schema table (required; `{}` when parameterless). |
+| <code>when?</code> | <code>fun(p: table&lt;string, any&gt;): boolean</code> | none |
+| <code>run?</code> | <code>fun(p: table&lt;string, any&gt;): ...</code> | none |
+
+### CcbNativeHookFrozenEntry
+
+<!-- ccb-lua-class:CcbNativeHookFrozenEntry -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L21911)
+
+**Fields (13):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | none |
+| <code>slot_id</code> | <code>integer</code> | none |
+| <code>kind</code> | <code>&#x27;action&#x27;&#124;&#x27;query&#x27;&#124;&#x27;event&#x27;</code> | none |
+| <code>params</code> | <code>table&lt;string, any&gt;</code> | none |
+| <code>owner_mod_id</code> | <code>string</code> | none |
+| <code>when_owner_mod_id</code> | <code>string</code> | none |
+| <code>run_owner_mod_id</code> | <code>string</code> | none |
+| <code>single_state</code> | <code>boolean</code> | none |
+| <code>when_fn?</code> | <code>fun(p: table&lt;string, any&gt;): boolean</code> | none |
+| <code>run_fn?</code> | <code>fun(p: table&lt;string, any&gt;): ...</code> | none |
+| <code>wrappers?</code> | <code>(fun(next_fn: fun(p: table&lt;string, any&gt;): ..., p: table&lt;string, any&gt;): ...)[]</code> | none |
+| <code>listeners?</code> | <code>(fun(p: table&lt;string, any&gt;))[]</code> | none |
+| <code>has_conflicts</code> | <code>boolean</code> | none |
+
+### CcbNativeHookFrozenSnapshot
+
+<!-- ccb-lua-class:CcbNativeHookFrozenSnapshot -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21926</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L21926)
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>caller_mod_id</code> | <code>string</code> | none |
+| <code>hooks</code> | <code>table&lt;string, CcbNativeHookFrozenEntry&gt;</code> | none |
+
+### CcbNativeHookOverrideSpec
+
+<!-- ccb-lua-class:CcbNativeHookOverrideSpec -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21894</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L21894)
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>when?</code> | <code>fun(p: table&lt;string, any&gt;): boolean</code> | none |
+| <code>run?</code> | <code>fun(p: table&lt;string, any&gt;): ...</code> | none |
+
+### CcbNativeHookScheduleOpts
+
+<!-- ccb-lua-class:CcbNativeHookScheduleOpts -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21905</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L21905)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>scope?</code> | <code>&#x27;world&#x27;&#124;&#x27;character&#x27;</code> | none |
+| <code>actor?</code> | <code>GameHandle</code> | none |
+| <code>participants?</code> | <code>table&lt;string, GameHandle&gt;</code> | none |
+| <code>interval_turns?</code> | <code>integer</code> | none |
 
 ### CcbNearbyMonsterCountOptions
 
 <!-- ccb-lua-class:CcbNearbyMonsterCountOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19241</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19241)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20911)
 
 **Fields (2):**
 
@@ -3649,7 +4384,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNearbyMonstersResult
 
 <!-- ccb-lua-class:CcbNearbyMonstersResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19212</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19212) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20882</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20882) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -3660,29 +4395,73 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNeedsApi
 
 <!-- ccb-lua-class:CcbNeedsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15985</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15985)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16975</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16975)
 
-**Methods and Functions (12):**
+**Methods and Functions (28):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbNeedsApi.add_morale --><code>CcbNeedsApi.add_morale(character, type, bonus, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>type</code>: <code>GameId</code> — GameId&lt;morale&gt;.<br><code>bonus</code>: <code>integer</code> — Morale bonus magnitude.<br><code>options?</code>: <code>CcbNeedsMoraleOptions</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNeedsApi.clear_morale --><code>CcbNeedsApi.clear_morale(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNeedsApi.daily_calories --><code>CcbNeedsApi.daily_calories(character, day, kind)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>day?</code>: <code>integer</code> — Optional day offset.<br><code>kind?</code>: <code>string</code> — Optional calorie bucket selector. | <code>CcbResult</code> — result `value` is the daily calorie snapshot. | none |
 | <!-- ccb-lua-function:CcbNeedsApi.fall_asleep --><code>CcbNeedsApi.fall_asleep(character, duration)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>duration</code>: <code>TimeDuration</code> — Native requested sleep duration. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNeedsApi.fill_stomach --><code>CcbNeedsApi.fill_stomach(character, capacity_fraction, calories_per_ml)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>capacity_fraction</code>: <code>number</code> — Target fraction of native stomach capacity.<br><code>calories_per_ml</code>: <code>number</code> — Kilocalories added per additional milliliter. | <code>CcbResult</code> — result value is the added volume in milliliters, or zero when already full enough. | none |
 | <!-- ccb-lua-function:CcbNeedsApi.get --><code>CcbNeedsApi.get(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character. | <code>CcbResult</code> — result value is the detached native needs snapshot, including thirst, stamina/stamina_max, oxygen/oxygen_max and stored_kcal. | none |
+| <!-- ccb-lua-function:CcbNeedsApi.get_gut_calories --><code>CcbNeedsApi.get_gut_calories(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character. | <code>CcbResult</code> — result `value` is current stomach/gut kilocalories. | none |
+| <!-- ccb-lua-function:CcbNeedsApi.get_gut_vitamin --><code>CcbNeedsApi.get_gut_vitamin(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;. | <code>CcbResult</code> — result `value` is stomach/gut vitamin amount. | none |
 | <!-- ccb-lua-function:CcbNeedsApi.get_vitamin --><code>CcbNeedsApi.get_vitamin(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;. | <code>CcbResult</code> — result `value` is the current vitamin amount. | none |
+| <!-- ccb-lua-function:CcbNeedsApi.modify --><code>CcbNeedsApi.modify(character, deltas)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>deltas</code>: <code>CcbNeedsSetOptions</code> — Signed need deltas to apply. | <code>CcbResult</code> — result `value` contains before and after needs snapshots. | none |
 | <!-- ccb-lua-function:CcbNeedsApi.modify_calories --><code>CcbNeedsApi.modify_calories(character, delta, ignore_weariness)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>delta</code>: <code>integer</code> — Signed kilocalorie change whose multiplication by 1000 fits the native signed-int calorie unit.<br><code>ignore_weariness?</code>: <code>boolean</code> — Skip the weariness adjustment when true. | <code>CcbResult</code> — result `value` contains before and after needs snapshots and the applied delta. | Adjust stored calories through native calorie accounting. |
+| <!-- ccb-lua-function:CcbNeedsApi.modify_gut_calories --><code>CcbNeedsApi.modify_gut_calories(character, delta)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>delta</code>: <code>integer</code> — Signed stomach/gut kilocalories delta. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNeedsApi.modify_gut_vitamin --><code>CcbNeedsApi.modify_gut_vitamin(character, id, delta)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;.<br><code>delta</code>: <code>integer</code> — Signed stomach/gut vitamin delta. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNeedsApi.modify_health --><code>CcbNeedsApi.modify_health(character, deltas)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>deltas</code>: <code>CcbHealthDeltas</code> — At least one adjustment must be supplied. | <code>CcbResult</code> — result `value` contains before and after health snapshots. | Apply the supplied health adjustments through native Character setters. |
 | <!-- ccb-lua-function:CcbNeedsApi.modify_pain --><code>CcbNeedsApi.modify_pain(character, delta)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>delta</code>: <code>integer</code> — Native signed-int pain change. | <code>CcbResult</code> | Apply a signed pain change through native Character rules, including pain resistance. |
 | <!-- ccb-lua-function:CcbNeedsApi.modify_raw_pain --><code>CcbNeedsApi.modify_raw_pain(character, delta)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>delta</code>: <code>integer</code> — Signed change to raw pain. | <code>CcbResult</code> — result `value` is the updated raw pain. | Adjust raw pain through the native setter, ignoring pain resistance. |
+| <!-- ccb-lua-function:CcbNeedsApi.modify_sleep --><code>CcbNeedsApi.modify_sleep(character, adjustments)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>adjustments</code>: <code>CcbNeedsSleepAdjustments</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNeedsApi.modify_vitamin --><code>CcbNeedsApi.modify_vitamin(character, id, delta)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;.<br><code>delta</code>: <code>integer</code> | <code>CcbResult</code> — result `value` contains before and after vitamin levels. | Adjust one Character's vitamin level through native clamping and daily tracking. |
+| <!-- ccb-lua-function:CcbNeedsApi.morale --><code>CcbNeedsApi.morale(character, type)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>type?</code>: <code>GameId</code> — Optional GameId&lt;morale&gt;; omitted returns aggregate morale state. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNeedsApi.remove_morale --><code>CcbNeedsApi.remove_morale(character, type)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>type</code>: <code>GameId</code> — GameId&lt;morale&gt;. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNeedsApi.reset_sleep --><code>CcbNeedsApi.reset_sleep(character, scope)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>scope</code>: <code>string</code> — Sleep counter scope to reset ('daily', 'continuous', or 'all'). | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNeedsApi.set --><code>CcbNeedsApi.set(character, values)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>values</code>: <code>CcbNeedsSetOptions</code> | <code>CcbResult</code> — result value contains before and after needs snapshots. | Assign the supplied fields through their native setters. At least one field is required; native clamps still apply. |
+| <!-- ccb-lua-function:CcbNeedsApi.set_calories --><code>CcbNeedsApi.set_calories(character, kcal)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>kcal</code>: <code>integer</code> — Target stored kilocalories. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNeedsApi.set_gut_calories --><code>CcbNeedsApi.set_gut_calories(character, kcal)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>kcal</code>: <code>integer</code> — Target stomach/gut kilocalories. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNeedsApi.set_gut_vitamin --><code>CcbNeedsApi.set_gut_vitamin(character, id, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;.<br><code>amount</code>: <code>integer</code> — Target stomach/gut vitamin amount. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNeedsApi.set_health --><code>CcbNeedsApi.set_health(character, adjustments)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>adjustments</code>: <code>CcbNeedsHealthAdjustments</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNeedsApi.set_vitamin --><code>CcbNeedsApi.set_vitamin(character, id, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;.<br><code>amount</code>: <code>integer</code> — Requested vitamin level before native clamping. | <code>CcbResult</code> — result `value` contains before and after vitamin levels. | none |
 | <!-- ccb-lua-function:CcbNeedsApi.vomit --><code>CcbNeedsApi.vomit(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character. | <code>CcbResult</code> | none |
+
+### CcbNeedsHealthAdjustments
+
+<!-- ccb-lua-class:CcbNeedsHealthAdjustments -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16969</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16969)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>lifestyle?</code> | <code>integer</code> | Target lifestyle value. |
+| <code>daily_health?</code> | <code>integer</code> | Target daily health value. |
+| <code>daily_health_cap?</code> | <code>integer</code> | Target daily health cap. |
+| <code>health_tally?</code> | <code>integer</code> | Target health tally. |
+
+### CcbNeedsMoraleOptions
+
+<!-- ccb-lua-class:CcbNeedsMoraleOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16959</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16959)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>maximum_bonus?</code> | <code>integer</code> | Maximum stacked bonus. |
+| <code>duration?</code> | <code>TimeDuration</code> | Effect duration. |
+| <code>decay_start?</code> | <code>TimeDuration</code> | Duration before decay starts. |
+| <code>capped?</code> | <code>boolean</code> | Whether bonus stacking is capped. |
 
 ### CcbNeedsSetOptions
 
 <!-- ccb-lua-class:CcbNeedsSetOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15992)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17065)
 
 **Fields (10):**
 
@@ -3699,10 +4478,22 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>oxygen?</code> | <code>integer</code> | Native signed-int oxygen request; clamped to zero through the Character's current maximum. |
 | <code>stimulant?</code> | <code>integer</code> | Native signed-int stimulant request. |
 
+### CcbNeedsSleepAdjustments
+
+<!-- ccb-lua-class:CcbNeedsSleepAdjustments -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16965</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16965)
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>daily?</code> | <code>TimeDuration</code> | Daily sleep delta. |
+| <code>continuous?</code> | <code>TimeDuration</code> | Continuous sleep delta. |
+
 ### CcbNpcAiRulesSnapshot
 
 <!-- ccb-lua-class:CcbNpcAiRulesSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16758</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16758)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17831</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17831)
 
 **Fields (8):**
 
@@ -3717,10 +4508,53 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>overrides</code> | <code>table&lt;string, boolean&gt;</code> | Values for ally rules with an enabled override. |
 | <code>pickup_whitelist</code> | <code>boolean</code> | Whether the native pickup whitelist is nonempty. |
 
+### CcbNpcClassPage
+
+<!-- ccb-lua-class:CcbNpcClassPage -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18145</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18145)
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>items</code> | <code>CcbNpcClassSnapshot[]</code> | none |
+| <code>offset</code> | <code>integer</code> | none |
+| <code>limit</code> | <code>integer</code> | none |
+| <code>total</code> | <code>integer</code> | none |
+| <code>returned</code> | <code>integer</code> | none |
+| <code>has_more</code> | <code>boolean</code> | none |
+
+### CcbNpcClassSnapshot
+
+<!-- ccb-lua-class:CcbNpcClassSnapshot -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18140</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18140)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>GameId</code> | GameId&lt;npc_class&gt; |
+| <code>name</code> | <code>string</code> | none |
+| <code>job_description</code> | <code>string</code> | none |
+
+### CcbNpcControlMenuResult
+
+<!-- ccb-lua-class:CcbNpcControlMenuResult -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18153</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18153)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>changed</code> | <code>boolean</code> | Whether avatar control transferred to another character. |
+| <code>speaker_id_before</code> | <code>integer</code> | Active avatar character id before the menu opened. |
+| <code>speaker_id_after</code> | <code>integer</code> | Active avatar character id after the menu closed. |
+| <code>handles_invalidated</code> | <code>boolean</code> | Whether live handles were invalidated due to control transfer. |
+
 ### CcbNpcGroomingApi
 
 <!-- ccb-lua-class:CcbNpcGroomingApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16992)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18065)
 
 **Methods and Functions (2):**
 
@@ -3732,7 +4566,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcMedicalApi
 
 <!-- ccb-lua-class:CcbNpcMedicalApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16974</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16974)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18047</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18047)
 
 **Methods and Functions (3):**
 
@@ -3745,7 +4579,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcMissionActionResult
 
 <!-- ccb-lua-class:CcbNpcMissionActionResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16901)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17974</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17974)
 
 **Fields (8):**
 
@@ -3763,7 +4597,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcMissionAssignmentResult
 
 <!-- ccb-lua-class:CcbNpcMissionAssignmentResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16895</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16895)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17968</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17968)
 
 **Fields (4):**
 
@@ -3777,7 +4611,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcMissionOfferResult
 
 <!-- ccb-lua-class:CcbNpcMissionOfferResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16890</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16890)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17963</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17963)
 
 **Fields (3):**
 
@@ -3790,7 +4624,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcMissionPage
 
 <!-- ccb-lua-class:CcbNpcMissionPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16844</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16844)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17917</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17917)
 
 **Fields (4):**
 
@@ -3804,7 +4638,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcMissionSnapshot
 
 <!-- ccb-lua-class:CcbNpcMissionSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16831</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16831)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17904</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17904)
 
 **Fields (11):**
 
@@ -3825,7 +4659,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcMissionsApi
 
 <!-- ccb-lua-class:CcbNpcMissionsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16911)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17984</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17984)
 
 **Methods and Functions (15):**
 
@@ -3850,7 +4684,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcMissionsState
 
 <!-- ccb-lua-class:CcbNpcMissionsState -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16850)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17923</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17923)
 
 **Fields (6):**
 
@@ -3866,7 +4700,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcMissionsStateResult
 
 <!-- ccb-lua-class:CcbNpcMissionsStateResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16886</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16886)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17959</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17959)
 
 **Fields (2):**
 
@@ -3878,7 +4712,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcOpinion
 
 <!-- ccb-lua-class:CcbNpcOpinion -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16750</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16750)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17823)
 
 **Fields (6):**
 
@@ -3894,7 +4728,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcOrdersApi
 
 <!-- ccb-lua-class:CcbNpcOrdersApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17051</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17051)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18124</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18124)
 
 **Methods and Functions (4):**
 
@@ -3908,7 +4742,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcProviderState
 
 <!-- ccb-lua-class:CcbNpcProviderState -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16858</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16858)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17931</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17931)
 
 **Fields (17):**
 
@@ -3935,7 +4769,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcQueryOptions
 
 <!-- ccb-lua-class:CcbNpcQueryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:231</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L231)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:484</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L484)
 
 **Fields (3):**
 
@@ -3948,7 +4782,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcRefusalResult
 
 <!-- ccb-lua-class:CcbNpcRefusalResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16879</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16879)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17952)
 
 **Fields (5):**
 
@@ -3963,7 +4797,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcSelectedMissionSnapshot
 
 <!-- ccb-lua-class:CcbNpcSelectedMissionSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16799</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16799)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17872)
 
 **Fields (7):**
 
@@ -3980,7 +4814,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcSnapshot
 
 <!-- ccb-lua-class:CcbNpcSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16768</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16768)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17841)
 
 **Fields (23):**
 
@@ -4013,7 +4847,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcSpawnOptions
 
 <!-- ccb-lua-class:CcbNpcSpawnOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19191</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19191)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20861</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20861)
 
 **Fields (9):**
 
@@ -4032,7 +4866,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcTrainingApi
 
 <!-- ccb-lua-class:CcbNpcTrainingApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17018</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17018)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18091</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18091)
 
 **Methods and Functions (3):**
 
@@ -4045,7 +4879,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcTrainingOfferings
 
 <!-- ccb-lua-class:CcbNpcTrainingOfferings -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17005</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17005)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18078</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18078)
 
 **Fields (11):**
 
@@ -4066,7 +4900,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbNpcsApi
 
 <!-- ccb-lua-class:CcbNpcsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17067</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17067)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18159</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18159)
 
 **Fields (6):**
 
@@ -4087,14 +4921,14 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbNpcsApi.add_faction_rep --><code>CcbNpcsApi.add_faction_rep(handle, amount)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>amount</code>: <code>integer</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.ai_rule_catalog --><code>CcbNpcsApi.ai_rule_catalog()</code> | none | <code>table</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.ai_rules --><code>CcbNpcsApi.ai_rules(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> — result `value` is a CcbNpcAiRulesSnapshot. | none |
-| <!-- ccb-lua-function:CcbNpcsApi.become_hostile --><code>CcbNpcsApi.become_hostile(handle)</code> | <code>handle</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.class --><code>CcbNpcsApi.class(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;npc_class&gt; | <code>CcbResult</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.classes --><code>CcbNpcsApi.classes(options)</code> | <code>options?</code>: <code>CcbNpcQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded NPC-class page. | none |
-| <!-- ccb-lua-function:CcbNpcsApi.clear_stolen_item_claim --><code>CcbNpcsApi.clear_stolen_item_claim(handle)</code> | <code>handle</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.companion_state --><code>CcbNpcsApi.companion_state(handle)</code> | <code>handle</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.become_hostile --><code>CcbNpcsApi.become_hostile(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.class --><code>CcbNpcsApi.class(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;npc_class&gt; | <code>CcbNpcClassSnapshot</code> — snapshot Bare detached NPC-class definition snapshot. | none |
+| <!-- ccb-lua-function:CcbNpcsApi.classes --><code>CcbNpcsApi.classes(options)</code> | <code>options?</code>: <code>CcbNpcQueryOptions</code> | <code>CcbNpcClassPage</code> — page Bare bounded NPC-class page. | none |
+| <!-- ccb-lua-function:CcbNpcsApi.clear_stolen_item_claim --><code>CcbNpcsApi.clear_stolen_item_claim(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.companion_state --><code>CcbNpcsApi.companion_state(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.copy_ai_rules --><code>CcbNpcsApi.copy_ai_rules(target, source)</code> | <code>target</code>: <code>GameHandle</code> — Exact target NPC handle.<br><code>source</code>: <code>GameHandle</code> — Exact source NPC handle. | <code>CcbResult</code> | Copies AI rules only; does not re-equip or advance the NPC. Self-copy is a no-op. |
 | <!-- ccb-lua-function:CcbNpcsApi.count_allies --><code>CcbNpcsApi.count_allies(global)</code> | <code>global?</code>: <code>boolean</code> | <code>integer</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.destinations --><code>CcbNpcsApi.destinations(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.destinations --><code>CcbNpcsApi.destinations(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.drop_stolen_items --><code>CcbNpcsApi.drop_stolen_items(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact dialogue beta NPC whose faction owns the stolen items. | <code>CcbResult</code> — result Value.dropped reports whether any matching items were returned; matching items are recursively removed from the active avatar's inventory and placed at their current tile by the native operation. | none |
 | <!-- ccb-lua-function:CcbNpcsApi.drop_weapon --><code>CcbNpcsApi.drop_weapon(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> — result `value.dropped` is true only when a physical wielded item was dropped. | Run the native talk-effect drop on this NPC; hallucinations are ignored and even an unarmed call passes its null weapon to the map-drop path. |
 | <!-- ccb-lua-function:CcbNpcsApi.find_unique --><code>CcbNpcsApi.find_unique(unique_id)</code> | <code>unique_id</code>: <code>string</code> — Explicit stable unique NPC id; no nearby/first lookup. | <code>CcbResult</code> — result `value` is a detached CcbNpcSnapshot. | none |
@@ -4103,20 +4937,20 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbNpcsApi.get --><code>CcbNpcsApi.get(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact live NPC handle. | <code>CcbResult</code> — result `value` is a detached CcbNpcSnapshot. | none |
 | <!-- ccb-lua-function:CcbNpcsApi.has_follower_nearby --><code>CcbNpcsApi.has_follower_nearby(origin, class, radius)</code> | <code>origin</code>: <code>GameHandle</code> — Exact observer/Character/Creature handle.<br><code>class</code>: <code>GameId</code> — GameId&lt;npc_class&gt;<br><code>radius?</code>: <code>integer</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.has_role_nearby --><code>CcbNpcsApi.has_role_nearby(origin, role, radius)</code> | <code>origin</code>: <code>GameHandle</code> — Exact observer/Character/Creature handle.<br><code>role</code>: <code>string</code> — Role ID of at most 256 bytes; embedded NUL is rejected.<br><code>radius?</code>: <code>integer</code> — Same-z rl_dist radius; defaults to 48 and must be within 0..1000. | <code>CcbResult</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.join_player --><code>CcbNpcsApi.join_player(handle, avatar)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>avatar</code>: <code>GameHandle</code> — Exact avatar owner handle; required, no global-player fallback. | <code>nil</code> | Join the player faction, transfer cash and clear previous mission, destination and guard goals. |
-| <!-- ccb-lua-function:CcbNpcsApi.lead_to --><code>CcbNpcsApi.lead_to(handle, goal)</code> | <code>handle, goal</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.leave_player --><code>CcbNpcsApi.leave_player(handle, avatar)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>avatar</code>: <code>GameHandle</code> — Exact avatar owner handle; required, no global-player fallback. | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.join_player --><code>CcbNpcsApi.join_player(handle, avatar)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>avatar</code>: <code>GameHandle</code> — Exact avatar owner handle; required, no global-player fallback. | <code>CcbResult</code> | Join the player faction, transfer cash and clear previous mission, destination and guard goals. |
+| <!-- ccb-lua-function:CcbNpcsApi.lead_to --><code>CcbNpcsApi.lead_to(handle, goal)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>goal</code>: <code>TripointCoord</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.leave_player --><code>CcbNpcsApi.leave_player(handle, avatar)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>avatar</code>: <code>GameHandle</code> — Exact avatar owner handle; required, no global-player fallback. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.list --><code>CcbNpcsApi.list(options)</code> | <code>options?</code>: <code>CcbNpcQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded list of exact NPC snapshots. | none |
 | <!-- ccb-lua-function:CcbNpcsApi.loaded --><code>CcbNpcsApi.loaded()</code> | none | <code>CcbResult</code> — result `value` is a dense CcbNpcSnapshot[] with exact generation-bound handles. | Complete loaded NPC snapshot in native scene iteration order, without ID sorting, visibility or allegiance filters. Capture once before moving NPCs; later position changes do not change the copied selection. |
-| <!-- ccb-lua-function:CcbNpcsApi.make_neutral --><code>CcbNpcsApi.make_neutral(handle)</code> | <code>handle</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.make_neutral --><code>CcbNpcsApi.make_neutral(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.make_thankful --><code>CcbNpcsApi.make_thankful(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.modify_opinion --><code>CcbNpcsApi.modify_opinion(handle, deltas)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>deltas</code>: <code>CcbNpcOpinion</code> | <code>CcbResult</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.offer_item --><code>CcbNpcsApi.offer_item(recipient, giver, item, use_item)</code> | <code>recipient</code>: <code>GameHandle</code> — Exact NPC recipient handle.<br><code>giver</code>: <code>GameHandle</code> — Exact Character giver handle; no avatar fallback.<br><code>item</code>: <code>GameHandle</code> — Exact item owned by giver.<br><code>use_item?</code>: <code>boolean</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.open_companion_missions --><code>CcbNpcsApi.open_companion_missions(handle, role)</code> | <code>handle, role</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.open_control_menu --><code>CcbNpcsApi.open_control_menu(avatar)</code> | <code>avatar</code>: <code>GameHandle</code> — Exact avatar handle; required. | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.open_dialogue --><code>CcbNpcsApi.open_dialogue(npc, speaker, topic)</code> | <code>npc</code>: <code>GameHandle</code> — Exact NPC interlocutor; no nearby/current fallback.<br><code>speaker</code>: <code>GameHandle</code> — Exact avatar speaker; no global-avatar fallback.<br><code>topic</code>: <code>string</code> — Required registered topic id; never inferred from either participant. | <code>CcbResult</code> — result `value` is a detached CcbNpcDialogueResult after synchronous UI teardown; it never carries a persistent or live dialogue session token. | none |
+| <!-- ccb-lua-function:CcbNpcsApi.offer_item --><code>CcbNpcsApi.offer_item(recipient, giver, item, use_item)</code> | <code>recipient</code>: <code>GameHandle</code> — Exact NPC recipient handle.<br><code>giver</code>: <code>GameHandle</code> — Exact Character giver handle; no avatar fallback.<br><code>item</code>: <code>GameHandle</code> — Exact item owned by giver.<br><code>use_item?</code>: <code>boolean</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.open_companion_missions --><code>CcbNpcsApi.open_companion_missions(handle, role)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>role?</code>: <code>string</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.open_control_menu --><code>CcbNpcsApi.open_control_menu(avatar)</code> | <code>avatar?</code>: <code>GameHandle</code> — Optional exact avatar handle; when omitted, falls back to the primary active avatar. | <code>CcbResult</code> — result `value` is a CcbNpcControlMenuResult. | none |
+| <!-- ccb-lua-function:CcbNpcsApi.open_dialogue --><code>CcbNpcsApi.open_dialogue(target, speaker, topic)</code> | <code>target</code>: <code>GameHandle&#124;CcbDialogueParticipant</code> — Exact NPC, talkative monster, or computer interlocutor (`GameHandle` or computer dialogue participant table).<br><code>speaker</code>: <code>GameHandle</code> — Exact avatar speaker; no global-avatar fallback.<br><code>topic?</code>: <code>string</code> — Optional registered topic id; when omitted, opens the target's default chat topics. | <code>CcbResult</code> — result `value` is a detached CcbNpcDialogueResult after synchronous UI teardown; it never carries a persistent or live dialogue session token. | none |
 | <!-- ccb-lua-function:CcbNpcsApi.open_rules --><code>CcbNpcsApi.open_rules(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle; ally membership is not required. | <code>CcbResult</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.plan_travel --><code>CcbNpcsApi.plan_travel(handle, goal)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>goal</code>: <code>TripointCoord</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.plan_travel --><code>CcbNpcsApi.plan_travel(handle, goal)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>goal</code>: <code>TripointCoord</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.record_refusal --><code>CcbNpcsApi.record_refusal(handle, request)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>request</code>: <code>CcbNpcRefusalRequest</code> — Exact legacy refusal category; applies the same native effect and duration as its talk effect. | <code>CcbResult</code> — result `value` is a CcbNpcRefusalResult; unsupported request strings are rejected. | none |
 | <!-- ccb-lua-function:CcbNpcsApi.rename --><code>CcbNpcsApi.rename(handle, name)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>name</code>: <code>string</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.request_talk --><code>CcbNpcsApi.request_talk(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC. | <code>CcbResult</code> — result Value.changed is false when already talking. Otherwise sets talk attitude and emits the native notification only when the NPC sees the avatar. | none |
@@ -4125,24 +4959,24 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbNpcsApi.set_ally_rule --><code>CcbNpcsApi.set_ally_rule(handle, rule, enabled)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>rule</code>: <code>string</code> — Native ally rule id from ai_rule_catalog().allies.<br><code>enabled?</code>: <code>boolean</code> — When omitted, toggle according to the effective rule (including overrides); before/after report the base flag. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.set_attitude --><code>CcbNpcsApi.set_attitude(handle, attitude)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>attitude</code>: <code>string</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.set_class --><code>CcbNpcsApi.set_class(handle, class)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>class</code>: <code>GameId</code> — GameId&lt;npc_class&gt; | <code>CcbResult</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.set_companion_role --><code>CcbNpcsApi.set_companion_role(handle, role)</code> | <code>handle, role</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.set_companion_role --><code>CcbNpcsApi.set_companion_role(handle, role)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>role</code>: <code>string</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.set_faction --><code>CcbNpcsApi.set_faction(handle, faction)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>faction</code>: <code>GameId</code> — GameId&lt;faction&gt; | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.set_first_topic --><code>CcbNpcsApi.set_first_topic(handle, topic)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>topic</code>: <code>string</code> — Explicit topic id. | <code>CcbResult</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.set_goal --><code>CcbNpcsApi.set_goal(handle, goal)</code> | <code>handle, goal</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.set_guard_position --><code>CcbNpcsApi.set_guard_position(handle, position)</code> | <code>handle, position</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.set_guarding --><code>CcbNpcsApi.set_guarding(handle, enabled)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>enabled</code>: <code>boolean</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.set_goal --><code>CcbNpcsApi.set_goal(handle, goal)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>goal</code>: <code>TripointCoord</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.set_guard_position --><code>CcbNpcsApi.set_guard_position(handle, position)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>position</code>: <code>TripointCoord</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.set_guarding --><code>CcbNpcsApi.set_guarding(handle, enabled)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>enabled</code>: <code>boolean</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.set_radio_representative --><code>CcbNpcsApi.set_radio_representative(handle, avatar, enabled)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle.<br><code>avatar</code>: <code>GameHandle</code> — Exact avatar owner handle; required, no global-player fallback.<br><code>enabled</code>: <code>boolean</code> | <code>CcbResult</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.start_fleeing --><code>CcbNpcsApi.start_fleeing(handle)</code> | <code>handle</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.start_mugging --><code>CcbNpcsApi.start_mugging(handle)</code> | <code>handle</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.stop_temporary_following --><code>CcbNpcsApi.stop_temporary_following(handle)</code> | <code>handle</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbNpcsApi.take_control --><code>CcbNpcsApi.take_control(handle, avatar)</code> | <code>handle</code>: <code>GameHandle</code> — Exact allied NPC handle.<br><code>avatar</code>: <code>GameHandle</code> — Exact avatar owner handle; required, no global-player fallback. | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.start_fleeing --><code>CcbNpcsApi.start_fleeing(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.start_mugging --><code>CcbNpcsApi.start_mugging(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.stop_temporary_following --><code>CcbNpcsApi.stop_temporary_following(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.take_control --><code>CcbNpcsApi.take_control(handle, avatar)</code> | <code>handle</code>: <code>GameHandle</code> — Exact allied NPC handle.<br><code>avatar</code>: <code>GameHandle</code> — Exact avatar owner handle; required, no global-player fallback. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbNpcsApi.visible_allies --><code>CcbNpcsApi.visible_allies()</code> | none | <code>CcbResult</code> — result `value` is a dense CcbNpcSnapshot[] with exact live handles. | Loaded scene NPCs allied to the player and visible to the active player view. Preserves native scene iteration order; a complete snapshot, not the persistent follower roster. |
-| <!-- ccb-lua-function:CcbNpcsApi.warn_player_departure --><code>CcbNpcsApi.warn_player_departure(handle)</code> | <code>handle</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbNpcsApi.warn_player_departure --><code>CcbNpcsApi.warn_player_departure(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC handle. | <code>CcbResult</code> | none |
 
 ### CcbOfferedSkills
 
 <!-- ccb-lua-class:CcbOfferedSkills -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17656</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17656)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18828</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18828)
 
 **Fields (4):**
 
@@ -4153,31 +4987,51 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>returned</code> | <code>integer</code> | Number of returned ids. |
 | <code>truncated</code> | <code>boolean</code> | Whether additional ids were omitted. |
 
-### CcbOvermapApi
+### CcbOptionsApi
 
-<!-- ccb-lua-class:CcbOvermapApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:558</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L558)
+<!-- ccb-lua-class:CcbOptionsApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16271)
 
-**Methods and Functions (11):**
+**Methods and Functions (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbOptionsApi.get --><code>CcbOptionsApi.get(name)</code> | <code>name</code>: <code>string</code> — Native option key name. | <code>string</code> — Serialized native option value. | none |
+
+### CcbOvermapApi
+
+<!-- ccb-lua-class:CcbOvermapApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:924</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L924)
+
+**Methods and Functions (20):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbOvermapApi.closest --><code>CcbOvermapApi.closest(origin, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) search origin.<br><code>options?</code>: <code>CcbOvermapSearchOptions</code> | <code>CcbResult</code> — result `value` is the closest matching overmap tile snapshot or nil. | none |
+| <!-- ccb-lua-function:CcbOvermapApi.closest_city --><code>CcbOvermapApi.closest_city(origin, known)</code> | <code>origin</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) search origin.<br><code>known?</code>: <code>boolean</code> — Restrict to seen/known cities; defaults to false. | <code>CcbResult</code> — result `value` is the closest city snapshot or nil. | none |
 | <!-- ccb-lua-function:CcbOvermapApi.edit --><code>CcbOvermapApi.edit(token, expected_revision, changes)</code> | <code>token</code>: <code>OvermapTileToken</code> — Exact token for the requested overmap tile.<br><code>expected_revision</code>: <code>integer</code> — Tile revision captured by a prior snapshot.<br><code>changes</code>: <code>CcbOvermapTileChanges</code> — Bounded overmap-tile changes. | <code>CcbResult</code> — result `value` is a CcbOvermapEditResult. | none |
 | <!-- ccb-lua-function:CcbOvermapApi.find_target --><code>CcbOvermapApi.find_target(origin, selector, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) search origin.<br><code>selector</code>: <code>CcbOvermapTargetSelector&#124;string&#124;GameId</code> — Static terrain selector; string and GameId forms default to native match type `type`.<br><code>options?</code>: <code>CcbOvermapTargetOptions</code> | <code>TripointCoord&#124;nil</code> — Selected absolute OMT with `offset` applied. A miss uses the origin by default, or nil if fallback_to_origin is false. The retry may generate overmaps and needs an active runtime callback. | none |
+| <!-- ccb-lua-function:CcbOvermapApi.is_camp --><code>CcbOvermapApi.is_camp(position, include_legacy_terrain)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) coordinate.<br><code>include_legacy_terrain?</code>: <code>boolean</code> — Also treat legacy camp terrain ids as camps. | <code>boolean</code> | none |
+| <!-- ccb-lua-function:CcbOvermapApi.is_camp_start --><code>CcbOvermapApi.is_camp_start(position)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) coordinate. | <code>boolean</code> | none |
+| <!-- ccb-lua-function:CcbOvermapApi.is_in_city --><code>CcbOvermapApi.is_in_city(position)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) coordinate. | <code>boolean</code> | none |
 | <!-- ccb-lua-function:CcbOvermapApi.is_safe --><code>CcbOvermapApi.is_safe(position)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) coordinate. | <code>boolean</code> — True when every monster group at this overmap tile is safe. | none |
+| <!-- ccb-lua-function:CcbOvermapApi.limits --><code>CcbOvermapApi.limits()</code> | none | <code>table</code> — Overmap query and mutation radius/page limits. | none |
+| <!-- ccb-lua-function:CcbOvermapApi.matches --><code>CcbOvermapApi.matches(position, selector, match)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) coordinate.<br><code>selector</code>: <code>CcbOvermapTargetSelector&#124;string&#124;GameId</code> — Terrain id/text selector.<br><code>match?</code>: <code>GameEnum</code> — GameEnum&lt;OtMatchType&gt;. | <code>boolean</code> | none |
 | <!-- ccb-lua-function:CcbOvermapApi.matches_location --><code>CcbOvermapApi.matches_location(position, location_id)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain position.<br><code>location_id</code>: <code>string</code> — Native location text (1..256 UTF-8 bytes, without control characters), `FACTION_CAMP_ANY`, or `FACTION_CAMP_START`; this query may lazily load or create/populate its overmap. | <code>boolean</code> — Exact-tile location match used by native at-location conditions. | none |
 | <!-- ccb-lua-function:CcbOvermapApi.matches_location_near --><code>CcbOvermapApi.matches_location_near(origin, location_id, radius)</code> | <code>origin</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain origin.<br><code>location_id</code>: <code>string</code> — Native location text (1..256 UTF-8 bytes, without control characters), `FACTION_CAMP_ANY`, or `FACTION_CAMP_START`.<br><code>radius</code>: <code>integer</code> — Nonnegative square radius from 0 through 30. | <code>boolean</code> — Native `u_near_om_location` / `npc_near_om_location` result, preserving candidate order and origin mapgen-argument lookups. | none |
 | <!-- ccb-lua-function:CcbOvermapApi.matches_terrain --><code>CcbOvermapApi.matches_terrain(position, terrain_id)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain position.<br><code>terrain_id</code>: <code>string</code> — Native terrain text (1..256 UTF-8 bytes, without control characters) compared with `oter_no_dir_or_connections`; this query may lazily load or create/populate its overmap. | <code>boolean</code> — True when the normalized native terrain id equals `terrain_id`. | none |
+| <!-- ccb-lua-function:CcbOvermapApi.random --><code>CcbOvermapApi.random(origin, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) search origin.<br><code>options?</code>: <code>CcbOvermapSearchOptions</code> | <code>CcbResult</code> — result `value` is a randomly chosen matching overmap tile snapshot or nil. | none |
 | <!-- ccb-lua-function:CcbOvermapApi.reveal --><code>CcbOvermapApi.reveal(center, radius)</code> | <code>center</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain center.<br><code>radius</code>: <code>integer</code> — Nonnegative square reveal radius from 0 through 30. | <code>CcbResult</code> — result `value` is a CcbOvermapRevealResult. | none |
 | <!-- ccb-lua-function:CcbOvermapApi.reveal_native --><code>CcbOvermapApi.reveal_native(center, radius)</code> | <code>center</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain center.<br><code>radius</code>: <code>integer</code> — Nonnegative native reveal radius, bounded to 0..36. Uses native CIRCLEDIST-aware geometry and may lazily create missing overmaps. | <code>boolean</code> — True when native overmap_buffer.reveal changes at least one tile's vision level. | none |
 | <!-- ccb-lua-function:CcbOvermapApi.reveal_route --><code>CcbOvermapApi.reveal_route(start_abs_omt, end_abs_omt, radius, road_only)</code> | <code>start_abs_omt</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain route start; local, map-square, and raw coordinates are rejected.<br><code>end_abs_omt</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain route destination; native routing uses its x/y and stays on the start z-level.<br><code>radius</code>: <code>integer</code> — Per-path-node radius passed to native reveal (CIRCLEDIST-aware), bounded to 0..30.<br><code>road_only</code>: <code>boolean</code> — When true, reject terrain outside the connection guessed at the start; when false, penalize off-connection terrain and reject rivers. | <code>boolean</code> — True when native route search found a path, even if its tiles were already fully revealed; false when the source has no connection or no route was found. Search may lazily load or generate overmap terrain. | none |
+| <!-- ccb-lua-function:CcbOvermapApi.search --><code>CcbOvermapApi.search(origin, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) search origin.<br><code>options?</code>: <code>CcbOvermapSearchOptions</code> | <code>table</code> — Detached bounded page of matching overmap tile snapshots. | none |
 | <!-- ccb-lua-function:CcbOvermapApi.snapshot --><code>CcbOvermapApi.snapshot(token)</code> | <code>token</code>: <code>OvermapTileToken</code> — Exact token for the requested overmap tile. | <code>CcbResult</code> — result `value` is a CcbOvermapTileSnapshot. | none |
 | <!-- ccb-lua-function:CcbOvermapApi.tile_token --><code>CcbOvermapApi.tile_token(position)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain (`abs_omt`) coordinate; local/map-square/raw tables are rejected. | <code>CcbResult</code> — result `value` is a generation-bound OvermapTileToken. | none |
 
 ### CcbOvermapEditResult
 
 <!-- ccb-lua-class:CcbOvermapEditResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:549</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L549)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:903</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L903)
 
 **Fields (7):**
 
@@ -4194,7 +5048,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbOvermapNoteClearChange
 
 <!-- ccb-lua-class:CcbOvermapNoteClearChange -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:533</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L533)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:887</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L887)
 
 **Fields (1):**
 
@@ -4205,7 +5059,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbOvermapNoteDangerChange
 
 <!-- ccb-lua-class:CcbOvermapNoteDangerChange -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:538</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L538)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:892</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L892)
 
 **Fields (2):**
 
@@ -4217,7 +5071,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbOvermapNoteValueChange
 
 <!-- ccb-lua-class:CcbOvermapNoteValueChange -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:530</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L530)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:884</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L884)
 
 **Fields (1):**
 
@@ -4228,7 +5082,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbOvermapRevealResult
 
 <!-- ccb-lua-class:CcbOvermapRevealResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:596</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L596)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1004</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L1004)
 
 **Fields (6):**
 
@@ -4241,10 +5095,30 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>vision</code> | <code>GameEnum</code> | GameEnum&lt;OmVisionLevel&gt; set on existing tiles. |
 | <code>existing_only</code> | <code>boolean</code> | True; missing overmap tiles are not generated. |
 
+### CcbOvermapSearchOptions
+
+<!-- ccb-lua-class:CcbOvermapSearchOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:912</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L912)
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>types?</code> | <code>(CcbOvermapTargetSelector&#124;string&#124;GameId)[]</code> | Terrain selectors to match. |
+| <code>exclude_types?</code> | <code>(CcbOvermapTargetSelector&#124;string&#124;GameId)[]</code> | Terrain selectors to exclude. |
+| <code>special?</code> | <code>string</code> | Overmap special id selector. |
+| <code>minimum_radius?</code> | <code>integer</code> | Minimum OMT radius from origin. |
+| <code>radius?</code> | <code>integer</code> | Maximum OMT radius from origin. |
+| <code>radius_z?</code> | <code>integer</code> | Maximum vertical z-level radius. |
+| <code>seen?</code> | <code>boolean</code> | Filter by overmap seen state. |
+| <code>explored?</code> | <code>boolean</code> | Filter by overmap explored state. |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+
 ### CcbOvermapTargetOptions
 
 <!-- ccb-lua-class:CcbOvermapTargetOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:579</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L579)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:987</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L987)
 
 **Fields (9):**
 
@@ -4263,7 +5137,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbOvermapTargetSelector
 
 <!-- ccb-lua-class:CcbOvermapTargetSelector -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:575</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L575)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L983)
 
 **Fields (2):**
 
@@ -4275,7 +5149,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbOvermapTileChanges
 
 <!-- ccb-lua-class:CcbOvermapTileChanges -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L542)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:896</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L896)
 
 **Fields (5):**
 
@@ -4290,7 +5164,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbOvermapTileSnapshot
 
 <!-- ccb-lua-class:CcbOvermapTileSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:504</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L504)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:858</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L858)
 
 **Fields (24):**
 
@@ -4324,7 +5198,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPickupAtOptions
 
 <!-- ccb-lua-class:CcbPickupAtOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16212</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16212)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17285)
 
 **Fields (3):**
 
@@ -4337,7 +5211,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPickupAtResult
 
 <!-- ccb-lua-class:CcbPickupAtResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16217</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L16217)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17290</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L17290)
 
 **Fields (3):**
 
@@ -4350,7 +5224,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformAchievementsApi
 
 <!-- ccb-lua-class:CcbPlatformAchievementsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17518</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17518) · **Inherits:** <code>CcbAchievementsApi</code>
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18690) · **Inherits:** [<code>CcbAchievementsApi</code>](#ccbachievementsapi)
 
 **Methods and Functions (1):**
 
@@ -4361,7 +5235,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformActivitiesApi
 
 <!-- ccb-lua-class:CcbPlatformActivitiesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15483</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15483)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16438</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16438)
 
 **Methods and Functions (20):**
 
@@ -4370,28 +5244,28 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.assign_npc_job --><code>CcbPlatformActivitiesApi.assign_npc_job(handle, job)</code> | <code>handle</code>: <code>GameHandle</code><br><code>job</code>: <code>string</code> — Native NPC job. find_mount returns no_match when no mount is available and restores the NPC if it was performing a player activity. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.assign_timed --><code>CcbPlatformActivitiesApi.assign_timed(character, id, duration, options)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;activity&gt;<br><code>duration</code>: <code>TimeDuration</code> — Positive duration whose move budget fits the native integer range.<br><code>options?</code>: <code>CcbTimedActivityOptions</code> — Authorizes automatic-needs handling when the activity opts into it. | <code>CcbResult</code> — result `value` is a CcbPlatformActivityMutation. | Assign a plain time-based activity through native Character assignment rules. Native actors/handlers, EOC policies, multi-activity workflows, and speed/neither budgets require dedicated services. |
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.cancel --><code>CcbPlatformActivitiesApi.cancel(character)</code> | <code>character</code>: <code>GameHandle</code> — Character handle. | <code>CcbResult</code> — result `value` is a CcbPlatformActivityCancellation. | Cancel the current activity through native cleanup, backlog, and resumption rules. |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.clear_backlog --><code>CcbPlatformActivitiesApi.clear_backlog(character_handle)</code> | <code>character_handle</code>: <code>GameHandle</code> | <code>any</code> | none |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.dismount --><code>CcbPlatformActivitiesApi.dismount(npc_handle)</code> | <code>npc_handle</code>: <code>GameHandle</code> | <code>any</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.clear_backlog --><code>CcbPlatformActivitiesApi.clear_backlog(character_handle)</code> | <code>character_handle</code>: <code>GameHandle</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.dismount --><code>CcbPlatformActivitiesApi.dismount(npc_handle)</code> | <code>npc_handle</code>: <code>GameHandle</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.drop_item --><code>CcbPlatformActivitiesApi.drop_item(character_handle, item_handle, quantity, placement, force_ground)</code> | <code>character_handle</code>: <code>GameHandle</code><br><code>item_handle</code>: <code>GameHandle</code><br><code>quantity</code>: <code>integer</code><br><code>placement</code>: <code>TripointCoord</code> — Required explicit relative map-square placement.<br><code>force_ground?</code>: <code>boolean</code> | <code>CcbResult</code> — result `value` is a CcbItemActivityResult; the input handle is retired before scheduling. | none |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.drop_nonfavorite_items --><code>CcbPlatformActivitiesApi.drop_nonfavorite_items(npc_handle)</code> | <code>npc_handle</code>: <code>GameHandle</code> | <code>any</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.drop_nonfavorite_items --><code>CcbPlatformActivitiesApi.drop_nonfavorite_items(npc_handle)</code> | <code>npc_handle</code>: <code>GameHandle</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.offer_interruption --><code>CcbPlatformActivitiesApi.offer_interruption(reason)</code> | <code>reason</code>: <code>string</code> | <code>any</code> | none |
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.offer_portal_storm_interruption --><code>CcbPlatformActivitiesApi.offer_portal_storm_interruption(message)</code> | <code>message</code>: <code>string</code> | <code>any</code> | none |
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.pickup_at --><code>CcbPlatformActivitiesApi.pickup_at(character_handle, target, options)</code> | <code>character_handle</code>: <code>GameHandle</code> — Exact avatar or NPC whose activity receives the selected batch.<br><code>target</code>: <code>TripointCoord</code> — Absolute map-square target passed to the native pickup selector.<br><code>options?</code>: <code>CcbPickupAtOptions</code> | <code>CcbResult</code> — result `value` is a CcbPickupAtResult. Requires a write phase and active callback; the native picker presents map and vehicle items at the target, then schedules one pickup activity with the selected quantities. Options constrain the picker only; the activity receives the same default pick_info as native f_pickup_items. An empty or cancelled selection leaves the character activity unchanged. | none |
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.pickup_item --><code>CcbPlatformActivitiesApi.pickup_item(character_handle, item_handle, quantity, autopickup)</code> | <code>character_handle</code>: <code>GameHandle</code><br><code>item_handle</code>: <code>GameHandle</code><br><code>quantity</code>: <code>integer</code><br><code>autopickup?</code>: <code>boolean</code> | <code>CcbResult</code> — result `value` is a CcbItemActivityResult; the input handle is retired before scheduling. | none |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.read --><code>CcbPlatformActivitiesApi.read(character_handle, book_handle, duration, ereader_handle, continuous, learner_handle)</code> | <code>character_handle</code>: <code>GameHandle</code><br><code>book_handle</code>: <code>GameHandle</code><br><code>duration</code>: <code>TimeDuration</code><br><code>ereader_handle?</code>: <code>GameHandle</code><br><code>continuous?</code>: <code>boolean</code><br><code>learner_handle?</code>: <code>GameHandle</code> | <code>any</code> | none |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.resume --><code>CcbPlatformActivitiesApi.resume(character_handle)</code> | <code>character_handle</code>: <code>GameHandle</code> | <code>any</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.read --><code>CcbPlatformActivitiesApi.read(character_handle, book_handle, duration, ereader_handle, continuous, learner_handle)</code> | <code>character_handle</code>: <code>GameHandle</code><br><code>book_handle</code>: <code>GameHandle</code><br><code>duration</code>: <code>TimeDuration</code><br><code>ereader_handle?</code>: <code>GameHandle</code><br><code>continuous?</code>: <code>boolean</code><br><code>learner_handle?</code>: <code>GameHandle</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.resume --><code>CcbPlatformActivitiesApi.resume(character_handle)</code> | <code>character_handle</code>: <code>GameHandle</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.revert_npc_job --><code>CcbPlatformActivitiesApi.revert_npc_job(handle)</code> | <code>handle</code>: <code>GameHandle</code> — Exact NPC. | <code>CcbResult</code> — result Always restores native mission/attitude and clears activity, backlog and destination. value.restored is true; legacy value.changed indicates a previously active job only. | none |
 | <!-- ccb-lua-function:CcbPlatformActivitiesApi.snapshot --><code>CcbPlatformActivitiesApi.snapshot(character)</code> | <code>character</code>: <code>GameHandle</code> — Character handle. | <code>CcbResult</code> — result `value` is a CcbPlatformCharacterActivitySnapshot. | Read a detached snapshot of one Character's current native activity. |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.socialize --><code>CcbPlatformActivitiesApi.socialize(character_handle, partner_handle, duration)</code> | <code>character_handle</code>: <code>GameHandle</code><br><code>partner_handle</code>: <code>GameHandle</code><br><code>duration</code>: <code>TimeDuration</code> | <code>any</code> | none |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.start_training --><code>CcbPlatformActivitiesApi.start_training(teacher_handle, trainee_handles, subject_id, duration)</code> | <code>teacher_handle</code>: <code>GameHandle</code><br><code>trainee_handles</code>: <code>table</code><br><code>subject_id</code>: <code>GameId</code><br><code>duration</code>: <code>TimeDuration</code> | <code>any</code> | none |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.suspend --><code>CcbPlatformActivitiesApi.suspend(character_handle)</code> | <code>character_handle</code>: <code>GameHandle</code> | <code>any</code> | none |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.target_practice --><code>CcbPlatformActivitiesApi.target_practice(character_handle)</code> | <code>character_handle</code>: <code>GameHandle</code> | <code>any</code> | none |
-| <!-- ccb-lua-function:CcbPlatformActivitiesApi.wait_for_npc --><code>CcbPlatformActivitiesApi.wait_for_npc(character_handle, npc_handle, duration)</code> | <code>character_handle</code>: <code>GameHandle</code><br><code>npc_handle</code>: <code>GameHandle</code><br><code>duration</code>: <code>TimeDuration</code> | <code>any</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.socialize --><code>CcbPlatformActivitiesApi.socialize(character_handle, partner_handle, duration)</code> | <code>character_handle</code>: <code>GameHandle</code><br><code>partner_handle</code>: <code>GameHandle</code><br><code>duration</code>: <code>TimeDuration</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.start_training --><code>CcbPlatformActivitiesApi.start_training(teacher_handle, trainee_handles, subject_id, duration)</code> | <code>teacher_handle</code>: <code>GameHandle</code><br><code>trainee_handles</code>: <code>table</code><br><code>subject_id</code>: <code>GameId</code><br><code>duration</code>: <code>TimeDuration</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.suspend --><code>CcbPlatformActivitiesApi.suspend(character_handle)</code> | <code>character_handle</code>: <code>GameHandle</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.target_practice --><code>CcbPlatformActivitiesApi.target_practice(character_handle)</code> | <code>character_handle</code>: <code>GameHandle</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformActivitiesApi.wait_for_npc --><code>CcbPlatformActivitiesApi.wait_for_npc(character_handle, npc_handle, duration)</code> | <code>character_handle</code>: <code>GameHandle</code><br><code>npc_handle</code>: <code>GameHandle</code><br><code>duration</code>: <code>TimeDuration</code> | <code>CcbResult</code> | none |
 
 ### CcbPlatformActivityCancellation
 
 <!-- ccb-lua-class:CcbPlatformActivityCancellation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17548</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17548) · **Inherits:** [<code>CcbPlatformActivityMutation</code>](#ccbplatformactivitymutation)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18720</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18720) · **Inherits:** [<code>CcbPlatformActivityMutation</code>](#ccbplatformactivitymutation)
 
 **Fields (1):**
 
@@ -4402,7 +5276,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformActivityMutation
 
 <!-- ccb-lua-class:CcbPlatformActivityMutation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17544</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17544)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18716</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18716)
 
 **Fields (2):**
 
@@ -4414,7 +5288,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformActivitySnapshot
 
 <!-- ccb-lua-class:CcbPlatformActivitySnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17526)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18698</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18698)
 
 **Fields (11):**
 
@@ -4435,7 +5309,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformBeforInstallsCbmActors
 
 <!-- ccb-lua-class:CcbPlatformBeforInstallsCbmActors -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12171)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12607</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12607)
 
 **Fields (2):**
 
@@ -4447,7 +5321,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformBeforInstallsCbmData
 
 <!-- ccb-lua-class:CcbPlatformBeforInstallsCbmData -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12165</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12165)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12601</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12601)
 
 **Fields (4):**
 
@@ -4461,7 +5335,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformBeforInstallsCbmEvent
 
 <!-- ccb-lua-class:CcbPlatformBeforInstallsCbmEvent -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12175) · **Inherits:** [<code>CcbPlatformNativeEvent</code>](runtime-and-events.md#ccbplatformnativeevent)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12611</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12611) · **Inherits:** [<code>CcbPlatformNativeEvent</code>](runtime-and-events.md#ccbplatformnativeevent)
 
 **Fields (3):**
 
@@ -4474,7 +5348,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformBionicSummary
 
 <!-- ccb-lua-class:CcbPlatformBionicSummary -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18242</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18242)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19617</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19617)
 
 **Fields (4):**
 
@@ -4488,20 +5362,31 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformBionicsApi
 
 <!-- ccb-lua-class:CcbPlatformBionicsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18239</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18239) · **Inherits:** [<code>CcbBionicsApi</code>](#ccbbionicsapi)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19561</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19561) · **Inherits:** [<code>CcbBionicsApi</code>](#ccbbionicsapi)
 
-**Methods and Functions (3):**
+**Methods and Functions (14):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.activate --><code>CcbPlatformBionicsApi.activate(character, uid)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>uid</code>: <code>integer</code> — Installed bionic instance UID. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.configure --><code>CcbPlatformBionicsApi.configure(character, uid, options)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>uid</code>: <code>integer</code> — Installed bionic instance UID.<br><code>options</code>: <code>CcbBionicConfigureOptions</code> | <code>CcbResult</code> — result `value` contains before and after bionic instance snapshots. | none |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.deactivate --><code>CcbPlatformBionicsApi.deactivate(character, uid)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>uid</code>: <code>integer</code> — Installed bionic instance UID. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.definitions --><code>CcbPlatformBionicsApi.definitions(options)</code> | <code>options?</code>: <code>CcbBionicDefinitionQueryOptions</code> | <code>table</code> — Detached bounded page of registered bionic definitions. | none |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.get --><code>CcbPlatformBionicsApi.get(character, uid)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>uid</code>: <code>integer</code> — Installed bionic instance UID. | <code>CcbResult</code> — result `value` is a detached bionic instance snapshot. | none |
 | <!-- ccb-lua-function:CcbPlatformBionicsApi.grant --><code>CcbPlatformBionicsApi.grant(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;bionic&gt; | <code>CcbResult</code> — result `value.changed` reports whether the character gained instances. | Grant a bionic through native gameplay rules without an inspection-list limit. |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.install --><code>CcbPlatformBionicsApi.install(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;bionic&gt;. | <code>CcbResult</code> — result `value` contains the installed bionic snapshot and uid. | none |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.list --><code>CcbPlatformBionicsApi.list(character, limit)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>limit?</code>: <code>integer</code> — Maximum number of installed bionic snapshots returned. | <code>CcbResult</code> — result `value` is a bounded page of installed bionic instance snapshots. | none |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.quote_limb_repairs --><code>CcbPlatformBionicsApi.quote_limb_repairs(character)</code> | <code>character</code>: <code>GameHandle</code> — Character handle. | <code>CcbResult</code> — result `value` is a quote of bionic limb repair costs and targets. | none |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.remove --><code>CcbPlatformBionicsApi.remove(character, uid)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>uid</code>: <code>integer</code> — Installed bionic instance UID. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbPlatformBionicsApi.remove_type --><code>CcbPlatformBionicsApi.remove_type(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;bionic&gt; | <code>CcbResult</code> — result `value.changed` reports whether an instance was removed. | Remove the first matching bionic instance through native gameplay rules. |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.repair_limbs --><code>CcbPlatformBionicsApi.repair_limbs(character)</code> | <code>character</code>: <code>GameHandle</code> — Character handle. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformBionicsApi.set_power --><code>CcbPlatformBionicsApi.set_power(character, power)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>power</code>: <code>UnitValue</code> — Target stored bionic energy (`energy` UnitValue). | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbPlatformBionicsApi.summary --><code>CcbPlatformBionicsApi.summary(character)</code> | <code>character</code>: <code>GameHandle</code> — Character handle. | <code>CcbResult</code> — result `value` is a CcbPlatformBionicSummary. | Read composable installed-count and power-capacity facts without a paginated instance scan. |
 
 ### CcbPlatformCharacterActivitySnapshot
 
 <!-- ccb-lua-class:CcbPlatformCharacterActivitySnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17539</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17539) · **Inherits:** [<code>CcbPlatformActivitySnapshot</code>](#ccbplatformactivitysnapshot)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18711</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18711) · **Inherits:** [<code>CcbPlatformActivitySnapshot</code>](#ccbplatformactivitysnapshot)
 
 **Fields (3):**
 
@@ -4514,7 +5399,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformCharacterGenderChangedActors
 
 <!-- ccb-lua-class:CcbPlatformCharacterGenderChangedActors -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12185</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12185)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12621</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12621)
 
 **Fields (1):**
 
@@ -4525,7 +5410,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformCharacterGenderChangedData
 
 <!-- ccb-lua-class:CcbPlatformCharacterGenderChangedData -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12180</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12180)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12616</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12616)
 
 **Fields (3):**
 
@@ -4538,7 +5423,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformCharacterGenderChangedEvent
 
 <!-- ccb-lua-class:CcbPlatformCharacterGenderChangedEvent -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12188</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12188) · **Inherits:** [<code>CcbPlatformNativeEvent</code>](runtime-and-events.md#ccbplatformnativeevent)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12624</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L12624) · **Inherits:** [<code>CcbPlatformNativeEvent</code>](runtime-and-events.md#ccbplatformnativeevent)
 
 **Fields (3):**
 
@@ -4551,14 +5436,14 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformEnvironmentQueries
 
 <!-- ccb-lua-class:CcbPlatformEnvironmentQueries -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7206)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7612</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7612)
 
 **Methods and Functions (19):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
 | <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.add_field_area --><code>CcbPlatformEnvironmentQueries.add_field_area(position, field_id, options)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square center; native field placement considers exactly this z-level.<br><code>field_id</code>: <code>string</code> — Field type id; unknown ids return 0 without placement.<br><code>options?</code>: <code>CcbPlatformFieldAreaOptions</code> | <code>integer</code> — accepted_squares Number of current-map squares whose native map::add_field call succeeded. | Placement uses only the active map's existing submaps and does not load maps or z-levels. Radius is capped at 32767 for bounded integer distance; larger legacy radii remain TODO. |
-| <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.clear_saved_dimension --><code>CcbPlatformEnvironmentQueries.clear_saved_dimension(dimension)</code> | <code>dimension</code>: <code>string</code> | <code>any</code> | none |
+| <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.clear_saved_dimension --><code>CcbPlatformEnvironmentQueries.clear_saved_dimension(dimension)</code> | <code>dimension</code>: <code>string</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.dimension --><code>CcbPlatformEnvironmentQueries.dimension()</code> | none | <code>string</code> — dimension_id Stable id of the currently active dimension. | none |
 | <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.field_exists --><code>CcbPlatformEnvironmentQueries.field_exists(position, field_id, alive_only)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square coordinate.<br><code>field_id</code>: <code>string</code> — Bounded non-empty field type id.<br><code>alive_only?</code>: <code>boolean</code> — Defaults to true. Pass false to also inspect entries awaiting field cleanup. | <code>boolean</code> | none |
 | <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.furniture_has_flag --><code>CcbPlatformEnvironmentQueries.furniture_has_flag(position, flag)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square coordinate inside the active map.<br><code>flag</code>: <code>string</code> — Bounded non-empty furniture flag id; unknown ids and out-of-bounds | <code>boolean</code> | positions return false. |
@@ -4580,7 +5465,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformFieldAreaOptions
 
 <!-- ccb-lua-class:CcbPlatformFieldAreaOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18716</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18716)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20157</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20157)
 
 **Fields (7):**
 
@@ -4597,7 +5482,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformGameplayApi
 
 <!-- ccb-lua-class:CcbPlatformGameplayApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18758</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18758)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20199</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20199)
 
 **Fields (4):**
 
@@ -4611,7 +5496,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformGameplayOptionsApi
 
 <!-- ccb-lua-class:CcbPlatformGameplayOptionsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7225</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7225)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7631</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7631)
 
 **Methods and Functions (5):**
 
@@ -4626,7 +5511,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformInteractionApi
 
 <!-- ccb-lua-class:CcbPlatformInteractionApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12915</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12915)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13407</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13407)
 
 **Methods and Functions (4):**
 
@@ -4640,7 +5525,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformInteractionChoice
 
 <!-- ccb-lua-class:CcbPlatformInteractionChoice -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12918</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12918)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13410</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13410)
 
 **Fields (5):**
 
@@ -4655,7 +5540,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformInteractionChoiceOptions
 
 <!-- ccb-lua-class:CcbPlatformInteractionChoiceOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12925)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13417</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13417)
 
 **Fields (4):**
 
@@ -4669,7 +5554,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformInteractionChoiceResult
 
 <!-- ccb-lua-class:CcbPlatformInteractionChoiceResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12931</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12931)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13423</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13423)
 
 **Fields (4):**
 
@@ -4683,7 +5568,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformInventoryApi
 
 <!-- ccb-lua-class:CcbPlatformInventoryApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17499) · **Inherits:** [<code>CcbInventoryApi</code>](#ccbinventoryapi)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18630</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18630) · **Inherits:** [<code>CcbInventoryApi</code>](#ccbinventoryapi)
 
 **Methods and Functions (2):**
 
@@ -4695,7 +5580,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformLoreApi
 
 <!-- ccb-lua-class:CcbPlatformLoreApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7242</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7242)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7648)
 
 **Methods and Functions (3):**
 
@@ -4708,7 +5593,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformMapgenRegistrationOptions
 
 <!-- ccb-lua-class:CcbPlatformMapgenRegistrationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13307</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L13307)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13794</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13794)
 
 **Fields (3):**
 
@@ -4721,36 +5606,46 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformMartialArtsApi
 
 <!-- ccb-lua-class:CcbPlatformMartialArtsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18464</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18464) · **Inherits:** [<code>CcbMartialArtsApi</code>](#ccbmartialartsapi)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19855</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19855) · **Inherits:** [<code>CcbMartialArtsApi</code>](#ccbmartialartsapi)
 
-**Methods and Functions (6):**
+**Methods and Functions (15):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbPlatformMartialArtsApi.definition --><code>CcbPlatformMartialArtsApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;martial_art&gt;. | <code>table</code> — Detached martial-art definition snapshot. | none |
+| <!-- ccb-lua-function:CcbPlatformMartialArtsApi.definitions --><code>CcbPlatformMartialArtsApi.definitions(options)</code> | <code>options?</code>: <code>CcbMartialArtQueryOptions</code> | <code>table</code> — Detached bounded page of registered martial-art definitions. | none |
 | <!-- ccb-lua-function:CcbPlatformMartialArtsApi.forget --><code>CcbPlatformMartialArtsApi.forget(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;martial_art&gt; | <code>CcbResult</code> — result `value.changed` reports whether known state changed; `value.known` is the resulting state. | Forget one martial-art style through the character's native style collection. Uses the native effect's typed-id matching semantics; registry presence is not checked. |
+| <!-- ccb-lua-function:CcbPlatformMartialArtsApi.get --><code>CcbPlatformMartialArtsApi.get(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;martial_art&gt;. | <code>CcbResult</code> — result `value` is a detached martial-art state snapshot. | none |
 | <!-- ccb-lua-function:CcbPlatformMartialArtsApi.learn --><code>CcbPlatformMartialArtsApi.learn(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;martial_art&gt; | <code>CcbResult</code> — result `value.changed` reports whether known state changed; `value.known` is the resulting state. | Learn one martial-art style without coupling the mutation to presentation. Uses the native effect's typed-id storage semantics; registry presence is not checked. |
+| <!-- ccb-lua-function:CcbPlatformMartialArtsApi.list --><code>CcbPlatformMartialArtsApi.list(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>options?</code>: <code>CcbMartialArtStateQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of known martial-art state snapshots. | none |
+| <!-- ccb-lua-function:CcbPlatformMartialArtsApi.remove --><code>CcbPlatformMartialArtsApi.remove(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;martial_art&gt;. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformMartialArtsApi.select --><code>CcbPlatformMartialArtsApi.select(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;martial_art&gt;. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbPlatformMartialArtsApi.set_hands_free --><code>CcbPlatformMartialArtsApi.set_hands_free(character, keep_hands_free)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>keep_hands_free</code>: <code>boolean</code> — Whether to keep hands free for unarmed styles. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_definition --><code>CcbPlatformMartialArtsApi.technique_definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;martial_art_technique&gt;. | <code>CcbTechniqueDefinitionSnapshot</code> | Read a detached native technique definition, including short and complete descriptions. |
+| <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_definitions --><code>CcbPlatformMartialArtsApi.technique_definitions(options)</code> | <code>options?</code>: <code>CcbMartialArtQueryOptions</code> | <code>table</code> — Detached bounded page of registered martial-art technique definitions. | none |
 | <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_description --><code>CcbPlatformMartialArtsApi.technique_description(id)</code> | <code>id</code>: <code>string</code> — Raw technique ID; empty, NUL-containing and long IDs are not prevalidated. | <code>string</code> — description Localized authored short text, without generated rule text. | Read the native authored short description, translated at each call. Unknown IDs retain the native factory diagnostic and fallback definition. |
 | <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_name --><code>CcbPlatformMartialArtsApi.technique_name(id)</code> | <code>id</code>: <code>string</code> — Raw technique ID; empty, NUL-containing and long IDs are not prevalidated. | <code>string</code> — name Localized authored name. | Read the native technique name, translated at each call. Unknown IDs retain the native factory diagnostic and fallback definition. |
 | <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_state --><code>CcbPlatformMartialArtsApi.technique_state(character, id)</code> | <code>character</code>: <code>GameHandle</code><br><code>id</code>: <code>GameId</code> — GameId&lt;martial_art_technique&gt;. | <code>CcbResult</code> — result `value` is CcbTechniqueState. | Read detached character-specific availability without invoking a cooldown-duration handler. |
+| <!-- ccb-lua-function:CcbPlatformMartialArtsApi.trigger --><code>CcbPlatformMartialArtsApi.trigger(character, trigger)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>trigger</code>: <code>string</code> — Native martial-art trigger name (e.g. 'onmove', 'onpause', 'onhit'). | <code>CcbResult</code> | none |
 
 ### CcbPlatformMessagesApi
 
 <!-- ccb-lua-class:CcbPlatformMessagesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7262)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7668</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7668)
 
-**Methods and Functions (3):**
+**Methods and Functions (4):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
 | <!-- ccb-lua-function:CcbPlatformMessagesApi.add --><code>CcbPlatformMessagesApi.add(message, type)</code> | <code>message</code>: <code>string</code><br><code>type?</code>: <code>CcbPlatformMessageType</code> — One of the native message severity names; defaults to neutral. | <code>boolean</code> | none |
 | <!-- ccb-lua-function:CcbPlatformMessagesApi.add_from_outdoors --><code>CcbPlatformMessagesApi.add_from_outdoors(message, type)</code> | <code>message</code>: <code>string</code><br><code>type?</code>: <code>CcbPlatformMessageType</code> | <code>any</code> | none |
 | <!-- ccb-lua-function:CcbPlatformMessagesApi.add_if_audible --><code>CcbPlatformMessagesApi.add_if_audible(message, type)</code> | <code>message</code>: <code>string</code><br><code>type?</code>: <code>CcbPlatformMessageType</code> | <code>any</code> | none |
+| <!-- ccb-lua-function:CcbPlatformMessagesApi.recent --><code>CcbPlatformMessagesApi.recent(limit)</code> | <code>limit?</code>: <code>integer</code> — Maximum recent message entries to return. | <code>table</code> — Detached recent message history entries. | none |
 
 ### CcbPlatformModQueries
 
 <!-- ccb-lua-class:CcbPlatformModQueries -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15567</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15567)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16522</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16522)
 
 **Methods and Functions (3):**
 
@@ -4763,7 +5658,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformMoraleApi
 
 <!-- ccb-lua-class:CcbPlatformMoraleApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18524</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18524)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19957</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19957)
 
 **Methods and Functions (2):**
 
@@ -4775,7 +5670,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformMoraleOptions
 
 <!-- ccb-lua-class:CcbPlatformMoraleOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18519</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18519)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19952)
 
 **Fields (3):**
 
@@ -4788,7 +5683,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformProgressionApi
 
 <!-- ccb-lua-class:CcbPlatformProgressionApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18552</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18552)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19993</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19993)
 
 **Methods and Functions (1):**
 
@@ -4799,7 +5694,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformRandomApi
 
 <!-- ccb-lua-class:CcbPlatformRandomApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18542) · **Inherits:** <code>CcbRandomApi</code>
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19983) · **Inherits:** [<code>CcbRandomApi</code>](#ccbrandomapi)
 
 **Methods and Functions (10):**
 
@@ -4819,7 +5714,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformRecipeCategoryForget
 
 <!-- ccb-lua-class:CcbPlatformRecipeCategoryForget -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18381</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18381)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19762</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19762)
 
 **Fields (6):**
 
@@ -4835,9 +5730,9 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformRecipesApi
 
 <!-- ccb-lua-class:CcbPlatformRecipesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18316</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18316) · **Inherits:** [<code>CcbRecipesApi</code>](#ccbrecipesapi)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19694</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19694) · **Inherits:** [<code>CcbRecipesApi</code>](#ccbrecipesapi)
 
-**Methods and Functions (10):**
+**Methods and Functions (11):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4850,12 +5745,13 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbPlatformRecipesApi.has_flag --><code>CcbPlatformRecipesApi.has_flag(id, flag)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;recipe&gt;<br><code>flag</code>: <code>string</code> | <code>boolean</code> | none |
 | <!-- ccb-lua-function:CcbPlatformRecipesApi.knows --><code>CcbPlatformRecipesApi.knows(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;recipe&gt; | <code>CcbResult</code> — result `value` is true only when the Character knows this recipe. | Query learned knowledge rather than temporary book/helper availability. |
 | <!-- ccb-lua-function:CcbPlatformRecipesApi.learn --><code>CcbPlatformRecipesApi.learn(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;recipe&gt; | <code>CcbResult</code> — result `value.changed` reports whether learned state changed; `value.known` is the resulting state. | Teach a recipe through native character rules, including `never_learn` policy. |
+| <!-- ccb-lua-function:CcbPlatformRecipesApi.limits --><code>CcbPlatformRecipesApi.limits()</code> | none | <code>table</code> — Bounded recipe query limits. | none |
 | <!-- ccb-lua-function:CcbPlatformRecipesApi.list --><code>CcbPlatformRecipesApi.list(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character used for inventory/skill availability.<br><code>options?</code>: <code>CcbRecipeQueryOptions</code> | <code>CcbResult</code> — result `value` is a CcbRecipePage. | All recipe availability queries require an exact Character handle; no avatar fallback. |
 
 ### CcbPlatformSnippetsApi
 
 <!-- ccb-lua-class:CcbPlatformSnippetsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7316</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7316)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7752</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7752)
 
 **Methods and Functions (9):**
 
@@ -4874,20 +5770,23 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformSoundApi
 
 <!-- ccb-lua-class:CcbPlatformSoundApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7291</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7291)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7712</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7712)
 
-**Methods and Functions (3):**
+**Methods and Functions (6):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbPlatformSoundApi.channels --><code>CcbPlatformSoundApi.channels()</code> | none | <code>string[]</code> — Supported ambient sound channel names. | none |
 | <!-- ccb-lua-function:CcbPlatformSoundApi.emit --><code>CcbPlatformSoundApi.emit(position, volume, category, description, ambient, id, variant)</code> | <code>position</code>: <code>TripointCoord</code> — Loaded absolute map-square position.<br><code>volume</code>: <code>integer</code> — Native gameplay sound volume, 0..1000.<br><code>category</code>: <code>CcbPlatformSoundCategory</code> — Native gameplay sound category.<br><code>description</code>: <code>string</code> — Already localized caption; non-NUL and at most 4096 bytes.<br><code>ambient?</code>: <code>boolean</code> — Whether the sound is ambient; defaults to false.<br><code>id?</code>: <code>string</code> — Optional native sound-effect id, 1..128 bytes.<br><code>variant?</code>: <code>string</code> — Optional native variant id, 1..128 bytes. | <code>nil</code> | Talker tags are not interpolated by this service. |
+| <!-- ccb-lua-function:CcbPlatformSoundApi.play --><code>CcbPlatformSoundApi.play(id, variant, volume, options)</code> | <code>id</code>: <code>string</code> — Native sound-effect id, 1..128 bytes.<br><code>variant</code>: <code>string</code> — Native variant id, 1..128 bytes.<br><code>volume</code>: <code>integer</code> — Playback volume, 0..128.<br><code>options?</code>: <code>CcbSoundPlayOptions</code> | <code>nil</code> | none |
+| <!-- ccb-lua-function:CcbPlatformSoundApi.play_ambient --><code>CcbPlatformSoundApi.play_ambient(id, variant, volume, options)</code> | <code>id</code>: <code>string</code> — Native ambient sound-effect id, 1..128 bytes.<br><code>variant</code>: <code>string</code> — Native variant id, 1..128 bytes.<br><code>volume</code>: <code>integer</code> — Playback volume, 0..128.<br><code>options?</code>: <code>CcbSoundAmbientOptions</code> | <code>nil</code> | none |
 | <!-- ccb-lua-function:CcbPlatformSoundApi.play_from_outdoors --><code>CcbPlatformSoundApi.play_from_outdoors(id, variant, volume)</code> | <code>id</code>: <code>string</code> — Native sound-effect id, 1..128 bytes.<br><code>variant</code>: <code>string</code> — Native variant id, 1..128 bytes.<br><code>volume?</code>: <code>integer</code> — Playback volume, 0..128; omission uses 80. | <code>boolean</code> — Whether playback passed the service gates; this does not confirm backend audio output. | Below-surface playback uses the Platform positive-depth probability gate. The audio-only random direction uses this Platform runtime's RNG and does not preserve the native RNG sequence. |
 | <!-- ccb-lua-function:CcbPlatformSoundApi.play_if_audible --><code>CcbPlatformSoundApi.play_if_audible(id, variant, volume, native_direction)</code> | <code>id</code>: <code>string</code> — Native sound-effect id, 1..128 bytes.<br><code>variant</code>: <code>string</code> — Native variant id, 1..128 bytes.<br><code>volume?</code>: <code>integer</code> — Playback volume, 0..128; omission uses 80.<br><code>native_direction?</code>: <code>boolean</code> — Draw the playback direction from the shared native RNG when true. Defaults to the Mod's RNG. | <code>boolean</code> — Whether playback passed the player's hearing gate; this does not confirm backend audio output. | none |
 
 ### CcbPlatformStringPredicates
 
 <!-- ccb-lua-class:CcbPlatformStringPredicates -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18628</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18628)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20069)
 
 **Methods and Functions (2):**
 
@@ -4899,7 +5798,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformTextApi
 
 <!-- ccb-lua-class:CcbPlatformTextApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7351</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7351)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7787</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7787)
 
 **Methods and Functions (1):**
 
@@ -4910,7 +5809,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformTilesetApi
 
 <!-- ccb-lua-class:CcbPlatformTilesetApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7361</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L7361)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7797</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7797)
 
 **Methods and Functions (2):**
 
@@ -4922,7 +5821,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformWoundMutation
 
 <!-- ccb-lua-class:CcbPlatformWoundMutation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17581</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17581)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18753)
 
 **Fields (3):**
 
@@ -4935,7 +5834,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformWoundSnapshot
 
 <!-- ccb-lua-class:CcbPlatformWoundSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17573)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18745</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18745)
 
 **Fields (6):**
 
@@ -4951,7 +5850,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbPlatformWoundsApi
 
 <!-- ccb-lua-class:CcbPlatformWoundsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17586</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17586)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18758</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18758)
 
 **Methods and Functions (5):**
 
@@ -4966,22 +5865,68 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbProficienciesApi
 
 <!-- ccb-lua-class:CcbProficienciesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18061</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18061)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19314</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19314)
 
-**Methods and Functions (5):**
+**Methods and Functions (12):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbProficienciesApi.categories --><code>CcbProficienciesApi.categories(options)</code> | <code>options?</code>: <code>CcbProficiencyQueryOptions</code> | <code>table</code> — Detached bounded page of proficiency category definitions. | none |
+| <!-- ccb-lua-function:CcbProficienciesApi.category --><code>CcbProficienciesApi.category(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;proficiency_category&gt;. | <code>table</code> — Detached proficiency category snapshot. | none |
 | <!-- ccb-lua-function:CcbProficienciesApi.definition --><code>CcbProficienciesApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;proficiency&gt;. | <code>table</code> — Definition snapshot with time_to_learn as TimeDuration. | none |
+| <!-- ccb-lua-function:CcbProficienciesApi.definitions --><code>CcbProficienciesApi.definitions(options)</code> | <code>options?</code>: <code>CcbProficiencyQueryOptions</code> | <code>table</code> — Detached bounded page of registered proficiency definitions. | none |
 | <!-- ccb-lua-function:CcbProficienciesApi.get --><code>CcbProficienciesApi.get(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;proficiency&gt;. | <code>CcbResult</code> — result The state snapshot in value includes practiced and remaining as TimeDuration. | none |
+| <!-- ccb-lua-function:CcbProficienciesApi.grant --><code>CcbProficienciesApi.grant(character, id, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;proficiency&gt;.<br><code>options?</code>: <code>CcbProficiencyGrantOptions</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbProficienciesApi.has_id_text --><code>CcbProficienciesApi.has_id_text(character, id_text)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id_text</code>: <code>string</code> — Raw native proficiency ID text without GameId validation. | <code>CcbResult</code> — result `value` is boolean. | Read whether an exact Character knows a proficiency using native ID-text lookup. Unknown IDs return false, matching Character::has_proficiency; no registry lookup is required. |
+| <!-- ccb-lua-function:CcbProficienciesApi.list --><code>CcbProficienciesApi.list(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>options?</code>: <code>CcbProficiencyStateOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of proficiency state snapshots. | none |
 | <!-- ccb-lua-function:CcbProficienciesApi.practice --><code>CcbProficienciesApi.practice(character, id, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;proficiency&gt;.<br><code>amount</code>: <code>TimeDuration</code> — Positive practice duration. | <code>CcbResult</code> | Practice a proficiency with native prerequisites, focus and learning rules. |
+| <!-- ccb-lua-function:CcbProficienciesApi.remove --><code>CcbProficienciesApi.remove(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;proficiency&gt;. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbProficienciesApi.set_practiced_time --><code>CcbProficienciesApi.set_practiced_time(character, id, progress)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;proficiency&gt;.<br><code>progress</code>: <code>TimeDuration</code> — Native signed turn range. | <code>CcbResult</code> — result The before and after proficiency snapshots are in value. | Write the native practiced time directly. A negative time removes the proficiency. At or beyond the learning threshold, the engine clears partial progress and tries to learn it with native prerequisites. |
+| <!-- ccb-lua-function:CcbProficienciesApi.set_progress --><code>CcbProficienciesApi.set_progress(character, id, progress)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;proficiency&gt;.<br><code>progress</code>: <code>TimeDuration</code> — Target practiced duration. | <code>CcbResult</code> | none |
+
+### CcbProficiencyGrantOptions
+
+<!-- ccb-lua-class:CcbProficiencyGrantOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19311</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19311)
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>ignore_requirements?</code> | <code>boolean</code> | Grant without checking prerequisites. |
+
+### CcbProficiencyQueryOptions
+
+<!-- ccb-lua-class:CcbProficiencyQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19299</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19299)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
+
+### CcbProficiencyStateOptions
+
+<!-- ccb-lua-class:CcbProficiencyStateOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19304</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19304)
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>include_known?</code> | <code>boolean</code> | Include known proficiencies. |
+| <code>include_learning?</code> | <code>boolean</code> | Include partially practiced proficiencies. |
+| <code>include_unstarted?</code> | <code>boolean</code> | Include unstarted proficiencies. |
 
 ### CcbProgressionGrantMissingResult
 
 <!-- ccb-lua-class:CcbProgressionGrantMissingResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18547</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18547)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19988</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19988)
 
 **Fields (3):**
 
@@ -4991,10 +5936,21 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>id?</code> | <code>GameId</code> | Selected typed id; present only when granted is true. |
 | <code>name?</code> | <code>string</code> | Native display name for the selected candidate; present only when granted is true. |
 
+### CcbRandomApi
+
+<!-- ccb-lua-class:CcbRandomApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19975</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19975)
+
+**Methods and Functions (1):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbRandomApi.real --><code>CcbRandomApi.real(minimum, maximum)</code> | <code>minimum</code>: <code>number</code> — Inclusive lower bound.<br><code>maximum</code>: <code>number</code> — Inclusive upper bound. | <code>number</code> — Random real number drawn from `[minimum, maximum]`. | none |
+
 ### CcbRecipePage
 
 <!-- ccb-lua-class:CcbRecipePage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18276</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18276)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19651)
 
 **Fields (7):**
 
@@ -5011,7 +5967,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRecipeQueryOptions
 
 <!-- ccb-lua-class:CcbRecipeQueryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18265</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18265)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19640</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19640)
 
 **Fields (9):**
 
@@ -5030,12 +5986,12 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRecipesApi
 
 <!-- ccb-lua-class:CcbRecipesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18290</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18290)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19665</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19665)
 
 ### CcbRegistryApi
 
 <!-- ccb-lua-class:CcbRegistryApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19129</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19129)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20745</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20745)
 
 **Fields (1):**
 
@@ -5043,30 +5999,36 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | --- | --- | --- |
 | <code>definitions</code> | <code>CcbRegistryDefinitionsApi</code> | none |
 
-**Methods and Functions (3):**
+**Methods and Functions (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
 | <!-- ccb-lua-function:CcbRegistryApi.get --><code>CcbRegistryApi.get(kind, id)</code> | <code>kind</code>: <code>string</code><br><code>id</code>: <code>string</code> | <code>CcbRegistryRawSnapshot?</code> — snapshot | none |
+| <!-- ccb-lua-function:CcbRegistryApi.kinds --><code>CcbRegistryApi.kinds()</code> | none | <code>string[]</code> — Supported raw registry kind names. | none |
 | <!-- ccb-lua-function:CcbRegistryApi.list --><code>CcbRegistryApi.list(kind, options)</code> | <code>kind</code>: <code>string</code><br><code>options?</code>: <code>CcbRegistryQuery</code> | <code>table</code> — page Item entries include `book_skill` when `details` is true and the book teaches a skill. | none |
 | <!-- ccb-lua-function:CcbRegistryApi.monster_default_faction --><code>CcbRegistryApi.monster_default_faction(id)</code> | <code>id</code>: <code>string</code> — Raw monster ID, including empty, NUL-containing and long names; no snapshot ID validation. | <code>string</code> — faction Native default faction ID text. | Read the native monster definition's default faction as raw text. Unknown IDs retain the native factory diagnostic and fallback definition. |
+| <!-- ccb-lua-function:CcbRegistryApi.revision --><code>CcbRegistryApi.revision()</code> | none | <code>integer</code> — Monotonic registry revision counter. | none |
 
 ### CcbRegistryDefinitionsApi
 
 <!-- ccb-lua-class:CcbRegistryDefinitionsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19118</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19118)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20719</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20719)
 
-**Methods and Functions (2):**
+**Methods and Functions (6):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbRegistryDefinitionsApi.describe --><code>CcbRegistryDefinitionsApi.describe(kind)</code> | <code>kind</code>: <code>string</code> — Supported typed GameId definition kind. | <code>table</code> — Detached descriptor for the definition kind. | none |
+| <!-- ccb-lua-function:CcbRegistryDefinitionsApi.exists --><code>CcbRegistryDefinitionsApi.exists(id)</code> | <code>id</code>: <code>GameId</code> | <code>boolean</code> | none |
 | <!-- ccb-lua-function:CcbRegistryDefinitionsApi.get --><code>CcbRegistryDefinitionsApi.get(id)</code> | <code>id</code>: <code>GameId</code> | <code>CcbRegistryTypedSnapshot?</code> — snapshot | none |
+| <!-- ccb-lua-function:CcbRegistryDefinitionsApi.kinds --><code>CcbRegistryDefinitionsApi.kinds()</code> | none | <code>string[]</code> — Supported typed GameId definition kinds. | none |
 | <!-- ccb-lua-function:CcbRegistryDefinitionsApi.list --><code>CcbRegistryDefinitionsApi.list(kind, options)</code> | <code>kind</code>: <code>string</code><br><code>options?</code>: <code>CcbRegistryQuery</code> | <code>table</code> — page Item entries include `book_skill` when `details` is true and the book teaches a skill. | none |
+| <!-- ccb-lua-function:CcbRegistryDefinitionsApi.revision --><code>CcbRegistryDefinitionsApi.revision()</code> | none | <code>integer</code> — Monotonic registry revision counter. | none |
 
 ### CcbRegistryQuery
 
 <!-- ccb-lua-class:CcbRegistryQuery -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19097</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19097)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20698</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20698)
 
 **Fields (5):**
 
@@ -5081,7 +6043,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRegistryRawSnapshot
 
 <!-- ccb-lua-class:CcbRegistryRawSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19109</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19109) · **Inherits:** [<code>CcbRegistrySnapshot</code>](#ccbregistrysnapshot)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20710) · **Inherits:** [<code>CcbRegistrySnapshot</code>](#ccbregistrysnapshot)
 
 **Fields (1):**
 
@@ -5092,7 +6054,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRegistrySnapshot
 
 <!-- ccb-lua-class:CcbRegistrySnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19104</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19104)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20705</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20705)
 
 **Fields (3):**
 
@@ -5105,7 +6067,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRegistryTypedSnapshot
 
 <!-- ccb-lua-class:CcbRegistryTypedSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19112) · **Inherits:** [<code>CcbRegistrySnapshot</code>](#ccbregistrysnapshot)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20713</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20713) · **Inherits:** [<code>CcbRegistrySnapshot</code>](#ccbregistrysnapshot)
 
 **Fields (4):**
 
@@ -5119,13 +6081,15 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRelocationApi
 
 <!-- ccb-lua-class:CcbRelocationApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14571</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14571)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15307</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15307)
 
-**Methods and Functions (10):**
+**Methods and Functions (12):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbRelocationApi.clear_dimension --><code>CcbRelocationApi.clear_dimension(dimension)</code> | <code>dimension</code>: <code>string</code> — Dimension identifier whose saved data should be cleared. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbRelocationApi.item_at --><code>CcbRelocationApi.item_at(item, position)</code> | <code>item</code>: <code>GameHandle</code> — Exact live top-level map Item handle.<br><code>position</code>: <code>TripointCoord</code> — Explicit absolute map-square destination; distant destinations load a temporary map. | <code>CcbResult</code> — result value is CcbItemRelocationValue. | Move one top-level loaded map item, including contents and linked-item offsets. Preserves separate stacks and retains the source if placement is rejected. |
+| <!-- ccb-lua-function:CcbRelocationApi.local_at --><code>CcbRelocationApi.local_at(position)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square position to recenter local reality bubble at. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbRelocationApi.move --><code>CcbRelocationApi.move(entity, target, options)</code> | <code>entity</code>: <code>GameHandle</code> — Exact live Monster, Avatar, NPC, or Vehicle GameHandle; generic Character and other unsupported subtypes return `unsupported`.<br><code>target</code>: <code>MapTileToken</code> — Exact token for the target map square; raw coordinates and implicit/fallback target lookup are unsupported.<br><code>options?</code>: <code>CcbRelocationMoveOptions</code> — Optional strict-only policy; omitted means strict mode. No force or fallback policy is supported. | <code>CcbRelocationMoveResult</code> — result `value` is a CcbRelocationMoveValue; failures return the typed error envelope. | none |
 | <!-- ccb-lua-function:CcbRelocationApi.set_position --><code>CcbRelocationApi.set_position(creature, position)</code> | <code>creature</code>: <code>GameHandle</code> — Exact live Creature handle.<br><code>position</code>: <code>TripointCoord</code> — Absolute map-square destination. | <code>CcbResult</code> — result `value` is the updated TripointCoord position. | Set a live Creature's absolute map-square position directly via native `setpos`. |
 | <!-- ccb-lua-function:CcbRelocationApi.teleport_avatar --><code>CcbRelocationApi.teleport_avatar(avatar, position, options)</code> | <code>avatar</code>: <code>GameHandle</code> — Exact live Avatar handle; NPCs, Monsters, generic Characters, Vehicles, Items, and Zones are unsupported.<br><code>position</code>: <code>TripointCoord</code> — Absolute map-square target; local, relative, and overmap coordinates are rejected.<br><code>options?</code>: <code>CcbAvatarTeleportOptions</code> — Optional native `force`/`force_safe` policy; omitted means both false. | <code>CcbAvatarTeleportResult</code> — result Uses native `teleport_to_point` with safe=true, no teleglow, and no internal messages. It may load/recenter the active map; requires an active Platform write callback. | none |
@@ -5139,7 +6103,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRelocationDimensionTravelOptions
 
 <!-- ccb-lua-class:CcbRelocationDimensionTravelOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14534</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14534)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15270</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15270)
 
 **Fields (4):**
 
@@ -5153,7 +6117,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRelocationDimensionTravelResult
 
 <!-- ccb-lua-class:CcbRelocationDimensionTravelResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14550</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14550) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15286</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15286) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (2):**
 
@@ -5165,7 +6129,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRelocationDimensionTravelValue
 
 <!-- ccb-lua-class:CcbRelocationDimensionTravelValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14540</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14540)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15276</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15276)
 
 **Fields (8):**
 
@@ -5183,7 +6147,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRelocationMoveOptions
 
 <!-- ccb-lua-class:CcbRelocationMoveOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14520</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14520)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15256)
 
 **Fields (1):**
 
@@ -5194,7 +6158,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRelocationMoveResult
 
 <!-- ccb-lua-class:CcbRelocationMoveResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14530</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14530) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15266</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15266) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (2):**
 
@@ -5206,7 +6170,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRelocationMoveValue
 
 <!-- ccb-lua-class:CcbRelocationMoveValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14523</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14523)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15259</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15259)
 
 **Fields (5):**
 
@@ -5221,7 +6185,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRequirementQueryOptions
 
 <!-- ccb-lua-class:CcbRequirementQueryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18285)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19660</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19660)
 
 **Fields (3):**
 
@@ -5234,20 +6198,32 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbRequirementsApi
 
 <!-- ccb-lua-class:CcbRequirementsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18313</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18313)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19688)
 
-**Methods and Functions (3):**
+**Methods and Functions (4):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
 | <!-- ccb-lua-function:CcbRequirementsApi.for_recipe --><code>CcbRequirementsApi.for_recipe(character, id, batch)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character used for inventory/skill availability.<br><code>id</code>: <code>GameId</code> — GameId&lt;recipe&gt;<br><code>batch?</code>: <code>integer</code> | <code>CcbResult</code> — result `value` is a detached requirement snapshot. | none |
 | <!-- ccb-lua-function:CcbRequirementsApi.get --><code>CcbRequirementsApi.get(character, id, batch)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character used for inventory/skill availability.<br><code>id</code>: <code>string</code><br><code>batch?</code>: <code>integer</code> | <code>CcbResult</code> — result `value` is a detached requirement snapshot or nil. | none |
+| <!-- ccb-lua-function:CcbRequirementsApi.limits --><code>CcbRequirementsApi.limits()</code> | none | <code>table</code> — Bounded requirement query limits. | none |
 | <!-- ccb-lua-function:CcbRequirementsApi.list --><code>CcbRequirementsApi.list(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character used for inventory/skill availability.<br><code>options?</code>: <code>CcbRequirementQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded requirement page. | none |
+
+### CcbSafetyApi
+
+<!-- ccb-lua-class:CcbSafetyApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16278</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16278)
+
+**Methods and Functions (1):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbSafetyApi.snapshot --><code>CcbSafetyApi.snapshot()</code> | none | <code>table</code> — Detached safe-mode and danger-state snapshot. | none |
 
 ### CcbSellingOffer
 
 <!-- ccb-lua-class:CcbSellingOffer -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17469</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17469)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18600</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18600)
 
 **Fields (7):**
 
@@ -5261,10 +6237,64 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>count</code> | <code>integer</code> | Native offer count. |
 | <code>charges</code> | <code>integer</code> | Native offer charges. |
 
+### CcbSerdeApi
+
+<!-- ccb-lua-class:CcbSerdeApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16284</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16284)
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>format</code> | <code>string</code> | Serialization format identifier (`'ccb_lua_value'`). |
+| <code>version</code> | <code>integer</code> | Serialization format version. |
+| <code>max_bytes</code> | <code>integer</code> | Maximum serialized document size in bytes. |
+| <code>max_depth</code> | <code>integer</code> | Maximum table nesting depth. |
+| <code>max_nodes</code> | <code>integer</code> | Maximum total serialized value nodes. |
+| <code>max_table_entries</code> | <code>integer</code> | Maximum entries in one serialized table. |
+
+**Methods and Functions (3):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbSerdeApi.decode --><code>CcbSerdeApi.decode(input)</code> | <code>input</code>: <code>string</code> — Serialized document produced by `services.serde.encode`. | <code>CcbLuaValue</code> — Decoded Lua/Platform value. | none |
+| <!-- ccb-lua-function:CcbSerdeApi.encode --><code>CcbSerdeApi.encode(value)</code> | <code>value</code>: <code>CcbLuaValue</code> — Detached Lua/Platform value to serialize. | <code>string</code> — Deterministic serialized representation. | none |
+| <!-- ccb-lua-function:CcbSerdeApi.types --><code>CcbSerdeApi.types()</code> | none | <code>string[]</code> — Supported serializable Platform value type names. | none |
+
+### CcbSkillPracticeOptions
+
+<!-- ccb-lua-class:CcbSkillPracticeOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18854</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18854)
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>cap?</code> | <code>integer</code> | Optional skill level cap for practice. |
+| <code>practical?</code> | <code>boolean</code> | Whether to train practical level. |
+| <code>allow_multilevel?</code> | <code>boolean</code> | Allow multiple level-ups in one call. |
+| <code>exercise_percent?</code> | <code>integer</code> | Explicit exercise percentage. |
+| <code>exercise_raw?</code> | <code>integer</code> | Explicit raw exercise points. |
+
+### CcbSkillQueryOptions
+
+<!-- ccb-lua-class:CcbSkillQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18847</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18847)
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
+| <code>include_obsolete?</code> | <code>boolean</code> | Include obsolete skills. |
+| <code>include_contextual?</code> | <code>boolean</code> | Include contextual skills. |
+
 ### CcbSkillSetOptions
 
 <!-- ccb-lua-class:CcbSkillSetOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17669</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17669)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18841)
 
 **Fields (4):**
 
@@ -5278,7 +6308,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbSkillState
 
 <!-- ccb-lua-class:CcbSkillState -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17662</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17662)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18834</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18834)
 
 **Fields (5):**
 
@@ -5293,37 +6323,73 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbSkillsApi
 
 <!-- ccb-lua-class:CcbSkillsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17675</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17675)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18861</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18861)
 
-**Methods and Functions (5):**
+**Methods and Functions (10):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbSkillsApi.definition --><code>CcbSkillsApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;skill&gt;. | <code>table</code> — Detached skill definition snapshot. | none |
+| <!-- ccb-lua-function:CcbSkillsApi.definitions --><code>CcbSkillsApi.definitions(options)</code> | <code>options?</code>: <code>CcbSkillQueryOptions</code> | <code>table</code> — Detached bounded page of registered skill definitions. | none |
 | <!-- ccb-lua-function:CcbSkillsApi.get --><code>CcbSkillsApi.get(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;skill&gt;. | <code>CcbResult</code> — result value is a detached CcbSkillState. | none |
 | <!-- ccb-lua-function:CcbSkillsApi.level --><code>CcbSkillsApi.level(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle; never inferred from the avatar.<br><code>id</code>: <code>string</code> — Raw skill ID text; empty, embedded NUL and long strings follow native ID lookup. | <code>CcbResult</code> — result `value` is the effective numeric level from Character:get_skill_level. | Return the Character's effective skill level for an exact live Character handle. The raw ID is passed to the native getter without registry validation or an extra byte limit; unregistered IDs retain native zero-base-level and modifier behavior. |
+| <!-- ccb-lua-function:CcbSkillsApi.list --><code>CcbSkillsApi.list(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>options?</code>: <code>CcbSkillQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of detached CcbSkillState entries. | none |
 | <!-- ccb-lua-function:CcbSkillsApi.offered --><code>CcbSkillsApi.offered(teacher, student)</code> | <code>teacher</code>: <code>GameHandle</code> — Character handle.<br><code>student</code>: <code>GameHandle</code> — Character handle; never inferred from the avatar. | <code>CcbResult</code> — result `value` is CcbOfferedSkills; stale handles return an error. | Skills the teacher can teach this student, using the student's knowledge level. |
+| <!-- ccb-lua-function:CcbSkillsApi.practice --><code>CcbSkillsApi.practice(character, id, amount, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;skill&gt;.<br><code>amount</code>: <code>integer</code> — Practice amount.<br><code>options?</code>: <code>CcbSkillPracticeOptions</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbSkillsApi.set --><code>CcbSkillsApi.set(character, id, adjustments)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;skill&gt;.<br><code>adjustments</code>: <code>CcbSkillSetOptions</code> | <code>CcbResult</code> — result value contains before and after CcbSkillState snapshots. | none |
 | <!-- ccb-lua-function:CcbSkillsApi.set_level --><code>CcbSkillsApi.set_level(character, id, level)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;skill&gt;.<br><code>level</code>: <code>integer</code> — Native signed-int level; no additional Platform level cap. | <code>CcbResult</code> — result value is the resulting effective skill level. | Assign through native Character::set_skill_level, including its practical/theory bookkeeping and native clamping. |
+| <!-- ccb-lua-function:CcbSkillsApi.set_training --><code>CcbSkillsApi.set_training(character, id, training)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;skill&gt;.<br><code>training</code>: <code>boolean</code> — Whether skill training is enabled. | <code>CcbResult</code> | none |
+
+### CcbSoundAmbientOptions
+
+<!-- ccb-lua-class:CcbSoundAmbientOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7706</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7706)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>channel?</code> | <code>string</code> | Ambient channel id from `services.sound.channels()`. |
+| <code>fade_in_ms?</code> | <code>integer</code> | Fade-in duration in milliseconds. |
+| <code>pitch?</code> | <code>number</code> | Playback pitch multiplier. |
+| <code>loops?</code> | <code>integer</code> | Loop count. |
+
+### CcbSoundPlayOptions
+
+<!-- ccb-lua-class:CcbSoundPlayOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7701</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L7701)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>angle_degrees?</code> | <code>number</code> | Optional playback angle in degrees. |
+| <code>pitch_min?</code> | <code>number</code> | Minimum random pitch multiplier. |
+| <code>pitch_max?</code> | <code>number</code> | Maximum random pitch multiplier. |
 
 ### CcbSpawnsApi
 
 <!-- ccb-lua-class:CcbSpawnsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19148</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19148)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20796</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20796)
 
-**Methods and Functions (5):**
+**Methods and Functions (9):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbSpawnsApi.choose_monster_from_group --><code>CcbSpawnsApi.choose_monster_from_group(group)</code> | <code>group</code>: <code>GameId</code> — GameId&lt;monster_group&gt;. | <code>GameId</code> — monster GameId&lt;monster&gt;. | Select one monster using the native group weights and game RNG. |
+| <!-- ccb-lua-function:CcbSpawnsApi.choose_monster_from_group --><code>CcbSpawnsApi.choose_monster_from_group(group)</code> | <code>group</code>: <code>GameId</code> — GameId&lt;monster_group&gt;. | <code>GameId</code> — monster GameId&lt;monster&gt;. | Select one monster using the native group weights and RNG. |
+| <!-- ccb-lua-function:CcbSpawnsApi.group_members --><code>CcbSpawnsApi.group_members(monster_group)</code> | <code>monster_group</code>: <code>GameId</code> — GameId&lt;monster_group&gt;. | <code>table[]</code> | Return detached candidate members of a registered monster group. |
+| <!-- ccb-lua-function:CcbSpawnsApi.hallucination --><code>CcbSpawnsApi.hallucination(position, options)</code> | <code>position</code>: <code>TripointCoord</code> — Loaded absolute map-square center.<br><code>options?</code>: <code>CcbHallucinationSpawnOptions</code> | <code>CcbResult</code> — result Value contains spawned, handle, kind, and position. | none |
 | <!-- ccb-lua-function:CcbSpawnsApi.hostile_hallucination --><code>CcbSpawnsApi.hostile_hallucination(position, target_range, lifespan)</code> | <code>position</code>: <code>TripointCoord</code> — Loaded absolute map-square center.<br><code>target_range</code>: <code>integer</code> — Maximum native distance from the avatar when selecting candidates.<br><code>lifespan</code>: <code>TimeDuration</code> — Native lifetime within 0 turns..10000 days; zero uses native defaults. | <code>boolean</code> — spawned True when a hallucination was placed. | Choose a loaded hostile monster near the avatar and place a hallucination of its type near position. One candidate uses no selection draw. Placement uses native randomized searches 1..10 tiles from position. |
 | <!-- ccb-lua-function:CcbSpawnsApi.monster --><code>CcbSpawnsApi.monster(monster_type, position, radius, upgrade)</code> | <code>monster_type</code>: <code>GameId</code> — Monster definition ID.<br><code>position</code>: <code>TripointCoord</code> — Loaded absolute map-square coordinate.<br><code>radius?</code>: <code>integer</code> — Search radius 0..60, default 0; center first, then nearest available ring.<br><code>upgrade?</code>: <code>boolean</code> — Apply native monster upgrade after placement; defaults to true. | <code>CcbResult</code> — result Value contains handle, monster, position and hallucination; blocked when no position exists. | none |
+| <!-- ccb-lua-function:CcbSpawnsApi.monster_configured --><code>CcbSpawnsApi.monster_configured(monster_type, position, options)</code> | <code>monster_type</code>: <code>GameId</code> — GameId&lt;monster&gt;.<br><code>position</code>: <code>TripointCoord</code> — Loaded absolute map-square center.<br><code>options?</code>: <code>CcbMonsterSpawnOptions</code> | <code>CcbResult</code> — result Value contains handle, monster, position and hallucination. | none |
+| <!-- ccb-lua-function:CcbSpawnsApi.monster_from_group --><code>CcbSpawnsApi.monster_from_group(monster_group, position, options)</code> | <code>monster_group</code>: <code>GameId</code> — GameId&lt;monster_group&gt;.<br><code>position</code>: <code>TripointCoord</code> — Loaded absolute map-square center.<br><code>options?</code>: <code>CcbMonsterSpawnOptions</code> | <code>CcbResult</code> — result Value contains handle, monster, position and hallucination. | none |
 | <!-- ccb-lua-function:CcbSpawnsApi.npc --><code>CcbSpawnsApi.npc(template, position, options)</code> | <code>template</code>: <code>GameId</code> — GameId&lt;npc_template&gt;.<br><code>position</code>: <code>TripointCoord</code> — Loaded absolute map-square placement center.<br><code>options?</code>: <code>CcbNpcSpawnOptions</code> | <code>CcbResult</code> — result Value contains handle, template, id, unique_id, position and hallucination. tracked/visible follow the native default creature tracker and active Avatar vision. Expected placement failures use blocked, spawn_rejected or spawn_unavailable. | Spawn one native NPC from its template. Compose loops in Lua to create groups. |
 | <!-- ccb-lua-function:CcbSpawnsApi.population --><code>CcbSpawnsApi.population(monster_type, position, options)</code> | <code>monster_type</code>: <code>GameId</code> — GameId&lt;monster&gt; for one prototype, or GameId&lt;monster_group&gt; to draw and prepare a new member before each placement attempt.<br><code>position</code>: <code>TripointCoord</code> — Loaded absolute map-square center.<br><code>options?</code>: <code>CcbMonsterPopulationOptions</code> | <code>CcbResult</code> — result value contains native tracked spawned and visible counts. | Place a population through native randomized nearby-position searches. The native Monster prototype is prepared before the attempts; no additional upgrade pass runs. Counts/visibility follow the native loaded creature tracker, including hallucination tracking behavior. Blocked attempts are not errors and do not draw a lifespan. |
 
 ### CcbSpellCastingAdjustmentOptions
 
 <!-- ccb-lua-class:CcbSpellCastingAdjustmentOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19307</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19307)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21001</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L21001)
 
 **Fields (5):**
 
@@ -5335,47 +6401,130 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>flag_whitelist?</code> | <code>string</code> | Restrict matches to spells with this flag. |
 | <code>flag_blacklist?</code> | <code>string</code> | Exclude matches with this flag. |
 
+### CcbSpellLearnOptions
+
+<!-- ccb-lua-class:CcbSpellLearnOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15075</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15075)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>force?</code> | <code>boolean</code> | Learn even when prerequisites are unmet. |
+| <code>level?</code> | <code>integer</code> | Initial spell level. |
+| <code>experience?</code> | <code>integer</code> | Initial spell experience. |
+
+### CcbSpellQueryOptions
+
+<!-- ccb-lua-class:CcbSpellQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15070</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15070)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
+
 ### CcbSpellsApi
 
 <!-- ccb-lua-class:CcbSpellsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14434</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14434)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15080</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15080)
 
-**Methods and Functions (14):**
+**Methods and Functions (31):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
 | <!-- ccb-lua-function:CcbSpellsApi.adjust_casting --><code>CcbSpellsApi.adjust_casting(character, property, amount, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>property</code>: <code>&#x27;caster_level&#x27;&#124;&#x27;casting_time&#x27;&#124;&#x27;damage&#x27;&#124;&#x27;cost&#x27;&#124;&#x27;aoe&#x27;&#124;&#x27;range&#x27;&#124;&#x27;duration&#x27;&#124;&#x27;difficulty&#x27;&#124;&#x27;somatic_difficulty&#x27;&#124;&#x27;sound&#x27;&#124;&#x27;concentration&#x27;</code><br><code>amount</code>: <code>number</code> — Finite native adjustment.<br><code>options?</code>: <code>CcbSpellCastingAdjustmentOptions</code> | <code>CcbResult</code> | Add a temporary adjustment to matching known spells. |
 | <!-- ccb-lua-function:CcbSpellsApi.adjust_school_levels --><code>CcbSpellsApi.adjust_school_levels(character, school, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>school</code>: <code>GameId</code> — GameId&lt;mutation&gt; of the spell school.<br><code>amount</code>: <code>integer</code> — Signed native integer offset. | <code>CcbResult</code> — result value is the number of spells whose native setter was invoked. | Set each known spell of the school to its current effective level plus the signed amount. Native limits still apply. A negative resulting level forgets the spell. |
+| <!-- ccb-lua-function:CcbSpellsApi.can_learn --><code>CcbSpellsApi.can_learn(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;spell&gt;. | <code>CcbResult</code> — result `value` is boolean. | none |
 | <!-- ccb-lua-function:CcbSpellsApi.count --><code>CcbSpellsApi.count(character, school)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>school?</code>: <code>GameId</code> — GameId&lt;mutation&gt; of the spell school. Omit to count all schools. | <code>CcbResult</code> — result value is the number of matching known spells. | Count matching entries in the native spellbook, including known level-zero spells. |
+| <!-- ccb-lua-function:CcbSpellsApi.definition --><code>CcbSpellsApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;spell&gt;. | <code>table</code> — Detached spell definition snapshot. | none |
+| <!-- ccb-lua-function:CcbSpellsApi.definitions --><code>CcbSpellsApi.definitions(options)</code> | <code>options?</code>: <code>CcbSpellQueryOptions</code> | <code>table</code> — Detached bounded page of registered spell definitions. | none |
 | <!-- ccb-lua-function:CcbSpellsApi.difficulty --><code>CcbSpellsApi.difficulty(character, spell, baseline)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>spell</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>baseline?</code>: <code>boolean</code> — Use definition difficulty even for a known spell. Defaults to false. | <code>CcbResult</code> — result value is the native numeric spell difficulty. | none |
 | <!-- ccb-lua-function:CcbSpellsApi.effective_level --><code>CcbSpellsApi.effective_level(character, raw_spell_id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle; no avatar fallback.<br><code>raw_spell_id</code>: <code>string</code> — Raw Native spell id text. | <code>CcbResult</code> — result `value` is the Native effective level. | Read the Native math spell_level() result for an exact Character. The Native null id selects the highest known level; unknown ids return -1. |
 | <!-- ccb-lua-function:CcbSpellsApi.experience_for_level --><code>CcbSpellsApi.experience_for_level(spell, level)</code> | <code>spell</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>level</code>: <code>integer</code> — Native signed-int spell level. | <code>integer</code> — Native experience threshold saturated to the signed-int range. | Calculate the native spell-specific experience threshold at the supplied level. |
 | <!-- ccb-lua-function:CcbSpellsApi.forget --><code>CcbSpellsApi.forget(character, spell)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>spell</code>: <code>GameId</code> — GameId&lt;spell&gt;. | <code>CcbResult</code> — result `value` contains the forgotten snapshot and whether the spell is still known. Unknown spells return not_known. | Forget a known spell through native level removal. |
+| <!-- ccb-lua-function:CcbSpellsApi.gain_experience --><code>CcbSpellsApi.gain_experience(character, id, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>amount</code>: <code>integer</code> — Experience points to add. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbSpellsApi.gain_levels --><code>CcbSpellsApi.gain_levels(character, id, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>amount</code>: <code>integer</code> — Spell levels to add. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbSpellsApi.get --><code>CcbSpellsApi.get(character, spell)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>spell</code>: <code>GameId</code> — GameId&lt;spell&gt;. | <code>CcbResult</code> — result value contains a detached spell snapshot including experience, or not_known if absent. | none |
+| <!-- ccb-lua-function:CcbSpellsApi.knows --><code>CcbSpellsApi.knows(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;spell&gt;. | <code>CcbResult</code> — result `value` is boolean. | none |
+| <!-- ccb-lua-function:CcbSpellsApi.learn --><code>CcbSpellsApi.learn(character, id, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>options?</code>: <code>CcbSpellLearnOptions</code> | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbSpellsApi.level_adjustment --><code>CcbSpellsApi.level_adjustment(character, spell_id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>spell_id?</code>: <code>GameId</code> — Optional GameId&lt;spell&gt;; omitted reads the global spell level adjustment. | <code>CcbResult</code> — result `value` is the numeric level adjustment. | none |
 | <!-- ccb-lua-function:CcbSpellsApi.level_sum --><code>CcbSpellsApi.level_sum(character, school, minimum_level)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>school?</code>: <code>GameId</code> — GameId&lt;mutation&gt; of the spell school. Omit to include all schools.<br><code>minimum_level?</code>: <code>integer</code> — Minimum effective level, from 0 through 10000. Defaults to zero. | <code>CcbResult</code> — result value is the sum of the matching effective levels. | Sum effective levels of known spells at or above the minimum level. |
+| <!-- ccb-lua-function:CcbSpellsApi.list --><code>CcbSpellsApi.list(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>options?</code>: <code>CcbSpellQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of known spell snapshots. | none |
 | <!-- ccb-lua-function:CcbSpellsApi.mana --><code>CcbSpellsApi.mana(character)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character. | <code>CcbResult</code> — result value includes current and maximum as integers. | Read the native current and maximum mana. |
+| <!-- ccb-lua-function:CcbSpellsApi.modify_mana --><code>CcbSpellsApi.modify_mana(character, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>amount</code>: <code>integer</code> — Signed mana delta. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbSpellsApi.queue_cast --><code>CcbSpellsApi.queue_cast(character, id, target)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>target</code>: <code>TripointCoord</code> — Absolute map-square target position. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbSpellsApi.school_level --><code>CcbSpellsApi.school_level(character, school)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>school</code>: <code>GameId</code> — GameId&lt;mutation&gt; of the spell school. | <code>CcbResult</code> — result value is the highest effective level, or -1 when no matching spell is known. | Read the highest effective level among the Character's known spells of the supplied school. |
+| <!-- ccb-lua-function:CcbSpellsApi.school_level_adjustment --><code>CcbSpellsApi.school_level_adjustment(character, school)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>school</code>: <code>GameId</code> — GameId&lt;mutation&gt; spell school trait id. | <code>CcbResult</code> — result `value` is the school level adjustment. | none |
+| <!-- ccb-lua-function:CcbSpellsApi.set_casting_ignore --><code>CcbSpellsApi.set_casting_ignore(character, enabled)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>enabled</code>: <code>boolean</code> — Whether casting restriction ignore is enabled. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbSpellsApi.set_experience --><code>CcbSpellsApi.set_experience(character, spell, experience, native_assignment)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>spell</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>experience</code>: <code>integer</code><br><code>native_assignment?</code>: <code>boolean</code> — True uses native signed-int assignment. Nonnegative experience can learn an unknown spell and negative experience forgets a known spell. | <code>CcbResult</code> — result Before and after snapshots are absent when the spell is unknown at that point. | Set experience. The default requires a known spell and accepts 0..1000000000. |
+| <!-- ccb-lua-function:CcbSpellsApi.set_favorite --><code>CcbSpellsApi.set_favorite(character, id, favorite)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>id</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>favorite</code>: <code>boolean</code> | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbSpellsApi.set_level --><code>CcbSpellsApi.set_level(character, spell, level)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>spell</code>: <code>GameId</code> — GameId&lt;spell&gt;.<br><code>level</code>: <code>integer</code> — Native signed-int level, retained without an additional Platform cap. | <code>CcbResult</code> — result value contains before and after snapshots, each absent when the spell is not known at that point. | Assign a native spell level without granting its spell-school trait. Nonnegative levels can learn an unknown spell; negative levels forget it. |
+| <!-- ccb-lua-function:CcbSpellsApi.set_level_adjustment --><code>CcbSpellsApi.set_level_adjustment(character, amount, spell_id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>amount</code>: <code>number</code> — Target spell level adjustment.<br><code>spell_id?</code>: <code>GameId</code> — Optional GameId&lt;spell&gt;; omitted updates the global adjustment. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbSpellsApi.set_mana --><code>CcbSpellsApi.set_mana(character, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>amount</code>: <code>integer</code> — Target mana pool amount. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbSpellsApi.set_mana_raw --><code>CcbSpellsApi.set_mana_raw(character, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>amount</code>: <code>integer</code> — Native signed-int mana value. | <code>CcbResult</code> — result value contains before and after mana snapshots. | Set native mana directly, preserving signed and over-maximum mana values. |
+| <!-- ccb-lua-function:CcbSpellsApi.set_school_level_adjustment --><code>CcbSpellsApi.set_school_level_adjustment(character, school, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character handle.<br><code>school</code>: <code>GameId</code> — GameId&lt;mutation&gt; spell school trait id.<br><code>amount</code>: <code>number</code> — Target school level adjustment. | <code>CcbResult</code> | none |
+
+### CcbStatisticsApi
+
+<!-- ccb-lua-class:CcbStatisticsApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16309</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16309)
+
+**Methods and Functions (10):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbStatisticsApi.definition --><code>CcbStatisticsApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;statistic&gt;. | <code>table</code> — Detached statistic definition snapshot. | none |
+| <!-- ccb-lua-function:CcbStatisticsApi.definitions --><code>CcbStatisticsApi.definitions(options)</code> | <code>options?</code>: <code>CcbStatisticsQueryOptions</code> | <code>table</code> — Detached bounded page of registered statistic definitions. | none |
+| <!-- ccb-lua-function:CcbStatisticsApi.event --><code>CcbStatisticsApi.event(name, options)</code> | <code>name</code>: <code>string</code> — Registered native event type name.<br><code>options?</code>: <code>CcbStatisticsQueryOptions</code> | <code>CcbResult</code> — result `value` is a detached event history snapshot. | none |
+| <!-- ccb-lua-function:CcbStatisticsApi.event_types --><code>CcbStatisticsApi.event_types(options)</code> | <code>options?</code>: <code>CcbStatisticsQueryOptions</code> | <code>table</code> — Detached bounded page of native event-type descriptors. | none |
+| <!-- ccb-lua-function:CcbStatisticsApi.score --><code>CcbStatisticsApi.score(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;score&gt;. | <code>CcbResult</code> — result `value` is a detached score snapshot. | none |
+| <!-- ccb-lua-function:CcbStatisticsApi.scores --><code>CcbStatisticsApi.scores(options)</code> | <code>options?</code>: <code>CcbStatisticsQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of score snapshots. | none |
+| <!-- ccb-lua-function:CcbStatisticsApi.transformation --><code>CcbStatisticsApi.transformation(id, options)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;event_transformation&gt;.<br><code>options?</code>: <code>CcbStatisticsQueryOptions</code> | <code>CcbResult</code> — result `value` is a detached event-transformation snapshot. | none |
+| <!-- ccb-lua-function:CcbStatisticsApi.transformations --><code>CcbStatisticsApi.transformations(options)</code> | <code>options?</code>: <code>CcbStatisticsQueryOptions</code> | <code>table</code> — Detached bounded page of event-transformation definitions. | none |
+| <!-- ccb-lua-function:CcbStatisticsApi.value --><code>CcbStatisticsApi.value(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;statistic&gt;. | <code>CcbResult</code> — result `value` is a detached statistic value snapshot. | none |
+| <!-- ccb-lua-function:CcbStatisticsApi.values --><code>CcbStatisticsApi.values(options)</code> | <code>options?</code>: <code>CcbStatisticsQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of statistic value snapshots. | none |
+
+### CcbStatisticsQueryOptions
+
+<!-- ccb-lua-class:CcbStatisticsQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16304</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16304)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
 
 ### CcbTargetingApi
 
 <!-- ccb-lua-class:CcbTargetingApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12892</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L12892)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13343</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L13343)
 
-**Methods and Functions (3):**
+**Methods and Functions (10):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent --><code>CcbTargetingApi.choose_adjacent(message, allow_vertical)</code> | <code>message</code>: <code>string</code> — Prompt text, at most 1024 UTF-8 bytes; may be empty.<br><code>allow_vertical?</code>: <code>boolean</code> — Whether the picker may change z-level; defaults to false. | <code>TripointCoord&#124;nil</code> — selected Absolute adjacent map-square selection, or nil when cancelled. | none |
+| <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent_for_action --><code>CcbTargetingApi.choose_adjacent_for_action(message, failure_message, action, allow_vertical, allow_autoselect)</code> | <code>message</code>: <code>string</code> — Prompt text, at most 1024 UTF-8 bytes; may be empty.<br><code>failure_message</code>: <code>string</code> — Failure text shown when no adjacent tile matches the action.<br><code>action</code>: <code>string</code> — Native adjacent action selector.<br><code>allow_vertical?</code>: <code>boolean</code> — Defaults to false.<br><code>allow_autoselect?</code>: <code>boolean</code> — Defaults to true. | <code>TripointCoord&#124;nil</code> — selected Absolute map-square selection, or nil on failure/cancel. | none |
+| <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent_where --><code>CcbTargetingApi.choose_adjacent_where(message, failure_message, candidates, allow_vertical, allow_autoselect)</code> | <code>message</code>: <code>string</code> — Prompt text, at most 1024 UTF-8 bytes; may be empty.<br><code>failure_message</code>: <code>string</code> — Failure text shown when no candidate tile is adjacent.<br><code>candidates</code>: <code>TripointCoord[]</code> — Dense candidate absolute map-square positions.<br><code>allow_vertical?</code>: <code>boolean</code> — Defaults to false.<br><code>allow_autoselect?</code>: <code>boolean</code> — Defaults to true. | <code>TripointCoord&#124;nil</code> — selected Absolute map-square selection, or nil on failure/cancel. | none |
 | <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent_where_at --><code>CcbTargetingApi.choose_adjacent_where_at(center, message, failure_message, candidates, allow_vertical, allow_autoselect)</code> | <code>center</code>: <code>TripointCoord</code> — Absolute map-square center inside the active map.<br><code>message</code>: <code>string</code> — Prompt text, at most 1024 UTF-8 bytes; may be empty.<br><code>failure_message</code>: <code>string</code> — Failure text, at most 1024 UTF-8 bytes; may be empty.<br><code>candidates?</code>: <code>TripointCoord[]</code> — Dense candidate positions, each within one map square of center. Omit to allow all squares in the native adjacent selection area.<br><code>allow_vertical?</code>: <code>boolean</code> — Whether the picker may change z-level; defaults to false.<br><code>allow_autoselect?</code>: <code>boolean</code> — Whether to auto-select one valid candidate; defaults to true. | <code>TripointCoord&#124;nil</code> — selected Absolute map-square selection, or nil on failure/cancel. | none |
+| <!-- ccb-lua-function:CcbTargetingApi.choose_area --><code>CcbTargetingApi.choose_area(message, start, allow_vertical)</code> | <code>message</code>: <code>string</code> — Prompt text, at most 1024 UTF-8 bytes; may be empty.<br><code>start?</code>: <code>TripointCoord</code> — Optional absolute map-square starting corner.<br><code>allow_vertical?</code>: <code>boolean</code> — Whether the area picker may change z-level; defaults to false. | <code>table&#124;nil</code> — area Detached `{ first: TripointCoord, second: TripointCoord }` selection, or nil when cancelled. | none |
+| <!-- ccb-lua-function:CcbTargetingApi.choose_direction --><code>CcbTargetingApi.choose_direction(message, allow_vertical)</code> | <code>message</code>: <code>string</code> — Prompt text, at most 1024 UTF-8 bytes; may be empty.<br><code>allow_vertical?</code>: <code>boolean</code> — Whether the picker may change z-level; defaults to false. | <code>TripointCoord&#124;nil</code> — offset Relative direction offset (`rel_ms`), or nil when cancelled. | none |
 | <!-- ccb-lua-function:CcbTargetingApi.choose_map_square --><code>CcbTargetingApi.choose_map_square(message, center, allow_vertical)</code> | <code>message</code>: <code>string</code> — Prompt text, at most 1024 UTF-8 bytes; may be empty.<br><code>center?</code>: <code>TripointCoord</code> — Optional absolute map-square center inside the active map.<br><code>allow_vertical?</code>: <code>boolean</code> — Whether the map picker may change z-level; defaults to false. | <code>TripointCoord&#124;nil</code> — selected Absolute map-square selection, or nil when cancelled. | none |
+| <!-- ccb-lua-function:CcbTargetingApi.choose_overmap_point --><code>CcbTargetingApi.choose_overmap_point(message, center, distance)</code> | <code>message</code>: <code>string</code> — Prompt text, at most 1024 UTF-8 bytes; may be empty.<br><code>center?</code>: <code>TripointCoord</code> — Optional absolute overmap-terrain (`abs_omt`) starting center.<br><code>distance?</code>: <code>integer</code> — Optional maximum selection distance. | <code>TripointCoord&#124;nil</code> — selected Absolute overmap-terrain (`abs_omt`) selection, or nil when cancelled. | none |
 | <!-- ccb-lua-function:CcbTargetingApi.choose_visible_map_square --><code>CcbTargetingApi.choose_visible_map_square(message, range)</code> | <code>message</code>: <code>string</code> — Prompt text, at most 1024 UTF-8 bytes; may be empty.<br><code>range</code>: <code>integer</code> — Targeting range from 0 through 1000. | <code>TripointCoord&#124;nil</code> — selected Absolute map-square selection, or nil when cancelled. | none |
+| <!-- ccb-lua-function:CcbTargetingApi.look_around --><code>CcbTargetingApi.look_around()</code> | none | <code>TripointCoord&#124;nil</code> — selected Absolute map-square inspected by look-around, or nil when cancelled. | none |
 
 ### CcbTechniqueChoice
 
 <!-- ccb-lua-class:CcbTechniqueChoice -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14046)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14533</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14533)
 
 **Fields (7):**
 
@@ -5392,7 +6541,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTechniqueChoiceOptions
 
 <!-- ccb-lua-class:CcbTechniqueChoiceOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14040</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14040)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14527</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14527)
 
 **Fields (4):**
 
@@ -5406,7 +6555,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTechniqueChoiceResult
 
 <!-- ccb-lua-class:CcbTechniqueChoiceResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14055</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14055) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L14542) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -5417,7 +6566,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTechniqueDefinitionSnapshot
 
 <!-- ccb-lua-class:CcbTechniqueDefinitionSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18410</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18410)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19791</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19791)
 
 **Fields (45):**
 
@@ -5472,7 +6621,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTechniqueFlagPage
 
 <!-- ccb-lua-class:CcbTechniqueFlagPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18404)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19785</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19785)
 
 **Fields (4):**
 
@@ -5486,7 +6635,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTechniqueIdPage
 
 <!-- ccb-lua-class:CcbTechniqueIdPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18398</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18398)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19779</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19779)
 
 **Fields (4):**
 
@@ -5500,7 +6649,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTechniqueState
 
 <!-- ccb-lua-class:CcbTechniqueState -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18474)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19907</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19907)
 
 **Fields (5):**
 
@@ -5515,24 +6664,30 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTimeApi
 
 <!-- ccb-lua-class:CcbTimeApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:135</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L135)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:357</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L357)
 
-**Methods and Functions (7):**
+**Methods and Functions (13):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbTimeApi.advance --><code>CcbTimeApi.advance(duration, expected)</code> | <code>duration</code>: <code>TimeDuration</code> — Positive duration to advance.<br><code>expected?</code>: <code>TimePoint</code> — Optional optimistic-concurrency expected current time. | <code>CcbResult</code> — result `value` contains previous, current, delta, and simulated_turns. | none |
 | <!-- ccb-lua-function:CcbTimeApi.before_time_starts --><code>CcbTimeApi.before_time_starts()</code> | none | <code>TimePoint</code> — Native before-time-starts sentinel. | none |
+| <!-- ccb-lua-function:CcbTimeApi.calendar --><code>CcbTimeApi.calendar()</code> | none | <code>table</code> — Detached calendar configuration snapshot (season length, start points, eternal day/night/season flags). | none |
 | <!-- ccb-lua-function:CcbTimeApi.duration --><code>CcbTimeApi.duration(value, unit)</code> | <code>value</code>: <code>integer</code> — Whole units within the native signed-int turn range after conversion.<br><code>unit</code>: <code>string</code> — Supported native time unit. | <code>TimeDuration</code> | none |
 | <!-- ccb-lua-function:CcbTimeApi.duration_from_turns --><code>CcbTimeApi.duration_from_turns(turns)</code> | <code>turns</code>: <code>number</code> | <code>TimeDuration</code> | Convert fractional turns using native truncation toward zero; zero and negative values are preserved. Reject nonfinite values or a truncated result outside native signed-int bounds. |
 | <!-- ccb-lua-function:CcbTimeApi.infinite_duration --><code>CcbTimeApi.infinite_duration()</code> | none | <code>TimeDuration</code> — Native indefinitely-long duration, matching authored infinite durations. | none |
+| <!-- ccb-lua-function:CcbTimeApi.limits --><code>CcbTimeApi.limits()</code> | none | <code>table</code> — Bounded time-mutation limits and turn bounds. | none |
 | <!-- ccb-lua-function:CcbTimeApi.now --><code>CcbTimeApi.now()</code> | none | <code>TimePoint</code> — Current native calendar time. | none |
 | <!-- ccb-lua-function:CcbTimeApi.point --><code>CcbTimeApi.point(turn)</code> | <code>turn</code>: <code>integer</code> — Native signed-int turn. | <code>TimePoint</code> | none |
+| <!-- ccb-lua-function:CcbTimeApi.reschedule --><code>CcbTimeApi.reschedule(key, duration)</code> | <code>key</code>: <code>string</code> — Timed-event key to reschedule.<br><code>duration</code>: <code>TimeDuration</code> — Relative reschedule offset. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbTimeApi.set_now --><code>CcbTimeApi.set_now(point, expected)</code> | <code>point</code>: <code>TimePoint</code> — Target calendar time point.<br><code>expected?</code>: <code>TimePoint</code> — Optional optimistic-concurrency expected current time. | <code>CcbResult</code> — result `value` contains previous, current, delta, and simulated_turns. | none |
+| <!-- ccb-lua-function:CcbTimeApi.snapshot --><code>CcbTimeApi.snapshot(point)</code> | <code>point?</code>: <code>TimePoint</code> — Target point; defaults to the current calendar time. | <code>table</code> — Detached calendar snapshot for the time point. | none |
 | <!-- ccb-lua-function:CcbTimeApi.turn_zero --><code>CcbTimeApi.turn_zero()</code> | none | <code>TimePoint</code> — Native turn zero. | none |
 
 ### CcbTimeSnapshot
 
 <!-- ccb-lua-class:CcbTimeSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18954</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18954)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20519</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20519)
 
 **Fields (4):**
 
@@ -5546,7 +6701,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTimedActivityOptions
 
 <!-- ccb-lua-class:CcbTimedActivityOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17556</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17556)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18728</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18728)
 
 **Fields (1):**
 
@@ -5557,7 +6712,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeAllowanceSettlement
 
 <!-- ccb-lua-class:CcbTradeAllowanceSettlement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17279</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17279)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18410</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18410)
 
 **Fields (2):**
 
@@ -5569,7 +6724,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeApi
 
 <!-- ccb-lua-class:CcbTradeApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17442</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17442)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18573)
 
 **Methods and Functions (7):**
 
@@ -5586,7 +6741,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeCommitError
 
 <!-- ccb-lua-class:CcbTradeCommitError -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17408) · **Inherits:** [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18539</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18539) · **Inherits:** [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror)
 
 **Fields (1):**
 
@@ -5597,7 +6752,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeCommitLineResult
 
 <!-- ccb-lua-class:CcbTradeCommitLineResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17411</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17411)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18542)
 
 **Fields (5):**
 
@@ -5612,7 +6767,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeCommitResult
 
 <!-- ccb-lua-class:CcbTradeCommitResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17438</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17438) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18569</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18569) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (2):**
 
@@ -5624,7 +6779,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeCommitValue
 
 <!-- ccb-lua-class:CcbTradeCommitValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17418</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17418)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18549</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18549)
 
 **Fields (18):**
 
@@ -5652,7 +6807,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeNpcDebtSettlement
 
 <!-- ccb-lua-class:CcbTradeNpcDebtSettlement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17275</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17275)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18406</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18406)
 
 **Fields (2):**
 
@@ -5664,7 +6819,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeQuoteHolder
 
 <!-- ccb-lua-class:CcbTradeQuoteHolder -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17286</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17286)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18417</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18417)
 
 **Fields (5):**
 
@@ -5679,7 +6834,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeQuoteHolderSnapshot
 
 <!-- ccb-lua-class:CcbTradeQuoteHolderSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17293</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17293) · **Inherits:** [<code>CcbTradeQuoteHolder</code>](#ccbtradequoteholder)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18424</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18424) · **Inherits:** [<code>CcbTradeQuoteHolder</code>](#ccbtradequoteholder)
 
 **Fields (2):**
 
@@ -5691,7 +6846,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeQuoteLineInput
 
 <!-- ccb-lua-class:CcbTradeQuoteLineInput -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17297</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17297)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18428</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18428)
 
 **Fields (5):**
 
@@ -5706,7 +6861,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeQuoteLineSnapshot
 
 <!-- ccb-lua-class:CcbTradeQuoteLineSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17308</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17308)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18439</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18439)
 
 **Fields (15):**
 
@@ -5731,7 +6886,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeQuoteOptions
 
 <!-- ccb-lua-class:CcbTradeQuoteOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17304</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17304)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18435</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18435)
 
 **Fields (2):**
 
@@ -5743,7 +6898,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeQuoteSettlement
 
 <!-- ccb-lua-class:CcbTradeQuoteSettlement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17268</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17268)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18399</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18399)
 
 **Fields (3):**
 
@@ -5756,7 +6911,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTradeQuoteSnapshot
 
 <!-- ccb-lua-class:CcbTradeQuoteSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17325</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17325)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18456)
 
 **Fields (33):**
 
@@ -5799,7 +6954,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbTypesApi
 
 <!-- ccb-lua-class:CcbTypesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17767</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17767)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18979</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18979)
 
 **Fields (1):**
 
@@ -5814,10 +6969,23 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbTypesApi.id --><code>CcbTypesApi.id(kind, value)</code> | <code>kind</code>: <code>string</code> — Supported native ID kind.<br><code>value</code>: <code>string</code> — Stable ID text. | <code>GameId</code> | Construct a typed ID; use is_valid() to inspect whether its definition exists. |
 | <!-- ccb-lua-function:CcbTypesApi.id_kinds --><code>CcbTypesApi.id_kinds()</code> | none | <code>string[]</code> — Supported native ID kinds. | none |
 
+### CcbUnitsApi
+
+<!-- ccb-lua-class:CcbUnitsApi -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16354)
+
+**Methods and Functions (3):**
+
+| Signature | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbUnitsApi.kinds --><code>CcbUnitsApi.kinds()</code> | none | <code>string[]</code> — Supported native unit family kinds. | none |
+| <!-- ccb-lua-function:CcbUnitsApi.new --><code>CcbUnitsApi.new(kind, value, unit)</code> | <code>kind</code>: <code>string</code> — Native unit family kind (e.g. 'mass', 'volume', 'energy', 'angle', 'length').<br><code>value</code>: <code>integer&#124;number</code> — Numeric magnitude.<br><code>unit</code>: <code>string</code> — Unit name belonging to `kind`. | <code>UnitValue</code> | none |
+| <!-- ccb-lua-function:CcbUnitsApi.units --><code>CcbUnitsApi.units(kind)</code> | <code>kind</code>: <code>string</code> — Native unit family kind. | <code>string[]</code> — Supported unit names for `kind`. | none |
+
 ### CcbVariableCopyResult
 
 <!-- ccb-lua-class:CcbVariableCopyResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17800</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17800) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19012</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19012) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -5828,7 +6996,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableCopyValue
 
 <!-- ccb-lua-class:CcbVariableCopyValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17796</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17796)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19008)
 
 **Fields (2):**
 
@@ -5840,7 +7008,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableMutationOptions
 
 <!-- ccb-lua-class:CcbVariableMutationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17787</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17787)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18999</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18999)
 
 **Fields (1):**
 
@@ -5851,7 +7019,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableNumberReadOptions
 
 <!-- ccb-lua-class:CcbVariableNumberReadOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17881</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17881)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19093</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19093)
 
 **Fields (1):**
 
@@ -5862,7 +7030,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableNumberReadResult
 
 <!-- ccb-lua-class:CcbVariableNumberReadResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17878</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17878) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19090</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19090) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -5873,7 +7041,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableNumberReadValue
 
 <!-- ccb-lua-class:CcbVariableNumberReadValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17874</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17874)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19086</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19086)
 
 **Fields (2):**
 
@@ -5885,7 +7053,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableReadResult
 
 <!-- ccb-lua-class:CcbVariableReadResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17784</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17784) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18996</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18996) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -5896,7 +7064,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableReadValue
 
 <!-- ccb-lua-class:CcbVariableReadValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17780</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17780)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18992)
 
 **Fields (2):**
 
@@ -5908,7 +7076,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableStringReadResult
 
 <!-- ccb-lua-class:CcbVariableStringReadResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17849</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17849) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19061</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19061) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -5919,7 +7087,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableStringReadValue
 
 <!-- ccb-lua-class:CcbVariableStringReadValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17845</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17845)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19057)
 
 **Fields (2):**
 
@@ -5931,7 +7099,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableTripointReadResult
 
 <!-- ccb-lua-class:CcbVariableTripointReadResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17915</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17915) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19127) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
 **Fields (1):**
 
@@ -5942,7 +7110,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariableTripointReadValue
 
 <!-- ccb-lua-class:CcbVariableTripointReadValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17911)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19123)
 
 **Fields (2):**
 
@@ -5954,14 +7122,14 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVariablesApi
 
 <!-- ccb-lua-class:CcbVariablesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17790</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17790)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19002</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L19002)
 
 **Methods and Functions (19):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbVariablesApi.copy --><code>CcbVariablesApi.copy(source_owner, source_key, destination_owner, destination_key)</code> | <code>source_owner</code>: <code>GameHandle&#124;nil</code><br><code>source_key</code>: <code>string</code> — Native GameHandle/global storage key; callback-context key limits do not apply.<br><code>destination_owner</code>: <code>GameHandle&#124;nil</code><br><code>destination_key</code>: <code>string</code> — Native GameHandle/global storage key; callback-context key limits do not apply. | <code>CcbVariableCopyResult</code> | Copy native values without converting arrays, nulls, coordinates, or full-length strings through Lua. Both owners are validated before mutation; missing sources write a stored empty value. An active write callback is required. Use nil owners for the global variable store. |
-| <!-- ccb-lua-function:CcbVariablesApi.get --><code>CcbVariablesApi.get(character, key)</code> | <code>character</code>: <code>GameHandle</code> — Explicit live variable-owning actor.<br><code>key</code>: <code>string</code> — Native actor/item/vehicle storage key; callback-context key limits do not apply. | <code>CcbVariableReadResult</code> | none |
+| <!-- ccb-lua-function:CcbVariablesApi.copy --><code>CcbVariablesApi.copy(source_owner, source_key, destination_owner, destination_key)</code> | <code>source_owner</code>: <code>GameHandle&#124;CcbDialogueParticipant&#124;nil</code><br><code>source_key</code>: <code>string</code> — Native GameHandle/global storage key; callback-context key limits do not apply.<br><code>destination_owner</code>: <code>GameHandle&#124;CcbDialogueParticipant&#124;nil</code><br><code>destination_key</code>: <code>string</code> — Native GameHandle/global storage key; callback-context key limits do not apply. | <code>CcbVariableCopyResult</code> | Copy native values without converting arrays, nulls, coordinates, or full-length strings through Lua. Both owners are validated before mutation; missing sources write a stored empty value. An active write callback is required. Use nil owners for the global variable store. |
+| <!-- ccb-lua-function:CcbVariablesApi.get --><code>CcbVariablesApi.get(owner, key)</code> | <code>owner</code>: <code>GameHandle&#124;CcbDialogueParticipant</code> — Explicit live variable-owning creature, item, vehicle, or computer talker.<br><code>key</code>: <code>string</code> — Native actor/item/vehicle/computer storage key; callback-context key limits do not apply. | <code>CcbVariableReadResult</code> | none |
 | <!-- ccb-lua-function:CcbVariablesApi.get_context_number --><code>CcbVariablesApi.get_context_number(context, key, options)</code> | <code>context</code>: <code>table&lt;string, any&gt;&#124;nil</code><br><code>key</code>: <code>string</code> — Raw key, including empty, long and embedded-NUL bytes.<br><code>options?</code>: <code>CcbVariableNumberReadOptions</code> | <code>CcbVariableNumberReadResult</code> | Read the numeric type of a callback slot. Boolean values use native numeric storage (1 or 0). NullValue yields zero without a diagnostic; strings, arrays and absolute map-square coordinates emit the native type diagnostic and yield zero. Array contents are not traversed. With strict=true, incompatible types return variable_type_mismatch without traversing array contents or emitting a type diagnostic. |
 | <!-- ccb-lua-function:CcbVariablesApi.get_context_string --><code>CcbVariablesApi.get_context_string(context, key)</code> | <code>context</code>: <code>table&lt;string, any&gt;&#124;nil</code> — Callback data; nil means all keys are missing.<br><code>key</code>: <code>string</code> — Raw storage key; empty, long, control and embedded-NUL bytes are allowed. | <code>CcbVariableStringReadResult</code> | Read the string type of a callback data slot, preserving missing versus explicit NullValue. Strings retain all bytes. Numbers/booleans, arrays and absolute map-square coordinates emit the same native diag_value string-type diagnostic and return an empty string; NullValue is empty without a diagnostic. Only the outer storage type is queried: Lua tables are array-typed here, and their contents are not copied or validated. |
 | <!-- ccb-lua-function:CcbVariablesApi.get_context_tripoint --><code>CcbVariablesApi.get_context_tripoint(context, key)</code> | <code>context</code>: <code>table&lt;string, any&gt;&#124;nil</code> — Nil means all keys are missing.<br><code>key</code>: <code>string</code> — Raw callback storage key. | <code>CcbVariableTripointReadResult</code> | Read only the coordinate type of a callback slot; accepted coordinates must be absolute map squares. NullValue yields zero without a diagnostic. Numeric/boolean, string and table values emit the Native type diagnostic and yield zero. Tables are queried as the Native array type without traversing their contents. |
@@ -5969,21 +7137,37 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <!-- ccb-lua-function:CcbVariablesApi.get_global_number --><code>CcbVariablesApi.get_global_number(key, options)</code> | <code>key</code>: <code>string</code> — Raw native global key.<br><code>options?</code>: <code>CcbVariableNumberReadOptions</code> | <code>CcbVariableNumberReadResult</code> | Read the native numeric type directly, including legacy conversion and type diagnostics. A stored incompatible type emits its native diagnostic and yields zero; no array snapshot limits apply. With strict=true, incompatible types return a structured error instead of emitting a type diagnostic and yielding zero. Legacy conversion retains native caching and diagnostics in either mode. |
 | <!-- ccb-lua-function:CcbVariablesApi.get_global_string --><code>CcbVariablesApi.get_global_string(key)</code> | <code>key</code>: <code>string</code> — Native global storage key; full byte sequences are preserved. | <code>CcbVariableStringReadResult</code> | Read the native string type directly without converting the full stored value through Lua. Preserves native legacy-string conversion and type-mismatch diagnostics; array snapshot limits do not apply. |
 | <!-- ccb-lua-function:CcbVariablesApi.get_global_tripoint --><code>CcbVariablesApi.get_global_tripoint(key)</code> | <code>key</code>: <code>string</code> — Raw native global storage key. | <code>CcbVariableTripointReadResult</code> | Read a Native global coordinate with the same conversion, presence and diagnostics as get_tripoint. |
-| <!-- ccb-lua-function:CcbVariablesApi.get_number --><code>CcbVariablesApi.get_number(owner, key, options)</code> | <code>owner</code>: <code>GameHandle</code><br><code>key</code>: <code>string</code> — Raw native storage key.<br><code>options?</code>: <code>CcbVariableNumberReadOptions</code> | <code>CcbVariableNumberReadResult</code> | Read an actor, item or vehicle variable directly as a native number, retaining handle validation. Strict reads distinguish type errors from zero/missing; handle errors remain their original error codes. |
-| <!-- ccb-lua-function:CcbVariablesApi.get_string --><code>CcbVariablesApi.get_string(owner, key)</code> | <code>owner</code>: <code>GameHandle</code> — Creature, item, or vehicle variable owner.<br><code>key</code>: <code>string</code> — Native storage key; full byte sequences are preserved. | <code>CcbVariableStringReadResult</code> | Read an actor, item, or vehicle variable as the native string type without converting the full stored value through Lua. Preserves native legacy-string conversion and type-mismatch diagnostics; array snapshot limits do not apply. |
-| <!-- ccb-lua-function:CcbVariablesApi.get_tripoint --><code>CcbVariablesApi.get_tripoint(owner, key)</code> | <code>owner</code>: <code>GameHandle</code> — Creature, item or vehicle variable owner; retains handle lifetime checks.<br><code>key</code>: <code>string</code> — Raw native key; empty, long and embedded-NUL bytes are supported. | <code>CcbVariableTripointReadResult</code> | Read a stored Native coordinate, retaining legacy-string conversion and type-mismatch diagnostics. Explicit empty values yield the native zero coordinate; incompatible values yield zero with their native diagnostic. Ordinary strings are not parsed as legacy coordinates; unrelated arrays are not traversed or snapshotted. |
-| <!-- ccb-lua-function:CcbVariablesApi.remove --><code>CcbVariablesApi.remove(character, key, options)</code> | <code>character</code>: <code>GameHandle</code><br><code>key</code>: <code>string</code> — Native actor/item/vehicle storage key; callback-context key limits do not apply.<br><code>options</code>: <code>CcbVariableMutationOptions?</code> | <code>CcbResult</code> — result `value` contains removed; before is present by default and omitted when include_before=false. | none |
+| <!-- ccb-lua-function:CcbVariablesApi.get_number --><code>CcbVariablesApi.get_number(owner, key, options)</code> | <code>owner</code>: <code>GameHandle&#124;CcbDialogueParticipant</code> — Creature, item, vehicle, or computer variable owner.<br><code>key</code>: <code>string</code> — Raw native storage key.<br><code>options?</code>: <code>CcbVariableNumberReadOptions</code> | <code>CcbVariableNumberReadResult</code> | Read an actor, item or vehicle variable directly as a native number, retaining handle validation. Strict reads distinguish type errors from zero/missing; handle errors remain their original error codes. |
+| <!-- ccb-lua-function:CcbVariablesApi.get_string --><code>CcbVariablesApi.get_string(owner, key)</code> | <code>owner</code>: <code>GameHandle&#124;CcbDialogueParticipant</code> — Creature, item, vehicle, or computer variable owner.<br><code>key</code>: <code>string</code> — Native storage key; full byte sequences are preserved. | <code>CcbVariableStringReadResult</code> | Read an actor, item, or vehicle variable as the native string type without converting the full stored value through Lua. Preserves native legacy-string conversion and type-mismatch diagnostics; array snapshot limits do not apply. |
+| <!-- ccb-lua-function:CcbVariablesApi.get_tripoint --><code>CcbVariablesApi.get_tripoint(owner, key)</code> | <code>owner</code>: <code>GameHandle&#124;CcbDialogueParticipant</code> — Creature, item, vehicle, or computer variable owner; retains handle lifetime checks.<br><code>key</code>: <code>string</code> — Raw native key; empty, long and embedded-NUL bytes are supported. | <code>CcbVariableTripointReadResult</code> | Read a stored Native coordinate, retaining legacy-string conversion and type-mismatch diagnostics. Explicit empty values yield the native zero coordinate; incompatible values yield zero with their native diagnostic. Ordinary strings are not parsed as legacy coordinates; unrelated arrays are not traversed or snapshotted. |
+| <!-- ccb-lua-function:CcbVariablesApi.remove --><code>CcbVariablesApi.remove(owner, key, options)</code> | <code>owner</code>: <code>GameHandle&#124;CcbDialogueParticipant</code> — Explicit live variable-owning creature, item, vehicle, or computer talker.<br><code>key</code>: <code>string</code> — Native actor/item/vehicle/computer storage key; callback-context key limits do not apply.<br><code>options</code>: <code>CcbVariableMutationOptions?</code> | <code>CcbResult</code> — result `value` contains removed; before is present by default and omitted when include_before=false. | none |
 | <!-- ccb-lua-function:CcbVariablesApi.remove_global --><code>CcbVariablesApi.remove_global(key, options)</code> | <code>key</code>: <code>string</code> — Native global storage key; callback-context key limits do not apply.<br><code>options</code>: <code>CcbVariableMutationOptions?</code> | <code>CcbResult</code> — result `value` contains removed; before is present by default and omitted when include_before=false. | none |
-| <!-- ccb-lua-function:CcbVariablesApi.resolve --><code>CcbVariablesApi.resolve(context, actor, scope, key, participants)</code> | <code>context</code>: <code>table&lt;string, any&gt;&#124;nil</code> — Callback data for context/var references.<br><code>actor</code>: <code>GameHandle&#124;nil</code> — Explicit owner for actor references.<br><code>scope</code>: <code>&#x27;u&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;global&#x27;&#124;&#x27;context&#x27;&#124;&#x27;var&#x27;</code><br><code>key</code>: <code>string</code> — Raw native storage key for the selected scope.<br><code>participants</code>: <code>{alpha: GameHandle?, beta: GameHandle?}?</code> | <code>CcbVariableReadResult</code> | For u/npc scope the supplied actor is the owner; scope does not select a dialogue participant. Optional participants select alpha for u and beta for npc, including indirect references. When supplied, an absent participant means missing; otherwise actor remains the explicit owner. All lookup keys, including callback context and var references, use raw native string semantics. Empty, long, ASCII-control and embedded-NUL keys are allowed, including indirect targets. |
-| <!-- ccb-lua-function:CcbVariablesApi.set --><code>CcbVariablesApi.set(character, key, value, options)</code> | <code>character</code>: <code>GameHandle</code> — Explicit live variable-owning actor.<br><code>key</code>: <code>string</code> — Native actor/item/vehicle storage key; callback-context key limits do not apply.<br><code>value</code>: <code>boolean&#124;number&#124;string&#124;TripointCoord&#124;NullValue&#124;any[]&#124;nil</code><br><code>options</code>: <code>CcbVariableMutationOptions?</code> | <code>CcbResult</code> — result `value` contains existed and after; before is present by default and omitted when include_before=false. | Write phases and an active callback are required for variable mutations. Actor/global nil writes store an empty native value with exists=true; remove deletes the key. Top-level native strings preserve all bytes; strings in arrays remain bounded. Top-level numbers preserve IEEE double values, including infinity and NaN. |
+| <!-- ccb-lua-function:CcbVariablesApi.resolve --><code>CcbVariablesApi.resolve(context, actor, scope, key, participants)</code> | <code>context</code>: <code>table&lt;string, any&gt;&#124;nil</code> — Callback data for context/var references.<br><code>actor</code>: <code>GameHandle&#124;CcbDialogueParticipant&#124;nil</code> — Explicit owner for actor references.<br><code>scope</code>: <code>&#x27;u&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;global&#x27;&#124;&#x27;context&#x27;&#124;&#x27;var&#x27;</code><br><code>key</code>: <code>string</code> — Raw native storage key for the selected scope.<br><code>participants</code>: <code>{alpha: (GameHandle&#124;CcbDialogueParticipant)?, beta: (GameHandle&#124;CcbDialogueParticipant)?}?</code> | <code>CcbVariableReadResult</code> | For u/npc scope the supplied actor is the owner; scope does not select a dialogue participant. Optional participants select alpha for u and beta for npc, including indirect references. When supplied, an absent participant means missing; otherwise actor remains the explicit owner. All lookup keys, including callback context and var references, use raw native string semantics. Empty, long, ASCII-control and embedded-NUL keys are allowed, including indirect targets. |
+| <!-- ccb-lua-function:CcbVariablesApi.set --><code>CcbVariablesApi.set(owner, key, value, options)</code> | <code>owner</code>: <code>GameHandle&#124;CcbDialogueParticipant</code> — Explicit live variable-owning creature, item, vehicle, or computer talker.<br><code>key</code>: <code>string</code> — Native actor/item/vehicle/computer storage key; callback-context key limits do not apply.<br><code>value</code>: <code>boolean&#124;number&#124;string&#124;TripointCoord&#124;NullValue&#124;any[]&#124;nil</code><br><code>options</code>: <code>CcbVariableMutationOptions?</code> | <code>CcbResult</code> — result `value` contains existed and after; before is present by default and omitted when include_before=false. | Write phases and an active callback are required for variable mutations. Actor/global nil writes store an empty native value with exists=true; remove deletes the key. Top-level native strings preserve all bytes; strings in arrays remain bounded. Top-level numbers preserve IEEE double values, including infinity and NaN. |
 | <!-- ccb-lua-function:CcbVariablesApi.set_global --><code>CcbVariablesApi.set_global(key, value, options)</code> | <code>key</code>: <code>string</code> — Native global storage key; callback-context key limits do not apply.<br><code>value</code>: <code>boolean&#124;number&#124;string&#124;TripointCoord&#124;NullValue&#124;any[]&#124;nil</code><br><code>options</code>: <code>CcbVariableMutationOptions?</code> | <code>CcbResult</code> — result `value` contains existed and after; before is present by default and omitted when include_before=false. | Top-level native strings preserve all bytes; strings in arrays remain bounded. Top-level numbers preserve IEEE double values, including infinity and NaN. |
-| <!-- ccb-lua-function:CcbVariablesApi.set_resolved --><code>CcbVariablesApi.set_resolved(context, actor, scope, key, value, participants, options)</code> | <code>context</code>: <code>table&lt;string, any&gt;&#124;nil</code><br><code>actor</code>: <code>GameHandle&#124;nil</code> — Explicit owner, including indirect actor references.<br><code>scope</code>: <code>&#x27;u&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;global&#x27;&#124;&#x27;context&#x27;&#124;&#x27;var&#x27;</code><br><code>key</code>: <code>string</code> — Raw native storage key for the selected scope.<br><code>value</code>: <code>boolean&#124;number&#124;string&#124;TripointCoord&#124;NullValue&#124;any[]&#124;nil</code><br><code>participants</code>: <code>{alpha: GameHandle?, beta: GameHandle?}?</code> — Same participant selection as resolve.<br><code>options</code>: <code>CcbVariableMutationOptions?</code> — Same snapshot behavior as set/remove. If passing options without participants, pass nil for participants. | <code>CcbResult</code> — result `value` contains existed and after; before is present by default and omitted when include_before=false. | For context scope, nil clears the entry; services.types.null retains an empty value. resolve returns exists=true,value=nil for that explicit empty value. Native u/npc/global targets, including var-indirection targets ending there, preserve top-level string bytes. Context writes and nested array strings retain the existing bounded diag-value conversion. All lookup keys, including callback context and var references, use raw native string semantics. Empty, long, ASCII-control and embedded-NUL keys are allowed, including indirect targets. When include_before is false, the prior snapshot is omitted for every scope, including context. |
+| <!-- ccb-lua-function:CcbVariablesApi.set_resolved --><code>CcbVariablesApi.set_resolved(context, actor, scope, key, value, participants, options)</code> | <code>context</code>: <code>table&lt;string, any&gt;&#124;nil</code><br><code>actor</code>: <code>GameHandle&#124;CcbDialogueParticipant&#124;nil</code> — Explicit owner, including indirect actor references.<br><code>scope</code>: <code>&#x27;u&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;global&#x27;&#124;&#x27;context&#x27;&#124;&#x27;var&#x27;</code><br><code>key</code>: <code>string</code> — Raw native storage key for the selected scope.<br><code>value</code>: <code>boolean&#124;number&#124;string&#124;TripointCoord&#124;NullValue&#124;any[]&#124;nil</code><br><code>participants</code>: <code>{alpha: (GameHandle&#124;CcbDialogueParticipant)?, beta: (GameHandle&#124;CcbDialogueParticipant)?}?</code> — Same participant selection as resolve.<br><code>options</code>: <code>CcbVariableMutationOptions?</code> — Same snapshot behavior as set/remove. If passing options without participants, pass nil for participants. | <code>CcbResult</code> — result `value` contains existed and after; before is present by default and omitted when include_before=false. | For context scope, nil clears the entry; services.types.null retains an empty value. resolve returns exists=true,value=nil for that explicit empty value. Native u/npc/global targets, including var-indirection targets ending there, preserve top-level string bytes. Context writes and nested array strings retain the existing bounded diag-value conversion. All lookup keys, including callback context and var references, use raw native string semantics. Empty, long, ASCII-control and embedded-NUL keys are allowed, including indirect targets. When include_before is false, the prior snapshot is omitted for every scope, including context. |
 | <!-- ccb-lua-function:CcbVariablesApi.set_string_notifying --><code>CcbVariablesApi.set_string_notifying(character, key, value)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>key</code>: <code>string</code> — Raw native storage key.<br><code>value</code>: <code>string</code> | <code>nil</code> | Store a native Character string and emit its variable-changed event during a writable callback. |
+
+### CcbVehicleDefinitionPage
+
+<!-- ccb-lua-class:CcbVehicleDefinitionPage -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16617</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16617)
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>items</code> | <code>CcbVehicleDefinitionSnapshot[]</code> | none |
+| <code>offset</code> | <code>integer</code> | none |
+| <code>limit</code> | <code>integer</code> | none |
+| <code>total</code> | <code>integer</code> | none |
+| <code>returned</code> | <code>integer</code> | none |
+| <code>has_more</code> | <code>boolean</code> | none |
 
 ### CcbVehicleDefinitionQueryOptions
 
 <!-- ccb-lua-class:CcbVehicleDefinitionQueryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:183</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L183)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:436</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L436)
 
 **Fields (3):**
 
@@ -5993,10 +7177,23 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>limit?</code> | <code>integer</code> | none |
 | <code>query?</code> | <code>string</code> | none |
 
+### CcbVehicleDefinitionSnapshot
+
+<!-- ccb-lua-class:CcbVehicleDefinitionSnapshot -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16612</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16612)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>GameId</code> | GameId&lt;vehicle_prototype&gt; |
+| <code>name</code> | <code>string</code> | none |
+| <code>parts</code> | <code>integer</code> | none |
+
 ### CcbVehiclePartMutationResult
 
 <!-- ccb-lua-class:CcbVehiclePartMutationResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15662</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15662)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16636</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16636)
 
 **Fields (7):**
 
@@ -6013,7 +7210,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehiclePartPageOptions
 
 <!-- ccb-lua-class:CcbVehiclePartPageOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:188</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L188)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:441</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L441)
 
 **Fields (2):**
 
@@ -6025,7 +7222,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehiclePartServiceResult
 
 <!-- ccb-lua-class:CcbVehiclePartServiceResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15671</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15671)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16645</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16645)
 
 **Fields (1):**
 
@@ -6036,7 +7233,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehiclePartSnapshot
 
 <!-- ccb-lua-class:CcbVehiclePartSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15604</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15604)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16559</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16559)
 
 **Fields (24):**
 
@@ -6070,7 +7267,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehiclePartsPage
 
 <!-- ccb-lua-class:CcbVehiclePartsPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15630</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15630)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16585</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16585)
 
 **Fields (8):**
 
@@ -6088,9 +7285,9 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehicleSnapshot
 
 <!-- ccb-lua-class:CcbVehicleSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15640</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15640)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16595</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16595)
 
-**Fields (9):**
+**Fields (15):**
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6100,6 +7297,12 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>position</code> | <code>TripointCoord</code> | none |
 | <code>parts</code> | <code>integer</code> | Current part count; part identity is exposed only by `vehicles.parts`. |
 | <code>real_parts</code> | <code>integer</code> | none |
+| <code>power</code> | <code>table&lt;string, any&gt;</code> | Detached battery/power capacity snapshot. |
+| <code>owner?</code> | <code>GameId</code> | Owning GameId&lt;faction&gt; when present. |
+| <code>old_owner?</code> | <code>GameId</code> | Previous owning GameId&lt;faction&gt; when present. |
+| <code>unloaded_mass</code> | <code>UnitValue</code> | Unloaded vehicle mass. |
+| <code>friendly_passengers</code> | <code>integer</code> | Number of friendly passengers aboard. |
+| <code>hostile_passengers</code> | <code>integer</code> | Number of hostile passengers aboard. |
 | <code>state</code> | <code>table&lt;string, any&gt;</code> | Detached vehicle state. |
 | <code>motion</code> | <code>table&lt;string, any&gt;</code> | Detached motion state including gear/load, drive_layout, shaft_power_watts, wheel_power_watts and combined driveline_efficiency. |
 | <code>lift</code> | <code>table&lt;string, any&gt;</code> | Detached lift state. |
@@ -6107,7 +7310,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehicleSpawnOptions
 
 <!-- ccb-lua-class:CcbVehicleSpawnOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15651)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16625</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16625)
 
 **Fields (5):**
 
@@ -6122,7 +7325,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehicleSpawnResult
 
 <!-- ccb-lua-class:CcbVehicleSpawnResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15658</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15658)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16632</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16632)
 
 **Fields (2):**
 
@@ -6134,7 +7337,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehicleStopOptions
 
 <!-- ccb-lua-class:CcbVehicleStopOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:192</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L192)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:445</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L445)
 
 **Fields (1):**
 
@@ -6145,7 +7348,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehicleTeleportOptions
 
 <!-- ccb-lua-class:CcbVehicleTeleportOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15777</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15777)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16751</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16751)
 
 **Fields (1):**
 
@@ -6156,7 +7359,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehicleValueOptions
 
 <!-- ccb-lua-class:CcbVehicleValueOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:195</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L195)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:448</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L448)
 
 **Fields (1):**
 
@@ -6167,14 +7370,14 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehiclesApi
 
 <!-- ccb-lua-class:CcbVehiclesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15675</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15675)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16649)
 
 **Methods and Functions (22):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbVehiclesApi.definition --><code>CcbVehiclesApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;vehicle_prototype&gt; | <code>CcbResult</code> — result `value` is a detached prototype snapshot. | none |
-| <!-- ccb-lua-function:CcbVehiclesApi.definitions --><code>CcbVehiclesApi.definitions(options)</code> | <code>options?</code>: <code>CcbVehicleDefinitionQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of detached prototype snapshots. | none |
+| <!-- ccb-lua-function:CcbVehiclesApi.definition --><code>CcbVehiclesApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;vehicle_prototype&gt; | <code>CcbVehicleDefinitionSnapshot</code> — snapshot Bare detached prototype snapshot. | none |
+| <!-- ccb-lua-function:CcbVehiclesApi.definitions --><code>CcbVehiclesApi.definitions(options)</code> | <code>options?</code>: <code>CcbVehicleDefinitionQueryOptions</code> | <code>CcbVehicleDefinitionPage</code> — page Bare bounded page of detached prototype snapshots. | none |
 | <!-- ccb-lua-function:CcbVehiclesApi.destroy --><code>CcbVehiclesApi.destroy(vehicle)</code> | <code>vehicle</code>: <code>GameHandle</code> — Exact live Vehicle handle. | <code>CcbResult</code> — result `value.handle_stale` is always true after destruction. | none |
 | <!-- ccb-lua-function:CcbVehiclesApi.fuels --><code>CcbVehiclesApi.fuels(vehicle)</code> | <code>vehicle</code>: <code>GameHandle</code> — Exact live Vehicle handle. | <code>CcbResult</code> — result `value` is a bounded detached fuel page. | none |
 | <!-- ccb-lua-function:CcbVehiclesApi.get --><code>CcbVehiclesApi.get(vehicle)</code> | <code>vehicle</code>: <code>GameHandle</code> — Exact live Vehicle handle. | <code>CcbResult</code> — result `value` is a detached CcbVehicleSnapshot. | none |
@@ -6199,7 +7402,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVehiclesLoadedOptions
 
 <!-- ccb-lua-class:CcbVehiclesLoadedOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15771</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15771)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16745</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16745)
 
 **Fields (4):**
 
@@ -6213,7 +7416,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVisibleMonsterSummary
 
 <!-- ccb-lua-class:CcbVisibleMonsterSummary -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18928</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18928)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20493)
 
 **Fields (5):**
 
@@ -6228,7 +7431,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbVitaminDefinitionQuery
 
 <!-- ccb-lua-class:CcbVitaminDefinitionQuery -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19083)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20648)
 
 **Fields (4):**
 
@@ -6239,21 +7442,40 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>query?</code> | <code>string</code> | Filter identifier or translated name. |
 | <code>order?</code> | <code>&quot;id&quot;&#124;&quot;native&quot;</code> | Default id; native preserves loaded registry order after filtering. |
 
+### CcbVitaminStateQueryOptions
+
+<!-- ccb-lua-class:CcbVitaminStateQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20654</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20654)
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page limit. |
+| <code>query?</code> | <code>string</code> | Optional substring filter. |
+
 ### CcbVitaminsApi
 
 <!-- ccb-lua-class:CcbVitaminsApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19089</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L19089)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20659</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20659)
 
-**Methods and Functions (1):**
+**Methods and Functions (7):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbVitaminsApi.definition --><code>CcbVitaminsApi.definition(id)</code> | <code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;. | <code>table</code> — Detached vitamin definition snapshot. | none |
 | <!-- ccb-lua-function:CcbVitaminsApi.definitions --><code>CcbVitaminsApi.definitions(options)</code> | <code>options?</code>: <code>CcbVitaminDefinitionQuery</code> | <code>table</code> — page Contains items, total, offset, limit, returned and has_more; items contain vitamin GameIds in id. | Read detached vitamin definitions with bounded pagination. |
+| <!-- ccb-lua-function:CcbVitaminsApi.get --><code>CcbVitaminsApi.get(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;. | <code>CcbResult</code> — result `value` is a detached vitamin state snapshot. | none |
+| <!-- ccb-lua-function:CcbVitaminsApi.list --><code>CcbVitaminsApi.list(character, options)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>options?</code>: <code>CcbVitaminStateQueryOptions</code> | <code>CcbResult</code> — result `value` is a bounded page of vitamin state snapshots. | none |
+| <!-- ccb-lua-function:CcbVitaminsApi.modify --><code>CcbVitaminsApi.modify(character, id, delta)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;.<br><code>delta</code>: <code>integer</code> — Signed vitamin delta. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbVitaminsApi.reset_daily --><code>CcbVitaminsApi.reset_daily(character, id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbVitaminsApi.set --><code>CcbVitaminsApi.set(character, id, amount)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>id</code>: <code>GameId</code> — GameId&lt;vitamin&gt;.<br><code>amount</code>: <code>integer</code> — Target vitamin amount. | <code>CcbResult</code> | none |
 
 ### CcbWeatherApi
 
 <!-- ccb-lua-class:CcbWeatherApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14829</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14829)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15573)
 
 **Methods and Functions (21):**
 
@@ -6284,7 +7506,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherCurrentSnapshot
 
 <!-- ccb-lua-class:CcbWeatherCurrentSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14750</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14750)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15494</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15494)
 
 **Fields (14):**
 
@@ -6308,7 +7530,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherForecastOptions
 
 <!-- ccb-lua-class:CcbWeatherForecastOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14797</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14797)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15541</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15541)
 
 **Fields (5):**
 
@@ -6323,7 +7545,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherForecastPage
 
 <!-- ccb-lua-class:CcbWeatherForecastPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14804</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14804)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15548</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15548)
 
 **Fields (7):**
 
@@ -6340,7 +7562,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherGeneratorSnapshot
 
 <!-- ccb-lua-class:CcbWeatherGeneratorSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14782</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14782)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15526)
 
 **Fields (13):**
 
@@ -6363,7 +7585,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherLightOverrideResult
 
 <!-- ccb-lua-class:CcbWeatherLightOverrideResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14859</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14859)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15603</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15603)
 
 **Fields (6):**
 
@@ -6379,7 +7601,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherLimits
 
 <!-- ccb-lua-class:CcbWeatherLimits -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14813</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14813)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15557)
 
 **Fields (14):**
 
@@ -6403,7 +7625,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherListOptions
 
 <!-- ccb-lua-class:CcbWeatherListOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14717</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14717)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15461)
 
 **Fields (5):**
 
@@ -6418,7 +7640,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherListPage
 
 <!-- ccb-lua-class:CcbWeatherListPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14724</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14724)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15468</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15468)
 
 **Fields (6):**
 
@@ -6434,7 +7656,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherPointSnapshot
 
 <!-- ccb-lua-class:CcbWeatherPointSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14732</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14732)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15476</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15476)
 
 **Fields (16):**
 
@@ -6460,7 +7682,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherSeasonModifiers
 
 <!-- ccb-lua-class:CcbWeatherSeasonModifiers -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14772</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14772)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15516</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15516)
 
 **Fields (2):**
 
@@ -6472,7 +7694,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherSeasonalSnapshot
 
 <!-- ccb-lua-class:CcbWeatherSeasonalSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14776</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14776)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15520</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15520)
 
 **Fields (4):**
 
@@ -6486,7 +7708,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherSnapshot
 
 <!-- ccb-lua-class:CcbWeatherSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18960</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L18960)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:20525</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L20525)
 
 **Fields (4):**
 
@@ -6500,7 +7722,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherSourcePage
 
 <!-- ccb-lua-class:CcbWeatherSourcePage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14686</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14686)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15430</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15430)
 
 **Fields (4):**
 
@@ -6514,7 +7736,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherSourceSnapshot
 
 <!-- ccb-lua-class:CcbWeatherSourceSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14682</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14682)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15426)
 
 **Fields (2):**
 
@@ -6526,7 +7748,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherStringPage
 
 <!-- ccb-lua-class:CcbWeatherStringPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14766</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14766)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15510</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15510)
 
 **Fields (4):**
 
@@ -6540,7 +7762,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherTypeIdPage
 
 <!-- ccb-lua-class:CcbWeatherTypeIdPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14676</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14676)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15420</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15420)
 
 **Fields (4):**
 
@@ -6554,7 +7776,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherTypeSnapshot
 
 <!-- ccb-lua-class:CcbWeatherTypeSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14692</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14692)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15436</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15436)
 
 **Fields (23):**
 
@@ -6587,7 +7809,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWeatherWindOptions
 
 <!-- ccb-lua-class:CcbWeatherWindOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14853</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14853)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15597</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15597)
 
 **Fields (4):**
 
@@ -6601,28 +7823,42 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldApi
 
 <!-- ccb-lua-class:CcbWorldApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:363</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L363)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:644</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L644)
 
-**Methods and Functions (11):**
+**Methods and Functions (25):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
+| <!-- ccb-lua-function:CcbWorldApi.bounds --><code>CcbWorldApi.bounds()</code> | none | <code>table</code> — Loaded reality-bubble map coordinate bounds snapshot. | none |
+| <!-- ccb-lua-function:CcbWorldApi.dimension --><code>CcbWorldApi.dimension()</code> | none | <code>string</code> — Current dimension prefix string (empty for the primary overworld dimension). | none |
+| <!-- ccb-lua-function:CcbWorldApi.emit --><code>CcbWorldApi.emit(position, emission, chance)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square position.<br><code>emission</code>: <code>string</code> — Registered native emit id.<br><code>chance?</code>: <code>number</code> — Optional chance multiplier. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbWorldApi.field_strength --><code>CcbWorldApi.field_strength(position, field)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square position.<br><code>field</code>: <code>GameId</code> — GameId&lt;field_type&gt;. | <code>integer</code> — Current field intensity at the position (0 when absent). | none |
 | <!-- ccb-lua-function:CcbWorldApi.find_location --><code>CcbWorldApi.find_location(origin, selector, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Explicit absolute map-square origin.<br><code>selector?</code>: <code>CcbWorldLocationSelector</code> — Typed selector and optional matching GameId. Nil skips selector lookup while preserving native detached map loading.<br><code>options?</code>: <code>CcbWorldFindLocationOptions</code> — Bounded search and random-placement options. | <code>CcbWorldFindLocationResult</code> | none |
+| <!-- ccb-lua-function:CcbWorldApi.has_line_of_sight --><code>CcbWorldApi.has_line_of_sight(first, second, range, with_fields)</code> | <code>first</code>: <code>TripointCoord</code> — First absolute map-square position.<br><code>second</code>: <code>TripointCoord</code> — Second absolute map-square position.<br><code>range?</code>: <code>integer</code> — Optional explicit sight range.<br><code>with_fields?</code>: <code>boolean</code> — Whether to consider fields blocking sight. | <code>boolean</code> | none |
+| <!-- ccb-lua-function:CcbWorldApi.items_nearby --><code>CcbWorldApi.items_nearby(origin, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Absolute map-square search origin.<br><code>options?</code>: <code>CcbWorldNearbyOptions</code> | <code>table</code> — Detached bounded page of nearby ground item handles and snapshots. | none |
+| <!-- ccb-lua-function:CcbWorldApi.light_level --><code>CcbWorldApi.light_level(position)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square position. | <code>integer</code> — Native light level at the position. | none |
 | <!-- ccb-lua-function:CcbWorldApi.override_place_name --><code>CcbWorldApi.override_place_name(name, duration, key)</code> | <code>name</code>: <code>string</code> — Display text; empty, NUL and arbitrary-length strings are valid.<br><code>duration</code>: <code>TimeDuration</code> — Any native signed-int duration, including zero and negative values.<br><code>key?</code>: <code>string</code> — Native event key; empty, NUL and arbitrary-length strings are valid. | <code>CcbResult</code> — result `value` is a CcbWorldPlaceNameOverrideResult. | Queue a native place-name override. Translate authored text before calling if needed. Due time includes the native one-second offset and saturates only beyond the time_point range. |
 | <!-- ccb-lua-function:CcbWorldApi.points_nearby --><code>CcbWorldApi.points_nearby(origin, options)</code> | <code>origin</code>: <code>TripointCoord</code> — Explicit absolute map-square coordinate.<br><code>options?</code>: <code>CcbWorldPointsNearbyOptions</code> — Bounded result page options. | <code>CcbWorldNearbyPointsPage</code> | none |
+| <!-- ccb-lua-function:CcbWorldApi.region --><code>CcbWorldApi.region(center, options)</code> | <code>center</code>: <code>TripointCoord</code> — Absolute map-square region center.<br><code>options?</code>: <code>CcbWorldRegionOptions</code> | <code>table</code> — Detached bounded page of loaded region tile snapshots. | none |
+| <!-- ccb-lua-function:CcbWorldApi.remove_item --><code>CcbWorldApi.remove_item(position, handle)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square position holding the item.<br><code>handle</code>: <code>GameHandle</code> — Exact live map-tile Item handle. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbWorldApi.remove_trap --><code>CcbWorldApi.remove_trap(position)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square position. | <code>nil</code> | Remove the placed trap from the loaded map square through native trap removal. |
 | <!-- ccb-lua-function:CcbWorldApi.reschedule_events --><code>CcbWorldApi.reschedule_events(key, delay)</code> | <code>key</code>: <code>string</code> — Exact native timed-event key; empty and arbitrary-length keys are valid.<br><code>delay</code>: <code>TimeDuration</code> — Any native signed-int turn delay, including zero, negative, and `INDEFINITELY_LONG_DURATION`. | <code>CcbResult</code> — result `value` is a CcbWorldRescheduleEventsResult. | Due time uses the native unoffset retime formula and saturates only beyond the `time_point` range. |
 | <!-- ccb-lua-function:CcbWorldApi.schedule_location_copy --><code>CcbWorldApi.schedule_location_copy(source, destination, delay, key)</code> | <code>source</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain snapshot source.<br><code>destination</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain copy destination.<br><code>delay</code>: <code>TimeDuration</code> — Any native signed-int turn delay, including zero, negative, and `INDEFINITELY_LONG_DURATION`.<br><code>key?</code>: <code>string&#124;fun():string</code> — Raw key (nil means empty), or synchronous provider evaluated separately for each submap. | <code>CcbResult</code> — result `value` is a CcbWorldLocationCopyResult. | Its four submaps must already exist or be loadable; missing source submaps are not generated. Fixes due time before destination generation, including the native one-second offset and saturation at `time_point` limits. Generates the destination first; owns and relocates each source snapshot before calling its provider in x-then-y order. Providers are never retained. Their errors or non-string results can leave earlier events queued; the operation is not transactional. On success copies the translocator and invalidates the destination map cache after all four events are queued. |
 | <!-- ccb-lua-function:CcbWorldApi.schedule_location_revert --><code>CcbWorldApi.schedule_location_revert(position, delay, key)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute overmap-terrain coordinate.<br><code>delay</code>: <code>TimeDuration</code> — Full native signed-int turn range, including zero and negative delays.<br><code>key?</code>: <code>string&#124;fun():string</code> — Raw event key (nil means empty), or synchronous provider called once for each of four submaps. | <code>CcbResult</code> — result `value` is a CcbWorldLocationRevertResult. | Fixes the due time before loading/generating the OMT: current time plus delay plus one second, saturated at native time-point limits. Takes each submap snapshot before calling its provider in x-then-y order; providers are never retained. Native recovery restores terrain, furniture, traps, ground items, growth timestamps, finite liquid charges and cosmetics; pending snapshots persist in world data. A failing or non-string provider can leave events already queued by earlier calls; this operation is not transactional. |
 | <!-- ccb-lua-function:CcbWorldApi.spawn_item --><code>CcbWorldApi.spawn_item(position, id, quantity, allow_overflow, flags)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute map-square coordinate in the loaded map.<br><code>id</code>: <code>GameId</code> — GameId&lt;item&gt; identifying the item to create.<br><code>quantity</code>: <code>integer</code> — Positive quantity up to 1,000,000; non-charge items are limited to 100 instances per call.<br><code>allow_overflow?</code>: <code>boolean</code> — Allow native placement on nearby tiles when the requested tile cannot receive the item. Defaults to false.<br><code>flags?</code>: <code>GameId[]</code> — Dense GameId&lt;json_flag&gt; array applied to the item before placement and stacking. | <code>CcbResult</code> — result `value` is a CcbWorldSpawnItemResult. | Non-charge items receive native default ammo, and items with PRESERVE_SPAWN_LOC retain this position. |
+| <!-- ccb-lua-function:CcbWorldApi.spawn_item_group --><code>CcbWorldApi.spawn_item_group(position, group, flags)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square spawn position.<br><code>group</code>: <code>GameId</code> — GameId&lt;item_group&gt;.<br><code>flags?</code>: <code>string[]</code> — Optional item flag ids applied to spawned items. | <code>CcbResult</code> — result `value.items` contains the spawned CcbWorldSpawnedItem entries. | none |
+| <!-- ccb-lua-function:CcbWorldApi.spawn_item_in_container --><code>CcbWorldApi.spawn_item_in_container(position, contents, quantity, container, flags)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square spawn position.<br><code>contents</code>: <code>GameId</code> — GameId&lt;item&gt; spawned inside the container.<br><code>quantity</code>: <code>integer</code> — Positive quantity or charges.<br><code>container</code>: <code>GameId</code> — GameId&lt;item&gt; container type.<br><code>flags?</code>: <code>string[]</code> — Optional item flag ids applied to spawned items. | <code>CcbResult</code> | none |
+| <!-- ccb-lua-function:CcbWorldApi.tile_has_flag --><code>CcbWorldApi.tile_has_flag(position, layer, flag)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square position.<br><code>layer</code>: <code>string</code> — Tile layer selector ('terrain', 'furniture', 'any').<br><code>flag</code>: <code>string</code> — Native terrain or furniture flag name. | <code>boolean</code> | none |
 | <!-- ccb-lua-function:CcbWorldApi.to_absolute --><code>CcbWorldApi.to_absolute(position)</code> | <code>position</code>: <code>TripointCoord</code> — Reality-bubble map-square or submap position. | <code>TripointCoord</code> — position Absolute position with the same scale. | none |
 | <!-- ccb-lua-function:CcbWorldApi.to_bubble --><code>CcbWorldApi.to_bubble(position)</code> | <code>position</code>: <code>TripointCoord</code> — Absolute map-square or submap position. | <code>TripointCoord</code> — position Reality-bubble position with the same scale. | none |
+| <!-- ccb-lua-function:CcbWorldApi.transform_line --><code>CcbWorldApi.transform_line(first, second, transform_id)</code> | <code>first</code>: <code>TripointCoord</code> — Absolute map-square start position.<br><code>second</code>: <code>TripointCoord</code> — Absolute map-square end position.<br><code>transform_id</code>: <code>GameId</code> — GameId&lt;ter_furn_transform&gt;. | <code>CcbResult</code> | none |
 | <!-- ccb-lua-function:CcbWorldApi.transform_radius --><code>CcbWorldApi.transform_radius(position, radius, transform, options)</code> | <code>position</code>: <code>TripointCoord</code> — Explicit absolute map-square center; actor selection is the caller's responsibility.<br><code>radius</code>: <code>integer</code> — Integer native radius from 0 through 60.<br><code>transform</code>: <code>GameId</code> — Valid GameId&lt;terrain_furniture_transform&gt;.<br><code>options?</code>: <code>CcbWorldTransformRadiusOptions</code> — Optional native delay and timed-event key. | <code>CcbResult</code> — result `value` is a CcbWorldTransformRadiusResult. | Applies the registered native terrain/furniture transform across the radius. Weighted transform outcomes use the native RNG; the Platform call preserves that behavior. |
+| <!-- ccb-lua-function:CcbWorldApi.vehicles --><code>CcbWorldApi.vehicles(options)</code> | <code>options?</code>: <code>CcbWorldVehicleQueryOptions</code> | <code>table</code> — Detached bounded page of loaded vehicle handles and summaries. | none |
 
 ### CcbWorldFindLocationOptions
 
 <!-- ccb-lua-class:CcbWorldFindLocationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L412)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:766</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L766)
 
 **Fields (8):**
 
@@ -6640,7 +7876,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldFindLocationResult
 
 <!-- ccb-lua-class:CcbWorldFindLocationResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:422</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L422)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:776</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L776)
 
 **Fields (8):**
 
@@ -6658,7 +7894,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldLocationCopyResult
 
 <!-- ccb-lua-class:CcbWorldLocationCopyResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:355</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L355)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:614</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L614)
 
 **Fields (6):**
 
@@ -6674,7 +7910,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldLocationRevertResult
 
 <!-- ccb-lua-class:CcbWorldLocationRevertResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:348</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L348)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:607</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L607)
 
 **Fields (5):**
 
@@ -6689,7 +7925,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldLocationSelector
 
 <!-- ccb-lua-class:CcbWorldLocationSelector -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L408)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:762</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L762)
 
 **Fields (2):**
 
@@ -6698,10 +7934,25 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>kind</code> | <code>string</code> | Native selector kind: terrain, furniture, field, trap, monster, species, npc, or zone. |
 | <code>id?</code> | <code>GameId</code> | Optional id whose kind must match `kind`. |
 
+### CcbWorldNearbyOptions
+
+<!-- ccb-lua-class:CcbWorldNearbyOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:631</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L631)
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>min_radius?</code> | <code>integer</code> | Minimum map-square distance. |
+| <code>max_radius?</code> | <code>integer</code> | Maximum map-square distance. |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page size. |
+| <code>filters?</code> | <code>table&lt;string, any&gt;</code> | Optional item filter predicates. |
+
 ### CcbWorldNearbyPoint
 
 <!-- ccb-lua-class:CcbWorldNearbyPoint -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:333</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L333)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L592)
 
 **Fields (2):**
 
@@ -6713,7 +7964,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldNearbyPointsPage
 
 <!-- ccb-lua-class:CcbWorldNearbyPointsPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:337</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L337)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:596</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L596)
 
 **Fields (9):**
 
@@ -6732,7 +7983,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldPlaceNameOverrideResult
 
 <!-- ccb-lua-class:CcbWorldPlaceNameOverrideResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L480)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:834</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L834)
 
 **Fields (3):**
 
@@ -6745,7 +7996,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldPointsNearbyOptions
 
 <!-- ccb-lua-class:CcbWorldPointsNearbyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:327</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L327)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:586</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L586)
 
 **Fields (4):**
 
@@ -6756,10 +8007,27 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>offset?</code> | <code>integer</code> | Nonnegative page offset; native maximum is 1,000,000. |
 | <code>limit?</code> | <code>integer</code> | Nonnegative page size; native maximum is 1024. |
 
+### CcbWorldRegionOptions
+
+<!-- ccb-lua-class:CcbWorldRegionOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:622</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L622)
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>radius?</code> | <code>integer</code> | Horizontal map-square radius. |
+| <code>radius_z?</code> | <code>integer</code> | Vertical z-level radius. |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded tile page size. |
+| <code>item_limit?</code> | <code>integer</code> | Per-tile item cap. |
+| <code>field_limit?</code> | <code>integer</code> | Per-tile field cap. |
+| <code>filters?</code> | <code>table&lt;string, any&gt;</code> | Optional region filter predicates. |
+
 ### CcbWorldRescheduleEventsResult
 
 <!-- ccb-lua-class:CcbWorldRescheduleEventsResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L493)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:847</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L847)
 
 **Fields (3):**
 
@@ -6772,7 +8040,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldSpawnItemResult
 
 <!-- ccb-lua-class:CcbWorldSpawnItemResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:385</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L385)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:739</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L739)
 
 **Fields (7):**
 
@@ -6789,7 +8057,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldSpawnedItem
 
 <!-- ccb-lua-class:CcbWorldSpawnedItem -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:378</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L378)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:732</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L732)
 
 **Fields (5):**
 
@@ -6804,7 +8072,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldTransformRadiusOptions
 
 <!-- ccb-lua-class:CcbWorldTransformRadiusOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:438</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L438)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:792</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L792)
 
 **Fields (2):**
 
@@ -6816,7 +8084,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbWorldTransformRadiusResult
 
 <!-- ccb-lua-class:CcbWorldTransformRadiusResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:442</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L442)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:796</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L796)
 
 **Fields (6):**
 
@@ -6829,10 +8097,24 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 | <code>when?</code> | <code>TimePoint</code> | Scheduled time when `scheduled` is true. |
 | <code>key?</code> | <code>string</code> | Timed-event key when `scheduled` is true. |
 
+### CcbWorldVehicleQueryOptions
+
+<!-- ccb-lua-class:CcbWorldVehicleQueryOptions -->
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:638</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L638)
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
+| <code>limit?</code> | <code>integer</code> | Bounded page size. |
+| <code>uses_energy?</code> | <code>boolean</code> | Filter to vehicles using energy. |
+| <code>filters?</code> | <code>table&lt;string, any&gt;</code> | Optional vehicle filter predicates. |
+
 ### CcbZoneCreateOptions
 
 <!-- ccb-lua-class:CcbZoneCreateOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15010</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15010)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15755</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15755)
 
 **Fields (8):**
 
@@ -6850,7 +8132,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbZoneListOptions
 
 <!-- ccb-lua-class:CcbZoneListOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14959</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14959)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15704</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15704)
 
 **Fields (6):**
 
@@ -6866,7 +8148,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbZoneListPage
 
 <!-- ccb-lua-class:CcbZoneListPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15000)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15745</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15745)
 
 **Fields (8):**
 
@@ -6884,7 +8166,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbZoneMutationResult
 
 <!-- ccb-lua-class:CcbZoneMutationResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15020</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15020)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15765</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15765)
 
 **Fields (2):**
 
@@ -6896,7 +8178,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbZoneOptionDescription
 
 <!-- ccb-lua-class:CcbZoneOptionDescription -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14967</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14967)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15712</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15712)
 
 **Fields (2):**
 
@@ -6908,7 +8190,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbZoneOptionPage
 
 <!-- ccb-lua-class:CcbZoneOptionPage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14971</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14971)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15716</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15716)
 
 **Fields (4):**
 
@@ -6922,7 +8204,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbZoneRemoveResult
 
 <!-- ccb-lua-class:CcbZoneRemoveResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15024</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15024)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15769</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15769)
 
 **Fields (2):**
 
@@ -6934,7 +8216,7 @@ Only the listed fields are accepted; each supplied integer must be within [-1000
 ### CcbZoneSnapshot
 
 <!-- ccb-lua-class:CcbZoneSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14980</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14980)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15725</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15725)
 
 Personal-zone position round-trips through `set_position` use the optional relative coordinates; absolute `start`/`end` are the current view. Vehicle-bound zone views are read-only and describe the loaded map only.
 
@@ -6964,7 +8246,7 @@ Personal-zone position round-trips through `set_position` use the optional relat
 ### CcbZoneTypeListOptions
 
 <!-- ccb-lua-class:CcbZoneTypeListOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14946</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14946)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15691)
 
 **Fields (3):**
 
@@ -6977,7 +8259,7 @@ Personal-zone position round-trips through `set_position` use the optional relat
 ### CcbZoneTypePage
 
 <!-- ccb-lua-class:CcbZoneTypePage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14951</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14951)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15696</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15696)
 
 **Fields (6):**
 
@@ -6993,7 +8275,7 @@ Personal-zone position round-trips through `set_position` use the optional relat
 ### CcbZoneTypeSnapshot
 
 <!-- ccb-lua-class:CcbZoneTypeSnapshot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:14942</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L14942)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15687</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15687)
 
 **Fields (2):**
 
@@ -7005,7 +8287,7 @@ Personal-zone position round-trips through `set_position` use the optional relat
 ### CcbZonesApi
 
 <!-- ccb-lua-class:CcbZonesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15028</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15028)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15773</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15773)
 
 **Methods and Functions (12):**
 
@@ -7027,7 +8309,7 @@ Personal-zone position round-trips through `set_position` use the optional relat
 ### HordeEntityToken
 
 <!-- ccb-lua-class:HordeEntityToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15099</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15099)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15844</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15844)
 
 **Fields (8):**
 
@@ -7047,7 +8329,7 @@ Personal-zone position round-trips through `set_position` use the optional relat
 ### LegacyHordeToken
 
 <!-- ccb-lua-class:LegacyHordeToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15110</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15110)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15855</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L15855)
 
 **Fields (8):**
 
@@ -7067,7 +8349,7 @@ Personal-zone position round-trips through `set_position` use the optional relat
 ### MissionToken
 
 <!-- ccb-lua-class:MissionToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15792</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L15792)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:16766</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L16766)
 
 **Fields (5):**
 
@@ -7082,7 +8364,7 @@ Personal-zone position round-trips through `set_position` use the optional relat
 ### TradeQuoteToken
 
 <!-- ccb-lua-class:TradeQuoteToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17248</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/eee29a1f067d7477f055af0f203c69f0f09504c2/data/lua/types/ccb_platform_v1.d.lua#L17248)
+**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:18379</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua#L18379)
 
 **Fields (16):**
 

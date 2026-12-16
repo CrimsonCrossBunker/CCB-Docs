@@ -1191,6 +1191,144 @@
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/"
     },
     {
+      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+      "title": "Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula Handlers",
+      "language": "en",
+      "status": "active",
+      "doc_type": "how-to",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 60,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/ccb_hooks.lua",
+        "data/lua/std/task_migrations.lua",
+        "data/mods/aftershock_exoplanet/logic/cybernetics_hacking.lua",
+        "data/mods/aftershock_exoplanet/jmath.lua",
+        "data/mods/Isolation-Protocol/Player/sorcery.data.lua",
+        "data/mods/immortal_path/magic/realms.data.lua",
+        "data/mods/TEST_DATA/widgets.data.lua"
+      ],
+      "source_symbols": [
+        "task_migrations",
+        "hooks.define"
+      ],
+      "source_queries": [
+        "migrate_task_handler",
+        "ccb_hooks"
+      ],
+      "source_fingerprint": "eb29b9cabc2062eba6486621539ae26627d75bab8931ba584b5451c191133483",
+      "authority": "api-contract",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "d5e58d6ecabd12b4b30ea91ec1440ffd6ee5bf8da4b90726be8fa6796c607abf",
+      "prerequisites": [
+        "api.lua.v1.reference.native-hooks",
+        "api.lua.v1.reference.declarative-dialogue",
+        "api.lua.platform-v1.cookbook.hooks-state-and-coop"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "CCB contributors; see source paths and Git history.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/cookbook/native-hooks-migration.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/"
+    },
+    {
+      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+      "title": "Cookbook：第三方 Mod 迁移至原生 Hook、类型化规则与公式处理器",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "how-to",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 60,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/ccb_hooks.lua",
+        "data/lua/std/task_migrations.lua",
+        "data/mods/aftershock_exoplanet/logic/cybernetics_hacking.lua",
+        "data/mods/aftershock_exoplanet/jmath.lua",
+        "data/mods/Isolation-Protocol/Player/sorcery.data.lua",
+        "data/mods/immortal_path/magic/realms.data.lua",
+        "data/mods/TEST_DATA/widgets.data.lua"
+      ],
+      "source_symbols": [
+        "task_migrations",
+        "hooks.define"
+      ],
+      "source_queries": [
+        "migrate_task_handler",
+        "ccb_hooks"
+      ],
+      "source_fingerprint": "eb29b9cabc2062eba6486621539ae26627d75bab8931ba584b5451c191133483",
+      "authority": "api-contract",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "d5e58d6ecabd12b4b30ea91ec1440ffd6ee5bf8da4b90726be8fa6796c607abf",
+      "prerequisites": [
+        "api.lua.v1.reference.native-hooks",
+        "api.lua.v1.reference.declarative-dialogue",
+        "api.lua.platform-v1.cookbook.hooks-state-and-coop"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "CCB contributors; see source paths and Git history.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/cookbook/native-hooks-migration.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/"
+    },
+    {
       "id": "api.lua.platform-v1.lifecycle-and-architecture",
       "title": "Lua Platform v1: Two-Stage Lifecycle & Runtime Architecture",
       "language": "en",
@@ -1491,17 +1629,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "2098fbff75bf87a5bb04a2365e41807f8852525d19a3eee636c4c3d21a027a2b",
+      "translation_source_fingerprint": "6055a85ae6a0cbb6d6a057908d66762857640b7d87e73dfc43d4ac05de4ce85c",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1550,17 +1688,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "2098fbff75bf87a5bb04a2365e41807f8852525d19a3eee636c4c3d21a027a2b",
+      "translation_source_fingerprint": "6055a85ae6a0cbb6d6a057908d66762857640b7d87e73dfc43d4ac05de4ce85c",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1609,17 +1747,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "eb753a7588ab98037abd2fd11fd88cf8902ecc0ff8a0d2d384e55ed5826bbaa4",
+      "translation_source_fingerprint": "1bd3fa07e304fc329914994eb53d15e28930464b83017d49f7ce982ea14638a6",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1668,17 +1806,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "eb753a7588ab98037abd2fd11fd88cf8902ecc0ff8a0d2d384e55ed5826bbaa4",
+      "translation_source_fingerprint": "1bd3fa07e304fc329914994eb53d15e28930464b83017d49f7ce982ea14638a6",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1697,6 +1835,142 @@
       "stale_reason": null,
       "path": "api/lua/v1/reference/content.md",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/"
+    },
+    {
+      "id": "api.lua.v1.reference.declarative-dialogue",
+      "title": "Declarative Dialogue, Missions, & Widget Predicates Reference",
+      "language": "en",
+      "status": "active",
+      "doc_type": "reference",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 60,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "src/scripting/lua_platform/loader/static_dialogue_rules.cpp",
+        "src/scripting/lua_platform/loader/static_dialogue_topic.cpp",
+        "src/scripting/lua_platform/loader/static_regions_misc.cpp",
+        "src/scripting/lua_platform/rt_dialogue/ordered_dialogue.cpp",
+        "src/domains/dialogue/dialogue_predicates.cpp",
+        "src/domains/systems/widget_registry_data.cpp",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "define_dialogue_topic",
+        "widget_conditions"
+      ],
+      "source_queries": [
+        "dialogue_predicates",
+        "dialogue_actions"
+      ],
+      "source_fingerprint": "d1b3d76e062af69e03cc115dfe1034d1b2709390aa124fcf47d84c96bea0d33a",
+      "authority": "api-contract",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "6f909b67b424cec977fde4df00b00812498b17e9ea2e8dd3dfed2555c0ba5605",
+      "prerequisites": [
+        "api.lua.platform-v1.lifecycle-and-architecture",
+        "api.lua.v1.reference.native-hooks"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "CCB contributors; see source paths and Git history.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/declarative-dialogue.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/"
+    },
+    {
+      "id": "api.lua.v1.reference.declarative-dialogue",
+      "title": "声明式对话、任务与 Widget 谓词动作参考",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "reference",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 60,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "src/scripting/lua_platform/loader/static_dialogue_rules.cpp",
+        "src/scripting/lua_platform/loader/static_dialogue_topic.cpp",
+        "src/scripting/lua_platform/loader/static_regions_misc.cpp",
+        "src/scripting/lua_platform/rt_dialogue/ordered_dialogue.cpp",
+        "src/domains/dialogue/dialogue_predicates.cpp",
+        "src/domains/systems/widget_registry_data.cpp",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "define_dialogue_topic",
+        "widget_conditions"
+      ],
+      "source_queries": [
+        "dialogue_predicates",
+        "dialogue_actions"
+      ],
+      "source_fingerprint": "d1b3d76e062af69e03cc115dfe1034d1b2709390aa124fcf47d84c96bea0d33a",
+      "authority": "api-contract",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "6f909b67b424cec977fde4df00b00812498b17e9ea2e8dd3dfed2555c0ba5605",
+      "prerequisites": [
+        "api.lua.platform-v1.lifecycle-and-architecture",
+        "api.lua.v1.reference.native-hooks"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "CCB contributors; see source paths and Git history.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/declarative-dialogue.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/"
     },
     {
       "id": "api.lua.v1.reference.dialogue",
@@ -1727,17 +2001,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d3bb50d05de847de3840c37a6d204d6df21908e17acde30d51e0111ba00aa1ed",
+      "translation_source_fingerprint": "692490a7aa5c1c28a3642ddcd28326edf7e646430418c9a88ddd2b7cfa925cc4",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1786,17 +2060,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d3bb50d05de847de3840c37a6d204d6df21908e17acde30d51e0111ba00aa1ed",
+      "translation_source_fingerprint": "692490a7aa5c1c28a3642ddcd28326edf7e646430418c9a88ddd2b7cfa925cc4",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1845,17 +2119,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f4aa62814e0a1fb3d62fb733e927306bfbe76e80357f157fa03538df83d5fb00",
+      "translation_source_fingerprint": "a8b17d77fb3dacddc84c03c6c3e4976d078cc1283aa17540dbe8b111645f8800",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1904,17 +2178,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f4aa62814e0a1fb3d62fb733e927306bfbe76e80357f157fa03538df83d5fb00",
+      "translation_source_fingerprint": "a8b17d77fb3dacddc84c03c6c3e4976d078cc1283aa17540dbe8b111645f8800",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -1933,6 +2207,144 @@
       "stale_reason": null,
       "path": "api/lua/v1/reference/entrypoint-and-core.md",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/"
+    },
+    {
+      "id": "api.lua.v1.reference.native-hooks",
+      "title": "Native Hook Engine, Standard Modules & Domain Handlers Reference",
+      "language": "en",
+      "status": "active",
+      "doc_type": "reference",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 60,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/ccb_hooks.lua",
+        "data/lua/types/ccb_hooks.d.lua",
+        "data/lua/std/table.lua",
+        "data/lua/std/math.lua",
+        "data/lua/std/variables.lua",
+        "data/lua/std/task_migrations.lua",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "ccb_hooks",
+        "hooks.define",
+        "hooks.override"
+      ],
+      "source_queries": [
+        "MAX_HOOK_DEPTH",
+        "hooks_frozen"
+      ],
+      "source_fingerprint": "c93ead0263256f43efdb266f3526900d19689fcf99b20e08cd706f8e32e7bf96",
+      "authority": "api-contract",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "90c9a58b46603c8ca9550546833794cb47d8abd482495c9cee652de84d7cd9df",
+      "prerequisites": [
+        "api.lua.platform-v1.lifecycle-and-architecture",
+        "api.lua.v1.reference.runtime-and-events"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "CCB contributors; see source paths and Git history.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/native-hooks.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/"
+    },
+    {
+      "id": "api.lua.v1.reference.native-hooks",
+      "title": "原生 Hook 引擎、标准库模块与领域处理器参考",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "reference",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 60,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/ccb_hooks.lua",
+        "data/lua/types/ccb_hooks.d.lua",
+        "data/lua/std/table.lua",
+        "data/lua/std/math.lua",
+        "data/lua/std/variables.lua",
+        "data/lua/std/task_migrations.lua",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "ccb_hooks",
+        "hooks.define",
+        "hooks.override"
+      ],
+      "source_queries": [
+        "MAX_HOOK_DEPTH",
+        "hooks_frozen"
+      ],
+      "source_fingerprint": "c93ead0263256f43efdb266f3526900d19689fcf99b20e08cd706f8e32e7bf96",
+      "authority": "api-contract",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "90c9a58b46603c8ca9550546833794cb47d8abd482495c9cee652de84d7cd9df",
+      "prerequisites": [
+        "api.lua.platform-v1.lifecycle-and-architecture",
+        "api.lua.v1.reference.runtime-and-events"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "CCB contributors; see source paths and Git history.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/native-hooks.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/"
     },
     {
       "id": "api.lua.v1.reference.runtime-and-events",
@@ -1963,17 +2375,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f3ecc78cee1381e9f95b3fb3259f53092663097c757518f20d9c559aaaa7fb5f",
+      "translation_source_fingerprint": "bd77f41d8371a602b37718e331cf9c7259dc541a2d77eaf1978d67befba68c1e",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2022,17 +2434,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f3ecc78cee1381e9f95b3fb3259f53092663097c757518f20d9c559aaaa7fb5f",
+      "translation_source_fingerprint": "bd77f41d8371a602b37718e331cf9c7259dc541a2d77eaf1978d67befba68c1e",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2081,17 +2493,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "0808bdd4ca2f2244e42cdc7376435a70164f259a426e8f2111f0bbb144aae065",
+      "translation_source_fingerprint": "0a705dab98e937039f3877808e37e9fcb3f734c9d30db4682bf415d631959a4e",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2140,17 +2552,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "0808bdd4ca2f2244e42cdc7376435a70164f259a426e8f2111f0bbb144aae065",
+      "translation_source_fingerprint": "0a705dab98e937039f3877808e37e9fcb3f734c9d30db4682bf415d631959a4e",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2169,6 +2581,150 @@
       "stale_reason": null,
       "path": "api/lua/v1/reference/services.md",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-contracts",
+      "title": "Domain Services Calibration, Return Envelopes & Stage E Contract Reference",
+      "language": "en",
+      "status": "active",
+      "doc_type": "reference",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 60,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/lua/reference/ccb_platform_api_v1_coverage.schema.json",
+        "tools/lua_api/platform_api_reflection.py",
+        "tools/lua_api/check_luals_declarations.py",
+        "tests/lua_platform_luals_reflection_test.cpp",
+        "src/scripting/lua_platform/npcs/npcs_dialogue_ui.cpp",
+        "src/scripting/lua_platform/creatures/creatures_combat.cpp",
+        "src/scripting/lua_platform/creatures/creatures_queries.cpp",
+        "src/scripting/lua_platform/lua_platform_variables.cpp",
+        "src/scripting/lua_platform/lua_platform_dialogue.cpp"
+      ],
+      "source_symbols": [
+        "monster_configured",
+        "open_dialogue",
+        "knockback"
+      ],
+      "source_queries": [
+        "CcbCreatureSnapshot",
+        "CcbCreatureNearbyOptions"
+      ],
+      "source_fingerprint": "2988821ba996cc39d6d7e1135868650bddad4cd2e123a59858a03dee562b4ac7",
+      "authority": "api-contract",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "be6b5d4603f87952bac69709b2bb6896365eee856207a12ddd026496ebf1876a",
+      "prerequisites": [
+        "api.lua.platform-v1.overview",
+        "api.lua.v1.reference.services"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "CCB contributors; see source paths and Git history.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-contracts.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-contracts",
+      "title": "领域服务校准、返回值信封与 Stage E 契约参考",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "reference",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 60,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/types/ccb_platform_v1.d.lua",
+        "data/lua/reference/ccb_platform_api_v1_coverage.schema.json",
+        "tools/lua_api/platform_api_reflection.py",
+        "tools/lua_api/check_luals_declarations.py",
+        "tests/lua_platform_luals_reflection_test.cpp",
+        "src/scripting/lua_platform/npcs/npcs_dialogue_ui.cpp",
+        "src/scripting/lua_platform/creatures/creatures_combat.cpp",
+        "src/scripting/lua_platform/creatures/creatures_queries.cpp",
+        "src/scripting/lua_platform/lua_platform_variables.cpp",
+        "src/scripting/lua_platform/lua_platform_dialogue.cpp"
+      ],
+      "source_symbols": [
+        "monster_configured",
+        "open_dialogue",
+        "knockback"
+      ],
+      "source_queries": [
+        "CcbCreatureSnapshot",
+        "CcbCreatureNearbyOptions"
+      ],
+      "source_fingerprint": "2988821ba996cc39d6d7e1135868650bddad4cd2e123a59858a03dee562b4ac7",
+      "authority": "api-contract",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
+      "generated": false,
+      "generated_by": null,
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "be6b5d4603f87952bac69709b2bb6896365eee856207a12ddd026496ebf1876a",
+      "prerequisites": [
+        "api.lua.platform-v1.overview",
+        "api.lua.v1.reference.services"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "CCB contributors; see source paths and Git history.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-contracts.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/"
     },
     {
       "id": "api.lua.v1.reference.state-tasks-presentation",
@@ -2199,17 +2755,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "7b3afc338236ad94cecaf386f23899feba8a31208634a0d99cf132e063ddf6b9",
+      "translation_source_fingerprint": "33044c8333c5a739dd6755d495a833027b33c0b50779bea1c0b6d3e3f1002cdb",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -2258,17 +2814,17 @@
         "ModDefinition"
       ],
       "source_queries": [],
-      "source_fingerprint": "5431f92a62349bb844d15445bdb10d5ab18e80b570df834453be7fabe0f6889e",
+      "source_fingerprint": "3b55de85ffc75ffcae4bfe4267d48d5b140db29ca98b565909873b36e41d4b41",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_lua_platform_v1_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "7b3afc338236ad94cecaf386f23899feba8a31208634a0d99cf132e063ddf6b9",
+      "translation_source_fingerprint": "33044c8333c5a739dd6755d495a833027b33c0b50779bea1c0b6d3e3f1002cdb",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -14716,17 +15272,17 @@
         "DynamicDataLoader::initialize"
       ],
       "source_queries": [],
-      "source_fingerprint": "c4d2e0bb318a320b8549f15d21c07469af14a42ef5d54a74f4068395a8a8f894",
+      "source_fingerprint": "ba8a09690d0bbcfd10c00a2ea797dec25c8266c98fa92bf2cf91589b75c11aed",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_json_eoc_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "bfdbdc8de4390fa9863717a13399d3cce407bb9290af425762526182ba788691",
+      "translation_source_fingerprint": "bb1adbaad66e360dddfdaffabfe320b783f32ed5f08718a47aec4579e6a5551e",
       "prerequisites": [
         "json.overview"
       ],
@@ -14776,17 +15332,17 @@
         "DynamicDataLoader::initialize"
       ],
       "source_queries": [],
-      "source_fingerprint": "c4d2e0bb318a320b8549f15d21c07469af14a42ef5d54a74f4068395a8a8f894",
+      "source_fingerprint": "ba8a09690d0bbcfd10c00a2ea797dec25c8266c98fa92bf2cf91589b75c11aed",
       "authority": "api-contract",
-      "verified_commit": "eee29a1f067d7477f055af0f203c69f0f09504c2",
-      "verified_at": "2026-12-14",
+      "verified_commit": "6fcb4dc9389451a22f23a1322134ce9b4a416300",
+      "verified_at": "2026-12-16",
       "generated": true,
       "generated_by": "scripts/generate_json_eoc_reference.py",
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "bfdbdc8de4390fa9863717a13399d3cce407bb9290af425762526182ba788691",
+      "translation_source_fingerprint": "bb1adbaad66e360dddfdaffabfe320b783f32ed5f08718a47aec4579e6a5551e",
       "prerequisites": [
         "json.overview"
       ],
@@ -16714,6 +17270,10 @@
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/monsters-and-mapgen/"
     },
+    "api.lua.platform-v1.cookbook.native-hooks-migration": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/"
+    },
     "api.lua.platform-v1.lifecycle-and-architecture": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/"
@@ -16730,6 +17290,10 @@
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/"
     },
+    "api.lua.v1.reference.declarative-dialogue": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/"
+    },
     "api.lua.v1.reference.dialogue": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/"
@@ -16738,6 +17302,10 @@
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/"
     },
+    "api.lua.v1.reference.native-hooks": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/"
+    },
     "api.lua.v1.reference.runtime-and-events": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/"
@@ -16745,6 +17313,10 @@
     "api.lua.v1.reference.services": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/"
+    },
+    "api.lua.v1.reference.services-contracts": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
     },
     "api.lua.v1.reference.state-tasks-presentation": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
@@ -17203,13 +17775,17 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/hooks-state-and-coop/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/items-and-recipes/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
@@ -17253,13 +17829,17 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/hooks-state-and-coop/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/items-and-recipes/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/monsters-and-mapgen/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/class-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/",
@@ -17377,13 +17957,17 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/hooks-state-and-coop/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/items-and-recipes/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
@@ -17427,13 +18011,17 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/hooks-state-and-coop/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/items-and-recipes/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/monsters-and-mapgen/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/class-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/",
@@ -17551,13 +18139,17 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/hooks-state-and-coop/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/items-and-recipes/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
@@ -17601,13 +18193,17 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/hooks-state-and-coop/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/items-and-recipes/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/monsters-and-mapgen/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/class-index/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/",
@@ -17969,6 +18565,13 @@
         "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
       },
       {
+        "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+        "title": "Cookbook：第三方 Mod 迁移至原生 Hook、类型化规则与公式处理器",
+        "section": "CCB Lua Platform v1",
+        "order": 18,
+        "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+      },
+      {
         "id": "api.lua.v1.reference.entrypoint-and-core",
         "title": "Lua Platform v1：入口与核心类型",
         "section": "Lua Platform v1 API 参考",
@@ -18016,6 +18619,27 @@
         "section": "Lua Platform v1 API 参考",
         "order": 26,
         "path": "api/lua/v1/reference/class-index.md"
+      },
+      {
+        "id": "api.lua.v1.reference.native-hooks",
+        "title": "原生 Hook 引擎、标准库模块与领域处理器参考",
+        "section": "Lua Platform v1 API 参考",
+        "order": 27,
+        "path": "api/lua/v1/reference/native-hooks.md"
+      },
+      {
+        "id": "api.lua.v1.reference.declarative-dialogue",
+        "title": "声明式对话、任务与 Widget 谓词动作参考",
+        "section": "Lua Platform v1 API 参考",
+        "order": 28,
+        "path": "api/lua/v1/reference/declarative-dialogue.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-contracts",
+        "title": "领域服务校准、返回值信封与 Stage E 契约参考",
+        "section": "Lua Platform v1 API 参考",
+        "order": 29,
+        "path": "api/lua/v1/reference/services-contracts.md"
       },
       {
         "id": "architecture.overview",
@@ -18573,6 +19197,13 @@
         "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
       },
       {
+        "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+        "title": "Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula Handlers",
+        "section": "CCB Lua Platform v1",
+        "order": 18,
+        "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+      },
+      {
         "id": "api.lua.v1.reference.entrypoint-and-core",
         "title": "Lua Platform v1: Entrypoint and Core Types",
         "section": "Lua Platform v1 API Reference",
@@ -18620,6 +19251,27 @@
         "section": "Lua Platform v1 API Reference",
         "order": 26,
         "path": "api/lua/v1/reference/class-index.md"
+      },
+      {
+        "id": "api.lua.v1.reference.native-hooks",
+        "title": "Native Hook Engine, Standard Modules & Domain Handlers Reference",
+        "section": "Lua Platform v1 API Reference",
+        "order": 27,
+        "path": "api/lua/v1/reference/native-hooks.md"
+      },
+      {
+        "id": "api.lua.v1.reference.declarative-dialogue",
+        "title": "Declarative Dialogue, Missions, & Widget Predicates Reference",
+        "section": "Lua Platform v1 API Reference",
+        "order": 28,
+        "path": "api/lua/v1/reference/declarative-dialogue.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-contracts",
+        "title": "Domain Services Calibration, Return Envelopes & Stage E Contract Reference",
+        "section": "Lua Platform v1 API Reference",
+        "order": 29,
+        "path": "api/lua/v1/reference/services-contracts.md"
       },
       {
         "id": "architecture.overview",
@@ -19226,6 +19878,28 @@
       }
     },
     {
+      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/",
+      "last_verified": "2026-12-16",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/"
+      }
+    },
+    {
+      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
+      "last_verified": "2026-12-16",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/"
+      }
+    },
+    {
       "id": "api.lua.platform-v1.lifecycle-and-architecture",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/",
@@ -19273,7 +19947,7 @@
       "id": "api.lua.v1.reference.class-index",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/class-index/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
@@ -19284,7 +19958,7 @@
       "id": "api.lua.v1.reference.class-index",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
@@ -19295,7 +19969,7 @@
       "id": "api.lua.v1.reference.content",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/content/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
@@ -19306,7 +19980,7 @@
       "id": "api.lua.v1.reference.content",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/content/",
@@ -19314,10 +19988,32 @@
       }
     },
     {
+      "id": "api.lua.v1.reference.declarative-dialogue",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/",
+      "last_verified": "2026-12-16",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.declarative-dialogue",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
+      "last_verified": "2026-12-16",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/"
+      }
+    },
+    {
       "id": "api.lua.v1.reference.dialogue",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/dialogue/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
@@ -19328,7 +20024,7 @@
       "id": "api.lua.v1.reference.dialogue",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/dialogue/",
@@ -19339,7 +20035,7 @@
       "id": "api.lua.v1.reference.entrypoint-and-core",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
@@ -19350,7 +20046,7 @@
       "id": "api.lua.v1.reference.entrypoint-and-core",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
@@ -19358,10 +20054,32 @@
       }
     },
     {
+      "id": "api.lua.v1.reference.native-hooks",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/",
+      "last_verified": "2026-12-16",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.native-hooks",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
+      "last_verified": "2026-12-16",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/"
+      }
+    },
+    {
       "id": "api.lua.v1.reference.runtime-and-events",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
@@ -19372,7 +20090,7 @@
       "id": "api.lua.v1.reference.runtime-and-events",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
@@ -19383,7 +20101,7 @@
       "id": "api.lua.v1.reference.services",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
@@ -19394,7 +20112,7 @@
       "id": "api.lua.v1.reference.services",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
@@ -19402,10 +20120,32 @@
       }
     },
     {
+      "id": "api.lua.v1.reference.services-contracts",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
+      "last_verified": "2026-12-16",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-contracts",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
+      "last_verified": "2026-12-16",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
+      }
+    },
+    {
       "id": "api.lua.v1.reference.state-tasks-presentation",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
@@ -19416,7 +20156,7 @@
       "id": "api.lua.v1.reference.state-tasks-presentation",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
@@ -20659,7 +21399,7 @@
       "id": "reference.json-object-types",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/json-object-types/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
@@ -20670,7 +21410,7 @@
       "id": "reference.json-object-types",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
-      "last_verified": "2026-12-14",
+      "last_verified": "2026-12-16",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
