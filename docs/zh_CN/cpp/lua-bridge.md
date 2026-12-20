@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: fc85b6a81bf50b85555b72fd19f00bd95e670f2ea8eff120f5fe434ddc94fe27
+translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -138,6 +138,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 - **零裸指针暴露（`src/scripting/lua_platform/lua_platform_handle.{h,cpp}`）**：
   所有动态对象（`Creature`、`Character`、`npc`、`monster`、`item`、`vehicle`、`basecamp`）必须包装为 `game_handle`，同时校验 `runtime_generation`、`world_generation` 与实体专属身份代数（如 `item_identity_generation_`、`npc_lifetime`、`vehicle_identity_generation_`、`camp_handle_identity_state`）。对象销毁、重载或物品原地转换后立即调用 `retire_*_handle_identity` 使旧句柄安全失效。
 - **标准返回信封**：使用 `make_game_value_result` / `make_game_error_result` 包装 `CcbResult`；Lua/C++ 结构化值复制经由 `lua_platform_values.{h,cpp}` 执行循环引用与大小边界检查。
+- **失效物品对话主体回退**：在 `platform_talker_to_lua()`（`src/scripting/lua_platform/rt_hooks/event_bridge.cpp`）中，当 `talker.get_const_item()` 返回非空 `item_location *` 但 `location->get_item() == nullptr`（例如物品在回调触发前已移位或失效）时，桥接层直接返回 Lua `nil`，避免解引用空指针或退化为伪造的 detached `topic` 快照。
 
 ---
 
