@@ -67232,7 +67232,7 @@ Desktop CMake, `ccb_headless`, and Android (`android/app/jni/CMakeLists.txt`) sh
 
 - **Scaffolding & editor SDK**: `tools/create_lua_mod.py` and `tools/lua_api/mod_sdk.py` (`init` / `check` / `compare`).
 - **Read-only save inspection**: `tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]`.
-- **Translation extraction**: `tools/lua_api/extract_translations.py`.
+- **Translation extraction**: `tools/lua_api/extract_translations.py` (extracts both `ccb.content.*` / `ccb.services.*` and common short aliases `content.text`, `content.plural_text`, `services.translate`, and `services.translate_plural`; `lang/update_pot.sh` recursively enumerates tracked `src/*.cpp` and `src/*.h` via `git ls-files`, excluding `src/third-party/` and `src/lua/`, and reconciles singular/plural collisions before merging).
 - **Contract verification gate (`tools/lua_api/`)**: Audits `ccb_platform_v1.d.lua`, native registration inventory, public contract, coverage, and CMake ABI parity:
 
 ```sh
@@ -67306,7 +67306,7 @@ desktop CMake、headless 与 Android（`android/app/jni/CMakeLists.txt`）统一
 
 - **脚手架与编辑器 SDK**：`tools/create_lua_mod.py` 与 `tools/lua_api/mod_sdk.py`（`init` / `check` / `compare`）。
 - **只读存档状态检查**：`tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]`。
-- **翻译模板提取**：`tools/lua_api/extract_translations.py`。
+- **翻译模板提取**：`tools/lua_api/extract_translations.py`（提取 `ccb.content.*` / `ccb.services.*` 及其常见短别名 `content.text`、`content.plural_text`、`services.translate`、`services.translate_plural`，并由 `lang/update_pot.sh` 通过 `git ls-files` 递归扫描 `src/` 下的 `.cpp`/`.h`（排除 `src/third-party/` 与 `src/lua/`），并在合并前协调单复数冲突）。
 - **契约测试入口（`tools/lua_api/`）**：校验 `ccb_platform_v1.d.lua`、原生扫描清单、公开契约、覆盖率与 CMake ABI：
 
 ```sh

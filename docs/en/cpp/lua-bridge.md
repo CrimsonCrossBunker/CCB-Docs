@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
+translation_source_fingerprint: ac86867ac6fa3a964a69a06af538b2bc54243691df23c15267f0696be76f7250
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -156,7 +156,7 @@ Desktop CMake, `ccb_headless`, and Android (`android/app/jni/CMakeLists.txt`) sh
 
 - **Scaffolding & editor SDK**: `tools/create_lua_mod.py` and `tools/lua_api/mod_sdk.py` (`init` / `check` / `compare`).
 - **Read-only save inspection**: `tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]`.
-- **Translation extraction**: `tools/lua_api/extract_translations.py`.
+- **Translation extraction**: `tools/lua_api/extract_translations.py` (extracts both `ccb.content.*` / `ccb.services.*` and common short aliases `content.text`, `content.plural_text`, `services.translate`, and `services.translate_plural`; `lang/update_pot.sh` recursively enumerates tracked `src/*.cpp` and `src/*.h` via `git ls-files`, excluding `src/third-party/` and `src/lua/`, and reconciles singular/plural collisions before merging).
 - **Contract verification gate (`tools/lua_api/`)**: Audits `ccb_platform_v1.d.lua`, native registration inventory, public contract, coverage, and CMake ABI parity:
 
 ```sh
