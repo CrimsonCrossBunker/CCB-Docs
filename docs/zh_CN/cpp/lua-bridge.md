@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
+translation_source_fingerprint: 9c069f6a28c35f3178992434470580279a10fa9b605a473d90e780064b0a5140
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -130,6 +130,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
    `prepare_mods` / `commit_prepared_mods` 为每个已启用 Mod 分配独立 `lua_State`，注入包局部 `package.loaded["ccb"]` 表并开放完整标准库及受信任原生库搜索（不再设置旧 v5 capability 沙箱，也**不创建全局 `game` 表**）。加载异常触发事务回滚。
 3. **热重载与控制台边界**：
    `src/scripting/lua_platform/loader/mod_lifecycle.cpp` 支持在不重编译 C++ 的前提下替换脚本注册表（静态定义变更仍需重启），拒绝回调重入。
+   - **控制台与运行期体检**：`src/scripting/lua_platform/loader/mod_console.cpp` 的 `execute_console()` 捕获执行期间的原始 `print(...)` 输出（上限 64 KiB，作用域退出恢复；脚本报错时保持 `output` 为空并在 `error` 中附上 `print` 输出与 traceback）并以无元方法调用的方式安全展开非循环嵌套表（深度 ≤ 2、每表最多 20 字段）。`lua_platform_loader.h` 提供只读统计 `collect_runtime_stats()`（内存占用、Handler/Hook 数、挂起持久化任务数）与受执行栈守卫的 `run_lua_gc()`。
+   - **常开 Lua 错误记录与可见提示**：`src/scripting/lua_platform/lua_error_reporter.{h,cpp}` 通过 `call_protected_with_traceback` / `report_lua_error` 将加载期、Hook、对话、任务与 `rt_hooks/` 的回调及契约错误统一写入默认常开、线程安全的 `debug_menu::lua_error_log`（归属 `debug_capture`）并附带去重计数与完整 Lua traceback；`debug_capture::hook_trace_entry` 同步记录 `error` 字段并可选写入 JSONL。提示模式由 `LUA_ERROR_NOTIFY`（`popup` / `notice` / `silent`）控制，在无头、`test_mode`、捕获模式与工作线程上永不阻塞弹窗。
 
 ---
 

@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
+translation_source_fingerprint: 9c069f6a28c35f3178992434470580279a10fa9b605a473d90e780064b0a5140
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -130,6 +130,8 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
    `prepare_mods` / `commit_prepared_mods` creates one isolated `lua_State` per active mod, installs a package-local `package.loaded["ccb"]` table, and enables full Lua 5.4 stdlib and native module loading under the trusted-code policy (no capability sandbox and **no global `game` table**). Load failures trigger candidate rollback.
 3. **Reloading & console boundaries**:
    `src/scripting/lua_platform/loader/mod_lifecycle.cpp` supports replacing script handlers in-place while rejecting reentrant reloads and requiring a restart if static definitions change.
+   - **Console & runtime health**: `execute_console()` in `src/scripting/lua_platform/loader/mod_console.cpp` captures raw `print(...)` output (64 KiB cap, restored on scope exit; on script error `output` stays empty while `error` includes captured prints and traceback) and expands non-cyclic nested tables without invoking metamethods (depth <= 2, at most 20 raw fields per table). `lua_platform_loader.h` exposes read-only `collect_runtime_stats()` (memory, handlers, hooks, pending persistent tasks) and call-stack-guarded `run_lua_gc()`.
+   - **Always-on Lua error log & non-blocking alerts**: `src/scripting/lua_platform/lua_error_reporter.{h,cpp}` routes loader, hook, dialogue, task, and `rt_hooks/` callback/contract errors through `call_protected_with_traceback` / `report_lua_error` into the always-on, thread-safe `debug_menu::lua_error_log` (owned by `debug_capture`) with dedup counts and full Lua tracebacks; `debug_capture::hook_trace_entry` records `error` and emits it in JSONL when non-empty. `LUA_ERROR_NOTIFY` (`popup` / `notice` / `silent`) controls in-game surfacing and never blocks headless, `test_mode`, capture-mode, or worker-thread execution.
 
 ---
 
