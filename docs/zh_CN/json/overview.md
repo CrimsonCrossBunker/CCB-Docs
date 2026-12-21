@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a2fde520b7c2514d57cc9b1d0b51e650c480eff35006597ee2ae346736b0bb0c
+translation_source_fingerprint: 2bdbb619e5543ea1ab39b4cbd11a15eb2663b9eb7254a36816b88bbfd3b6f526
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -139,7 +139,9 @@ CCB 的 JSON 契约并不由单一通用 Schema 定义：运行时加载器（�
 - `reload_fills_chamber`（`bool`，默认 `false`）：为 `true` 时单次装填可同时装满内置弹仓与弹膛（例如凸缘弹 4+1 莫辛纳甘）；为 `false` 时先装满弹仓，再次按装填才补入 `+1` 膛内弹。
 - `clip_eject`（`"on_empty" | "on_last_shot"`，默认 `"on_empty"`）：控制带 `MAG_EJECT` / `MAG_DESTROY` 标志的空弹夹/漏夹何时抛出。`"on_empty"` 在枪机把最后一发子弹推入弹膛时立即从弹仓开口掉落（栓动漏夹）；`"on_last_shot"` 保持空漏夹留在枪内直至最后一发膛内弹击发，随空弹壳一并抛出（如 M1 加兰德）。
 - `bolt_hold_open`（`bool`，默认 `false`，随 PR #1495）：闭膛非手动栓动枪械打空最后一发后锁定空仓挂机（物品变量 `firearm_bolt_locked_open`）；插入有弹弹匣会自动放栓上膛，插入空弹匣则保持挂机；手动释放/拉动枪机动作 ID 为 `release_bolt`（默认 `Ctrl+R`）。
-- `bolt_cycle_time`（`int`，默认 `0`）、`bolt_cycle_noise`（`translation`，默认 `"chk-clack."`）、`bolt_cycle_noise_volume`（`int`，默认 `8`）、`bolt_cycle_sound`（`string`，默认 `"bolt_cycle"`）：配置手动拉栓/上膛耗时与音效。
+- `bolt_cycle_time`（`int`，默认 `0`）、`bolt_cycle_noise`（`translation`，默认 `"chk-clack."`）、`bolt_cycle_noise_volume`（`int`，默认 `8`）、`bolt_cycle_sound`（`string`，默认 `"bolt_cycle"`）与 `bolt_release_sound`（`string`，默认 `"bolt_release"`，随 PR #1495）：配置手动拉栓/上膛与空仓挂机释放耗时和音效（两者均作为 `"fire_gun"` 下的音效包变体播放）。
+- `open_bolt_auto`（`bool`，默认 `false`，随 PR #1495）：双模式枪机（半自动闭膛待击支持 `+1` 弹膛，点射/全自动切换为开膛待击，如 FG 42-2）。
+- `clip_eject_noise`（`translation`，默认空）、`clip_eject_noise_volume`（`int`，默认 `0`）与 `clip_eject_sound`（`string`，默认空，随 PR #1495）：配置 `MAG_EJECT` 漏夹弹出时的声音文本、音量与 `"fire_gun"` 音效包变体（如 M1 加兰德 `"ping!"` / `12` / `"clip_eject_ping"`）。
 
 ## 相关页面
 

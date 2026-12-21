@@ -9201,7 +9201,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a573d372bde78e73c4ed09ad0a232c5f03c4e42ae363c1050744ed8637f6335a",
+      "translation_source_fingerprint": "71c39968440d3eda6fa18eb342cb52e08a2493c2d17bcc2945a619e78c903926",
       "prerequisites": [
         "cpp.mod-loading"
       ],
@@ -9282,7 +9282,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a573d372bde78e73c4ed09ad0a232c5f03c4e42ae363c1050744ed8637f6335a",
+      "translation_source_fingerprint": "71c39968440d3eda6fa18eb342cb52e08a2493c2d17bcc2945a619e78c903926",
       "prerequisites": [
         "cpp.mod-loading"
       ],
@@ -12476,7 +12476,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a2fde520b7c2514d57cc9b1d0b51e650c480eff35006597ee2ae346736b0bb0c",
+      "translation_source_fingerprint": "2bdbb619e5543ea1ab39b4cbd11a15eb2663b9eb7254a36816b88bbfd3b6f526",
       "prerequisites": [
         "architecture.project-map"
       ],
@@ -12547,7 +12547,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a2fde520b7c2514d57cc9b1d0b51e650c480eff35006597ee2ae346736b0bb0c",
+      "translation_source_fingerprint": "2bdbb619e5543ea1ab39b4cbd11a15eb2663b9eb7254a36816b88bbfd3b6f526",
       "prerequisites": [
         "architecture.project-map"
       ],
