@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2bdbb619e5543ea1ab39b4cbd11a15eb2663b9eb7254a36816b88bbfd3b6f526
+translation_source_fingerprint: d8c9737a65ae9ac290b75a69ad81f32a05af00c3dc3348961c509af395753b57
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -139,7 +139,7 @@ In `src/domains/items/item_factory_slots_misc.cpp` (`islot_gun`, mirrored in `cc
 - `reload_fills_chamber` (`bool`, default `false`): when `true`, a single reload fills both an integral magazine and chamber (e.g., rimmed 4+1 Mosin-Nagant). When `false`, reloading fills the magazine first and a subsequent reload tops off the chamber (+1).
 - `clip_eject` (`"on_empty" | "on_last_shot"`, default `"on_empty"`): controls when an empty `MAG_EJECT` / `MAG_DESTROY` magazine or en-bloc clip ejects. `"on_empty"` ejects as soon as the final round is stripped into the chamber (bolt-action en-bloc clips); `"on_last_shot"` holds the empty clip seated until the final chambered round is fired, ejecting it together with the spent casing (e.g., M1 Garand).
 - `bolt_hold_open` (`bool`, default `false`, PR #1495): on closed-bolt non-manual-bolt firearms, firing the final round locks the bolt/slide open (`firearm_bolt_locked_open`). Inserting a loaded magazine automatically drops the bolt to chamber the first round; inserting an empty magazine keeps it locked open. Manual bolt release / cycle uses action `release_bolt` (default `Ctrl+R`).
-- `bolt_cycle_time` (`int`, default `0`), `bolt_cycle_noise` (`translation`, default `"chk-clack."`), `bolt_cycle_noise_volume` (`int`, default `8`), `bolt_cycle_sound` (`string`, default `"bolt_cycle"`), and `bolt_release_sound` (`string`, default `"bolt_release"`, pending PR #1495): configure manual bolt-action cycling/chambering and bolt hold-open release timing and audio (both play as soundpack variants under `"fire_gun"`).
+- `bolt_cycle_time` (`int`, default `0`), `bolt_cycle_noise` (`translation`, default `"chk-clack."`), `bolt_cycle_noise_volume` (`int`, default `8`), `bolt_cycle_sound` (`string`, default `"bolt_cycle"`), and `bolt_release_sound` (`string`, default `"bolt_release"`, pending PR #1495): configure manual bolt-action cycling/chambering and bolt hold-open release timing and audio (played as exact `"fire_gun"` soundpack variants without falling back to a gunshot). When `bolt_cycle_sound` is left at its default `"bolt_cycle"`, dispatch selects `"bolt_cycle"` (`BOLT_ACTION`), `"pump_cycle"` (`PUMP_ACTION`), `"lever_cycle"` (`LEVER_ACTION`), or `"charge_handle"` (semi/full-auto closed-bolt firearms).
 - `open_bolt_auto` (`bool`, default `false`, pending PR #1495): dual-bolt mode firing from a closed bolt in semi-auto (`+1` chamber supported) and an open bolt in burst/full-auto (e.g. FG 42-2).
 - `clip_eject_noise` (`translation`, default empty), `clip_eject_noise_volume` (`int`, default `0`), and `clip_eject_sound` (`string`, default empty, pending PR #1495): configure noise text, hearing volume, and `"fire_gun"` soundpack variant played when a `MAG_EJECT` en-bloc clip ejects (e.g. `"ping!"` / `12` / `"clip_eject_ping"` on M1 Garand).
 
