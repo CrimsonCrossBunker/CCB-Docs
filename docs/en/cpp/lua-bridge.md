@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
+translation_source_fingerprint: cad4f70fb6c7cf7d816daa8718f58bfbdf38f6d20fcd938ed96da1816772368e
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -126,6 +126,7 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
 
 1. **Ordered static data stage (`ordered_data_session`)**:
    `src/scripting/lua_platform/lua_platform_loader.cpp` executes `load_core_content()` and mod `*.data.lua` files inside a shared ordered Lua 5.4 VM, registering immutable prototypes via `ccb.content.*` alongside bytecode (`flush_bytecode_cache`) and static FlexBuffer caches (`flush_static_fb_cache`).
+   - **Firearm chamber and bolt-action fields (`src/scripting/lua_platform/loader/static_items_fields.cpp`, `data/lua/types/ccb_platform_v1.d.lua`)**: `write_item_gun()` forwards `open_bolt`, `chamber_capacity` (`-1` auto, or explicit `0`/`1`), `reload_fills_chamber`, `bolt_cycle_time`, `bolt_cycle_noise`, `bolt_cycle_noise_volume`, and `bolt_cycle_sound` to the native `islot_gun` loader, emitting explicit `false` booleans so derived semi-auto variants can override inherited `open_bolt = true`.
 2. **Per-mod isolated runtime `lua_State`**:
    `prepare_mods` / `commit_prepared_mods` creates one isolated `lua_State` per active mod, installs a package-local `package.loaded["ccb"]` table, and enables full Lua 5.4 stdlib and native module loading under the trusted-code policy (no capability sandbox and **no global `game` table**). Load failures trigger candidate rollback.
 3. **Reloading & console boundaries**:

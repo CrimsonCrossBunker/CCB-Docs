@@ -67202,6 +67202,7 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
 
 1. **Ordered static data stage (`ordered_data_session`)**:
    `src/scripting/lua_platform/lua_platform_loader.cpp` executes `load_core_content()` and mod `*.data.lua` files inside a shared ordered Lua 5.4 VM, registering immutable prototypes via `ccb.content.*` alongside bytecode (`flush_bytecode_cache`) and static FlexBuffer caches (`flush_static_fb_cache`).
+   - **Firearm chamber and bolt-action fields (`src/scripting/lua_platform/loader/static_items_fields.cpp`, `data/lua/types/ccb_platform_v1.d.lua`)**: `write_item_gun()` forwards `open_bolt`, `chamber_capacity` (`-1` auto, or explicit `0`/`1`), `reload_fills_chamber`, `bolt_cycle_time`, `bolt_cycle_noise`, `bolt_cycle_noise_volume`, and `bolt_cycle_sound` to the native `islot_gun` loader, emitting explicit `false` booleans so derived semi-auto variants can override inherited `open_bolt = true`.
 2. **Per-mod isolated runtime `lua_State`**:
    `prepare_mods` / `commit_prepared_mods` creates one isolated `lua_State` per active mod, installs a package-local `package.loaded["ccb"]` table, and enables full Lua 5.4 stdlib and native module loading under the trusted-code policy (no capability sandbox and **no global `game` table**). Load failures trigger candidate rollback.
 3. **Reloading & console boundaries**:
@@ -67276,6 +67277,7 @@ Sources: src/CMakeLists.txt, src/lua/CMakeLists.txt, src/sol/config.hpp, src/sim
 
 1. **静态有序数据阶段（`ordered_data_session`）**：
    `src/scripting/lua_platform/lua_platform_loader.cpp` 通过 `load_core_content()` 与 `ordered_data_session` 在共享有序 Lua 5.4 VM 中执行 `*.data.lua`，调用 `ccb.content.*` 向原生注册表写入不可变定义；支持字节码缓存（`flush_bytecode_cache`）与静态 FlexBuffer 缓存（`flush_static_fb_cache`）。
+   - **枪械弹膛与拉栓字段导出（`src/scripting/lua_platform/loader/static_items_fields.cpp`、`data/lua/types/ccb_platform_v1.d.lua`）**：`write_item_gun()` 将 `CcbItemGunDef` 新增的 `open_bolt`、`chamber_capacity`（`-1` 自动，`0`/`1` 显式）、`reload_fills_chamber`、`bolt_cycle_time`、`bolt_cycle_noise`、`bolt_cycle_noise_volume` 与 `bolt_cycle_sound` 7 个字段透传至原生 `islot_gun` 解析器，并显式写入 `false` 布尔值以支持派生型号覆盖继承的开膛待击属性。
 2. **每 Mod 独立运行时 `lua_State`**：
    `prepare_mods` / `commit_prepared_mods` 为每个已启用 Mod 分配独立 `lua_State`，注入包局部 `package.loaded["ccb"]` 表并开放完整标准库及受信任原生库搜索（不再设置旧 v5 capability 沙箱，也**不创建全局 `game` 表**）。加载异常触发事务回滚。
 3. **热重载与控制台边界**：
@@ -69464,6 +69466,7 @@ While new items belong in `*.data.lua` via `ccb.content.Item`, if you are auditi
 
 - `thrown_recovery_chance` sets the percentage chance (`0`–`100`, default `100`) that a thrown item survives impact instead of being destroyed and spilling its contents. Ammunition `recovery_chance` and special shatter effects still resolve separately.
 - `throw_correction_data` configures corrections while an item is wielded: when selectors are set, a projectile must satisfy either `required_flag` or `allow_ammotype`, plus weight, volume, and length bounds (counted per single charge for charge-counted items). Field details remain documented in [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections).
+- `islot_gun` chamber and bolt-action fields (`src/domains/items/item_factory_slots_misc.cpp`): `open_bolt` (bool, default `false`), `chamber_capacity` (int in `[-1, 1]`, default `-1`: auto `1` for closed-bolt detachable-magazine guns except launchers and energy-draining weapons, `0` otherwise), `reload_fills_chamber` (bool, default `false`: integral magazines fill first before topping off `+1` on a second reload; `true` allows a single reload to fill both), `bolt_cycle_time` (non-negative int, default `0` uses action default), `bolt_cycle_noise` (translatable string, default `"chk-clack."`), `bolt_cycle_noise_volume` (non-negative int, default `8`), and `bolt_cycle_sound` (string, default `"bolt_cycle"`).
 
 ## Related pages
 
@@ -69523,6 +69526,7 @@ CCB 的 JSON 契约并不由单一通用 Schema 定义：运行时加载器（�
 
 - `thrown_recovery_chance` 表示投掷物在命中或落点后保留而非损毁的百分比概率（范围 `0`–`100`，默认 `100`）；判定失败会销毁物品并倾洒其内容物，弹药自身的 `recovery_chance` 与玻璃碎裂等效果单独结算。
 - `throw_correction_data` 描述手持特定投掷武器/容器（如投石辅助器具）时的投射物修正条件：配置选择器后，投射物需满足 `required_flag` 或 `allow_ammotype` 其一，并同时满足重量、体积与长度限制；按次数计数的物品按单次充能计算重量与体积。完整字段定义见仓库内的 [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections)。
+- `islot_gun` 弹膛与拉栓字段（`src/domains/items/item_factory_slots_misc.cpp`）：`open_bolt`（布尔，默认 `false`）、`chamber_capacity`（整数 `[-1, 1]`，默认 `-1`：闭锁可拆弹匣枪自动为 `1`，`launcher`/耗能发射器与内置弹仓默认 `0`）、`reload_fills_chamber`（布尔，默认 `false`：内置弹仓先填满后再二次装填 `+1` 膛室弹，设为 `true` 则单次装填一并补满膛室）、`bolt_cycle_time`（非负整数，默认 `0` 走动作默认耗时）、`bolt_cycle_noise`（可翻译文本，默认 `"chk-clack."`）、`bolt_cycle_noise_volume`（非负整数，默认 `8`）与 `bolt_cycle_sound`（字符串，默认 `"bolt_cycle"`）。
 
 ## 相关页面
 

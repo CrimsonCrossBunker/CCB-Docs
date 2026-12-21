@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 14abbf98a8cf750ba2d05a9996b39474e3287166ab3ee9f260046d4d8552a5ed
+translation_source_fingerprint: e2afdb03e171bb4f3ed5a83fbf4b315c4a22800ba608cbeb19ff1dba2d53b39f
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -129,6 +129,7 @@ While new items belong in `*.data.lua` via `ccb.content.Item`, if you are auditi
 
 - `thrown_recovery_chance` sets the percentage chance (`0`–`100`, default `100`) that a thrown item survives impact instead of being destroyed and spilling its contents. Ammunition `recovery_chance` and special shatter effects still resolve separately.
 - `throw_correction_data` configures corrections while an item is wielded: when selectors are set, a projectile must satisfy either `required_flag` or `allow_ammotype`, plus weight, volume, and length bounds (counted per single charge for charge-counted items). Field details remain documented in [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections).
+- `islot_gun` chamber and bolt-action fields (`src/domains/items/item_factory_slots_misc.cpp`): `open_bolt` (bool, default `false`), `chamber_capacity` (int in `[-1, 1]`, default `-1`: auto `1` for closed-bolt detachable-magazine guns except launchers and energy-draining weapons, `0` otherwise), `reload_fills_chamber` (bool, default `false`: integral magazines fill first before topping off `+1` on a second reload; `true` allows a single reload to fill both), `bolt_cycle_time` (non-negative int, default `0` uses action default), `bolt_cycle_noise` (translatable string, default `"chk-clack."`), `bolt_cycle_noise_volume` (non-negative int, default `8`), and `bolt_cycle_sound` (string, default `"bolt_cycle"`).
 
 ## Related pages
 

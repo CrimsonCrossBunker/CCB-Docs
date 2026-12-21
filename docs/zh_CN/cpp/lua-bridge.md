@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
+translation_source_fingerprint: cad4f70fb6c7cf7d816daa8718f58bfbdf38f6d20fcd938ed96da1816772368e
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -126,6 +126,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 1. **静态有序数据阶段（`ordered_data_session`）**：
    `src/scripting/lua_platform/lua_platform_loader.cpp` 通过 `load_core_content()` 与 `ordered_data_session` 在共享有序 Lua 5.4 VM 中执行 `*.data.lua`，调用 `ccb.content.*` 向原生注册表写入不可变定义；支持字节码缓存（`flush_bytecode_cache`）与静态 FlexBuffer 缓存（`flush_static_fb_cache`）。
+   - **枪械弹膛与拉栓字段导出（`src/scripting/lua_platform/loader/static_items_fields.cpp`、`data/lua/types/ccb_platform_v1.d.lua`）**：`write_item_gun()` 将 `CcbItemGunDef` 新增的 `open_bolt`、`chamber_capacity`（`-1` 自动，`0`/`1` 显式）、`reload_fills_chamber`、`bolt_cycle_time`、`bolt_cycle_noise`、`bolt_cycle_noise_volume` 与 `bolt_cycle_sound` 7 个字段透传至原生 `islot_gun` 解析器，并显式写入 `false` 布尔值以支持派生型号覆盖继承的开膛待击属性。
 2. **每 Mod 独立运行时 `lua_State`**：
    `prepare_mods` / `commit_prepared_mods` 为每个已启用 Mod 分配独立 `lua_State`，注入包局部 `package.loaded["ccb"]` 表并开放完整标准库及受信任原生库搜索（不再设置旧 v5 capability 沙箱，也**不创建全局 `game` 表**）。加载异常触发事务回滚。
 3. **热重载与控制台边界**：

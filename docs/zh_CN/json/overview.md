@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 14abbf98a8cf750ba2d05a9996b39474e3287166ab3ee9f260046d4d8552a5ed
+translation_source_fingerprint: e2afdb03e171bb4f3ed5a83fbf4b315c4a22800ba608cbeb19ff1dba2d53b39f
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -129,6 +129,7 @@ CCB 的 JSON 契约并不由单一通用 Schema 定义：运行时加载器（�
 
 - `thrown_recovery_chance` 表示投掷物在命中或落点后保留而非损毁的百分比概率（范围 `0`–`100`，默认 `100`）；判定失败会销毁物品并倾洒其内容物，弹药自身的 `recovery_chance` 与玻璃碎裂等效果单独结算。
 - `throw_correction_data` 描述手持特定投掷武器/容器（如投石辅助器具）时的投射物修正条件：配置选择器后，投射物需满足 `required_flag` 或 `allow_ammotype` 其一，并同时满足重量、体积与长度限制；按次数计数的物品按单次充能计算重量与体积。完整字段定义见仓库内的 [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections)。
+- `islot_gun` 弹膛与拉栓字段（`src/domains/items/item_factory_slots_misc.cpp`）：`open_bolt`（布尔，默认 `false`）、`chamber_capacity`（整数 `[-1, 1]`，默认 `-1`：闭锁可拆弹匣枪自动为 `1`，`launcher`/耗能发射器与内置弹仓默认 `0`）、`reload_fills_chamber`（布尔，默认 `false`：内置弹仓先填满后再二次装填 `+1` 膛室弹，设为 `true` 则单次装填一并补满膛室）、`bolt_cycle_time`（非负整数，默认 `0` 走动作默认耗时）、`bolt_cycle_noise`（可翻译文本，默认 `"chk-clack."`）、`bolt_cycle_noise_volume`（非负整数，默认 `8`）与 `bolt_cycle_sound`（字符串，默认 `"bolt_cycle"`）。
 
 ## 相关页面
 
