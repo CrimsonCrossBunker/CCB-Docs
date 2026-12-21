@@ -67215,6 +67215,7 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
   Every dynamic entity (`Creature`, `Character`, `npc`, `monster`, `item`, `vehicle`, `basecamp`) crosses the Lua boundary wrapped in `game_handle`, validated against `runtime_generation`, `world_generation`, and entity-specific identity generations (`item_identity_generation_`, `npc_lifetime`, `vehicle_identity_generation_`, `camp_handle_identity_state`). Destruction, unloading, or in-place item transforms call `retire_*_handle_identity` immediately so stale handles fail cleanly.
 - **Result envelopes & copies**: `make_game_value_result` and `make_game_error_result` construct `CcbResult` tables; `lua_platform_values.{h,cpp}` deep-copies structured values while enforcing cycle and size bounds.
 - **Invalid item talker fallback**: In `platform_talker_to_lua()` (`src/scripting/lua_platform/rt_hooks/event_bridge.cpp`), when `talker.get_const_item()` returns a non-null `item_location *` whose `get_item()` is `nullptr` (for example, an item relocated or invalidated before the callback runs), the bridge returns Lua `nil` instead of dereferencing null or falling through to a bogus detached `topic` snapshot.
+- **Firearm chamber, clip ejection, and bolt hold-open fields (`StaticItemGun`)**: `src/scripting/lua_platform/loader/static_items_fields.cpp` and `data/lua/types/ccb_platform_v1.d.lua` expose `open_bolt` (`boolean`), `chamber_capacity` (`integer`, `-1` auto / `0` disabled / `1` enabled), `reload_fills_chamber` (`boolean`), `clip_eject` (`"on_empty" | "on_last_shot"`), `bolt_hold_open` (`boolean`, default `false`, pending PR #1495), `bolt_cycle_time` (`integer`), `bolt_cycle_noise` (`string|LocalizedText`), `bolt_cycle_noise_volume` (`integer`), and `bolt_cycle_sound` (`string`).
 
 ---
 
@@ -67289,6 +67290,7 @@ Sources: src/CMakeLists.txt, src/lua/CMakeLists.txt, src/sol/config.hpp, src/sim
   所有动态对象（`Creature`、`Character`、`npc`、`monster`、`item`、`vehicle`、`basecamp`）必须包装为 `game_handle`，同时校验 `runtime_generation`、`world_generation` 与实体专属身份代数（如 `item_identity_generation_`、`npc_lifetime`、`vehicle_identity_generation_`、`camp_handle_identity_state`）。对象销毁、重载或物品原地转换后立即调用 `retire_*_handle_identity` 使旧句柄安全失效。
 - **标准返回信封**：使用 `make_game_value_result` / `make_game_error_result` 包装 `CcbResult`；Lua/C++ 结构化值复制经由 `lua_platform_values.{h,cpp}` 执行循环引用与大小边界检查。
 - **失效物品对话主体回退**：在 `platform_talker_to_lua()`（`src/scripting/lua_platform/rt_hooks/event_bridge.cpp`）中，当 `talker.get_const_item()` 返回非空 `item_location *` 但 `location->get_item() == nullptr`（例如物品在回调触发前已移位或失效）时，桥接层直接返回 Lua `nil`，避免解引用空指针或退化为伪造的 detached `topic` 快照。
+- **枪械弹膛、漏夹抛弃与空仓挂机字段（`StaticItemGun`）**：`src/scripting/lua_platform/loader/static_items_fields.cpp` 与 `data/lua/types/ccb_platform_v1.d.lua` 新增导出 `open_bolt`（`boolean`）、`chamber_capacity`（`integer`，`-1` 自动推导 / `0` 禁用 / `1` 启用）、`reload_fills_chamber`（`boolean`）、`clip_eject`（`"on_empty" | "on_last_shot"`）、`bolt_hold_open`（`boolean`，默认 `false`，随 PR #1495）、`bolt_cycle_time`（`integer`）、`bolt_cycle_noise`（`string|LocalizedText`）、`bolt_cycle_noise_volume`（`integer`）与 `bolt_cycle_sound`（`string`）。
 
 ---
 
@@ -69465,6 +69467,17 @@ While new items belong in `*.data.lua` via `ccb.content.Item`, if you are auditi
 - `thrown_recovery_chance` sets the percentage chance (`0`–`100`, default `100`) that a thrown item survives impact instead of being destroyed and spilling its contents. Ammunition `recovery_chance` and special shatter effects still resolve separately.
 - `throw_correction_data` configures corrections while an item is wielded: when selectors are set, a projectile must satisfy either `required_flag` or `allow_ammotype`, plus weight, volume, and length bounds (counted per single charge for charge-counted items). Field details remain documented in [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections).
 
+## Reference example: firearm chamber, en-bloc clip, and bolt hold-open fields
+
+In `src/domains/items/item_factory_slots_misc.cpp` (`islot_gun`, mirrored in `ccb.content.Item.gun`):
+
+- `open_bolt` (`bool`, default `false`): marks open-bolt firearms that fire directly from the magazine with no `+1` chamber round.
+- `chamber_capacity` (`int`, `-1` auto / `0` disabled / `1` enabled, default `-1`): auto-derivation enables `+1` chamber on closed-bolt magazine-fed guns while excluding `skill_launcher`, `energy_drain > 0_kJ`, `ammo_to_fire != 1`, battery weapons, `NO_RELOAD`, `RELOAD_AND_SHOOT`, and `VEHICLE` guns.
+- `reload_fills_chamber` (`bool`, default `false`): when `true`, a single reload fills both an integral magazine and chamber (e.g., rimmed 4+1 Mosin-Nagant). When `false`, reloading fills the magazine first and a subsequent reload tops off the chamber (+1).
+- `clip_eject` (`"on_empty" | "on_last_shot"`, default `"on_empty"`): controls when an empty `MAG_EJECT` / `MAG_DESTROY` magazine or en-bloc clip ejects. `"on_empty"` ejects as soon as the final round is stripped into the chamber (bolt-action en-bloc clips); `"on_last_shot"` holds the empty clip seated until the final chambered round is fired, ejecting it together with the spent casing (e.g., M1 Garand).
+- `bolt_hold_open` (`bool`, default `false`, PR #1495): on closed-bolt non-manual-bolt firearms, firing the final round locks the bolt/slide open (`firearm_bolt_locked_open`). Inserting a loaded magazine automatically drops the bolt to chamber the first round; inserting an empty magazine keeps it locked open. Manual bolt release / cycle uses action `release_bolt` (default `Ctrl+R`).
+- `bolt_cycle_time` (`int`, default `0`), `bolt_cycle_noise` (`translation`, default `"chk-clack."`), `bolt_cycle_noise_volume` (`int`, default `8`), and `bolt_cycle_sound` (`string`, default `"bolt_cycle"`): configure manual bolt-action cycling and chambering timing and audio.
+
 ## Related pages
 
 - Authoring new content or gameplay logic: start at [Lua Platform v1 overview](../api/lua/v1/overview.md).
@@ -69523,6 +69536,17 @@ CCB 的 JSON 契约并不由单一通用 Schema 定义：运行时加载器（�
 
 - `thrown_recovery_chance` 表示投掷物在命中或落点后保留而非损毁的百分比概率（范围 `0`–`100`，默认 `100`）；判定失败会销毁物品并倾洒其内容物，弹药自身的 `recovery_chance` 与玻璃碎裂等效果单独结算。
 - `throw_correction_data` 描述手持特定投掷武器/容器（如投石辅助器具）时的投射物修正条件：配置选择器后，投射物需满足 `required_flag` 或 `allow_ammotype` 其一，并同时满足重量、体积与长度限制；按次数计数的物品按单次充能计算重量与体积。完整字段定义见仓库内的 [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections)。
+
+## 与枪械弹膛、漏夹及空仓挂机字段的对照
+
+在 `src/domains/items/item_factory_slots_misc.cpp`（`islot_gun`，与 `ccb.content.Item.gun` 同步）中新增以下可选字段：
+
+- `open_bolt`（`bool`，默认 `false`）：标识开膛待击枪械，直接从弹匣供弹击发，不支持 `+1` 弹膛待发弹。
+- `chamber_capacity`（`int`，取值 `-1` 自动 / `0` 禁用 / `1` 启用，默认 `-1`）：自动推导会为闭膛弹匣供弹枪启用 `+1` 弹膛，并排除 `skill_launcher`、`energy_drain > 0_kJ`、`ammo_to_fire != 1`、电池武器、`NO_RELOAD`、`RELOAD_AND_SHOOT` 与 `VEHICLE` 武器。
+- `reload_fills_chamber`（`bool`，默认 `false`）：为 `true` 时单次装填可同时装满内置弹仓与弹膛（例如凸缘弹 4+1 莫辛纳甘）；为 `false` 时先装满弹仓，再次按装填才补入 `+1` 膛内弹。
+- `clip_eject`（`"on_empty" | "on_last_shot"`，默认 `"on_empty"`）：控制带 `MAG_EJECT` / `MAG_DESTROY` 标志的空弹夹/漏夹何时抛出。`"on_empty"` 在枪机把最后一发子弹推入弹膛时立即从弹仓开口掉落（栓动漏夹）；`"on_last_shot"` 保持空漏夹留在枪内直至最后一发膛内弹击发，随空弹壳一并抛出（如 M1 加兰德）。
+- `bolt_hold_open`（`bool`，默认 `false`，随 PR #1495）：闭膛非手动栓动枪械打空最后一发后锁定空仓挂机（物品变量 `firearm_bolt_locked_open`）；插入有弹弹匣会自动放栓上膛，插入空弹匣则保持挂机；手动释放/拉动枪机动作 ID 为 `release_bolt`（默认 `Ctrl+R`）。
+- `bolt_cycle_time`（`int`，默认 `0`）、`bolt_cycle_noise`（`translation`，默认 `"chk-clack."`）、`bolt_cycle_noise_volume`（`int`，默认 `8`）、`bolt_cycle_sound`（`string`，默认 `"bolt_cycle"`）：配置手动拉栓/上膛耗时与音效。
 
 ## 相关页面
 

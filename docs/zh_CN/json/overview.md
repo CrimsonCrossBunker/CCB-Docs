@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 14abbf98a8cf750ba2d05a9996b39474e3287166ab3ee9f260046d4d8552a5ed
+translation_source_fingerprint: a2fde520b7c2514d57cc9b1d0b51e650c480eff35006597ee2ae346736b0bb0c
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -129,6 +129,17 @@ CCB 的 JSON 契约并不由单一通用 Schema 定义：运行时加载器（�
 
 - `thrown_recovery_chance` 表示投掷物在命中或落点后保留而非损毁的百分比概率（范围 `0`–`100`，默认 `100`）；判定失败会销毁物品并倾洒其内容物，弹药自身的 `recovery_chance` 与玻璃碎裂等效果单独结算。
 - `throw_correction_data` 描述手持特定投掷武器/容器（如投石辅助器具）时的投射物修正条件：配置选择器后，投射物需满足 `required_flag` 或 `allow_ammotype` 其一，并同时满足重量、体积与长度限制；按次数计数的物品按单次充能计算重量与体积。完整字段定义见仓库内的 [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections)。
+
+## 与枪械弹膛、漏夹及空仓挂机字段的对照
+
+在 `src/domains/items/item_factory_slots_misc.cpp`（`islot_gun`，与 `ccb.content.Item.gun` 同步）中新增以下可选字段：
+
+- `open_bolt`（`bool`，默认 `false`）：标识开膛待击枪械，直接从弹匣供弹击发，不支持 `+1` 弹膛待发弹。
+- `chamber_capacity`（`int`，取值 `-1` 自动 / `0` 禁用 / `1` 启用，默认 `-1`）：自动推导会为闭膛弹匣供弹枪启用 `+1` 弹膛，并排除 `skill_launcher`、`energy_drain > 0_kJ`、`ammo_to_fire != 1`、电池武器、`NO_RELOAD`、`RELOAD_AND_SHOOT` 与 `VEHICLE` 武器。
+- `reload_fills_chamber`（`bool`，默认 `false`）：为 `true` 时单次装填可同时装满内置弹仓与弹膛（例如凸缘弹 4+1 莫辛纳甘）；为 `false` 时先装满弹仓，再次按装填才补入 `+1` 膛内弹。
+- `clip_eject`（`"on_empty" | "on_last_shot"`，默认 `"on_empty"`）：控制带 `MAG_EJECT` / `MAG_DESTROY` 标志的空弹夹/漏夹何时抛出。`"on_empty"` 在枪机把最后一发子弹推入弹膛时立即从弹仓开口掉落（栓动漏夹）；`"on_last_shot"` 保持空漏夹留在枪内直至最后一发膛内弹击发，随空弹壳一并抛出（如 M1 加兰德）。
+- `bolt_hold_open`（`bool`，默认 `false`，随 PR #1495）：闭膛非手动栓动枪械打空最后一发后锁定空仓挂机（物品变量 `firearm_bolt_locked_open`）；插入有弹弹匣会自动放栓上膛，插入空弹匣则保持挂机；手动释放/拉动枪机动作 ID 为 `release_bolt`（默认 `Ctrl+R`）。
+- `bolt_cycle_time`（`int`，默认 `0`）、`bolt_cycle_noise`（`translation`，默认 `"chk-clack."`）、`bolt_cycle_noise_volume`（`int`，默认 `8`）、`bolt_cycle_sound`（`string`，默认 `"bolt_cycle"`）：配置手动拉栓/上膛耗时与音效。
 
 ## 相关页面
 
