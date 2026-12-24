@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
+translation_source_fingerprint: 71c39968440d3eda6fa18eb342cb52e08a2493c2d17bcc2945a619e78c903926
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -140,6 +140,7 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
   Every dynamic entity (`Creature`, `Character`, `npc`, `monster`, `item`, `vehicle`, `basecamp`) crosses the Lua boundary wrapped in `game_handle`, validated against `runtime_generation`, `world_generation`, and entity-specific identity generations (`item_identity_generation_`, `npc_lifetime`, `vehicle_identity_generation_`, `camp_handle_identity_state`). Destruction, unloading, or in-place item transforms call `retire_*_handle_identity` immediately so stale handles fail cleanly.
 - **Result envelopes & copies**: `make_game_value_result` and `make_game_error_result` construct `CcbResult` tables; `lua_platform_values.{h,cpp}` deep-copies structured values while enforcing cycle and size bounds.
 - **Invalid item talker fallback**: In `platform_talker_to_lua()` (`src/scripting/lua_platform/rt_hooks/event_bridge.cpp`), when `talker.get_const_item()` returns a non-null `item_location *` whose `get_item()` is `nullptr` (for example, an item relocated or invalidated before the callback runs), the bridge returns Lua `nil` instead of dereferencing null or falling through to a bogus detached `topic` snapshot.
+- **Firearm chamber, clip ejection, and bolt hold-open fields (`StaticItemGun`)**: `src/scripting/lua_platform/loader/static_items_fields.cpp` and `data/lua/types/ccb_platform_v1.d.lua` expose `open_bolt` (`boolean`), `open_bolt_auto` (`boolean`, default `false`, pending PR #1495), `chamber_capacity` (`integer`, `-1` auto / `0` disabled / `1` enabled), `reload_fills_chamber` (`boolean`), `clip_eject` (`"on_empty" | "on_last_shot"`), `clip_eject_noise` (`string|LocalizedText`, pending PR #1495), `clip_eject_noise_volume` (`integer`, default `0`, pending PR #1495), `clip_eject_sound` (`string`, pending PR #1495), `bolt_hold_open` (`boolean`, default `false`, pending PR #1495), `bolt_cycle_time` (`integer`), `bolt_cycle_noise` (`string|LocalizedText`), `bolt_cycle_noise_volume` (`integer`), `bolt_cycle_sound` (`string`), and `bolt_release_sound` (`string`, default `"bolt_release"`, pending PR #1495).
 
 ---
 
