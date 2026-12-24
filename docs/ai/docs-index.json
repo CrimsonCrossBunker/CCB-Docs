@@ -9201,7 +9201,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "04a2ed8ce6149d04025c02c5feed1585072f74e6174780054922233e87bfddca",
+      "translation_source_fingerprint": "9767030faf7eb9f1c9c8b5e44481fa9ffd9c718392cd61231ec5f04de157426f",
       "prerequisites": [
         "cpp.mod-loading"
       ],
@@ -9282,7 +9282,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "04a2ed8ce6149d04025c02c5feed1585072f74e6174780054922233e87bfddca",
+      "translation_source_fingerprint": "9767030faf7eb9f1c9c8b5e44481fa9ffd9c718392cd61231ec5f04de157426f",
       "prerequisites": [
         "cpp.mod-loading"
       ],

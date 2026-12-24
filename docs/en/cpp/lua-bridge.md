@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 04a2ed8ce6149d04025c02c5feed1585072f74e6174780054922233e87bfddca
+translation_source_fingerprint: 9767030faf7eb9f1c9c8b5e44481fa9ffd9c718392cd61231ec5f04de157426f
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -142,6 +142,8 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
   Every dynamic entity (`Creature`, `Character`, `npc`, `monster`, `item`, `vehicle`, `basecamp`) crosses the Lua boundary wrapped in `game_handle`, validated against `runtime_generation`, `world_generation`, and entity-specific identity generations (`item_identity_generation_`, `npc_lifetime`, `vehicle_identity_generation_`, `camp_handle_identity_state`). Destruction, unloading, or in-place item transforms call `retire_*_handle_identity` immediately so stale handles fail cleanly.
 - **Result envelopes & copies**: `make_game_value_result` and `make_game_error_result` construct `CcbResult` tables; `lua_platform_values.{h,cpp}` deep-copies structured values while enforcing cycle and size bounds.
 - **Invalid item talker fallback**: In `platform_talker_to_lua()` (`src/scripting/lua_platform/rt_hooks/event_bridge.cpp`), when `talker.get_const_item()` returns a non-null `item_location *` whose `get_item()` is `nullptr` (for example, an item relocated or invalidated before the callback runs), the bridge returns Lua `nil` instead of dereferencing null or falling through to a bogus detached `topic` snapshot.
+- **Non-generating overmap queries (`src/scripting/lua_platform/overmap/overmap_queries.cpp`)**: `overmap_matches_location_near()` and `overmap_is_camp()` inspect `overmapbuffer::ter_existing()` instead of `ter()`, ensuring Lua queries do not trigger cold synchronous overmap generation (ungenerated OMT tiles evaluate as non-matching).
+- **Character script state serialization (`src/scripting/lua_platform/lua_platform_state.cpp`)**: `character_script_state::serialize()` serializes persistent mod state objects via `JsonOut::write_raw_value()` rather than accessing `JsonOut::get_stream()` directly.
 - **LuaLS method signature alignment (`data/lua/types/ccb_platform_v1.d.lua`)**: `GameHandle:locator()`, `UnitValue:value(unit)`, `UnitValue:is_integral()`, and `TimeDuration:value(unit)` are declared and exported in `data/lua/reference/ccb_platform_api_v1.json` as method function signatures matching their native `sol2` bindings.
 - **Canvas frame rate and per-frame input snapshots (`ccb.presentation.canvas` / `PlatformCanvasContext`)**: Adds `options.fps` (up to a 60 FPS frame loop) and per-frame input queries `key_down(key)`, `key_pressed(key)`, and `mouse()` (returning `PlatformCanvasMouseState`) for interactive native canvas scripts.
 

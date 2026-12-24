@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 04a2ed8ce6149d04025c02c5feed1585072f74e6174780054922233e87bfddca
+translation_source_fingerprint: 9767030faf7eb9f1c9c8b5e44481fa9ffd9c718392cd61231ec5f04de157426f
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -142,6 +142,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
   所有动态对象（`Creature`、`Character`、`npc`、`monster`、`item`、`vehicle`、`basecamp`）必须包装为 `game_handle`，同时校验 `runtime_generation`、`world_generation` 与实体专属身份代数（如 `item_identity_generation_`、`npc_lifetime`、`vehicle_identity_generation_`、`camp_handle_identity_state`）。对象销毁、重载或物品原地转换后立即调用 `retire_*_handle_identity` 使旧句柄安全失效。
 - **标准返回信封**：使用 `make_game_value_result` / `make_game_error_result` 包装 `CcbResult`；Lua/C++ 结构化值复制经由 `lua_platform_values.{h,cpp}` 执行循环引用与大小边界检查。
 - **失效物品对话主体回退**：在 `platform_talker_to_lua()`（`src/scripting/lua_platform/rt_hooks/event_bridge.cpp`）中，当 `talker.get_const_item()` 返回非空 `item_location *` 但 `location->get_item() == nullptr`（例如物品在回调触发前已移位或失效）时，桥接层直接返回 Lua `nil`，避免解引用空指针或退化为伪造的 detached `topic` 快照。
+- **只读不触发冷生成的大地图查询（`src/scripting/lua_platform/overmap/overmap_queries.cpp`）**：`overmap_matches_location_near()` 与 `overmap_is_camp()` 改用 `overmapbuffer::ter_existing()` 替代 `ter()`，避免 Lua 大地图查询触发同步冷生成（未生成的 OMT 瓦片按不匹配处理）。
+- **角色脚本持久化状态序列化（`src/scripting/lua_platform/lua_platform_state.cpp`）**：`character_script_state::serialize()` 改用 `JsonOut::write_raw_value()` 写入已编码的 Mod 持久化状态，不再直接访问 `JsonOut::get_stream()`。
 - **LuaLS 方法签名对齐（`data/lua/types/ccb_platform_v1.d.lua`）**：`GameHandle:locator()`、`UnitValue:value(unit)`、`UnitValue:is_integral()` 与 `TimeDuration:value(unit)` 在类型声明与生成参考 `data/lua/reference/ccb_platform_api_v1.json` 中统一以方法函数签名导出，与原生 `sol2` 绑定保持一致。
 - **Canvas 帧率与逐帧输入快照（`ccb.presentation.canvas` / `PlatformCanvasContext`）**：新增 `options.fps`（最高 60 FPS 帧循环）以及逐帧输入查询方法 `key_down(key)`、`key_pressed(key)` 与 `mouse()`（返回 `PlatformCanvasMouseState`），支持交互式原生画布脚本。
 
