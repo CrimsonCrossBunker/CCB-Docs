@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9175cb3101caefca1cadfcdaed8378efd4abd3514304baf6b3b1deee62df5d77
+translation_source_fingerprint: 9767030faf7eb9f1c9c8b5e44481fa9ffd9c718392cd61231ec5f04de157426f
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -119,6 +119,7 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
 - **L2 concrete adapters (`src/scripting/lua_platform/`)**:
   - `LuaScriptHookAdapter` and `LuaDomainScriptPortAdapter` (`lua_script_hook_adapter.{h,cpp}`, `lua_script_hook_adapter_ext.cpp`) implement the L1 ports.
   - Startup and `ccb_headless` initialization call `mount_lua_script_hook_registry(&rt)` to bind Lua dispatch onto `WorldRuntime`, and teardown calls `unmount_lua_script_hook_registry(&rt)` + `lua_platform::shutdown()`.
+  - The static synchronous hook catalog is split into `src/scripting/lua_platform/rt_hooks/hook_specs.cpp` and adds the observe-only **`on_monster_upgraded`** hook (fired after each in-place `monster::try_upgrade()` type change with `monster`, `from_type`, `to_type`, `position`, and `reason`, while preserving native `services.variables`).
 
 ---
 
@@ -130,6 +131,8 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
    `prepare_mods` / `commit_prepared_mods` creates one isolated `lua_State` per active mod, installs a package-local `package.loaded["ccb"]` table, and enables full Lua 5.4 stdlib and native module loading under the trusted-code policy (no capability sandbox and **no global `game` table**). Load failures trigger candidate rollback.
 3. **Reloading & console boundaries**:
    `src/scripting/lua_platform/loader/mod_lifecycle.cpp` supports replacing script handlers in-place while rejecting reentrant reloads and requiring a restart if static definitions change.
+   - **Console & runtime health**: `execute_console()` in `src/scripting/lua_platform/loader/mod_console.cpp` captures raw `print(...)` output (64 KiB cap, restored on scope exit; on script error `output` stays empty while `error` includes captured prints and traceback) and expands non-cyclic nested tables without invoking metamethods (depth <= 2, at most 20 raw fields per table). `lua_platform_loader.h` exposes read-only `collect_runtime_stats()` (memory, handlers, hooks, pending persistent tasks) and call-stack-guarded `run_lua_gc()`.
+   - **Always-on Lua error log & non-blocking alerts**: `src/scripting/lua_platform/lua_error_reporter.{h,cpp}` routes loader, hook, dialogue, task, and `rt_hooks/` callback/contract errors through `call_protected_with_traceback` / `report_lua_error` into the always-on, thread-safe `debug_menu::lua_error_log` (owned by `debug_capture`) with dedup counts and full Lua tracebacks; `debug_capture::hook_trace_entry` records `error` and emits it in JSONL when non-empty. `LUA_ERROR_NOTIFY` (`popup` / `notice` / `silent`) controls in-game surfacing and never blocks headless, `test_mode`, capture-mode, or worker-thread execution.
 
 ---
 
@@ -141,6 +144,8 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
 - **Invalid item talker fallback**: In `platform_talker_to_lua()` (`src/scripting/lua_platform/rt_hooks/event_bridge.cpp`), when `talker.get_const_item()` returns a non-null `item_location *` whose `get_item()` is `nullptr` (for example, an item relocated or invalidated before the callback runs), the bridge returns Lua `nil` instead of dereferencing null or falling through to a bogus detached `topic` snapshot.
 - **Non-generating overmap queries (`src/scripting/lua_platform/overmap/overmap_queries.cpp`)**: `overmap_matches_location_near()` and `overmap_is_camp()` inspect `overmapbuffer::ter_existing()` instead of `ter()`, ensuring Lua queries do not trigger cold synchronous overmap generation (ungenerated OMT tiles evaluate as non-matching).
 - **Character script state serialization (`src/scripting/lua_platform/lua_platform_state.cpp`)**: `character_script_state::serialize()` serializes persistent mod state objects via `JsonOut::write_raw_value()` rather than accessing `JsonOut::get_stream()` directly.
+- **LuaLS method signature alignment (`data/lua/types/ccb_platform_v1.d.lua`)**: `GameHandle:locator()`, `UnitValue:value(unit)`, `UnitValue:is_integral()`, and `TimeDuration:value(unit)` are declared and exported in `data/lua/reference/ccb_platform_api_v1.json` as method function signatures matching their native `sol2` bindings.
+- **Canvas frame rate and per-frame input snapshots (`ccb.presentation.canvas` / `PlatformCanvasContext`)**: Adds `options.fps` (up to a 60 FPS frame loop) and per-frame input queries `key_down(key)`, `key_pressed(key)`, and `mouse()` (returning `PlatformCanvasMouseState`) for interactive native canvas scripts.
 
 ---
 
