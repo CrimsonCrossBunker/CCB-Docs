@@ -67195,6 +67195,7 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
 - **L2 concrete adapters (`src/scripting/lua_platform/`)**:
   - `LuaScriptHookAdapter` and `LuaDomainScriptPortAdapter` (`lua_script_hook_adapter.{h,cpp}`, `lua_script_hook_adapter_ext.cpp`) implement the L1 ports.
   - Startup and `ccb_headless` initialization call `mount_lua_script_hook_registry(&rt)` to bind Lua dispatch onto `WorldRuntime`, and teardown calls `unmount_lua_script_hook_registry(&rt)` + `lua_platform::shutdown()`.
+  - The static synchronous hook catalog is split into `src/scripting/lua_platform/rt_hooks/hook_specs.cpp` and adds the observe-only **`on_monster_upgraded`** hook (fired after each in-place `monster::try_upgrade()` type change with `monster`, `from_type`, `to_type`, `position`, and `reason`, while preserving native `services.variables`).
 
 ---
 
@@ -67206,6 +67207,8 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
    `prepare_mods` / `commit_prepared_mods` creates one isolated `lua_State` per active mod, installs a package-local `package.loaded["ccb"]` table, and enables full Lua 5.4 stdlib and native module loading under the trusted-code policy (no capability sandbox and **no global `game` table**). Load failures trigger candidate rollback.
 3. **Reloading & console boundaries**:
    `src/scripting/lua_platform/loader/mod_lifecycle.cpp` supports replacing script handlers in-place while rejecting reentrant reloads and requiring a restart if static definitions change.
+   - **Console & runtime health**: `execute_console()` in `src/scripting/lua_platform/loader/mod_console.cpp` captures raw `print(...)` output (64 KiB cap, restored on scope exit; on script error `output` stays empty while `error` includes captured prints and traceback) and expands non-cyclic nested tables without invoking metamethods (depth <= 2, at most 20 raw fields per table). `lua_platform_loader.h` exposes read-only `collect_runtime_stats()` (memory, handlers, hooks, pending persistent tasks) and call-stack-guarded `run_lua_gc()`.
+   - **Always-on Lua error log & non-blocking alerts**: `src/scripting/lua_platform/lua_error_reporter.{h,cpp}` routes loader, hook, dialogue, task, and `rt_hooks/` callback/contract errors through `call_protected_with_traceback` / `report_lua_error` into the always-on, thread-safe `debug_menu::lua_error_log` (owned by `debug_capture`) with dedup counts and full Lua tracebacks; `debug_capture::hook_trace_entry` records `error` and emits it in JSONL when non-empty. `LUA_ERROR_NOTIFY` (`popup` / `notice` / `silent`) controls in-game surfacing and never blocks headless, `test_mode`, capture-mode, or worker-thread execution.
 
 ---
 
@@ -67271,6 +67274,7 @@ Sources: src/CMakeLists.txt, src/lua/CMakeLists.txt, src/sol/config.hpp, src/sim
 - **L2 适配器（`src/scripting/lua_platform/`）**：
   - `LuaScriptHookAdapter` 与 `LuaDomainScriptPortAdapter`（`lua_script_hook_adapter.{h,cpp}`、`lua_script_hook_adapter_ext.cpp`）实现上述接口。
   - 进程启动或无头运行初始化 `WorldRuntime` 时调用 `mount_lua_script_hook_registry(&rt)` 挂载，退出时调用 `unmount_lua_script_hook_registry(&rt)` 与 `lua_platform::shutdown()` 清理。
+  - 静态同步钩子规格表已拆分为 `src/scripting/lua_platform/rt_hooks/hook_specs.cpp`，并新增只读观察钩子 **`on_monster_upgraded`**（在 `monster::try_upgrade()` 原地变形后触发，携带 `monster`、`from_type`、`to_type`、`position` 与 `reason` 字段，且原生 `services.variables` 会完整保留）。
 
 ---
 
@@ -67282,6 +67286,8 @@ Sources: src/CMakeLists.txt, src/lua/CMakeLists.txt, src/sol/config.hpp, src/sim
    `prepare_mods` / `commit_prepared_mods` 为每个已启用 Mod 分配独立 `lua_State`，注入包局部 `package.loaded["ccb"]` 表并开放完整标准库及受信任原生库搜索（不再设置旧 v5 capability 沙箱，也**不创建全局 `game` 表**）。加载异常触发事务回滚。
 3. **热重载与控制台边界**：
    `src/scripting/lua_platform/loader/mod_lifecycle.cpp` 支持在不重编译 C++ 的前提下替换脚本注册表（静态定义变更仍需重启），拒绝回调重入。
+   - **控制台与运行期体检**：`src/scripting/lua_platform/loader/mod_console.cpp` 的 `execute_console()` 捕获执行期间的原始 `print(...)` 输出（上限 64 KiB，作用域退出恢复；脚本报错时保持 `output` 为空并在 `error` 中附上 `print` 输出与 traceback）并以无元方法调用的方式安全展开非循环嵌套表（深度 ≤ 2、每表最多 20 字段）。`lua_platform_loader.h` 提供只读统计 `collect_runtime_stats()`（内存占用、Handler/Hook 数、挂起持久化任务数）与受执行栈守卫的 `run_lua_gc()`。
+   - **常开 Lua 错误记录与可见提示**：`src/scripting/lua_platform/lua_error_reporter.{h,cpp}` 通过 `call_protected_with_traceback` / `report_lua_error` 将加载期、Hook、对话、任务与 `rt_hooks/` 的回调及契约错误统一写入默认常开、线程安全的 `debug_menu::lua_error_log`（归属 `debug_capture`）并附带去重计数与完整 Lua traceback；`debug_capture::hook_trace_entry` 同步记录 `error` 字段并可选写入 JSONL。提示模式由 `LUA_ERROR_NOTIFY`（`popup` / `notice` / `silent`）控制，在无头、`test_mode`、捕获模式与工作线程上永不阻塞弹窗。
 
 ---
 
