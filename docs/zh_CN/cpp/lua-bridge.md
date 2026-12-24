@@ -119,6 +119,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 - **L2 适配器（`src/scripting/lua_platform/`）**：
   - `LuaScriptHookAdapter` 与 `LuaDomainScriptPortAdapter`（`lua_script_hook_adapter.{h,cpp}`、`lua_script_hook_adapter_ext.cpp`）实现上述接口。
   - 进程启动或无头运行初始化 `WorldRuntime` 时调用 `mount_lua_script_hook_registry(&rt)` 挂载，退出时调用 `unmount_lua_script_hook_registry(&rt)` 与 `lua_platform::shutdown()` 清理。
+  - 静态同步钩子规格表已拆分为 `src/scripting/lua_platform/rt_hooks/hook_specs.cpp`，并新增只读观察钩子 **`on_monster_upgraded`**（在 `monster::try_upgrade()` 原地变形后触发，携带 `monster`、`from_type`、`to_type`、`position` 与 `reason` 字段，且原生 `services.variables` 会完整保留）。
 
 ---
 
