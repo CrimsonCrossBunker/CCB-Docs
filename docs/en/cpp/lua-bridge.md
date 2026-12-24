@@ -119,6 +119,7 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
 - **L2 concrete adapters (`src/scripting/lua_platform/`)**:
   - `LuaScriptHookAdapter` and `LuaDomainScriptPortAdapter` (`lua_script_hook_adapter.{h,cpp}`, `lua_script_hook_adapter_ext.cpp`) implement the L1 ports.
   - Startup and `ccb_headless` initialization call `mount_lua_script_hook_registry(&rt)` to bind Lua dispatch onto `WorldRuntime`, and teardown calls `unmount_lua_script_hook_registry(&rt)` + `lua_platform::shutdown()`.
+  - The static synchronous hook catalog is split into `src/scripting/lua_platform/rt_hooks/hook_specs.cpp` and adds the observe-only **`on_monster_upgraded`** hook (fired after each in-place `monster::try_upgrade()` type change with `monster`, `from_type`, `to_type`, `position`, and `reason`, while preserving native `services.variables`).
 
 ---
 
