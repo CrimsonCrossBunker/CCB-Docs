@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
+translation_source_fingerprint: ac86867ac6fa3a964a69a06af538b2bc54243691df23c15267f0696be76f7250
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -157,7 +157,7 @@ desktop CMake、headless 与 Android（`android/app/jni/CMakeLists.txt`）统一
 
 - **脚手架与编辑器 SDK**：`tools/create_lua_mod.py` 与 `tools/lua_api/mod_sdk.py`（`init` / `check` / `compare`）。
 - **只读存档状态检查**：`tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]`。
-- **翻译模板提取**：`tools/lua_api/extract_translations.py`。
+- **翻译模板提取**：`tools/lua_api/extract_translations.py`（提取 `ccb.content.*` / `ccb.services.*` 及其常见短别名 `content.text`、`content.plural_text`、`services.translate`、`services.translate_plural`，并由 `lang/update_pot.sh` 通过 `git ls-files` 递归扫描 `src/` 下的 `.cpp`/`.h`（排除 `src/third-party/` 与 `src/lua/`），并在合并前协调单复数冲突）。
 - **契约测试入口（`tools/lua_api/`）**：校验 `ccb_platform_v1.d.lua`、原生扫描清单、公开契约、覆盖率与 CMake ABI：
 
 ```sh

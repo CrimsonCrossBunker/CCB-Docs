@@ -8042,7 +8042,7 @@ pages:
   translation_group: cpp.lua-bridge
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
+  translation_source_fingerprint: ac86867ac6fa3a964a69a06af538b2bc54243691df23c15267f0696be76f7250
   prerequisites:
   - cpp.mod-loading
   depends_on:
@@ -8115,7 +8115,7 @@ pages:
   translation_group: cpp.lua-bridge
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 312b6f853ebd0d37a946fdfc406d6c557504bb7721d4d04c7bbed027ef60b757
+  translation_source_fingerprint: ac86867ac6fa3a964a69a06af538b2bc54243691df23c15267f0696be76f7250
   prerequisites:
   - cpp.mod-loading
   depends_on:
