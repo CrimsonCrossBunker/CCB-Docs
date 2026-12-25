@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9767030faf7eb9f1c9c8b5e44481fa9ffd9c718392cd61231ec5f04de157426f
+translation_source_fingerprint: e1431f261a4ad9b2299a83e884298287ef638f165ed5a19df6998cad92138237
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -163,7 +163,7 @@ Desktop CMake, `ccb_headless`, and Android (`android/app/jni/CMakeLists.txt`) sh
 
 - **Scaffolding & editor SDK**: `tools/create_lua_mod.py` and `tools/lua_api/mod_sdk.py` (`init` / `check` / `compare`).
 - **Read-only save inspection**: `tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]`.
-- **Translation extraction**: `tools/lua_api/extract_translations.py`.
+- **Translation extraction**: `tools/lua_api/extract_translations.py` and `tools/lua_api/extract_translations_rules.py` (token-based POT extraction for `ccb.content.define_*` / `content.define_*` static definitions including `define_item` / `define_monster` regular plurals, `conditional_names`, `special_attacks`, and mapgen signs/computers; native Lua catalogs such as `dreams`, `statistics`, `native_effects` memorial logs, `addictions`, `mutation_categories`, `faction_missions`, and `end_screens`; `actions.set_translated_string`; filtered runtime helper calls; and `/logic/` UI specification tables, while excluding pure `<...>` tag strings and `text_without_extraction`).
 - **Contract verification gate (`tools/lua_api/`)**: Audits `ccb_platform_v1.d.lua`, native registration inventory, public contract, coverage, and CMake ABI parity:
 
 ```sh

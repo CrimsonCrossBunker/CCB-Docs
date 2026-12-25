@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9767030faf7eb9f1c9c8b5e44481fa9ffd9c718392cd61231ec5f04de157426f
+translation_source_fingerprint: e1431f261a4ad9b2299a83e884298287ef638f165ed5a19df6998cad92138237
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -163,7 +163,7 @@ desktop CMake、headless 与 Android（`android/app/jni/CMakeLists.txt`）统一
 
 - **脚手架与编辑器 SDK**：`tools/create_lua_mod.py` 与 `tools/lua_api/mod_sdk.py`（`init` / `check` / `compare`）。
 - **只读存档状态检查**：`tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]`。
-- **翻译模板提取**：`tools/lua_api/extract_translations.py`。
+- **翻译模板提取**：`tools/lua_api/extract_translations.py` 与 `tools/lua_api/extract_translations_rules.py`（基于词法 token 提取 `ccb.content.define_*` / `content.define_*` 静态定义，含 `define_item` / `define_monster` 常规复数、`conditional_names`、`special_attacks`、mapgen 标牌与终端文本，以及原生 Lua 目录如 `dreams`、`statistics`、`native_effects` 纪念日志、`addictions`、`mutation_categories`、`faction_missions`、`end_screens` 等、`actions.set_translated_string`、经筛选的运行时辅助调用与 `/logic/` UI 规格表，同时排除纯 `<...>` 标签串与 `text_without_extraction`）。
 - **契约测试入口（`tools/lua_api/`）**：校验 `ccb_platform_v1.d.lua`、原生扫描清单、公开契约、覆盖率与 CMake ABI：
 
 ```sh
