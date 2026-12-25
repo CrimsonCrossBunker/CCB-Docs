@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 14abbf98a8cf750ba2d05a9996b39474e3287166ab3ee9f260046d4d8552a5ed
+translation_source_fingerprint: 39b0583246ef6336ae758c184f18c0f0cd5fb01b6e406a70734cb3e6a4a4e09d
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -129,6 +129,24 @@ While new items belong in `*.data.lua` via `ccb.content.Item`, if you are auditi
 
 - `thrown_recovery_chance` sets the percentage chance (`0`–`100`, default `100`) that a thrown item survives impact instead of being destroyed and spilling its contents. Ammunition `recovery_chance` and special shatter effects still resolve separately.
 - `throw_correction_data` configures corrections while an item is wielded: when selectors are set, a projectile must satisfy either `required_flag` or `allow_ammotype`, plus weight, volume, and length bounds (counted per single charge for charge-counted items). Field details remain documented in [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections).
+
+## Firearm single-action / double-action hammer contract (`SINGLE_ACTION` / `DA_SA` / `DAO`)
+
+In legacy gun definitions and `*.data.lua` static item definitions (`islot_gun`), revolvers and semi-automatic pistols distinguish hammer and trigger actions using these flags:
+
+- `SINGLE_ACTION`: single-action hammer. Revolvers require manually cocking the hammer before each shot (via `Ctrl+R` or the automatic pre-shot action step). Semi-automatic pistols (SAO) require cocking the hammer or racking the slide for the first shot, after which recoil and chamber feeding (`feed_chamber_from_magazine()`) automatically re-cock the hammer.
+- `DA_SA`: double-action / single-action. `gun_all_modes()` automatically exposes `double-action` (`DA_MODE`) and `single-action` (`SA`, `SA_MODE`) firing modes. Pulling the trigger while uncocked in `double-action` mode fires immediately with extra trigger-pull moves and dispersion penalty; switching to `single-action` requires cocking the hammer first. Semi-auto `DA_SA` pistols auto-cock on chamber feed and after each shot, whereas `DA_SA` revolvers drop the hammer after each shot.
+- `DAO`: double-action only. Every shot fires double-action with no `single-action` mode and no manual hammer cocking.
+
+Optional `islot_gun` fields and SFX hook:
+
+- `hammer_cock_time` (integer, default `0`): base moves to manually cock the hammer; `0` selects the action default (`60` semi-auto, `75` revolver), reduced by `5%` per combined `gun + skill_used` level (capped at `10`, minimum `10` moves).
+- `hammer_cock_noise` (string or localized text, default `"click."`): noise message emitted when manually cocking the hammer.
+- `hammer_cock_noise_volume` (integer, default `4`): hearing volume of manually cocking the hammer.
+- `hammer_cock_sound` (string, default `"hammer_cock"`): exact soundpack variant name under the `"fire_gun"` event played when manually cocking the hammer.
+- `da_dispersion_penalty` (integer, default `0`): extra dispersion penalty for double-action trigger pulls; `0` selects the action default (`55` semi-auto, `90` revolver), reduced by `4%` per average `(gun + skill_used) / 2` level (capped at `10`).
+
+Double-action shots also apply a skill-scaled trigger `action_time` (`10` base moves for semi-autos, `15` for revolvers, reduced by `5%` per combined `gun + skill_used` level up to `10`). Manual hammer cocking adds a skill-scaled recoil penalty (base `450`).
 
 ## Related pages
 

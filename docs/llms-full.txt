@@ -67222,6 +67222,7 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
 - **Character script state serialization (`src/scripting/lua_platform/lua_platform_state.cpp`)**: `character_script_state::serialize()` serializes persistent mod state objects via `JsonOut::write_raw_value()` rather than accessing `JsonOut::get_stream()` directly.
 - **LuaLS method signature alignment (`data/lua/types/ccb_platform_v1.d.lua`)**: `GameHandle:locator()`, `UnitValue:value(unit)`, `UnitValue:is_integral()`, and `TimeDuration:value(unit)` are declared and exported in `data/lua/reference/ccb_platform_api_v1.json` as method function signatures matching their native `sol2` bindings.
 - **Canvas frame rate and per-frame input snapshots (`ccb.presentation.canvas` / `PlatformCanvasContext`)**: Adds `options.fps` (up to a 60 FPS frame loop) and per-frame input queries `key_down(key)`, `key_pressed(key)`, and `mouse()` (returning `PlatformCanvasMouseState`) for interactive native canvas scripts.
+- **Static firearm hammer & double-action field exports (`static_items_fields.cpp` / `ccb_platform_v1.d.lua`)**: `write_item_gun()` and `StaticItemGun` export five optional gun fields: `hammer_cock_time`, `hammer_cock_noise`, `hammer_cock_noise_volume`, `hammer_cock_sound`, and `da_dispersion_penalty`, supporting `SINGLE_ACTION` / `DA_SA` / `DAO` hammer-cocking state, double-action trigger penalties, and the `"hammer_cock"` exact SFX variant under `"fire_gun"`.
 
 ---
 
@@ -67303,6 +67304,7 @@ Sources: src/CMakeLists.txt, src/lua/CMakeLists.txt, src/sol/config.hpp, src/sim
 - **角色脚本持久化状态序列化（`src/scripting/lua_platform/lua_platform_state.cpp`）**：`character_script_state::serialize()` 改用 `JsonOut::write_raw_value()` 写入已编码的 Mod 持久化状态，不再直接访问 `JsonOut::get_stream()`。
 - **LuaLS 方法签名对齐（`data/lua/types/ccb_platform_v1.d.lua`）**：`GameHandle:locator()`、`UnitValue:value(unit)`、`UnitValue:is_integral()` 与 `TimeDuration:value(unit)` 在类型声明与生成参考 `data/lua/reference/ccb_platform_api_v1.json` 中统一以方法函数签名导出，与原生 `sol2` 绑定保持一致。
 - **Canvas 帧率与逐帧输入快照（`ccb.presentation.canvas` / `PlatformCanvasContext`）**：新增 `options.fps`（最高 60 FPS 帧循环）以及逐帧输入查询方法 `key_down(key)`、`key_pressed(key)` 与 `mouse()`（返回 `PlatformCanvasMouseState`），支持交互式原生画布脚本。
+- **静态枪械击锤与双动字段导出（`static_items_fields.cpp` / `ccb_platform_v1.d.lua`）**：`write_item_gun()` 与 `StaticItemGun` 导出 5 个可选枪械字段：`hammer_cock_time`、`hammer_cock_noise`、`hammer_cock_noise_volume`、`hammer_cock_sound` 与 `da_dispersion_penalty`，对应 `SINGLE_ACTION` / `DA_SA` / `DAO` 击锤待击状态、双动惩罚及 `"fire_gun"` 下的 `"hammer_cock"` 音效变体接口。
 
 ---
 
@@ -69479,6 +69481,24 @@ While new items belong in `*.data.lua` via `ccb.content.Item`, if you are auditi
 - `thrown_recovery_chance` sets the percentage chance (`0`–`100`, default `100`) that a thrown item survives impact instead of being destroyed and spilling its contents. Ammunition `recovery_chance` and special shatter effects still resolve separately.
 - `throw_correction_data` configures corrections while an item is wielded: when selectors are set, a projectile must satisfy either `required_flag` or `allow_ammotype`, plus weight, volume, and length bounds (counted per single charge for charge-counted items). Field details remain documented in [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections).
 
+## Firearm single-action / double-action hammer contract (`SINGLE_ACTION` / `DA_SA` / `DAO`)
+
+In legacy gun definitions and `*.data.lua` static item definitions (`islot_gun`), revolvers and semi-automatic pistols distinguish hammer and trigger actions using these flags:
+
+- `SINGLE_ACTION`: single-action hammer. Revolvers require manually cocking the hammer before each shot (via `Ctrl+R` or the automatic pre-shot action step). Semi-automatic pistols (SAO) require cocking the hammer or racking the slide for the first shot, after which recoil and chamber feeding (`feed_chamber_from_magazine()`) automatically re-cock the hammer.
+- `DA_SA`: double-action / single-action. `gun_all_modes()` automatically exposes `double-action` (`DA_MODE`) and `single-action` (`SA`, `SA_MODE`) firing modes. Pulling the trigger while uncocked in `double-action` mode fires immediately with extra trigger-pull moves and dispersion penalty; switching to `single-action` requires cocking the hammer first. Semi-auto `DA_SA` pistols auto-cock on chamber feed and after each shot, whereas `DA_SA` revolvers drop the hammer after each shot.
+- `DAO`: double-action only. Every shot fires double-action with no `single-action` mode and no manual hammer cocking.
+
+Optional `islot_gun` fields and SFX hook:
+
+- `hammer_cock_time` (integer, default `0`): base moves to manually cock the hammer; `0` selects the action default (`60` semi-auto, `75` revolver), reduced by `5%` per combined `gun + skill_used` level (capped at `10`, minimum `10` moves).
+- `hammer_cock_noise` (string or localized text, default `"click."`): noise message emitted when manually cocking the hammer.
+- `hammer_cock_noise_volume` (integer, default `4`): hearing volume of manually cocking the hammer.
+- `hammer_cock_sound` (string, default `"hammer_cock"`): exact soundpack variant name under the `"fire_gun"` event played when manually cocking the hammer.
+- `da_dispersion_penalty` (integer, default `0`): extra dispersion penalty for double-action trigger pulls; `0` selects the action default (`55` semi-auto, `90` revolver), reduced by `4%` per average `(gun + skill_used) / 2` level (capped at `10`).
+
+Double-action shots also apply a skill-scaled trigger `action_time` (`10` base moves for semi-autos, `15` for revolvers, reduced by `5%` per combined `gun + skill_used` level up to `10`). Manual hammer cocking adds a skill-scaled recoil penalty (base `450`).
+
 ## Related pages
 
 - Authoring new content or gameplay logic: start at [Lua Platform v1 overview](../api/lua/v1/overview.md).
@@ -69537,6 +69557,24 @@ CCB 的 JSON 契约并不由单一通用 Schema 定义：运行时加载器（�
 
 - `thrown_recovery_chance` 表示投掷物在命中或落点后保留而非损毁的百分比概率（范围 `0`–`100`，默认 `100`）；判定失败会销毁物品并倾洒其内容物，弹药自身的 `recovery_chance` 与玻璃碎裂等效果单独结算。
 - `throw_correction_data` 描述手持特定投掷武器/容器（如投石辅助器具）时的投射物修正条件：配置选择器后，投射物需满足 `required_flag` 或 `allow_ammotype` 其一，并同时满足重量、体积与长度限制；按次数计数的物品按单次充能计算重量与体积。完整字段定义见仓库内的 [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections)。
+
+## 枪械单动 / 双动与击锤契约（`SINGLE_ACTION` / `DA_SA` / `DAO`）
+
+在遗留枪械定义与 `*.data.lua` 静态物品槽位（`islot_gun`）中，手枪与转轮手枪支持通过以下标记区分击锤与扳机结构：
+
+- `SINGLE_ACTION`：单动击锤。转轮手枪每发前均需手动拨击锤（按 `Ctrl+R` 或开火前自动预操作耗时）；半自动手枪（SAO）首发射击前需拨击锤/上膛拉套筒，随后后坐力与供弹（`feed_chamber_from_magazine()`）会自动将击锤复待击位置。
+- `DA_SA`：双动 / 单动。自动在 `gun_all_modes()` 生成 `double-action`（标记 `DA_MODE`）与 `single-action`（`SA`，标记 `SA_MODE`）两种射击模式供切换。击锤未待击且处于 `double-action` 模式时可直接扣扳机击发（双动），但会带来额外扳机行程耗时与散布惩罚；切换至 `single-action` 模式后需先待击再击发。半自动 `DA_SA` 枪械上膛或击发后同样会自动将击锤复待击位置，而转轮手枪每发后击锤落下。
+- `DAO`：纯双动。始终按双动模式击发，不提供 `single-action` 模式，也无需手动拨击锤。
+
+对应的可选 `islot_gun` 字段与音效接口：
+
+- `hammer_cock_time`（整数，默认 `0`）：手动拨击锤的基础移动点数；`0` 表示使用动作默认值（半自动 `60`，转轮 `75`），按 `gun + skill_used` 技能等级（上限 `10`）缩减 `5%`/级，最低 `10` 点。
+- `hammer_cock_noise`（字符串或本地化文本，默认 `"click."`）：拨击锤时发出的文字声响描述。
+- `hammer_cock_noise_volume`（整数，默认 `4`）：拨击锤声响音量。
+- `hammer_cock_sound`（字符串，默认 `"hammer_cock"`）：音效包中 `"fire_gun"` 事件下的精确变体名（exact variant），用于播放拨击锤音效。
+- `da_dispersion_penalty`（整数，默认 `0`）：双动扳机击发时的额外散布惩罚；`0` 表示使用动作默认值（半自动 `55`，转轮 `90`），按 `(gun + skill_used) / 2` 平均技能等级（上限 `10`）缩减 `4%`/级。
+
+此外，双动直接击发还会产生技能缩放后的扳机 `action_time`（半自动基础 `10` 点、转轮基础 `15` 点，按 `gun + skill_used` 每级缩减 `5%`、上限 `10` 级）；手动拨击锤本身还会增加与 `gun + skill_used` 相关的后坐惩罚（基础 `450`）。
 
 ## 相关页面
 
