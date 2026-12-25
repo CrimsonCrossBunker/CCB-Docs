@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 14abbf98a8cf750ba2d05a9996b39474e3287166ab3ee9f260046d4d8552a5ed
+translation_source_fingerprint: 39b0583246ef6336ae758c184f18c0f0cd5fb01b6e406a70734cb3e6a4a4e09d
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -129,6 +129,24 @@ CCB 的 JSON 契约并不由单一通用 Schema 定义：运行时加载器（�
 
 - `thrown_recovery_chance` 表示投掷物在命中或落点后保留而非损毁的百分比概率（范围 `0`–`100`，默认 `100`）；判定失败会销毁物品并倾洒其内容物，弹药自身的 `recovery_chance` 与玻璃碎裂等效果单独结算。
 - `throw_correction_data` 描述手持特定投掷武器/容器（如投石辅助器具）时的投射物修正条件：配置选择器后，投射物需满足 `required_flag` 或 `allow_ammotype` 其一，并同时满足重量、体积与长度限制；按次数计数的物品按单次充能计算重量与体积。完整字段定义见仓库内的 [doc/JSON/ITEM.md](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/doc/JSON/ITEM.md#throw-corrections)。
+
+## 枪械单动 / 双动与击锤契约（`SINGLE_ACTION` / `DA_SA` / `DAO`）
+
+在遗留枪械定义与 `*.data.lua` 静态物品槽位（`islot_gun`）中，手枪与转轮手枪支持通过以下标记区分击锤与扳机结构：
+
+- `SINGLE_ACTION`：单动击锤。转轮手枪每发前均需手动拨击锤（按 `Ctrl+R` 或开火前自动预操作耗时）；半自动手枪（SAO）首发射击前需拨击锤/上膛拉套筒，随后后坐力与供弹（`feed_chamber_from_magazine()`）会自动将击锤复待击位置。
+- `DA_SA`：双动 / 单动。自动在 `gun_all_modes()` 生成 `double-action`（标记 `DA_MODE`）与 `single-action`（`SA`，标记 `SA_MODE`）两种射击模式供切换。击锤未待击且处于 `double-action` 模式时可直接扣扳机击发（双动），但会带来额外扳机行程耗时与散布惩罚；切换至 `single-action` 模式后需先待击再击发。半自动 `DA_SA` 枪械上膛或击发后同样会自动将击锤复待击位置，而转轮手枪每发后击锤落下。
+- `DAO`：纯双动。始终按双动模式击发，不提供 `single-action` 模式，也无需手动拨击锤。
+
+对应的可选 `islot_gun` 字段与音效接口：
+
+- `hammer_cock_time`（整数，默认 `0`）：手动拨击锤的基础移动点数；`0` 表示使用动作默认值（半自动 `60`，转轮 `75`），按 `gun + skill_used` 技能等级（上限 `10`）缩减 `5%`/级，最低 `10` 点。
+- `hammer_cock_noise`（字符串或本地化文本，默认 `"click."`）：拨击锤时发出的文字声响描述。
+- `hammer_cock_noise_volume`（整数，默认 `4`）：拨击锤声响音量。
+- `hammer_cock_sound`（字符串，默认 `"hammer_cock"`）：音效包中 `"fire_gun"` 事件下的精确变体名（exact variant），用于播放拨击锤音效。
+- `da_dispersion_penalty`（整数，默认 `0`）：双动扳机击发时的额外散布惩罚；`0` 表示使用动作默认值（半自动 `55`，转轮 `90`），按 `(gun + skill_used) / 2` 平均技能等级（上限 `10`）缩减 `4%`/级。
+
+此外，双动直接击发还会产生技能缩放后的扳机 `action_time`（半自动基础 `10` 点、转轮基础 `15` 点，按 `gun + skill_used` 每级缩减 `5%`、上限 `10` 级）；手动拨击锤本身还会增加与 `gun + skill_used` 相关的后坐惩罚（基础 `450`）。
 
 ## 相关页面
 

@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e1431f261a4ad9b2299a83e884298287ef638f165ed5a19df6998cad92138237
+translation_source_fingerprint: 3a0f7af8c669f7e2056aedfe2525fab33b5628bdcc8bdaef404c589f09527198
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -146,6 +146,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 - **角色脚本持久化状态序列化（`src/scripting/lua_platform/lua_platform_state.cpp`）**：`character_script_state::serialize()` 改用 `JsonOut::write_raw_value()` 写入已编码的 Mod 持久化状态，不再直接访问 `JsonOut::get_stream()`。
 - **LuaLS 方法签名对齐（`data/lua/types/ccb_platform_v1.d.lua`）**：`GameHandle:locator()`、`UnitValue:value(unit)`、`UnitValue:is_integral()` 与 `TimeDuration:value(unit)` 在类型声明与生成参考 `data/lua/reference/ccb_platform_api_v1.json` 中统一以方法函数签名导出，与原生 `sol2` 绑定保持一致。
 - **Canvas 帧率与逐帧输入快照（`ccb.presentation.canvas` / `PlatformCanvasContext`）**：新增 `options.fps`（最高 60 FPS 帧循环）以及逐帧输入查询方法 `key_down(key)`、`key_pressed(key)` 与 `mouse()`（返回 `PlatformCanvasMouseState`），支持交互式原生画布脚本。
+- **静态枪械击锤与双动字段导出（`static_items_fields.cpp` / `ccb_platform_v1.d.lua`）**：`write_item_gun()` 与 `StaticItemGun` 导出 5 个可选枪械字段：`hammer_cock_time`、`hammer_cock_noise`、`hammer_cock_noise_volume`、`hammer_cock_sound` 与 `da_dispersion_penalty`，对应 `SINGLE_ACTION` / `DA_SA` / `DAO` 击锤待击状态、双动惩罚及 `"fire_gun"` 下的 `"hammer_cock"` 音效变体接口。
 
 ---
 

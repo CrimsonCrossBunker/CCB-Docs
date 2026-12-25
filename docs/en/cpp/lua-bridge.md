@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e1431f261a4ad9b2299a83e884298287ef638f165ed5a19df6998cad92138237
+translation_source_fingerprint: 3a0f7af8c669f7e2056aedfe2525fab33b5628bdcc8bdaef404c589f09527198
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -146,6 +146,7 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
 - **Character script state serialization (`src/scripting/lua_platform/lua_platform_state.cpp`)**: `character_script_state::serialize()` serializes persistent mod state objects via `JsonOut::write_raw_value()` rather than accessing `JsonOut::get_stream()` directly.
 - **LuaLS method signature alignment (`data/lua/types/ccb_platform_v1.d.lua`)**: `GameHandle:locator()`, `UnitValue:value(unit)`, `UnitValue:is_integral()`, and `TimeDuration:value(unit)` are declared and exported in `data/lua/reference/ccb_platform_api_v1.json` as method function signatures matching their native `sol2` bindings.
 - **Canvas frame rate and per-frame input snapshots (`ccb.presentation.canvas` / `PlatformCanvasContext`)**: Adds `options.fps` (up to a 60 FPS frame loop) and per-frame input queries `key_down(key)`, `key_pressed(key)`, and `mouse()` (returning `PlatformCanvasMouseState`) for interactive native canvas scripts.
+- **Static firearm hammer & double-action field exports (`static_items_fields.cpp` / `ccb_platform_v1.d.lua`)**: `write_item_gun()` and `StaticItemGun` export five optional gun fields: `hammer_cock_time`, `hammer_cock_noise`, `hammer_cock_noise_volume`, `hammer_cock_sound`, and `da_dispersion_penalty`, supporting `SINGLE_ACTION` / `DA_SA` / `DAO` hammer-cocking state, double-action trigger penalties, and the `"hammer_cock"` exact SFX variant under `"fire_gun"`.
 
 ---
 
