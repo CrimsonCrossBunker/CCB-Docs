@@ -15784,7 +15784,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8ef227d6eb88eb4e40cfcf30236e4bfbf018727632f65ef1806ea592309dfe41",
+      "translation_source_fingerprint": "e99167af35494db39d46f9bbaddab6b16917245e3e519676913f97a5d1f86b3a",
       "prerequisites": [
         "platforms.ui"
       ],
@@ -15848,7 +15848,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8ef227d6eb88eb4e40cfcf30236e4bfbf018727632f65ef1806ea592309dfe41",
+      "translation_source_fingerprint": "e99167af35494db39d46f9bbaddab6b16917245e3e519676913f97a5d1f86b3a",
       "prerequisites": [
         "platforms.ui"
       ],

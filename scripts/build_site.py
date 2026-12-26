@@ -109,11 +109,20 @@ def stage_language(
     source_dir = BUILD_ROOT / language
     source_dir.mkdir(parents=True, exist_ok=True)
 
+    copied_image_dirs: set[Path] = set()
     for page in pages:
         source = page_source(page)
         destination = source_dir / page["path"]
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
+        image_dir = source.parent / "img"
+        if image_dir.is_dir() and image_dir not in copied_image_dirs:
+            shutil.copytree(
+                image_dir,
+                destination.parent / "img",
+                dirs_exist_ok=True,
+            )
+            copied_image_dirs.add(image_dir)
 
     # Draft pages that are referenced by published pages are staged so
     # production link checks pass, without entering the navigation.

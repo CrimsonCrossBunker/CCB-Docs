@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8ef227d6eb88eb4e40cfcf30236e4bfbf018727632f65ef1806ea592309dfe41
+translation_source_fingerprint: e99167af35494db39d46f9bbaddab6b16917245e3e519676913f97a5d1f86b3a
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -130,3 +130,138 @@ Items, monsters, terrain, and furniture accept an optional `color_grading_mask` 
 
 - With `copy-from`, omitting inherits, `{}` sets an identity mask, and `null` clears inheritance. In Lua (`ccb.content.Item`/`Monster`/`Terrain`/`Furniture`), supply `color_grading_mask` as a table; query/mutate runtime overrides on live items and creatures via `ccb.services.items` and `ccb.services.creatures` `get_color_grading_mask` / `set_color_grading_mask`.
 - Weather-frozen flesh zombies request the `frozen` variant (`mon_zombie_var_frozen`, or `rid_<monster_id>_var_frozen` when mounted); when absent, the renderer automatically tints the regular sprite with `#64A0EB` at `0.35` intensity.
+
+## State Modifiers (UV Pixel Offsetting)
+
+> Provenance & attribution: Ported from Cataclysm-BN PR [#7929](https://github.com/cataclysmbn/Cataclysm-BN/pull/7929) by **AzmodiusX (Jarreth Weiler)** (commit range `9fbc54523b6318cf485cee9123a7f319cae4801c..3fb764cee73080a1ddde054400d3eaa69856532c`, license `CC-BY-SA-3.0`), adapted to CCB's SDL3 renderer and decoupled `character_state_snapshot`.
+
+State modifiers let tilesets and `mod_tileset` packs dynamically adjust character and overlay sprites at runtime based on character state (crouching, downed, lying down, activity, body size) using **UV mapping images**, avoiding separate artwork for every pose.
+
+### UV Mapping Modes
+
+Each modifier sprite encodes horizontal sampling (X) in its red channel (R) and vertical sampling (Y) in its green channel (G). Blue (B) is ignored, and `alpha = 0` renders transparent:
+
+- **Offset mode (`"use_offset": true`, default)**: `(127, 127)` is neutral (no displacement), `0` shifts `-127` pixels, and `255` shifts `+128` pixels. Multiple modifiers stack additively. Good for small local regions without rounding artifacts.
+- **Normalized mode (`"use_offset": false`)**: R/G encode normalized absolute coordinates inside the modifier sprite's own bounds (`(0, 0)` bottom-left, `(255, 255)` top-right). Rotating or scaling the UV image directly rotates or scales the sprite, and multiple modifiers chain by resampling through each other.
+
+### `tiles-new` JSON Structure
+
+Add a `state-modifiers` array alongside `tiles` inside a `tiles-new` entry in `tile_config.json` or `mod_tileset.json` (with optional `global-warp-whitelist` / `global-warp-blacklist` defaults):
+
+```json
+{
+  "type": "mod_tileset",
+  "compatibility": [ "UNDEAD_PEOPLE_BASE", "UNDEAD_PEOPLE", "MSX++DEAD_PEOPLE" ],
+  "tiles-new": [
+    {
+      "file": "uv-tiles-ex.png",
+      "sprite_width": 64,
+      "sprite_height": 96,
+      "sprite_offset_x": -16,
+      "sprite_offset_y": -48,
+      "tiles": [],
+      "state-modifiers": [
+        {
+          "id": "movement_mode",
+          "override": false,
+          "use_offset": false,
+          "blacklist": [ "wielded_" ],
+          "tiles": [
+            { "id": "walk", "fg": null },
+            { "id": "crouch", "fg": 2 },
+            { "id": "run", "fg": null }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Modifier Group Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | string | Modifier group identifier; must match one of the supported groups below. |
+| `override` | bool | If `true` and the active state resolves to a non-null `fg` sprite, lower-priority groups are skipped. Default: `false`. |
+| `use_offset` | bool | `true` for offset mode, `false` for normalized UV mode. Default: `true`. |
+| `tiles` | array | Required list of state-to-sprite mappings. |
+| `whitelist` | array | Optional. Only apply to overlays matching these prefixes. |
+| `blacklist` | array | Optional. Exclude overlays matching these prefixes. |
+
+#### `tiles` Entry Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | string | State identifier within the group. |
+| `fg` | int / null | Local sprite index within the current atlas sheet; `null` or omitted means identity (no change). |
+| `offset_x` | int | Optional per-tile override for `sprite_offset_x` (for oversized modifier sprites). |
+| `offset_y` | int | Optional per-tile override for `sprite_offset_y` (for oversized modifier sprites). |
+
+#### Global `tiles-new` Filter Fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `global-warp-whitelist` | array | Default whitelist prefixes when a group defines neither `whitelist` nor `blacklist`. |
+| `global-warp-blacklist` | array | Default blacklist prefixes when a group defines neither `whitelist` nor `blacklist`. |
+
+### Supported Modifier Groups
+
+| Group ID | States | Description |
+| --- | --- | --- |
+| `movement_mode` | `walk`, `run`, `crouch`, `prone` | Character movement stance (CCB models prone as the `prone` move mode) |
+| `downed` | `normal`, `downed` | Whether character has the `downed` effect |
+| `lying_down` | `normal`, `lying` | Whether character has the `lying_down` effect (e.g., sleeping) |
+| `activity` | `none`, activity IDs | Current activity (e.g., `ACT_CRAFT`, `ACT_READ`) |
+| `body_size` | `tiny`, `small`, `medium`, `large`, `huge` | Character body size (affected by mutations) |
+
+### Priority, Overrides, and Overlay Filtering
+
+- Groups are evaluated in array order (index `0` = highest priority). When `"override": true` triggers on a non-null `fg` modifier, all lower-priority groups are skipped.
+- A `mod_tileset` group replaces an existing group when `(id, whitelist, blacklist)` matches after sorting and deduplicating filter lists.
+- Filters match overlay ID prefixes (e.g., `"wielded_"` matches `"wielded_katana"`; common prefixes include `worn_`, `mutation_`, `effect_`, and `bionic_`). Specifying either filter on a group overrides the global filter lists.
+- **Base sprite behavior**: The base character sprite (skin, eyes, hair) is not an overlay and has no prefix. Groups with a `whitelist` never apply to the base sprite; groups with only a `blacklist` (or no filters) apply normally. Keep filters for duplicate group IDs mutually exclusive (e.g., one `blacklist: ["wielded_"]` and one `whitelist: ["wielded_"]`).
+- **Status icon guard**: Floating status icons (`effect_*` and movement-mode badges such as `crouch`, `run`, `prone`) are excluded from UV warping so they remain upright instead of rotating with the character.
+
+### Authoring Normalized UV Sprites (`use_offset = false`)
+
+1. Start from the identity UV map:
+
+![UV identity map](img/uv_identity.png){ width="128" height="128" }
+
+2. Translate, rotate, or scale pixels in that UV map to produce the desired deformation on the character sprite:
+
+<details markdown="1"><summary>Standing</summary>
+
+Unedited identity UV map:
+
+![UV identity map](img/uv_identity.png){ width="256" height="256" }
+![Standing result](img/uv_identity_result.png){ width="256" height="256" }
+
+</details>
+
+<details markdown="1"><summary>Crouching</summary>
+
+Most UVs are shifted downward with the topmost pixels dropped:
+
+![UV crouch map](img/uv_crouch.png){ width="256" height="256" }
+![Crouching result](img/uv_crouch_result.png){ width="256" height="256" }
+
+</details>
+
+<details markdown="1"><summary>Lying Down</summary>
+
+The whole UV image is rotated and shifted slightly downward:
+
+![UV lying down map](img/uv_lying_down.png){ width="256" height="256" }
+![Lying down result](img/uv_lying_down_result.png){ width="256" height="256" }
+
+</details>
+
+### Bounds, Limitations, and Performance
+
+- Modifiers only affect the rectangle covered by `sprite_width × sprite_height` at `(sprite_offset_x, sprite_offset_y)`; source pixels outside those bounds pass through unchanged. The bundled example mod `data/mods/Dynamic_Character/` uses `64×96` at `(-16, -48)` to cover oversized overlays such as wielded weapons.
+- Because tiles draw row by row from top to bottom, warped pixels extending **downward** into the next row can be overwritten by that row's terrain. Extensions upward, left, or right render normally.
+- Toggle the feature at runtime via graphics option `STATE_MODIFIERS` (*Character state modifiers*, default `true`, requires `USE_TILES`). CCB retains CPU surfaces only for sprite indices actually referenced by `state-modifiers` and caches warped GPU textures by `(source sprite, composite hash, sprite_offset)`.
+- The bundled example mod lives at `data/mods/Dynamic_Character/` (using Lua-first `mod.lua` + `main.lua` + `tileset.lua`, with `id = "sample-uv-mod"`, `category = "graphical"`, `dependencies = { "ccb" }`, declaring `state_modifiers` through `ccb.services.tileset.register`).
+- In Lua-first `ccb.services.tileset.register`, atlas tables also accept `state_modifiers`, `global_warp_whitelist`, and `global_warp_blacklist` (snake_case fields, `fg` as `integer | nil`; modifier-only atlases with `tiles = {}` are accepted).
