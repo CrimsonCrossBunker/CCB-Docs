@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cba8c0001c36e3ccf40f5dfd1552a1cd1b63161337d33826010ccc7f04434311
+translation_source_fingerprint: e99167af35494db39d46f9bbaddab6b16917245e3e519676913f97a5d1f86b3a
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -221,18 +221,7 @@ Add a `state-modifiers` array alongside `tiles` inside a `tiles-new` entry in `t
 - A `mod_tileset` group replaces an existing group when `(id, whitelist, blacklist)` matches after sorting and deduplicating filter lists.
 - Filters match overlay ID prefixes (e.g., `"wielded_"` matches `"wielded_katana"`; common prefixes include `worn_`, `mutation_`, `effect_`, and `bionic_`). Specifying either filter on a group overrides the global filter lists.
 - **Base sprite behavior**: The base character sprite (skin, eyes, hair) is not an overlay and has no prefix. Groups with a `whitelist` never apply to the base sprite; groups with only a `blacklist` (or no filters) apply normally. Keep filters for duplicate group IDs mutually exclusive (e.g., one `blacklist: ["wielded_"]` and one `whitelist: ["wielded_"]`).
-
-### Dedicated Per-State Sprite Override (`<id>_<state>`)
-
-When `STATE_MODIFIERS` is enabled, the renderer checks exact tile IDs for dedicated replacement sprites in priority order before falling back to UV warping. When a matching sprite exists, **that sprite is drawn directly with UV warp skipped** for that layer. This works in any tileset or `mod_tileset`, with or without `Dynamic_Character`:
-
-1. `_downed` (`downed` effect)
-2. `_lying` (`lying_down` effect)
-3. `_<movement_mode>` (when not `walk`, e.g., `_prone`, `_crouch`, `_run`)
-4. `_<activity>` (when not `none`, e.g., `_ACT_CRAFT`, `_ACT_READ`)
-5. `_<body_size>` (when not `medium`, e.g., `_tiny`, `_small`, `_large`, `_huge`)
-
-Examples: `player_male_prone`, `player_female_prone`, `npc_male_prone`, `worn_jeans_prone`, `wielded_katana_prone`. Floating status icons (`effect_*` and movement-mode badges such as `crouch`, `run`, `prone`) are excluded from both state-sprite override and UV warping.
+- **Status icon guard**: Floating status icons (`effect_*` and movement-mode badges such as `crouch`, `run`, `prone`) are excluded from UV warping so they remain upright instead of rotating with the character.
 
 ### Authoring Normalized UV Sprites (`use_offset = false`)
 
