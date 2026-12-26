@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e1431f261a4ad9b2299a83e884298287ef638f165ed5a19df6998cad92138237
+translation_source_fingerprint: 8908ada6c29a624692e40e9cd8ef1547598b8c4f9a789c5cbc1f9189b97d92bd
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -120,6 +120,21 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
   - `LuaScriptHookAdapter` 与 `LuaDomainScriptPortAdapter`（`lua_script_hook_adapter.{h,cpp}`、`lua_script_hook_adapter_ext.cpp`）实现上述接口。
   - 进程启动或无头运行初始化 `WorldRuntime` 时调用 `mount_lua_script_hook_registry(&rt)` 挂载，退出时调用 `unmount_lua_script_hook_registry(&rt)` 与 `lua_platform::shutdown()` 清理。
   - 静态同步钩子规格表已拆分为 `src/scripting/lua_platform/rt_hooks/hook_specs.cpp`，并新增只读观察钩子 **`on_monster_upgraded`**（在 `monster::try_upgrade()` 原地变形后触发，携带 `monster`、`from_type`、`to_type`、`position` 与 `reason` 字段，且原生 `services.variables` 会完整保留）。
+
+### 怪物实例级养殖/育种扩展（API 与钩子）
+
+- **L1 → L2 养殖钩子适配器**：
+  - L1 纯值计划结构定义于 `src/sim/scripting/domain_script_husbandry_types.h`（`MonsterDropEntry`、`MonsterRefillUddersPlan`、`MonsterShearPlan`、`ButcheryHarvestPlan`、`MonsterBeforeReproducePlan`），并在 `IDomainScriptPortExt`（`src/sim/scripting/domain_script_port_husbandry.cpp`）提供默认无操作实现，保持无 Lua 核心构建解耦。
+  - L2 适配器实现位于 `src/scripting/lua_platform/lua_script_hook_adapter_husbandry.cpp`、`src/scripting/lua_platform/rt_hooks/husbandry_handlers.cpp` 与 `src/scripting/lua_platform/creatures/creatures_husbandry.cpp`（在 `CATA_ENABLE_LUA_PLATFORM=OFF` 下回退到基类默认实现以保证虚表链接完整）。
+- **新增 11 个 `ccb.services.monsters.*` 实例 API**：
+  - 弹药/奶量：`get_ammo(monster, item_id)`、`set_ammo(monster, item_id, amount)`、`get_all_ammo(monster)`
+  - 宠物化：`make_pet(monster, actor?)`（封装 `monster::make_pet()` / `make_pet(Character&)`，含永久 `pet` 效果、友好状态与可选追踪及 `on_monster_tame` 触发）
+  - 繁殖控制：`get_reproduction(monster)`、`set_baby_timer(monster, time?)`、`set_reproduces(monster, reproduces)`
+  - 成长/升级控制：`get_upgrade_state(monster)`、`set_upgrade_time(monster, day)`、`set_upgrade_in_days(monster, days)`、`try_upgrade(monster, pin_time?)`
+- **新增 7 个运行时钩子与 `on_mon_death` 载荷增强**：
+  - 观察钩子（`observe`）：`on_monster_milk`（挤奶完成，`character`、`monster`、`item`、`amount`、`remaining`）、`on_monster_reproduce`（繁殖后，`monster`、`offspring`、`eggs`、`position`、`due_time`）、`on_egg_hatch`（孵化后，`egg`、`offspring`、`position`）。
+  - 拦截钩子（`intercept`）：`on_monster_refill_udders`（覆盖 `allow` / `amount` / `cooldown_turns`）、`on_monster_shear`（覆盖 `allow` / `drops` / `cooldown_turns`）、`on_butchery_harvest`（读取尸体句柄与 `action` / `monster_type`，覆盖 `allow` / `products`）、`on_monster_before_reproduce`（覆盖 `allow` / `count` / `next_interval_turns`）。
+  - `on_mon_death` 新增 `corpse`（生成尸体时的存活物品句柄）与 `monster_vars`（最多 256 项原生变量快照副本），便于将血统变量从死亡怪物迁移到尸体。
 
 ---
 

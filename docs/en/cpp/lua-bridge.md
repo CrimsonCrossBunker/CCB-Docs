@@ -50,7 +50,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e1431f261a4ad9b2299a83e884298287ef638f165ed5a19df6998cad92138237
+translation_source_fingerprint: 8908ada6c29a624692e40e9cd8ef1547598b8c4f9a789c5cbc1f9189b97d92bd
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -120,6 +120,21 @@ To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass
   - `LuaScriptHookAdapter` and `LuaDomainScriptPortAdapter` (`lua_script_hook_adapter.{h,cpp}`, `lua_script_hook_adapter_ext.cpp`) implement the L1 ports.
   - Startup and `ccb_headless` initialization call `mount_lua_script_hook_registry(&rt)` to bind Lua dispatch onto `WorldRuntime`, and teardown calls `unmount_lua_script_hook_registry(&rt)` + `lua_platform::shutdown()`.
   - The static synchronous hook catalog is split into `src/scripting/lua_platform/rt_hooks/hook_specs.cpp` and adds the observe-only **`on_monster_upgraded`** hook (fired after each in-place `monster::try_upgrade()` type change with `monster`, `from_type`, `to_type`, `position`, and `reason`, while preserving native `services.variables`).
+
+### Monster Husbandry Instance Extensions (APIs & Hooks)
+
+- **L1 -> L2 husbandry hook adapter**:
+  - Pure C++ L1 plan structs live in `src/sim/scripting/domain_script_husbandry_types.h` (`MonsterDropEntry`, `MonsterRefillUddersPlan`, `MonsterShearPlan`, `ButcheryHarvestPlan`, `MonsterBeforeReproducePlan`) with default no-op implementations on `IDomainScriptPortExt` in `src/sim/scripting/domain_script_port_husbandry.cpp`, keeping non-Lua core builds decoupled.
+  - L2 dispatch and bindings live in `src/scripting/lua_platform/lua_script_hook_adapter_husbandry.cpp`, `src/scripting/lua_platform/rt_hooks/husbandry_handlers.cpp`, and `src/scripting/lua_platform/creatures/creatures_husbandry.cpp` (falling back to the base no-op methods inside each method body when `CATA_ENABLE_LUA_PLATFORM=OFF` so vtable linkage stays intact).
+- **11 new `ccb.services.monsters.*` instance APIs**:
+  - Ammo / milk reserve: `get_ammo(monster, item_id)`, `set_ammo(monster, item_id, amount)`, `get_all_ammo(monster)`
+  - Pet conversion: `make_pet(monster, actor?)` (wraps `monster::make_pet()` / `make_pet(Character&)` with permanent `pet` effect, friendly state, and optional tracking plus `on_monster_tame`)
+  - Reproduction control: `get_reproduction(monster)`, `set_baby_timer(monster, time?)`, `set_reproduces(monster, reproduces)`
+  - Growth / upgrade control: `get_upgrade_state(monster)`, `set_upgrade_time(monster, day)`, `set_upgrade_in_days(monster, days)`, `try_upgrade(monster, pin_time?)`
+- **7 new runtime hooks & `on_mon_death` payload additions**:
+  - Observe hooks: `on_monster_milk` (`character`, `monster`, `item`, `amount`, `remaining`), `on_monster_reproduce` (`monster`, `offspring`, `eggs`, `position`, `due_time`), and `on_egg_hatch` (`egg`, `offspring`, `position`).
+  - Intercept hooks: `on_monster_refill_udders` (`allow`, `amount`, `cooldown_turns`), `on_monster_shear` (`allow`, `drops`, `cooldown_turns`), `on_butchery_harvest` (live `corpse`, `monster_type`, `action`; overrides `allow`, `products`), and `on_monster_before_reproduce` (`allow`, `count`, `next_interval_turns`).
+  - `on_mon_death` adds `corpse` (live handle to the generated corpse item) and `monster_vars` (snapshot copy of up to 256 native monster variables) so mods can copy lineage state from the dying monster onto the corpse.
 
 ---
 
