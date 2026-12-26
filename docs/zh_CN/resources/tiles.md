@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 33b31bdbd9c6a79298b3f5630267a0d93a330265e0ebbfd2a9cbc675fc30931e
+translation_source_fingerprint: cba8c0001c36e3ccf40f5dfd1552a1cd1b63161337d33826010ccc7f04434311
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -218,6 +218,18 @@ source repository/path、可得作者、license 与转换。
 - 当 `mod_tileset` 定义了与基础 tileset 具有相同 `(id, whitelist, blacklist)`（过滤列表排序去重后比较）的组时，会替换原有定义。
 - 过滤按叠加层 ID 前缀匹配（如 `"wielded_"` 匹配 `"wielded_katana"`，常见前缀还有 `worn_`、`mutation_`、`effect_`、`bionic_`）。若某组指定了任意过滤数组，则覆盖全局过滤。
 - **基础贴图行为**：角色基础贴图（皮肤/五官/头发）不是叠加层，不带前缀。因此带 `whitelist` 的组不会作用于基础贴图；仅带 `blacklist` 或无过滤器的组会正常作用于基础贴图。建议将同 ID 的互斥过滤组拆分（一组 `blacklist: ["wielded_"]`，一组 `whitelist: ["wielded_"]`），避免重叠冲突。
+
+### 专用状态贴图覆写接口（`<id>_<state>`）
+
+当 `STATE_MODIFIERS` 开启时，渲染器会先按优先级检查基础角色或叠加层是否存在专用状态贴图（精确 tile ID 查找），**存在则直接使用专用贴图并跳过该层的 UV 变形**；不存在时再回退到原贴图与 UV 修饰器。该接口独立于 `Dynamic_Character` 模组，任意 tileset 或 `mod_tileset` 都可直接使用：
+
+1. `_downed`（倒地效果 `downed`）
+2. `_lying`（躺下效果 `lying_down`）
+3. `_<movement_mode>`（非 `walk` 时，如 `_prone`、`_crouch`、`_run`）
+4. `_<activity>`（非 `none` 时，如 `_ACT_CRAFT`、`_ACT_READ`）
+5. `_<body_size>`（非 `medium` 时，如 `_tiny`、`_small`、`_large`、`_huge`）
+
+示例：`player_male_prone`、`player_female_prone`、`npc_male_prone`、`worn_jeans_prone`、`wielded_katana_prone`。头顶状态图标（`effect_*` 与移动姿态角标如 `crouch`、`run`、`prone`）不会被状态贴图覆写或 UV 旋转变形。
 
 ### 制作归一化 UV 修饰图示例（`use_offset = false`）
 
