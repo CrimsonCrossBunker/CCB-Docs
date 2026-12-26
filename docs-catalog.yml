@@ -9134,7 +9134,7 @@ pages:
   translation_group: resources.tiles
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: dfdb55858795ebbe0f85430cf035a4ac5fdbc396df01d6d5c094325684c20912
+  translation_source_fingerprint: 33b31bdbd9c6a79298b3f5630267a0d93a330265e0ebbfd2a9cbc675fc30931e
   prerequisites: &id482
   - platforms.ui
   depends_on: &id483 []
@@ -9179,7 +9179,7 @@ pages:
   translation_group: resources.tiles
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: dfdb55858795ebbe0f85430cf035a4ac5fdbc396df01d6d5c094325684c20912
+  translation_source_fingerprint: 33b31bdbd9c6a79298b3f5630267a0d93a330265e0ebbfd2a9cbc675fc30931e
   prerequisites: *id482
   depends_on: *id483
   redirect_from: *id003

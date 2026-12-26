@@ -71884,7 +71884,7 @@ Add a `state-modifiers` array alongside `tiles` inside a `tiles-new` entry in `t
 
 | Group ID | States | Description |
 | --- | --- | --- |
-| `movement_mode` | `walk`, `run`, `crouch` | Character movement stance |
+| `movement_mode` | `walk`, `run`, `crouch`, `prone` | Character movement stance (CCB models prone as the `prone` move mode) |
 | `downed` | `normal`, `downed` | Whether character has the `downed` effect |
 | `lying_down` | `normal`, `lying` | Whether character has the `lying_down` effect (e.g., sleeping) |
 | `activity` | `none`, activity IDs | Current activity (e.g., `ACT_CRAFT`, `ACT_READ`) |
@@ -72081,7 +72081,7 @@ source repository/path、可得作者、license 与转换。
 
 | 分组 ID | 状态值 | 说明 |
 | --- | --- | --- |
-| `movement_mode` | `walk`、`run`、`crouch` | 角色移动姿态 |
+| `movement_mode` | `walk`、`run`、`crouch`、`prone` | 角色移动姿态（CCB 俯卧为 `prone` 移动模式） |
 | `downed` | `normal`、`downed` | 角色是否处于倒地效果（`downed`） |
 | `lying_down` | `normal`、`lying` | 角色是否躺下（`lying_down`，如睡眠） |
 | `activity` | `none` 或活动 ID | 当前活动（如 `ACT_CRAFT`、`ACT_READ`） |

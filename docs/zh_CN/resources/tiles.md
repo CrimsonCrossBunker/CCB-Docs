@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: dfdb55858795ebbe0f85430cf035a4ac5fdbc396df01d6d5c094325684c20912
+translation_source_fingerprint: 33b31bdbd9c6a79298b3f5630267a0d93a330265e0ebbfd2a9cbc675fc30931e
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -206,7 +206,7 @@ source repository/path、可得作者、license 与转换。
 
 | 分组 ID | 状态值 | 说明 |
 | --- | --- | --- |
-| `movement_mode` | `walk`、`run`、`crouch` | 角色移动姿态 |
+| `movement_mode` | `walk`、`run`、`crouch`、`prone` | 角色移动姿态（CCB 俯卧为 `prone` 移动模式） |
 | `downed` | `normal`、`downed` | 角色是否处于倒地效果（`downed`） |
 | `lying_down` | `normal`、`lying` | 角色是否躺下（`lying_down`，如睡眠） |
 | `activity` | `none` 或活动 ID | 当前活动（如 `ACT_CRAFT`、`ACT_READ`） |

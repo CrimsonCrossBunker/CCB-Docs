@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: dfdb55858795ebbe0f85430cf035a4ac5fdbc396df01d6d5c094325684c20912
+translation_source_fingerprint: 33b31bdbd9c6a79298b3f5630267a0d93a330265e0ebbfd2a9cbc675fc30931e
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -209,7 +209,7 @@ Add a `state-modifiers` array alongside `tiles` inside a `tiles-new` entry in `t
 
 | Group ID | States | Description |
 | --- | --- | --- |
-| `movement_mode` | `walk`, `run`, `crouch` | Character movement stance |
+| `movement_mode` | `walk`, `run`, `crouch`, `prone` | Character movement stance (CCB models prone as the `prone` move mode) |
 | `downed` | `normal`, `downed` | Whether character has the `downed` effect |
 | `lying_down` | `normal`, `lying` | Whether character has the `lying_down` effect (e.g., sleeping) |
 | `activity` | `none`, activity IDs | Current activity (e.g., `ACT_CRAFT`, `ACT_READ`) |
