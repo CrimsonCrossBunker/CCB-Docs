@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from check_site_quality import (  # noqa: E402
     check_contrast,
     check_markdown_alt_text,
+    check_toc_headings,
     check_writing_quality,
     contrast_ratio,
 )
@@ -45,6 +46,13 @@ class SiteQualityTests(unittest.TestCase):
         self.assertTrue(any("Cookbook" in e for e in errs))
         self.assertTrue(any("领域服务" in e for e in errs))
         self.assertTrue(any("exceeds" in e for e in errs))
+
+        toc_errs = check_toc_headings(
+            "docs/zh_CN/api/lua/v1/cookbook/items-and-recipes.md",
+            "## 1. 先做新物品\n### 逐项看懂它\n### 口袋（Pocket）\n",
+            "zh_CN",
+        )
+        self.assertEqual(len(toc_errs), 3)
 
 
 if __name__ == "__main__":

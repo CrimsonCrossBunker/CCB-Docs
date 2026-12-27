@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1684eae77f8a2382a9e7332c9b7e232dc4888ce96b59ffcd8cee6a54feffe0da
+translation_source_fingerprint: d4f29ca3e72164ee031c873977c0195b5bd89a135f36e27f93af35b17ef870f4
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -97,7 +97,7 @@ end
 
 ## Top-level `ccb.services` shortcuts
 
-### CcbPlatformServices
+### `ccb.services` {#ccbplatformservices}
 
 <!-- ccb-lua-class:CcbPlatformServices -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16427</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16427)

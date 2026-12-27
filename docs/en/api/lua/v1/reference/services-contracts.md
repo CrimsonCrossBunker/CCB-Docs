@@ -44,7 +44,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5e8e729c42cad5abb5586c733415bcb3322882fb717e9849874224ea24324625
+translation_source_fingerprint: 5ced26066165cfb66efaea9692cdea6419304f96a5e24a498b58add33265fb6e
 prerequisites:
 - api.lua.platform-v1.overview
 - api.lua.v1.reference.services
@@ -92,110 +92,279 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.services-contracts%29%3A+&body=Document+ID%3A+api.lua.v1.reference.services-contracts%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# `ccb.services` Return Values & Pitfalls Guide
+# Return Values & Pitfalls
 
-The single biggest trap when calling `ccb.services.*` is assuming every function wraps success in `{ ok = true, value = ... }`. Memorize these three return patterns and your checks will always match the engine.
+Every call across the 68 submodules under `ccb.services.*` enforces **fail-closed validation** and **detached value copies**: Lua scripts never hold raw C++ pointers and never mutate the wrong object after an entity dies, moves across pockets, or unloads from the reality bubble.
+
+To balance strict safety with fast spatial queries, `ccb.services` uses three return conventions, three bounded pagination cursor styles, generation-checked handles and domain tokens, and explicit coordinate frames. Mastering these shared contracts keeps your service calls bug-free across the entire API surface.
+
+[Services Overview](services.md) · [Characters & Stats](services-characters.md) · [Combat, Monsters & Spells](services-combat.md) · [Items, Inventory & Trade](services-items.md) · [World, Map & Vehicles](services-world.md) · [NPCs, Factions & Missions](services-npcs.md) · [Time, UI & Utilities](services-utility.md)
 
 ---
 
-## 1. Three Return Patterns at a Glance
+## Three Return Contracts
 
-### Pattern 1: Mutations & entity reads — check `res.ok`
+The single most common mistake when learning `ccb.services.*` is assuming every function wraps its return value in `{ ok = true, value = ... }`. Services follow three distinct patterns based on what they touch:
 
-Most services that change game state or inspect live handles return `{ ok = true, value = ... }` on success, or `{ ok = false, error = { code, message } }` on failure:
+### Standard Result Envelope
+
+Functions that **mutate game state** or **inspect live entities via handles or tokens** return a `CcbResult` table: `{ ok = true, value = ... }` on success, or `{ ok = false, error = { code = string, message = string } }` when rejected.
 
 ```lua
+local ccb = require("ccb")
+local avatar = ccb.services.handles.avatar()
+
 local res = ccb.services.characters.snapshot(avatar)
 if not res.ok then
-    ccb.services.message("Read failed: " .. res.error.message)
+    ccb.log.warn("Snapshot failed [" .. res.error.code .. "]: " .. res.error.message)
     return
 end
-local name = res.value.name
+local actor_name = res.value.name
 ```
 
-### Pattern 2: `nearby` / `visible_monsters` queries — only failure sets `ok == false`
+- **`res.ok` (`boolean`)**: True only when the operation succeeded and `res.value` is populated; false when `res.error` is present.
+- **`res.error.code` (`string`)**: Stable machine-readable code suitable for branching, paired with human-readable `res.error.message`. Common error codes include:
+    - **Runtime / world generation invalidation**: `"stale_runtime"` (after hot reload or runtime shutdown), `"stale_world"` (after world reload or session switch).
+    - **Entity identity expiration**: `"stale_identity"`, `"stale_avatar_identity"`, `"stale_monster_identity"`, `"stale_item"`, `"stale_vehicle"`, `"stale_vehicle_part"`, `"stale_camp"` (the referenced entity died, changed holders, was replaced, or left the loaded bubble).
+    - **Handle kind or subtype mismatch**: `"wrong_kind"` (e.g., passing an item handle to a creature service), `"wrong_subtype"` (e.g., passing a monster handle to a Character-only API or an NPC handle to an avatar-only API), `"wrong_vehicle"`.
+    - **Domain rejection**: `"invalid_item"`, `"invalid_camp"`, `"unsupported_vehicle_mutation"` (mutating a read-only vehicle zone), `"unsupported_transfer"` (partially splitting a non-empty container stack).
+- **Mutating service families returning `CcbResult`**:
+    - `services.activities`: `clear_backlog`, `dismount`, `drop_nonfavorite_items`, `read`, `resume`, `socialize`, `start_training`, `suspend`, `target_practice`, `wait_for_npc`.
+    - `services.npcs`: `stop_temporary_following`, `make_neutral`, `start_fleeing`, `start_mugging`, `join_player`, `leave_player`, `set_guarding`, `become_hostile`, `warn_player_departure`, `clear_stolen_item_claim`, `destinations`, `plan_travel`, `set_goal`, `lead_to`, `set_guard_position`, `companion_state`, `set_companion_role`, `open_companion_missions`, `offer_item`, `open_control_menu`, `take_control`.
+    - `services.overmap`: `closest(origin, options?)`, `closest_city(origin, known?)`, `random(origin, options?)` (when nothing matches, `res.ok == true` and `res.value == nil`).
+    - `services.gameplay.environment.clear_saved_dimension(dimension)`.
 
-These three queries return a **plain data table** when valid, and `{ ok = false, error = ... }` only when the handle or map is invalid. **Never write `if page.ok then`!**
+### Direct Spatial Query Tables
+
+Exactly **three high-frequency nearby creature queries** return their data table directly on success (`page.ok` is `nil`!) and return `{ ok = false, error = ... }` **only** when the observer handle or map is invalid.
+
+**Never write `if page.ok then` on these three calls—always test `if page.ok == false then`:**
 
 ```lua
-local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
+local ccb = require("ccb")
+
+local page = ccb.services.creatures.nearby(avatar, {
+    radius = 12,
+    kind = "monster",
+    attitude = "hostile",
+    visible_only = true,
+    limit = 32,
+})
 if page.ok == false then
     return
 end
 for _, entry in ipairs(page.items) do
-    -- entry.handle, entry.snapshot
+    -- entry.handle is a live GameHandle; entry.snapshot is CcbCreatureSnapshot
 end
 ```
 
-### Pattern 3: Read-only catalogs & helpers — plain table or value
+| Direct-Table Call | Success Return Table | Failure Return |
+| --- | --- | --- |
+| `services.creatures.nearby(observer, options?)` | `CcbCreatureNearbyPage` (`items`, `total`, `returned`, `offset`, `radius`, `limit`, `kind`, `attitude`, `origin`, `visible_only`, `include_avatar`, `include_hallucinations`, `has_more`, `truncated`) | `{ ok = false, error }` |
+| `services.characters.nearby(observer, options?)` | `CcbCharacterNearbyPage` (same pagination and filter fields, restricted to characters/NPCs/avatars) | `{ ok = false, error }` |
+| `services.creatures.visible_monsters(observer, direction)` | `CcbVisibleMonsterSummary` (`direction`, `count`, `type_count`, `present`, `dangerous`) | `{ ok = false, error }` |
 
-Definition lookups, limits, options, and math helpers return plain tables, arrays, or scalars with **no `.ok` field at all**:
+### Read-Only Catalogs and Helpers
+
+Definition catalogs, engine limits, active Mod checks, and pure value/coordinate constructors return plain tables, arrays, or scalars with **no `.ok` field at all**:
 
 ```lua
+local ccb = require("ccb")
+
 local limits = ccb.services.recipes.limits()
 local def = ccb.services.spells.definition("my_spell")
 local active = ccb.services.mods.is_active("dda")
 ```
 
----
-
-## 2. Which Service Uses Which Pattern?
-
-### A. Plain table on success, `ok == false` only on failure (3 functions)
-
-| Call | Success return | Failure return |
-| --- | --- | --- |
-| `services.creatures.nearby(observer, options?)` | `CcbCreatureNearbyPage` (`items`, `total`, `returned`, `offset`, `radius`, `limit`, `kind`, `attitude`, `origin`, `visible_only`, `include_avatar`, `include_hallucinations`, `has_more`, `truncated`) | `{ ok = false, error }` |
-| `services.characters.nearby(observer, options?)` | `CcbCharacterNearbyPage` (same paging and filter fields) | `{ ok = false, error }` |
-| `services.creatures.visible_monsters(observer, direction)` | `CcbVisibleMonsterSummary` (`direction`, `count`, `type_count`, `present`, `dangerous`) | `{ ok = false, error }` |
-
-### B. Plain tables / scalars (no `.ok` wrapper)
-
-| Category | Calls |
+| Category | Plain-Return Calls |
 | --- | --- |
-| **NPC & vehicle definitions** | `services.npcs.{classes, class}`, `services.vehicles.{definitions, definition}` |
-| **Other catalogs** | `achievements.{definitions, definition}`, `addictions.{definitions, definition}`, `bionics.{definitions, definition}`, `martial_arts.{definitions, definition, technique_definitions}`, `mutations.{definitions, definition}`, `proficiencies.{definitions, definition, categories, category}`, `skills.{definitions, definition}`, `spells.{definitions, definition}`, `statistics.{definitions, definition, transformations, event_types}`, `vitamins.{definitions, definition}`, `spawns.group_members` |
+| **Content catalogs** | `npcs.{classes, class}`, `vehicles.{definitions, definition}`, `achievements.{definitions, definition}`, `addictions.{definitions, definition}`, `bionics.{definitions, definition}`, `martial_arts.{definitions, definition, technique_definitions}`, `mutations.{definitions, definition}`, `proficiencies.{definitions, definition, categories, category}`, `skills.{definitions, definition}`, `spells.{definitions, definition}`, `statistics.{definitions, definition, transformations, event_types}`, `vitamins.{definitions, definition}`, `spawns.group_members` |
 | **Limits & environment** | `recipes.limits()`, `requirements.limits()`, `overmap.limits()`, `time.{snapshot, calendar, limits}`, `constants.snapshot()`, `safety.snapshot()`, `messages.recent(limit?)`, `mods.{active, is_active}`, `options.get(name)` |
-| **World & overmap queries** | `world.{bounds, dimension, has_line_of_sight, tile_has_flag, light_level, field_strength, region, items_nearby, vehicles}`, `overmap.{search, matches, is_camp, is_camp_start, is_in_city}` |
-| **Value types, registry & helpers** | `coords.*`, `enums.*`, `serde.*`, `units.*`, `random.real`, `registry.{kinds, get, list, revision, monster_default_faction}`, `registry.definitions.{kinds, describe, exists, get, list, revision}`, `sound.{play, play_ambient, channels}`, `targeting.*` |
-
-### C. Mutating services returning `{ ok, value, error }`
-
-In addition to standard entity calls, these methods all return a result table with `.ok`:
-
-- `services.activities`: `clear_backlog`, `dismount`, `drop_nonfavorite_items`, `read`, `resume`, `socialize`, `start_training`, `suspend`, `target_practice`, `wait_for_npc`.
-- `services.gameplay.environment.clear_saved_dimension(dimension)`.
-- `services.npcs`: `stop_temporary_following`, `make_neutral`, `start_fleeing`, `start_mugging`, `join_player`, `leave_player`, `set_guarding`, `become_hostile`, `warn_player_departure`, `clear_stolen_item_claim`, `destinations`, `plan_travel`, `set_goal`, `lead_to`, `set_guard_position`, `companion_state`, `set_companion_role`, `open_companion_missions`, `offer_item`, `open_control_menu`, `take_control`.
-- `services.overmap`: `closest(origin, options?)`, `closest_city(origin, known?)`, `random(origin, options?)`.
+| **World & overmap reads** | `world.{bounds, dimension, has_line_of_sight, tile_has_flag, light_level, field_strength, region, items_nearby, vehicles}`, `overmap.{search, matches, is_camp, is_camp_start, is_in_city}` |
+| **Values & registries** | `coords.*`, `enums.*`, `serde.*`, `units.*`, `random.real`, `registry.{kinds, get, list, revision, monster_default_faction}`, `registry.definitions.{kinds, describe, exists, get, list, revision}`, `sound.{play, play_ambient, channels}`, `targeting.*` |
 
 ---
 
-## 3. Tricky Signatures & Recent Updates
+## Pagination and Cursors
+
+To prevent unbounded memory spikes or frame stalls, every collection query in CCB is bounded and uses one of three pagination styles depending on the underlying store.
+
+### Offset and Limit Pages
+
+Most flat list queries (`creatures.nearby`, `missions.active`, `zones.list`, `factions.list`, `hordes.*`, `vehicles.definitions`) accept `offset` and `limit` inside `options` and return `has_more` (or `truncated`) on the page table:
+
+```lua
+local ccb = require("ccb")
+
+local offset = 0
+local limit = 50
+while true do
+    local res = ccb.services.missions.active(avatar, { offset = offset, limit = limit })
+    if not res.ok then break end
+    local page = res.value
+    for _, m in ipairs(page.items) do
+        -- Inspect m.token, m.id, m.status
+    end
+    if not page.has_more then break end
+    offset = offset + page.returned
+end
+```
+
+- **Request bounds**: `offset` defaults to `0` (typically capped at `1,000,000`); `limit` is typically `1..256` (`world.points_nearby` allows up to `1024`).
+- **Response fields**: `items` (dense 1-based array), `total` (total matching items before paging), `offset`, `limit`, `returned` (entries in `items`), and `has_more` (`boolean`).
+
+### Lexicographic Key Cursors
+
+When enumerating saved keys in `ccb.state.world.keys` or `ccb.state.character.keys`, advance using the exclusive bytewise cursor `after_key` and response field `next_after`:
+
+```lua
+local ccb = require("ccb")
+
+local cursor = nil
+repeat
+    local page = ccb.state.world.keys(cursor, 50)
+    for _, key in ipairs(page.items) do
+        local val = ccb.state.world.get(key)
+    end
+    cursor = page.next_after
+until cursor == nil
+```
+
+- **Cursor semantics**: `after_key` does not need to match an existing key; `requested_limit` ranges from `1` to `200` (default `20`). `page.next_after` is `nil` on the final page. Restart pagination from `nil` if keys are inserted or deleted between pages.
+
+### Single-Use Item Continuations
+
+Because pockets and nested containers form trees of arbitrary depth, `ccb.services.items.page(holder, options?, continuation?)` issues an opaque **single-use continuation token** (`CcbItemPageContinuation`, exposed on both `page.continuation` and alias `page.next`):
+
+```lua
+local ccb = require("ccb")
+
+local holder = { kind = "character", character = avatar, slot = "inventory" }
+local opts = { page_size = 64, max_depth = 8, recursive = true }
+local cursor = nil
+
+repeat
+    local res = ccb.services.items.page(holder, opts, cursor)
+    if not res.ok then break end
+    local page = res.value
+    for _, entry in ipairs(page.items) do
+        -- entry.handle (live Item GameHandle), entry.depth, entry.holder
+    end
+    cursor = page.continuation
+until cursor == nil
+```
+
+- **`holder` (`CcbItemHolder`) root**: Accepts `'character'` (`character` + `slot = 'inventory'|'worn'|'wielded'`), `'map_tile'` (`tile = MapTileToken`), `'container_pocket'` (`container` item handle + 0-based `pocket_index`), or `'vehicle_cargo'` (`vehicle` + stable `part` handle).
+- **`options` defaults**: `page_size` defaults to `64` (max `256`); `max_depth` defaults to `8` (max `64`); `recursive` defaults to `true`.
+- **Single-use rule**: Never construct `continuation` manually or reuse a consumed cursor twice. If `holder`, `options`, or any item inside the holder changes before the next call, traversal stops safely with `stop_reason == "stale_cursor"`. Natural completion sets `page.complete == true` and `page.continuation == nil`.
+
+---
+
+## Handles and Generation Tokens
+
+### GameHandle Validity Lifecycle
+
+A `GameHandle` is a generation-bound capability reference to a live world object—never a permanent database primary key:
+
+```lua
+local function inspect_handle(h)
+    if not h or not h:is_valid() then
+        local st = h and h:status()
+        return false, st and st.error and st.error.code or "nil_handle"
+    end
+    local loc = h:locator()
+    return true, h.kind .. ":" .. h.subtype .. "#" .. tostring(loc.stable_id)
+end
+```
+
+- **Fields and methods**:
+    - `h.kind`: Broad storage kind—`'creature'|'item'|'vehicle'|'vehicle_part'|'camp'|'computer'|'none'` (`'computer'` represents interactive terminal furniture).
+    - `h.subtype`: Diagnostic subtype—`'avatar'|'character'|'npc'|'monster'|'creature'|'item'|'vehicle'|'vehicle_part'|'camp'|'computer'`. Domain APIs still re-verify the exact live subtype on every call.
+    - `h.identity_generation`: Increments whenever the entity dies, transfers between holders/pockets, upgrades in place, or unloads from the reality bubble.
+    - `h:is_valid()`: Fast boolean check across runtime, world, and entity identity generations.
+    - `h:status()`: Returns a `CcbResult` whose `error.code` diagnoses why an invalid handle was rejected.
+    - `h:locator()`: Detached identity table `{ scope, stable_id, owner_generation, position = { x, y, z }, path }`.
+- **Persistence rule**: Never stash `GameHandle` values in module-level globals across turns or put them inside `ccb.state` tables. Pass live actors through `ccb.tasks.after(..., actor, participants)` or `require("ccb_hooks").schedule(..., { actor = ..., target = ... })`.
+
+### Domain Token Types
+
+Specialized subsystems issue generation-bound tokens tailored to their domain concurrency rules (each providing `:is_valid()`):
+
+| Token Type | Issued By | Bound Identity & Invalidation Rules |
+| --- | --- | --- |
+| `MapTileToken` | `services.map.tile(abs_ms)` | Bound to an `abs_ms` tile inside the loaded reality bubble; `map.edit` and `map.trap_set` also require compare-and-swap against `snapshot.revision` |
+| `OvermapTileToken` | `services.overmap.tile(abs_omt)` | Bound to an `abs_omt` coordinate and runtime/world/owner generations; supports `==` equality |
+| `ZoneToken` | `services.zones.{list, at, create}` | Exposes `kind` (`'global'\|'personal'\|'vehicle'`) and read-only booleans `personal` and `vehicle`; personal zone `set_position` requires `relative_start` / `relative_end`; vehicle zones are read-only |
+| `MissionToken` | `services.missions.*` | Binds mission `uid` + `identity_generation` + runtime/world generations; raw integer `uid` alone cannot resume a replaced mission |
+| `HordeEntityToken` | `services.hordes.*` | Binds `abs_ms` position, `GameId<monster>`, and 4 generations for tracked overmap horde entities |
+| `LegacyHordeToken` | `services.hordes.*` | Binds `abs_sm` submap position and `GameId<monster_group>` for legacy monster groups |
+| `TradeQuoteToken` | `services.trade.quote(...)` | Single-turn trade quote bound to seller, buyer, pricing, faction, debt, opinion, `holder_mutation_generation`, and `expires_turn`; **any item mutation anywhere invalidates all active quotes** |
+
+*(Note: `CampBlueprintToken` is a static recipe `:camp_blueprint` capability entry `{ id, amount? }`, not a live runtime token.)*
+
+---
+
+## Coordinate Spaces and Projections
+
+CCB rejects ambiguous `{ x = 10, y = 20, z = 0 }` tables on map and overmap services, requiring typed `PointCoord` (2D) and `TripointCoord` (3D) values tagged with `origin` and `scale`.
+
+### Coordinate Frames Explained
+
+| Frame Tag | Constructors | Scale & Where to Use It |
+| --- | --- | --- |
+| `abs_ms` | `coords.tripoint_abs_ms(x, y, z)` / `point_abs_ms` | **Global absolute map-square** (`1` tile = `1` square). Never shifts when the reality bubble moves; required by `services.map.tile`, `services.world.*`, `items.on_map`, saved tripoint variables, and tasks |
+| `bub_ms` | `coords.tripoint_bub_ms(x, y, z)` / `point_bub_ms` | **Reality-bubble local map-square**. Shifts whenever submaps load as the player walks; never persist `bub_ms` coordinates in saves |
+| `abs_sm` / `bub_sm` | `coords.tripoint_abs_sm` / `tripoint_bub_sm` | **Submap coordinates** (`1 sm = 12 × 12 ms`), used by `LegacyHordeToken` and submap-level APIs |
+| `abs_omt` / `om_omt` | `coords.tripoint_abs_omt` / `tripoint_om_omt` | **Overmap terrain tile** (`1 omt = 2 × 2 sm = 24 × 24 ms`), required by `services.overmap.*` and overmap entry/exit callbacks |
+| `abs_om` / `abs_seg` | `coords.tripoint_abs_om` / `tripoint_abs_seg` | Full overmap (`180 × 180 omt`) and overmap segment coordinates |
+| `rel_ms` / `rel_omt` | `coords.tripoint_rel_ms` / `tripoint_rel_omt` | **Relative offset vectors**, required when updating personal `ZoneToken` bounds via `zones.set_position` |
+
+### Building and Projecting Coords
+
+Coordinates in the **same frame** support `+`, `-`, `*`, and `:game_distance`; use `:project_to`, `project_remain`, and `project_combine` to convert across scales:
+
+```lua
+local coords = require("ccb").services.coords
+
+local pos_ms = coords.tripoint_abs_ms(125, -40, 0)
+local pos_omt = pos_ms:project_to("omt")           -- Coarse abs_omt coordinate
+local rem_ms = coords.project_remain(pos_ms, "omt") -- Fine remainder inside that OMT
+local rebuilt = coords.project_combine(pos_omt, rem_ms)
+
+local flat_2d = pos_ms:xy()                        -- :xy() exists only on 3D TripointCoord
+local line_pts = coords.line(pos_ms, pos_ms + coords.tripoint_abs_ms(4, 0, 0), 32)
+```
+
+- **No mixed-frame arithmetic**: Adding `abs_ms` to `bub_ms` or `rel_ms` throws an error immediately.
+- **No `.xy` on 2D `PointCoord`**: Only 3D `TripointCoord` defines `:xy()` to drop `z` into a matching 2D `PointCoord`.
+- **Rehydrating copied hook tables**: Certain synchronous hooks (such as `on_monster_upgraded` and trap `on_trigger`) pass copied plain tables `{ coordinate_space = "abs_ms", x = ..., y = ..., z = ... }`; pass `coords.tripoint_abs_ms(p.x, p.y, p.z)` when forwarding them to world services.
+
+---
+
+## Tricky Signatures and Pitfalls
 
 1. **`services.npcs.open_dialogue(target, speaker, topic?)`**
-   - `target` accepts an NPC handle, a talkable monster handle, or a computer terminal (handle or participant table).
-   - `topic` is optional and defaults to the target's `chat_topics`. Still check `.ok` on the result.
+    - `target` accepts an NPC handle, a talkable monster handle, or a computer terminal (`GameHandle` or participant table).
+    - `topic` is optional and defaults to the target's `chat_topics`. Returns a `CcbResult`—check `.ok`.
 2. **`services.npcs.open_control_menu(avatar?)`**
-   - `avatar` is optional (useful in succession callbacks after avatar death) and falls back to the active player; passing a non-avatar handle returns `wrong_subtype`.
+    - `avatar` is optional (useful in succession callbacks after avatar death, falling back to the active player); passing a non-avatar handle fails with `error.code == "wrong_subtype"`.
 3. **`services.characters.knockback(creature, options?)`**
-   - Accepts any living `Creature` handle (both `Character` and `monster`).
-   - `options` supports `force`, `stun`, `dam_mult`, `target`, and `direction`.
-4. **`services.variables.*` (`get`, `get_string`, `get_number`, `get_tripoint`, `set`, `remove`, `copy`, `resolve`, `set_resolved`)**
-   - Accepts either a `GameHandle` or a computer participant table instead of failing with `expected game_handle, got table`.
+    - Accepts any live `Creature` handle (both `Character` and `monster`), with `options` `{ force?, stun?, dam_mult?, target?, direction? }`.
+4. **Two-level unwrap on `services.variables.*` reads**
+    - `get`, `get_string`, `get_number`, `get_tripoint`, `set`, `remove`, `copy`, `resolve`, and `set_resolved` accept either a `GameHandle` or a computer participant table.
+    - On a successful read (`res.ok == true`), `res.value` is `{ exists = boolean, value = ... }`—check `res.value.exists` before using `res.value.value`.
 5. **`PlatformDialogueContext:set_interlocutor_variable_string(key, value)`**
-   - Available inside writable `on_action` callbacks for NPCs, monsters, and computer terminals. When `has_interlocutor() == false`, reading interlocutor variables safely returns `nil`.
-6. **Notable usertype details**
-   - `ZoneToken.personal`: read-only boolean marking personal zones.
-   - `PointCoord.xy` was removed (`:xy()` exists only on 3D `TripointCoord`).
-   - `GameHandle.kind` and `subtype` include `'computer'` for terminal furniture.
+    - Permitted only inside writable `on_action` callbacks across NPCs, monsters, and computer terminals. When `ctx:has_interlocutor() == false`, reading interlocutor variables safely returns `nil`.
+6. **Compare-and-swap on `services.map.edit(tile, expected_revision, changes)`**
+    - Read `snap.value.revision` from `services.map.snapshot(tile)` first and pass it as `expected_revision`; `hit_player` inside `changes.field` is explicitly rejected.
 
 ---
 
-## 4. Calibrated Submodules & Structures Overview
+## Calibrated Submodules Overview
 
-### 10 added submodules
+All 10 added submodules and expanded snapshot schemas below are verified against both C++ registrations and `ccb_platform_v1.d.lua`:
 
-| Submodule | Type | Key methods / constants |
+| Submodule | Class | Core Methods & Constants |
 | --- | --- | --- |
 | `services.addictions` | `CcbAddictionsApi` | `definitions`, `definition`, `list`, `get`, `expose`, `remove`, `set`, `run_effect` |
 | `services.constants` | `CcbConstantsApi` | `snapshot` |
@@ -204,34 +373,25 @@ In addition to standard entity calls, these methods all return a result table wi
 | `services.mods` | `CcbModsApi` | `is_active`, `active` |
 | `services.options` | `CcbOptionsApi` | `get` |
 | `services.safety` | `CcbSafetyApi` | `snapshot` |
-| `services.serde` | `CcbSerdeApi` | `encode`, `decode`, `types` + `format`, `version`, `max_bytes`, `max_depth`, `max_nodes`, `max_table_entries` |
+| `services.serde` | `CcbSerdeApi` | `encode`, `decode`, `types` + bound constants `format`, `version`, `max_bytes`, `max_depth`, `max_nodes`, `max_table_entries` |
 | `services.statistics` | `CcbStatisticsApi` | `definitions`, `definition`, `values`, `value`, `transformations`, `transformation`, `event_types`, `event`, `scores`, `score` |
 | `services.units` | `CcbUnitsApi` | `new`, `kinds`, `units` |
 
-### Key additions in existing namespaces
-
-- **`ccb.content`**: `edit_martial_art`, `edit_technique`
-- **`services.characters`**: `by_id`, `count_nearby`, `can_see_location`, `armor`, `coverage`, `limb_score`, `set_attributes`, `modify_attributes`, `set_kill_xp`, `modify_kill_xp`, `choose_body_part`, `set_faction_relationship`, `is_alive`, `is_underwater`, `has_part_temp`, `set_movement_mode`
-- **`services.coords`**: `max_range_points`, `point`, `tripoint`, `kinds`, `project_remain`, `project_combine`, `line`, `rectangle`, `box`, all 18 `point_<kind>`, and 14 `tripoint_<kind>` helpers
-- **`services.bionics` / `spells` / `mutations` / `martial_arts` / `proficiencies` / `skills` / `vitamins` / `achievements`**: full catalog and mutation helpers (see [Services Dictionary](./services.md))
-- **`services.world` / `overmap` / `time` / `spawns` / `sound` / `targeting` / `needs` / `effects` / `monsters` / `messages` / `random` / `recipes` / `requirements` / `registry` / `relocation`**: filled out filters and snapshot fields
-
-### Completed option and snapshot types
-
-- **`CcbCreatureNearbyOptions` / `CcbCharacterNearbyOptions`**: `offset?`, `limit?`, `radius?`, `visible_only?`, `include_avatar?`, `include_hallucinations?`, `kind?`, `attitude?`, `origin?`.
-- **`CcbCreatureSnapshot`**: `hallucination`, `hp_percent`, `moves`, `pain`, `speed`, `power_rating`, `speed_rating`, `ranged_target_size`, `underwater`, `on_ground`, `digging`, `warm`, `has_weapon`, `effect_count`, `type_id`, and more.
-- **`CcbCharacterSnapshot`** (with senses, movement, NPC state, combat, environment, needs, and carrying sub-snapshots), **`CcbEffectSnapshot.removes_effects`**, **`CcbVehicleSnapshot`** (`power`, `owner?`, `old_owner?`, `unloaded_mass`, `friendly_passengers`, `hostile_passengers`), plus `CcbCharacter{Attack,Knockback,Explosion}Options` and `CcbLuaValue`.
+- **Expanded options and snapshots**:
+    - `CcbCreatureNearbyOptions` / `CcbCharacterNearbyOptions`: `offset`, `limit` (`1..256`), `radius`, `visible_only`, `include_avatar`, `include_hallucinations`, `kind` (`'any'|'character'|'avatar'|'npc'|'monster'`), `attitude` (`'any'|'hostile'`), `origin` (`TripointCoord` `abs_ms`).
+    - `CcbCreatureSnapshot`: `hallucination`, `hp_percent`, `moves`, `pain`, `speed`, `power_rating`, `speed_rating`, `ranged_target_size`, `underwater`, `on_ground`, `digging`, `warm`, `has_weapon`, `effect_count`, `type_id`, and more.
+    - `CcbCharacterSnapshot` (senses, movement, NPC state, combat, environment, needs, carrying sub-tables), `CcbEffectSnapshot.removes_effects`, and `CcbVehicleSnapshot` (`power`, `owner?`, `old_owner?`, `unloaded_mass`, `friendly_passengers`, `hostile_passengers`).
 
 ---
 
-## Appendix: Reflection Checks & Generated Docs Sync
+## Reflection Verification
 
 <details>
-<summary>For engine contributors: automated C++ / Lua declaration verification</summary>
+<summary>For engine contributors: automated C++ / LuaLS reflection verification pipeline</summary>
 
-- **Static dual-source gate**: `tools/lua_api/platform_api_reflection.py` (enforced by `check_platform_coverage.py` and `ccb_platform_api_v1_coverage.schema.json`) requires zero missing or ghost table functions, usertype members, or unmapped `.set_function` registrations.
-- **Tail lock on `return ccb`**: `tools/lua_api/check_luals_declarations.py` ensures `data/lua/types/ccb_platform_v1.d.lua` has exactly one `return ccb` with no trailing declarations.
-- **Live Lua VM test**: `tests/lua_platform_luals_reflection_test.cpp` (`[lua][platform][luals][reflection]`) boots runtime and ordered-data VMs and verifies live tables and metatables (including `PlatformDialogueContext`, `PlatformCanvasContext`, and `ModDefinition`).
-- **Regenerating dictionary pages**: After updating `ccb_platform_native_inventory.json`, `ccb_platform_api_v1.json`, or coverage manifests, rerun `scripts/generate_lua_platform_v1_reference.py` to sync **1,494** classes, **2,098** functions, and **183** C++ export roots (across **411** files) into `reference/*.md` and [Native Hooks & Events Dictionary](../hooks-reference.md).
+- **Dual-source static coverage gate**: `tools/lua_api/platform_api_reflection.py` (with `check_platform_coverage.py` and `ccb_platform_api_v1_coverage.schema.json`) enforces zero missing exports, zero ghost declarations, and zero unmapped `.set_function` bindings.
+- **Single `return ccb` tail lock**: `tools/lua_api/check_luals_declarations.py` ensures `data/lua/types/ccb_platform_v1.d.lua` ends with a single `return ccb` and zero trailing declarations.
+- **Live Lua VM reflection test**: `tests/lua_platform_luals_reflection_test.cpp` (`[lua][platform][luals][reflection]`) boots runtime and ordered-data VMs to verify live tables and usertype metatables (including `PlatformDialogueContext`, `PlatformCanvasContext`, and `ModDefinition`).
+- **Regenerating reference volumes**: After updating `ccb_platform_native_inventory.json`, `ccb_platform_api_v1.json`, or coverage manifests, run `scripts/generate_lua_platform_v1_reference.py` to sync **1,494** classes, **2,098** functions, and **183** C++ export roots into `reference/*.md` and [Native Hooks & Events Dictionary](../hooks-reference.md).
 
 </details>

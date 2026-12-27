@@ -36,7 +36,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2950a440a08f0de8685474a23666151f6a8198a20ec4ee9645b2260467caf763
+translation_source_fingerprint: 996c43b10e784af05be08ef013acfaee12474d7a4778f121b17877d062782c96
 prerequisites:
 - mods.index
 depends_on: []
@@ -77,90 +77,201 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Build Your First Mod in 10 Minutes
 
-Let's build your first CCB Mod in three tiny steps: print a welcome message, create a custom charm, and save a counter every time the player touches it. Each step is only a few lines — no C++ and **no** `modinfo.json` needed.
+Welcome to Lua modding in *Cataclysm: Cleanwater Bomb* (CCB). By the end of this tutorial, you will have a working Mod that prints a greeting on a new game, adds a custom clean-water charm item, counts how many times the player touches it across save reloads, and registers an autolearned crafting recipe so any fresh survivor can build it right away.
 
-## 1. Create a Folder & Print a Welcome Message
+You do not need C++, a compiler, or a `modinfo.json` file — just a folder and a few short blocks of Lua 5.4 code.
 
-Anywhere you like (or straight inside the game's `mods/` folder), create:
+## Mod Folder Layout
+
+CCB ships with Lua Platform v1 built directly into the engine. At startup, the game scans the `mods/` directory inside both its data folder and your user save directory. Any folder containing `main.lua` or `mod.lua` is discovered automatically as a first-class Mod.
+
+Every Mod runs inside its own isolated Lua 5.4 state:
+
+- Variables and helper modules never collide with other active Mods.
+- Every engine capability enters through `local ccb = require("ccb")`.
+- Calling `require("foo.bar")` searches your Mod root first for `foo/bar.lua` or `foo/bar/init.lua`.
+
+You can start by creating an empty folder by hand, or let the bundled scaffold generator set up folder structure and editor autocomplete for you.
+
+### Manual Folder Setup
+
+Inside your user directory's `mods/` folder, create a folder named `my_first_mod` with two empty files:
 
 ```text
-my_first_mod/
-└── main.lua
+mods/
+└── my_first_mod/
+    ├── mod.lua     -- Optional: display title, version, dependencies, data flags
+    └── main.lua    -- Entry point: events, handlers, items, and recipes
 ```
 
-Paste these 8 lines into `main.lua` to greet players when a new game starts:
+Use letters, digits, or underscores in the folder name (no whitespace and no `#`). Even without `mod.lua`, a folder with `main.lua` alone is already a valid playable Mod.
+
+### Scaffold and Autocomplete
+
+If you have a CCB repository checkout, `tools/create_lua_mod.py` creates a clean starter directory and installs VS Code / LuaLS type declarations (`.ccb-sdk/` and `.luarc.json`) so typing `ccb.` pops up full parameter signatures and hover docs:
+
+```sh
+# validation: lua-mod-scaffold
+python3 tools/create_lua_mod.py /tmp/ccb-mod-check/mods/my_first_mod --template complete
+```
+
+Supported CLI options:
+
+- `target` (required path): destination Mod folder. Its folder name becomes the default Mod ID, and the target must not exist yet (or must be an empty directory).
+- `--template minimal` (default): creates a single-file `main.lua` starter.
+- `--template complete`: creates a layered starter with `main.lua`, `content/`, and `runtime/`.
+- `--no-editor`: skips `.ccb-sdk/` and `.luarc.json` editor metadata files.
+- `--declarations <path>`: copies `ccb_platform_v1.d.lua` from a specific CCB release or checkout.
+
+## Writing Mod Metadata
+
+Open `mod.lua` first so your Mod shows a friendly name, description, and dependency order in the World Creation screen. CCB evaluates `mod.lua` in a dedicated metadata sandbox before loading a world; it must return **exactly one** `ccb.ModDefinition` value:
 
 ```lua
 local ccb = require("ccb")
 
+return ccb.ModDefinition {
+    id = "my_first_mod",
+    name = ccb.content.text("My First Cleanwater Mod"),
+    description = ccb.content.text("A starter lucky charm and wish counter built in 10 minutes."),
+    version = "0.1.0",
+    authors = { "YourName" },
+    category = "content",
+    dependencies = { "ccb" },
+}
+```
+
+Common `ccb.ModDefinition` fields, defaults, and validation rules:
+
+| Field | Type | Default and behavior |
+| --- | --- | --- |
+| `id` | `string` | Stable Mod ID (1–256 bytes, `#` forbidden); defaults to the root folder name |
+| `name` | `string \| LocalizedText` | Display name in the Mod picker (1–512 bytes); defaults to `id` |
+| `description` | `string \| LocalizedText` | Mod summary (up to 4,096 bytes); singular text only — plural text is rejected |
+| `version` | `string` | Author-defined version string (1–128 bytes) shown in diagnostics |
+| `dependencies` | `string[]` | Dense `1..N` array of up to 256 Mod IDs loaded before yours, typically `{ "ccb" }` |
+| `conflicts` | `string[]` | Mod IDs incompatible with yours; prevents enabling conflicting Mods together |
+| `authors` / `maintainers` | `string[]` | Dense `1..N` string arrays of author and maintainer names |
+| `category` | `string` | Mod-list category ID such as `"content"`, `"rebalance"`, or `"misc_additions"` |
+| `entry` | `string` | Root-relative entry script path (up to 4,096 bytes); defaults to `"main.lua"` |
+| `ordered_data_files` | `boolean` | Defaults to `false`; `true` auto-loads `*.data.lua` in sorted order (see [Chapter 2](./content-data-lua.md)) |
+| `data_path` | `string` | Restricts static data scanning to a subfolder; `main.lua` and `require` still resolve from root |
+| `world_options` | `table` | External world option overrides (booleans, numbers, or strings) applied in Mod load order |
+
+> **Lua 5.4 multi-return note**: The first time Lua 5.4 runs `require("some_module")`, it returns **two values** (the module table and the resolved file path). Because `mod.lua` enforces a strict single-return check, wrap any forwarded metadata module in parentheses — `return (require("metadata"))` — so only the `ModDefinition` is returned. `require("ccb")` itself always returns a single table.
+
+## Entry Script Greeting
+
+Every `main.lua` follows a clean **two-phase lifecycle**:
+
+1. **Load and registration phase**: Before any world or character exists, CCB runs `main.lua` top-to-bottom. Here you register named handlers, subscribe to lifecycle or gameplay events, and stage content definitions.
+2. **Live world phase**: Once a world finishes generating or loading from disk, CCB invokes your registered callbacks. Live services (printing messages, inspecting inventories, healing HP) are available inside these callbacks.
+
+Open `main.lua` and write your opening greeting:
+
+```lua
+local ccb = require("ccb")
+assert(ccb.platform_version == 1, "Requires CCB Lua Platform v1")
+
 ccb.runtime.handler("my_mod_welcome", function(event)
     if event and event.new_game then
-        ccb.services.message("My First Mod is live!")
+        ccb.services.message("My First Cleanwater Mod is live!")
     end
 end, 1)
 
 ccb.runtime.on("world_ready", "my_mod_welcome")
 ```
 
-- `local ccb = require("ccb")` (required): grabs the `ccb` toolbox holding every Lua feature the game exposes.
-- `ccb.runtime.handler(id, fn, version)`: gives a callback function a stable name.
-  - `id` (string, required): unique inside your Mod, such as `"my_mod_welcome"`.
-  - `fn` (function, required): code to run. Checking `event.new_game` ensures the greeting fires only on a brand-new game, not every save reload.
-  - `version` (integer, optional; `1` here): tags the callback data version in case you change saved formats later.
-- `ccb.services.message(text)`: shows a line in the player's message log.
-- `ccb.runtime.on("world_ready", "my_mod_welcome")`: runs `my_mod_welcome` once the world finishes loading.
+Understanding every line in this block:
 
-## 2. Create a Custom Charm Item
+- `local ccb = require("ccb")`: fetches the Platform v1 root table containing `content` (static definitions), `runtime` (handlers and events), `services` (live gameplay APIs), `state` (saved data), `tasks` (turn timers), and `presentation` (menus and prompts).
+- `ccb.platform_version`: integer constant `1`. Asserting it up front gives players an immediate explanation if a major platform version ever changes.
+- `ccb.runtime.handler(id, callback, payload_version?)`: registers a callback under a stable string ID.
+    - `id` (`string`, required): unique handler name within your Mod; prefixing with `my_mod_` keeps large projects organized.
+    - `callback` (`function`, required): Lua function invoked when the event, item, or timer fires.
+    - `payload_version` (`integer`, optional): schema version for persisted task payloads; pass `1` from day one so future save migrations stay effortless.
+- `event.new_game`: boolean field on the `world_ready` event payload. It is `true` when starting a fresh character and `false` when loading an existing save, preventing repeated log spam on every reload.
+- `ccb.services.message(text)`: appends a line to the in-game message log. **Never** call `ccb.services.*` directly at the top level of `main.lua` — at file load time no world exists yet, so all live calls belong inside handlers.
+- `ccb.runtime.on("world_ready", "my_mod_welcome")`: subscribes `"my_mod_welcome"` to run as soon as the world and player avatar are ready.
 
-Append these 11 lines to `main.lua` to draft and register a lucky clean-water charm:
+## Creating Your First Item
+
+Next, append an item definition to `main.lua` using the fluent `ccb.content.Item` builder.
+
+Content builders are **transactional drafts**: `ccb.content.Item { ... }` opens a mutable draft (`ItemDefinition`), chained methods fill in physical properties, and `ccb.content.add(charm)` validates and commits the item in one atomic step. If any field has the wrong type or references a bad value, CCB aborts cleanly with a descriptive error instead of leaving half-built data in the registry.
 
 ```lua
 local charm = ccb.content.Item {
     id = "my_first_charm",
     name = ccb.content.text("lucky clean-water charm"),
-    description = ccb.content.text("Your very first item, built with Lua."),
+    description = ccb.content.text("A polished steel pendant that feels cool against your palm."),
     symbol = "*",
+    color = "light_cyan",
 }
 charm:mass_grams(25)
 charm:volume_ml(10)
 charm:price_cents(500)
+charm:price_postapoc_cents(100)
 charm:material("steel", 1)
+charm:flag("TRADER_KEEP")
 ccb.content.add(charm)
 ```
 
-- `ccb.content.Item { ... }`: starts a draft item definition.
-  - `id` (string, **required**): unique internal ID across the whole game (prefix with your Mod name to avoid clashes).
-  - `name` (string or `LocalizedText`, optional): display name; defaults to `id` if omitted.
-  - `description` (string or `LocalizedText`, optional): item description; **do not** pass `plural_text` here or loading will reject it.
-  - `symbol` (string, optional): character shown in ASCII mode; defaults to `"?"`.
-- `:mass_grams(25)` / `:volume_ml(10)` / `:price_cents(500)`: weight (g), volume (ml), and price (cents); each defaults to `0`, and `color` defaults to `"white"`.
-- `:material("steel", 1)`: assigns steel material (portion 1).
-- `ccb.content.add(charm)`: submits the finished item. If any field is invalid, CCB rejects it cleanly with an error instead of adding a broken item.
+Key options, units, and exact defaults on `ccb.content.Item`:
 
-## 3. Add a Saved Click Counter
+- `id` (`string`, **required**): globally unique item type ID across vanilla data and all active Mods. Prefix every custom ID with your Mod slug (e.g. `my_first_`).
+- `name` (`string | LocalizedText`, optional): player-facing name; defaults to `id`. Wrapping strings in `ccb.content.text(...)` marks them for translation extraction; use `ccb.content.plural_text("charm", "charms")` when singular and plural forms differ.
+- `description` (`string | LocalizedText`, optional): long item examination text. Descriptions accept **singular text only** — passing `plural_text` raises a load-time error.
+- `symbol` and `color` (`string`, optional): single ASCII glyph (defaults to `"?"`) and native color ID (defaults to `"white"`).
+- `:mass_grams(grams)` / `:mass_milligrams(mg)`: non-negative integer weight in grams or milligrams; defaults to `0`. In the constructor table, `mass_grams` and `mass_milligrams` are mutually exclusive.
+- `:volume_ml(ml)`: non-negative integer volume in milliliters (`250` ml = `0.25 L`); defaults to `0`.
+- `:price_cents(cents)` / `:price_postapoc_cents(cents)`: pre-Cataclysm and post-Cataclysm barter value in cents (`500` = `$5.00`); both default to `0`.
+- `:material(id, portions)`: adds an existing material ID and positive integer portion weight (`"steel", 1`). Chain multiple calls for composite items.
+- `:flag(id)`: attaches a native item flag such as `"TRADER_KEEP"` or `"BELTED"`.
+- `ccb.content.add(charm)`: seals and registers the draft. Once added, `charm` cannot be mutated further.
 
-To count every time the player touches the charm, add these 8 lines **before** `ccb.content.add(charm)`:
+## Adding Item Use Behavior
+
+Right now the charm can sit in a pocket, but pressing `a` (Activate) in-game does nothing yet. Let's bind a custom Lua callback that increments a per-character wish counter and saves it across sessions.
+
+Insert these lines **before** `ccb.content.add(charm)` while the draft is still open:
 
 ```lua
 ccb.runtime.handler("my_mod_use_charm", function(context)
     local uses = ccb.state.character.get("charm_uses", 0) + 1
     ccb.state.character.set("charm_uses", uses)
-    context:message("The charm warms up. Wishes made: " .. uses .. ".")
+    context:message("The charm warms up. Total wishes made: " .. uses .. ".", "good")
     return 0
 end, 1)
 
-charm:on_use("my_mod_use_charm", "Touch the charm")
+charm:on_use(
+    "my_mod_use_charm",
+    ccb.content.text("Touch the charm"),
+    ccb.content.text("Brush the steel pendant and record a wish.")
+)
 ```
 
-- `ccb.state.character.get(key, default)`: reads a saved value attached to this character; returns `0` the first time.
-- `ccb.state.character.set(key, value)`: saves the updated count so it survives closing and reloading the game.
-- `context:message(text)`: sends feedback to the character activating the item.
-- `return 0`: tells the game this activation uses `0` extra charges.
-- `charm:on_use(handler_id, label, description?, options?)`: attaches the callback and menu label. Call it before `ccb.content.add(charm)` while the draft is still open.
+How `:on_use`, `ItemUseContext`, and `ccb.state` fit together:
 
-## 4. Add a Crafting Recipe to Try It In-Game
+- **`charm:on_use(handler_id, label?, description?, options?)`**: attaches a Lua activation entry to the item's use menu (must be called before `ccb.content.add(charm)`).
+    - `handler_id` (`string`, required): string ID registered via `ccb.runtime.handler` (never pass a raw function).
+    - `label` (`string | LocalizedText`, optional): text shown in the `a`ctivate menu; defaults to `handler_id` when omitted.
+    - `description` (`string | LocalizedText`, optional): explanation shown in the item's info panel.
+    - `options` (`table`, optional): supports `{ id = "...", ammo_scale = 1 }` to override the action slot ID or pre-activation charge multiplier.
+- **`context` (`ItemUseContext`)**: live activation context passed to your handler:
+    - `context.character` (`GameHandle?`): generation-safe handle for the character activating the item (player or NPC, or `nil` if triggered by a map mechanism with no actor).
+    - `context.item` (`GameHandle`): handle for this exact activated item instance.
+    - `context.item_id` (`string`), `context.charges` (`integer`), `context.damage_level` (`integer`): item type ID, current charges, and discrete damage state.
+    - `context.position` (`bub_ms` reality-bubble coordinate) and `context.item_position` (`abs_ms` absolute map-square coordinate).
+    - `context:message(text, severity?)`: prints feedback for the using character when they are the player (optional severity such as `"good"`, `"warning"`, `"bad"`, or `"info"`, defaulting to neutral).
+    - `context:require_wielded()`: checks that the actor currently wields this item, showing the native prompt and returning `false` otherwise.
+    - `context:transform(target_item_id, active?)`: converts this exact item instance into another `ccb.services.types.id("item", "...")`.
+- **Return value (charges consumed)**: returning `0` consumes zero charges so the charm stays endlessly reusable; returning a positive integer `n` deducts `n` charges from charged tools or consumables.
+- **`ccb.state.character.get(key, fallback)` and `set(key, value)`**: your Mod's private per-character persistent key-value store. On first use, `"charm_uses"` does not exist yet so `get` returns `0`; after `set`, the count is written directly into the character save and survives quitting to desktop.
 
-Paste these 12 lines at the bottom of `main.lua` so players can craft the charm from 1 `scrap`:
+## Adding a Crafting Recipe
+
+To make the charm craftable on turn 1 from 1 piece of scrap metal (or a steel chunk) using either a hammer or a rock, paste this recipe block at the very bottom of `main.lua`:
 
 ```lua
 local recipe = ccb.content.Recipe {
@@ -172,77 +283,48 @@ local recipe = ccb.content.Recipe {
     difficulty = 1,
     duration_moves = 500,
     autolearn = true,
+    reversible = true,
 }
-recipe:component("scrap", 1)
+recipe:component_any {
+    { id = "scrap", count = 1 },
+    { id = "steel_chunk", count = 1 },
+}
+recipe:tool_any {
+    { id = "hammer", count = 1 },
+    { id = "rock", count = 1 },
+}
 ccb.content.add(recipe)
 ```
 
-- `id` (string, **required**): unique recipe ID.
-- `result` (string, optional): output item ID (omit only for scripted recipes with no primary item).
-- `category` / `subcategory`: crafting tab; default to `"CC_OTHER"` and `"CSC_OTHER_OTHER"`.
-- `difficulty` (integer, optional, default `0`) and `duration_moves` (integer, optional, default `100`): crafting difficulty and move cost.
-- `autolearn` (boolean, optional, default `true`): known right away without reading a book.
-- `recipe:component(id, count, requirement?, recoverable?)`: requires 1 `scrap` (`requirement` defaults to `false`, `recoverable` defaults to `true`).
+Core `ccb.content.Recipe` fields, units, and builder methods:
 
-Drop `my_first_mod` into the game's `mods/` folder, enable it on a new world, craft your charm, and test it!
+- `id` (`string`, **required**): unique recipe ID, usually matching `result` (append a suffix like `"my_first_charm_alt"` if multiple recipes craft the same item).
+- `result` (`string`, optional): crafted output item ID (omitted only for named scripted-output recipes).
+- `category` / `subcategory` (`string`, optional): crafting menu tab and sub-tab; default to `"CC_OTHER"` and `"CSC_OTHER_OTHER"` when omitted.
+- `skill` (`string`, optional) and `difficulty` (`integer`, optional, default `0`): primary crafting skill (`"fabrication"`) and target skill level.
+- `duration_moves` (`integer`, optional, default `100`): base crafting time in **moves**. At normal speed `100`, 100 moves equal 1 second of in-game time, so `500` takes 5 seconds.
+- `autolearn` (`boolean`, optional, defaults to `true` on `ccb.content.Recipe`): automatically learned once skill requirements are met. For book-only recipes, pass `autolearn = false` and chain `recipe:book("book_id", level)`.
+- `reversible` (`boolean`, optional, default `false`): `true` allows disassembling the item back into recoverable components.
+- `:component_any(choices)` and `:component(id, count, requirement?, recoverable?)`: consumed ingredients. `component_any` accepts a dense `1..128` list of interchangeable choices (1 `scrap` **or** 1 `steel_chunk`); `recoverable` defaults to `true`.
+- `:tool_any(choices)` and `:tool(id, count)`: non-consumed tools required nearby (a `hammer` **or** any `rock`). To match by tool quality instead of specific item IDs, chain `recipe:quality("HAMMER", 1, 1)`.
 
-## 5. Growing Bigger: Folders & Optional `mod.lua`
+## Testing and Checking Logs
 
-Once your Mod grows beyond one file, split it however you like (folder names are up to you):
+Your complete starter Mod is ready — just `mod.lua` and `main.lua`! Here is how to enable it in-game, verify it from the command line, and read error logs when troubleshooting.
 
-```text
-my_first_mod/
-├── mod.lua             -- Optional: Mod name, version, dependencies
-├── main.lua            -- Entry point: events, handlers, wiring files together
-├── content/            -- Optional: static items, food, monsters, etc.
-│   └── items.data.lua
-└── runtime/            -- Optional: item effects, tasks, dialogue logic
-    └── behaviour.lua
-```
+### Enabling Your Mod In-Game
 
-Add an optional `mod.lua` at the root for a nicer Mod-list title, version, and dependency order:
+1. Confirm `my_first_mod/` sits inside your user directory's `mods/` folder with both `mod.lua` and `main.lua`.
+2. Launch CCB, open **World Creation**, switch to the **Mods** tab, find **My First Cleanwater Mod**, and add it to the active list.
+3. Create a character in that world and enter gameplay:
+    - Check the message log (press `P` for full history) to see `"My First Cleanwater Mod is live!"`.
+    - Pick up a rock and a piece of scrap metal, press `&` to open crafting, search for `lucky clean-water charm`, and craft it.
+    - Press `a` and select **Touch the charm** — the log prints `"The charm warms up. Total wishes made: 1."` in green.
+    - Save and quit, then reload the save: the new-game greeting stays quiet, and touching the charm advances straight to `2`!
 
-```lua
-local ccb = require("ccb")
+### Headless Command Checks
 
-return ccb.ModDefinition {
-    id = "my_first_mod",
-    name = ccb.content.text("My First Mod"),
-    version = "0.1.0",
-    dependencies = { "ccb" },
-}
-```
-
-- `id` (optional): fixed Mod ID; defaults to the folder name (1–256 bytes, no `#`).
-- `name` / `description` (optional): display name (defaults to `id`) and description (up to 4096 bytes), plain string or `ccb.content.text(...)`.
-- `version` (optional): author-defined version string (1–128 bytes).
-- `dependencies` (optional): up to 256 Mod IDs that must load first.
-- `ordered_data_files` (optional, default `false`): set to `true` to auto-load `*.data.lua` files in order (covered in the [next chapter](./content-data-lua.md)).
-- `entry` (optional, default `"main.lua"`): custom entry script path.
-
-> **Quick Lua 5.4 tip**: The first time `require` loads a file, it returns two values. If `mod.lua` forwards a definition from another file, wrap it in parentheses: `return (require("metadata"))` so only the first value escapes. `require("ccb")` always returns one table.
-
-## Optional: Scaffold Generator & Command-Line Checks
-
-If you have the CCB source checkout or command-line binary handy, these helpers save time:
-
-### Generate a Starter with Editor Autocomplete
-
-From the CCB source root, run `tools/create_lua_mod.py` to generate folders plus VS Code / LuaLS autocomplete files (`.ccb-sdk/` and `.luarc.json`):
-
-```sh
-# validation: lua-mod-scaffold
-python3 tools/create_lua_mod.py /tmp/ccb-mod-check/mods/my_first_mod --template complete
-```
-
-- `--template minimal`: creates just a minimal `main.lua`.
-- `--template complete`: creates layered `content/` and `runtime/` examples.
-- `--no-editor`: skips `.ccb-sdk/` and `.luarc.json`.
-- `--declarations <path>`: points at a specific release's `ccb_platform_v1.d.lua`.
-
-### Quick Check Without Opening a Window (`ccb_headless`)
-
-`ccb_headless` checks discovery and loading in seconds without opening a game window:
+If you have the windowless `ccb_headless` binary, you can verify Mod discovery, Lua syntax, and every staged item/recipe field in a couple of seconds from your terminal:
 
 ```sh
 # validation: lua-headless-verify
@@ -250,18 +332,57 @@ python3 tools/create_lua_mod.py /tmp/ccb-mod-check/mods/my_first_mod --template 
 ./ccb_headless --check-mods my_first_mod --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-Exit code `0` means base data and `my_first_mod` loaded cleanly. To simulate 20 turns with a fixed seed:
+What each command checks:
+
+- `--verify-only`: loads and validates base game data, exiting with code `0` when clean.
+- `--check-mods <mod_id...>`: discovers and executes `mod.lua`, any `*.data.lua` files, and `main.lua` registration transactions for the listed Mods without opening a window. Any typo in an item field, unknown material ID, or Lua syntax error prints the offending file and line and exits non-zero.
+
+Because `--check-mods` validates static registration without generating a world, it does not fire `world_ready`. To run a deterministic 20-turn live world smoke test as well, pass `--seed` and `--turns`:
 
 ```sh
 ./ccb_headless --seed 424242 --turns 20 --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-> Note: `--check-mods` checks discovery and static loading only; it does not start a world or trigger `world_ready`. Test your greeting and charm activation inside a real world or the Debug Console.
+### Reading Error Logs
 
-## Companion Examples & Next Chapter
+CCB fails closed and isolates Mod errors so mistakes are easy to spot:
 
-- Tiny example: `examples/complete-lua-mod/`
-- Tutorial companion example: `examples/lua-tutorial-mod/`
-- Dictionary lookup: [Entrypoint & Core](../api/lua/v1/reference/entrypoint-and-core.md) · [Cheat Sheet](../api/lua/v1/cheatsheet.md#entrypoint-and-mod-lua)
+- **Load-time definition errors**: CCB displays the exact Mod ID, script filename, item/recipe ID, and rejected field, rolling back the broken entry cleanly.
+- **Runtime callback errors**: if an `:on_use` or event callback hits a Lua error (such as indexing `nil`), CCB aborts only that callback, reports the error, and keeps the game loop alive.
+- **Full stack traces**: open `config/debug.log` inside your user directory and search for `my_first_mod` to read the complete Lua stack trace with line numbers. Chapter 6 covers the interactive in-game Lua Console and zero-restart hot reload ([Debugging, Console & Hot Reload](./debugging-and-testing.md)).
 
-Next up, let's add items, food, weapons, monsters, and spells one small block at a time: **[Chapter 2: Bulk Content with `.data.lua`](./content-data-lua.md)**.
+## Splitting Into Modules
+
+As your Mod grows from one charm to a dozen items and systems, split static definitions and live callbacks into clean subfolders connected with `require`:
+
+```text
+my_first_mod/
+├── mod.lua                 -- Mod title, dependencies, and data flags
+├── main.lua                -- Wiring hub: handlers, events, and modules
+├── content/
+│   └── charm.lua           -- Exports register(ccb) for Item and Recipe drafts
+└── runtime/
+    └── behaviour.lua       -- Exports welcome(event) and use_charm(context)
+```
+
+With modules separated, `main.lua` stays short and readable at any scale:
+
+```lua
+local ccb = require("ccb")
+local charm_content = require("content.charm")
+local behaviour = require("runtime.behaviour")
+
+ccb.runtime.handler("my_mod_welcome", behaviour.welcome, 1)
+ccb.runtime.handler("my_mod_use_charm", behaviour.use_charm, 1)
+ccb.runtime.on("world_ready", "my_mod_welcome")
+
+charm_content.register(ccb)
+```
+
+Ready-to-run companion references:
+
+- Docs repository examples: `examples/complete-lua-mod/` (minimal two-file Mod) and `examples/lua-tutorial-mod/` (layered tutorial Mod).
+- Bundled CCB showcase Mod: `data/mods/Lua_First_Example/`.
+- Reference dictionary: [Entrypoint & Core](../api/lua/v1/reference/entrypoint-and-core.md) · [Lifecycle & Architecture](../api/lua/v1/lifecycle-and-architecture.md) · [Cheat Sheet](../api/lua/v1/cheatsheet.md).
+
+When you want to author dozens of snacks, weapons, armor pieces, storage pouches, monsters, or spells — or tweak vanilla items without retyping every stat — declarative `.data.lua` files make bulk content effortless. Continue to **[Chapter 2: Items, Recipes & Monsters](./content-data-lua.md)**.

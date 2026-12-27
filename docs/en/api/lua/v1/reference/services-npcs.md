@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b3a65f3f73d57cb36b93e9b630be392bc44164053eabc6a8b4c544d41a4eec93
+translation_source_fingerprint: ffde3823917dd24bc873b068d09bebbd9b09f46fa92269b389264dc6047b5968
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -98,9 +98,9 @@ end
 | [<code>ccb.services.snippets</code>](#ccbplatformsnippetsapi) | Look up, pick, and expand text snippets | 9 |
 | [<code>ccb.services.text</code>](#ccbplatformtextapi) | Expand dynamic text for speakers, items, and context | 1 |
 
-## Types & Functions
+## Modules & Functions
 
-### CcbNpcsApi
+### `ccb.services.npcs` {#ccbnpcsapi}
 
 <!-- ccb-lua-class:CcbNpcsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18218</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18218)
@@ -708,7 +708,7 @@ Perform the warn player departure operation on `CcbNpcsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbNpcOrdersApi
+### `CcbNpcOrdersApi` {#ccbnpcordersapi}
 
 <!-- ccb-lua-class:CcbNpcOrdersApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18183</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18183)
@@ -758,7 +758,7 @@ Perform the run operation on `CcbNpcOrdersApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbNpcMissionsApi
+### `CcbNpcMissionsApi` {#ccbnpcmissionsapi}
 
 <!-- ccb-lua-class:CcbNpcMissionsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18043</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18043)
@@ -932,7 +932,7 @@ Perform the succeed selected operation on `CcbNpcMissionsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a CcbNpcMissionActionResult.
 
-### CcbNpcMedicalApi
+### `CcbNpcMedicalApi` {#ccbnpcmedicalapi}
 
 <!-- ccb-lua-class:CcbNpcMedicalApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18106</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18106)
@@ -977,7 +977,7 @@ Perform the repair bionic limbs operation on `CcbNpcMedicalApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbNpcTrainingApi
+### `CcbNpcTrainingApi` {#ccbnpctrainingapi}
 
 <!-- ccb-lua-class:CcbNpcTrainingApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18150)
@@ -1021,7 +1021,7 @@ Perform the start selected operation on `CcbNpcTrainingApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — Activity flags describe current state. A remote seminar can queue participant selection and a paid course can queue payment before training starts.
 
-### CcbNpcGroomingApi
+### `CcbNpcGroomingApi` {#ccbnpcgroomingapi}
 
 <!-- ccb-lua-class:CcbNpcGroomingApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18124</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18124)
@@ -1054,7 +1054,7 @@ Perform the provide operation on `CcbNpcGroomingApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbFactionsApi
+### `ccb.services.factions` {#ccbfactionsapi}
 
 <!-- ccb-lua-class:CcbFactionsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17201</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17201)
@@ -1226,7 +1226,7 @@ Sets the supplied reputation fields to absolute values and preserves omitted fie
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result
 
-### CcbFollowersApi
+### `ccb.services.followers` {#ccbfollowersapi}
 
 <!-- ccb-lua-class:CcbFollowersApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16304</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16304)
@@ -1265,7 +1265,7 @@ Perform the remove operation on `CcbFollowersApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbCampsApi
+### `ccb.services.camps` {#ccbcampsapi}
 
 <!-- ccb-lua-class:CcbCampsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14509</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14509)
@@ -1401,7 +1401,7 @@ Perform the set owner operation on `CcbCampsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` contains the current camp handle and before/after owner.
 
-### CcbCampExpansionsApi
+### `CcbCampExpansionsApi` {#ccbcampexpansionsapi}
 
 <!-- ccb-lua-class:CcbCampExpansionsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14433</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14433)
@@ -1460,7 +1460,7 @@ Perform the remove operation on `CcbCampExpansionsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` contains the retired expansion identity.
 
-### CcbCampFoodApi
+### `CcbCampFoodApi` {#ccbcampfoodapi}
 
 <!-- ccb-lua-class:CcbCampFoodApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14123)
@@ -1493,7 +1493,7 @@ Perform the consume operation on `CcbCampFoodApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a CcbCampFoodMutation.
 
-### CcbCampInventoryApi
+### `CcbCampInventoryApi` {#ccbcampinventoryapi}
 
 <!-- ccb-lua-class:CcbCampInventoryApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14476</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14476)
@@ -1514,7 +1514,7 @@ Perform the storage tiles operation on `CcbCampInventoryApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a CcbCampStorageTilePage; call services.items.page for live items.
 
-### CcbCampResourcesApi
+### `CcbCampResourcesApi` {#ccbcampresourcesapi}
 
 <!-- ccb-lua-class:CcbCampResourcesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14085</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14085)
@@ -1573,7 +1573,7 @@ Perform the snapshot operation on `CcbCampResourcesApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a CcbCampResourcePage.
 
-### CcbCampTasksApi
+### `CcbCampTasksApi` {#ccbcamptasksapi}
 
 <!-- ccb-lua-class:CcbCampTasksApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14323</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14323)
@@ -1718,7 +1718,7 @@ Perform the start operation on `CcbCampTasksApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a running CcbCampTaskSnapshot with task-owned escrow for recipe_work or upgrade_work.
 
-### CcbMissionsApi
+### `ccb.services.missions` {#ccbmissionsapi}
 
 <!-- ccb-lua-class:CcbMissionsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16885</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16885)
@@ -1958,7 +1958,7 @@ Perform the step complete operation on `CcbMissionsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a CcbMissionMutation.
 
-### CcbPlatformInteractionApi
+### `ccb.services.interaction` {#ccbplatforminteractionapi}
 
 <!-- ccb-lua-class:CcbPlatformInteractionApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13464</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13464)
@@ -2010,7 +2010,7 @@ Requires an active writable callback. Providers run synchronously in label/help/
 - **Returns**
     - [<code>PlatformInteractionTextInputResult</code>](state-tasks-presentation.md#platforminteractiontextinputresult) — result
 
-### CcbPlatformLoreApi
+### `ccb.services.lore` {#ccbplatformloreapi}
 
 <!-- ccb-lua-class:CcbPlatformLoreApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7648)
@@ -2049,7 +2049,7 @@ Perform the remember snippet operation on `CcbPlatformLoreApi`.
 - **Returns**
     - <code>boolean</code> — True if the avatar had not recorded the ID.
 
-### CcbPlatformSnippetsApi
+### `ccb.services.snippets` {#ccbplatformsnippetsapi}
 
 <!-- ccb-lua-class:CcbPlatformSnippetsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7752</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7752)
@@ -2148,7 +2148,7 @@ Perform the random named operation on `CcbPlatformSnippetsApi`.
 - **Returns**
     - <code>any</code>
 
-### CcbPlatformTextApi
+### `ccb.services.text` {#ccbplatformtextapi}
 
 <!-- ccb-lua-class:CcbPlatformTextApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7787</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7787)
@@ -2172,7 +2172,9 @@ Perform the expand for operation on `CcbPlatformTextApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is expanded text; snippets and dialogue tags use the native text parser once with the shared native RNG.
 
-### CampBlueprintNeeds
+## Option & Snapshot Tables (79)
+
+#### `CampBlueprintNeeds` {#campblueprintneeds}
 
 <!-- ccb-lua-class:CampBlueprintNeeds -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2039</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2039)
@@ -2189,7 +2191,7 @@ Data structure for camp blueprint needs.
 | <code>tools?</code> | <code>RecipeToolAlternative[][]</code> | Ordered groups of interchangeable tools. |
 | <code>qualities?</code> | <code>RequirementQualityAlternative[][]</code> | Ordered groups of interchangeable tool qualities. |
 
-### CampBlueprintOptions
+#### `CampBlueprintOptions` {#campblueprintoptions}
 
 <!-- ccb-lua-class:CampBlueprintOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2046)
@@ -2210,7 +2212,7 @@ Data structure for camp blueprint options.
 | <code>needs?</code> | [<code>CampBlueprintNeeds</code>](#campblueprintneeds) | Explicit build requirements. Omit to allow native calculation. |
 | <code>check_needs?</code> | <code>boolean</code> | Use native mapgen requirement calculation or validation; defaults to true. |
 
-### CampBlueprintToken
+#### `CampBlueprintToken` {#campblueprinttoken}
 
 <!-- ccb-lua-class:CampBlueprintToken -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2035</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2035)
@@ -2224,7 +2226,7 @@ Data structure for camp blueprint token.
 | <code>id</code> | <code>string</code> | Native camp capability or upgrade ID. |
 | <code>amount?</code> | <code>integer</code> | Positive contribution or required amount; defaults to one. |
 
-### CampExpansionToken
+#### `CampExpansionToken` {#campexpansiontoken}
 
 <!-- ccb-lua-class:CampExpansionToken -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14138</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14138)
@@ -2244,7 +2246,7 @@ Data structure for camp expansion token.
 | <code>owner_faction</code> | <code>string</code> | Stable faction id snapshot; owner changes stale the token. |
 | <code>is_valid</code> | <code>fun(self: CampExpansionToken): boolean</code> | False after expansion/camp/owner/runtime/world retirement. |
 
-### CampMigrationOptions
+#### `CampMigrationOptions` {#campmigrationoptions}
 
 <!-- ccb-lua-class:CampMigrationOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8093</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8093)
@@ -2259,7 +2261,7 @@ Data structure for camp migration options.
 | <code>name</code> | <code>string&#124;LocalizedText</code> | Camp name without a context or plural. |
 | <code>faction</code> | <code>string</code> | Owner of the migrated camp. |
 
-### CampTaskToken
+#### `CampTaskToken` {#camptasktoken}
 
 <!-- ccb-lua-class:CampTaskToken -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14273)
@@ -2282,7 +2284,7 @@ Data structure for camp task token.
 | <code>worker_identity_generation</code> | <code>integer</code> | Persisted worker identity generation. |
 | <code>is_valid</code> | <code>fun(self: CampTaskToken): boolean</code> | False after runtime/world/camp/actor/task retirement. |
 
-### CcbCampCreateOptions
+#### `CcbCampCreateOptions` {#ccbcampcreateoptions}
 
 <!-- ccb-lua-class:CcbCampCreateOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14517</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14517)
@@ -2295,7 +2297,7 @@ Data structure for ccb camp create options.
 | --- | --- | --- |
 | <code>type</code> | <code>string</code> | Valid Platform camp type used to initialize the camp's base domain. |
 
-### CcbCampExpansionDirection
+#### `CcbCampExpansionDirection` {#ccbcampexpansiondirection}
 
 <!-- ccb-lua-class:CcbCampExpansionDirection -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14402</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14402)
@@ -2309,7 +2311,7 @@ Data structure for ccb camp expansion direction.
 | <code>x</code> | <code>integer</code> | Relative OMT x direction in -1..1. |
 | <code>y</code> | <code>integer</code> | Relative OMT y direction in -1..1. |
 
-### CcbCampExpansionPage
+#### `CcbCampExpansionPage` {#ccbcampexpansionpage}
 
 <!-- ccb-lua-class:CcbCampExpansionPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14423</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14423)
@@ -2329,7 +2331,7 @@ Data structure for ccb camp expansion page.
 | <code>complete</code> | <code>boolean</code> | True only when all expansions were returned. |
 | <code>truncated</code> | <code>boolean</code> | True when the explicit page limit capped the result. |
 
-### CcbCampExpansionPageOptions
+#### `CcbCampExpansionPageOptions` {#ccbcampexpansionpageoptions}
 
 <!-- ccb-lua-class:CcbCampExpansionPageOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14419</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14419)
@@ -2343,7 +2345,7 @@ Data structure for ccb camp expansion page options.
 | <code>offset?</code> | <code>integer</code> | Explicit page offset, from 0 through 1000000. |
 | <code>limit?</code> | <code>integer</code> | Maximum returned expansions, from 0 through 256. |
 
-### CcbCampExpansionSnapshot
+#### `CcbCampExpansionSnapshot` {#ccbcampexpansionsnapshot}
 
 <!-- ccb-lua-class:CcbCampExpansionSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14406</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14406)
@@ -2366,7 +2368,7 @@ Data structure for ccb camp expansion snapshot.
 | <code>owner?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | Faction owner snapshot. |
 | <code>work_in_progress</code> | <code>boolean</code> | True when legacy/native expansion work occupies this identity. |
 
-### CcbCampFoodMutation
+#### `CcbCampFoodMutation` {#ccbcampfoodmutation}
 
 <!-- ccb-lua-class:CcbCampFoodMutation -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14114</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14114)
@@ -2385,7 +2387,7 @@ Data structure for ccb camp food mutation.
 | <code>consumed</code> | <code>boolean</code> | True for a consume operation. |
 | <code>changed</code> | <code>boolean</code> | Whether the native calorie value changed. |
 
-### CcbCampFoodSnapshot
+#### `CcbCampFoodSnapshot` {#ccbcampfoodsnapshot}
 
 <!-- ccb-lua-class:CcbCampFoodSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14069)
@@ -2399,7 +2401,7 @@ Data structure for ccb camp food snapshot.
 | <code>kcal</code> | <code>integer</code> | Current owner-faction food supply in kilocalories. |
 | <code>consumes_food</code> | <code>boolean</code> | Whether the owner has a finite consumable food supply. |
 
-### CcbCampListOptions
+#### `CcbCampListOptions` {#ccbcamplistoptions}
 
 <!-- ccb-lua-class:CcbCampListOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14485</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14485)
@@ -2413,7 +2415,7 @@ Data structure for ccb camp list options.
 | <code>radius_omt?</code> | <code>integer</code> | Explicit query radius around the supplied absolute OMT center, from 0 through 360. |
 | <code>limit?</code> | <code>integer</code> | Maximum returned snapshots, from 0 through 256. |
 
-### CcbCampListPage
+#### `CcbCampListPage` {#ccbcamplistpage}
 
 <!-- ccb-lua-class:CcbCampListPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14501</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14501)
@@ -2431,7 +2433,7 @@ Data structure for ccb camp list page.
 | <code>limit</code> | <code>integer</code> | Effective page limit. |
 | <code>complete</code> | <code>boolean</code> | True only when the explicit query was not capped by limit. |
 
-### CcbCampRecipeEscrowItemSnapshot
+#### `CcbCampRecipeEscrowItemSnapshot` {#ccbcamprecipeescrowitemsnapshot}
 
 <!-- ccb-lua-class:CcbCampRecipeEscrowItemSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14249</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14249)
@@ -2451,7 +2453,7 @@ Data structure for ccb camp recipe escrow item snapshot.
 | <code>error?</code> | <code>string</code> | Diagnostic when the detached value is invalid. |
 | <code>source_holder</code> | [<code>CcbCampRecipeHolderSnapshot</code>](#ccbcamprecipeholdersnapshot) | Original explicit holder identity. |
 
-### CcbCampRecipeEscrowPage
+#### `CcbCampRecipeEscrowPage` {#ccbcamprecipeescrowpage}
 
 <!-- ccb-lua-class:CcbCampRecipeEscrowPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14259</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14259)
@@ -2469,7 +2471,7 @@ Data structure for ccb camp recipe escrow page.
 | <code>complete</code> | <code>boolean</code> | Always true for the bounded task escrow snapshot. |
 | <code>truncated</code> | <code>boolean</code> | Always false when the escrow bound is respected. |
 
-### CcbCampRecipeHolder
+#### `CcbCampRecipeHolder` {#ccbcamprecipeholder}
 
 <!-- ccb-lua-class:CcbCampRecipeHolder -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14163)
@@ -2484,7 +2486,7 @@ Data structure for ccb camp recipe holder.
 | <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact avatar or NPC Character handle owning the slot. |
 | <code>slot</code> | <code>&#x27;inventory&#x27;&#124;&#x27;worn&#x27;&#124;&#x27;wielded&#x27;</code> | Explicit Character slot; no current-item fallback. |
 
-### CcbCampRecipeHolderSnapshot
+#### `CcbCampRecipeHolderSnapshot` {#ccbcamprecipeholdersnapshot}
 
 <!-- ccb-lua-class:CcbCampRecipeHolderSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14243</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14243)
@@ -2500,7 +2502,7 @@ Data structure for ccb camp recipe holder snapshot.
 | <code>identity_generation</code> | <code>integer</code> | Character identity generation recorded at binding time. |
 | <code>slot</code> | <code>&#x27;inventory&#x27;&#124;&#x27;worn&#x27;&#124;&#x27;wielded&#x27;</code> | Configuration field for slot. |
 
-### CcbCampRecipeItemRequest
+#### `CcbCampRecipeItemRequest` {#ccbcamprecipeitemrequest}
 
 <!-- ccb-lua-class:CcbCampRecipeItemRequest -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14237</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14237)
@@ -2516,7 +2518,7 @@ Data structure for ccb camp recipe item request.
 | <code>quantity</code> | <code>integer</code> | Exact whole-item or charge quantity. |
 | <code>tool</code> | <code>boolean</code> | True only for a complete owning tool Item; tools remain escrowed until claim. |
 
-### CcbCampRecipeWorkDescriptor
+#### `CcbCampRecipeWorkDescriptor` {#ccbcamprecipeworkdescriptor}
 
 <!-- ccb-lua-class:CcbCampRecipeWorkDescriptor -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14168</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14168)
@@ -2533,7 +2535,7 @@ Data structure for ccb camp recipe work descriptor.
 | <code>source_holders</code> | <code>CcbCampRecipeHolder[]</code> | Dense explicit source-holder descriptors. |
 | <code>destination_holder</code> | [<code>CcbCampRecipeHolder</code>](#ccbcamprecipeholder) | Explicit Character inventory holder for outputs. |
 
-### CcbCampRecipeWorkSnapshot
+#### `CcbCampRecipeWorkSnapshot` {#ccbcamprecipeworksnapshot}
 
 <!-- ccb-lua-class:CcbCampRecipeWorkSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14205</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14205)
@@ -2550,7 +2552,7 @@ Data structure for ccb camp recipe work snapshot.
 | <code>source_holders</code> | <code>CcbCampRecipeHolderSnapshot[]</code> | Detached source-holder identities. |
 | <code>destination_holder</code> | [<code>CcbCampRecipeHolderSnapshot</code>](#ccbcamprecipeholdersnapshot) | Detached output-holder identity. |
 
-### CcbCampResourceChange
+#### `CcbCampResourceChange` {#ccbcampresourcechange}
 
 <!-- ccb-lua-class:CcbCampResourceChange -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14065)
@@ -2564,7 +2566,7 @@ Data structure for ccb camp resource change.
 | <code>id</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;item&gt; Existing camp resource fake id; vector indexes are not accepted. |
 | <code>delta</code> | <code>integer</code> | Positive adds and negative consumes; the whole batch is preflighted. |
 
-### CcbCampResourceEntry
+#### `CcbCampResourceEntry` {#ccbcampresourceentry}
 
 <!-- ccb-lua-class:CcbCampResourceEntry -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14059</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14059)
@@ -2580,7 +2582,7 @@ Data structure for ccb camp resource entry.
 | <code>available</code> | <code>integer</code> | Current available native charges. |
 | <code>consumed</code> | <code>integer</code> | Native consumption bookkeeping value. |
 
-### CcbCampResourcePage
+#### `CcbCampResourcePage` {#ccbcampresourcepage}
 
 <!-- ccb-lua-class:CcbCampResourcePage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14073</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14073)
@@ -2601,7 +2603,7 @@ Data structure for ccb camp resource page.
 | <code>complete</code> | <code>boolean</code> | True when the unique resource list was exhausted. |
 | <code>truncated</code> | <code>boolean</code> | True when the page limit capped the list. |
 
-### CcbCampResourceWorkChange
+#### `CcbCampResourceWorkChange` {#ccbcampresourceworkchange}
 
 <!-- ccb-lua-class:CcbCampResourceWorkChange -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14152</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14152)
@@ -2615,7 +2617,7 @@ Data structure for ccb camp resource work change.
 | <code>id</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;item&gt; Existing camp resource fake id. |
 | <code>amount</code> | <code>integer</code> | Positive bounded amount; duplicate keys are rejected. |
 
-### CcbCampResourceWorkDescriptor
+#### `CcbCampResourceWorkDescriptor` {#ccbcampresourceworkdescriptor}
 
 <!-- ccb-lua-class:CcbCampResourceWorkDescriptor -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14156</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14156)
@@ -2632,7 +2634,7 @@ Data structure for ccb camp resource work descriptor.
 | <code>food_output_kcal?</code> | <code>integer</code> | Optional owner-faction food output applied at completion. |
 | <code>duration_turns</code> | <code>integer</code> | Positive bounded task duration; persisted with the task. |
 
-### CcbCampSnapshot
+#### `CcbCampSnapshot` {#ccbcampsnapshot}
 
 <!-- ccb-lua-class:CcbCampSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14489)
@@ -2654,7 +2656,7 @@ Data structure for ccb camp snapshot.
 | <code>owner?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | Camp owner faction, when present. |
 | <code>assigned_worker_count</code> | <code>integer</code> | Current exact worker count snapshot. |
 
-### CcbCampStorageTile
+#### `CcbCampStorageTile` {#ccbcampstoragetile}
 
 <!-- ccb-lua-class:CcbCampStorageTile -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14462</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14462)
@@ -2667,7 +2669,7 @@ Data structure for ccb camp storage tile.
 | --- | --- | --- |
 | <code>holder</code> | [<code>CcbItemHolder</code>](services-items.md#ccbitemholder) | Explicit `map_tile` holder for services.items.page/transfer. |
 
-### CcbCampStorageTilePage
+#### `CcbCampStorageTilePage` {#ccbcampstoragetilepage}
 
 <!-- ccb-lua-class:CcbCampStorageTilePage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14465</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14465)
@@ -2688,7 +2690,7 @@ Data structure for ccb camp storage tile page.
 | <code>truncated</code> | <code>boolean</code> | True when the page limit capped the holders. |
 | <code>page_api</code> | <code>string</code> | Always `services.items.page` for exact item traversal. |
 
-### CcbCampTaskPage
+#### `CcbCampTaskPage` {#ccbcamptaskpage}
 
 <!-- ccb-lua-class:CcbCampTaskPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14311</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14311)
@@ -2710,7 +2712,7 @@ Data structure for ccb camp task page.
 | <code>complete</code> | <code>boolean</code> | True when all matching records were returned. |
 | <code>truncated</code> | <code>boolean</code> | True when the page limit capped the records. |
 
-### CcbCampTaskReservation
+#### `CcbCampTaskReservation` {#ccbcamptaskreservation}
 
 <!-- ccb-lua-class:CcbCampTaskReservation -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14267)
@@ -2726,7 +2728,7 @@ Data structure for ccb camp task reservation.
 | <code>active</code> | <code>boolean</code> | True only while a reservation is held by a running task. |
 | <code>discarded</code> | <code>boolean</code> | True when a terminal lifecycle boundary could not safely refund the liability. |
 
-### CcbCampTaskSnapshot
+#### `CcbCampTaskSnapshot` {#ccbcamptasksnapshot}
 
 <!-- ccb-lua-class:CcbCampTaskSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14286</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14286)
@@ -2761,7 +2763,7 @@ Data structure for ccb camp task snapshot.
 | <code>reservation_active</code> | <code>boolean</code> | True only while the exact worker is reserved. |
 | <code>token?</code> | [<code>CampTaskToken</code>](#camptasktoken) | Present for pending/running/recoverable escrow records; retired after claim. |
 
-### CcbCampUpgradeCoreTarget
+#### `CcbCampUpgradeCoreTarget` {#ccbcampupgradecoretarget}
 
 <!-- ccb-lua-class:CcbCampUpgradeCoreTarget -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14181</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14181)
@@ -2778,7 +2780,7 @@ Data structure for ccb camp upgrade core target.
 | <code>terrain</code> | <code>string</code> | Exact currently authoritative target terrain. |
 | <code>mapgen_args</code> | <code>CcbCampUpgradeMapgenArguments</code> | Authoritative blueprint mapgen arguments. |
 
-### CcbCampUpgradeCoreTargetSnapshot
+#### `CcbCampUpgradeCoreTargetSnapshot` {#ccbcampupgradecoretargetsnapshot}
 
 <!-- ccb-lua-class:CcbCampUpgradeCoreTargetSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14212</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14212)
@@ -2795,7 +2797,7 @@ Data structure for ccb camp upgrade core target snapshot.
 | <code>terrain</code> | <code>string</code> | Exact expected pre-upgrade terrain. |
 | <code>mapgen_args</code> | <code>CcbCampUpgradeMapgenArguments</code> | Detached authoritative blueprint arguments. |
 
-### CcbCampUpgradeExpansionTarget
+#### `CcbCampUpgradeExpansionTarget` {#ccbcampupgradeexpansiontarget}
 
 <!-- ccb-lua-class:CcbCampUpgradeExpansionTarget -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14188</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14188)
@@ -2812,7 +2814,7 @@ Data structure for ccb camp upgrade expansion target.
 | <code>terrain</code> | <code>string</code> | Exact currently authoritative target terrain. |
 | <code>mapgen_args</code> | <code>CcbCampUpgradeMapgenArguments</code> | Authoritative blueprint mapgen arguments. |
 
-### CcbCampUpgradeExpansionTargetSnapshot
+#### `CcbCampUpgradeExpansionTargetSnapshot` {#ccbcampupgradeexpansiontargetsnapshot}
 
 <!-- ccb-lua-class:CcbCampUpgradeExpansionTargetSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14219</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14219)
@@ -2830,7 +2832,7 @@ Data structure for ccb camp upgrade expansion target snapshot.
 | <code>terrain</code> | <code>string</code> | Exact expected pre-upgrade terrain. |
 | <code>mapgen_args</code> | <code>CcbCampUpgradeMapgenArguments</code> | Detached authoritative blueprint arguments. |
 
-### CcbCampUpgradeMapgenArgument
+#### `CcbCampUpgradeMapgenArgument` {#ccbcampupgrademapgenargument}
 
 <!-- ccb-lua-class:CcbCampUpgradeMapgenArgument -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14175)
@@ -2844,7 +2846,7 @@ Data structure for ccb camp upgrade mapgen argument.
 | <code>type</code> | <code>&#x27;int&#x27;&#124;&#x27;bool&#x27;&#124;&#x27;string&#x27;</code> | Detached primitive mapgen argument type. |
 | <code>value</code> | <code>integer&#124;boolean&#124;string</code> | Detached primitive mapgen argument value. |
 
-### CcbCampUpgradeWorkDescriptor
+#### `CcbCampUpgradeWorkDescriptor` {#ccbcampupgradeworkdescriptor}
 
 <!-- ccb-lua-class:CcbCampUpgradeWorkDescriptor -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14197</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14197)
@@ -2862,7 +2864,7 @@ Data structure for ccb camp upgrade work descriptor.
 | <code>source_holders</code> | <code>CcbCampRecipeHolder[]</code> | Dense explicit source-holder descriptors. |
 | <code>destination_holder</code> | [<code>CcbCampRecipeHolder</code>](#ccbcamprecipeholder) | Explicit Character inventory destination for retained/refunded values. |
 
-### CcbCampUpgradeWorkSnapshot
+#### `CcbCampUpgradeWorkSnapshot` {#ccbcampupgradeworksnapshot}
 
 <!-- ccb-lua-class:CcbCampUpgradeWorkSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14229</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14229)
@@ -2880,7 +2882,7 @@ Data structure for ccb camp upgrade work snapshot.
 | <code>source_holders</code> | <code>CcbCampRecipeHolderSnapshot[]</code> | Detached source-holder identities. |
 | <code>destination_holder</code> | [<code>CcbCampRecipeHolderSnapshot</code>](#ccbcamprecipeholdersnapshot) | Detached refund/output-holder identity. |
 
-### CcbFactionPage
+#### `CcbFactionPage` {#ccbfactionpage}
 
 <!-- ccb-lua-class:CcbFactionPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17008)
@@ -2898,7 +2900,7 @@ Data structure for ccb faction page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>has_more</code> | <code>boolean</code> | Boolean flag for has more. |
 
-### CcbFactionPolicy
+#### `CcbFactionPolicy` {#ccbfactionpolicy}
 
 <!-- ccb-lua-class:CcbFactionPolicy -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16988</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16988)
@@ -2914,7 +2916,7 @@ Data structure for ccb faction policy.
 | <code>limited_area_claim</code> | <code>boolean</code> | Boolean flag for limited area claim. |
 | <code>stealing</code> | <code>&#x27;ask&#x27;&#124;&#x27;always&#x27;&#124;&#x27;never&#x27;</code> | Configuration field for stealing. |
 
-### CcbFactionPolicyOptions
+#### `CcbFactionPolicyOptions` {#ccbfactionpolicyoptions}
 
 <!-- ccb-lua-class:CcbFactionPolicyOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:465</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L465)
@@ -2928,7 +2930,7 @@ Data structure for ccb faction policy options.
 | <code>consumes_food?</code> | <code>boolean</code> | Boolean flag for consumes food. |
 | <code>stealing?</code> | <code>boolean</code> | Boolean flag for stealing. |
 
-### CcbFactionQueryOptions
+#### `CcbFactionQueryOptions` {#ccbfactionqueryoptions}
 
 <!-- ccb-lua-class:CcbFactionQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:460</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L460)
@@ -2943,7 +2945,7 @@ Data structure for ccb faction query options.
 | <code>limit?</code> | <code>integer</code> | Integer value for limit. |
 | <code>query?</code> | <code>string</code> | String or ID for query. |
 
-### CcbFactionRelationshipOptions
+#### `CcbFactionRelationshipOptions` {#ccbfactionrelationshipoptions}
 
 <!-- ccb-lua-class:CcbFactionRelationshipOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:469</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L469)
@@ -2960,7 +2962,7 @@ Data structure for ccb faction relationship options.
 | <code>guard_your_stuff?</code> | <code>boolean</code> | Boolean flag for guard your stuff. |
 | <code>lets_you_in?</code> | <code>boolean</code> | Boolean flag for lets you in. |
 
-### CcbFactionReputation
+#### `CcbFactionReputation` {#ccbfactionreputation}
 
 <!-- ccb-lua-class:CcbFactionReputation -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16973)
@@ -2977,7 +2979,7 @@ Data structure for ccb faction reputation.
 | <code>ranking</code> | <code>string</code> | String or ID for ranking. |
 | <code>respect</code> | <code>string</code> | String or ID for respect. |
 
-### CcbFactionResources
+#### `CcbFactionResources` {#ccbfactionresources}
 
 <!-- ccb-lua-class:CcbFactionResources -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16980</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16980)
@@ -2995,7 +2997,7 @@ Data structure for ccb faction resources.
 | <code>wealth_description</code> | <code>string</code> | String or ID for wealth description. |
 | <code>combat_ability</code> | <code>string</code> | String or ID for combat ability. |
 
-### CcbFactionSnapshot
+#### `CcbFactionSnapshot` {#ccbfactionsnapshot}
 
 <!-- ccb-lua-class:CcbFactionSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16994</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16994)
@@ -3019,7 +3021,7 @@ Data structure for ccb faction snapshot.
 | <code>members</code> | <code>integer</code> | Integer value for members. |
 | <code>relationship_targets</code> | <code>integer</code> | Integer value for relationship targets. |
 
-### CcbMissionActiveOptions
+#### `CcbMissionActiveOptions` {#ccbmissionactiveoptions}
 
 <!-- ccb-lua-class:CcbMissionActiveOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L456)
@@ -3033,7 +3035,7 @@ Data structure for ccb mission active options.
 | <code>offset?</code> | <code>integer</code> | Starting index from 0 through 1000000. |
 | <code>limit?</code> | <code>integer</code> | Page size from 1 through 256. |
 
-### CcbMissionActivePage
+#### `CcbMissionActivePage` {#ccbmissionactivepage}
 
 <!-- ccb-lua-class:CcbMissionActivePage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16865</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16865)
@@ -3052,7 +3054,7 @@ Data structure for ccb mission active page.
 | <code>has_more</code> | <code>boolean</code> | Whether a later native-vector page exists; callers must continue while true to inspect every mission. |
 | <code>owner</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact Character owner used for the query. |
 
-### CcbMissionMutation
+#### `CcbMissionMutation` {#ccbmissionmutation}
 
 <!-- ccb-lua-class:CcbMissionMutation -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16874</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16874)
@@ -3073,7 +3075,7 @@ Data structure for ccb mission mutation.
 | <code>step?</code> | <code>integer</code> | Integer value for step. |
 | <code>forced?</code> | <code>boolean</code> | Boolean flag for forced. |
 
-### CcbMissionPage
+#### `CcbMissionPage` {#ccbmissionpage}
 
 <!-- ccb-lua-class:CcbMissionPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16855</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16855)
@@ -3093,7 +3095,7 @@ Data structure for ccb mission page.
 | <code>owner</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact avatar owner used for the query. |
 | <code>status</code> | <code>&#x27;all&#x27;&#124;&#x27;reserved&#x27;&#124;&#x27;active&#x27;&#124;&#x27;success&#x27;&#124;&#x27;failure&#x27;</code> | Configuration field for status. |
 
-### CcbMissionQueryOptions
+#### `CcbMissionQueryOptions` {#ccbmissionqueryoptions}
 
 <!-- ccb-lua-class:CcbMissionQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:451</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L451)
@@ -3108,7 +3110,7 @@ Data structure for ccb mission query options.
 | <code>limit?</code> | <code>integer</code> | Integer value for limit. |
 | <code>status?</code> | <code>string</code> | String or ID for status. |
 
-### CcbMissionSnapshot
+#### `CcbMissionSnapshot` {#ccbmissionsnapshot}
 
 <!-- ccb-lua-class:CcbMissionSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16832</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16832)
@@ -3141,7 +3143,7 @@ Data structure for ccb mission snapshot.
 | <code>likely_rewards</code> | <code>table</code> | Mapping table for likely rewards. |
 | <code>has_generic_rewards</code> | <code>boolean</code> | Boolean flag for has generic rewards. |
 
-### CcbNpcAiRulesSnapshot
+#### `CcbNpcAiRulesSnapshot` {#ccbnpcairulessnapshot}
 
 <!-- ccb-lua-class:CcbNpcAiRulesSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17890</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17890)
@@ -3161,7 +3163,7 @@ Data structure for ccb npc ai rules snapshot.
 | <code>overrides</code> | <code>table&lt;string, boolean&gt;</code> | Values for ally rules with an enabled override. |
 | <code>pickup_whitelist</code> | <code>boolean</code> | Whether the native pickup whitelist is nonempty. |
 
-### CcbNpcClassPage
+#### `CcbNpcClassPage` {#ccbnpcclasspage}
 
 <!-- ccb-lua-class:CcbNpcClassPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18204</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18204)
@@ -3179,7 +3181,7 @@ Data structure for ccb npc class page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>has_more</code> | <code>boolean</code> | Boolean flag for has more. |
 
-### CcbNpcClassSnapshot
+#### `CcbNpcClassSnapshot` {#ccbnpcclasssnapshot}
 
 <!-- ccb-lua-class:CcbNpcClassSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18199</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18199)
@@ -3194,7 +3196,7 @@ Data structure for ccb npc class snapshot.
 | <code>name</code> | <code>string</code> | String or ID for name. |
 | <code>job_description</code> | <code>string</code> | String or ID for job description. |
 
-### CcbNpcControlMenuResult
+#### `CcbNpcControlMenuResult` {#ccbnpccontrolmenuresult}
 
 <!-- ccb-lua-class:CcbNpcControlMenuResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18212</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18212)
@@ -3210,7 +3212,7 @@ Data structure for ccb npc control menu result.
 | <code>speaker_id_after</code> | <code>integer</code> | Active avatar character id after the menu closed. |
 | <code>handles_invalidated</code> | <code>boolean</code> | Whether live handles were invalidated due to control transfer. |
 
-### CcbNpcMissionActionResult
+#### `CcbNpcMissionActionResult` {#ccbnpcmissionactionresult}
 
 <!-- ccb-lua-class:CcbNpcMissionActionResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18033</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18033)
@@ -3230,7 +3232,7 @@ Data structure for ccb npc mission action result.
 | <code>provider_before</code> | [<code>CcbNpcProviderState</code>](#ccbnpcproviderstate) | Provider state before the action. |
 | <code>provider_after</code> | [<code>CcbNpcProviderState</code>](#ccbnpcproviderstate) | Provider state after the action. |
 
-### CcbNpcMissionAssignmentResult
+#### `CcbNpcMissionAssignmentResult` {#ccbnpcmissionassignmentresult}
 
 <!-- ccb-lua-class:CcbNpcMissionAssignmentResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18027</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18027)
@@ -3246,7 +3248,7 @@ Data structure for ccb npc mission assignment result.
 | <code>before</code> | [<code>CcbNpcMissionsState</code>](#ccbnpcmissionsstate) | State before assignment. |
 | <code>after</code> | [<code>CcbNpcMissionsState</code>](#ccbnpcmissionsstate) | State after assignment. |
 
-### CcbNpcMissionOfferResult
+#### `CcbNpcMissionOfferResult` {#ccbnpcmissionofferresult}
 
 <!-- ccb-lua-class:CcbNpcMissionOfferResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18022</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18022)
@@ -3261,7 +3263,7 @@ Data structure for ccb npc mission offer result.
 | <code>before</code> | [<code>CcbNpcMissionsState</code>](#ccbnpcmissionsstate) | State before offering the mission. |
 | <code>after</code> | [<code>CcbNpcMissionsState</code>](#ccbnpcmissionsstate) | State after offering the mission. |
 
-### CcbNpcMissionPage
+#### `CcbNpcMissionPage` {#ccbnpcmissionpage}
 
 <!-- ccb-lua-class:CcbNpcMissionPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17976</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17976)
@@ -3277,7 +3279,7 @@ Data structure for ccb npc mission page.
 | <code>returned</code> | <code>integer</code> | Number of live entries returned in `items`. |
 | <code>truncated</code> | <code>boolean</code> | True when the bounded result omitted source entries. |
 
-### CcbNpcMissionSnapshot
+#### `CcbNpcMissionSnapshot` {#ccbnpcmissionsnapshot}
 
 <!-- ccb-lua-class:CcbNpcMissionSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17963</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17963)
@@ -3300,7 +3302,7 @@ Data structure for ccb npc mission snapshot.
 | <code>generic_reward_claimed</code> | <code>boolean</code> | Whether Platform has committed this generic reward. |
 | <code>follow_up?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;mission&gt; follow-up definition, when present. |
 
-### CcbNpcMissionsState
+#### `CcbNpcMissionsState` {#ccbnpcmissionsstate}
 
 <!-- ccb-lua-class:CcbNpcMissionsState -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17982</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17982)
@@ -3318,7 +3320,7 @@ Data structure for ccb npc missions state.
 | <code>selected_stale?</code> | <code>boolean</code> | True when the provider's selected mission is no longer live. |
 | <code>selected_invalid?</code> | <code>boolean</code> | True when a live selected mission is not uniquely owned by this provider. |
 
-### CcbNpcMissionsStateResult
+#### `CcbNpcMissionsStateResult` {#ccbnpcmissionsstateresult}
 
 <!-- ccb-lua-class:CcbNpcMissionsStateResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18018</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18018)
@@ -3332,7 +3334,7 @@ Data structure for ccb npc missions state result.
 | <code>before</code> | [<code>CcbNpcMissionsState</code>](#ccbnpcmissionsstate) | State before selecting a mission. |
 | <code>after</code> | [<code>CcbNpcMissionsState</code>](#ccbnpcmissionsstate) | State after selecting a mission. |
 
-### CcbNpcOpinion
+#### `CcbNpcOpinion` {#ccbnpcopinion}
 
 <!-- ccb-lua-class:CcbNpcOpinion -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17882</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17882)
@@ -3350,7 +3352,7 @@ Data structure for ccb npc opinion.
 | <code>owed</code> | <code>integer</code> | Integer value for owed. |
 | <code>sold</code> | <code>integer</code> | Integer value for sold. |
 
-### CcbNpcProviderState
+#### `CcbNpcProviderState` {#ccbnpcproviderstate}
 
 <!-- ccb-lua-class:CcbNpcProviderState -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17990</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17990)
@@ -3379,7 +3381,7 @@ Data structure for ccb npc provider state.
 | <code>busy_turns</code> | <code>integer</code> | Remaining `currently_busy` duration in turns. |
 | <code>current_activity</code> | <code>string</code> | Native current-activity description. |
 
-### CcbNpcQueryOptions
+#### `CcbNpcQueryOptions` {#ccbnpcqueryoptions}
 
 <!-- ccb-lua-class:CcbNpcQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:484</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L484)
@@ -3394,7 +3396,7 @@ Data structure for ccb npc query options.
 | <code>limit?</code> | <code>integer</code> | Integer value for limit. |
 | <code>query?</code> | <code>string</code> | String or ID for query. |
 
-### CcbNpcRefusalResult
+#### `CcbNpcRefusalResult` {#ccbnpcrefusalresult}
 
 <!-- ccb-lua-class:CcbNpcRefusalResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18011</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18011)
@@ -3411,7 +3413,7 @@ Data structure for ccb npc refusal result.
 | <code>already_active</code> | <code>boolean</code> | Whether the refusal effect was active before the call. |
 | <code>active</code> | <code>boolean</code> | Whether the refusal effect is active after the call. |
 
-### CcbNpcSelectedMissionSnapshot
+#### `CcbNpcSelectedMissionSnapshot` {#ccbnpcselectedmissionsnapshot}
 
 <!-- ccb-lua-class:CcbNpcSelectedMissionSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17931</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17931)
@@ -3430,7 +3432,7 @@ Data structure for ccb npc selected mission snapshot.
 | <code>failed</code> | <code>boolean</code> | Boolean flag for failed. |
 | <code>has_generic_rewards</code> | <code>boolean</code> | Boolean flag for has generic rewards. |
 
-### CcbNpcSnapshot
+#### `CcbNpcSnapshot` {#ccbnpcsnapshot}
 
 <!-- ccb-lua-class:CcbNpcSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17900</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17900)
@@ -3465,7 +3467,7 @@ Data structure for ccb npc snapshot.
 | <code>ai_rules</code> | [<code>CcbNpcAiRulesSnapshot</code>](#ccbnpcairulessnapshot) | Configuration field for ai rules. |
 | <code>dialogue_missions</code> | [<code>CcbNpcDialogueMissions</code>](dialogue.md#ccbnpcdialoguemissions) | Configuration field for dialogue missions. |
 
-### CcbNpcSpawnOptions
+#### `CcbNpcSpawnOptions` {#ccbnpcspawnoptions}
 
 <!-- ccb-lua-class:CcbNpcSpawnOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20979</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20979)
@@ -3486,7 +3488,7 @@ Data structure for ccb npc spawn options.
 | <code>traits?</code> | <code>GameId[]</code> | Dense GameId&lt;mutation&gt; array, at most 128 entries. |
 | <code>lifespan?</code> | <code>TimeDuration&#124;{minimum:TimeDuration,maximum:TimeDuration}</code> | A positive constant up to 10000 days, or an inclusive native integer range within 0 turns..10000 days. Range endpoints must be ordered. A range draws only after a valid placement is found, before native NPC creation; equal endpoints still draw. A zero draw uses the native default lifetime. |
 
-### CcbNpcTrainingOfferings
+#### `CcbNpcTrainingOfferings` {#ccbnpctrainingofferings}
 
 <!-- ccb-lua-class:CcbNpcTrainingOfferings -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18137</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18137)
@@ -3509,7 +3511,7 @@ Data structure for ccb npc training offerings.
 | <code>spell_count</code> | <code>integer</code> | Number of offered teachable spells. |
 | <code>has_any</code> | <code>boolean</code> | Whether any of the four offer lists is non-empty. |
 
-### CcbOfferedSkills
+#### `CcbOfferedSkills` {#ccbofferedskills}
 
 <!-- ccb-lua-class:CcbOfferedSkills -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18934</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18934)
@@ -3525,7 +3527,7 @@ Data structure for ccb offered skills.
 | <code>returned</code> | <code>integer</code> | Number of returned ids. |
 | <code>truncated</code> | <code>boolean</code> | Whether additional ids were omitted. |
 
-### CcbPlatformInteractionChoice
+#### `CcbPlatformInteractionChoice` {#ccbplatforminteractionchoice}
 
 <!-- ccb-lua-class:CcbPlatformInteractionChoice -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13467</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13467)
@@ -3542,7 +3544,7 @@ Data structure for ccb platform interaction choice.
 | <code>enabled?</code> | <code>boolean</code> | Boolean flag for enabled. |
 | <code>hotkey?</code> | <code>string</code> | Exactly one native char byte. Omission uses native automatic assignment; space and NUL disable the hotkey. Other bytes retain native key-mode behavior. |
 
-### CcbPlatformInteractionChoiceOptions
+#### `CcbPlatformInteractionChoiceOptions` {#ccbplatforminteractionchoiceoptions}
 
 <!-- ccb-lua-class:CcbPlatformInteractionChoiceOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13474)
@@ -3558,7 +3560,7 @@ Data structure for ccb platform interaction choice options.
 | <code>highlight_disabled?</code> | <code>boolean</code> | Boolean flag for highlight disabled. |
 | <code>show_descriptions?</code> | <code>boolean</code> | Explicitly show or hide the native description pane, even when every description is empty. Defaults to whether any description is nonempty. |
 
-### CcbPlatformInteractionChoiceResult
+#### `CcbPlatformInteractionChoiceResult` {#ccbplatforminteractionchoiceresult}
 
 <!-- ccb-lua-class:CcbPlatformInteractionChoiceResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13480)
@@ -3574,7 +3576,7 @@ Data structure for ccb platform interaction choice result.
 | <code>index?</code> | <code>integer</code> | One-based selected index. |
 | <code>id?</code> | <code>string</code> | Selected entry id. |
 
-### CcbSellingOffer
+#### `CcbSellingOffer` {#ccbsellingoffer}
 
 <!-- ccb-lua-class:CcbSellingOffer -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18659</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18659)
@@ -3593,7 +3595,7 @@ Data structure for ccb selling offer.
 | <code>count</code> | <code>integer</code> | Native offer count. |
 | <code>charges</code> | <code>integer</code> | Native offer charges. |
 
-### MissionToken
+#### `MissionToken` {#missiontoken}
 
 <!-- ccb-lua-class:MissionToken -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16825</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16825)

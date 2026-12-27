@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c78ff3f4d7e1c26dcf5c446beb04cacc2815f796163601a06791607e1f4d6313
+translation_source_fingerprint: c08621ce66360c3da2475a7774e8c680ac52d248b0e92df4f3e063e06419fa95
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -288,7 +288,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 ## 核心类型说明
 
-### CcbPlatformV1
+### 平台根对象 · `ccb` {#ccbplatformv1}
 
 <!-- ccb-lua-class:CcbPlatformV1 -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22373)
@@ -310,7 +310,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>presentation</code> | [<code>CcbPlatformPresentation</code>](state-tasks-presentation.md#ccbplatformpresentation) | 对应`presentation`的配置项。 |
 | <code>services</code> | [<code>CcbPlatformServices</code>](services.md#ccbplatformservices) | 对应`services`的配置项。 |
 
-### ModDefinition
+### Mod 元数据 · `ModDefinition` {#moddefinition}
 
 <!-- ccb-lua-class:ModDefinition -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1076</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1076)
@@ -341,7 +341,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>world_options</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | 世界选项键值表。 |
 | <code>interaction_world_options</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | 交互世界选项键值表。 |
 
-### ModDefinitionOptions
+### Mod 配置项 · `ModDefinitionOptions` {#moddefinitionoptions}
 
 <!-- ccb-lua-class:ModDefinitionOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1055</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1055)
@@ -372,7 +372,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>world_options?</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | 世界选项键值表。 |
 | <code>interaction_world_options?</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | 交互世界选项键值表。 |
 
-### CcbResult
+### 统一返回结果 · `CcbResult` {#ccbresult}
 
 <!-- ccb-lua-class:CcbResult -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:10</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10)
@@ -387,7 +387,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>value?</code> | <code>any</code> | 成功时返回的具体数据。 |
 | <code>error?</code> | [<code>CcbPlatformResultError</code>](#ccbplatformresulterror) | 失败时的错误详情（`code` + `message`）。 |
 
-### CcbPlatformResultError
+### 错误详情 · `CcbPlatformResultError` {#ccbplatformresulterror}
 
 <!-- ccb-lua-class:CcbPlatformResultError -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6)
@@ -401,7 +401,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>code</code> | <code>string</code> | 机器可识别的错误代码或状态代码。 |
 | <code>message</code> | <code>string</code> | 面向读者的说明文字。 |
 
-### GameHandle
+### 对象临时句柄 · `GameHandle` {#gamehandle}
 
 <!-- ccb-lua-class:GameHandle -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L500)
@@ -419,7 +419,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>is_valid</code> | <code>fun(self: GameHandle): boolean</code> | 检查这个临时引用编号此刻是否仍然指向有效对象。 |
 | <code>status</code> | <code>fun(self: GameHandle): CcbResult</code> | 返回带错误原因的句柄状态 `CcbResult`，方便排查为什么失效。 |
 
-### CcbHandlesApi
+### `ccb.services.handles` {#ccbhandlesapi}
 
 <!-- ccb-lua-class:CcbHandlesApi -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1049)
@@ -447,7 +447,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
   end
   ```
 
-### GameId
+### 类型化 ID · `GameId` {#gameid}
 
 <!-- ccb-lua-class:GameId -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:17</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17)
@@ -465,7 +465,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 **运算符:** <code>eq(GameId): boolean</code>
 
-### GameEnum
+### 枚举对象 · `GameEnum` {#gameenum}
 
 <!-- ccb-lua-class:GameEnum -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:24</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L24)
@@ -482,7 +482,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 **运算符:** <code>eq(GameEnum): boolean</code>
 
-### PointCoord
+### 二维坐标 · `PointCoord` {#pointcoord}
 
 <!-- ccb-lua-class:PointCoord -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:30</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L30)
@@ -513,7 +513,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 **运算符:** <code>add(PointCoord): PointCoord</code>, <code>sub(PointCoord): PointCoord</code>, <code>mul(integer): PointCoord</code>, <code>unm: PointCoord</code>, <code>eq(PointCoord): boolean</code>
 
-### TripointCoord
+### 三维坐标 · `TripointCoord` {#tripointcoord}
 
 <!-- ccb-lua-class:TripointCoord -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:55</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L55) · **继承:** [<code>PointCoord</code>](#pointcoord)
@@ -536,7 +536,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>project_combine</code> | <code>fun(self: TripointCoord, remainder: TripointCoord): TripointCoord</code> | 投影合并回调函数。 |
 | <code>to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 到回调函数。 |
 
-### TimeDuration
+### 时间段 · `TimeDuration` {#timeduration}
 
 <!-- ccb-lua-class:TimeDuration -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L324)
@@ -556,7 +556,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 **运算符:** <code>add(TimeDuration): TimeDuration</code>, <code>sub(TimeDuration): TimeDuration</code>, <code>mul(number): TimeDuration</code>, <code>div(number): TimeDuration</code>, <code>unm: TimeDuration</code>, <code>eq(TimeDuration): boolean</code>
 
-### TimePoint
+### 游戏时刻 · `TimePoint` {#timepoint}
 
 <!-- ccb-lua-class:TimePoint -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L338)
@@ -584,7 +584,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 **运算符:** <code>add(TimeDuration): TimePoint</code>, <code>sub(TimePoint|TimeDuration): TimeDuration|TimePoint</code>, <code>eq(TimePoint): boolean</code>
 
-### UnitValue
+### 带单位数值 · `UnitValue` {#unitvalue}
 
 <!-- ccb-lua-class:UnitValue -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L412)
@@ -606,21 +606,21 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 **运算符:** <code>add(UnitValue): UnitValue</code>, <code>sub(UnitValue): UnitValue</code>, <code>eq(UnitValue): boolean</code>
 
-### LocalizedText
+### 多语言文本 · `LocalizedText` {#localizedtext}
 
 <!-- ccb-lua-class:LocalizedText -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1112)
 
 可交给多语言翻译系统的延迟翻译文本，由 `ccb.content.text(...)` 或 `plural_text(...)` 创建。
 
-### NullValue
+### 空值占位符 · `NullValue` {#nullvalue}
 
 <!-- ccb-lua-class:NullValue -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:19083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19083)
 
 显式表示“键存在但值为空”的占位对象。普通 `nil` 会删掉表键或存档键，而 `services.types.null` 会保留该键。
 
-### CcbPlatformAbsoluteMapSquarePayload
+### `CcbPlatformAbsoluteMapSquarePayload` {#ccbplatformabsolutemapsquarepayload}
 
 <!-- ccb-lua-class:CcbPlatformAbsoluteMapSquarePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1104</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1104)
@@ -636,7 +636,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>y</code> | <code>integer</code> | 纵坐标。 |
 | <code>z</code> | <code>integer</code> | 楼层/高度坐标（地表为 `0`，负数为地下）。 |
 
-### CcbPlatformBubbleMapSquarePayload
+### `CcbPlatformBubbleMapSquarePayload` {#ccbplatformbubblemapsquarepayload}
 
 <!-- ccb-lua-class:CcbPlatformBubbleMapSquarePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1098)

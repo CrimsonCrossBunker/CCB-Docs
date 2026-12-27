@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 475f34e2dda2497ffaac38a4a9964a58b733538ec0632226c226331c4f988aad
+translation_source_fingerprint: 56cdf9cfff2c462a869aa8292e28804112734dfa57315fa649a8950782c4cfba
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.native-hooks
@@ -82,230 +82,375 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.declarative-dialogue%29%3A+&body=Document+ID%3A+api.lua.v1.reference.declarative-dialogue%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Declarative Dialogue, Mission Rewards & Widget Rules
+# Dialogue Conditions & Actions
 
-Want to add dialogue lines, conditional choices, or sidebar widget rules inside `*.data.lua` in Mod load order? Use `ccb.content.define_dialogue_topic` and `ccb.content.widget_conditions` directly—no string math expressions needed.
+Inside ordered data files (`*.data.lua`), CCB provides a declarative rule DSL—`ccb.content.define_dialogue_topic`, `ccb.content.dialogue_predicates`, `ccb.content.dialogue_actions`, and `ccb.content.widget_conditions`—that compiles directly into native C++ dialogue and HUD widget trees at load time.
 
-> **When to use `define_dialogue_topic` vs `ccb.dialogue`?**
-> - **`define_dialogue_topic` in `*.data.lua`**: Best for layering static replies onto existing topics in Mod data order.
-> - **`ccb.dialogue.register_topic` / `extend_topic` in `main.lua`**: Best for fully dynamic Lua callbacks. **Do not register the same topic ID with both.**
+Declarative rules require zero stringified math expressions and incur zero Lua boundary overhead while rendering dialogue menus or refreshing the HUD each frame, while still offering `handler(id)` escape hatches into `main.lua` callbacks whenever custom runtime logic is needed.
 
 ---
 
-## 1. Three Short Opening Examples
+## Declarative Rule Mechanics
 
-### 1.1 Add a conditional reply to an existing topic
+### Static Versus Dynamic Dialogue
+
+CCB offers two dialogue authoring APIs; pick the one matching your file phase and **never register the same primary topic ID under both**:
+
+- **`ccb.content.define_dialogue_topic` in `*.data.lua`** (with `ordered_data_files = true` in `mod.lua`): Merges directly into the native topic registry in Mod data load order. Calling it on an existing topic ID (such as `"TALK_DONE"` or `"TALK_STRANGER_FRIENDLY"`) appends replies or updates lines in place—ideal for bulk static branches and non-destructive vanilla NPC extensions.
+- **`ccb.dialogue.register_topic` / `extend_topic` in `main.lua`**: Evaluates live Lua callbacks each time the conversation window renders; see the [Dynamic Dialogue API Reference](dialogue.md).
+
+### Participant Roles and Variables
+
+Every declarative predicate and action shares consistent participant names and typed variable descriptors:
+
+- **Participant roles (`StaticDialogueParticipant`)**:
+    - `"speaker"`: **The player initiating dialogue** (native C++ `alpha` / `u`).
+    - `"interlocutor"`: **The NPC, talkable monster, or computer terminal furniture** on the other side (native C++ `beta` / `npc`).
+- **Dynamic string variables (`StaticDialogueVariable`)**: Anywhere a parameter below is typed as `StaticDialogueStringValue`, you can pass either a literal string (such as `"water_clean"`) or a variable lookup table resolved dynamically when the conversation runs:
+
+```lua
+local target_item_var = {
+    scope = "interlocutor", -- 'speaker'|'interlocutor'|'global'|'conversation'|'indirect'
+    key = "requested_supply_id",
+    fallback = "water_clean", -- optional fallback when unset (defaults to "")
+}
+```
+
+- **5 `scope` values**: `"speaker"` reads entity variables on the player; `"interlocutor"` reads entity variables on the NPC/monster/terminal; `"global"` reads world variables; `"conversation"` reads temporary per-conversation frame slots; `"indirect"` reads the variable's value and uses it as a second variable key. Localized message slots also accept `StaticDialogueLocalizedVariable` where `fallback` can be `ccb.content.text(...)`.
+
+---
+
+## Dialogue Topic Structure
+
+### Topic Options and Lines
+
+`ccb.content.define_dialogue_topic(options)` targets a single topic ID or an array of topic aliases and supports eight composable NPC line forms:
 
 ```lua
 local ccb = require("ccb")
 local pred = ccb.content.dialogue_predicates
 
 ccb.content.define_dialogue_topic {
-    id = "TALK_DONE",
-    replies = {
-        {
-            text = "I brought purification tablets.",
-            when = pred.has_item("speaker", "water_purifier"),
-            next_topic = "TALK_DONE",
+    id = { "TALK_MY_MEDIC_A", "TALK_MY_MEDIC_B" },
+    line = {
+        when = pred.has_effect("speaker", "bleed"),
+        yes = ccb.content.text("You're bleeding—sit down so I can patch that!"),
+        no = {
+            choices = {
+                ccb.content.text("Quiet shift around the clinic today."),
+                ccb.content.gendered_line("Stay safe out there, traveler.", { "speaker" }),
+            },
         },
     },
+    insert_before_standard_exits = true,
 }
 ```
 
-### 1.2 Take an item and notify the player on click
+| Topic Field | Type | Purpose & Defaults |
+| --- | --- | --- |
+| `id` | `string \| string[]` | **Required**. Single topic ID (`"TALK_MY_GUARD"`) or non-empty list of topic IDs |
+| `line` | `StaticDialogueLine?` | NPC opening line, accepting any of:<br>1. Plain `string` or `ccb.content.text(...)`;<br>2. `{ choices = StaticDialogueLine[] }` (uniform pick via native dialogue RNG);<br>3. `{ joined = StaticDialogueLine[] }` (concatenated in order);<br>4. `{ when = predicate, yes = line?, no = line? }` (conditional line);<br>5. `ccb.content.gendered_line(text, participants)` (grammatical gender translation for `{"speaker"}` / `{"interlocutor"}`);<br>6. `{ special = 'hint'\|'consume_reason'\|'list_faction_camp_sites' }`;<br>7. `{ handler = "my_line_handler" }` (calls a read-only runtime handler returning `string`) |
+| `replies` | `StaticDialogueReply[]?` | Ordered player response buttons |
+| `repeat_replies` | `StaticDialogueRepeatReply[]?` | Reply template expanded automatically per matching item or item category |
+| `on_enter` | `StaticDialogueEntryRule[]?` | Entry rules executed in order after reply generation |
+| `insert_before_standard_exits` | `boolean?` | When `true`, inserts replies ahead of standard farewell/exit options |
+| `replace_native_replies` | `boolean?` | When `true`, replaces lower-priority built-in replies on the topic |
+
+### Reply Buttons and Trials
+
+Each `StaticDialogueReply` supports availability/visibility predicates, conditional button text, persuasion/intimidation/lie/skill trials, and separate `success` / `failure` outcomes:
 
 ```lua
 local ccb = require("ccb")
-local act = ccb.content.dialogue_actions
+local p, a = ccb.content.dialogue_predicates, ccb.content.dialogue_actions
 
 ccb.content.define_dialogue_topic {
-    id = "TALK_MY_TRADER",
-    line = "Looking to trade?",
+    id = "TALK_MY_GATEKEEPER",
     replies = {
         {
-            text = "Here is a bottle of clean water.",
-            next_topic = "TALK_DONE",
-            actions = { act.remove_items("speaker", "water_clean"), act.notify_player("Trade complete!", "good") },
+            text = ccb.content.text("Step aside—I'm an inspector from headquarters."),
+            when = p.minimum_attribute("speaker", "intelligence", 9),
+            trial = { kind = "lie", difficulty = 35, modifiers = { { score = "trust", scale = 2 } } },
+            success = {
+                next_topic = "TALK_GATE_OPEN", opinion = { trust = 2, value = 1 },
+                actions = { a.notify_player(ccb.content.text("The guard buys your story."), "good") },
+            },
+            failure = {
+                next_topic = "TALK_DONE", actions = { "hostile" }, opinion = { anger = 3, trust = -2 },
+            },
         },
     },
 }
 ```
 
-### 1.3 Guard a sidebar widget clause
+- **Visibility & alternate button text**:
+    - `text` (`string | LocalizedText`): Primary button label. To switch text dynamically, **supply `text_when` and `false_text` together**.
+    - `when` (`StaticDialoguePredicate?`): Controls whether the reply is selectable; unavailable replies hide unless `show_when`, `show_always = true` (`show_when` and `show_always = true` are mutually exclusive), `show_reason`, `failure_topic`, or `failure_explanation` is set.
+    - `switch` and `default` (`boolean?`): Among consecutive `switch = true` replies, the first matching reply stops later `switch` entries; `default = true` marks the fallback branch.
+- **Trial options (`StaticDialogueTrial`)**:
+    - `kind`: `'none'|'lie'|'persuade'|'intimidate'|'skill_check'|'condition'`.
+    - `difficulty` (`integer?`): Required for active trials; `skill` (`string`) is required when `kind == "skill_check"`, and `when` (`StaticDialoguePredicate`) is required when `kind == "condition"`.
+    - `modifiers` (`{ score: string, scale: integer }[]?`): Native dialogue trial score modifiers.
+- **Outcome placement rules**:
+    - Without a trial, place `next_topic`, `actions` (mutually exclusive with `native_actions`), `opinion`, and `mission_opinion` directly on the reply (**if `actions` is set directly on the reply, omit `success` and provide `next_topic`**).
+    - With a trial, place post-check outcomes inside `success` and `failure`. `StaticDialogueOpinion` supports integer deltas on `trust`, `fear`, `value`, `anger`, `owed`, and `sold`.
+
+### Repeat Replies and Entry
+
+Use `repeat_replies` to expand one button per matching item in the speaker's or interlocutor's inventory, and `on_enter` for topic-entry side effects:
 
 ```lua
 local ccb = require("ccb")
+local a = ccb.content.dialogue_actions
+
+ccb.content.define_dialogue_topic {
+    id = "TALK_MY_COLLECTOR",
+    on_enter = {
+        { once = "greeted_collector", actions = { a.notify_player(ccb.content.text("The collector eyes your pack.")) } },
+    },
+    repeat_replies = {
+        {
+            categories = { "books" }, include_containers = true,
+            reply = {
+                text = ccb.content.text("Offer book: [<topic_item>]"),
+                next_topic = "TALK_MY_COLLECTOR", actions = { a.handler("my_sell_topic_item") },
+            },
+        },
+    },
+}
+```
+
+- **`StaticDialogueRepeatReply` fields**: `items` (`string[]` of item IDs), `categories` (`string[]` of item category IDs), `interlocutor_inventory` (`true` to scan the NPC's inventory instead of the player's), `include_containers` (`true` to inspect container contents for category matches), and `reply` (`StaticDialogueReply`; read the active item ID inside a handler via `ctx:topic_item()`).
+- **`StaticDialogueEntryRule` fields**: `when` (checked after reply generation), `once` (persists a once-per-speaker marker under the primary topic ID), `actions`, `opinion`, and `mission_opinion`.
+
+---
+
+## Dialogue Predicate Reference
+
+Access all **18** declarative predicates via `local p = ccb.content.dialogue_predicates`.
+
+### Logic and Custom Handlers
+
+```lua
+local p = require("ccb").content.dialogue_predicates
+
+local can_enter = p.all {
+    p.negate(p.actor_state("interlocutor", "hostile")),
+    p.any { p.has_flag("speaker", "BADGE_MARSHAL"), p.handler("my_custom_clearance") },
+}
+```
+
+| Predicate Signature | Semantics & Rules |
+| --- | --- |
+| `p.handler(id)` | Invokes a **read-only** `ccb.runtime.handler(id, fn)` receiving `PlatformDialogueContext` and returning `boolean` (must not mutate state) |
+| `p.all(conditions)` | Logical AND across `StaticDialoguePredicate[]`; short-circuits on the first `false` |
+| `p.any(conditions)` | Logical OR across `StaticDialoguePredicate[]`; short-circuits on the first `true` |
+| `p.negate(condition)` | Logical NOT of a single `StaticDialoguePredicate` |
+| `p.any_equal(values)` | Evaluates `StaticDialogueStringValue[]` and returns `true` when at least two resolved strings match |
+
+### Traits Gear and Effects
+
+| Predicate Signature | Parameters, Defaults & Validation |
+| --- | --- |
+| `p.has_trait(role, id)` | True when `role` (`"speaker"` or `"interlocutor"`) has trait/mutation `id` (`StaticDialogueStringValue`) |
+| `p.has_any_trait(role, ids)` | True when `role` has any trait/mutation in non-empty `ids` |
+| `p.has_flag(role, id)` | True when `role` currently has character JSON flag `id` |
+| `p.wears(role, id)` | True when `role` is wearing item `id` |
+| `p.has_item(role, id)` | True when `role` carries at least `1` item or `1` charge of `id` |
+| `p.has_inventory(role, id, count?, charges?)` | Checks native item count or charges on `role`; **supply at least one of `count` or `charges`** (the omitted side defaults to `0`) |
+| `p.has_effect(role, id, intensity?, body_part?)` | Checks effect `id` on `role`. Minimum `intensity` defaults to `-1` (any intensity); omitting `body_part` falls back to the body part named by the dialogue `reason` (or whole body) |
+
+### Actor State and Missions
+
+| Predicate Signature | Supported Values & Range Semantics |
+| --- | --- |
+| `p.has_mission(id)` | True when `"speaker"` owns an active assigned mission of type `id` |
+| `p.actor_state(role, state)` | Tests one of 20 actor states on `role`:<br>• Identity & gender: `"male"`, `"female"`, `"is_avatar"`, `"is_npc"`, `"is_character"`<br>• Attitude & party: `"available"`, `"following"`, `"friendly"`, `"hostile"`<br>• Training offers: `"offers_skill_training"`, `"offers_style_training"`, `"offers_spell_training"`<br>• Mission status: `"mission_complete"`, `"mission_incomplete"`, `"mission_failed"`<br>• Activity & senses: `"has_activity"`, `"has_weapon"`, `"outside"`, `"can_see"`, `"deaf"` |
+| `p.conversation_state(state)` | Tests one of 5 conversation flags: `"daylight"`, `"has_speaker"`, `"radio"`, `"has_reason"`, `"mission_offers_generic_rewards"` |
+| `p.minimum_attribute(role, attribute, minimum)` | True when `role`'s `"strength"\|"dexterity"\|"intelligence"\|"perception"` is `>= minimum` |
+| `p.assigned_missions(minimum, maximum?)` | True when assigned mission count in the conversation is `>= minimum` (and `<= maximum` when supplied) |
+| `p.available_missions(role, minimum, maximum?)` | True when missions offered by `role` fall within `[minimum, maximum?]` |
+
+---
+
+## Dialogue Action Reference
+
+Access all **24** structured dialogue actions via `local a = ccb.content.dialogue_actions`.
+
+### Flow Messages and Mapgen
+
+```lua
+local ccb = require("ccb")
+local p = ccb.content.dialogue_predicates
+local a = ccb.content.dialogue_actions
+
+local act = a.conditional(
+    p.has_item("speaker", "id_military"),
+    { a.update_map("my_bunker_door_open", "bunker_entrance"), a.notify_player("Blast door unlocked!", "good") },
+    { a.notify_player("Military keycard required.", "bad") }
+)
+```
+
+| Action Signature | Parameters & Execution Behavior |
+| --- | --- |
+| `a.handler(id)` | Runs a writable `ccb.runtime.handler(id, fn)` receiving `PlatformDialogueContext` |
+| `a.conditional(when, then_actions, else_actions?)` | Evaluates `when`: executes `then_actions` (single action or array) when true, else optional `else_actions` |
+| `a.open_conversation(topic)` | Opens `topic` for the avatar speaker (an empty string reopens the current interlocutor's default topic) |
+| `a.notify_player(message, severity?)` | Shows a translated message/interruption prompt and logs it; `severity` defaults to `"neutral"` (`"good"`, `"bad"`, `"warning"`) |
+| `a.update_map(id, terrain?)` | Runs mapgen update `id` at the speaker's OMT or nearest matching `terrain` and refreshes map caches |
+
+### Variables and Turn Timestamps
+
+| Action Signature | Parameters & Defaults |
+| --- | --- |
+| `a.record_time(target)` | Writes the current game turn as a **number** into `StaticDialogueVariable` `target` |
+| `a.record_turn(role, key)` | Writes the current game turn as a **string** into `role`'s entity variable `key` |
+| `a.set_actor_value(role, key, value)` | Writes a string (or random pick from non-empty `string[]`) to `role`'s variable `key` and emits the variable-changed event |
+| `a.clear_actor_value(role, key)` | Deletes variable `key` from `role` |
+| `a.set_string(target, values, expand_tags?)` | Randomly picks one entry from non-empty `values` (`StaticDialogueStringValue[]`), resolves it, and writes `target`; `expand_tags` defaults to `false` |
+| `a.set_translated_string(target, values, expand_tags?)` | Same as `set_string`, accepting `LocalizedText` and `StaticDialogueLocalizedVariable` candidates |
+
+### Missions Factions and Topics
+
+| Action Signature | Parameters & Validation Rules |
+| --- | --- |
+| `a.assign_mission(id, deadline?)` | Assigns a new mission of type `id` to the speaker. `deadline` is an **absolute turn measured from turn zero**; omitting it or passing `0` uses the mission definition's own deadline |
+| `a.offer_mission(id)` | Marks mission type `id` as offered by the interlocutor |
+| `a.finish_mission(id, result)` | Completes or advances mission `id`: pass **either** `{ success = boolean }` **or** `{ step = integer }` (supplying both or neither throws an error) |
+| `a.set_first_topic(topic)` | Updates the interlocutor's opening `first_topic` for future conversations |
+| `a.adjust_faction_trust(amount)` | Adjusts the interlocutor's faction trust toward the player by `amount` |
+
+### Effects Items and Allies
+
+```lua
+local a = require("ccb").content.dialogue_actions
+
+local reward_actions = {
+    a.transfer_items("water_clean", 2, 0),
+    a.add_effect("speaker", "iodine", { turns = 3600, intensity = 1 }),
+    a.purchase_pet("mon_dog", { cost = 500, count = 1, pacified = true }),
+}
+```
+
+| Action Signature | Parameters, Defaults & Notes |
+| --- | --- |
+| `a.add_effect(role, id, options)` | Applies effect `id` to `role`. `options` requires `turns = integer` (temporary) or `permanent = true` (permanent), plus optional `body_part` (whole body default), `force`, and `intensity` |
+| `a.remove_effects(role, ids, body_part?)` | Removes all matching effects in `ids` from `role`; `body_part` accepts a part ID, `"bp_null"` (default), or `"ALL"` |
+| `a.replace_mutation(role, id, variant?)` | Grants or upgrades into mutation `id` on `role` (with optional `variant` ID) |
+| `a.remove_items(role, id)` | Removes **all matching items** of type `id` from `role`'s inventory (use `transfer_items` for bounded counts) |
+| `a.transfer_items(id, count?, debt?)` | Transfers `count` items/charges (default `1`) from speaker to interlocutor, adding `debt` (default `0`) to interlocutor owed balance on success |
+| `a.purchase_pet(id, options)` | Buys pet monster `id` with `{ cost?: integer, count?: integer, pacified?: boolean, name?: string\|LocalizedText }` |
+| `a.set_ally_rule(rule, enabled)` | Enables or disables ally AI rule override `rule` (`enabled` is `boolean`) |
+| `a.give_equipment(allowance)` | Lets the player claim free NPC gear up to an integer budget or `StaticDialogueTrialModifier[]` formula |
+
+---
+
+## Built-In Actions and Rewards
+
+### Native Action Name Strings
+
+All **118** parameterless built-in conversation operations below can appear directly inside `actions` or `native_actions` arrays (validated at load time in `static_dialogue_rules.cpp`):
+
+- **Missions & trade session (12)**: `"assign_mission"`, `"mission_success"`, `"mission_failure"`, `"clear_mission"`, `"mission_reward"`, `"start_trade"`, `"reveal_stats"`, `"end_conversation"`, `"open_dialogue"`, `"u_wants_to_talk"`, `"npc_wants_to_talk"`, `"morale_chat_activity"`
+- **Guard, follow & conflict (25)**: `"assign_guard"`, `"stop_guard"`, `"insult_combat"`, `"hostile"`, `"flee"`, `"leave"`, `"follow"`, `"follow_only"`, `"deny_follow"`, `"deny_lead"`, `"deny_equipment"`, `"deny_train"`, `"deny_personal_info"`, `"stop_following"`, `"goto_location"`, `"stranger_neutral"`, `"start_mugging"`, `"player_leaving"`, `"lead_to_safety"`, `"npc_rules_menu"`, `"clear_overrides"`, `"npc_thankful"`, `"copy_npc_rules"`, `"set_npc_pickup"`, `"nothing"`
+- **Weapons, stolen goods & bulk trade (13)**: `"drop_weapon"`, `"drop_stolen_item"`, `"remove_stolen_status"`, `"player_weapon_away"`, `"player_weapon_drop"`, `"drop_items_in_place"`, `"sort_loot"`, `"npc_gets_item"`, `"npc_gets_item_to_use"`, `"u_bulk_trade_accept"`, `"npc_bulk_trade_accept"`, `"u_bulk_donate"`, `"npc_bulk_donate"`
+- **Medical, bionics & character state (32)**: `"give_equipment"`, `"give_aid"`, `"give_all_aid"`, `"lesser_give_aid"`, `"lesser_give_all_aid"`, `"bionic_install"`, `"bionic_remove"`, `"repair_bionic_limbs"`, `"bionic_install_allies"`, `"bionic_remove_allies"`, `"wake_up"`, `"npc_die"`, `"u_die"`, `"u_prevent_death"`, `"npc_prevent_death"`, `"u_vomit"`, `"npc_vomit"`, `"u_marlossify"`, `"npc_marlossify"`, `"u_cancel_activity"`, `"npc_cancel_activity"`, `"u_ranged_attack"`, `"npc_ranged_attack"`, `"barber_beard"`, `"barber_hair"`, `"buy_haircut"`, `"buy_shave"`, `"pick_style"`, `"take_control"`, `"take_control_menu"`, `"u_make_radio_representative"`, `"npc_make_radio_representative"`
+- **Training, mounts, vehicles & camp chores (34)**: `"start_training"`, `"start_training_npc"`, `"start_training_seminar"`, `"dismount"`, `"find_mount"`, `"buy_cow"`, `"buy_chicken"`, `"buy_horse"`, `"start_camp"`, `"basecamp_mission"`, `"return_to_camp_duties"`, `"assign_camp"`, `"abandon_camp"`, `"distribute_food_auto"`, `"do_chop_plank"`, `"do_vehicle_deconstruct"`, `"do_vehicle_repair"`, `"select_vehicle_part_service"`, `"quote_vehicle_full_repair"`, `"start_vehicle_full_repair"`, `"do_chop_trees"`, `"do_fishing"`, `"do_construction"`, `"do_mining"`, `"do_mopping"`, `"do_read"`, `"do_eread"`, `"do_read_repeatedly"`, `"do_study"`, `"do_craft"`, `"do_butcher"`, `"do_farming"`, `"do_disassembly"`, `"revert_activity"`
+- **Weather & environment (2)**: `"lightning"`, `"next_weather"`
+
+### Mission Item Reward Tables
+
+Inside `ccb.content.define_mission` phases (`start`, `finish`, or `failure` `item_rewards` / `actions`), `StaticMissionItemReward` tables deliver deterministic items or loot groups and populate the native mission reward preview:
+
+```lua
+local ccb = require("ccb")
+
+ccb.content.define_mission {
+    id = "MISSION_MY_CLEANWATER_RUN",
+    name = ccb.content.text("Deliver Cleanwater Samples"),
+    goal = "MGOAL_CONDITION",
+    difficulty = 2,
+    value = 1500,
+    complete_when = "my_check_sample_delivered",
+    finish = {
+        item_rewards = {
+            { item = "water_clean", count = 4, container = "jug_plastic", preview = true },
+            { group = "farming_seeds", count = 1, preview = true },
+        },
+    },
+}
+```
+
+- **Field rules**: Provide **either** `item` (item ID) **or** `group` (native `item_group` ID); `count` sets quantity or charges (default `1`); `container` wraps `item` rewards only (default `""`); `preview` controls UI reward preview generation (default `true`).
+
+---
+
+## Sidebar Widget Conditions
+
+Inside `ccb.content.define_widget(options)`, clause `when` predicates combine `ccb.content.widget_conditions` with `dialogue_predicates` (where `"speaker"` refers to the displayed player avatar).
+
+### Numeric Comparisons and Tests
+
+```lua
+local ccb = require("ccb")
+local p = ccb.content.dialogue_predicates
 local wc = ccb.content.widget_conditions
 
 ccb.content.define_widget {
-    id = "my_low_health_warn",
-    when = wc.compare("health", "<", 0),
+    id = "my_combat_alert_widget",
+    style = "text",
+    label = ccb.content.text("ALERT"),
     clauses = {
-        { id = "warn", text = "Weakened", when = wc.compare("pain", ">=", 20) },
+        {
+            id = "danger_north",
+            text = ccb.content.text("Hostiles North + Bleeding"),
+            color = "red",
+            when = p.all {
+                wc.test("visible_monsters", "N"),
+                wc.compare("pain", ">=", 30),
+                wc.compare("effect_intensity", ">", 0, "bleed"),
+            },
+        },
     },
 }
 ```
 
----
+#### `widget_conditions.compare(reading, operator, threshold, argument)`
 
-## 2. Two Easy-to-Mix-Up Concepts
+Compares a live character or environment `reading` against numeric `threshold` using `"=="`, `"!="`, `">"`, `">="`, `"<"`, or `"<="`:
 
-- **`"speaker"` vs `"interlocutor"`**:
-  - `"speaker"` = **the player** (`u` in C++);
-  - `"interlocutor"` = **the NPC, monster, or terminal being talked to** (`npc` in C++).
-- **Typed variable table (`StaticDialogueVariable`)**: pass this table anywhere a predicate or action accepts a variable reference:
+- **15 `WidgetReading` names without `argument`**: `"activity_level"`, `"bmi_permil"`, `"body_temp"`, `"body_temp_delta"`, `"bodypart_health"` (uses the widget's displayed body part), `"fine_detail_vision_mod"`, `"health"`, `"instant_thirst"`, `"thirst"`, `"mana_max"`, `"moon_phase"`, `"pain"`, `"power_max"`, `"power_percentage"`, `"sleepiness"`.
+- **7 `WidgetReading` names requiring `argument`**: `"bodypart_effect_intensity"` (effect ID on the widget's body part; `-1` when absent), `"effect_intensity"` (whole-body effect ID), `"item_radiation"` (item flag ID), `"spell_level"` (spell ID), `"vitamin"` (vitamin ID), `"character_variable"` (numeric actor variable key), `"global_variable"` (numeric global variable key).
 
-```lua
-local flag = {
-    scope = "speaker", -- "speaker"|"interlocutor"|"global"|"conversation"|"indirect"
-    key = "met_trader",
-    fallback = "0",    -- optional default
-}
-```
+#### `widget_conditions.test(state, argument)`
 
----
+Boolean state helper (equivalent to `compare(state, "!=", 0, argument)`):
 
-## 3. `define_dialogue_topic(options)` Fields
+- **3 `WidgetState` names without `argument`**: `"controlling_vehicle"`, `"has_bionics"`, `"oxygen_not_full"`.
+- **6 `WidgetState` names requiring `argument`**: `"movement_mode"` (mode ID such as `"run"` or `"crouch"`), `"safe_mode_trigger"`, `"terrain_type"` (terrain ID underfoot), `"visible_monsters"` (compass direction such as `"N"`, `"NE"`, `"SELF"`), `"wielded_flag"` (flag ID on wielded item), `"worn_flag"` (flag ID on worn gear).
 
-| Field | Type | Purpose and default |
-| --- | --- | --- |
-| `id` | `string \| string[]` | Single topic ID or non-empty list of IDs (required) |
-| `line` | `StaticDialogueLine?` | NPC line (string, localized text, `{ choices = ... }`, `{ joined = ... }`, `{ when, yes, no }`, `{ handler = id }`, `{ special = ... }`, or `gendered_line(text, participants)`) |
-| `replies` | `StaticDialogueReply[]?` | Ordered player reply buttons |
-| `repeat_replies` | `StaticDialogueRepeatReply[]?` | Template expanded per item or category (`{ items?, categories?, interlocutor_inventory?, include_containers?, reply }`) |
-| `on_enter` | `StaticDialogueEntryRule[]?` | Entry rules (`when?`, `once?`, `actions?`/`native_actions?`, `opinion?`, `mission_opinion?`) |
-| `insert_before_standard_exits` | `boolean?` | Insert replies before standard exit options |
-| `replace_native_replies` | `boolean?` | Replace lower-priority built-in replies |
-
-Common **`StaticDialogueReply`** fields:
-- `text` (required): button text; `when?` gates selection; `show_when?` gates visibility (cannot combine with `show_always = true`); `text_when?` and `false_text?` must appear together.
-- `trial?`: skill/persuasion check (`kind` = `"none"|"lie"|"persuade"|"intimidate"|"skill_check"|"condition"`, optional `difficulty`, `skill`, `modifiers`, `when`).
-- `next_topic?`, `actions?` / `native_actions?`, `opinion?` / `mission_opinion?` (if you put `actions` directly on the reply, omit `success` and specify `next_topic`).
-- `success?` / `failure?`: post-trial destination and actions.
-
----
-
-## 4. 18 Predicates (`ccb.content.dialogue_predicates.*`)
-
-### 4.1 Logic and custom callbacks
-
-| Constructor | Meaning |
-| --- | --- |
-| `handler(id)` | Call a read-only `ccb.runtime.handler(id, fn)` returning `boolean` |
-| `all(conditions)` | True if every condition is true (AND) |
-| `any(conditions)` | True if at least one condition is true (OR) |
-| `negate(condition)` | Logical negation (NOT) |
-| `any_equal(values)` | True if any two entries evaluate equal |
-
-### 4.2 Traits, items, and effects
-
-| Constructor | Meaning and defaults |
-| --- | --- |
-| `has_trait(role, id)` / `has_any_trait(role, ids)` | Has trait/mutation `id` (or any in `ids`) |
-| `has_flag(role, id)` | Has character flag `id` |
-| `wears(role, id)` | Currently wearing item `id` |
-| `has_item(role, id)` | Carries at least one item `id` |
-| `has_inventory(role, id, count?, charges?)` | Checks count or charges (provide at least one) |
-| `has_effect(role, id, intensity?, body_part?)` | Checks effect `id` (min `intensity` defaults to `-1`; omitting `body_part` uses dialogue reason) |
-
-### 4.3 Actor state, attributes, and missions
-
-| Constructor | Meaning |
-| --- | --- |
-| `has_mission(id)` | Player has assigned mission `id` |
-| `actor_state(role, state)` | Checks `"male"`, `"female"`, `"available"`, `"following"`, `"friendly"`, `"hostile"`, `"offers_skill_training"`, `"offers_style_training"`, `"offers_spell_training"`, `"mission_complete"`, `"mission_incomplete"`, `"mission_failed"`, `"has_activity"`, `"has_weapon"`, `"outside"`, `"is_avatar"`, `"is_character"`, `"is_npc"`, `"can_see"`, `"deaf"` |
-| `conversation_state(state)` | Checks `"daylight"`, `"has_speaker"`, `"radio"`, `"has_reason"`, `"mission_offers_generic_rewards"` |
-| `minimum_attribute(role, attribute, minimum)` | Checks `"strength"\|"dexterity"\|"intelligence"\|"perception"` >= `minimum` |
-| `assigned_missions(minimum, maximum?)` | Assigned mission count in `[minimum, maximum?]` |
-| `available_missions(role, minimum, maximum?)` | Missions offered by `role` in `[minimum, maximum?]` |
-
----
-
-## 5. 24 Actions (`ccb.content.dialogue_actions.*`)
-
-### 5.1 Flow and notifications
-
-| Constructor | Meaning and defaults |
-| --- | --- |
-| `handler(id)` | Call a writable `ccb.runtime.handler` with `PlatformDialogueContext` |
-| `conditional(when, then_actions, else_actions?)` | Run `then_actions` if `when` holds, else `else_actions` |
-| `open_conversation(topic)` | Jump to topic `topic` |
-| `notify_player(message, severity?)` | Post a translated message (`severity` defaults to `"neutral"`) |
-| `update_map(id, terrain?)` | Run mapgen update `id` on optional `terrain` |
-
-### 5.2 Variables and time
-
-| Constructor | Meaning and defaults |
-| --- | --- |
-| `record_time(target)` | Store current turn time in `StaticDialogueVariable` `target` |
-| `record_turn(role, key)` | Store current turn in `role`'s variable `key` |
-| `set_actor_value(role, key, value)` | Write a fixed string or randomly pick from `string[]` |
-| `clear_actor_value(role, key)` | Delete variable `key` from `role` |
-| `set_string(target, values, expand_tags?)` | Write a string (or random entry); `expand_tags` defaults to `false` |
-| `set_translated_string(target, values, expand_tags?)` | Same as `set_string`, supporting `LocalizedText` |
-
-### 5.3 Missions, factions, and topics
-
-| Constructor | Meaning |
-| --- | --- |
-| `assign_mission(id, deadline?)` | Assign mission `id` with optional deadline offset |
-| `offer_mission(id)` | Mark mission `id` as offered |
-| `finish_mission(id, result)` | Pass either `{ success = boolean }` or `{ step = integer }` |
-| `set_first_topic(topic)` | Update the NPC's opening `first_topic` |
-| `adjust_faction_trust(amount)` | Adjust NPC faction trust by `amount` |
-
-### 5.4 Effects, mutations, items, pets, and allies
-
-| Constructor | Meaning and defaults |
-| --- | --- |
-| `add_effect(role, id, options)` | Pass either `permanent = true` or `turns = integer` (optional `body_part`, `force`, `intensity`) |
-| `remove_effects(role, ids, body_part?)` | Remove effects in `ids` |
-| `replace_mutation(role, id, variant?)` | Add or replace mutation `id` |
-| `remove_items(role, id)` | Remove item `id` from `role` |
-| `transfer_items(id, count?, debt?)` | Transfer items (`count` defaults to `1`, `debt` defaults to `0`) |
-| `purchase_pet(id, options)` | Buy pet/monster `id` (`{ cost?, count?, pacified?, name? }`) |
-| `set_ally_rule(rule, enabled)` | Toggle an ally AI rule override |
-| `give_equipment(allowance)` | Grant NPC gear up to an integer or modifier-scaled budget |
-
----
-
-## 6. 118 Built-In Action Strings
-
-Use these parameterless names directly inside `actions` or `native_actions`:
-
-- **Missions & trade (12)**: `"assign_mission"`, `"mission_success"`, `"mission_failure"`, `"clear_mission"`, `"mission_reward"`, `"start_trade"`, `"reveal_stats"`, `"end_conversation"`, `"open_dialogue"`, `"u_wants_to_talk"`, `"npc_wants_to_talk"`, `"morale_chat_activity"`
-- **Guard, follow & conflict (25)**: `"assign_guard"`, `"stop_guard"`, `"insult_combat"`, `"hostile"`, `"flee"`, `"leave"`, `"follow"`, `"follow_only"`, `"deny_follow"`, `"deny_lead"`, `"deny_equipment"`, `"deny_train"`, `"deny_personal_info"`, `"stop_following"`, `"goto_location"`, `"stranger_neutral"`, `"start_mugging"`, `"player_leaving"`, `"lead_to_safety"`, `"npc_rules_menu"`, `"clear_overrides"`, `"npc_thankful"`, `"copy_npc_rules"`, `"set_npc_pickup"`, `"nothing"`
-- **Weapons, items & bulk trade (13)**: `"drop_weapon"`, `"drop_stolen_item"`, `"remove_stolen_status"`, `"player_weapon_away"`, `"player_weapon_drop"`, `"drop_items_in_place"`, `"sort_loot"`, `"npc_gets_item"`, `"npc_gets_item_to_use"`, `"u_bulk_trade_accept"`, `"npc_bulk_trade_accept"`, `"u_bulk_donate"`, `"npc_bulk_donate"`
-- **Medical, bionics & character state (32)**: `"give_equipment"`, `"give_aid"`, `"give_all_aid"`, `"lesser_give_aid"`, `"lesser_give_all_aid"`, `"bionic_install"`, `"bionic_remove"`, `"repair_bionic_limbs"`, `"bionic_install_allies"`, `"bionic_remove_allies"`, `"wake_up"`, `"npc_die"`, `"u_die"`, `"u_prevent_death"`, `"npc_prevent_death"`, `"u_vomit"`, `"npc_vomit"`, `"u_marlossify"`, `"npc_marlossify"`, `"u_cancel_activity"`, `"npc_cancel_activity"`, `"u_ranged_attack"`, `"npc_ranged_attack"`, `"barber_beard"`, `"barber_hair"`, `"buy_haircut"`, `"buy_shave"`, `"pick_style"`, `"take_control"`, `"take_control_menu"`, `"u_make_radio_representative"`, `"npc_make_radio_representative"`
-- **Training, mounts, vehicles & camp chores (34)**: `"start_training"`, `"start_training_npc"`, `"start_training_seminar"`, `"dismount"`, `"find_mount"`, `"buy_cow"`, `"buy_chicken"`, `"buy_horse"`, `"start_camp"`, `"basecamp_mission"`, `"return_to_camp_duties"`, `"assign_camp"`, `"abandon_camp"`, `"distribute_food_auto"`, `"do_chop_plank"`, `"do_vehicle_deconstruct"`, `"do_vehicle_repair"`, `"select_vehicle_part_service"`, `"quote_vehicle_full_repair"`, `"start_vehicle_full_repair"`, `"do_chop_trees"`, `"do_fishing"`, `"do_construction"`, `"do_mining"`, `"do_mopping"`, `"do_read"`, `"do_eread"`, `"do_read_repeatedly"`, `"do_study"`, `"do_craft"`, `"do_butcher"`, `"do_farming"`, `"do_disassembly"`, `"revert_activity"`
-- **Environment (2)**: `"lightning"`, `"next_weather"`
-
-*(Note: 118 unique names in total; authoritative validation list lives in `static_dialogue_rules.cpp:290`.)*
-
----
-
-## 7. Mission Item Rewards (`StaticMissionItemReward`)
-
-Use inside `define_mission` or dialogue `actions` to grant deterministic items or item groups:
+### Custom Meters and Safety
 
 ```lua
-local reward = {
-    item = "water_clean",        -- mutually exclusive with group
-    count = 2,                   -- optional, default 1
-    container = "bottle_plastic", -- item mode only, default ""
-    preview = true,              -- optional, default true (generates preview)
-}
+local ccb = require("ccb")
+
+-- Register a custom numeric readout handler in main.lua:
+ccb.runtime.handler("my_resonance_meter", function(payload)
+    local val = ccb.state.character.get("resonance_load", 0)
+    return {
+        value = val,
+        minimum = 0,
+        normal_minimum = 0,
+        normal_maximum = 60,
+        maximum = 100,
+    }
+end)
+
+-- Reference in *.data.lua:
+-- ccb.content.define_widget { id = "my_res_bar", style = "graph", variable = "custom", custom_handler = "my_resonance_meter" }
 ```
 
----
-
-## 8. Widget Conditions (`widget_conditions`) & Callback Notes
-
-- **`widget_conditions.compare(reading, operator, threshold, argument?)`**: `operator` is `"=="|"!="|">"|">="|"<"|"<="`.
-  - No `argument`: `"activity_level"`, `"bmi_permil"`, `"body_temp"`, `"body_temp_delta"`, `"bodypart_health"`, `"fine_detail_vision_mod"`, `"health"`, `"instant_thirst"`, `"thirst"`, `"mana_max"`, `"moon_phase"`, `"pain"`, `"power_max"`, `"power_percentage"`, `"sleepiness"`.
-  - Requires `argument`: `"bodypart_effect_intensity"` (returns `-1` when absent), `"effect_intensity"`, `"item_radiation"`, `"spell_level"`, `"vitamin"`, `"character_variable"`, `"global_variable"`.
-- **`widget_conditions.test(state, argument?)`**: boolean test (equivalent to `compare(state, "!=", 0, argument)`).
-  - No `argument`: `"controlling_vehicle"`, `"has_bionics"`, `"oxygen_not_full"`.
-  - Requires `argument`: `"movement_mode"`, `"safe_mode_trigger"`, `"visible_monsters"`, `"terrain_type"`, `"wielded_flag"`, `"worn_flag"`.
-- **Custom numeric widget**: set `variable = "custom"` and `custom_handler = id`; the callback receives `{ avatar, widget }` and returns `{ value, minimum?, normal_minimum?, normal_maximum?, maximum? }` (use `INT_MIN` / `INT_MAX` for no normal band).
-- **Callback safety**: `dialogue_predicates.handler` and mission `complete_when` receive a read-only context—do not mutate game state there. Writable `on_action` callbacks expose `PlatformDialogueContext:set_interlocutor_variable_string(key, value)` (NPCs, monsters, and computer terminals). When `has_interlocutor() == false`, reading interlocutor variables safely returns `nil`. See [ccb.services Return Values & Pitfalls Guide](./services-contracts.md) for `open_dialogue`.
+- **Custom readout return table**: When `variable = "custom"` and `custom_handler = handler_id`, the callback receives `{ avatar = GameHandle, widget = string }` and returns `{ value, minimum?, normal_minimum?, normal_maximum?, maximum? }`. Pass `-2147483648` (`INT_MIN`) and `2147483647` (`INT_MAX`) together for `normal_minimum` and `normal_maximum` when no normal band applies.
+- **Read-only vs writable callback boundary**:
+    - `dialogue_predicates.handler(id)`, line `{ handler = id }`, mission `complete_when`, and widget condition callbacks receive **read-only contexts**—never mutate state, grant items, or post messages inside them.
+    - Only `dialogue_actions.handler(id)` (and dynamic dialogue `on_action` / `on_enter`) receives a writable `PlatformDialogueContext` permitting `ctx:set_speaker_variable_string(k, v)`, `ctx:set_interlocutor_variable_string(k, v)` (across NPCs, monsters, and computer terminals), or `ctx:grant_item_to_speaker(item_id)`. When `ctx:has_interlocutor() == false`, reading interlocutor variables safely returns `nil`. See [Return Values & Pitfalls](services-contracts.md) for opening conversations via `services.npcs.open_dialogue`.

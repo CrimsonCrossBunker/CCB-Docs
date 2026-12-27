@@ -47,6 +47,22 @@ BANNED_PROSE_PHRASES_ZH = (
     "执行「",
 )
 MAX_ZH_NAV_TITLE_LEN = 16
+HEADING_RE = re.compile(r"^(#{2,3})\s+(.+?)\s*$", re.MULTILINE)
+NUMBERED_HEADING_RE = re.compile(r"^\d+(?:\.\d+)*\s*[.、）)]")
+
+
+def check_toc_headings(rel_path: str, prose: str, language: str) -> list[str]:
+    """Enforce Ren'Py-clean right-hand TOC headings on non-generated Mod & API pages."""
+    errors: list[str] = []
+    for match in HEADING_RE.finditer(prose):
+        raw = re.sub(r"\s*\{#[a-z0-9_-]+\}\s*$", "", match.group(2)).strip()
+        if NUMBERED_HEADING_RE.match(raw):
+            errors.append(f"{rel_path}: numbered H2/H3 heading forbidden in right TOC: {raw}")
+        if any(ch in raw for ch in ("(", ")", "（", "）")):
+            errors.append(f"{rel_path}: parentheses forbidden in H2/H3 right TOC heading: {raw}")
+        if language == "zh_CN" and "逐项看懂" in raw:
+            errors.append(f"{rel_path}: filler heading '逐项看懂' forbidden in right TOC: {raw}")
+    return errors
 
 
 def strip_front_matter_and_fences(text: str) -> str:
@@ -81,6 +97,17 @@ def check_writing_quality(catalog: dict) -> list[str]:
         lang = page["language"]
         if any(ch in title for ch in ("(", ")", "（", "）")):
             errors.append(f"{pid} ({lang}): nav title must not contain parentheses: {title}")
+        source = ROOT / "docs" / lang / page["path"]
+        prose = (
+            strip_front_matter_and_fences(source.read_text(encoding="utf-8"))
+            if source.is_file()
+            else ""
+        )
+        if not page.get("generated") and page["id"].startswith(("mods.", "api.lua.")):
+            if prose:
+                errors.extend(
+                    check_toc_headings(str(source.relative_to(ROOT)), prose, lang)
+                )
         if lang == "zh_CN":
             if len(title) > MAX_ZH_NAV_TITLE_LEN:
                 errors.append(
@@ -89,9 +116,7 @@ def check_writing_quality(catalog: dict) -> list[str]:
             for word in BANNED_NAV_WORDS_ZH:
                 if word in title:
                     errors.append(f"{pid} (zh_CN): banned word '{word}' in nav title: {title}")
-            source = ROOT / "docs" / lang / page["path"]
-            if source.is_file():
-                prose = strip_front_matter_and_fences(source.read_text(encoding="utf-8"))
+            if prose:
                 for phrase in BANNED_PROSE_PHRASES_ZH:
                     if phrase in prose:
                         errors.append(

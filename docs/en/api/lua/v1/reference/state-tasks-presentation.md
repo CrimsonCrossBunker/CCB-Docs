@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8917568375b248c1eeb17dee8007d5919cd44197ab470ffe828fc9b17446d80b
+translation_source_fingerprint: 1606cf5d76862098fca3f6ba8c826a352bbff8e5c2c2b712d93ba4db8b7d75e1
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -81,23 +81,9 @@ Three essentials for interactive Mods: saving data (`ccb.state`), turn timers (`
 | <code>ccb.presentation</code> | [<code>CcbPlatformPresentation</code>](#ccbplatformpresentation) | 9 |
 | <code>PlatformCanvasContext</code> | [<code>PlatformCanvasContext</code>](#platformcanvascontext) | 9 |
 
-## Types & Functions
+## Modules & Functions
 
-### CcbPlatformState
-
-<!-- ccb-lua-class:CcbPlatformState -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13150)
-
-Data structure for ccb platform state.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>character</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | Configuration field for character. |
-| <code>world</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | Configuration field for world. |
-
-### CcbPlatformStateScope
+### `CcbPlatformStateScope` {#ccbplatformstatescope}
 
 <!-- ccb-lua-class:CcbPlatformStateScope -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13131</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13131)
@@ -161,26 +147,7 @@ Perform the set operation on `CcbPlatformStateScope`.
   ccb.state.world.set("my_mod.obsolete", nil) -- 传 nil 会删除该键
   ```
 
-### CcbPlatformStateKeyPage
-
-<!-- ccb-lua-class:CcbPlatformStateKeyPage -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13122</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13122)
-
-Data structure for ccb platform state key page.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>items</code> | <code>string[]</code> | Copied keys in bytewise lexicographic order; values are not included. |
-| <code>total</code> | <code>integer</code> | Number of keys in this Mod and scope at snapshot time. |
-| <code>matched</code> | <code>integer</code> | Keys strictly after the cursor, including this page. |
-| <code>returned</code> | <code>integer</code> | Number of keys in items. |
-| <code>limit</code> | <code>integer</code> | Requested page limit. |
-| <code>truncated</code> | <code>boolean</code> | More keys matched than fit in this page. |
-| <code>next_after?</code> | <code>string</code> | Exclusive cursor for the next page; nil on the last page. |
-
-### CcbPlatformTasks
+### `ccb.tasks` {#ccbplatformtasks}
 
 <!-- ccb-lua-class:CcbPlatformTasks -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13215)
@@ -341,122 +308,7 @@ Perform the next operation on `CcbPlatformTasks`.
 - **Returns**
     - <code>CcbPlatformTaskSnapshot|nil</code>
 
-### PlatformTaskPayload
-
-<!-- ccb-lua-class:PlatformTaskPayload -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13154)
-
-Data structure for platform task payload.
-
-**Fields (17):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>integer</code> | Integer value for id. |
-| <code>due_turn</code> | <code>integer</code> | Integer value for due turn. |
-| <code>overdue_turns</code> | <code>integer</code> | Integer value for overdue turns. |
-| <code>recurring</code> | <code>boolean</code> | Boolean flag for recurring. |
-| <code>interval_turns</code> | <code>integer</code> | Integer value for interval turns. |
-| <code>next_due_turn?</code> | <code>integer</code> | Integer value for next due turn. |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | Configuration field for owner. |
-| <code>owner_mod_id</code> | <code>string</code> | Exact owning Platform Mod id. |
-| <code>actor?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Transient callback-only exact live Character, Item, Monster, or Vehicle handle; never persisted in the payload. |
-| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Transient callback-only actor kind; nil when there is no actor. |
-| <code>actor_character_id?</code> | <code>integer</code> | Transient callback-only stable Character id; nil for an Item, Monster, Vehicle, or absent actor. |
-| <code>actor_item_uid?</code> | <code>integer</code> | Transient callback-only stable Item uid; nil for a Character, Monster, Vehicle, or absent actor. |
-| <code>actor_monster_uid?</code> | <code>integer</code> | Transient callback-only stable Monster uid; nil for a Character, Item, Vehicle, or absent actor. |
-| <code>actor_vehicle_uid?</code> | <code>integer</code> | Transient callback-only stable Vehicle uid; nil for a Character, Item, Monster, or absent actor. |
-| <code>participants</code> | <code>table&lt;string, GameHandle&gt;</code> | Transient callback-only exact live required participant handles keyed by role; never persisted in the payload. |
-| <code>payload_version</code> | <code>integer</code> | Integer value for payload version. |
-| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored. |
-
-### PlatformTaskMigration
-
-<!-- ccb-lua-class:PlatformTaskMigration -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13105)
-
-Data structure for platform task migration.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>task_id</code> | <code>integer</code> | Integer value for task id. |
-| <code>handler_id</code> | <code>string</code> | String or ID for handler id. |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | Configuration field for owner. |
-| <code>from_version</code> | <code>integer</code> | Integer value for from version. |
-| <code>to_version</code> | <code>integer</code> | Integer value for to version. |
-
-### CcbPlatformTaskSnapshot
-
-<!-- ccb-lua-class:CcbPlatformTaskSnapshot -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13182)
-
-Detached task data: later cancellation or scheduling does not change this snapshot.
-
-**Fields (22):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>integer</code> | Integer value for id. |
-| <code>handler</code> | <code>string</code> | String or ID for handler. |
-| <code>due_turn</code> | <code>integer</code> | Integer value for due turn. |
-| <code>remaining_turns</code> | <code>integer</code> | Integer value for remaining turns. |
-| <code>overdue_turns</code> | <code>integer</code> | Integer value for overdue turns. |
-| <code>recurring</code> | <code>boolean</code> | Boolean flag for recurring. |
-| <code>interval_turns</code> | <code>integer</code> | Integer value for interval turns. |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | Configuration field for owner. |
-| <code>owner_mod_id</code> | <code>string</code> | Exact owning Platform Mod id. |
-| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Actor identity kind; nil when there is no actor. |
-| <code>actor_character_id?</code> | <code>integer</code> | Stable Character id; nil unless actor_kind is 'character'. |
-| <code>actor_item_uid?</code> | <code>integer</code> | Stable Item uid; nil unless actor_kind is 'item'. |
-| <code>actor_item_pending</code> | <code>boolean</code> | True when an Item actor is absent from the bounded loaded lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-| <code>actor_monster_uid?</code> | <code>integer</code> | Stable Monster uid; nil unless actor_kind is 'monster'. |
-| <code>actor_monster_pending</code> | <code>boolean</code> | True when a Monster actor is absent from the loaded creature lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-| <code>actor_vehicle_uid?</code> | <code>integer</code> | Stable Vehicle uid; nil unless actor_kind is 'vehicle'. |
-| <code>actor_vehicle_pending</code> | <code>boolean</code> | True when a Vehicle actor is absent from the loaded map lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-| <code>participants</code> | <code>table&lt;string, CcbPlatformTaskParticipantDescriptor&gt;</code> | Required participant descriptors keyed by validated role name; if any participant is pending, the whole task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-| <code>payload_version</code> | <code>integer</code> | Integer value for payload version. |
-| <code>handler_available</code> | <code>boolean</code> | Boolean flag for handler available. |
-| <code>payload_current</code> | <code>boolean</code> | Boolean flag for payload current. |
-| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | Mapping table for payload. |
-
-### CcbPlatformTaskPage
-
-<!-- ccb-lua-class:CcbPlatformTaskPage -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13206)
-
-Data structure for ccb platform task page.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>items</code> | <code>CcbPlatformTaskSnapshot[]</code> | Array list for items. |
-| <code>total</code> | <code>integer</code> | Integer value for total. |
-| <code>returned</code> | <code>integer</code> | Integer value for returned. |
-| <code>limit</code> | <code>integer</code> | Integer value for limit. |
-| <code>truncated</code> | <code>boolean</code> | Boolean flag for truncated. |
-
-### CcbPlatformTaskParticipantDescriptor
-
-<!-- ccb-lua-class:CcbPlatformTaskParticipantDescriptor -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13173</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13173)
-
-Data structure for ccb platform task participant descriptor.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>kind</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Persisted participant identity kind. |
-| <code>character_id?</code> | <code>integer</code> | Stable Character id; nil unless kind is 'character'. |
-| <code>item_uid?</code> | <code>integer</code> | Stable Item uid; nil unless kind is 'item'. |
-| <code>monster_uid?</code> | <code>integer</code> | Stable Monster uid; nil unless kind is 'monster'. |
-| <code>vehicle_uid?</code> | <code>integer</code> | Stable Vehicle uid; nil unless kind is 'vehicle'. |
-| <code>pending</code> | <code>boolean</code> | True when this required participant is unavailable; the whole task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-
-### CcbPlatformPresentation
+### `ccb.presentation` {#ccbplatformpresentation}
 
 <!-- ccb-lua-class:CcbPlatformPresentation -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13368</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13368)
@@ -595,25 +447,7 @@ Play an existing Mod-relative audio asset from a runtime callback. Canonical pat
 - **Returns**
     - Nothing (side-effect only)
 
-### PlatformCanvasOptions
-
-<!-- ccb-lua-class:PlatformCanvasOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13281)
-
-Data structure for platform canvas options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>title?</code> | <code>string</code> | Nonempty title, at most 256 bytes. |
-| <code>width?</code> | <code>integer</code> | Logical pixel width, 1..2048; default 960. |
-| <code>height?</code> | <code>integer</code> | Logical pixel height, 1..2048; default 720. |
-| <code>fps?</code> | <code>integer</code> | Target frame rate, integer 15..120; default 60 (~16ms frame pacing). |
-| <code>allow_quit?</code> | <code>boolean</code> | Allow the native close control and QUIT action; default true. Otherwise the callback must provide a close button. |
-| <code>music?</code> | <code>string</code> | Existing audio file relative to the owning Mod. Canonical paths must remain inside that Mod; temporary music is restored on exit. |
-
-### PlatformCanvasContext
+### `PlatformCanvasContext` {#platformcanvascontext}
 
 <!-- ccb-lua-class:PlatformCanvasContext -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13299</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13299)
@@ -744,7 +578,175 @@ Perform the text operation on `PlatformCanvasContext`.
 - **Returns**
     - Nothing (side-effect only)
 
-### PlatformChoice
+## Option & Snapshot Tables (13)
+
+#### `CcbPlatformState` {#ccbplatformstate}
+
+<!-- ccb-lua-class:CcbPlatformState -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13150)
+
+Data structure for ccb platform state.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>character</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | Configuration field for character. |
+| <code>world</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | Configuration field for world. |
+
+#### `CcbPlatformStateKeyPage` {#ccbplatformstatekeypage}
+
+<!-- ccb-lua-class:CcbPlatformStateKeyPage -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13122</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13122)
+
+Data structure for ccb platform state key page.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>items</code> | <code>string[]</code> | Copied keys in bytewise lexicographic order; values are not included. |
+| <code>total</code> | <code>integer</code> | Number of keys in this Mod and scope at snapshot time. |
+| <code>matched</code> | <code>integer</code> | Keys strictly after the cursor, including this page. |
+| <code>returned</code> | <code>integer</code> | Number of keys in items. |
+| <code>limit</code> | <code>integer</code> | Requested page limit. |
+| <code>truncated</code> | <code>boolean</code> | More keys matched than fit in this page. |
+| <code>next_after?</code> | <code>string</code> | Exclusive cursor for the next page; nil on the last page. |
+
+#### `PlatformTaskPayload` {#platformtaskpayload}
+
+<!-- ccb-lua-class:PlatformTaskPayload -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13154)
+
+Data structure for platform task payload.
+
+**Fields (17):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>integer</code> | Integer value for id. |
+| <code>due_turn</code> | <code>integer</code> | Integer value for due turn. |
+| <code>overdue_turns</code> | <code>integer</code> | Integer value for overdue turns. |
+| <code>recurring</code> | <code>boolean</code> | Boolean flag for recurring. |
+| <code>interval_turns</code> | <code>integer</code> | Integer value for interval turns. |
+| <code>next_due_turn?</code> | <code>integer</code> | Integer value for next due turn. |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | Configuration field for owner. |
+| <code>owner_mod_id</code> | <code>string</code> | Exact owning Platform Mod id. |
+| <code>actor?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Transient callback-only exact live Character, Item, Monster, or Vehicle handle; never persisted in the payload. |
+| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Transient callback-only actor kind; nil when there is no actor. |
+| <code>actor_character_id?</code> | <code>integer</code> | Transient callback-only stable Character id; nil for an Item, Monster, Vehicle, or absent actor. |
+| <code>actor_item_uid?</code> | <code>integer</code> | Transient callback-only stable Item uid; nil for a Character, Monster, Vehicle, or absent actor. |
+| <code>actor_monster_uid?</code> | <code>integer</code> | Transient callback-only stable Monster uid; nil for a Character, Item, Vehicle, or absent actor. |
+| <code>actor_vehicle_uid?</code> | <code>integer</code> | Transient callback-only stable Vehicle uid; nil for a Character, Item, Monster, or absent actor. |
+| <code>participants</code> | <code>table&lt;string, GameHandle&gt;</code> | Transient callback-only exact live required participant handles keyed by role; never persisted in the payload. |
+| <code>payload_version</code> | <code>integer</code> | Integer value for payload version. |
+| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored. |
+
+#### `PlatformTaskMigration` {#platformtaskmigration}
+
+<!-- ccb-lua-class:PlatformTaskMigration -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13105)
+
+Data structure for platform task migration.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>task_id</code> | <code>integer</code> | Integer value for task id. |
+| <code>handler_id</code> | <code>string</code> | String or ID for handler id. |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | Configuration field for owner. |
+| <code>from_version</code> | <code>integer</code> | Integer value for from version. |
+| <code>to_version</code> | <code>integer</code> | Integer value for to version. |
+
+#### `CcbPlatformTaskSnapshot` {#ccbplatformtasksnapshot}
+
+<!-- ccb-lua-class:CcbPlatformTaskSnapshot -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13182)
+
+Detached task data: later cancellation or scheduling does not change this snapshot.
+
+**Fields (22):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>integer</code> | Integer value for id. |
+| <code>handler</code> | <code>string</code> | String or ID for handler. |
+| <code>due_turn</code> | <code>integer</code> | Integer value for due turn. |
+| <code>remaining_turns</code> | <code>integer</code> | Integer value for remaining turns. |
+| <code>overdue_turns</code> | <code>integer</code> | Integer value for overdue turns. |
+| <code>recurring</code> | <code>boolean</code> | Boolean flag for recurring. |
+| <code>interval_turns</code> | <code>integer</code> | Integer value for interval turns. |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | Configuration field for owner. |
+| <code>owner_mod_id</code> | <code>string</code> | Exact owning Platform Mod id. |
+| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Actor identity kind; nil when there is no actor. |
+| <code>actor_character_id?</code> | <code>integer</code> | Stable Character id; nil unless actor_kind is 'character'. |
+| <code>actor_item_uid?</code> | <code>integer</code> | Stable Item uid; nil unless actor_kind is 'item'. |
+| <code>actor_item_pending</code> | <code>boolean</code> | True when an Item actor is absent from the bounded loaded lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
+| <code>actor_monster_uid?</code> | <code>integer</code> | Stable Monster uid; nil unless actor_kind is 'monster'. |
+| <code>actor_monster_pending</code> | <code>boolean</code> | True when a Monster actor is absent from the loaded creature lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
+| <code>actor_vehicle_uid?</code> | <code>integer</code> | Stable Vehicle uid; nil unless actor_kind is 'vehicle'. |
+| <code>actor_vehicle_pending</code> | <code>boolean</code> | True when a Vehicle actor is absent from the loaded map lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
+| <code>participants</code> | <code>table&lt;string, CcbPlatformTaskParticipantDescriptor&gt;</code> | Required participant descriptors keyed by validated role name; if any participant is pending, the whole task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
+| <code>payload_version</code> | <code>integer</code> | Integer value for payload version. |
+| <code>handler_available</code> | <code>boolean</code> | Boolean flag for handler available. |
+| <code>payload_current</code> | <code>boolean</code> | Boolean flag for payload current. |
+| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | Mapping table for payload. |
+
+#### `CcbPlatformTaskPage` {#ccbplatformtaskpage}
+
+<!-- ccb-lua-class:CcbPlatformTaskPage -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13206)
+
+Data structure for ccb platform task page.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>items</code> | <code>CcbPlatformTaskSnapshot[]</code> | Array list for items. |
+| <code>total</code> | <code>integer</code> | Integer value for total. |
+| <code>returned</code> | <code>integer</code> | Integer value for returned. |
+| <code>limit</code> | <code>integer</code> | Integer value for limit. |
+| <code>truncated</code> | <code>boolean</code> | Boolean flag for truncated. |
+
+#### `CcbPlatformTaskParticipantDescriptor` {#ccbplatformtaskparticipantdescriptor}
+
+<!-- ccb-lua-class:CcbPlatformTaskParticipantDescriptor -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13173</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13173)
+
+Data structure for ccb platform task participant descriptor.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>kind</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Persisted participant identity kind. |
+| <code>character_id?</code> | <code>integer</code> | Stable Character id; nil unless kind is 'character'. |
+| <code>item_uid?</code> | <code>integer</code> | Stable Item uid; nil unless kind is 'item'. |
+| <code>monster_uid?</code> | <code>integer</code> | Stable Monster uid; nil unless kind is 'monster'. |
+| <code>vehicle_uid?</code> | <code>integer</code> | Stable Vehicle uid; nil unless kind is 'vehicle'. |
+| <code>pending</code> | <code>boolean</code> | True when this required participant is unavailable; the whole task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
+
+#### `PlatformCanvasOptions` {#platformcanvasoptions}
+
+<!-- ccb-lua-class:PlatformCanvasOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13281)
+
+Data structure for platform canvas options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>title?</code> | <code>string</code> | Nonempty title, at most 256 bytes. |
+| <code>width?</code> | <code>integer</code> | Logical pixel width, 1..2048; default 960. |
+| <code>height?</code> | <code>integer</code> | Logical pixel height, 1..2048; default 720. |
+| <code>fps?</code> | <code>integer</code> | Target frame rate, integer 15..120; default 60 (~16ms frame pacing). |
+| <code>allow_quit?</code> | <code>boolean</code> | Allow the native close control and QUIT action; default true. Otherwise the callback must provide a close button. |
+| <code>music?</code> | <code>string</code> | Existing audio file relative to the owning Mod. Canonical paths must remain inside that Mod; temporary music is restored on exit. |
+
+#### `PlatformChoice` {#platformchoice}
 
 <!-- ccb-lua-class:PlatformChoice -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13267)
@@ -761,7 +763,7 @@ Data structure for platform choice.
 | <code>description?</code> | <code>string</code> | Optional longer explanation. |
 | <code>enabled?</code> | <code>boolean</code> | Whether the choice can be selected; defaults to true. |
 
-### PlatformTextInputOptions
+#### `PlatformTextInputOptions` {#platformtextinputoptions}
 
 <!-- ccb-lua-class:PlatformTextInputOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13274</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13274)
@@ -778,7 +780,7 @@ Data structure for platform text input options.
 | <code>max_length?</code> | <code>integer</code> | Maximum Unicode characters, from one through 32768. |
 | <code>only_digits?</code> | <code>boolean</code> | Reject non-digit input. |
 
-### PlatformInteractionNumberInputResult
+#### `PlatformInteractionNumberInputResult` {#platforminteractionnumberinputresult}
 
 <!-- ccb-lua-class:PlatformInteractionNumberInputResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13508)
@@ -793,7 +795,7 @@ Data structure for platform interaction number input result.
 | <code>cancelled</code> | <code>boolean</code> | Boolean flag for cancelled. |
 | <code>value</code> | <code>integer</code> | Entered number when accepted, or the supplied default when cancelled. |
 
-### PlatformInteractionTextInputOptions
+#### `PlatformInteractionTextInputOptions` {#platforminteractiontextinputoptions}
 
 <!-- ccb-lua-class:PlatformInteractionTextInputOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13490</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13490)
@@ -810,7 +812,7 @@ Data structure for platform interaction text input options.
 | <code>width?</code> | <code>integer</code> | Native signed-int width; defaults to 40. The native popup handles layout. |
 | <code>width_text?</code> | <code>string</code> | Add this raw text's byte length to width using the native popup's integer conversion; defaults to empty. It need not equal the displayed label. |
 
-### PlatformInteractionTextInputResult
+#### `PlatformInteractionTextInputResult` {#platforminteractiontextinputresult}
 
 <!-- ccb-lua-class:PlatformInteractionTextInputResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13497</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13497)

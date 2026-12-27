@@ -877,7 +877,7 @@ pages:
   translation_group: mods.quickstart
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 2950a440a08f0de8685474a23666151f6a8198a20ec4ee9645b2260467caf763
+  translation_source_fingerprint: 996c43b10e784af05be08ef013acfaee12474d7a4778f121b17877d062782c96
   prerequisites:
   - mods.index
   depends_on: []
@@ -937,7 +937,7 @@ pages:
   translation_group: mods.quickstart
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 2950a440a08f0de8685474a23666151f6a8198a20ec4ee9645b2260467caf763
+  translation_source_fingerprint: 996c43b10e784af05be08ef013acfaee12474d7a4778f121b17877d062782c96
   prerequisites:
   - mods.index
   depends_on: []
@@ -1004,7 +1004,7 @@ pages:
   translation_group: mods.content-data-lua
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 74f55900d4c3355c5773424f19e87170358c0b3446bac563de98e9f959c86eee
+  translation_source_fingerprint: 52849bc764ebf383f41815fab155a4d894fdaf0c7c1383e828d10ef6543bf726
   prerequisites:
   - mods.quickstart
   depends_on: []
@@ -1069,7 +1069,7 @@ pages:
   translation_group: mods.content-data-lua
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 74f55900d4c3355c5773424f19e87170358c0b3446bac563de98e9f959c86eee
+  translation_source_fingerprint: 52849bc764ebf383f41815fab155a4d894fdaf0c7c1383e828d10ef6543bf726
   prerequisites:
   - mods.quickstart
   depends_on: []
@@ -1129,7 +1129,7 @@ pages:
   translation_group: mods.scripting-and-services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1020cf8b163a272daf2614f60d270368df41c7aae39f79a0eae386854ddc6705
+  translation_source_fingerprint: 7b98ab45f8a9a2ee621822c4807163d62e8a348df7b8d1bff9cacd717b736214
   prerequisites:
   - mods.content-data-lua
   depends_on: []
@@ -1189,7 +1189,7 @@ pages:
   translation_group: mods.scripting-and-services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1020cf8b163a272daf2614f60d270368df41c7aae39f79a0eae386854ddc6705
+  translation_source_fingerprint: 7b98ab45f8a9a2ee621822c4807163d62e8a348df7b8d1bff9cacd717b736214
   prerequisites:
   - mods.content-data-lua
   depends_on: []
@@ -1251,7 +1251,7 @@ pages:
   translation_group: mods.native-hooks-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 774c73a5644f55ceeac9ca34555f3da8f3c21295823d1003a859f0f05c1c16ca
+  translation_source_fingerprint: 9cd5089d13843e0cc58abd48b4f6ef4c03bba61a0a5486f4fa92d1243f3c63dd
   prerequisites:
   - mods.scripting-and-services
   depends_on: []
@@ -1313,7 +1313,7 @@ pages:
   translation_group: mods.native-hooks-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 774c73a5644f55ceeac9ca34555f3da8f3c21295823d1003a859f0f05c1c16ca
+  translation_source_fingerprint: 9cd5089d13843e0cc58abd48b4f6ef4c03bba61a0a5486f4fa92d1243f3c63dd
   prerequisites:
   - mods.scripting-and-services
   depends_on: []
@@ -1374,7 +1374,7 @@ pages:
   translation_group: mods.dialogue-and-mapgen
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 60e5ddd1c526b3c9165c4501e62c256ddea813e4034352e4bf906f81e3fcfad1
+  translation_source_fingerprint: 96f44ac6cf2d4938e6d621d4d067d2d7a834e55d74ba6de3e2e7801bcc5e0e2a
   prerequisites:
   - mods.native-hooks-and-events
   depends_on: []
@@ -1435,7 +1435,7 @@ pages:
   translation_group: mods.dialogue-and-mapgen
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 60e5ddd1c526b3c9165c4501e62c256ddea813e4034352e4bf906f81e3fcfad1
+  translation_source_fingerprint: 96f44ac6cf2d4938e6d621d4d067d2d7a834e55d74ba6de3e2e7801bcc5e0e2a
   prerequisites:
   - mods.native-hooks-and-events
   depends_on: []
@@ -1500,7 +1500,7 @@ pages:
   translation_group: mods.debugging-and-testing
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 693f976d3e976ece3ff0f4522a8beaf027d2dd13cc9674ff2106bb45657edd13
+  translation_source_fingerprint: 4268d46cf94c37340bd5c4f8bb84f19945741149b0e3657c013d6a1c49f21b84
   prerequisites:
   - mods.dialogue-and-mapgen
   depends_on: []
@@ -1567,7 +1567,7 @@ pages:
   translation_group: mods.debugging-and-testing
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 693f976d3e976ece3ff0f4522a8beaf027d2dd13cc9674ff2106bb45657edd13
+  translation_source_fingerprint: 4268d46cf94c37340bd5c4f8bb84f19945741149b0e3657c013d6a1c49f21b84
   prerequisites:
   - mods.dialogue-and-mapgen
   depends_on: []
@@ -1846,7 +1846,7 @@ pages:
   translation_group: api.lua.v1.cheatsheet
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 59b5d69b7f3bf21d244744d11ae2384961e1f9d1acb60d2c6a6490b4ad0e793e
+  translation_source_fingerprint: fab9c7e72fd2211adb0fdae5b547634f19cf2287c7d7cb6bc8a93ba1a8503140
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -1903,7 +1903,7 @@ pages:
   translation_group: api.lua.v1.cheatsheet
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 59b5d69b7f3bf21d244744d11ae2384961e1f9d1acb60d2c6a6490b4ad0e793e
+  translation_source_fingerprint: fab9c7e72fd2211adb0fdae5b547634f19cf2287c7d7cb6bc8a93ba1a8503140
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -1966,7 +1966,7 @@ pages:
   translation_group: api.lua.platform-v1.overview
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cd58d16cc26e79e4a975074366a671193909957811ce2233ad052fad865bea30
+  translation_source_fingerprint: 9c78228ee3c0c9799eab0eb9eff38c0992ff41da3c7688d5b2a5d0a300887dd8
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -2030,7 +2030,7 @@ pages:
   translation_group: api.lua.platform-v1.overview
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cd58d16cc26e79e4a975074366a671193909957811ce2233ad052fad865bea30
+  translation_source_fingerprint: 9c78228ee3c0c9799eab0eb9eff38c0992ff41da3c7688d5b2a5d0a300887dd8
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -2092,7 +2092,7 @@ pages:
   translation_group: api.lua.platform-v1.lifecycle-and-architecture
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5cf67e51f8c9c220ee278f978dc6c2967113336921cf0d8a0c164c0011421ea3
+  translation_source_fingerprint: 23b75cd276f35fc9df097c50ac686aaea3c21758ccfe96852c42778bd6ea6b5b
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2153,7 +2153,7 @@ pages:
   translation_group: api.lua.platform-v1.lifecycle-and-architecture
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5cf67e51f8c9c220ee278f978dc6c2967113336921cf0d8a0c164c0011421ea3
+  translation_source_fingerprint: 23b75cd276f35fc9df097c50ac686aaea3c21758ccfe96852c42778bd6ea6b5b
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2213,7 +2213,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.items-and-recipes
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b209819bb85e6359928fa28bee2cd4fdc5876eddc272b5d340a2957144a524ef
+  translation_source_fingerprint: e560a01947619a858370e5bcc2c106ba873ab018d2a11dd296e1dc38b5f326da
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2273,7 +2273,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.items-and-recipes
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b209819bb85e6359928fa28bee2cd4fdc5876eddc272b5d340a2957144a524ef
+  translation_source_fingerprint: e560a01947619a858370e5bcc2c106ba873ab018d2a11dd296e1dc38b5f326da
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2336,7 +2336,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.active-items-buffs-and-tasks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cc14ae59b1212967822301fda1a750d9ac047b30891d3592621c4739224fd61f
+  translation_source_fingerprint: 4372526e91b1233f73f48bd1960c1771ceb8001655f37cff83af5cd3dd7c2432
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2399,7 +2399,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.active-items-buffs-and-tasks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cc14ae59b1212967822301fda1a750d9ac047b30891d3592621c4739224fd61f
+  translation_source_fingerprint: 4372526e91b1233f73f48bd1960c1771ceb8001655f37cff83af5cd3dd7c2432
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2460,7 +2460,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.monsters-and-mapgen
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 68fafac7fcb59e22b9d377c690cf0842dc3c6a2d171fffd5386c12b346e8c5d3
+  translation_source_fingerprint: 63e660991639af2a7ced46c3f0c73100b169d8c70f40f72ffddfebd6d6f2e1fb
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2521,7 +2521,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.monsters-and-mapgen
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 68fafac7fcb59e22b9d377c690cf0842dc3c6a2d171fffd5386c12b346e8c5d3
+  translation_source_fingerprint: 63e660991639af2a7ced46c3f0c73100b169d8c70f40f72ffddfebd6d6f2e1fb
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2581,7 +2581,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.dialogue-and-missions
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 61e7110aa27cbb7f3b0fa870f06ca0011b975cb049c64174cb75010abba07fb8
+  translation_source_fingerprint: b9caf32a07016656721caf9a81c515e7b8ca916ff1f8f3ee2d1c999ec1f16441
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2641,7 +2641,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.dialogue-and-missions
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 61e7110aa27cbb7f3b0fa870f06ca0011b975cb049c64174cb75010abba07fb8
+  translation_source_fingerprint: b9caf32a07016656721caf9a81c515e7b8ca916ff1f8f3ee2d1c999ec1f16441
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2705,7 +2705,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.hooks-state-and-coop
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 3f7f16f33f4388368587df8267f1bd36da9b81accad0c69ae03039b041b91008
+  translation_source_fingerprint: b22e0376ff96649c163492adb1a5f29e7cc0b20178769a091c01b70c556269c2
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   depends_on: []
@@ -2769,7 +2769,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.hooks-state-and-coop
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 3f7f16f33f4388368587df8267f1bd36da9b81accad0c69ae03039b041b91008
+  translation_source_fingerprint: b22e0376ff96649c163492adb1a5f29e7cc0b20178769a091c01b70c556269c2
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   depends_on: []
@@ -2835,7 +2835,7 @@ pages:
   translation_group: api.lua.v1.reference.services-contracts
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5e8e729c42cad5abb5586c733415bcb3322882fb717e9849874224ea24324625
+  translation_source_fingerprint: 5ced26066165cfb66efaea9692cdea6419304f96a5e24a498b58add33265fb6e
   prerequisites:
   - api.lua.platform-v1.overview
   - api.lua.v1.reference.services
@@ -2902,7 +2902,7 @@ pages:
   translation_group: api.lua.v1.reference.services-contracts
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5e8e729c42cad5abb5586c733415bcb3322882fb717e9849874224ea24324625
+  translation_source_fingerprint: 5ced26066165cfb66efaea9692cdea6419304f96a5e24a498b58add33265fb6e
   prerequisites:
   - api.lua.platform-v1.overview
   - api.lua.v1.reference.services
@@ -2958,7 +2958,7 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: c78ff3f4d7e1c26dcf5c446beb04cacc2815f796163601a06791607e1f4d6313
+  translation_source_fingerprint: c08621ce66360c3da2475a7774e8c680ac52d248b0e92df4f3e063e06419fa95
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3014,7 +3014,7 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: c78ff3f4d7e1c26dcf5c446beb04cacc2815f796163601a06791607e1f4d6313
+  translation_source_fingerprint: c08621ce66360c3da2475a7774e8c680ac52d248b0e92df4f3e063e06419fa95
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3070,7 +3070,7 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1684eae77f8a2382a9e7332c9b7e232dc4888ce96b59ffcd8cee6a54feffe0da
+  translation_source_fingerprint: d4f29ca3e72164ee031c873977c0195b5bd89a135f36e27f93af35b17ef870f4
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3126,7 +3126,7 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1684eae77f8a2382a9e7332c9b7e232dc4888ce96b59ffcd8cee6a54feffe0da
+  translation_source_fingerprint: d4f29ca3e72164ee031c873977c0195b5bd89a135f36e27f93af35b17ef870f4
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3182,7 +3182,7 @@ pages:
   translation_group: api.lua.v1.reference.services-characters
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7c918c321be5364286a2b3ce34d84820897ac2714f3261b7de78e0c2335e521c
+  translation_source_fingerprint: 853153326e82cff17e773abb4ffebfaf0e47eb41155573f2eae2d8741ddd2d81
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3238,7 +3238,7 @@ pages:
   translation_group: api.lua.v1.reference.services-characters
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7c918c321be5364286a2b3ce34d84820897ac2714f3261b7de78e0c2335e521c
+  translation_source_fingerprint: 853153326e82cff17e773abb4ffebfaf0e47eb41155573f2eae2d8741ddd2d81
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3294,7 +3294,7 @@ pages:
   translation_group: api.lua.v1.reference.services-combat
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a9743341c431c276d83106aecbdfda9695afa17cd4ae34e42ea1a559b6988bc2
+  translation_source_fingerprint: ce5fb9b228194fb0c61c216a5bf7d19d292b77946f43341bae4058f1597f232b
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3350,7 +3350,7 @@ pages:
   translation_group: api.lua.v1.reference.services-combat
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a9743341c431c276d83106aecbdfda9695afa17cd4ae34e42ea1a559b6988bc2
+  translation_source_fingerprint: ce5fb9b228194fb0c61c216a5bf7d19d292b77946f43341bae4058f1597f232b
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3406,7 +3406,7 @@ pages:
   translation_group: api.lua.v1.reference.services-items
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 154d159c7a80291bb432b3d3279f958217e2ecb00034cb081c94cb6c0a96d6b5
+  translation_source_fingerprint: 2e81d92abae03aa75cf15ceedb68d9acb28d39a5a894232f2bc28ef6ed717553
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3462,7 +3462,7 @@ pages:
   translation_group: api.lua.v1.reference.services-items
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 154d159c7a80291bb432b3d3279f958217e2ecb00034cb081c94cb6c0a96d6b5
+  translation_source_fingerprint: 2e81d92abae03aa75cf15ceedb68d9acb28d39a5a894232f2bc28ef6ed717553
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3518,7 +3518,7 @@ pages:
   translation_group: api.lua.v1.reference.services-world
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a044f733e9b5c2c7656bdcdd9b75ad71758596bfb033dcdbb86be8f1a1e45b74
+  translation_source_fingerprint: a31ae151018e888b880c4a33c1b0a54991e01f2dcea9f7292886de19baed0540
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3574,7 +3574,7 @@ pages:
   translation_group: api.lua.v1.reference.services-world
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a044f733e9b5c2c7656bdcdd9b75ad71758596bfb033dcdbb86be8f1a1e45b74
+  translation_source_fingerprint: a31ae151018e888b880c4a33c1b0a54991e01f2dcea9f7292886de19baed0540
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3630,7 +3630,7 @@ pages:
   translation_group: api.lua.v1.reference.services-npcs
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b3a65f3f73d57cb36b93e9b630be392bc44164053eabc6a8b4c544d41a4eec93
+  translation_source_fingerprint: ffde3823917dd24bc873b068d09bebbd9b09f46fa92269b389264dc6047b5968
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3686,7 +3686,7 @@ pages:
   translation_group: api.lua.v1.reference.services-npcs
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b3a65f3f73d57cb36b93e9b630be392bc44164053eabc6a8b4c544d41a4eec93
+  translation_source_fingerprint: ffde3823917dd24bc873b068d09bebbd9b09f46fa92269b389264dc6047b5968
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3742,7 +3742,7 @@ pages:
   translation_group: api.lua.v1.reference.services-utility
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 64348747467045b4b2c11df21948e88c1d2fddcf239efdbe6299712f957f457c
+  translation_source_fingerprint: aa95d1c8021401f43ede060bcae8ea368a82c0aa186062de24c4dcd6016fe03a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3798,7 +3798,7 @@ pages:
   translation_group: api.lua.v1.reference.services-utility
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 64348747467045b4b2c11df21948e88c1d2fddcf239efdbe6299712f957f457c
+  translation_source_fingerprint: aa95d1c8021401f43ede060bcae8ea368a82c0aa186062de24c4dcd6016fe03a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3854,7 +3854,7 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 8917568375b248c1eeb17dee8007d5919cd44197ab470ffe828fc9b17446d80b
+  translation_source_fingerprint: 1606cf5d76862098fca3f6ba8c826a352bbff8e5c2c2b712d93ba4db8b7d75e1
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3910,7 +3910,7 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 8917568375b248c1eeb17dee8007d5919cd44197ab470ffe828fc9b17446d80b
+  translation_source_fingerprint: 1606cf5d76862098fca3f6ba8c826a352bbff8e5c2c2b712d93ba4db8b7d75e1
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3966,7 +3966,7 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 29707f332098cb5b39049cbe3f2fdc1161d41b912172c00d1cbbd527e9ef3166
+  translation_source_fingerprint: 9409a0aac4f3cf7c98523917912ecc88e25e469b93e73c4cac999c22079e6bdb
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4022,7 +4022,7 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 29707f332098cb5b39049cbe3f2fdc1161d41b912172c00d1cbbd527e9ef3166
+  translation_source_fingerprint: 9409a0aac4f3cf7c98523917912ecc88e25e469b93e73c4cac999c22079e6bdb
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4078,7 +4078,7 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a24b5f4852c02f16ccf8e0482e9d5ffa49a327f0e861769dbdc73e4a9898391e
+  translation_source_fingerprint: 9e5ea1eaf8c7f5f99e652817bec5bb9c85c4e436bca018ad9ea38578130a935a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4134,7 +4134,7 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a24b5f4852c02f16ccf8e0482e9d5ffa49a327f0e861769dbdc73e4a9898391e
+  translation_source_fingerprint: 9e5ea1eaf8c7f5f99e652817bec5bb9c85c4e436bca018ad9ea38578130a935a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4318,7 +4318,7 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 683a37c61d6fee6a6fcb11a74a6df7cdf2726c8a905b5ccda6f0e0af6c7263f0
+  translation_source_fingerprint: 1505fe9e1dfed9b966d9e34f197d9dd7c3d325b662436d30cc1ce084fb63f649
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4374,7 +4374,7 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 683a37c61d6fee6a6fcb11a74a6df7cdf2726c8a905b5ccda6f0e0af6c7263f0
+  translation_source_fingerprint: 1505fe9e1dfed9b966d9e34f197d9dd7c3d325b662436d30cc1ce084fb63f649
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4438,7 +4438,7 @@ pages:
   translation_group: api.lua.v1.reference.native-hooks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 0b749f2fee34b5f1bfbc5353eee5192992b560c013bab7ec13743edc7b7be70d
+  translation_source_fingerprint: d0b9e92c1d33e9621d0fa72bff41f0932c6f5b2ce4d18e618b7cdc31ae3a1382
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.runtime-and-events
@@ -4502,7 +4502,7 @@ pages:
   translation_group: api.lua.v1.reference.native-hooks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 0b749f2fee34b5f1bfbc5353eee5192992b560c013bab7ec13743edc7b7be70d
+  translation_source_fingerprint: d0b9e92c1d33e9621d0fa72bff41f0932c6f5b2ce4d18e618b7cdc31ae3a1382
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.runtime-and-events
@@ -4565,7 +4565,7 @@ pages:
   translation_group: api.lua.v1.reference.declarative-dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 475f34e2dda2497ffaac38a4a9964a58b733538ec0632226c226331c4f988aad
+  translation_source_fingerprint: 56cdf9cfff2c462a869aa8292e28804112734dfa57315fa649a8950782c4cfba
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.native-hooks
@@ -4628,7 +4628,7 @@ pages:
   translation_group: api.lua.v1.reference.declarative-dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 475f34e2dda2497ffaac38a4a9964a58b733538ec0632226c226331c4f988aad
+  translation_source_fingerprint: 56cdf9cfff2c462a869aa8292e28804112734dfa57315fa649a8950782c4cfba
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.native-hooks
@@ -4689,7 +4689,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.cdda-eoc-migration
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cd22666f8c3832ed5db3c214d9667ce5b53b4c53b402261996ea3fdc48ba6f58
+  translation_source_fingerprint: 5fa2526ad317ed801ca210fec0fb1ba1d35c87da08a8317c9da5f4c4de131b4f
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -4749,7 +4749,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.cdda-eoc-migration
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: cd22666f8c3832ed5db3c214d9667ce5b53b4c53b402261996ea3fdc48ba6f58
+  translation_source_fingerprint: 5fa2526ad317ed801ca210fec0fb1ba1d35c87da08a8317c9da5f4c4de131b4f
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -4811,7 +4811,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.native-hooks-migration
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 0cd6696a3405da0fa16de30620f4846b9dd2b93fb7fe817cf99d3619952eac1f
+  translation_source_fingerprint: f9b3bc6cd7b57f3a1d257275770ed98c14aa7eb2dc8f7e9d6dcdd07bc9675db1
   prerequisites:
   - api.lua.v1.reference.native-hooks
   - api.lua.v1.reference.declarative-dialogue
@@ -4875,7 +4875,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.native-hooks-migration
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 0cd6696a3405da0fa16de30620f4846b9dd2b93fb7fe817cf99d3619952eac1f
+  translation_source_fingerprint: f9b3bc6cd7b57f3a1d257275770ed98c14aa7eb2dc8f7e9d6dcdd07bc9675db1
   prerequisites:
   - api.lua.v1.reference.native-hooks
   - api.lua.v1.reference.declarative-dialogue

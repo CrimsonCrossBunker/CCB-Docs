@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a9743341c431c276d83106aecbdfda9695afa17cd4ae34e42ea1a559b6988bc2
+translation_source_fingerprint: ce5fb9b228194fb0c61c216a5bf7d19d292b77946f43341bae4058f1597f232b
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -97,9 +97,9 @@ end
 | [<code>ccb.services.spawns</code>](#ccbspawnsapi) | Spawn monsters, hallucinations, or NPCs from groups | 9 |
 | [<code>ccb.services.hordes</code>](#ccbhordesapi) | Query, spawn, and alert overmap hordes | 17 |
 
-## Types & Functions
+## Modules & Functions
 
-### CcbCreaturesApi
+### `ccb.services.creatures` {#ccbcreaturesapi}
 
 <!-- ccb-lua-class:CcbCreaturesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20542)
@@ -305,7 +305,7 @@ Use total volume, including carried and wielded items for Characters.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is native volume in milliliters.
 
-### CcbMonstersApi
+### `ccb.services.monsters` {#ccbmonstersapi}
 
 <!-- ccb-lua-class:CcbMonstersApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20997</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20997)
@@ -464,7 +464,7 @@ Read a flag from the registered monster type, including after the individual mon
 - **Returns**
     - <code>boolean</code>
 
-### CcbEffectsApi
+### `ccb.services.effects` {#ccbeffectsapi}
 
 <!-- ccb-lua-class:CcbEffectsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19345</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19345)
@@ -594,7 +594,7 @@ Perform the update operation on `CcbEffectsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbSpellsApi
+### `ccb.services.spells` {#ccbspellsapi}
 
 <!-- ccb-lua-class:CcbSpellsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15137</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15137)
@@ -956,7 +956,7 @@ Perform the set school level adjustment operation on `CcbSpellsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbPlatformMartialArtsApi
+### `ccb.services.martial_arts` {#ccbplatformmartialartsapi}
 
 <!-- ccb-lua-class:CcbPlatformMartialArtsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19973) · **Inherits:** [<code>CcbMartialArtsApi</code>](#ccbmartialartsapi)
@@ -1124,7 +1124,7 @@ Perform the trigger operation on `CcbPlatformMartialArtsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbTargetingApi
+### `ccb.services.targeting` {#ccbtargetingapi}
 
 <!-- ccb-lua-class:CcbTargetingApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13400</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13400)
@@ -1255,7 +1255,7 @@ Perform the look around operation on `CcbTargetingApi`.
 - **Returns**
     - <code>TripointCoord|nil</code> — selected Absolute map-square inspected by look-around, or nil when cancelled.
 
-### CcbSpawnsApi
+### `ccb.services.spawns` {#ccbspawnsapi}
 
 <!-- ccb-lua-class:CcbSpawnsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20914</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20914)
@@ -1368,7 +1368,7 @@ Place a population through native randomized nearby-position searches. The nativ
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result value contains native tracked spawned and visible counts.
 
-### CcbHordesApi
+### `ccb.services.hordes` {#ccbhordesapi}
 
 <!-- ccb-lua-class:CcbHordesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16134)
@@ -1558,7 +1558,7 @@ Perform the update legacy group operation on `CcbHordesApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a CcbHordeLegacyGroupUpdateResult; the token remains valid after commit.
 
-### CcbMartialArtsApi
+### `CcbMartialArtsApi` {#ccbmartialartsapi}
 
 <!-- ccb-lua-class:CcbMartialArtsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19955</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19955)
@@ -1577,7 +1577,9 @@ Read the selected native style, including the force-unarmed rule used by weapon 
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value.force_unarmed` is the selected style's native value.
 
-### CcbCreatureDamageOptions
+## Option & Snapshot Tables (66)
+
+#### `CcbCreatureDamageOptions` {#ccbcreaturedamageoptions}
 
 <!-- ccb-lua-class:CcbCreatureDamageOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14666</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14666) · **Inherits:** [<code>CcbCharacterDamageOptions</code>](services-characters.md#ccbcharacterdamageoptions)
@@ -1590,7 +1592,7 @@ Data structure for ccb creature damage options.
 | --- | --- | --- |
 | <code>source?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact Creature source; omitted means no source. |
 
-### CcbCreatureNearbyOptions
+#### `CcbCreatureNearbyOptions` {#ccbcreaturenearbyoptions}
 
 <!-- ccb-lua-class:CcbCreatureNearbyOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L489)
@@ -1611,7 +1613,7 @@ Data structure for ccb creature nearby options.
 | <code>attitude?</code> | <code>&#x27;any&#x27;&#124;&#x27;hostile&#x27;</code> | Attitude filter relative to observer. |
 | <code>origin?</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Explicit absolute map-square search origin; defaults to observer position. |
 
-### CcbCreatureNearbyPage
+#### `CcbCreatureNearbyPage` {#ccbcreaturenearbypage}
 
 <!-- ccb-lua-class:CcbCreatureNearbyPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20526)
@@ -1637,7 +1639,7 @@ Data structure for ccb creature nearby page.
 | <code>has_more</code> | <code>boolean</code> | Whether more matches remain beyond this page. |
 | <code>truncated</code> | <code>boolean</code> | Whether the full match set exceeded this page. |
 
-### CcbCreatureSnapshot
+#### `CcbCreatureSnapshot` {#ccbcreaturesnapshot}
 
 <!-- ccb-lua-class:CcbCreatureSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20487</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20487)
@@ -1686,7 +1688,7 @@ Data structure for ccb creature snapshot.
 | <code>size_index?</code> | <code>integer</code> | Numeric monster size index; present for monsters. |
 | <code>vision_range?</code> | <code>integer</code> | Monster sight range; present for monsters. |
 
-### CcbCreatureTeleportResult
+#### `CcbCreatureTeleportResult` {#ccbcreatureteleportresult}
 
 <!-- ccb-lua-class:CcbCreatureTeleportResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15411</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15411) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1700,7 +1702,7 @@ Data structure for ccb creature teleport result.
 | <code>value?</code> | [<code>CcbCreatureTeleportValue</code>](#ccbcreatureteleportvalue) | Configuration field for value. |
 | <code>error?</code> | [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror) | Configuration field for error. |
 
-### CcbCreatureTeleportValue
+#### `CcbCreatureTeleportValue` {#ccbcreatureteleportvalue}
 
 <!-- ccb-lua-class:CcbCreatureTeleportValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15403</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15403)
@@ -1718,7 +1720,7 @@ Data structure for ccb creature teleport value.
 | <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Current absolute map-square position after the attempt. |
 | <code>overmap_terrain</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute overmap terrain derived from the new position. |
 
-### CcbDamageResult
+#### `CcbDamageResult` {#ccbdamageresult}
 
 <!-- ccb-lua-class:CcbDamageResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14680</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14680) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1731,7 +1733,7 @@ Data structure for ccb damage result.
 | --- | --- | --- |
 | <code>value?</code> | [<code>CcbDamageValue</code>](#ccbdamagevalue) | Configuration field for value. |
 
-### CcbDamageValue
+#### `CcbDamageValue` {#ccbdamagevalue}
 
 <!-- ccb-lua-class:CcbDamageValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14669</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14669)
@@ -1752,7 +1754,7 @@ Data structure for ccb damage value.
 | <code>changed</code> | <code>boolean</code> | Boolean flag for changed. |
 | <code>source?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Present only for an explicit creatures.damage source. |
 
-### CcbEffectAddOptions
+#### `CcbEffectAddOptions` {#ccbeffectaddoptions}
 
 <!-- ccb-lua-class:CcbEffectAddOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18921</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18921)
@@ -1768,7 +1770,7 @@ Data structure for ccb effect add options.
 | <code>intensity?</code> | <code>integer</code> | Native signed int range (-2147483648 through |
 | <code>force?</code> | <code>boolean</code> | 2147483647); defaults to zero. Nonpositive values use native default/stacking rules, not a signed delta. Bypass native immunity checks; defaults to false. |
 
-### CcbEffectRelatedIdPage
+#### `CcbEffectRelatedIdPage` {#ccbeffectrelatedidpage}
 
 <!-- ccb-lua-class:CcbEffectRelatedIdPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19300</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19300)
@@ -1784,7 +1786,7 @@ Data structure for ccb effect related id page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>truncated</code> | <code>boolean</code> | Boolean flag for truncated. |
 
-### CcbEffectRemovePainDeltaOptions
+#### `CcbEffectRemovePainDeltaOptions` {#ccbeffectremovepaindeltaoptions}
 
 <!-- ccb-lua-class:CcbEffectRemovePainDeltaOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19405</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19405)
@@ -1798,7 +1800,7 @@ Data structure for ccb effect remove pain delta options.
 | <code>body_part?</code> | <code>GameId&#124;string</code> | Optional GameId&lt;body_part&gt; or `"ALL"`. |
 | <code>exact_base?</code> | <code>boolean</code> | When true, adjust base pain directly instead of perceived pain delta. |
 
-### CcbEffectResistanceIds
+#### `CcbEffectResistanceIds` {#ccbeffectresistanceids}
 
 <!-- ccb-lua-class:CcbEffectResistanceIds -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19306</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19306)
@@ -1812,7 +1814,7 @@ Data structure for ccb effect resistance ids.
 | <code>mutations</code> | [<code>CcbEffectRelatedIdPage</code>](#ccbeffectrelatedidpage) | Configuration field for mutations. |
 | <code>effects</code> | [<code>CcbEffectRelatedIdPage</code>](#ccbeffectrelatedidpage) | Configuration field for effects. |
 
-### CcbEffectSnapshot
+#### `CcbEffectSnapshot` {#ccbeffectsnapshot}
 
 <!-- ccb-lua-class:CcbEffectSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19310</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19310)
@@ -1847,7 +1849,7 @@ Data structure for ccb effect snapshot.
 | <code>blocks_effects</code> | [<code>CcbEffectRelatedIdPage</code>](#ccbeffectrelatedidpage) | Configuration field for blocks effects. |
 | <code>removes_effects</code> | [<code>CcbEffectRelatedIdPage</code>](#ccbeffectrelatedidpage) | Configuration field for removes effects. |
 
-### CcbEffectSnapshotResult
+#### `CcbEffectSnapshotResult` {#ccbeffectsnapshotresult}
 
 <!-- ccb-lua-class:CcbEffectSnapshotResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19342</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19342) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1860,7 +1862,7 @@ Data structure for ccb effect snapshot result.
 | --- | --- | --- |
 | <code>value?</code> | [<code>CcbEffectSnapshot</code>](#ccbeffectsnapshot) | Configuration field for value. |
 
-### CcbEffectUpdateOptions
+#### `CcbEffectUpdateOptions` {#ccbeffectupdateoptions}
 
 <!-- ccb-lua-class:CcbEffectUpdateOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19335</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19335)
@@ -1877,7 +1879,7 @@ Data structure for ccb effect update options.
 | <code>permanent?</code> | <code>boolean</code> | Whether the effect is permanent. |
 | <code>force?</code> | <code>boolean</code> | Apply even when resisted. |
 
-### CcbFakeSpellOptions
+#### `CcbFakeSpellOptions` {#ccbfakespelloptions}
 
 <!-- ccb-lua-class:CcbFakeSpellOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7350)
@@ -1894,7 +1896,7 @@ Data structure for ccb fake spell options.
 | <code>npc_trigger_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for npc trigger message. |
 | <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
 
-### CcbHallucinationSpawnOptions
+#### `CcbHallucinationSpawnOptions` {#ccbhallucinationspawnoptions}
 
 <!-- ccb-lua-class:CcbHallucinationSpawnOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20905</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20905)
@@ -1913,7 +1915,7 @@ Data structure for ccb hallucination spawn options.
 | <code>open_air_allowed?</code> | <code>boolean</code> | Permit open-air placement. |
 | <code>lifespan?</code> | <code>TimeDuration&#124;{minimum:TimeDuration,maximum:TimeDuration}</code> | Optional hallucination lifespan. |
 
-### CcbHordeAlertResult
+#### `CcbHordeAlertResult` {#ccbhordealertresult}
 
 <!-- ccb-lua-class:CcbHordeAlertResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16041</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16041)
@@ -1928,7 +1930,7 @@ Data structure for ccb horde alert result.
 | <code>before</code> | [<code>CcbHordeEntitySnapshot</code>](#ccbhordeentitysnapshot) | Detached pre-commit snapshot. |
 | <code>after</code> | [<code>CcbHordeEntitySnapshot</code>](#ccbhordeentitysnapshot) | Detached post-commit snapshot; the token remains valid. |
 
-### CcbHordeDefinition
+#### `CcbHordeDefinition` {#ccbhordedefinition}
 
 <!-- ccb-lua-class:CcbHordeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16113</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16113)
@@ -1949,7 +1951,7 @@ Data structure for ccb horde definition.
 | <code>frequency_total</code> | <code>integer</code> | Total entry frequency. |
 | <code>entries</code> | [<code>CcbHordeDefinitionEntryPage</code>](#ccbhordedefinitionentrypage) | Definition entries page. |
 
-### CcbHordeDefinitionEntry
+#### `CcbHordeDefinitionEntry` {#ccbhordedefinitionentry}
 
 <!-- ccb-lua-class:CcbHordeDefinitionEntry -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16084</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16084)
@@ -1972,7 +1974,7 @@ Data structure for ccb horde definition entry.
 | <code>event</code> | <code>string</code> | Holiday event name. |
 | <code>conditions</code> | [<code>CcbHordeStringPage</code>](#ccbhordestringpage) | Entry conditions. |
 
-### CcbHordeDefinitionEntryPage
+#### `CcbHordeDefinitionEntryPage` {#ccbhordedefinitionentrypage}
 
 <!-- ccb-lua-class:CcbHordeDefinitionEntryPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16097</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16097)
@@ -1990,7 +1992,7 @@ Data structure for ccb horde definition entry page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>has_more</code> | <code>boolean</code> | Boolean flag for has more. |
 
-### CcbHordeDefinitionPage
+#### `CcbHordeDefinitionPage` {#ccbhordedefinitionpage}
 
 <!-- ccb-lua-class:CcbHordeDefinitionPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16105)
@@ -2008,7 +2010,7 @@ Data structure for ccb horde definition page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>has_more</code> | <code>boolean</code> | Boolean flag for has more. |
 
-### CcbHordeDefinitionSummary
+#### `CcbHordeDefinitionSummary` {#ccbhordedefinitionsummary}
 
 <!-- ccb-lua-class:CcbHordeDefinitionSummary -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16070</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16070)
@@ -2025,7 +2027,7 @@ Data structure for ccb horde definition summary.
 | <code>is_animal</code> | <code>boolean</code> | Whether the definition is for animals. |
 | <code>safe</code> | <code>boolean</code> | Whether the definition is safe. |
 
-### CcbHordeEntityCreateResult
+#### `CcbHordeEntityCreateResult` {#ccbhordeentitycreateresult}
 
 <!-- ccb-lua-class:CcbHordeEntityCreateResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16046) · **Inherits:** [<code>CcbHordeEntitySnapshot</code>](#ccbhordeentitysnapshot)
@@ -2038,7 +2040,7 @@ Data structure for ccb horde entity create result.
 | --- | --- | --- |
 | <code>status</code> | <code>&quot;committed&quot;</code> | Status of the single-entity creation commit. |
 
-### CcbHordeEntityPage
+#### `CcbHordeEntityPage` {#ccbhordeentitypage}
 
 <!-- ccb-lua-class:CcbHordeEntityPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15972</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15972)
@@ -2061,7 +2063,7 @@ Data structure for ccb horde entity page.
 | <code>existing_only</code> | <code>boolean</code> | Always true for this bounded API. |
 | <code>flavors</code> | <code>integer</code> | Effective native flavor mask. |
 
-### CcbHordeEntityQueryOptions
+#### `CcbHordeEntityQueryOptions` {#ccbhordeentityqueryoptions}
 
 <!-- ccb-lua-class:CcbHordeEntityQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15927</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15927) · **Inherits:** [<code>CcbHordePageOptions</code>](#ccbhordepageoptions)
@@ -2077,7 +2079,7 @@ Data structure for ccb horde entity query options.
 | <code>flavors?</code> | <code>string[]</code> | Dense one-based flavor names. |
 | <code>monster?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;monster&gt; filter. |
 
-### CcbHordeEntityRemoveResult
+#### `CcbHordeEntityRemoveResult` {#ccbhordeentityremoveresult}
 
 <!-- ccb-lua-class:CcbHordeEntityRemoveResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16057) · **Inherits:** [<code>CcbHordeEntitySnapshot</code>](#ccbhordeentitysnapshot)
@@ -2091,7 +2093,7 @@ Data structure for ccb horde entity remove result.
 | <code>status</code> | <code>&quot;committed&quot;</code> | Status of the single removal commit. |
 | <code>removed</code> | <code>boolean</code> | Always true when returned as a successful value; the token is stale afterward. |
 
-### CcbHordeEntitySnapshot
+#### `CcbHordeEntitySnapshot` {#ccbhordeentitysnapshot}
 
 <!-- ccb-lua-class:CcbHordeEntitySnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15958</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15958)
@@ -2115,7 +2117,7 @@ Data structure for ccb horde entity snapshot.
 | <code>moves</code> | <code>integer</code> | Native movement counter. |
 | <code>last_processed</code> | [<code>TimePoint</code>](entrypoint-and-core.md#timepoint) | Native last-processed turn. |
 
-### CcbHordeLegacyGroupCreateResult
+#### `CcbHordeLegacyGroupCreateResult` {#ccbhordelegacygroupcreateresult}
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupCreateResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16054</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16054) · **Inherits:** [<code>CcbHordeLegacyGroupSnapshot</code>](#ccbhordelegacygroupsnapshot)
@@ -2128,7 +2130,7 @@ Data structure for ccb horde legacy group create result.
 | --- | --- | --- |
 | <code>status</code> | <code>&quot;committed&quot;</code> | Status of the single-group creation commit. |
 
-### CcbHordeLegacyGroupOptions
+#### `CcbHordeLegacyGroupOptions` {#ccbhordelegacygroupoptions}
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15938</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15938)
@@ -2149,7 +2151,7 @@ Data structure for ccb horde legacy group options.
 | <code>target?</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute submap target on the group's z-level. |
 | <code>nemesis_target?</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute submap nemesis target on the group's z-level. |
 
-### CcbHordeLegacyGroupPage
+#### `CcbHordeLegacyGroupPage` {#ccbhordelegacygrouppage}
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16015</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16015)
@@ -2172,7 +2174,7 @@ Data structure for ccb horde legacy group page.
 | <code>existing_overmaps</code> | <code>integer</code> | Number of existing overmaps inspected. |
 | <code>existing_only</code> | <code>boolean</code> | Always true for this bounded API. |
 
-### CcbHordeLegacyGroupRemoveResult
+#### `CcbHordeLegacyGroupRemoveResult` {#ccbhordelegacygroupremoveresult}
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupRemoveResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16066</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16066) · **Inherits:** [<code>CcbHordeLegacyGroupSnapshot</code>](#ccbhordelegacygroupsnapshot)
@@ -2186,7 +2188,7 @@ Data structure for ccb horde legacy group remove result.
 | <code>status</code> | <code>&quot;committed&quot;</code> | Status of the single removal commit. |
 | <code>removed</code> | <code>boolean</code> | Always true when returned as a successful value; the token is stale afterward. |
 
-### CcbHordeLegacyGroupSnapshot
+#### `CcbHordeLegacyGroupSnapshot` {#ccbhordelegacygroupsnapshot}
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15997</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15997)
@@ -2214,7 +2216,7 @@ Data structure for ccb horde legacy group snapshot.
 | <code>average_speed</code> | <code>number</code> | Native average speed. |
 | <code>monsters</code> | [<code>CcbHordeLegacyMonsterPage</code>](#ccbhordelegacymonsterpage) | Bounded tracked-monster page. |
 
-### CcbHordeLegacyGroupUpdateOptions
+#### `CcbHordeLegacyGroupUpdateOptions` {#ccbhordelegacygroupupdateoptions}
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupUpdateOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15949)
@@ -2233,7 +2235,7 @@ Data structure for ccb horde legacy group update options.
 | <code>target?</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute submap target on the group's z-level. |
 | <code>nemesis_target?</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute submap target on the group's z-level. |
 
-### CcbHordeLegacyGroupUpdateResult
+#### `CcbHordeLegacyGroupUpdateResult` {#ccbhordelegacygroupupdateresult}
 
 <!-- ccb-lua-class:CcbHordeLegacyGroupUpdateResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16049)
@@ -2248,7 +2250,7 @@ Data structure for ccb horde legacy group update result.
 | <code>before</code> | [<code>CcbHordeLegacyGroupSnapshot</code>](#ccbhordelegacygroupsnapshot) | Detached pre-commit snapshot. |
 | <code>after</code> | [<code>CcbHordeLegacyGroupSnapshot</code>](#ccbhordelegacygroupsnapshot) | Detached post-commit snapshot; the token remains valid. |
 
-### CcbHordeLegacyMonsterPage
+#### `CcbHordeLegacyMonsterPage` {#ccbhordelegacymonsterpage}
 
 <!-- ccb-lua-class:CcbHordeLegacyMonsterPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15990</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15990)
@@ -2265,7 +2267,7 @@ Data structure for ccb horde legacy monster page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>truncated</code> | <code>boolean</code> | True when the tracked-monster list exceeded the limit. |
 
-### CcbHordeLegacyMonsterSnapshot
+#### `CcbHordeLegacyMonsterSnapshot` {#ccbhordelegacymonstersnapshot}
 
 <!-- ccb-lua-class:CcbHordeLegacyMonsterSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15985</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15985)
@@ -2280,7 +2282,7 @@ Data structure for ccb horde legacy monster snapshot.
 | <code>name</code> | <code>string</code> | Detached monster name. |
 | <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute map-square position. |
 
-### CcbHordeLegacyQueryOptions
+#### `CcbHordeLegacyQueryOptions` {#ccbhordelegacyqueryoptions}
 
 <!-- ccb-lua-class:CcbHordeLegacyQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15933</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15933) · **Inherits:** [<code>CcbHordePageOptions</code>](#ccbhordepageoptions)
@@ -2295,7 +2297,7 @@ Data structure for ccb horde legacy query options.
 | <code>radius_z?</code> | <code>integer</code> | Absolute vertical query radius from 0 through CcbHordeLimits.maximum_radius_z. |
 | <code>horde_only?</code> | <code>boolean</code> | Restrict results to legacy groups marked as hordes. |
 
-### CcbHordeLimits
+#### `CcbHordeLimits` {#ccbhordelimits}
 
 <!-- ccb-lua-class:CcbHordeLimits -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15890</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15890)
@@ -2316,7 +2318,7 @@ Data structure for ccb horde limits.
 | <code>flavors</code> | <code>string[]</code> | Supported horde flavors. |
 | <code>existing_only</code> | <code>boolean</code> | Whether live horde entities/groups are restricted to existing overmaps. |
 
-### CcbHordeMonsterPage
+#### `CcbHordeMonsterPage` {#ccbhordemonsterpage}
 
 <!-- ccb-lua-class:CcbHordeMonsterPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16124</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16124)
@@ -2336,7 +2338,7 @@ Data structure for ccb horde monster page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>has_more</code> | <code>boolean</code> | Boolean flag for has more. |
 
-### CcbHordeMonsterQuery
+#### `CcbHordeMonsterQuery` {#ccbhordemonsterquery}
 
 <!-- ccb-lua-class:CcbHordeMonsterQuery -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16149</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16149) · **Inherits:** [<code>CcbHordePageOptions</code>](#ccbhordepageoptions)
@@ -2349,7 +2351,7 @@ Data structure for ccb horde monster query.
 | --- | --- | --- |
 | <code>order?</code> | <code>&quot;id&quot;&#124;&quot;native&quot;</code> | Default id sorts and deduplicates; native retains original order and duplicate occurrences. |
 
-### CcbHordePageOptions
+#### `CcbHordePageOptions` {#ccbhordepageoptions}
 
 <!-- ccb-lua-class:CcbHordePageOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15923</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15923)
@@ -2363,7 +2365,7 @@ Data structure for ccb horde page options.
 | <code>offset?</code> | <code>integer</code> | Non-negative bounded page offset. |
 | <code>limit?</code> | <code>integer</code> | Page size, capped by CcbHordeLimits.maximum_limit. |
 
-### CcbHordeSignalResult
+#### `CcbHordeSignalResult` {#ccbhordesignalresult}
 
 <!-- ccb-lua-class:CcbHordeSignalResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16061</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16061)
@@ -2378,7 +2380,7 @@ Data structure for ccb horde signal result.
 | <code>center</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute map-square origin after native submap normalization. |
 | <code>signal_power</code> | <code>integer</code> | Broadcast signal power. |
 
-### CcbHordeStringPage
+#### `CcbHordeStringPage` {#ccbhordestringpage}
 
 <!-- ccb-lua-class:CcbHordeStringPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16077</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16077)
@@ -2395,7 +2397,7 @@ Data structure for ccb horde string page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>truncated</code> | <code>boolean</code> | Boolean flag for truncated. |
 
-### CcbHordeSummary
+#### `CcbHordeSummary` {#ccbhordesummary}
 
 <!-- ccb-lua-class:CcbHordeSummary -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16028</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16028)
@@ -2418,7 +2420,7 @@ Data structure for ccb horde summary.
 | <code>has_horde</code> | <code>boolean</code> | Whether any matching horde exists. |
 | <code>existing_only</code> | <code>boolean</code> | Always true for this bounded API. |
 
-### CcbMartialArtQueryOptions
+#### `CcbMartialArtQueryOptions` {#ccbmartialartqueryoptions}
 
 <!-- ccb-lua-class:CcbMartialArtQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19963</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19963)
@@ -2433,7 +2435,7 @@ Data structure for ccb martial art query options.
 | <code>limit?</code> | <code>integer</code> | Bounded page limit. |
 | <code>query?</code> | <code>string</code> | Optional substring filter. |
 
-### CcbMartialArtStateQueryOptions
+#### `CcbMartialArtStateQueryOptions` {#ccbmartialartstatequeryoptions}
 
 <!-- ccb-lua-class:CcbMartialArtStateQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19968</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19968)
@@ -2448,7 +2450,7 @@ Data structure for ccb martial art state query options.
 | <code>limit?</code> | <code>integer</code> | Bounded page limit. |
 | <code>teachable_only?</code> | <code>boolean</code> | Restrict to teachable styles. |
 
-### CcbMonsterDeathOptions
+#### `CcbMonsterDeathOptions` {#ccbmonsterdeathoptions}
 
 <!-- ccb-lua-class:CcbMonsterDeathOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21040</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21040)
@@ -2462,7 +2464,7 @@ Data structure for ccb monster death options.
 | <code>remove_corpse?</code> | <code>boolean</code> | Native death_drops policy; true disables native death drops. Omission preserves the Monster's existing policy. |
 | <code>suppress_message?</code> | <code>boolean</code> | Native quiet_death policy. Omission preserves the existing policy. |
 
-### CcbMonsterDispositionOptions
+#### `CcbMonsterDispositionOptions` {#ccbmonsterdispositionoptions}
 
 <!-- ccb-lua-class:CcbMonsterDispositionOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21061</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21061)
@@ -2477,7 +2479,7 @@ Data structure for ccb monster disposition options.
 | <code>morale?</code> | <code>integer</code> | Native morale value. |
 | <code>friendly?</code> | <code>integer</code> | Native friendliness counter; zero is unfriendly, negative is permanent. |
 
-### CcbMonsterPopulationOptions
+#### `CcbMonsterPopulationOptions` {#ccbmonsterpopulationoptions}
 
 <!-- ccb-lua-class:CcbMonsterPopulationOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20951</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20951)
@@ -2499,7 +2501,7 @@ Data structure for ccb monster population options.
 | <code>temporary_drop_items?</code> | <code>boolean</code> | Allow temporary real monsters to leave native items/corpses; defaults to false. |
 | <code>lifespan?</code> | <code>TimeDuration&#124;{minimum:TimeDuration,maximum:TimeDuration}</code> | A constant or inclusive native integer range within 0 turns..10000 days. A range draws after each accepted placement, before hallucination creation or after real-monster creation; equal endpoints still draw. Zero uses the native non-temporary/default-hallucination policy. Positive real-monster lifetimes set native summon time and drop policy. |
 
-### CcbMonsterSpawnOptions
+#### `CcbMonsterSpawnOptions` {#ccbmonsterspawnoptions}
 
 <!-- ccb-lua-class:CcbMonsterSpawnOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20889</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20889)
@@ -2525,7 +2527,7 @@ Data structure for ccb monster spawn options.
 | <code>summoner?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Optional summoner Creature handle. |
 | <code>lifespan?</code> | <code>TimeDuration&#124;{minimum:TimeDuration,maximum:TimeDuration}</code> | Optional summon/hallucination lifespan. |
 
-### CcbNearbyMonsterCountOptions
+#### `CcbNearbyMonsterCountOptions` {#ccbnearbymonstercountoptions}
 
 <!-- ccb-lua-class:CcbNearbyMonsterCountOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21029</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21029)
@@ -2539,7 +2541,7 @@ Data structure for ccb nearby monster count options.
 | <code>radius?</code> | <code>integer</code> | Native game distance in 0..1000; defaults to 1000. |
 | <code>attitude?</code> | <code>&#x27;hostile&#x27;&#124;&#x27;friendly&#x27;&#124;&#x27;both&#x27;</code> | Native monster attitude relative to the active player; defaults to hostile. |
 
-### CcbNearbyMonstersResult
+#### `CcbNearbyMonstersResult` {#ccbnearbymonstersresult}
 
 <!-- ccb-lua-class:CcbNearbyMonstersResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21000) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -2552,7 +2554,7 @@ Data structure for ccb nearby monsters result.
 | --- | --- | --- |
 | <code>value?</code> | <code>GameHandle[]</code> | Array list for value. |
 
-### CcbSpellCastingAdjustmentOptions
+#### `CcbSpellCastingAdjustmentOptions` {#ccbspellcastingadjustmentoptions}
 
 <!-- ccb-lua-class:CcbSpellCastingAdjustmentOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21119</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21119)
@@ -2569,7 +2571,7 @@ Data structure for ccb spell casting adjustment options.
 | <code>flag_whitelist?</code> | <code>string</code> | Restrict matches to spells with this flag. |
 | <code>flag_blacklist?</code> | <code>string</code> | Exclude matches with this flag. |
 
-### CcbSpellLearnOptions
+#### `CcbSpellLearnOptions` {#ccbspelllearnoptions}
 
 <!-- ccb-lua-class:CcbSpellLearnOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15132</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15132)
@@ -2584,7 +2586,7 @@ Data structure for ccb spell learn options.
 | <code>level?</code> | <code>integer</code> | Initial spell level. |
 | <code>experience?</code> | <code>integer</code> | Initial spell experience. |
 
-### CcbSpellQueryOptions
+#### `CcbSpellQueryOptions` {#ccbspellqueryoptions}
 
 <!-- ccb-lua-class:CcbSpellQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15127)
@@ -2599,7 +2601,7 @@ Data structure for ccb spell query options.
 | <code>limit?</code> | <code>integer</code> | Bounded page limit. |
 | <code>query?</code> | <code>string</code> | Optional substring filter. |
 
-### CcbTechniqueChoice
+#### `CcbTechniqueChoice` {#ccbtechniquechoice}
 
 <!-- ccb-lua-class:CcbTechniqueChoice -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14590</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14590)
@@ -2618,7 +2620,7 @@ Data structure for ccb technique choice.
 | <code>attacker</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact selecting Character. |
 | <code>target</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact target Creature. |
 
-### CcbTechniqueChoiceOptions
+#### `CcbTechniqueChoiceOptions` {#ccbtechniquechoiceoptions}
 
 <!-- ccb-lua-class:CcbTechniqueChoiceOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14584</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14584)
@@ -2634,7 +2636,7 @@ Data structure for ccb technique choice options.
 | <code>block_counter?</code> | <code>boolean</code> | Defaults to false. |
 | <code>blacklist?</code> | <code>(string&#124;GameId)[]</code> | Raw technique IDs, including empty, unknown, NUL-containing and long text; typed entries use martial_art_technique kind. Order and duplicates are preserved. |
 
-### CcbTechniqueChoiceResult
+#### `CcbTechniqueChoiceResult` {#ccbtechniquechoiceresult}
 
 <!-- ccb-lua-class:CcbTechniqueChoiceResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14599</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14599) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -2647,7 +2649,7 @@ Data structure for ccb technique choice result.
 | --- | --- | --- |
 | <code>value</code> | <code>CcbTechniqueChoice&#124;nil</code> | Present on success. |
 
-### CcbTechniqueDefinitionSnapshot
+#### `CcbTechniqueDefinitionSnapshot` {#ccbtechniquedefinitionsnapshot}
 
 <!-- ccb-lua-class:CcbTechniqueDefinitionSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19909</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19909)
@@ -2704,7 +2706,7 @@ Data structure for ccb technique definition snapshot.
 | <code>grapple_cooldown_turns</code> | <code>integer</code> | Shared action cooldown in game turns. |
 | <code>scripted_grapple</code> | <code>boolean</code> | Whether a Lua grapple plan is attached. |
 
-### CcbTechniqueFlagPage
+#### `CcbTechniqueFlagPage` {#ccbtechniqueflagpage}
 
 <!-- ccb-lua-class:CcbTechniqueFlagPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19903</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19903)
@@ -2720,7 +2722,7 @@ Data structure for ccb technique flag page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>truncated</code> | <code>boolean</code> | Boolean flag for truncated. |
 
-### CcbTechniqueIdPage
+#### `CcbTechniqueIdPage` {#ccbtechniqueidpage}
 
 <!-- ccb-lua-class:CcbTechniqueIdPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19897</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19897)
@@ -2736,7 +2738,7 @@ Data structure for ccb technique id page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>truncated</code> | <code>boolean</code> | Boolean flag for truncated. |
 
-### CcbTechniqueState
+#### `CcbTechniqueState` {#ccbtechniquestate}
 
 <!-- ccb-lua-class:CcbTechniqueState -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20025</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20025)
@@ -2753,7 +2755,7 @@ Data structure for ccb technique state.
 | <code>base_cooldown_seconds</code> | <code>number</code> | Numeric value for base cooldown seconds. |
 | <code>remaining_seconds</code> | <code>number</code> | Read-only remaining cooldown, derived from native calendar time. |
 
-### CcbVisibleMonsterSummary
+#### `CcbVisibleMonsterSummary` {#ccbvisiblemonstersummary}
 
 <!-- ccb-lua-class:CcbVisibleMonsterSummary -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20611</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20611)
@@ -2770,7 +2772,7 @@ Data structure for ccb visible monster summary.
 | <code>present</code> | <code>boolean</code> | Whether at least one visible monster type exists in the direction. |
 | <code>dangerous</code> | <code>boolean</code> | Native safe-mode danger state in the direction. |
 
-### HordeEntityToken
+#### `HordeEntityToken` {#hordeentitytoken}
 
 <!-- ccb-lua-class:HordeEntityToken -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15901)
@@ -2792,7 +2794,7 @@ Data structure for horde entity token.
 
 **Operators:** <code>eq(HordeEntityToken): boolean Equality compares position, monster, runtime, world, and native identity.</code>
 
-### LegacyHordeToken
+#### `LegacyHordeToken` {#legacyhordetoken}
 
 <!-- ccb-lua-class:LegacyHordeToken -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15912</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15912)

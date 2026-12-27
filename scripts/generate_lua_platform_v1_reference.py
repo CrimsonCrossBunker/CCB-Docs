@@ -1161,7 +1161,8 @@ TEXT = {
         "core_aliases_title": "常用类型别名",
         "core_classes_title": "核心类型说明",
         "services_directory_title": "按功能查找子模块",
-        "classes_section_title": "类型与函数详情",
+        "classes_section_title": "模块与函数详解",
+        "helper_structs_title": "参数与返回值结构表",
         "aliases_title": "类型别名",
         "volume_summary_title": "各分卷收录一览",
         "class_index_title": "全部类型（按 A–Z 排序）",
@@ -1295,7 +1296,8 @@ TEXT = {
         "core_aliases_title": "Common Type Aliases",
         "core_classes_title": "Core Types",
         "services_directory_title": "Browse Sub-modules by Topic",
-        "classes_section_title": "Types & Functions",
+        "classes_section_title": "Modules & Functions",
+        "helper_structs_title": "Option & Snapshot Tables",
         "aliases_title": "Type Aliases",
         "volume_summary_title": "What is in each volume",
         "class_index_title": "All Types (A–Z)",
@@ -3738,6 +3740,68 @@ def render_content_group_table(
     return lines
 
 
+FRIENDLY_CLASS_LABELS_ZH: dict[str, str] = {
+    "CcbPlatformV1": "平台根对象 · `ccb`",
+    "ModDefinition": "Mod 元数据 · `ModDefinition`",
+    "ModDefinitionOptions": "Mod 配置项 · `ModDefinitionOptions`",
+    "CcbResult": "统一返回结果 · `CcbResult`",
+    "CcbPlatformResultError": "错误详情 · `CcbPlatformResultError`",
+    "GameHandle": "对象临时句柄 · `GameHandle`",
+    "GameId": "类型化 ID · `GameId`",
+    "GameEnum": "枚举对象 · `GameEnum`",
+    "PointCoord": "二维坐标 · `PointCoord`",
+    "TripointCoord": "三维坐标 · `TripointCoord`",
+    "TimeDuration": "时间段 · `TimeDuration`",
+    "TimePoint": "游戏时刻 · `TimePoint`",
+    "UnitValue": "带单位数值 · `UnitValue`",
+    "LocalizedText": "多语言文本 · `LocalizedText`",
+    "NullValue": "空值占位符 · `NullValue`",
+    "CcbPlatformContent": "内容构建总入口 · `ccb.content`",
+    "CcbPlatformRuntime": "事件与回调入口 · `ccb.runtime`",
+    "CcbPlatformServices": "快捷操作入口 · `ccb.services`",
+    "CcbPlatformDialogueApi": "动态对话入口 · `ccb.dialogue`",
+    "PlatformDialogueContext": "对话回调上下文 · `PlatformDialogueContext`",
+    "StaticDialogueActions": "静态对话内置动作 · `dialogue_actions`",
+    "StaticDialoguePredicates": "静态对话内置条件 · `dialogue_predicates`",
+    "CcbPlatformState": "存档存储入口 · `ccb.state`",
+    "CcbPlatformStateScope": "存档读写方法 · `ccb.state.world / character`",
+    "CcbPlatformTasks": "持久定时任务 · `ccb.tasks`",
+    "CcbPlatformPresentation": "非阻塞弹窗与画布 · `ccb.presentation`",
+    "PlatformCanvasContext": "画布绘制接口 · `PlatformCanvasContext`",
+    "ScriptMapgenContext": "脚本化地图上下文 · `ScriptMapgenContext`",
+    "MapgenPatch": "地图增量补丁 · `MapgenPatch`",
+}
+
+
+def format_class_heading(
+    decl: ClassDecl,
+    language: str,
+    current_slug: str,
+    service_prefixes: dict[str, str] | None,
+    *,
+    as_helper_h4: bool = False,
+) -> str:
+    """Render a clean right-TOC-friendly heading while preserving exact HTML anchor ID."""
+    if current_slug == "class-index":
+        return f"### {decl.name}"
+    anchor = decl.name.lower()
+    level = "####" if as_helper_h4 else "###"
+    if as_helper_h4:
+        return f"{level} `{decl.name}` {{#{anchor}}}"
+    svc_prefix = (service_prefixes or {}).get(decl.name)
+    if svc_prefix:
+        return f"{level} `{svc_prefix}` {{#{anchor}}}"
+    if language == "zh_CN":
+        if decl.name in FRIENDLY_CLASS_LABELS_ZH:
+            return f"{level} {FRIENDLY_CLASS_LABELS_ZH[decl.name]} {{#{anchor}}}"
+        if decl.name.endswith("Definition") and not decl.name.startswith("Ccb"):
+            subj = _phrase_zh(decl.name[:-10])
+            return f"{level} {subj}构建器 · `{decl.name}` {{#{anchor}}}"
+    elif decl.name in SINGLETON_DISPLAY_PREFIX:
+        return f"{level} `{SINGLETON_DISPLAY_PREFIX[decl.name]}` {{#{anchor}}}"
+    return f"{level} `{decl.name}` {{#{anchor}}}"
+
+
 def render_class_section(
     decl: ClassDecl,
     funcs: list[FunctionDecl],
@@ -3750,11 +3814,16 @@ def render_class_section(
     snippets: dict[str, dict[str, Any]],
     used_anchors: set[str],
     service_prefixes: dict[str, str] | None = None,
+    *,
+    as_helper_h4: bool = False,
 ) -> list[str]:
     """Render a class section with heading, summary, fields, operators, and function cards."""
     strings = TEXT[language]
+    heading = format_class_heading(
+        decl, language, current_slug, service_prefixes, as_helper_h4=as_helper_h4
+    )
     lines = [
-        f"### {decl.name}",
+        heading,
         "",
         f"<!-- ccb-lua-class:{decl.name} -->",
     ]
@@ -4835,7 +4904,21 @@ def render_volume(
         else {}
     )
     decl_path = config["declarations_path"]
-    for cname in cnames:
+    split_helpers = slug not in {"entrypoint-and-core", "services", "class-index"}
+    if split_helpers:
+        primary_cnames = [
+            c
+            for c in cnames
+            if funcs_by_owner.get(c)
+            or c in service_prefixes
+            or c in SINGLETON_DISPLAY_PREFIX
+        ]
+        helper_cnames = [c for c in cnames if c not in set(primary_cnames)]
+    else:
+        primary_cnames = list(cnames)
+        helper_cnames = []
+
+    for cname in primary_cnames:
         decl = parsed.classes[cname]
         funcs = funcs_by_owner.get(cname, [])
         lines.extend(
@@ -4851,8 +4934,30 @@ def render_volume(
                 snippets,
                 used_anchors,
                 service_prefixes=service_prefixes,
+                as_helper_h4=False,
             )
         )
+
+    if helper_cnames:
+        lines.extend([f"## {strings['helper_structs_title']} ({len(helper_cnames)})", ""])
+        for cname in helper_cnames:
+            decl = parsed.classes[cname]
+            lines.extend(
+                render_class_section(
+                    decl,
+                    [],
+                    class_volume,
+                    slug,
+                    language,
+                    commit,
+                    decl_path,
+                    glossary,
+                    snippets,
+                    used_anchors,
+                    service_prefixes=service_prefixes,
+                    as_helper_h4=True,
+                )
+            )
 
     return "\n".join(lines).rstrip() + "\n"
 

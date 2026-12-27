@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c78ff3f4d7e1c26dcf5c446beb04cacc2815f796163601a06791607e1f4d6313
+translation_source_fingerprint: c08621ce66360c3da2475a7774e8c680ac52d248b0e92df4f3e063e06419fa95
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -288,7 +288,7 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 
 ## Core Types
 
-### CcbPlatformV1
+### `CcbPlatformV1` {#ccbplatformv1}
 
 <!-- ccb-lua-class:CcbPlatformV1 -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22373)
@@ -310,7 +310,7 @@ Data structure for ccb platform v1.
 | <code>presentation</code> | [<code>CcbPlatformPresentation</code>](state-tasks-presentation.md#ccbplatformpresentation) | Configuration field for presentation. |
 | <code>services</code> | [<code>CcbPlatformServices</code>](services.md#ccbplatformservices) | Configuration field for services. |
 
-### ModDefinition
+### `ModDefinition` {#moddefinition}
 
 <!-- ccb-lua-class:ModDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1076</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1076)
@@ -341,7 +341,7 @@ Data structure for mod definition.
 | <code>world_options</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | Mapping table for world options. |
 | <code>interaction_world_options</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | Mapping table for interaction world options. |
 
-### ModDefinitionOptions
+### `ModDefinitionOptions` {#moddefinitionoptions}
 
 <!-- ccb-lua-class:ModDefinitionOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1055</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1055)
@@ -372,7 +372,7 @@ Data structure for mod definition options.
 | <code>world_options?</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | World or external options applied after this Mod's JSON and before the next Mod. Later Mod and interaction overrides retain priority. |
 | <code>interaction_world_options?</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | Options keyed by active companion Mod id; applied after the JSON for that companion in native interaction order. |
 
-### CcbResult
+### `CcbResult` {#ccbresult}
 
 <!-- ccb-lua-class:CcbResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10)
@@ -387,7 +387,7 @@ Data structure for ccb result.
 | <code>value?</code> | <code>any</code> | Detached value returned by the Platform operation. |
 | <code>error?</code> | [<code>CcbPlatformResultError</code>](#ccbplatformresulterror) | Present when the exact handle or value was rejected. |
 
-### CcbPlatformResultError
+### `CcbPlatformResultError` {#ccbplatformresulterror}
 
 <!-- ccb-lua-class:CcbPlatformResultError -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6)
@@ -401,7 +401,7 @@ Data structure for ccb platform result error.
 | <code>code</code> | <code>string</code> | Stable fail-closed error code. |
 | <code>message</code> | <code>string</code> | Human-readable diagnostic. |
 
-### GameHandle
+### `GameHandle` {#gamehandle}
 
 <!-- ccb-lua-class:GameHandle -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L500)
@@ -419,7 +419,7 @@ Data structure for game handle.
 | <code>is_valid</code> | <code>fun(self: GameHandle): boolean</code> | False after owner/runtime/world/entity invalidation. |
 | <code>status</code> | <code>fun(self: GameHandle): CcbResult</code> | Typed status with a fail-closed error when stale, dead, or destroyed. |
 
-### CcbHandlesApi
+### `ccb.services.handles` {#ccbhandlesapi}
 
 <!-- ccb-lua-class:CcbHandlesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1049)
@@ -447,7 +447,7 @@ Perform the avatar operation on `CcbHandlesApi`.
   end
   ```
 
-### GameId
+### `GameId` {#gameid}
 
 <!-- ccb-lua-class:GameId -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17)
@@ -465,7 +465,7 @@ Data structure for game id.
 
 **Operators:** <code>eq(GameId): boolean</code>
 
-### GameEnum
+### `GameEnum` {#gameenum}
 
 <!-- ccb-lua-class:GameEnum -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:24</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L24)
@@ -482,7 +482,7 @@ Data structure for game enum.
 
 **Operators:** <code>eq(GameEnum): boolean</code>
 
-### PointCoord
+### `PointCoord` {#pointcoord}
 
 <!-- ccb-lua-class:PointCoord -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:30</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L30)
@@ -513,7 +513,7 @@ Data structure for point coord.
 
 **Operators:** <code>add(PointCoord): PointCoord</code>, <code>sub(PointCoord): PointCoord</code>, <code>mul(integer): PointCoord</code>, <code>unm: PointCoord</code>, <code>eq(PointCoord): boolean</code>
 
-### TripointCoord
+### `TripointCoord` {#tripointcoord}
 
 <!-- ccb-lua-class:TripointCoord -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:55</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L55) · **Inherits:** [<code>PointCoord</code>](#pointcoord)
@@ -536,7 +536,7 @@ Data structure for tripoint coord.
 | <code>project_combine</code> | <code>fun(self: TripointCoord, remainder: TripointCoord): TripointCoord</code> | Callback function for project combine. |
 | <code>to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | Callback function for to. |
 
-### TimeDuration
+### `TimeDuration` {#timeduration}
 
 <!-- ccb-lua-class:TimeDuration -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L324)
@@ -556,7 +556,7 @@ Data structure for time duration.
 
 **Operators:** <code>add(TimeDuration): TimeDuration</code>, <code>sub(TimeDuration): TimeDuration</code>, <code>mul(number): TimeDuration</code>, <code>div(number): TimeDuration</code>, <code>unm: TimeDuration</code>, <code>eq(TimeDuration): boolean</code>
 
-### TimePoint
+### `TimePoint` {#timepoint}
 
 <!-- ccb-lua-class:TimePoint -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L338)
@@ -584,7 +584,7 @@ Data structure for time point.
 
 **Operators:** <code>add(TimeDuration): TimePoint</code>, <code>sub(TimePoint|TimeDuration): TimeDuration|TimePoint</code>, <code>eq(TimePoint): boolean</code>
 
-### UnitValue
+### `UnitValue` {#unitvalue}
 
 <!-- ccb-lua-class:UnitValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L412)
@@ -606,21 +606,21 @@ Data structure for unit value.
 
 **Operators:** <code>add(UnitValue): UnitValue</code>, <code>sub(UnitValue): UnitValue</code>, <code>eq(UnitValue): boolean</code>
 
-### LocalizedText
+### `LocalizedText` {#localizedtext}
 
 <!-- ccb-lua-class:LocalizedText -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1112)
 
 Immutable deferred translation value for native text fields declared to accept it. Each field declaration determines whether plural text is accepted. Plain strings retain that field's existing behavior.
 
-### NullValue
+### `NullValue` {#nullvalue}
 
 <!-- ccb-lua-class:NullValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19083)
 
 Explicit present empty value. Unlike nil it occupies a table/state key. Compare with services.types.null; tostring yields the empty string.
 
-### CcbPlatformAbsoluteMapSquarePayload
+### `CcbPlatformAbsoluteMapSquarePayload` {#ccbplatformabsolutemapsquarepayload}
 
 <!-- ccb-lua-class:CcbPlatformAbsoluteMapSquarePayload -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1104</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1104)
@@ -636,7 +636,7 @@ Data structure for ccb platform absolute map square payload.
 | <code>y</code> | <code>integer</code> | Absolute map-square y coordinate. |
 | <code>z</code> | <code>integer</code> | Absolute map-square z coordinate. |
 
-### CcbPlatformBubbleMapSquarePayload
+### `CcbPlatformBubbleMapSquarePayload` {#ccbplatformbubblemapsquarepayload}
 
 <!-- ccb-lua-class:CcbPlatformBubbleMapSquarePayload -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1098)

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8917568375b248c1eeb17dee8007d5919cd44197ab470ffe828fc9b17446d80b
+translation_source_fingerprint: 1606cf5d76862098fca3f6ba8c826a352bbff8e5c2c2b712d93ba4db8b7d75e1
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -81,23 +81,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>ccb.presentation</code> | [<code>CcbPlatformPresentation</code>](#ccbplatformpresentation) | 9 |
 | <code>PlatformCanvasContext</code> | [<code>PlatformCanvasContext</code>](#platformcanvascontext) | 9 |
 
-## 类型与函数详情
+## 模块与函数详解
 
-### CcbPlatformState
-
-<!-- ccb-lua-class:CcbPlatformState -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13150)
-
-跨存档数据存储入口，分 `world`（整个存档共享）和 `character`（每个角色独立）两个作用域。
-
-**字段 (2):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>character</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | 当前角色独立的持久存储作用域。 |
-| <code>world</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | 整个存档共享的世界持久存储作用域。 |
-
-### CcbPlatformStateScope
+### 存档读写方法 · `ccb.state.world / character` {#ccbplatformstatescope}
 
 <!-- ccb-lua-class:CcbPlatformStateScope -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13131</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13131)
@@ -161,26 +147,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
   ccb.state.world.set("my_mod.obsolete", nil) -- 传 nil 会删除该键
   ```
 
-### CcbPlatformStateKeyPage
-
-<!-- ccb-lua-class:CcbPlatformStateKeyPage -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13122</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13122)
-
-`ccb.state.*.keys(...)` 返回的分页结果，包含当前页键名列表和下一页游标 `next_after`。
-
-**字段 (7):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>items</code> | <code>string[]</code> | 当前页返回的结果数组。 |
-| <code>total</code> | <code>integer</code> | 匹配条件的总条目数。 |
-| <code>matched</code> | <code>integer</code> | 匹配的数值。 |
-| <code>returned</code> | <code>integer</code> | 当前这一页实际返回的条目数。 |
-| <code>limit</code> | <code>integer</code> | 本次查询允许返回的最大条数。 |
-| <code>truncated</code> | <code>boolean</code> | 结果是否因超过上限而被截断。 |
-| <code>next_after?</code> | <code>string</code> | 下一页起始游标（传回 `after_key` 继续翻页）。 |
-
-### CcbPlatformTasks
+### 持久定时任务 · `ccb.tasks` {#ccbplatformtasks}
 
 <!-- ccb-lua-class:CcbPlatformTasks -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13215)
@@ -341,122 +308,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 - **返回值**
     - 存在时返回 `CcbPlatformTaskSnapshot`，否则返回 `nil`。
 
-### PlatformTaskPayload
-
-<!-- ccb-lua-class:PlatformTaskPayload -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13154)
-
-定时任务回调触发时收到的数据对象，包含任务 ID、到期回合、参与者句柄和自定义参数 `payload`。
-
-**字段 (17):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>id</code> | <code>integer</code> | 唯一标识 ID。 |
-| <code>due_turn</code> | <code>integer</code> | 到期回合的数值。 |
-| <code>overdue_turns</code> | <code>integer</code> | 逾期回合数（数值）。 |
-| <code>recurring</code> | <code>boolean</code> | 是否开启周期性。 |
-| <code>interval_turns</code> | <code>integer</code> | 间隔回合数（数值）。 |
-| <code>next_due_turn?</code> | <code>integer</code> | 下一个到期回合的数值。 |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 对应所属方的配置项。 |
-| <code>owner_mod_id</code> | <code>string</code> | 所属方 Mod ID。 |
-| <code>actor?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
-| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 对应角色类型的配置项。 |
-| <code>actor_character_id?</code> | <code>integer</code> | 角色 ID的数值。 |
-| <code>actor_item_uid?</code> | <code>integer</code> | 角色物品唯一编号的数值。 |
-| <code>actor_monster_uid?</code> | <code>integer</code> | 角色怪物唯一编号的数值。 |
-| <code>actor_vehicle_uid?</code> | <code>integer</code> | 角色载具唯一编号的数值。 |
-| <code>participants</code> | <code>table&lt;string, GameHandle&gt;</code> | 参与者键值表。 |
-| <code>payload_version</code> | <code>integer</code> | 附加数据版本的数值。 |
-| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 附加数据键值表。 |
-
-### PlatformTaskMigration
-
-<!-- ccb-lua-class:PlatformTaskMigration -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13105)
-
-任务数据升级回调收到的版本迁移信息（原版本、目标版本和任务编号）。
-
-**字段 (5):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>task_id</code> | <code>integer</code> | 任务 ID的数值。 |
-| <code>handler_id</code> | <code>string</code> | 回调 ID。 |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 对应所属方的配置项。 |
-| <code>from_version</code> | <code>integer</code> | 起始版本的数值。 |
-| <code>to_version</code> | <code>integer</code> | 到版本的数值。 |
-
-### CcbPlatformTaskSnapshot
-
-<!-- ccb-lua-class:CcbPlatformTaskSnapshot -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13182)
-
-查询单个定时任务时返回的详细快照（包含剩余回合、执行状态、目标对象和自定义数据）。
-
-**字段 (22):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>id</code> | <code>integer</code> | 唯一标识 ID。 |
-| <code>handler</code> | <code>string</code> | 回调的名称或 ID。 |
-| <code>due_turn</code> | <code>integer</code> | 到期回合的数值。 |
-| <code>remaining_turns</code> | <code>integer</code> | 剩余回合数（数值）。 |
-| <code>overdue_turns</code> | <code>integer</code> | 逾期回合数（数值）。 |
-| <code>recurring</code> | <code>boolean</code> | 是否开启周期性。 |
-| <code>interval_turns</code> | <code>integer</code> | 间隔回合数（数值）。 |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 对应所属方的配置项。 |
-| <code>owner_mod_id</code> | <code>string</code> | 所属方 Mod ID。 |
-| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 对应角色类型的配置项。 |
-| <code>actor_character_id?</code> | <code>integer</code> | 角色 ID的数值。 |
-| <code>actor_item_uid?</code> | <code>integer</code> | 角色物品唯一编号的数值。 |
-| <code>actor_item_pending</code> | <code>boolean</code> | 是否开启角色物品待定。 |
-| <code>actor_monster_uid?</code> | <code>integer</code> | 角色怪物唯一编号的数值。 |
-| <code>actor_monster_pending</code> | <code>boolean</code> | 是否开启角色怪物待定。 |
-| <code>actor_vehicle_uid?</code> | <code>integer</code> | 角色载具唯一编号的数值。 |
-| <code>actor_vehicle_pending</code> | <code>boolean</code> | 是否开启角色载具待定。 |
-| <code>participants</code> | <code>table&lt;string, CcbPlatformTaskParticipantDescriptor&gt;</code> | 参与者键值表。 |
-| <code>payload_version</code> | <code>integer</code> | 附加数据版本的数值。 |
-| <code>handler_available</code> | <code>boolean</code> | 是否开启回调可用。 |
-| <code>payload_current</code> | <code>boolean</code> | 是否开启附加数据当前。 |
-| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 附加数据键值表。 |
-
-### CcbPlatformTaskPage
-
-<!-- ccb-lua-class:CcbPlatformTaskPage -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13206)
-
-查询定时任务列表时返回的分页结果，包含任务数组 `items` 和是否被截断的标志 `truncated`。
-
-**字段 (5):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>items</code> | <code>CcbPlatformTaskSnapshot[]</code> | 当前页返回的结果数组。 |
-| <code>total</code> | <code>integer</code> | 匹配条件的总条目数。 |
-| <code>returned</code> | <code>integer</code> | 当前这一页实际返回的条目数。 |
-| <code>limit</code> | <code>integer</code> | 本次查询允许返回的最大条数。 |
-| <code>truncated</code> | <code>boolean</code> | 结果是否因超过上限而被截断。 |
-
-### CcbPlatformTaskParticipantDescriptor
-
-<!-- ccb-lua-class:CcbPlatformTaskParticipantDescriptor -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13173</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13173)
-
-定时任务中某个参与实体的持久身份描述（角色 ID、物品/怪物/载具编号及是否待重连）。
-
-**字段 (6):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>kind</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 对应类型的配置项。 |
-| <code>character_id?</code> | <code>integer</code> | 角色 ID的数值。 |
-| <code>item_uid?</code> | <code>integer</code> | 物品唯一编号的数值。 |
-| <code>monster_uid?</code> | <code>integer</code> | 怪物唯一编号的数值。 |
-| <code>vehicle_uid?</code> | <code>integer</code> | 载具唯一编号的数值。 |
-| <code>pending</code> | <code>boolean</code> | 是否开启待定。 |
-
-### CcbPlatformPresentation
+### 非阻塞弹窗与画布 · `ccb.presentation` {#ccbplatformpresentation}
 
 <!-- ccb-lua-class:CcbPlatformPresentation -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13368</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13368)
@@ -595,25 +447,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 - **返回值**
     - 无返回值。
 
-### PlatformCanvasOptions
-
-<!-- ccb-lua-class:PlatformCanvasOptions -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13281)
-
-创建自定义画布窗口（`ccb.presentation.canvas`）时的标题、宽高、帧率与退出开关配置。
-
-**字段 (6):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>title?</code> | <code>string</code> | 窗口标题。 |
-| <code>width?</code> | <code>integer</code> | 窗口逻辑宽度（像素）。 |
-| <code>height?</code> | <code>integer</code> | 窗口逻辑高度（像素）。 |
-| <code>fps?</code> | <code>integer</code> | 目标刷新帧率。 |
-| <code>allow_quit?</code> | <code>boolean</code> | 是否允许玩家直接关闭窗口退出。 |
-| <code>music?</code> | <code>string</code> | 打开窗口时可选播放的背景音乐。 |
-
-### PlatformCanvasContext
+### 画布绘制接口 · `PlatformCanvasContext` {#platformcanvascontext}
 
 <!-- ccb-lua-class:PlatformCanvasContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13299</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13299)
@@ -744,7 +578,175 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 - **返回值**
     - 无返回值。
 
-### PlatformChoice
+## 参数与返回值结构表 (13)
+
+#### `CcbPlatformState` {#ccbplatformstate}
+
+<!-- ccb-lua-class:CcbPlatformState -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13150)
+
+跨存档数据存储入口，分 `world`（整个存档共享）和 `character`（每个角色独立）两个作用域。
+
+**字段 (2):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>character</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | 当前角色独立的持久存储作用域。 |
+| <code>world</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | 整个存档共享的世界持久存储作用域。 |
+
+#### `CcbPlatformStateKeyPage` {#ccbplatformstatekeypage}
+
+<!-- ccb-lua-class:CcbPlatformStateKeyPage -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13122</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13122)
+
+`ccb.state.*.keys(...)` 返回的分页结果，包含当前页键名列表和下一页游标 `next_after`。
+
+**字段 (7):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>items</code> | <code>string[]</code> | 当前页返回的结果数组。 |
+| <code>total</code> | <code>integer</code> | 匹配条件的总条目数。 |
+| <code>matched</code> | <code>integer</code> | 匹配的数值。 |
+| <code>returned</code> | <code>integer</code> | 当前这一页实际返回的条目数。 |
+| <code>limit</code> | <code>integer</code> | 本次查询允许返回的最大条数。 |
+| <code>truncated</code> | <code>boolean</code> | 结果是否因超过上限而被截断。 |
+| <code>next_after?</code> | <code>string</code> | 下一页起始游标（传回 `after_key` 继续翻页）。 |
+
+#### `PlatformTaskPayload` {#platformtaskpayload}
+
+<!-- ccb-lua-class:PlatformTaskPayload -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13154)
+
+定时任务回调触发时收到的数据对象，包含任务 ID、到期回合、参与者句柄和自定义参数 `payload`。
+
+**字段 (17):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>id</code> | <code>integer</code> | 唯一标识 ID。 |
+| <code>due_turn</code> | <code>integer</code> | 到期回合的数值。 |
+| <code>overdue_turns</code> | <code>integer</code> | 逾期回合数（数值）。 |
+| <code>recurring</code> | <code>boolean</code> | 是否开启周期性。 |
+| <code>interval_turns</code> | <code>integer</code> | 间隔回合数（数值）。 |
+| <code>next_due_turn?</code> | <code>integer</code> | 下一个到期回合的数值。 |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 对应所属方的配置项。 |
+| <code>owner_mod_id</code> | <code>string</code> | 所属方 Mod ID。 |
+| <code>actor?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
+| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 对应角色类型的配置项。 |
+| <code>actor_character_id?</code> | <code>integer</code> | 角色 ID的数值。 |
+| <code>actor_item_uid?</code> | <code>integer</code> | 角色物品唯一编号的数值。 |
+| <code>actor_monster_uid?</code> | <code>integer</code> | 角色怪物唯一编号的数值。 |
+| <code>actor_vehicle_uid?</code> | <code>integer</code> | 角色载具唯一编号的数值。 |
+| <code>participants</code> | <code>table&lt;string, GameHandle&gt;</code> | 参与者键值表。 |
+| <code>payload_version</code> | <code>integer</code> | 附加数据版本的数值。 |
+| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 附加数据键值表。 |
+
+#### `PlatformTaskMigration` {#platformtaskmigration}
+
+<!-- ccb-lua-class:PlatformTaskMigration -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13105)
+
+任务数据升级回调收到的版本迁移信息（原版本、目标版本和任务编号）。
+
+**字段 (5):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>task_id</code> | <code>integer</code> | 任务 ID的数值。 |
+| <code>handler_id</code> | <code>string</code> | 回调 ID。 |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 对应所属方的配置项。 |
+| <code>from_version</code> | <code>integer</code> | 起始版本的数值。 |
+| <code>to_version</code> | <code>integer</code> | 到版本的数值。 |
+
+#### `CcbPlatformTaskSnapshot` {#ccbplatformtasksnapshot}
+
+<!-- ccb-lua-class:CcbPlatformTaskSnapshot -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13182)
+
+查询单个定时任务时返回的详细快照（包含剩余回合、执行状态、目标对象和自定义数据）。
+
+**字段 (22):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>id</code> | <code>integer</code> | 唯一标识 ID。 |
+| <code>handler</code> | <code>string</code> | 回调的名称或 ID。 |
+| <code>due_turn</code> | <code>integer</code> | 到期回合的数值。 |
+| <code>remaining_turns</code> | <code>integer</code> | 剩余回合数（数值）。 |
+| <code>overdue_turns</code> | <code>integer</code> | 逾期回合数（数值）。 |
+| <code>recurring</code> | <code>boolean</code> | 是否开启周期性。 |
+| <code>interval_turns</code> | <code>integer</code> | 间隔回合数（数值）。 |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 对应所属方的配置项。 |
+| <code>owner_mod_id</code> | <code>string</code> | 所属方 Mod ID。 |
+| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 对应角色类型的配置项。 |
+| <code>actor_character_id?</code> | <code>integer</code> | 角色 ID的数值。 |
+| <code>actor_item_uid?</code> | <code>integer</code> | 角色物品唯一编号的数值。 |
+| <code>actor_item_pending</code> | <code>boolean</code> | 是否开启角色物品待定。 |
+| <code>actor_monster_uid?</code> | <code>integer</code> | 角色怪物唯一编号的数值。 |
+| <code>actor_monster_pending</code> | <code>boolean</code> | 是否开启角色怪物待定。 |
+| <code>actor_vehicle_uid?</code> | <code>integer</code> | 角色载具唯一编号的数值。 |
+| <code>actor_vehicle_pending</code> | <code>boolean</code> | 是否开启角色载具待定。 |
+| <code>participants</code> | <code>table&lt;string, CcbPlatformTaskParticipantDescriptor&gt;</code> | 参与者键值表。 |
+| <code>payload_version</code> | <code>integer</code> | 附加数据版本的数值。 |
+| <code>handler_available</code> | <code>boolean</code> | 是否开启回调可用。 |
+| <code>payload_current</code> | <code>boolean</code> | 是否开启附加数据当前。 |
+| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 附加数据键值表。 |
+
+#### `CcbPlatformTaskPage` {#ccbplatformtaskpage}
+
+<!-- ccb-lua-class:CcbPlatformTaskPage -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13206)
+
+查询定时任务列表时返回的分页结果，包含任务数组 `items` 和是否被截断的标志 `truncated`。
+
+**字段 (5):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>items</code> | <code>CcbPlatformTaskSnapshot[]</code> | 当前页返回的结果数组。 |
+| <code>total</code> | <code>integer</code> | 匹配条件的总条目数。 |
+| <code>returned</code> | <code>integer</code> | 当前这一页实际返回的条目数。 |
+| <code>limit</code> | <code>integer</code> | 本次查询允许返回的最大条数。 |
+| <code>truncated</code> | <code>boolean</code> | 结果是否因超过上限而被截断。 |
+
+#### `CcbPlatformTaskParticipantDescriptor` {#ccbplatformtaskparticipantdescriptor}
+
+<!-- ccb-lua-class:CcbPlatformTaskParticipantDescriptor -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13173</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13173)
+
+定时任务中某个参与实体的持久身份描述（角色 ID、物品/怪物/载具编号及是否待重连）。
+
+**字段 (6):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>kind</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 对应类型的配置项。 |
+| <code>character_id?</code> | <code>integer</code> | 角色 ID的数值。 |
+| <code>item_uid?</code> | <code>integer</code> | 物品唯一编号的数值。 |
+| <code>monster_uid?</code> | <code>integer</code> | 怪物唯一编号的数值。 |
+| <code>vehicle_uid?</code> | <code>integer</code> | 载具唯一编号的数值。 |
+| <code>pending</code> | <code>boolean</code> | 是否开启待定。 |
+
+#### `PlatformCanvasOptions` {#platformcanvasoptions}
+
+<!-- ccb-lua-class:PlatformCanvasOptions -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13281)
+
+创建自定义画布窗口（`ccb.presentation.canvas`）时的标题、宽高、帧率与退出开关配置。
+
+**字段 (6):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>title?</code> | <code>string</code> | 窗口标题。 |
+| <code>width?</code> | <code>integer</code> | 窗口逻辑宽度（像素）。 |
+| <code>height?</code> | <code>integer</code> | 窗口逻辑高度（像素）。 |
+| <code>fps?</code> | <code>integer</code> | 目标刷新帧率。 |
+| <code>allow_quit?</code> | <code>boolean</code> | 是否允许玩家直接关闭窗口退出。 |
+| <code>music?</code> | <code>string</code> | 打开窗口时可选播放的背景音乐。 |
+
+#### `PlatformChoice` {#platformchoice}
 
 <!-- ccb-lua-class:PlatformChoice -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13267)
@@ -761,7 +763,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>description?</code> | <code>string</code> | 可读说明文字。 |
 | <code>enabled?</code> | <code>boolean</code> | 是否启用。 |
 
-### PlatformTextInputOptions
+#### `PlatformTextInputOptions` {#platformtextinputoptions}
 
 <!-- ccb-lua-class:PlatformTextInputOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13274</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13274)
@@ -778,7 +780,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>max_length?</code> | <code>integer</code> | 允许输入的最大字符长度。 |
 | <code>only_digits?</code> | <code>boolean</code> | 设为 `true` 时只允许输入数字。 |
 
-### PlatformInteractionNumberInputResult
+#### `PlatformInteractionNumberInputResult` {#platforminteractionnumberinputresult}
 
 <!-- ccb-lua-class:PlatformInteractionNumberInputResult -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13508)
@@ -793,7 +795,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>cancelled</code> | <code>boolean</code> | 是否开启`cancelled`。 |
 | <code>value</code> | <code>integer</code> | 操作成功时返回的具体结果数据。 |
 
-### PlatformInteractionTextInputOptions
+#### `PlatformInteractionTextInputOptions` {#platforminteractiontextinputoptions}
 
 <!-- ccb-lua-class:PlatformInteractionTextInputOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13490</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13490)
@@ -810,7 +812,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>width?</code> | <code>integer</code> | 宽度。 |
 | <code>width_text?</code> | <code>string</code> | 宽度文本。 |
 
-### PlatformInteractionTextInputResult
+#### `PlatformInteractionTextInputResult` {#platforminteractiontextinputresult}
 
 <!-- ccb-lua-class:PlatformInteractionTextInputResult -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13497</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13497)

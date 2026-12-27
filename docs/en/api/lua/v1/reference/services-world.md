@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a044f733e9b5c2c7656bdcdd9b75ad71758596bfb033dcdbb86be8f1a1e45b74
+translation_source_fingerprint: a31ae151018e888b880c4a33c1b0a54991e01f2dcea9f7292886de19baed0540
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -101,9 +101,9 @@ end
 | [<code>ccb.services.environment_models</code>](#ccbenvironmentmodelsapi) | Query ionosphere, troposphere, and low-Earth-orbit models | 3 |
 | [<code>ccb.services.coords</code>](#ccbcoordsapi) | Create and convert map points, lines, boxes, and areas | 45 |
 
-## Types & Functions
+## Modules & Functions
 
-### CcbWorldApi
+### `ccb.services.world` {#ccbworldapi}
 
 <!-- ccb-lua-class:CcbWorldApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:644</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L644)
@@ -411,7 +411,7 @@ Perform the vehicles operation on `CcbWorldApi`.
 - **Returns**
     - <code>table</code> — Detached bounded page of loaded vehicle handles and summaries.
 
-### CcbMapApi
+### `ccb.services.map` {#ccbmapapi}
 
 <!-- ccb-lua-class:CcbMapApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:561</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L561)
@@ -465,7 +465,7 @@ Calls the native setter even when the same trap id is already present; built-in 
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is the resulting CcbMapTileSnapshot.
 
-### CcbMapgenApi
+### `ccb.services.mapgen` {#ccbmapgenapi}
 
 <!-- ccb-lua-class:CcbMapgenApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14010</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14010)
@@ -583,7 +583,7 @@ Perform the update token operation on `CcbMapgenApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a value-only MapgenUpdateToken.
 
-### CcbOvermapApi
+### `ccb.services.overmap` {#ccbovermapapi}
 
 <!-- ccb-lua-class:CcbOvermapApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:924</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L924)
@@ -812,7 +812,7 @@ Perform the tile token operation on `CcbOvermapApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a generation-bound OvermapTileToken.
 
-### CcbRelocationApi
+### `ccb.services.relocation` {#ccbrelocationapi}
 
 <!-- ccb-lua-class:CcbRelocationApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15364</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15364)
@@ -956,7 +956,7 @@ Perform the travel to omt operation on `CcbRelocationApi`.
 - **Returns**
     - [<code>CcbRelocationMoveResult</code>](#ccbrelocationmoveresult) — result `value` is a CcbRelocationMoveValue; failures return the typed error envelope.
 
-### CcbVehiclesApi
+### `ccb.services.vehicles` {#ccbvehiclesapi}
 
 <!-- ccb-lua-class:CcbVehiclesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16708</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16708)
@@ -1208,7 +1208,7 @@ Perform the value operation on `CcbVehiclesApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbWeatherApi
+### `ccb.services.weather` {#ccbweatherapi}
 
 <!-- ccb-lua-class:CcbWeatherApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15630</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15630)
@@ -1440,7 +1440,7 @@ Perform the types operation on `CcbWeatherApi`.
 - **Returns**
     - [<code>CcbWeatherListPage</code>](#ccbweatherlistpage) — result Detached bounded weather-type page.
 
-### CcbZonesApi
+### `ccb.services.zones` {#ccbzonesapi}
 
 <!-- ccb-lua-class:CcbZonesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15830)
@@ -1576,7 +1576,7 @@ Perform the types operation on `CcbZonesApi`.
 - **Returns**
     - [<code>CcbZoneTypePage</code>](#ccbzonetypepage)
 
-### CcbSpaceApi
+### `ccb.services.space` {#ccbspaceapi}
 
 <!-- ccb-lua-class:CcbSpaceApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22312</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22312)
@@ -1688,7 +1688,7 @@ Test simplified Earth and Moon shadows using a caller-supplied inertial directio
 - **Returns**
     - <code>boolean</code>
 
-### CcbEnvironmentModelsApi
+### `ccb.services.environment_models` {#ccbenvironmentmodelsapi}
 
 <!-- ccb-lua-class:CcbEnvironmentModelsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22212</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22212)
@@ -1730,7 +1730,7 @@ Dry hydrostatic column with a fixed lapse rate; no humidity or weather effects.
 - **Returns**
     - [<code>CcbTroposphereSample</code>](#ccbtropospheresample)
 
-### CcbCoordsApi
+### `ccb.services.coords` {#ccbcoordsapi}
 
 <!-- ccb-lua-class:CcbCoordsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:71</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L71)
@@ -2265,7 +2265,9 @@ Perform the tripoint sm ms operation on `CcbCoordsApi`.
 - **Returns**
     - [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord)
 
-### CcbAvatarTeleportOptions
+## Option & Snapshot Tables (109)
+
+#### `CcbAvatarTeleportOptions` {#ccbavatarteleportoptions}
 
 <!-- ccb-lua-class:CcbAvatarTeleportOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15347</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15347)
@@ -2279,7 +2281,7 @@ Data structure for ccb avatar teleport options.
 | <code>force?</code> | <code>boolean</code> | Native `force` policy: select a nearby passable tile for solid destinations and allow telefrag damage. |
 | <code>force_safe?</code> | <code>boolean</code> | Native `force_safe` policy: select nearby passable/unoccupied destinations instead of telefragging. |
 
-### CcbAvatarTeleportResult
+#### `CcbAvatarTeleportResult` {#ccbavatarteleportresult}
 
 <!-- ccb-lua-class:CcbAvatarTeleportResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15359</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15359) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -2293,7 +2295,7 @@ Data structure for ccb avatar teleport result.
 | <code>value?</code> | [<code>CcbAvatarTeleportValue</code>](#ccbavatarteleportvalue) | Present when the request was well-formed and the exact Avatar handle resolved. |
 | <code>error?</code> | [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror) | Present for unsupported/invalid handles; malformed options or non-absolute coordinates raise a Lua error. |
 
-### CcbAvatarTeleportValue
+#### `CcbAvatarTeleportValue` {#ccbavatarteleportvalue}
 
 <!-- ccb-lua-class:CcbAvatarTeleportValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15351</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15351)
@@ -2311,7 +2313,7 @@ Data structure for ccb avatar teleport value.
 | <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Current absolute map-square position after the attempt. |
 | <code>overmap_terrain</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute overmap-terrain position derived from the current map-square position. |
 
-### CcbColorGradingMask
+#### `CcbColorGradingMask` {#ccbcolorgradingmask}
 
 <!-- ccb-lua-class:CcbColorGradingMask -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17402</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17402)
@@ -2326,7 +2328,7 @@ Data structure for ccb color grading mask.
 | <code>intensity?</code> | <code>number</code> | Finite 0..1 blend with the vehicle-paint recoloring result; defaults to 1. |
 | <code>opacity?</code> | <code>number</code> | Finite 0..1 multiplier of the source sprite alpha; defaults to 1. |
 
-### CcbEnvironmentModelVector
+#### `CcbEnvironmentModelVector` {#ccbenvironmentmodelvector}
 
 <!-- ccb-lua-class:CcbEnvironmentModelVector -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22201</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22201)
@@ -2341,7 +2343,7 @@ Data structure for ccb environment model vector.
 | <code>y</code> | <code>number</code> | Y component. |
 | <code>z</code> | <code>number</code> | Z component. |
 
-### CcbIonosphereSample
+#### `CcbIonosphereSample` {#ccbionospheresample}
 
 <!-- ccb-lua-class:CcbIonosphereSample -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22175)
@@ -2358,7 +2360,7 @@ Data structure for ccb ionosphere sample.
 | <code>total_electrons_m3</code> | <code>number</code> | Sum of all three regions. |
 | <code>plasma_frequency_hz</code> | <code>number</code> | Local electron plasma frequency in Hz, not a link prediction. |
 
-### CcbMapColorGradingMask
+#### `CcbMapColorGradingMask` {#ccbmapcolorgradingmask}
 
 <!-- ccb-lua-class:CcbMapColorGradingMask -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4618</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4618)
@@ -2372,7 +2374,7 @@ Data structure for ccb map color grading mask.
 | <code>color?</code> | <code>string&#124;integer[]</code> | Opaque hex/named RGB color or dense three-channel RGB array (0..255); random selectors and console color names are rejected. |
 | <code>intensity?</code> | <code>number</code> | Finite 0..1 recoloring strength; defaults to 1. Terrain and furniture do not support sprite opacity changes. |
 
-### CcbMapSnapshotOptions
+#### `CcbMapSnapshotOptions` {#ccbmapsnapshotoptions}
 
 <!-- ccb-lua-class:CcbMapSnapshotOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L557)
@@ -2386,7 +2388,7 @@ Data structure for ccb map snapshot options.
 | <code>field_limit?</code> | <code>integer</code> | Maximum detached fields returned, from 0 through 128. |
 | <code>signage_limit?</code> | <code>integer</code> | Maximum signage bytes returned, from 0 through 4096. |
 
-### CcbMapTileChanges
+#### `CcbMapTileChanges` {#ccbmaptilechanges}
 
 <!-- ccb-lua-class:CcbMapTileChanges -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:547</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L547)
@@ -2406,7 +2408,7 @@ Data structure for ccb map tile changes.
 | <code>fields?</code> | <code>CcbMapTileFieldChange&#124;CcbMapTileFieldChange[]</code> | Dense field changes. |
 | <code>remove_field?</code> | <code>GameId&#124;GameId[]</code> | One field id or a dense array of field ids. |
 
-### CcbMapTileFieldChange
+#### `CcbMapTileFieldChange` {#ccbmaptilefieldchange}
 
 <!-- ccb-lua-class:CcbMapTileFieldChange -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:540</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L540)
@@ -2423,7 +2425,7 @@ Data structure for ccb map tile field change.
 | <code>hit_player?</code> | <code>boolean</code> | Unsupported by services.map.edit; retained only for explicit rejection diagnostics. |
 | <code>remove?</code> | <code>boolean</code> | Remove this field instead of adding/updating it. |
 
-### CcbMapTileSnapshot
+#### `CcbMapTileSnapshot` {#ccbmaptilesnapshot}
 
 <!-- ccb-lua-class:CcbMapTileSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:524</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L524)
@@ -2449,7 +2451,7 @@ Data structure for ccb map tile snapshot.
 | <code>item_count</code> | <code>integer</code> | Number of items currently on the tile. |
 | <code>revision</code> | <code>integer</code> | Platform map mutation revision for compare-and-swap edits. |
 
-### CcbMapgenApplyOptions
+#### `CcbMapgenApplyOptions` {#ccbmapgenapplyoptions}
 
 <!-- ccb-lua-class:CcbMapgenApplyOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13892</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13892)
@@ -2462,7 +2464,7 @@ Data structure for ccb mapgen apply options.
 | --- | --- | --- |
 | <code>cancel_on_collision?</code> | <code>true</code> | Transforms are intentionally unavailable and fail closed until external NPC, zone, and vehicle state can participate in the transaction. Omitted or `{}` uses transactional collision cancellation; when supplied, this must be true. |
 
-### CcbMapgenRunOptions
+#### `CcbMapgenRunOptions` {#ccbmapgenrunoptions}
 
 <!-- ccb-lua-class:CcbMapgenRunOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:14003</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L14003)
@@ -2477,7 +2479,7 @@ Data structure for ccb mapgen run options.
 | <code>mission_source?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Use this Character's current dialogue mission for placements. Mutually exclusive with mission. |
 | <code>cancel_on_collision?</code> | <code>boolean</code> | Native collision cancellation, enabled by default. |
 
-### CcbMapgenTransactionError
+#### `CcbMapgenTransactionError` {#ccbmapgentransactionerror}
 
 <!-- ccb-lua-class:CcbMapgenTransactionError -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13880</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13880) · **Inherits:** [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror)
@@ -2495,7 +2497,7 @@ Data structure for ccb mapgen transaction error.
 | <code>target</code> | [<code>OvermapTileToken</code>](content.md#overmaptiletoken) | Exact target token supplied to the transaction. |
 | <code>update</code> | [<code>MapgenUpdateToken</code>](content.md#mapgenupdatetoken) | Exact update token supplied to the transaction. |
 
-### CcbMapgenTransactionResult
+#### `CcbMapgenTransactionResult` {#ccbmapgentransactionresult}
 
 <!-- ccb-lua-class:CcbMapgenTransactionResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13888</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13888) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -2509,7 +2511,7 @@ Data structure for ccb mapgen transaction result.
 | <code>value?</code> | [<code>MapgenTransactionResult</code>](content.md#mapgentransactionresult) | Present only when the transaction commits with `state = 'committed'`. |
 | <code>error?</code> | [<code>CcbMapgenTransactionError</code>](#ccbmapgentransactionerror) | Present for rejected, rolled-back, or rollback-failed transactions. |
 
-### CcbNearEarthOrbitElements
+#### `CcbNearEarthOrbitElements` {#ccbnearearthorbitelements}
 
 <!-- ccb-lua-class:CcbNearEarthOrbitElements -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22193</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22193)
@@ -2527,7 +2529,7 @@ Data structure for ccb near earth orbit elements.
 | <code>argument_of_perigee_deg</code> | <code>number</code> | Argument of perigee from 0 to 360 degrees. |
 | <code>mean_anomaly_deg</code> | <code>number</code> | Mean anomaly at elapsed_s = 0, from 0 to 360 degrees. |
 
-### CcbNearEarthOrbitState
+#### `CcbNearEarthOrbitState` {#ccbnearearthorbitstate}
 
 <!-- ccb-lua-class:CcbNearEarthOrbitState -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22206)
@@ -2543,7 +2545,7 @@ Data structure for ccb near earth orbit state.
 | <code>altitude_km</code> | <code>number</code> | Radial altitude above the 6371 km reference sphere. |
 | <code>period_s</code> | <code>number</code> | Orbital period in seconds. |
 
-### CcbOvermapEditResult
+#### `CcbOvermapEditResult` {#ccbovermapeditresult}
 
 <!-- ccb-lua-class:CcbOvermapEditResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:903</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L903)
@@ -2562,7 +2564,7 @@ Data structure for ccb overmap edit result.
 | <code>revision</code> | <code>integer</code> | Tile revision after the edit. |
 | <code>snapshot</code> | [<code>CcbOvermapTileSnapshot</code>](#ccbovermaptilesnapshot) | Committed detached tile snapshot. |
 
-### CcbOvermapNoteClearChange
+#### `CcbOvermapNoteClearChange` {#ccbovermapnoteclearchange}
 
 <!-- ccb-lua-class:CcbOvermapNoteClearChange -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:887</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L887)
@@ -2575,7 +2577,7 @@ Data structure for ccb overmap note clear change.
 | --- | --- | --- |
 | <code>clear</code> | <code>true</code> | Clear the note; `clear` must be exactly true and is mutually exclusive with `value`. |
 
-### CcbOvermapNoteDangerChange
+#### `CcbOvermapNoteDangerChange` {#ccbovermapnotedangerchange}
 
 <!-- ccb-lua-class:CcbOvermapNoteDangerChange -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:892</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L892)
@@ -2589,7 +2591,7 @@ Data structure for ccb overmap note danger change.
 | <code>dangerous</code> | <code>boolean</code> | Whether the note is dangerous. |
 | <code>radius</code> | <code>integer</code> | Note-danger radius in the native 0..100 range. |
 
-### CcbOvermapNoteValueChange
+#### `CcbOvermapNoteValueChange` {#ccbovermapnotevaluechange}
 
 <!-- ccb-lua-class:CcbOvermapNoteValueChange -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:884</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L884)
@@ -2602,7 +2604,7 @@ Data structure for ccb overmap note value change.
 | --- | --- | --- |
 | <code>value</code> | <code>string</code> | Note value; this shape is mutually exclusive with `clear`. |
 
-### CcbOvermapRevealResult
+#### `CcbOvermapRevealResult` {#ccbovermaprevealresult}
 
 <!-- ccb-lua-class:CcbOvermapRevealResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1004</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1004)
@@ -2620,7 +2622,7 @@ Data structure for ccb overmap reveal result.
 | <code>vision</code> | [<code>GameEnum</code>](entrypoint-and-core.md#gameenum) | GameEnum&lt;OmVisionLevel&gt; set on existing tiles. |
 | <code>existing_only</code> | <code>boolean</code> | True; missing overmap tiles are not generated. |
 
-### CcbOvermapSearchOptions
+#### `CcbOvermapSearchOptions` {#ccbovermapsearchoptions}
 
 <!-- ccb-lua-class:CcbOvermapSearchOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:912</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L912)
@@ -2642,7 +2644,7 @@ Data structure for ccb overmap search options.
 | <code>offset?</code> | <code>integer</code> | Non-negative page offset. |
 | <code>limit?</code> | <code>integer</code> | Bounded page limit. |
 
-### CcbOvermapTargetOptions
+#### `CcbOvermapTargetOptions` {#ccbovermaptargetoptions}
 
 <!-- ccb-lua-class:CcbOvermapTargetOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:987</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L987)
@@ -2663,7 +2665,7 @@ Data structure for ccb overmap target options.
 | <code>z?</code> | <code>number</code> | Replace the search origin z before searching; native matching still considers every legal overmap z level. Values truncate toward zero. |
 | <code>offset?</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Relative overmap-terrain offset applied after selection, including when no match returns the origin. |
 
-### CcbOvermapTargetSelector
+#### `CcbOvermapTargetSelector` {#ccbovermaptargetselector}
 
 <!-- ccb-lua-class:CcbOvermapTargetSelector -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L983)
@@ -2677,7 +2679,7 @@ Data structure for ccb overmap target selector.
 | <code>terrain</code> | <code>string&#124;GameId</code> | Static overmap terrain text or GameId&lt;overmap_terrain&gt;; the empty string skips searching. |
 | <code>match?</code> | [<code>GameEnum</code>](entrypoint-and-core.md#gameenum) | GameEnum&lt;OtMatchType&gt;; defaults to the native mission target match type, `type`. |
 
-### CcbOvermapTileChanges
+#### `CcbOvermapTileChanges` {#ccbovermaptilechanges}
 
 <!-- ccb-lua-class:CcbOvermapTileChanges -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:896</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L896)
@@ -2694,7 +2696,7 @@ Data structure for ccb overmap tile changes.
 | <code>set_note?</code> | <code>CcbOvermapNoteChange</code> | Exactly `{ value = string }` or `{ clear = true }`. |
 | <code>set_note_danger?</code> | [<code>CcbOvermapNoteDangerChange</code>](#ccbovermapnotedangerchange) | Exactly `{ dangerous = boolean, radius = integer }`. |
 
-### CcbOvermapTileSnapshot
+#### `CcbOvermapTileSnapshot` {#ccbovermaptilesnapshot}
 
 <!-- ccb-lua-class:CcbOvermapTileSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:858</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L858)
@@ -2730,7 +2732,7 @@ Data structure for ccb overmap tile snapshot.
 | <code>has_camp?</code> | <code>boolean</code> | Whether a camp exists at this position; present when exists is true. |
 | <code>has_vehicle?</code> | <code>boolean</code> | Whether a vehicle exists at this position; present when exists is true. |
 
-### CcbPlatformFieldAreaOptions
+#### `CcbPlatformFieldAreaOptions` {#ccbplatformfieldareaoptions}
 
 <!-- ccb-lua-class:CcbPlatformFieldAreaOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20275</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20275)
@@ -2749,7 +2751,7 @@ Data structure for ccb platform field area options.
 | <code>indoor_only?</code> | <code>boolean</code> | Defaults to false; only tiles map::is_outside reports indoors are visited. |
 | <code>hit_player?</code> | <code>boolean</code> | Defaults to true; preserves map::add_field's player contact behavior. |
 
-### CcbPlatformMapgenRegistrationOptions
+#### `CcbPlatformMapgenRegistrationOptions` {#ccbplatformmapgenregistrationoptions}
 
 <!-- ccb-lua-class:CcbPlatformMapgenRegistrationOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13851</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13851)
@@ -2764,7 +2766,7 @@ Data structure for ccb platform mapgen registration options.
 | <code>z_min?</code> | <code>integer</code> | Minimum generated z level. |
 | <code>z_max?</code> | <code>integer</code> | Maximum generated z level. |
 
-### CcbRelocationDimensionTravelOptions
+#### `CcbRelocationDimensionTravelOptions` {#ccbrelocationdimensiontraveloptions}
 
 <!-- ccb-lua-class:CcbRelocationDimensionTravelOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15327</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15327)
@@ -2780,7 +2782,7 @@ Data structure for ccb relocation dimension travel options.
 | <code>item_travel_radius?</code> | <code>integer</code> | Radius from the Avatar for item selection, in -1..60; -1 disables item travel. |
 | <code>take_vehicle?</code> | <code>boolean</code> | Include the vehicle at the Avatar's current tile; absence returns `no_vehicle`. |
 
-### CcbRelocationDimensionTravelResult
+#### `CcbRelocationDimensionTravelResult` {#ccbrelocationdimensiontravelresult}
 
 <!-- ccb-lua-class:CcbRelocationDimensionTravelResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15343</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15343) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -2794,7 +2796,7 @@ Data structure for ccb relocation dimension travel result.
 | <code>value?</code> | [<code>CcbRelocationDimensionTravelValue</code>](#ccbrelocationdimensiontravelvalue) | Present for valid dimensions, including already-there no-ops. |
 | <code>error?</code> | [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror) | Present when the dimension id is invalid or a requested vehicle is missing; malformed options raise a Lua error. |
 
-### CcbRelocationDimensionTravelValue
+#### `CcbRelocationDimensionTravelValue` {#ccbrelocationdimensiontravelvalue}
 
 <!-- ccb-lua-class:CcbRelocationDimensionTravelValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15333</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15333)
@@ -2814,7 +2816,7 @@ Data structure for ccb relocation dimension travel value.
 | <code>vehicle?</code> | <code>boolean</code> | Whether a vehicle was selected for travel; absent when already in the requested dimension. |
 | <code>reason?</code> | <code>string</code> | Present as `already_there` when the requested dimension is already active. |
 
-### CcbRelocationMoveOptions
+#### `CcbRelocationMoveOptions` {#ccbrelocationmoveoptions}
 
 <!-- ccb-lua-class:CcbRelocationMoveOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15313</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15313)
@@ -2827,7 +2829,7 @@ Data structure for ccb relocation move options.
 | --- | --- | --- |
 | <code>strict?</code> | <code>true</code> | Strict mode; when supplied it must be `true`. This is the only accepted option; force and fallback policies are unsupported. |
 
-### CcbRelocationMoveResult
+#### `CcbRelocationMoveResult` {#ccbrelocationmoveresult}
 
 <!-- ccb-lua-class:CcbRelocationMoveResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15323</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15323) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -2841,7 +2843,7 @@ Data structure for ccb relocation move result.
 | <code>value?</code> | [<code>CcbRelocationMoveValue</code>](#ccbrelocationmovevalue) | Present only when the typed relocation succeeds. |
 | <code>error?</code> | [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror) | Present when the exact handle, target token, or strict relocation precondition is rejected. |
 
-### CcbRelocationMoveValue
+#### `CcbRelocationMoveValue` {#ccbrelocationmovevalue}
 
 <!-- ccb-lua-class:CcbRelocationMoveValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15316</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15316)
@@ -2858,7 +2860,7 @@ Data structure for ccb relocation move value.
 | <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Current absolute map-square position. |
 | <code>overmap_terrain</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute overmap-terrain position derived from the current map-square position. |
 
-### CcbSpaceLunarTransfer
+#### `CcbSpaceLunarTransfer` {#ccbspacelunartransfer}
 
 <!-- ccb-lua-class:CcbSpaceLunarTransfer -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22289)
@@ -2879,7 +2881,7 @@ Data structure for ccb space lunar transfer.
 | <code>required_parking_state</code> | [<code>CcbSpaceState</code>](#ccbspacestate) | Configuration field for required parking state. |
 | <code>lunar_entry</code> | [<code>CcbSpaceState</code>](#ccbspacestate) | Moon-centered position and velocity at the end of the modeled trajectory. |
 
-### CcbSpaceObservation
+#### `CcbSpaceObservation` {#ccbspaceobservation}
 
 <!-- ccb-lua-class:CcbSpaceObservation -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22267)
@@ -2896,7 +2898,7 @@ Data structure for ccb space observation.
 | <code>range_rate_km_s</code> | <code>number</code> | Positive when the distance is increasing. |
 | <code>visible</code> | <code>boolean</code> | Above the requested geometric elevation mask; not radio reception. |
 
-### CcbSpaceObserver
+#### `CcbSpaceObserver` {#ccbspaceobserver}
 
 <!-- ccb-lua-class:CcbSpaceObserver -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22262)
@@ -2911,7 +2913,7 @@ Data structure for ccb space observer.
 | <code>longitude_deg</code> | <code>number</code> | East-positive longitude (-180 through 180). |
 | <code>altitude_km?</code> | <code>number</code> | 0 through 100 km above the spherical model. Defaults to zero. |
 
-### CcbSpaceOrbit
+#### `CcbSpaceOrbit` {#ccbspaceorbit}
 
 <!-- ccb-lua-class:CcbSpaceOrbit -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22240</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22240)
@@ -2931,7 +2933,7 @@ Data structure for ccb space orbit.
 | <code>mean_anomaly_deg?</code> | <code>number</code> | 0 through 360. Defaults to zero. |
 | <code>epoch_s?</code> | <code>number</code> | Shared simulation seconds. Defaults to zero. |
 
-### CcbSpaceOrbitalState
+#### `CcbSpaceOrbitalState` {#ccbspaceorbitalstate}
 
 <!-- ccb-lua-class:CcbSpaceOrbitalState -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22258</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22258) · **Inherits:** [<code>CcbSpaceState</code>](#ccbspacestate)
@@ -2945,7 +2947,7 @@ Data structure for ccb space orbital state.
 | <code>altitude_km</code> | <code>number</code> | Numeric value for altitude km. |
 | <code>period_s</code> | <code>number</code> | Numeric value for period s. |
 
-### CcbSpacePass
+#### `CcbSpacePass` {#ccbspacepass}
 
 <!-- ccb-lua-class:CcbSpacePass -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22274</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22274)
@@ -2963,7 +2965,7 @@ Data structure for ccb space pass.
 | <code>clipped_at_start</code> | <code>boolean</code> | Pass is already underway at the start of the query. |
 | <code>clipped_at_end</code> | <code>boolean</code> | Pass is still underway at the end of the query. |
 
-### CcbSpaceRadiationOptions
+#### `CcbSpaceRadiationOptions` {#ccbspaceradiationoptions}
 
 <!-- ccb-lua-class:CcbSpaceRadiationOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22300</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22300)
@@ -2978,7 +2980,7 @@ Data structure for ccb space radiation options.
 | <code>solar_event_strength?</code> | <code>number</code> | Game intensity scale, 0 through 100. Defaults to zero. |
 | <code>duration_s?</code> | <code>number</code> | Exposure at the sampled point, 0 through 1e9 seconds. Defaults to zero. |
 
-### CcbSpaceRadiationSample
+#### `CcbSpaceRadiationSample` {#ccbspaceradiationsample}
 
 <!-- ccb-lua-class:CcbSpaceRadiationSample -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22305</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22305)
@@ -2995,7 +2997,7 @@ Data structure for ccb space radiation sample.
 | <code>total_msv_h</code> | <code>number</code> | Numeric value for total msv h. |
 | <code>dose_msv</code> | <code>number</code> | Sample rate times duration. No along-track integration. |
 
-### CcbSpaceSightline
+#### `CcbSpaceSightline` {#ccbspacesightline}
 
 <!-- ccb-lua-class:CcbSpaceSightline -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22282</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22282)
@@ -3012,7 +3014,7 @@ Data structure for ccb space sightline.
 | <code>distance_km</code> | <code>number</code> | Numeric value for distance km. |
 | <code>light_time_s</code> | <code>number</code> | One-way geometric light time, even if blocked. |
 
-### CcbSpaceState
+#### `CcbSpaceState` {#ccbspacestate}
 
 <!-- ccb-lua-class:CcbSpaceState -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22251</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22251)
@@ -3029,7 +3031,7 @@ Parallel inertial axes for both centers. At simulation t=0 the Earth prime merid
 | <code>position_km</code> | [<code>CcbSpaceVector</code>](#ccbspacevector) | Configuration field for position km. |
 | <code>velocity_km_s</code> | [<code>CcbSpaceVector</code>](#ccbspacevector) | Configuration field for velocity km s. |
 
-### CcbSpaceVector
+#### `CcbSpaceVector` {#ccbspacevector}
 
 <!-- ccb-lua-class:CcbSpaceVector -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22235</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22235)
@@ -3044,7 +3046,7 @@ Data structure for ccb space vector.
 | <code>y</code> | <code>number</code> | Numeric value for y. |
 | <code>z</code> | <code>number</code> | Numeric value for z. |
 
-### CcbTroposphereReference
+#### `CcbTroposphereReference` {#ccbtropospherereference}
 
 <!-- ccb-lua-class:CcbTroposphereReference -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22182)
@@ -3059,7 +3061,7 @@ Data structure for ccb troposphere reference.
 | <code>temperature_k</code> | <code>number</code> | Reference temperature, from 180 to 340 K. |
 | <code>pressure_pa</code> | <code>number</code> | Reference pressure, from 10000 to 120000 Pa. |
 
-### CcbTroposphereSample
+#### `CcbTroposphereSample` {#ccbtropospheresample}
 
 <!-- ccb-lua-class:CcbTroposphereSample -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22187</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22187)
@@ -3075,7 +3077,7 @@ Data structure for ccb troposphere sample.
 | <code>density_kg_m3</code> | <code>number</code> | Dry air density in kilograms per cubic meter. |
 | <code>speed_of_sound_m_s</code> | <code>number</code> | Speed of sound in meters per second. |
 
-### CcbVehicleDefinitionPage
+#### `CcbVehicleDefinitionPage` {#ccbvehicledefinitionpage}
 
 <!-- ccb-lua-class:CcbVehicleDefinitionPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16676</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16676)
@@ -3093,7 +3095,7 @@ Data structure for ccb vehicle definition page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>has_more</code> | <code>boolean</code> | Boolean flag for has more. |
 
-### CcbVehicleDefinitionQueryOptions
+#### `CcbVehicleDefinitionQueryOptions` {#ccbvehicledefinitionqueryoptions}
 
 <!-- ccb-lua-class:CcbVehicleDefinitionQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:436</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L436)
@@ -3108,7 +3110,7 @@ Data structure for ccb vehicle definition query options.
 | <code>limit?</code> | <code>integer</code> | Integer value for limit. |
 | <code>query?</code> | <code>string</code> | String or ID for query. |
 
-### CcbVehicleDefinitionSnapshot
+#### `CcbVehicleDefinitionSnapshot` {#ccbvehicledefinitionsnapshot}
 
 <!-- ccb-lua-class:CcbVehicleDefinitionSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16671</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16671)
@@ -3123,7 +3125,7 @@ Data structure for ccb vehicle definition snapshot.
 | <code>name</code> | <code>string</code> | String or ID for name. |
 | <code>parts</code> | <code>integer</code> | Integer value for parts. |
 
-### CcbVehiclePartMutationResult
+#### `CcbVehiclePartMutationResult` {#ccbvehiclepartmutationresult}
 
 <!-- ccb-lua-class:CcbVehiclePartMutationResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16695</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16695)
@@ -3142,7 +3144,7 @@ Data structure for ccb vehicle part mutation result.
 | <code>part_stale</code> | <code>boolean</code> | True when the operation removed/replaced the part. |
 | <code>part_error?</code> | <code>string</code> | Stable stale diagnostic when no part handle remains. |
 
-### CcbVehiclePartPageOptions
+#### `CcbVehiclePartPageOptions` {#ccbvehiclepartpageoptions}
 
 <!-- ccb-lua-class:CcbVehiclePartPageOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:441</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L441)
@@ -3156,7 +3158,7 @@ Data structure for ccb vehicle part page options.
 | <code>offset?</code> | <code>integer</code> | Integer value for offset. |
 | <code>limit?</code> | <code>integer</code> | Integer value for limit. |
 
-### CcbVehiclePartServiceResult
+#### `CcbVehiclePartServiceResult` {#ccbvehiclepartserviceresult}
 
 <!-- ccb-lua-class:CcbVehiclePartServiceResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16704</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16704)
@@ -3169,7 +3171,7 @@ Data structure for ccb vehicle part service result.
 | --- | --- | --- |
 | <code>status</code> | <code>&quot;cancelled&quot;&#124;&quot;no_vehicle&quot;&#124;&quot;no_value&quot;&#124;&quot;no_output&quot;&#124;&quot;payment_cancelled&quot;&#124;&quot;invalidated&quot;&#124;&quot;repairing&quot;&#124;&quot;removing&quot;&#124;&quot;installing&quot;</code> | Immediate outcome of the service UI; a started activity has not yet completed. |
 
-### CcbVehiclePartSnapshot
+#### `CcbVehiclePartSnapshot` {#ccbvehiclepartsnapshot}
 
 <!-- ccb-lua-class:CcbVehiclePartSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16618</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16618)
@@ -3205,7 +3207,7 @@ Data structure for ccb vehicle part snapshot.
 | <code>features</code> | <code>table&lt;string, boolean&gt;</code> | Mapping table for features. |
 | <code>ammo?</code> | <code>table&lt;string, any&gt;</code> | Mapping table for ammo. |
 
-### CcbVehiclePartsPage
+#### `CcbVehiclePartsPage` {#ccbvehiclepartspage}
 
 <!-- ccb-lua-class:CcbVehiclePartsPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16644</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16644)
@@ -3225,7 +3227,7 @@ Data structure for ccb vehicle parts page.
 | <code>include_fake</code> | <code>boolean</code> | Boolean flag for include fake. |
 | <code>include_removed</code> | <code>boolean</code> | Boolean flag for include removed. |
 
-### CcbVehicleSnapshot
+#### `CcbVehicleSnapshot` {#ccbvehiclesnapshot}
 
 <!-- ccb-lua-class:CcbVehicleSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16654</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16654)
@@ -3252,7 +3254,7 @@ Data structure for ccb vehicle snapshot.
 | <code>motion</code> | <code>table&lt;string, any&gt;</code> | Detached motion state including gear/load, drive_layout, shaft_power_watts, wheel_power_watts and combined driveline_efficiency. |
 | <code>lift</code> | <code>table&lt;string, any&gt;</code> | Detached lift state. |
 
-### CcbVehicleSpawnOptions
+#### `CcbVehicleSpawnOptions` {#ccbvehiclespawnoptions}
 
 <!-- ccb-lua-class:CcbVehicleSpawnOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16684)
@@ -3269,7 +3271,7 @@ Data structure for ccb vehicle spawn options.
 | <code>merge_wrecks?</code> | <code>boolean</code> | Boolean flag for merge wrecks. |
 | <code>owner?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;faction&gt; |
 
-### CcbVehicleSpawnResult
+#### `CcbVehicleSpawnResult` {#ccbvehiclespawnresult}
 
 <!-- ccb-lua-class:CcbVehicleSpawnResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16691)
@@ -3283,7 +3285,7 @@ Data structure for ccb vehicle spawn result.
 | <code>handle</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | New exact Vehicle handle. |
 | <code>vehicle</code> | [<code>CcbVehicleSnapshot</code>](#ccbvehiclesnapshot) | Detached vehicle snapshot. |
 
-### CcbVehicleStopOptions
+#### `CcbVehicleStopOptions` {#ccbvehiclestopoptions}
 
 <!-- ccb-lua-class:CcbVehicleStopOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:445</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L445)
@@ -3296,7 +3298,7 @@ Data structure for ccb vehicle stop options.
 | --- | --- | --- |
 | <code>disable_cruise?</code> | <code>boolean</code> | Boolean flag for disable cruise. |
 
-### CcbVehicleTeleportOptions
+#### `CcbVehicleTeleportOptions` {#ccbvehicleteleportoptions}
 
 <!-- ccb-lua-class:CcbVehicleTeleportOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16810</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16810)
@@ -3309,7 +3311,7 @@ Data structure for ccb vehicle teleport options.
 | --- | --- | --- |
 | <code>force?</code> | <code>boolean</code> | Skip collision checks when teleporting. |
 
-### CcbVehicleValueOptions
+#### `CcbVehicleValueOptions` {#ccbvehiclevalueoptions}
 
 <!-- ccb-lua-class:CcbVehicleValueOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:448</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L448)
@@ -3322,7 +3324,7 @@ Data structure for ccb vehicle value options.
 | --- | --- | --- |
 | <code>post_cataclysm?</code> | <code>boolean</code> | Boolean flag for post cataclysm. |
 
-### CcbVehiclesLoadedOptions
+#### `CcbVehiclesLoadedOptions` {#ccbvehiclesloadedoptions}
 
 <!-- ccb-lua-class:CcbVehiclesLoadedOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16804</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16804)
@@ -3338,7 +3340,7 @@ Data structure for ccb vehicles loaded options.
 | <code>z_min?</code> | <code>integer</code> | Inclusive minimum z-level. |
 | <code>z_max?</code> | <code>integer</code> | Inclusive maximum z-level. |
 
-### CcbWeatherCurrentSnapshot
+#### `CcbWeatherCurrentSnapshot` {#ccbweathercurrentsnapshot}
 
 <!-- ccb-lua-class:CcbWeatherCurrentSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15551</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15551)
@@ -3364,7 +3366,7 @@ Data structure for ccb weather current snapshot.
 | <code>wind_direction_override_degrees?</code> | <code>integer</code> | Wind-direction override, when present. |
 | <code>precise</code> | [<code>CcbWeatherPointSnapshot</code>](#ccbweatherpointsnapshot) | Precise current weather sample. |
 
-### CcbWeatherForecastOptions
+#### `CcbWeatherForecastOptions` {#ccbweatherforecastoptions}
 
 <!-- ccb-lua-class:CcbWeatherForecastOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15598</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15598)
@@ -3381,7 +3383,7 @@ Data structure for ccb weather forecast options.
 | <code>limit?</code> | <code>integer</code> | Number of samples, bounded to 0..168. |
 | <code>respect_override?</code> | <code>boolean</code> | Whether the weather override affects conditions. |
 
-### CcbWeatherForecastPage
+#### `CcbWeatherForecastPage` {#ccbweatherforecastpage}
 
 <!-- ccb-lua-class:CcbWeatherForecastPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15605</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15605)
@@ -3400,7 +3402,7 @@ Data structure for ccb weather forecast page.
 | <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Effective absolute map-square position. |
 | <code>respected_override</code> | <code>boolean</code> | Whether an active weather override was applied. |
 
-### CcbWeatherGeneratorSnapshot
+#### `CcbWeatherGeneratorSnapshot` {#ccbweathergeneratorsnapshot}
 
 <!-- ccb-lua-class:CcbWeatherGeneratorSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15583</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15583)
@@ -3425,7 +3427,7 @@ Data structure for ccb weather generator snapshot.
 | <code>whitelist</code> | [<code>CcbWeatherStringPage</code>](#ccbweatherstringpage) | Configuration field for whitelist. |
 | <code>sorted_weather</code> | [<code>CcbWeatherTypeIdPage</code>](#ccbweathertypeidpage) | Configuration field for sorted weather. |
 
-### CcbWeatherLightOverrideResult
+#### `CcbWeatherLightOverrideResult` {#ccbweatherlightoverrideresult}
 
 <!-- ccb-lua-class:CcbWeatherLightOverrideResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15660</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15660)
@@ -3443,7 +3445,7 @@ Data structure for ccb weather light override result.
 | <code>accepted</code> | <code>boolean</code> | Whether the custom-light override was accepted. |
 | <code>replaced</code> | <code>boolean</code> | Whether an existing keyed event was replaced; append_light_event always returns false. |
 
-### CcbWeatherLimits
+#### `CcbWeatherLimits` {#ccbweatherlimits}
 
 <!-- ccb-lua-class:CcbWeatherLimits -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15614</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15614)
@@ -3469,7 +3471,7 @@ Data structure for ccb weather limits.
 | <code>maximum_custom_light_key_bytes</code> | <code>integer</code> | Maximum key length accepted by override_light; append_light_event preserves native keys without this limit. |
 | <code>maximum_pending_custom_light_events</code> | <code>integer</code> | Maximum pending events accepted by override_light; append_light_event appends without this limit. |
 
-### CcbWeatherListOptions
+#### `CcbWeatherListOptions` {#ccbweatherlistoptions}
 
 <!-- ccb-lua-class:CcbWeatherListOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15518</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15518)
@@ -3486,7 +3488,7 @@ Data structure for ccb weather list options.
 | <code>dangerous?</code> | <code>boolean</code> | Filter by the dangerous flag. |
 | <code>rains?</code> | <code>boolean</code> | Filter by the rains flag. |
 
-### CcbWeatherListPage
+#### `CcbWeatherListPage` {#ccbweatherlistpage}
 
 <!-- ccb-lua-class:CcbWeatherListPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15525</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15525)
@@ -3504,7 +3506,7 @@ Data structure for ccb weather list page.
 | <code>limit</code> | <code>integer</code> | Effective page limit. |
 | <code>truncated</code> | <code>boolean</code> | True when the page limit capped the result. |
 
-### CcbWeatherPointSnapshot
+#### `CcbWeatherPointSnapshot` {#ccbweatherpointsnapshot}
 
 <!-- ccb-lua-class:CcbWeatherPointSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15533</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15533)
@@ -3532,7 +3534,7 @@ Data structure for ccb weather point snapshot.
 | <code>is_day</code> | <code>boolean</code> | Boolean flag for is day. |
 | <code>is_night</code> | <code>boolean</code> | Boolean flag for is night. |
 
-### CcbWeatherSeasonModifiers
+#### `CcbWeatherSeasonModifiers` {#ccbweatherseasonmodifiers}
 
 <!-- ccb-lua-class:CcbWeatherSeasonModifiers -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15573)
@@ -3546,7 +3548,7 @@ Data structure for ccb weather season modifiers.
 | <code>temperature_modifier</code> | <code>integer</code> | Integer value for temperature modifier. |
 | <code>humidity_modifier</code> | <code>integer</code> | Integer value for humidity modifier. |
 
-### CcbWeatherSeasonalSnapshot
+#### `CcbWeatherSeasonalSnapshot` {#ccbweatherseasonalsnapshot}
 
 <!-- ccb-lua-class:CcbWeatherSeasonalSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15577</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15577)
@@ -3562,7 +3564,7 @@ Data structure for ccb weather seasonal snapshot.
 | <code>autumn</code> | [<code>CcbWeatherSeasonModifiers</code>](#ccbweatherseasonmodifiers) | Configuration field for autumn. |
 | <code>winter</code> | [<code>CcbWeatherSeasonModifiers</code>](#ccbweatherseasonmodifiers) | Configuration field for winter. |
 
-### CcbWeatherSnapshot
+#### `CcbWeatherSnapshot` {#ccbweathersnapshot}
 
 <!-- ccb-lua-class:CcbWeatherSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20643</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20643)
@@ -3578,7 +3580,7 @@ Data structure for ccb weather snapshot.
 | <code>wind_speed</code> | <code>number</code> | Numeric value for wind speed. |
 | <code>wind_direction</code> | <code>number</code> | Numeric value for wind direction. |
 
-### CcbWeatherSourcePage
+#### `CcbWeatherSourcePage` {#ccbweathersourcepage}
 
 <!-- ccb-lua-class:CcbWeatherSourcePage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15487</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15487)
@@ -3594,7 +3596,7 @@ Data structure for ccb weather source page.
 | <code>returned</code> | <code>integer</code> | Number of sources returned in the bounded page. |
 | <code>truncated</code> | <code>boolean</code> | True when the native source list exceeded the nested bound. |
 
-### CcbWeatherSourceSnapshot
+#### `CcbWeatherSourceSnapshot` {#ccbweathersourcesnapshot}
 
 <!-- ccb-lua-class:CcbWeatherSourceSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15483</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15483)
@@ -3608,7 +3610,7 @@ Data structure for ccb weather source snapshot.
 | <code>weather</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;weather_type&gt; Source weather type. |
 | <code>mod</code> | <code>string</code> | Mod id that supplied the source. |
 
-### CcbWeatherStringPage
+#### `CcbWeatherStringPage` {#ccbweatherstringpage}
 
 <!-- ccb-lua-class:CcbWeatherStringPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15567</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15567)
@@ -3624,7 +3626,7 @@ Data structure for ccb weather string page.
 | <code>returned</code> | <code>integer</code> | Number of strings returned. |
 | <code>truncated</code> | <code>boolean</code> | True when the native list exceeded the nested bound. |
 
-### CcbWeatherTypeIdPage
+#### `CcbWeatherTypeIdPage` {#ccbweathertypeidpage}
 
 <!-- ccb-lua-class:CcbWeatherTypeIdPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15477</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15477)
@@ -3640,7 +3642,7 @@ Data structure for ccb weather type id page.
 | <code>returned</code> | <code>integer</code> | Number of ids returned in the bounded page. |
 | <code>truncated</code> | <code>boolean</code> | True when the native list exceeded the nested bound. |
 
-### CcbWeatherTypeSnapshot
+#### `CcbWeatherTypeSnapshot` {#ccbweathertypesnapshot}
 
 <!-- ccb-lua-class:CcbWeatherTypeSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15493)
@@ -3675,7 +3677,7 @@ Data structure for ccb weather type snapshot.
 | <code>required_weathers</code> | [<code>CcbWeatherTypeIdPage</code>](#ccbweathertypeidpage) | Configuration field for required weathers. |
 | <code>sources</code> | [<code>CcbWeatherSourcePage</code>](#ccbweathersourcepage) | Configuration field for sources. |
 
-### CcbWeatherWindOptions
+#### `CcbWeatherWindOptions` {#ccbweatherwindoptions}
 
 <!-- ccb-lua-class:CcbWeatherWindOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15654</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15654)
@@ -3691,7 +3693,7 @@ Data structure for ccb weather wind options.
 | <code>clear_speed?</code> | <code>boolean</code> | Clear the wind-speed override. |
 | <code>clear_direction?</code> | <code>boolean</code> | Clear the wind-direction override. |
 
-### CcbWorldFindLocationOptions
+#### `CcbWorldFindLocationOptions` {#ccbworldfindlocationoptions}
 
 <!-- ccb-lua-class:CcbWorldFindLocationOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:766</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L766)
@@ -3711,7 +3713,7 @@ Data structure for ccb world find location options.
 | <code>passable_only?</code> | <code>boolean</code> | Require a passable random-placement result. |
 | <code>allow_unloaded_candidates?</code> | <code>boolean</code> | Allow random positions beyond the selected map's bounds. Defaults to false. |
 
-### CcbWorldFindLocationResult
+#### `CcbWorldFindLocationResult` {#ccbworldfindlocationresult}
 
 <!-- ccb-lua-class:CcbWorldFindLocationResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:776</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L776)
@@ -3731,7 +3733,7 @@ Data structure for ccb world find location result.
 | <code>position?</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Final absolute map-square position; present when found is true. |
 | <code>distance_from_origin?</code> | <code>integer</code> | Chebyshev distance from the requested origin. |
 
-### CcbWorldLocationCopyResult
+#### `CcbWorldLocationCopyResult` {#ccbworldlocationcopyresult}
 
 <!-- ccb-lua-class:CcbWorldLocationCopyResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:614</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L614)
@@ -3749,7 +3751,7 @@ Data structure for ccb world location copy result.
 | <code>keys</code> | <code>string[]</code> | Four event keys in submap x-then-y order. |
 | <code>events</code> | <code>integer</code> | Number of scheduled submap events; currently four. |
 
-### CcbWorldLocationRevertResult
+#### `CcbWorldLocationRevertResult` {#ccbworldlocationrevertresult}
 
 <!-- ccb-lua-class:CcbWorldLocationRevertResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:607</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L607)
@@ -3766,7 +3768,7 @@ Data structure for ccb world location revert result.
 | <code>keys</code> | <code>string[]</code> | Four event keys in submap x-then-y order. |
 | <code>events</code> | <code>integer</code> | Number of scheduled submap events; currently four. |
 
-### CcbWorldLocationSelector
+#### `CcbWorldLocationSelector` {#ccbworldlocationselector}
 
 <!-- ccb-lua-class:CcbWorldLocationSelector -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:762</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L762)
@@ -3780,7 +3782,7 @@ Data structure for ccb world location selector.
 | <code>kind</code> | <code>string</code> | Native selector kind: terrain, furniture, field, trap, monster, species, npc, or zone. |
 | <code>id?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | Optional id whose kind must match `kind`. |
 
-### CcbWorldNearbyOptions
+#### `CcbWorldNearbyOptions` {#ccbworldnearbyoptions}
 
 <!-- ccb-lua-class:CcbWorldNearbyOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:631</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L631)
@@ -3797,7 +3799,7 @@ Data structure for ccb world nearby options.
 | <code>limit?</code> | <code>integer</code> | Bounded page size. |
 | <code>filters?</code> | <code>table&lt;string, any&gt;</code> | Optional item filter predicates. |
 
-### CcbWorldNearbyPoint
+#### `CcbWorldNearbyPoint` {#ccbworldnearbypoint}
 
 <!-- ccb-lua-class:CcbWorldNearbyPoint -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L592)
@@ -3811,7 +3813,7 @@ Data structure for ccb world nearby point.
 | <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute map-square position. |
 | <code>distance</code> | <code>integer</code> | Chebyshev distance from the requested origin. |
 
-### CcbWorldNearbyPointsPage
+#### `CcbWorldNearbyPointsPage` {#ccbworldnearbypointspage}
 
 <!-- ccb-lua-class:CcbWorldNearbyPointsPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:596</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L596)
@@ -3832,7 +3834,7 @@ Data structure for ccb world nearby points page.
 | <code>returned</code> | <code>integer</code> | Number of points in this page. |
 | <code>has_more</code> | <code>boolean</code> | Whether another page is available. |
 
-### CcbWorldPlaceNameOverrideResult
+#### `CcbWorldPlaceNameOverrideResult` {#ccbworldplacenameoverrideresult}
 
 <!-- ccb-lua-class:CcbWorldPlaceNameOverrideResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:834</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L834)
@@ -3847,7 +3849,7 @@ Data structure for ccb world place name override result.
 | <code>when</code> | [<code>TimePoint</code>](entrypoint-and-core.md#timepoint) | Native due time for the queued override. |
 | <code>key</code> | <code>string</code> | Native event key. |
 
-### CcbWorldPointsNearbyOptions
+#### `CcbWorldPointsNearbyOptions` {#ccbworldpointsnearbyoptions}
 
 <!-- ccb-lua-class:CcbWorldPointsNearbyOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:586</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L586)
@@ -3863,7 +3865,7 @@ Data structure for ccb world points nearby options.
 | <code>offset?</code> | <code>integer</code> | Nonnegative page offset; native maximum is 1,000,000. |
 | <code>limit?</code> | <code>integer</code> | Nonnegative page size; native maximum is 1024. |
 
-### CcbWorldRegionOptions
+#### `CcbWorldRegionOptions` {#ccbworldregionoptions}
 
 <!-- ccb-lua-class:CcbWorldRegionOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:622</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L622)
@@ -3882,7 +3884,7 @@ Data structure for ccb world region options.
 | <code>field_limit?</code> | <code>integer</code> | Per-tile field cap. |
 | <code>filters?</code> | <code>table&lt;string, any&gt;</code> | Optional region filter predicates. |
 
-### CcbWorldRescheduleEventsResult
+#### `CcbWorldRescheduleEventsResult` {#ccbworldrescheduleeventsresult}
 
 <!-- ccb-lua-class:CcbWorldRescheduleEventsResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:847</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L847)
@@ -3897,7 +3899,7 @@ Data structure for ccb world reschedule events result.
 | <code>matched</code> | <code>integer</code> | Number of queued timed events with this exact key. |
 | <code>when</code> | [<code>TimePoint</code>](entrypoint-and-core.md#timepoint) | Due time assigned to matching events, also returned when none matched. |
 
-### CcbWorldSpawnItemResult
+#### `CcbWorldSpawnItemResult` {#ccbworldspawnitemresult}
 
 <!-- ccb-lua-class:CcbWorldSpawnItemResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:739</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L739)
@@ -3916,7 +3918,7 @@ Data structure for ccb world spawn item result.
 | <code>instances</code> | <code>integer</code> | Number of item handles returned. |
 | <code>items</code> | <code>CcbWorldSpawnedItem[]</code> | Dense one-based handles for added map items. |
 
-### CcbWorldSpawnedItem
+#### `CcbWorldSpawnedItem` {#ccbworldspawneditem}
 
 <!-- ccb-lua-class:CcbWorldSpawnedItem -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:732</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L732)
@@ -3933,7 +3935,7 @@ Data structure for ccb world spawned item.
 | <code>name</code> | <code>string</code> | Localized native item name. |
 | <code>charges</code> | <code>integer</code> | Native charge count reported for the spawned instance. |
 
-### CcbWorldTransformRadiusOptions
+#### `CcbWorldTransformRadiusOptions` {#ccbworldtransformradiusoptions}
 
 <!-- ccb-lua-class:CcbWorldTransformRadiusOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:792</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L792)
@@ -3947,7 +3949,7 @@ Data structure for ccb world transform radius options.
 | <code>delay?</code> | [<code>TimeDuration</code>](entrypoint-and-core.md#timeduration) | Non-negative delay up to 10000 days; zero applies immediately. |
 | <code>key?</code> | <code>string</code> | Optional timed-event key, at most 256 UTF-8 bytes. |
 
-### CcbWorldTransformRadiusResult
+#### `CcbWorldTransformRadiusResult` {#ccbworldtransformradiusresult}
 
 <!-- ccb-lua-class:CcbWorldTransformRadiusResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:796</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L796)
@@ -3965,7 +3967,7 @@ Data structure for ccb world transform radius result.
 | <code>when?</code> | [<code>TimePoint</code>](entrypoint-and-core.md#timepoint) | Scheduled time when `scheduled` is true. |
 | <code>key?</code> | <code>string</code> | Timed-event key when `scheduled` is true. |
 
-### CcbWorldVehicleQueryOptions
+#### `CcbWorldVehicleQueryOptions` {#ccbworldvehiclequeryoptions}
 
 <!-- ccb-lua-class:CcbWorldVehicleQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:638</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L638)
@@ -3981,7 +3983,7 @@ Data structure for ccb world vehicle query options.
 | <code>uses_energy?</code> | <code>boolean</code> | Filter to vehicles using energy. |
 | <code>filters?</code> | <code>table&lt;string, any&gt;</code> | Optional vehicle filter predicates. |
 
-### CcbZoneCreateOptions
+#### `CcbZoneCreateOptions` {#ccbzonecreateoptions}
 
 <!-- ccb-lua-class:CcbZoneCreateOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15812)
@@ -4001,7 +4003,7 @@ Data structure for ccb zone create options.
 | <code>enabled?</code> | <code>boolean</code> | Whether the zone is enabled. |
 | <code>kind</code> | <code>&#x27;global&#x27;&#124;&#x27;personal&#x27;</code> | Zone storage and position kind; required. |
 
-### CcbZoneListOptions
+#### `CcbZoneListOptions` {#ccbzonelistoptions}
 
 <!-- ccb-lua-class:CcbZoneListOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15761</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15761)
@@ -4019,7 +4021,7 @@ Data structure for ccb zone list options.
 | <code>type?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;zone&gt; |
 | <code>kind?</code> | <code>&#x27;global&#x27;&#124;&#x27;personal&#x27;&#124;&#x27;vehicle&#x27;</code> | Filter by zone storage and position kind. |
 
-### CcbZoneListPage
+#### `CcbZoneListPage` {#ccbzonelistpage}
 
 <!-- ccb-lua-class:CcbZoneListPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15802</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15802)
@@ -4039,7 +4041,7 @@ Data structure for ccb zone list page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>has_more</code> | <code>boolean</code> | Boolean flag for has more. |
 
-### CcbZoneMutationResult
+#### `CcbZoneMutationResult` {#ccbzonemutationresult}
 
 <!-- ccb-lua-class:CcbZoneMutationResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15822</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15822)
@@ -4053,7 +4055,7 @@ Data structure for ccb zone mutation result.
 | <code>changed</code> | <code>boolean</code> | Whether the requested mutation changed the zone. |
 | <code>zone</code> | [<code>CcbZoneSnapshot</code>](#ccbzonesnapshot) | Resulting detached zone snapshot. |
 
-### CcbZoneOptionDescription
+#### `CcbZoneOptionDescription` {#ccbzoneoptiondescription}
 
 <!-- ccb-lua-class:CcbZoneOptionDescription -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15769</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15769)
@@ -4067,7 +4069,7 @@ Data structure for ccb zone option description.
 | <code>label</code> | <code>string</code> | Human-readable option label. |
 | <code>value</code> | <code>string</code> | Current option value. |
 
-### CcbZoneOptionPage
+#### `CcbZoneOptionPage` {#ccbzoneoptionpage}
 
 <!-- ccb-lua-class:CcbZoneOptionPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15773</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15773)
@@ -4083,7 +4085,7 @@ Data structure for ccb zone option page.
 | <code>returned</code> | <code>integer</code> | Number of option descriptions returned. |
 | <code>truncated</code> | <code>boolean</code> | True when the nested option bound capped the page. |
 
-### CcbZoneRemoveResult
+#### `CcbZoneRemoveResult` {#ccbzoneremoveresult}
 
 <!-- ccb-lua-class:CcbZoneRemoveResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15826)
@@ -4097,7 +4099,7 @@ Data structure for ccb zone remove result.
 | <code>removed</code> | <code>boolean</code> | Whether the zone was removed. |
 | <code>zone</code> | [<code>CcbZoneSnapshot</code>](#ccbzonesnapshot) | Detached snapshot of the removed zone. |
 
-### CcbZoneSnapshot
+#### `CcbZoneSnapshot` {#ccbzonesnapshot}
 
 <!-- ccb-lua-class:CcbZoneSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15782</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15782)
@@ -4127,7 +4129,7 @@ Personal-zone position round-trips through `set_position` use the optional relat
 | <code>has_options</code> | <code>boolean</code> | Whether the zone has configurable options. |
 | <code>options</code> | [<code>CcbZoneOptionPage</code>](#ccbzoneoptionpage) | Basic bounded option-description page. |
 
-### CcbZoneTypeListOptions
+#### `CcbZoneTypeListOptions` {#ccbzonetypelistoptions}
 
 <!-- ccb-lua-class:CcbZoneTypeListOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15748</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15748)
@@ -4142,7 +4144,7 @@ Data structure for ccb zone type list options.
 | <code>limit?</code> | <code>integer</code> | Integer value for limit. |
 | <code>query?</code> | <code>string</code> | String or ID for query. |
 
-### CcbZoneTypePage
+#### `CcbZoneTypePage` {#ccbzonetypepage}
 
 <!-- ccb-lua-class:CcbZoneTypePage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15753)
@@ -4160,7 +4162,7 @@ Data structure for ccb zone type page.
 | <code>returned</code> | <code>integer</code> | Integer value for returned. |
 | <code>has_more</code> | <code>boolean</code> | Boolean flag for has more. |
 
-### CcbZoneTypeSnapshot
+#### `CcbZoneTypeSnapshot` {#ccbzonetypesnapshot}
 
 <!-- ccb-lua-class:CcbZoneTypeSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15744</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15744)

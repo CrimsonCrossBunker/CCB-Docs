@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 683a37c61d6fee6a6fcb11a74a6df7cdf2726c8a905b5ccda6f0e0af6c7263f0
+translation_source_fingerprint: 1505fe9e1dfed9b966d9e34f197d9dd7c3d325b662436d30cc1ce084fb63f649
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -89,9 +89,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>ccb.runtime.migrate_task_payload(handler_id, from_version, to_version, callback)</code> | <code>handler_id</code>: <code>string</code>：目标回调名称。<br><code>from_version</code>: <code>integer</code>：旧版本号。<br><code>to_version</code>: <code>integer</code>：新版本号。<br><code>callback</code>: <code>fun(payload: table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;, migration: PlatformTaskMigration): table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code>：接收旧表并返回新表的升级函数。 | 无返回值（仅执行操作） | 登记定时任务自定义数据的版本升级函数，在旧版本任务执行前自动把字段改成新格式。 |
 | <code>ccb.runtime.on(event_name, handler_id)</code> | <code>event_name</code>: <code>string</code>：生命周期事件名。<br><code>handler_id</code>: <code>string&#124;fun(payload?: any): any</code>：已登记的回调名称，也可直接传函数（如需跨存档请用回调名称）。 | 无返回值（仅执行操作） | 订阅平台生命周期事件（如 `world_ready`、`character_loaded`）。 |
 
-## 类型与函数详情
+## 模块与函数详解
 
-### CcbPlatformRuntime
+### 事件与回调入口 · `ccb.runtime` {#ccbplatformruntime}
 
 <!-- ccb-lua-class:CcbPlatformRuntime -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12699)
@@ -246,7 +246,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
   ccb.runtime.on("world_ready", "welcome")
   ```
 
-### CcbPlatformNativeEventsApi
+### `ccb.services.native_events` {#ccbplatformnativeeventsapi}
 
 <!-- ccb-lua-class:CcbPlatformNativeEventsApi -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7658</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7658)
@@ -266,7 +266,387 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 - **返回值**
     - 返回布尔值，表示事件是否成功派出。
 
-### ActivityPolicyPayload
+### `CcbHooksNative` {#ccbhooksnative}
+
+<!-- ccb-lua-class:CcbHooksNative -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22073</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22073)
+
+挂载于 `ccb._hooks_native` 的底层 C++ `HookRegistry` 原生桥接表，负责跨 Mod 钩子的注册、冻结槽位解析、跨 Lua 状态参数封送、纯度守卫（Purity Guard）、递归深度追踪以及持久化钩子任务调度。常规 Mod 代码应始终使用高层模块 `require("ccb_hooks")`（如 `hooks.define`、`hooks.call`、`hooks.query`、`hooks.emit`、`hooks.schedule`），切勿绕过封装层直接操作此内部桥接表。
+
+**函数与方法 (22):**
+
+<!-- ccb-lua-function:CcbHooksNative.call_by_id -->
+#### `CcbHooksNative.call_by_id(id, p, caller_chain)` {#ccbhooksnative-call_by_id}
+
+在 `hooks_frozen` 冻结完成后，按规范钩子 ID 查找并分发一个 `action` 钩子（若目标为 `query` 钩子则自动转入查询路径，若为 `event` 钩子则抛出异常）。参数表经跨状态封送后依次穿过所有 `wrap` 包装器并抵达最终胜出的 `run` 函数。
+
+- **参数**
+    - `id`（<code>string</code>）— 已注册的规范钩子 ID 字符串（形如 `<prefix>:<domain>.<action>`）。
+    - `p`（<code>table&lt;string, any&gt;</code>）— 传递给钩子处理链的键值参数表（`table<string, any>`）。
+    - `caller_chain`（<code>string[]</code>，可选）— 可选的当前本端 Lua 快速路径调用栈（`string[]` 字符串数组表），用于同步跨状态递归深度与错误追踪链；省略时表示无本端挂起栈帧。
+- **返回值**
+    - 返回钩子包装链与最终 run 函数经跨状态解封后的全部返回值（可变多返回值）。
+
+<!-- ccb-lua-function:CcbHooksNative.call_slot -->
+#### `CcbHooksNative.call_slot(slot_id, p, caller_chain)` {#ccbhooksnative-call_slot}
+
+在 `hooks_frozen` 冻结完成后，直接按 1 起始的整数槽位编号分发 `action` 钩子（若对应 `query` 钩子则自动转入 `query_slot`，对应 `event` 钩子则报错），避免运行期按字符串重复检索槽位。
+
+- **参数**
+    - `slot_id`（<code>integer</code>）— 冻结后分配给目标钩子的正整数槽位编号。
+    - `p`（<code>table&lt;string, any&gt;</code>）— 传递给钩子处理链的键值参数表（`table<string, any>`）。
+    - `caller_chain`（<code>string[]</code>，可选）— 可选的当前本端 Lua 快速路径调用栈（`string[]` 字符串数组表）；省略时表示无本端挂起栈帧。
+- **返回值**
+    - 返回钩子处理链经跨状态解封后的全部返回值（可变多返回值）。
+
+<!-- ccb-lua-function:CcbHooksNative.emit_by_id -->
+#### `CcbHooksNative.emit_by_id(id, p, caller_chain)` {#ccbhooksnative-emit_by_id}
+
+在 `hooks_frozen` 冻结完成后，按规范钩子 ID 广播一个 `event` 事件钩子，按解析后的顺序依次运行所有已注册的事件监听器（若目标不是 `event` 钩子则抛出参数异常）。
+
+- **参数**
+    - `id`（<code>string</code>）— 已注册的 `event` 类型规范钩子 ID 字符串。
+    - `p`（<code>table&lt;string, any&gt;</code>）— 广播给各事件监听器的事件参数表（`table<string, any>`）。
+    - `caller_chain`（<code>string[]</code>，可选）— 可选的当前本端 Lua 快速路径调用栈（`string[]` 字符串数组表），用于递归深度上限检查；省略时视为空链。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:CcbHooksNative.emit_slot -->
+#### `CcbHooksNative.emit_slot(slot_id, p, caller_chain)` {#ccbhooksnative-emit_slot}
+
+在 `hooks_frozen` 冻结完成后，直接按整数槽位编号广播 `event` 事件钩子并依次通知全部活跃订阅者；对非 `event` 槽位触发会抛出异常。
+
+- **参数**
+    - `slot_id`（<code>integer</code>）— 冻结后分配给目标 `event` 钩子的正整数槽位编号。
+    - `p`（<code>table&lt;string, any&gt;</code>）— 广播给各事件监听器的事件参数表（`table<string, any>`）。
+    - `caller_chain`（<code>string[]</code>，可选）— 可选的当前本端 Lua 快速路径调用栈（`string[]` 字符串数组表）；省略时视为空链。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:CcbHooksNative.eval_when_by_id -->
+#### `CcbHooksNative.eval_when_by_id(id, p, caller_chain)` {#ccbhooksnative-eval_when_by_id}
+
+在只读纯度守卫（Purity Guard）下按规范钩子 ID 单独求值 `action` 或 `query` 钩子的 `when` 前置谓词；若该钩子未定义 `when` 谓词则直接返回 `true`，对 `event` 钩子求值会抛出异常。
+
+- **参数**
+    - `id`（<code>string</code>）— 已注册的 `action` 或 `query` 规范钩子 ID 字符串。
+    - `p`（<code>table&lt;string, any&gt;</code>）— 传递给 `when` 谓词函数的参数表（`table<string, any>`）。
+    - `caller_chain`（<code>string[]</code>，可选）— 可选的当前本端 Lua 快速路径调用栈（`string[]` 字符串数组表）；省略时视为空链。
+- **返回值**
+    - 返回布尔值：谓词返回 Lua 真值（或该钩子未定义 when 谓词）时返回 true，否则返回 false。
+
+<!-- ccb-lua-function:CcbHooksNative.eval_when_slot -->
+#### `CcbHooksNative.eval_when_slot(slot_id, p, caller_chain)` {#ccbhooksnative-eval_when_slot}
+
+在只读纯度守卫保护下直接按整数槽位编号单独求值 `action` 或 `query` 钩子胜出的 `when` 前置谓词；未定义 `when` 时返回 `true`，对 `event` 槽位求值会报错。
+
+- **参数**
+    - `slot_id`（<code>integer</code>）— 冻结后分配给目标 `action` 或 `query` 钩子的正整数槽位编号。
+    - `p`（<code>table&lt;string, any&gt;</code>）— 传递给 `when` 谓词函数的参数表（`table<string, any>`）。
+    - `caller_chain`（<code>string[]</code>，可选）— 可选的当前本端 Lua 快速路径调用栈（`string[]` 字符串数组表）；省略时视为空链。
+- **返回值**
+    - 返回布尔值：谓词返回 Lua 真值（或该钩子未定义 when 谓词）时返回 true，否则返回 false。
+
+<!-- ccb-lua-function:CcbHooksNative.is_dev_mode -->
+#### `CcbHooksNative.is_dev_mode()` {#ccbhooksnative-is_dev_mode}
+
+查询引擎当前是否开启钩子开发期严格检查模式（在测试模式、调试模式、非 `NDEBUG` 构建或环境变量 `CCB_HOOK_DEV_CHECKS` 非零时开启）。`ccb_hooks` 据此决定是否在冻结时编译参数 schema 校验器并在本端快速查询中强制启用纯度守卫。
+
+- **参数**
+    - 无需传参
+- **返回值**
+    - 返回布尔值：已启用钩子开发期检查时为 true，否则为 false。
+
+<!-- ccb-lua-function:CcbHooksNative.is_frozen -->
+#### `CcbHooksNative.is_frozen()` {#ccbhooksnative-is_frozen}
+
+查询当前会话的 `HookRegistry` 是否已完成冲突消解并进入 `hooks_frozen` 冻结状态。冻结前无法分发钩子，冻结后无法再注册或改写任何钩子。
+
+- **参数**
+    - 无需传参
+- **返回值**
+    - 返回布尔值：钩子注册表已冻结时为 true，仍处于注册阶段时为 false。
+
+<!-- ccb-lua-function:CcbHooksNative.max_depth -->
+#### `CcbHooksNative.max_depth()` {#ccbhooksnative-max_depth}
+
+读取原生 `HookRegistry` 允许的最大钩子嵌套递归深度上限（当前引擎常量为 `64`），供 Lua 层快速分发栈对齐溢出阈值。
+
+- **参数**
+    - 无需传参
+- **返回值**
+    - 返回正整数，表示允许的最大钩子嵌套递归深度（64）。
+
+<!-- ccb-lua-function:CcbHooksNative.normalize_prefix -->
+#### `CcbHooksNative.normalize_prefix(mod_id)` {#ccbhooksnative-normalize_prefix}
+
+将 Mod ID 转换为该 Mod 定义钩子时必须使用的规范命名空间前缀（转小写并对特定内置/官方移植 Mod 应用固定短前缀映射，如 `"ccb"` 转为 `"dda"`、`"mindovermatter"` 转为 `"mom"`、`"xedra_evolved"` 转为 `"xedra"`、`"desertpack"` 转为 `"desert_region"`、`"perk_melee_system"` 转为 `"perk_melee"`）。
+
+- **参数**
+    - `mod_id`（<code>string</code>）— 待规范化的 Mod ID 字符串。
+- **返回值**
+    - 返回规范化后的小写钩子前缀字符串（即钩子 ID 冒号前的 `<prefix>`）。
+
+<!-- ccb-lua-function:CcbHooksNative.query_by_id -->
+#### `CcbHooksNative.query_by_id(id, p, caller_chain)` {#ccbhooksnative-query_by_id}
+
+在只读纯度守卫保护下按规范钩子 ID 进行无副作用查询：目标为 `query` 钩子时先求值 `when`（若返回假值或无返回值则直接短路返回该假值或 `nil`），通过后再运行包装链与 `run`；目标为 `action` 钩子时仅求值并返回其 `when` 谓词结果。不可对 `event` 钩子使用。
+
+- **参数**
+    - `id`（<code>string</code>）— 已注册的 `query` 或 `action` 规范钩子 ID 字符串。
+    - `p`（<code>table&lt;string, any&gt;</code>）— 传递给查询钩子的参数表（`table<string, any>`）。
+    - `caller_chain`（<code>string[]</code>，可选）— 可选的当前本端 Lua 快速路径调用栈（`string[]` 字符串数组表）；省略时视为空链。
+- **返回值**
+    - 返回查询结果（可变多返回值）：query 钩子返回解封后的结果（或被 when 短路时的假值/nil），action 钩子返回 when 判定的布尔值。
+
+<!-- ccb-lua-function:CcbHooksNative.query_slot -->
+#### `CcbHooksNative.query_slot(slot_id, p, caller_chain)` {#ccbhooksnative-query_slot}
+
+在只读纯度守卫保护下直接按整数槽位编号进行无副作用查询（`query` 钩子先验 `when` 再跑 `run` 链，`action` 钩子仅求值 `when` 谓词，`event` 钩子抛出异常）。
+
+- **参数**
+    - `slot_id`（<code>integer</code>）— 冻结后分配给目标 `query` 或 `action` 钩子的正整数槽位编号。
+    - `p`（<code>table&lt;string, any&gt;</code>）— 传递给查询钩子的参数表（`table<string, any>`）。
+    - `caller_chain`（<code>string[]</code>，可选）— 可选的当前本端 Lua 快速路径调用栈（`string[]` 字符串数组表）；省略时视为空链。
+- **返回值**
+    - 返回查询结果（可变多返回值）：query 钩子返回解封后的结果（或被 when 短路时的假值/nil），action 钩子返回布尔值。
+
+<!-- ccb-lua-function:CcbHooksNative.register_character_recurring -->
+#### `CcbHooksNative.register_character_recurring(opts)` {#ccbhooksnative-register_character_recurring}
+
+向当前 Mod 运行时注册一条角色级周期性触发钩子规则（底层支撑 `hooks.every({ scope = "character", ... })`）。单个 Mod 可注册的角色周期处理器数量受引擎上限保护，且到期回合存储变量键不可冲突。
+
+- **参数**
+    - `opts`（[<code>CcbNativeHookCharacterRecurringSpec</code>](#ccbnativehookcharacterrecurringspec)）— `CcbNativeHookCharacterRecurringSpec` 配置表：必填合法规范钩子 ID `hook_id` 与触发间隔 `interval`（正整数回合数，或动态计算回合间隔的函数）；可选填 `deact_key`（停用标记变量键）、`legacy_due_key`（自定义到期时间变量键，省略时按 `hook_id` 哈希生成）和 `avatar_only`（是否仅对玩家主角运行，省略时默认为 `true`）。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:CcbHooksNative.register_define -->
+#### `CcbHooksNative.register_define(spec)` {#ccbhooksnative-register_define}
+
+在 `hooks_frozen` 冻结前向原生 `HookRegistry` 注册新钩子定义。`spec.id` 必须满足 `<prefix>:<domain>.<action>` 小写标识符格式且前缀须与当前 Mod 经 `normalize_prefix` 所得前缀一致；同一 Mod 内不可重复定义同一 ID。
+
+- **参数**
+    - `spec`（[<code>CcbNativeHookDefineSpec</code>](#ccbnativehookdefinespec)）— `CcbNativeHookDefineSpec` 定义表：必填规范钩子 `id`、类型 `kind`（`'action'`、`'query'` 或 `'event'`）以及参数 schema 表 `params`（无参数时传 `{}`）；`action` 与 `query` 须提供 `run` 函数且可选提供 `when` 谓词，`event` 不得声明 `when`。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:CcbHooksNative.register_on -->
+#### `CcbHooksNative.register_on(id, fn)` {#ccbhooksnative-register_on}
+
+在 `hooks_frozen` 冻结前为指定的 `event` 事件钩子注册监听器函数；事件触发时所有订阅监听器按冻结解析顺序依次运行。
+
+- **参数**
+    - `id`（<code>string</code>）— 目标事件钩子的规范 ID 字符串。
+    - `fn`（<code>fun(p: table&lt;string, any&gt;)</code>）— 接收事件载荷表 `p` 的监听回调函数 `fun(p: table<string, any>)`。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:CcbHooksNative.register_override -->
+#### `CcbHooksNative.register_override(id, spec)` {#ccbhooksnative-register_override}
+
+在 `hooks_frozen` 冻结前注册对目标 `action` 或 `query` 钩子的覆盖实现（可单独覆盖 `when`、单独覆盖 `run` 或同时覆盖两者）；冻结阶段将按 Mod 依赖关系与加载顺序裁决最终生效的实现。
+
+- **参数**
+    - `id`（<code>string</code>）— 待覆盖的目标规范钩子 ID 字符串。
+    - `spec`（[<code>CcbNativeHookOverrideSpec</code>](#ccbnativehookoverridespec)）— `CcbNativeHookOverrideSpec` 覆盖表，必须提供 `when` 函数、`run` 函数或两者皆有。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:CcbHooksNative.register_wrap -->
+#### `CcbHooksNative.register_wrap(id, fn)` {#ccbhooksnative-register_wrap}
+
+在 `hooks_frozen` 冻结前为目标钩子注册一层洋葱模型包装器函数。注意传递给包装器的 `next_fn` 仅在当前栈帧存活期内有效，离开该帧后继续触发 `next_fn` 会因栈帧过期而报错。
+
+- **参数**
+    - `id`（<code>string</code>）— 待包装的目标规范钩子 ID 字符串。
+    - `fn`（<code>fun(next_fn: fun(p: table&lt;string, any&gt;): ..., p: table&lt;string, any&gt;): ...</code>）— 包装器函数 `fun(next_fn, p)`：第一个参数 `next_fn` 用于推进下一层包装器或最终 `run` 实现（可传新参数表替换，或不传参沿用当前 `p`），第二个参数为当前参数表 `p`。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:CcbHooksNative.schedule_hook_task -->
+#### `CcbHooksNative.schedule_hook_task(turns, hook_id, args, opts)` {#ccbhooksnative-schedule_hook_task}
+
+向生命周期任务系统注册一个随存档持久化的定时或周期钩子任务（底层支撑 `hooks.schedule`），在指定游戏回合后自动还原关联实体句柄并触发目标钩子。
+
+- **参数**
+    - `turns`（<code>integer</code>）— 首次触发前延迟等待的整数游戏回合数。
+    - `hook_id`（<code>string</code>）— 到期触发的合法规范钩子 ID 字符串（若注册表已冻结则该钩子必须已存在）。
+    - `args`（<code>table&lt;string, any&gt;</code>，可选）— 可选的传递给目标钩子的可序列化参数表（`table<string, any>`）；省略或为 `nil` 时默认为空表 `{}`。
+    - `opts`（[<code>CcbNativeHookScheduleOpts</code>](#ccbnativehookscheduleopts)，可选）— 可选的 `CcbNativeHookScheduleOpts` 表：支持 `scope`（`'world'` 或 `'character'`，省略时有 `actor` 默认 `'character'`、否则默认 `'world'`）、`actor`（绑定角色 `GameHandle`）、`participants`（额外参与者句柄表 `table<string, GameHandle>`）和 `interval_turns`（周期重复回合数，默认 `0` 表示单次任务）。
+- **返回值**
+    - 返回新注册持久化钩子任务的整数任务 ID。
+
+<!-- ccb-lua-function:CcbHooksNative.set_entry_depth_sink -->
+#### `CcbHooksNative.set_entry_depth_sink(sink)` {#ccbhooksnative-set_entry_depth_sink}
+
+为当前 Mod 运行时设置跨状态入口深度同步回调：原生引擎每次进入该 Mod 运行钩子函数、谓词、包装器或监听器时都会触发该回调通报当前全局栈深度与追踪链，退出时自动回退至上一层深度。
+
+- **参数**
+    - `sink`（<code>fun(depth: integer, chain?: string[])</code>）— 接收 `(depth: integer, chain?: string[])` 的同步通知函数；当该 Mod 的所有原生入口帧全部退出时会收到 `(0, nil)`。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:CcbHooksNative.slot_of -->
+#### `CcbHooksNative.slot_of(id)` {#ccbhooksnative-slot_of}
+
+查询指定规范钩子 ID 在冻结解析后对应的 1 起始整数槽位编号；若尚未冻结或钩子未注册则返回 `nil`。
+
+- **参数**
+    - `id`（<code>string</code>）— 要查询槽位编号的规范钩子 ID 字符串。
+- **返回值**
+    - 若目标钩子已解析存在则返回其正整数槽位编号，否则返回 nil。
+
+<!-- ccb-lua-function:CcbHooksNative.throw_depth_error -->
+#### `CcbHooksNative.throw_depth_error(chain, overflow_hook)` {#ccbhooksnative-throw_depth_error}
+
+由 Lua 层快速分发路径在检测到嵌套深度达到上限时触发，将原生栈帧与传入的本端栈帧合并格式化为 `a -> b -> c` 追踪链，并立即抛出钩子递归深度超限异常。
+
+- **参数**
+    - `chain`（<code>string[]|string</code>）— 当前 Mod 本端快速路径累积的钩子 ID 字符串数组表（`string[]`；底层 C++ 仅接受数组表或 `nil`，传入单个裸字符串会报类型错误）。
+    - `overflow_hook`（<code>string</code>，可选）— 可选的即将导致溢出的最后一个目标钩子 ID 字符串；提供时会拼接在报错追踪链最末尾。
+- **返回值**
+    - 不返回；始终直接抛出钩子递归深度超限的运行时错误。
+
+<!-- ccb-lua-function:CcbHooksNative.with_purity -->
+#### `CcbHooksNative.with_purity(fn)` {#ccbhooksnative-with_purity}
+
+在原生纯度守卫（Purity Guard）作用域内同步运行无参函数 `fn` 并透传其全部返回值。守卫生效期间，任何世界领域写入操作与 `services.random` 玩法随机数抽取都会被立即拦截报错，退出作用域时自动解除守卫。
+
+- **参数**
+    - `fn`（<code>fun(): ...</code>）— 需要在只读无副作用约束下运行的无参 Lua 函数 `fun(): ...`。
+- **返回值**
+    - 原样返回函数 fn 运行产生的全部返回值（可变多返回值）。
+
+### `ComputerAccessContext` {#computeraccesscontext}
+
+<!-- ccb-lua-class:ComputerAccessContext -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6896</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6896)
+
+角色访问终端计算机（Computer）时传递给平台访问控制回调的借用型上下文对象；该对象不可复制，回调返回或报错后立即失效，保存其引用不会延长生命周期。Mod 作者可在回调中读写该终端的名称、拒绝访问文本、安防等级、警报计数、关联任务 ID 及终端本地持久化键值存储（上限 256 项），并通过回调返回的布尔值决定是否允许访问。
+
+**字段 (7):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>access_denied</code> | <code>string</code> | 访问 denied的名称或 ID。 |
+| <code>alerts</code> | <code>integer</code> | `alerts`的数值。 |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
+| <code>mission_id</code> | <code>integer</code> | 任务 ID的数值。 |
+| <code>name</code> | <code>string</code> | 显示名称（或稳定名称）。 |
+| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 坐标。 |
+| <code>security</code> | <code>integer</code> | `security`的数值。 |
+
+**函数与方法 (4):**
+
+<!-- ccb-lua-function:ComputerAccessContext.get_value -->
+#### `ComputerAccessContext:get_value(key)` {#computeraccesscontext-get_value}
+
+从当前终端计算机实例的持久化键值存储中读取指定键的数据，并返回与底层存储解耦的独立快照。顶层缺失或为空时返回 `nil`，嵌套表或数组中的显式空槽位会还原为 `ccb.services.types.null`。
+
+- **参数**
+    - `key`（<code>string</code>）— 长度在 `1..128` 字节之间且仅包含可打印 ASCII 字符（`0x20..0x7E`）的终端存储键名字符串。
+- **返回值**
+    - 返回该键所存数据的独立 Lua 快照（布尔、数字、字符串或表）；键不存在或顶层为空时返回 nil。
+
+<!-- ccb-lua-function:ComputerAccessContext.message -->
+#### `ComputerAccessContext:message(text)` {#computeraccesscontext-message}
+
+通过当前正在访问该终端的角色（`character`）的 `add_msg_if_player` 路径向玩家消息日志输出一条提示文本；若操作者为 NPC 则静默忽略。
+
+- **参数**
+    - `text`（<code>string</code>）— 要输出到消息日志的提示文本字符串。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:ComputerAccessContext.remove_value -->
+#### `ComputerAccessContext:remove_value(key)` {#computeraccesscontext-remove_value}
+
+从当前终端计算机实例的持久化键值存储中删除指定键及其对应数据。
+
+- **参数**
+    - `key`（<code>string</code>）— 长度在 `1..128` 字节之间的可打印 ASCII 终端存储键名字符串。
+- **返回值**
+    - 返回布尔值：删除前该键存在时返回 true，原本不存在时返回 false。
+
+<!-- ccb-lua-function:ComputerAccessContext.set_value -->
+#### `ComputerAccessContext:set_value(key, value)` {#computeraccesscontext-set_value}
+
+向当前终端计算机实例的持久化键值存储写入或删除一个条目；单台终端最多可保存 256 个不同键名，新增键超出上限时会抛出运行时错误。
+
+- **参数**
+    - `key`（<code>string</code>）— 长度在 `1..128` 字节之间的可打印 ASCII 终端存储键名字符串。
+    - `value`（<code>any</code>）— 要存入的序列化数据（布尔、数字、字符串或嵌套表）；传入 `nil` 会删除该键，传入 `ccb.services.types.null` 则显式写入空占位值（包括数组内部元素）。
+- **返回值**
+    - 无返回值。
+
+### `ItemUseContext` {#itemusecontext}
+
+<!-- ccb-lua-class:ItemUseContext -->
+**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6489)
+
+物品使用回调（如 `ItemDefinition:on_use`）同步执行期间借用的上下文对象；回调一旦返回或抛出错误，该对象及其所有属性立即失效。它携带实际执行使用动作的 `Character`（若由无角色的原生环境触发且具备地图上下文，则 `character` 与 `player_name` 为 `nil`，不会拿玩家主角顶替；若连地图上下文也不存在，动作会在进入 Lua 前安全中止）以及被使用的精确物品实例句柄与坐标。
+
+**字段 (8):**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| <code>player_name?</code> | <code>string</code> | 玩家名称。 |
+| <code>item_id</code> | <code>string</code> | 物品 ID。 |
+| <code>character?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
+| <code>item</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 物品的临时句柄。 |
+| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 坐标。 |
+| <code>item_position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 物品坐标。 |
+| <code>damage_level</code> | <code>integer</code> | 伤害等级的数值。 |
+| <code>charges</code> | <code>integer</code> | 充能次数（数值）。 |
+
+**函数与方法 (4):**
+
+<!-- ccb-lua-function:ItemUseContext.expand_text -->
+#### `ItemUseContext:expand_text(text)` {#itemusecontext-expand_text}
+
+结合当前实际使用物品的 `Character`（若存在）、被使用的精确物品实例及其物品类型 `id` 上下文，展开文本中的原生 `<snippet>` 片段标签与对话替换标记。
+
+- **参数**
+    - `text`（<code>string</code>）— 待展开的包含原生片段或对话标签的原始文本字符串。
+- **返回值**
+    - 返回完成标签与文本片段展开后的结果字符串。
+
+<!-- ccb-lua-function:ItemUseContext.message -->
+#### `ItemUseContext:message(text, type)` {#itemusecontext-message}
+
+通过实际使用者角色的 `add_msg_if_player` 通道向玩家输出带严重度配色的消息；若当前动作在无原生 `Character` 的环境路径下触发（`character == nil`），会在解析 `type` 前直接无操作返回。
+
+- **参数**
+    - `text`（<code>string</code>）— 面向玩家输出的消息文本字符串。
+    - `type`（<code>CcbPlatformMessageType</code>，可选）— 可选的消息严重度类型（`CcbPlatformMessageType`，可选 `'neutral'`、`'good'`、`'bad'`、`'mixed'`、`'warning'`、`'info'`、`'debug'`、`'headshot'`、`'critical'` 或 `'grazing'`）；省略时默认为 `'neutral'`。
+- **返回值**
+    - 无返回值。
+
+<!-- ccb-lua-function:ItemUseContext.require_wielded -->
+#### `ItemUseContext:require_wielded()` {#itemusecontext-require_wielded}
+
+检查当前动作角色是否正将该被使用的精确物品实例握持在手中；若存在使用者但尚未持握该物品，会自动向玩家输出原生的“需要先持握该物品才能激活”提示并返回 `false`。若无使用者角色（`character == nil`），直接返回 `false`。
+
+- **参数**
+    - 无需传参
+- **返回值**
+    - 返回布尔值：存在使用者角色且正持握该精确物品实例时为 true，否则为 false。
+
+<!-- ccb-lua-function:ItemUseContext.transform -->
+#### `ItemUseContext:transform(target, active)` {#itemusecontext-transform}
+
+将当前被使用的精确物品实例连同其所在容器或携带关系原地变形为指定的新物品类型，并立即废止该物品实例此前派发的所有旧 `GameHandle`（使其身份世代失效）。
+
+- **参数**
+    - `target`（[<code>GameId</code>](entrypoint-and-core.md#gameid)）— 目标物品类型的 `GameId`（必须为 `kind == "item"` 且已在内容注册表中存在的有效 `GameId<item>`）。
+    - `active`（<code>boolean</code>，可选）— 可选布尔值，指定变形后的物品是否开启逐回合激活状态；省略时默认为 `false`，但带有原生温度追踪特性的物品变形后始终保持激活。
+- **返回值**
+    - 无返回值。
+
+## 参数与返回值结构表 (65)
+
+#### `ActivityPolicyPayload` {#activitypolicypayload}
 
 <!-- ccb-lua-class:ActivityPolicyPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4124</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4124)
@@ -286,7 +666,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>position</code> | <code>integer</code> | 坐标的数值。 |
 | <code>name</code> | <code>string</code> | 显示名称（或稳定名称）。 |
 
-### ActivityPolicyResult
+#### `ActivityPolicyResult` {#activitypolicyresult}
 
 <!-- ccb-lua-class:ActivityPolicyResult -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4134)
@@ -304,7 +684,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>position?</code> | <code>integer</code> | 坐标的数值。 |
 | <code>name?</code> | <code>string</code> | 显示名称（或稳定名称）。 |
 
-### AddictionTickPolicyPayload
+#### `AddictionTickPolicyPayload` {#addictiontickpolicypayload}
 
 <!-- ccb-lua-class:AddictionTickPolicyPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:3812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3812)
@@ -320,7 +700,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>sated_turns</code> | <code>integer</code> | sated 回合数（数值）。 |
 | <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
 
-### AmmoImpactPolicyPayload
+#### `AmmoImpactPolicyPayload` {#ammoimpactpolicypayload}
 
 <!-- ccb-lua-class:AmmoImpactPolicyPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:3745</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3745)
@@ -338,7 +718,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>position</code> | [<code>CcbPlatformBubbleMapSquarePayload</code>](entrypoint-and-core.md#ccbplatformbubblemapsquarepayload) | 对应坐标的配置项。 |
 | <code>absolute_position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 绝对坐标。 |
 
-### BehaviorPolicyPayload
+#### `BehaviorPolicyPayload` {#behaviorpolicypayload}
 
 <!-- ccb-lua-class:BehaviorPolicyPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:2419</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2419)
@@ -354,7 +734,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>subject_kind</code> | <code>&#x27;avatar&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;creature&#x27;&#124;&#x27;none&#x27;</code> | 对应subject 类型的配置项。 |
 | <code>subject</code> | <code>GameHandle&#124;nil</code> | 对应`subject`的配置项。 |
 
-### CcbEnchantmentCalorieQuery
+#### `CcbEnchantmentCalorieQuery` {#ccbenchantmentcaloriequery}
 
 <!-- ccb-lua-class:CcbEnchantmentCalorieQuery -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7209</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7209)
@@ -368,7 +748,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>day?</code> | <code>integer</code> | 白天的数值。 |
 | <code>kind?</code> | <code>&quot;total&quot;&#124;&quot;spent&quot;&#124;&quot;gained&quot;&#124;&quot;ingested&quot;</code> | 对应类型的配置项。 |
 
-### CcbEnchantmentCharacterContext
+#### `CcbEnchantmentCharacterContext` {#ccbenchantmentcharactercontext}
 
 <!-- ccb-lua-class:CcbEnchantmentCharacterContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7332</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7332)
@@ -382,7 +762,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>character_inputs?</code> | [<code>CcbEnchantmentCharacterSnapshot</code>](#ccbenchantmentcharactersnapshot) | 对应角色 inputs的配置项。 |
 | <code>speaker?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 说话方的临时句柄。 |
 
-### CcbEnchantmentCharacterCountQuery
+#### `CcbEnchantmentCharacterCountQuery` {#ccbenchantmentcharactercountquery}
 
 <!-- ccb-lua-class:CcbEnchantmentCharacterCountQuery -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7204</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7204)
@@ -397,7 +777,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>attitude?</code> | <code>&quot;any&quot;&#124;&quot;allies&quot;&#124;&quot;not_allies&quot;&#124;&quot;hostile&quot;</code> | 对应态度的配置项。 |
 | <code>allow_hallucinations?</code> | <code>boolean</code> | 控制允许幻觉。 |
 
-### CcbEnchantmentCharacterInputs
+#### `CcbEnchantmentCharacterInputs` {#ccbenchantmentcharacterinputs}
 
 <!-- ccb-lua-class:CcbEnchantmentCharacterInputs -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7213</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7213)
@@ -463,7 +843,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>spell_school_counts?</code> | <code>string[]</code> | 法术学派 counts列表。 |
 | <code>nearby_monsters?</code> | <code>table&lt;string, CcbEnchantmentMonsterCountQuery&gt;</code> | 附近怪物键值表。 |
 
-### CcbEnchantmentCharacterSnapshot
+#### `CcbEnchantmentCharacterSnapshot` {#ccbenchantmentcharactersnapshot}
 
 <!-- ccb-lua-class:CcbEnchantmentCharacterSnapshot -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7269</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7269)
@@ -528,7 +908,7 @@ ccb 附魔角色的只读状态快照。
 | <code>spell_school_counts</code> | <code>table&lt;string, integer&gt;</code> | 法术学派 counts键值表。 |
 | <code>nearby_monsters?</code> | <code>table&lt;string, integer&gt;</code> | 附近怪物键值表。 |
 
-### CcbEnchantmentEnvironmentInputs
+#### `CcbEnchantmentEnvironmentInputs` {#ccbenchantmentenvironmentinputs}
 
 <!-- ccb-lua-class:CcbEnchantmentEnvironmentInputs -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7158</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7158)
@@ -558,7 +938,7 @@ ccb 附魔角色的只读状态快照。
 | <code>nearby_overmap_terrain?</code> | <code>table&lt;string, integer&gt;</code> | 附近大地图地形键值表。 |
 | <code>temperature_kelvin?</code> | <code>boolean</code> | 是否开启温度 kelvin。 |
 
-### CcbEnchantmentEnvironmentSnapshot
+#### `CcbEnchantmentEnvironmentSnapshot` {#ccbenchantmentenvironmentsnapshot}
 
 <!-- ccb-lua-class:CcbEnchantmentEnvironmentSnapshot -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7178</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7178)
@@ -588,7 +968,7 @@ ccb 附魔环境的只读状态快照。
 | <code>nearby_overmap_terrain?</code> | <code>table&lt;string, boolean&gt;</code> | 附近大地图地形键值表。 |
 | <code>temperature_kelvin?</code> | <code>number</code> | 温度 kelvin的数值。 |
 
-### CcbEnchantmentMonsterCountQuery
+#### `CcbEnchantmentMonsterCountQuery` {#ccbenchantmentmonstercountquery}
 
 <!-- ccb-lua-class:CcbEnchantmentMonsterCountQuery -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7198</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7198)
@@ -604,7 +984,7 @@ ccb 附魔环境的只读状态快照。
 | <code>species?</code> | <code>string[]</code> | 物种列表。 |
 | <code>types?</code> | <code>string[]</code> | 类型列表。 |
 
-### CcbEnchantmentNumericInputs
+#### `CcbEnchantmentNumericInputs` {#ccbenchantmentnumericinputs}
 
 <!-- ccb-lua-class:CcbEnchantmentNumericInputs -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6916</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6916) · **继承:** [<code>CcbEnchantmentCharacterContext</code>](#ccbenchantmentcharactercontext)
@@ -619,7 +999,7 @@ ccb 附魔环境的只读状态快照。
 | <code>skills?</code> | <code>table&lt;string, integer&gt;</code> | 技能键值表。 |
 | <code>spell_levels?</code> | <code>table&lt;string, integer&gt;</code> | 法术等级键值表。 |
 
-### CcbEnchantmentPhysiologySnapshot
+#### `CcbEnchantmentPhysiologySnapshot` {#ccbenchantmentphysiologysnapshot}
 
 <!-- ccb-lua-class:CcbEnchantmentPhysiologySnapshot -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7324)
@@ -637,7 +1017,7 @@ ccb 附魔 physiology的只读状态快照。
 | <code>perceived_pain</code> | <code>integer</code> | perceived 疼痛的数值。 |
 | <code>body_size</code> | <code>integer</code> | 身体大小的数值。 |
 
-### CcbEnchantmentValueModifierOptions
+#### `CcbEnchantmentValueModifierOptions` {#ccbenchantmentvaluemodifieroptions}
 
 <!-- ccb-lua-class:CcbEnchantmentValueModifierOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6921</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6921)
@@ -655,7 +1035,7 @@ ccb 附魔 physiology的只读状态快照。
 | <code>load_skills?</code> | <code>string[]</code> | 加载技能列表。 |
 | <code>load_spell_levels?</code> | <code>string[]</code> | 加载法术等级列表。 |
 
-### CcbEnchantmentVisionContext
+#### `CcbEnchantmentVisionContext` {#ccbenchantmentvisioncontext}
 
 <!-- ccb-lua-class:CcbEnchantmentVisionContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7389</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7389) · **继承:** [<code>CcbEnchantmentCharacterContext</code>](#ccbenchantmentcharactercontext)
@@ -669,7 +1049,7 @@ ccb 附魔 physiology的只读状态快照。
 | <code>target_inputs?</code> | [<code>CcbEnchantmentVisionTargetSnapshot</code>](#ccbenchantmentvisiontargetsnapshot) | 对应目标 inputs的配置项。 |
 | <code>interlocutor?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 对话 NPC的临时句柄。 |
 
-### CcbEnchantmentVisionDescription
+#### `CcbEnchantmentVisionDescription` {#ccbenchantmentvisiondescription}
 
 <!-- ccb-lua-class:CcbEnchantmentVisionDescription -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7345</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7345)
@@ -684,7 +1064,7 @@ ccb 附魔 physiology的只读状态快照。
 | <code>target_inputs?</code> | [<code>CcbEnchantmentVisionTargetInputs</code>](#ccbenchantmentvisiontargetinputs) | 对应目标 inputs的配置项。 |
 | <code>[string]</code> | <code>any</code> | 允许附带的其他扩展键值。 |
 
-### CcbEnchantmentVisionOptions
+#### `CcbEnchantmentVisionOptions` {#ccbenchantmentvisionoptions}
 
 <!-- ccb-lua-class:CcbEnchantmentVisionOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7393</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7393)
@@ -702,7 +1082,7 @@ ccb 附魔 physiology的只读状态快照。
 | <code>descriptions?</code> | <code>CcbEnchantmentVisionDescription[]</code> | `descriptions`列表。 |
 | <code>[string]</code> | <code>any</code> | 允许附带的其他扩展键值。 |
 
-### CcbEnchantmentVisionTargetInputs
+#### `CcbEnchantmentVisionTargetInputs` {#ccbenchantmentvisiontargetinputs}
 
 <!-- ccb-lua-class:CcbEnchantmentVisionTargetInputs -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7357</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7357)
@@ -728,7 +1108,7 @@ ccb 附魔 physiology的只读状态快照。
 | <code>anger?</code> | <code>boolean</code> | 是否开启愤怒。 |
 | <code>spell_count?</code> | <code>boolean</code> | 是否开启法术数量。 |
 
-### CcbEnchantmentVisionTargetSnapshot
+#### `CcbEnchantmentVisionTargetSnapshot` {#ccbenchantmentvisiontargetsnapshot}
 
 <!-- ccb-lua-class:CcbEnchantmentVisionTargetSnapshot -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7373)
@@ -754,259 +1134,7 @@ ccb 附魔视野目标的只读状态快照。
 | <code>anger?</code> | <code>integer</code> | 愤怒的数值。 |
 | <code>spell_count?</code> | <code>integer</code> | 法术数量（数值）。 |
 
-### CcbHooksNative
-
-<!-- ccb-lua-class:CcbHooksNative -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22073</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22073)
-
-用于描述钩子原生的平台接口或数据结构。
-
-**函数与方法 (22):**
-
-<!-- ccb-lua-function:CcbHooksNative.call_by_id -->
-#### `CcbHooksNative.call_by_id(id, p, caller_chain)` {#ccbhooksnative-call_by_id}
-
-调用调用按 ID。
-
-- **参数**
-    - `id`（<code>string</code>）— 唯一 ID。
-    - `p`（<code>table&lt;string, any&gt;</code>）— `p`键值表。
-    - `caller_chain`（<code>string[]</code>，可选）— 调用方连锁列表。
-- **返回值**
-    - 返回 `...` 对象。
-
-<!-- ccb-lua-function:CcbHooksNative.call_slot -->
-#### `CcbHooksNative.call_slot(slot_id, p, caller_chain)` {#ccbhooksnative-call_slot}
-
-调用调用槽位。
-
-- **参数**
-    - `slot_id`（<code>integer</code>）— 槽位 ID的数值。
-    - `p`（<code>table&lt;string, any&gt;</code>）— `p`键值表。
-    - `caller_chain`（<code>string[]</code>，可选）— 调用方连锁列表。
-- **返回值**
-    - 返回 `...` 对象。
-
-<!-- ccb-lua-function:CcbHooksNative.emit_by_id -->
-#### `CcbHooksNative.emit_by_id(id, p, caller_chain)` {#ccbhooksnative-emit_by_id}
-
-调用释放按 ID。
-
-- **参数**
-    - `id`（<code>string</code>）— 唯一 ID。
-    - `p`（<code>table&lt;string, any&gt;</code>）— `p`键值表。
-    - `caller_chain`（<code>string[]</code>，可选）— 调用方连锁列表。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:CcbHooksNative.emit_slot -->
-#### `CcbHooksNative.emit_slot(slot_id, p, caller_chain)` {#ccbhooksnative-emit_slot}
-
-调用释放槽位。
-
-- **参数**
-    - `slot_id`（<code>integer</code>）— 槽位 ID的数值。
-    - `p`（<code>table&lt;string, any&gt;</code>）— `p`键值表。
-    - `caller_chain`（<code>string[]</code>，可选）— 调用方连锁列表。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:CcbHooksNative.eval_when_by_id -->
-#### `CcbHooksNative.eval_when_by_id(id, p, caller_chain)` {#ccbhooksnative-eval_when_by_id}
-
-调用eval 条件按 ID。
-
-- **参数**
-    - `id`（<code>string</code>）— 唯一 ID。
-    - `p`（<code>table&lt;string, any&gt;</code>）— `p`键值表。
-    - `caller_chain`（<code>string[]</code>，可选）— 调用方连锁列表。
-- **返回值**
-    - 返回 `any` 对象。
-
-<!-- ccb-lua-function:CcbHooksNative.eval_when_slot -->
-#### `CcbHooksNative.eval_when_slot(slot_id, p, caller_chain)` {#ccbhooksnative-eval_when_slot}
-
-调用eval 条件槽位。
-
-- **参数**
-    - `slot_id`（<code>integer</code>）— 槽位 ID的数值。
-    - `p`（<code>table&lt;string, any&gt;</code>）— `p`键值表。
-    - `caller_chain`（<code>string[]</code>，可选）— 调用方连锁列表。
-- **返回值**
-    - 返回 `any` 对象。
-
-<!-- ccb-lua-function:CcbHooksNative.is_dev_mode -->
-#### `CcbHooksNative.is_dev_mode()` {#ccbhooksnative-is_dev_mode}
-
-检查是否处于dev 模式状态。
-
-- **参数**
-    - 无需传参
-- **返回值**
-    - 返回布尔值（`true` / `false`）。
-
-<!-- ccb-lua-function:CcbHooksNative.is_frozen -->
-#### `CcbHooksNative.is_frozen()` {#ccbhooksnative-is_frozen}
-
-检查是否处于`frozen`状态。
-
-- **参数**
-    - 无需传参
-- **返回值**
-    - 返回布尔值（`true` / `false`）。
-
-<!-- ccb-lua-function:CcbHooksNative.max_depth -->
-#### `CcbHooksNative.max_depth()` {#ccbhooksnative-max_depth}
-
-调用最大深度。
-
-- **参数**
-    - 无需传参
-- **返回值**
-    - 返回整数。
-
-<!-- ccb-lua-function:CcbHooksNative.normalize_prefix -->
-#### `CcbHooksNative.normalize_prefix(mod_id)` {#ccbhooksnative-normalize_prefix}
-
-调用normalize 前缀。
-
-- **参数**
-    - `mod_id`（<code>string</code>）— 目标 Mod 的 ID。
-- **返回值**
-    - 返回字符串。
-
-<!-- ccb-lua-function:CcbHooksNative.query_by_id -->
-#### `CcbHooksNative.query_by_id(id, p, caller_chain)` {#ccbhooksnative-query_by_id}
-
-调用查询按 ID。
-
-- **参数**
-    - `id`（<code>string</code>）— 唯一 ID。
-    - `p`（<code>table&lt;string, any&gt;</code>）— `p`键值表。
-    - `caller_chain`（<code>string[]</code>，可选）— 调用方连锁列表。
-- **返回值**
-    - 返回 `...` 对象。
-
-<!-- ccb-lua-function:CcbHooksNative.query_slot -->
-#### `CcbHooksNative.query_slot(slot_id, p, caller_chain)` {#ccbhooksnative-query_slot}
-
-调用查询槽位。
-
-- **参数**
-    - `slot_id`（<code>integer</code>）— 槽位 ID的数值。
-    - `p`（<code>table&lt;string, any&gt;</code>）— `p`键值表。
-    - `caller_chain`（<code>string[]</code>，可选）— 调用方连锁列表。
-- **返回值**
-    - 返回 `...` 对象。
-
-<!-- ccb-lua-function:CcbHooksNative.register_character_recurring -->
-#### `CcbHooksNative.register_character_recurring(opts)` {#ccbhooksnative-register_character_recurring}
-
-注册角色周期性。
-
-- **参数**
-    - `opts`（[<code>CcbNativeHookCharacterRecurringSpec</code>](#ccbnativehookcharacterrecurringspec)）— 指定`opts`。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:CcbHooksNative.register_define -->
-#### `CcbHooksNative.register_define(spec)` {#ccbhooksnative-register_define}
-
-注册定义。
-
-- **参数**
-    - `spec`（[<code>CcbNativeHookDefineSpec</code>](#ccbnativehookdefinespec)）— 指定`spec`。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:CcbHooksNative.register_on -->
-#### `CcbHooksNative.register_on(id, fn)` {#ccbhooksnative-register_on}
-
-注册在。
-
-- **参数**
-    - `id`（<code>string</code>）— 唯一 ID。
-    - `fn`（<code>fun(p: table&lt;string, any&gt;)</code>）— `fn`回调函数。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:CcbHooksNative.register_override -->
-#### `CcbHooksNative.register_override(id, spec)` {#ccbhooksnative-register_override}
-
-注册覆盖。
-
-- **参数**
-    - `id`（<code>string</code>）— 唯一 ID。
-    - `spec`（[<code>CcbNativeHookOverrideSpec</code>](#ccbnativehookoverridespec)）— 指定`spec`。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:CcbHooksNative.register_wrap -->
-#### `CcbHooksNative.register_wrap(id, fn)` {#ccbhooksnative-register_wrap}
-
-注册`wrap`。
-
-- **参数**
-    - `id`（<code>string</code>）— 唯一 ID。
-    - `fn`（<code>fun(next_fn: fun(p: table&lt;string, any&gt;): ..., p: table&lt;string, any&gt;): ...</code>）— `fn`回调函数。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:CcbHooksNative.schedule_hook_task -->
-#### `CcbHooksNative.schedule_hook_task(turns, hook_id, args, opts)` {#ccbhooksnative-schedule_hook_task}
-
-调用预约钩子任务。
-
-- **参数**
-    - `turns`（<code>integer</code>）— 回合数（数值）。
-    - `hook_id`（<code>string</code>）— 钩子 ID。
-    - `args`（<code>table&lt;string, any&gt;</code>，可选）— 参数键值表。
-    - `opts`（[<code>CcbNativeHookScheduleOpts</code>](#ccbnativehookscheduleopts)，可选）— 指定`opts`。
-- **返回值**
-    - 返回整数。
-
-<!-- ccb-lua-function:CcbHooksNative.set_entry_depth_sink -->
-#### `CcbHooksNative.set_entry_depth_sink(sink)` {#ccbhooksnative-set_entry_depth_sink}
-
-设置条目深度 sink。
-
-- **参数**
-    - `sink`（<code>fun(depth: integer, chain?: string[])</code>）— `sink`回调函数。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:CcbHooksNative.slot_of -->
-#### `CcbHooksNative.slot_of(id)` {#ccbhooksnative-slot_of}
-
-调用槽位的。
-
-- **参数**
-    - `id`（<code>string</code>）— 唯一 ID。
-- **返回值**
-    - 返回 枚举取值。
-
-<!-- ccb-lua-function:CcbHooksNative.throw_depth_error -->
-#### `CcbHooksNative.throw_depth_error(chain, overflow_hook)` {#ccbhooksnative-throw_depth_error}
-
-调用投掷深度错误。
-
-- **参数**
-    - `chain`（<code>string[]|string</code>）— 指定连锁。
-    - `overflow_hook`（<code>string</code>，可选）— 溢出钩子的名称或 ID。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:CcbHooksNative.with_purity -->
-#### `CcbHooksNative.with_purity(fn)` {#ccbhooksnative-with_purity}
-
-调用带 purity。
-
-- **参数**
-    - `fn`（<code>fun(): ...</code>）— `fn`回调函数。
-- **返回值**
-    - 返回 `...` 对象。
-
-### CcbMartialArtPhaseContext
+#### `CcbMartialArtPhaseContext` {#ccbmartialartphasecontext}
 
 <!-- ccb-lua-class:CcbMartialArtPhaseContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4504</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4504)
@@ -1021,7 +1149,7 @@ ccb 附魔视野目标的只读状态快照。
 | <code>phase</code> | <code>CcbMartialArtPhase</code> | 对应阶段的配置项。 |
 | <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
 
-### CcbMonsterDefinitionDeathPayload
+#### `CcbMonsterDefinitionDeathPayload` {#ccbmonsterdefinitiondeathpayload}
 
 <!-- ccb-lua-class:CcbMonsterDefinitionDeathPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:21095</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21095)
@@ -1039,7 +1167,7 @@ ccb 附魔视野目标的只读状态快照。
 | <code>killer_position?</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 击杀者坐标。 |
 | <code>get_number</code> | <code>fun(key: string): number?</code> | 读取数值回调函数。 |
 
-### CcbMonsterUpgradedHookPayload
+#### `CcbMonsterUpgradedHookPayload` {#ccbmonsterupgradedhookpayload}
 
 <!-- ccb-lua-class:CcbMonsterUpgradedHookPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12788</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12788)
@@ -1058,7 +1186,7 @@ ccb 附魔视野目标的只读状态快照。
 | <code>position</code> | <code>{coordinate_space:&#x27;abs_ms&#x27;,x:integer,y:integer,z:integer}</code> | 对应坐标的配置项。 |
 | <code>reason</code> | <code>&#x27;age_grow&#x27;&#124;&#x27;half_life&#x27;</code> | 对应原因的配置项。 |
 
-### CcbMountedChargeDamagePayload
+#### `CcbMountedChargeDamagePayload` {#ccbmountedchargedamagepayload}
 
 <!-- ccb-lua-class:CcbMountedChargeDamagePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4316</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4316)
@@ -1079,7 +1207,7 @@ ccb 附魔视野目标的只读状态快照。
 | <code>multiplier_per_step</code> | <code>number</code> | 倍率 per 步骤的数值。 |
 | <code>max_multiplier</code> | <code>number</code> | 最大倍率的数值。 |
 
-### CcbNativeEventCreature
+#### `CcbNativeEventCreature` {#ccbnativeeventcreature}
 
 <!-- ccb-lua-class:CcbNativeEventCreature -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12649)
@@ -1095,7 +1223,7 @@ ccb 附魔视野目标的只读状态快照。
 | <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 坐标。 |
 | <code>species</code> | <code>string[]</code> | 物种列表。 |
 
-### CcbNativeHookCharacterRecurringSpec
+#### `CcbNativeHookCharacterRecurringSpec` {#ccbnativehookcharacterrecurringspec}
 
 <!-- ccb-lua-class:CcbNativeHookCharacterRecurringSpec -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22041</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22041)
@@ -1112,7 +1240,7 @@ ccb 附魔视野目标的只读状态快照。
 | <code>legacy_due_key?</code> | <code>string</code> | 旧版到期键的名称或 ID。 |
 | <code>avatar_only?</code> | <code>boolean</code> | 是否开启主角仅。 |
 
-### CcbNativeHookDefineSpec
+#### `CcbNativeHookDefineSpec` {#ccbnativehookdefinespec}
 
 <!-- ccb-lua-class:CcbNativeHookDefineSpec -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22030</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22030)
@@ -1129,7 +1257,7 @@ ccb 附魔视野目标的只读状态快照。
 | <code>when?</code> | <code>fun(p: table&lt;string, any&gt;): boolean</code> | 条件回调函数。 |
 | <code>run?</code> | <code>fun(p: table&lt;string, any&gt;): ...</code> | 运行回调函数。 |
 
-### CcbNativeHookFrozenEntry
+#### `CcbNativeHookFrozenEntry` {#ccbnativehookfrozenentry}
 
 <!-- ccb-lua-class:CcbNativeHookFrozenEntry -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22054</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22054)
@@ -1154,7 +1282,7 @@ ccb 附魔视野目标的只读状态快照。
 | <code>listeners?</code> | <code>(fun(p: table&lt;string, any&gt;))[]</code> | `listeners`列表。 |
 | <code>has_conflicts</code> | <code>boolean</code> | 控制是否拥有 conflicts。 |
 
-### CcbNativeHookFrozenSnapshot
+#### `CcbNativeHookFrozenSnapshot` {#ccbnativehookfrozensnapshot}
 
 <!-- ccb-lua-class:CcbNativeHookFrozenSnapshot -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22069)
@@ -1168,7 +1296,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>caller_mod_id</code> | <code>string</code> | 调用方 Mod ID。 |
 | <code>hooks</code> | <code>table&lt;string, CcbNativeHookFrozenEntry&gt;</code> | 钩子键值表。 |
 
-### CcbNativeHookOptions
+#### `CcbNativeHookOptions` {#ccbnativehookoptions}
 
 <!-- ccb-lua-class:CcbNativeHookOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12785</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12785)
@@ -1181,7 +1309,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | --- | --- | --- |
 | <code>priority?</code> | <code>integer</code> | 优先级的数值。 |
 
-### CcbNativeHookOverrideSpec
+#### `CcbNativeHookOverrideSpec` {#ccbnativehookoverridespec}
 
 <!-- ccb-lua-class:CcbNativeHookOverrideSpec -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22037</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22037)
@@ -1195,7 +1323,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>when?</code> | <code>fun(p: table&lt;string, any&gt;): boolean</code> | 条件回调函数。 |
 | <code>run?</code> | <code>fun(p: table&lt;string, any&gt;): ...</code> | 运行回调函数。 |
 
-### CcbNativeHookScheduleOpts
+#### `CcbNativeHookScheduleOpts` {#ccbnativehookscheduleopts}
 
 <!-- ccb-lua-class:CcbNativeHookScheduleOpts -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22048)
@@ -1211,7 +1339,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>participants?</code> | <code>table&lt;string, GameHandle&gt;</code> | 参与者键值表。 |
 | <code>interval_turns?</code> | <code>integer</code> | 间隔回合数（数值）。 |
 
-### CcbNpcDeathContext
+#### `CcbNpcDeathContext` {#ccbnpcdeathcontext}
 
 <!-- ccb-lua-class:CcbNpcDeathContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:9478</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9478)
@@ -1229,7 +1357,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>prevent_death</code> | <code>fun()</code> | prevent 死亡回调函数。 |
 | <code>cast_spell</code> | <code>fun(spell:GameId)</code> | 施放法术回调函数。 |
 
-### CcbNpcShopConditionContext
+#### `CcbNpcShopConditionContext` {#ccbnpcshopconditioncontext}
 
 <!-- ccb-lua-class:CcbNpcShopConditionContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:9525</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9525)
@@ -1249,7 +1377,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>selector_kind</code> | <code>&quot;item&quot;&#124;&quot;group&quot;&#124;&quot;category&quot;&#124;&quot;all&quot;</code> | 对应选择器类型的配置项。 |
 | <code>selector_id</code> | <code>string</code> | 选择器 ID。 |
 
-### CcbPlatformAvatarFatalHook
+#### `CcbPlatformAvatarFatalHook` {#ccbplatformavatarfatalhook}
 
 <!-- ccb-lua-class:CcbPlatformAvatarFatalHook -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12684)
@@ -1266,7 +1394,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>cancellable</code> | <code>true</code> | 对应`cancellable`的配置项。 |
 | <code>results</code> | <code>table</code> | 结果键值表。 |
 
-### CcbPlatformNativeEvent
+#### `CcbPlatformNativeEvent` {#ccbplatformnativeevent}
 
 <!-- ccb-lua-class:CcbPlatformNativeEvent -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12606</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12606)
@@ -1284,7 +1412,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>actors</code> | <code>table&lt;string, CcbDialogueParticipant&#124;CcbDetachedDialogueParticipant&gt;</code> | 角色键值表。 |
 | <code>participants</code> | <code>{ speaker?: CcbNativeEventCreature, interlocutor?: CcbNativeEventCreature }</code> | 对应参与者的配置项。 |
 
-### CcbPlatformNpcFatalHook
+#### `CcbPlatformNpcFatalHook` {#ccbplatformnpcfatalhook}
 
 <!-- ccb-lua-class:CcbPlatformNpcFatalHook -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12692</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12692)
@@ -1301,7 +1429,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>cancellable</code> | <code>true</code> | 对应`cancellable`的配置项。 |
 | <code>results</code> | <code>table</code> | 结果键值表。 |
 
-### CcbTechniqueApplicationContext
+#### `CcbTechniqueApplicationContext` {#ccbtechniqueapplicationcontext}
 
 <!-- ccb-lua-class:CcbTechniqueApplicationContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:21271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21271)
@@ -1320,7 +1448,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>total_damage?</code> | <code>number</code> | 总数伤害的数值。 |
 | <code>weapon_id?</code> | <code>string</code> | 武器 ID。 |
 
-### CcbTechniqueCombatContext
+#### `CcbTechniqueCombatContext` {#ccbtechniquecombatcontext}
 
 <!-- ccb-lua-class:CcbTechniqueCombatContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:21262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21262)
@@ -1339,7 +1467,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>target_grab_strength</code> | <code>integer</code> | 目标 grab 强度的数值。 |
 | <code>target_bodytype</code> | <code>string</code> | 目标 bodytype的名称或 ID。 |
 
-### CcbTechniqueConditionPayload
+#### `CcbTechniqueConditionPayload` {#ccbtechniqueconditionpayload}
 
 <!-- ccb-lua-class:CcbTechniqueConditionPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4366</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4366)
@@ -1373,7 +1501,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>can_attack</code> | <code>boolean</code> | 控制是否能攻击。 |
 | <code>can_move</code> | <code>boolean</code> | 控制是否能移动。 |
 
-### CcbTechniqueCooldownPayload
+#### `CcbTechniqueCooldownPayload` {#ccbtechniquecooldownpayload}
 
 <!-- ccb-lua-class:CcbTechniqueCooldownPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:20018</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20018)
@@ -1389,7 +1517,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>weapon_id</code> | <code>string</code> | 武器 ID。 |
 | <code>base_cooldown_seconds</code> | <code>number</code> | 基础冷却 seconds的数值。 |
 
-### CcbTechniqueGrapplePayload
+#### `CcbTechniqueGrapplePayload` {#ccbtechniquegrapplepayload}
 
 <!-- ccb-lua-class:CcbTechniqueGrapplePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4350)
@@ -1408,7 +1536,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>power</code> | <code>integer</code> | 威力的数值。 |
 | <code>base_stamina</code> | <code>integer</code> | 基础耐力的数值。 |
 
-### CcbTechniqueGrapplePlan
+#### `CcbTechniqueGrapplePlan` {#ccbtechniquegrappleplan}
 
 <!-- ccb-lua-class:CcbTechniqueGrapplePlan -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4359</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4359)
@@ -1425,7 +1553,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>duration_turns?</code> | <code>integer</code> | 时长回合数（数值）。 |
 | <code>damage?</code> | <code>number</code> | 伤害的数值。 |
 
-### CcbTechniquePositionPayload
+#### `CcbTechniquePositionPayload` {#ccbtechniquepositionpayload}
 
 <!-- ccb-lua-class:CcbTechniquePositionPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4327</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4327)
@@ -1452,7 +1580,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>bash_strength</code> | <code>integer</code> | 钝击强度的数值。 |
 | <code>bash_resistance</code> | <code>integer</code> | 钝击抗性的数值。 |
 
-### CcbTechniquePositionPlan
+#### `CcbTechniquePositionPlan` {#ccbtechniquepositionplan}
 
 <!-- ccb-lua-class:CcbTechniquePositionPlan -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4344</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4344)
@@ -1468,7 +1596,7 @@ ccb 原生钩子 frozen的只读状态快照。
 | <code>move_cost?</code> | <code>integer</code> | 移动消耗的数值。 |
 | <code>bash_power?</code> | <code>integer</code> | 钝击威力的数值。 |
 
-### CcbTechniqueTargetSnapshot
+#### `CcbTechniqueTargetSnapshot` {#ccbtechniquetargetsnapshot}
 
 <!-- ccb-lua-class:CcbTechniqueTargetSnapshot -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4389</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4389)
@@ -1493,7 +1621,7 @@ ccb 招式目标的只读状态快照。
 | <code>gripped</code> | <code>boolean</code> | 是否开启`gripped`。 |
 | <code>own_grip</code> | <code>boolean</code> | 是否开启`own_grip`。 |
 
-### CcbTileExamineContext
+#### `CcbTileExamineContext` {#ccbtileexaminecontext}
 
 <!-- ccb-lua-class:CcbTileExamineContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:8928</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8928)
@@ -1511,7 +1639,7 @@ ccb 招式目标的只读状态快照。
 | <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
 | <code>position</code> | <code>{coordinate_space:&quot;abs_ms&quot;,x:integer,y:integer,z:integer}</code> | 对应坐标的配置项。 |
 
-### CcbTrapTriggerContext
+#### `CcbTrapTriggerContext` {#ccbtraptriggercontext}
 
 <!-- ccb-lua-class:CcbTrapTriggerContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4547</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4547)
@@ -1527,7 +1655,7 @@ ccb 招式目标的只读状态快照。
 | <code>creature?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 生物的临时句柄。 |
 | <code>trigger_kind</code> | <code>&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;environment&#x27;</code> | 对应触发类型的配置项。 |
 
-### CharacterModifierPayload
+#### `CharacterModifierPayload` {#charactermodifierpayload}
 
 <!-- ccb-lua-class:CharacterModifierPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:3831</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3831)
@@ -1542,69 +1670,7 @@ ccb 招式目标的只读状态快照。
 | <code>skill_id</code> | <code>string</code> | 技能 ID。 |
 | <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
 
-### ComputerAccessContext
-
-<!-- ccb-lua-class:ComputerAccessContext -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6896</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6896)
-
-电脑访问上下文相关数据结构。
-
-**字段 (7):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>access_denied</code> | <code>string</code> | 访问 denied的名称或 ID。 |
-| <code>alerts</code> | <code>integer</code> | `alerts`的数值。 |
-| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
-| <code>mission_id</code> | <code>integer</code> | 任务 ID的数值。 |
-| <code>name</code> | <code>string</code> | 显示名称（或稳定名称）。 |
-| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 坐标。 |
-| <code>security</code> | <code>integer</code> | `security`的数值。 |
-
-**函数与方法 (4):**
-
-<!-- ccb-lua-function:ComputerAccessContext.get_value -->
-#### `ComputerAccessContext:get_value(key)` {#computeraccesscontext-get_value}
-
-读取值。
-
-- **参数**
-    - `key`（<code>string</code>）— 键名。
-- **返回值**
-    - 返回 `any` 对象。
-
-<!-- ccb-lua-function:ComputerAccessContext.message -->
-#### `ComputerAccessContext:message(text)` {#computeraccesscontext-message}
-
-调用消息。
-
-- **参数**
-    - `text`（<code>string</code>）— 要显示或处理的文本。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:ComputerAccessContext.remove_value -->
-#### `ComputerAccessContext:remove_value(key)` {#computeraccesscontext-remove_value}
-
-移除或清除值。
-
-- **参数**
-    - `key`（<code>string</code>）— 键名。
-- **返回值**
-    - 返回布尔值（`true` / `false`）。
-
-<!-- ccb-lua-function:ComputerAccessContext.set_value -->
-#### `ComputerAccessContext:set_value(key, value)` {#computeraccesscontext-set_value}
-
-设置值。
-
-- **参数**
-    - `key`（<code>string</code>）— 键名。
-    - `value`（<code>any</code>）— 要写入的值。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-### EmissionProfilePayload
+#### `EmissionProfilePayload` {#emissionprofilepayload}
 
 <!-- ccb-lua-class:EmissionProfilePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:3337</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3337)
@@ -1619,7 +1685,7 @@ ccb 招式目标的只读状态快照。
 | <code>position</code> | [<code>CcbPlatformBubbleMapSquarePayload</code>](entrypoint-and-core.md#ccbplatformbubblemapsquarepayload) | 对应坐标的配置项。 |
 | <code>fallback</code> | [<code>EmissionProfile</code>](class-index.md#emissionprofile) | 对应默认值的配置项。 |
 
-### EndScreenConditionPayload
+#### `EndScreenConditionPayload` {#endscreenconditionpayload}
 
 <!-- ccb-lua-class:EndScreenConditionPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4087</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4087)
@@ -1637,71 +1703,7 @@ ccb 招式目标的只读状态快照。
 | <code>effects</code> | <code>table&lt;string, boolean&gt;</code> | 状态效果键值表。 |
 | <code>items</code> | <code>table&lt;string, boolean&gt;</code> | 当前页返回的结果数组。 |
 
-### ItemUseContext
-
-<!-- ccb-lua-class:ItemUseContext -->
-**类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6489)
-
-用于描述使用上下文的物品相关类型。
-
-**字段 (8):**
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| <code>player_name?</code> | <code>string</code> | 玩家名称。 |
-| <code>item_id</code> | <code>string</code> | 物品 ID。 |
-| <code>character?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
-| <code>item</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 物品的临时句柄。 |
-| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 坐标。 |
-| <code>item_position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 物品坐标。 |
-| <code>damage_level</code> | <code>integer</code> | 伤害等级的数值。 |
-| <code>charges</code> | <code>integer</code> | 充能次数（数值）。 |
-
-**函数与方法 (4):**
-
-<!-- ccb-lua-function:ItemUseContext.expand_text -->
-#### `ItemUseContext:expand_text(text)` {#itemusecontext-expand_text}
-
-调用展开文本。
-
-- **参数**
-    - `text`（<code>string</code>）— 要显示或处理的文本。
-- **返回值**
-    - 返回字符串。
-
-<!-- ccb-lua-function:ItemUseContext.message -->
-#### `ItemUseContext:message(text, type)` {#itemusecontext-message}
-
-调用消息。
-
-- **参数**
-    - `text`（<code>string</code>）— 要显示或处理的文本。
-    - `type`（<code>CcbPlatformMessageType</code>，可选）— 指定类型。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-<!-- ccb-lua-function:ItemUseContext.require_wielded -->
-#### `ItemUseContext:require_wielded()` {#itemusecontext-require_wielded}
-
-调用要求手持的。
-
-- **参数**
-    - 无需传参
-- **返回值**
-    - 返回布尔值（`true` / `false`）。
-
-<!-- ccb-lua-function:ItemUseContext.transform -->
-#### `ItemUseContext:transform(target, active)` {#itemusecontext-transform}
-
-调用变形。
-
-- **参数**
-    - `target`（[<code>GameId</code>](entrypoint-and-core.md#gameid)）— 目标对象或位置。
-    - `active`（<code>boolean</code>，可选）— 控制启用。
-- **返回值**
-    - 无返回值（仅执行操作）
-
-### MissionPhasePayload
+#### `MissionPhasePayload` {#missionphasepayload}
 
 <!-- ccb-lua-class:MissionPhasePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6964</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6964)
@@ -1718,7 +1720,7 @@ ccb 招式目标的只读状态快照。
 | <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
 | <code>giver?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | `giver`的临时句柄。 |
 
-### MonsterAttackPolicyPayload
+#### `MonsterAttackPolicyPayload` {#monsterattackpolicypayload}
 
 <!-- ccb-lua-class:MonsterAttackPolicyPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:2460</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2460)
@@ -1735,7 +1737,7 @@ ccb 招式目标的只读状态快照。
 | <code>attacker_size</code> | <code>integer</code> | 攻击者大小的数值。 |
 | <code>target_size?</code> | <code>integer</code> | 目标大小的数值。 |
 
-### MonsterAttackResultPayload
+#### `MonsterAttackResultPayload` {#monsterattackresultpayload}
 
 <!-- ccb-lua-class:MonsterAttackResultPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:2467</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2467)
@@ -1752,7 +1754,7 @@ ccb 招式目标的只读状态快照。
 | <code>target</code> | <code>GameHandle&#124;nil</code> | 对应目标的配置项。 |
 | <code>total_damage</code> | <code>integer</code> | 总数伤害的数值。 |
 
-### MutationActivationPayload
+#### `MutationActivationPayload` {#mutationactivationpayload}
 
 <!-- ccb-lua-class:MutationActivationPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:7431</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7431)
@@ -1766,7 +1768,7 @@ ccb 招式目标的只读状态快照。
 | <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
 | <code>mutation</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | 突变的游戏 ID。 |
 
-### PlatformAvatarDeathPayload
+#### `PlatformAvatarDeathPayload` {#platformavatardeathpayload}
 
 <!-- ccb-lua-class:PlatformAvatarDeathPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12759</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12759)
@@ -1782,7 +1784,7 @@ ccb 招式目标的只读状态快照。
 | <code>dimension</code> | <code>string</code> | 维度的名称或 ID。 |
 | <code>whole_body_effects</code> | <code>table&lt;string, integer&gt;</code> | whole 身体状态效果键值表。 |
 
-### PlatformCharacterRecurringPayload
+#### `PlatformCharacterRecurringPayload` {#platformcharacterrecurringpayload}
 
 <!-- ccb-lua-class:PlatformCharacterRecurringPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12742</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12742)
@@ -1798,7 +1800,7 @@ ccb 招式目标的只读状态快照。
 | <code>due_turn?</code> | <code>integer</code> | 到期回合的数值。 |
 | <code>overdue_turns</code> | <code>integer</code> | 逾期回合数（数值）。 |
 
-### PlatformDamageTypePayload
+#### `PlatformDamageTypePayload` {#platformdamagetypepayload}
 
 <!-- ccb-lua-class:PlatformDamageTypePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6291</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6291)
@@ -1817,7 +1819,7 @@ ccb 招式目标的只读状态快照。
 | <code>total_damage</code> | <code>number</code> | 总数伤害的数值。 |
 | <code>damage_taken</code> | <code>number</code> | 伤害 taken的数值。 |
 
-### PlatformNativeEventParticipant
+#### `PlatformNativeEventParticipant` {#platformnativeeventparticipant}
 
 <!-- ccb-lua-class:PlatformNativeEventParticipant -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12748</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12748)
@@ -1832,7 +1834,7 @@ ccb 招式目标的只读状态快照。
 | <code>dead</code> | <code>boolean</code> | 是否开启`dead`。 |
 | <code>species</code> | <code>string[]</code> | 物种列表。 |
 
-### PlatformNativeEventPayload
+#### `PlatformNativeEventPayload` {#platformnativeeventpayload}
 
 <!-- ccb-lua-class:PlatformNativeEventPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:12753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12753)
@@ -1848,7 +1850,7 @@ ccb 招式目标的只读状态快照。
 | <code>actors</code> | <code>table&lt;string,any&gt;</code> | 角色键值表。 |
 | <code>participants</code> | <code>table&lt;string,PlatformNativeEventParticipant&gt;</code> | 参与者键值表。 |
 
-### ShopkeeperWhitelistPayload
+#### `ShopkeeperWhitelistPayload` {#shopkeeperwhitelistpayload}
 
 <!-- ccb-lua-class:ShopkeeperWhitelistPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4956</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4956)
@@ -1862,7 +1864,7 @@ ccb 招式目标的只读状态快照。
 | <code>item</code> | <code>table</code> | 物品键值表。 |
 | <code>shopkeeper</code> | <code>table</code> | 店主键值表。 |
 
-### SnippetExaminePayload
+#### `SnippetExaminePayload` {#snippetexaminepayload}
 
 <!-- ccb-lua-class:SnippetExaminePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:4181</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4181)
@@ -1878,7 +1880,7 @@ ccb 招式目标的只读状态快照。
 | <code>item_type_id</code> | <code>string</code> | 物品类型 ID。 |
 | <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
 
-### WeatherConditionPayload
+#### `WeatherConditionPayload` {#weatherconditionpayload}
 
 <!-- ccb-lua-class:WeatherConditionPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:3976</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3976)
@@ -1903,7 +1905,7 @@ ccb 招式目标的只读状态快照。
 | <code>turn</code> | <code>integer</code> | 回合的数值。 |
 | <code>location</code> | [<code>CcbPlatformAbsoluteMapSquarePayload</code>](entrypoint-and-core.md#ccbplatformabsolutemapsquarepayload) | 对应位置的配置项。 |
 
-### WeatherDebugActionPayload
+#### `WeatherDebugActionPayload` {#weatherdebugactionpayload}
 
 <!-- ccb-lua-class:WeatherDebugActionPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:3995</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3995)

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a24b5f4852c02f16ccf8e0482e9d5ffa49a327f0e861769dbdc73e4a9898391e
+translation_source_fingerprint: 9e5ea1eaf8c7f5f99e652817bec5bb9c85c4e436bca018ad9ea38578130a935a
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -82,9 +82,9 @@ Everything under `ccb.content` for adding items and monsters, editing vanilla co
 | `upsert_*` Update or Create | 10 | Update an entry if its ID exists, or create a new one | <code>upsert_ammunition_type</code>, <code>upsert_construction_group</code>, <code>upsert_effect_type</code>, <code>upsert_emission</code>, <code>upsert_enchantment</code> |
 | Translation & Helper Functions | 22 | Translatable text helpers, mapgen patches, and registration helpers | <code>add</code>, <code>add_nested_mapgen</code>, <code>add_update_mapgen</code>, <code>append_speech_pool</code>, <code>bind_monster_death</code> |
 
-## Types & Functions
+## Modules & Functions
 
-### CcbPlatformContent
+### `ccb.content` {#ccbplatformcontent}
 
 <!-- ccb-lua-class:CcbPlatformContent -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7148</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7148)
@@ -767,7 +767,7 @@ Registers a definition at this Mod's load position, adding it when absent or rep
 - **Returns**
     - Nothing (side-effect only)
 
-### ItemDefinition
+### `ItemDefinition` {#itemdefinition}
 
 <!-- ccb-lua-class:ItemDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1175)
@@ -1533,7 +1533,7 @@ Perform the volume ml operation on `ItemDefinition`.
 - **Returns**
     - [<code>ItemDefinition</code>](#itemdefinition) — self
 
-### RecipeDefinition
+### `RecipeDefinition` {#recipedefinition}
 
 <!-- ccb-lua-class:RecipeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1887</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1887)
@@ -1824,7 +1824,7 @@ Perform the tool charges operation on `RecipeDefinition`.
 - **Returns**
     - [<code>RecipeDefinition</code>](#recipedefinition) — self
 
-### MonsterDefinition
+### `MonsterDefinition` {#monsterdefinition}
 
 <!-- ccb-lua-class:MonsterDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3180</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3180)
@@ -2051,7 +2051,7 @@ Perform the weakpoint set operation on `MonsterDefinition`.
 - **Returns**
     - [<code>MonsterDefinition</code>](#monsterdefinition) — self
 
-### EffectTypeDefinition
+### `EffectTypeDefinition` {#effecttypedefinition}
 
 <!-- ccb-lua-class:EffectTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2542)
@@ -2306,111 +2306,7 @@ Append one native vitamin modifier. Multiple modifiers for the same vitamin run 
 - **Returns**
     - [<code>EffectTypeDefinition</code>](#effecttypedefinition) — self
 
-### SpellDefinition
-
-<!-- ccb-lua-class:SpellDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7064</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7064)
-
-Data structure for spell definition.
-
-**Fields (17):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>bodypart</code> | <code>any</code> | Configuration field for bodypart. |
-| <code>caster_when</code> | <code>fun(self:SpellDefinition, handler:string, failure_message:string&#124;LocalizedText):SpellDefinition</code> | Translatable text for caster when. |
-| <code>dynamic_stat</code> | <code>any</code> | Configuration field for dynamic stat. |
-| <code>extra_spell</code> | <code>fun(self:SpellDefinition, options:CcbFakeSpellOptions):SpellDefinition</code> | Callback function for extra spell. |
-| <code>flag</code> | <code>any</code> | Configuration field for flag. |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>ignore_species</code> | <code>any</code> | Configuration field for ignore species. |
-| <code>learn_spell</code> | <code>any</code> | Configuration field for learn spell. |
-| <code>lua_effect</code> | <code>any</code> | Configuration field for lua effect. |
-| <code>lua_impact</code> | <code>fun(self:SpellDefinition, handler:string):SpellDefinition</code> | Run the handler for each tile accepted by the native spell area. The payload includes the live caster, the bubble position and an optional target_creature. |
-| <code>progression</code> | <code>fun(self:SpellDefinition, level_handler:string, experience_handler:string):SpellDefinition</code> | Named handlers overriding level-for-experience and experience-for-level progression. |
-| <code>stat</code> | <code>any</code> | Configuration field for stat. |
-| <code>stat_range</code> | <code>any</code> | Configuration field for stat range. |
-| <code>target</code> | <code>any</code> | Configuration field for target. |
-| <code>target_monster</code> | <code>any</code> | Configuration field for target monster. |
-| <code>target_species</code> | <code>any</code> | Configuration field for target species. |
-| <code>target_when</code> | <code>fun(self:SpellDefinition, handler:string, failure_message:string&#124;LocalizedText):SpellDefinition</code> | Translatable text for target when. |
-
-### MutationDefinition
-
-<!-- ccb-lua-class:MutationDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6999</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6999)
-
-Data structure for mutation definition.
-
-**Fields (16):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>name</code> | <code>fun(self:MutationDefinition, text:string&#124;LocalizedText):MutationDefinition</code> | Translatable text for name. |
-| <code>description</code> | <code>fun(self:MutationDefinition, text:string&#124;LocalizedText):MutationDefinition</code> | Translatable text for description. |
-| <code>activation_message</code> | <code>fun(self:MutationDefinition, text:string&#124;LocalizedText):MutationDefinition</code> | Translatable text for activation message. |
-| <code>armor</code> | <code>any</code> | Configuration field for armor. |
-| <code>attack</code> | <code>fun(self:MutationDefinition, options:CcbMutationAttackOptions):MutationDefinition</code> | Callback function for attack. |
-| <code>comfort</code> | <code>fun(self:MutationDefinition, options:CcbMutationComfortOptions):MutationDefinition</code> | Callback function for comfort. |
-| <code>decimal_value</code> | <code>any</code> | Configuration field for decimal value. |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>integer_value</code> | <code>any</code> | Configuration field for integer value. |
-| <code>personality</code> | <code>any</code> | Configuration field for personality. |
-| <code>reflex</code> | <code>fun(self:MutationDefinition, options:CcbMutationReflexOptions&#124;CcbMutationReflexCondition[]):MutationDefinition</code> | Callback function for reflex. |
-| <code>relationship</code> | <code>any</code> | Configuration field for relationship. |
-| <code>transform</code> | <code>fun(self:MutationDefinition, options:CcbMutationTransformOptions):MutationDefinition</code> | Callback function for transform. |
-| <code>variant</code> | <code>fun(self:MutationDefinition, options:CcbMutationVariantOptions):MutationDefinition</code> | Callback function for variant. |
-| <code>vitamin_absorption</code> | <code>any</code> | Configuration field for vitamin absorption. |
-| <code>wet_protection</code> | <code>any</code> | Configuration field for wet protection. |
-
-### BionicDefinition
-
-<!-- ccb-lua-class:BionicDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6872)
-
-Data structure for bionic definition.
-
-**Fields (22):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>activation_spell</code> | <code>fun(self:BionicDefinition, options:CcbFakeSpellOptions):BionicDefinition</code> | Callback function for activation spell. |
-| <code>armor</code> | <code>any</code> | Configuration field for armor. |
-| <code>auto_deactivate</code> | <code>any</code> | Configuration field for auto deactivate. |
-| <code>available_upgrade</code> | <code>any</code> | Configuration field for available upgrade. |
-| <code>cancel_mutation</code> | <code>any</code> | Configuration field for cancel mutation. |
-| <code>conflict_mutation</code> | <code>any</code> | Configuration field for conflict mutation. |
-| <code>enchantment</code> | <code>any</code> | Configuration field for enchantment. |
-| <code>encumbers</code> | <code>any</code> | Configuration field for encumbers. |
-| <code>environment_protection</code> | <code>any</code> | Configuration field for environment protection. |
-| <code>flag</code> | <code>any</code> | Configuration field for flag. |
-| <code>fuel</code> | <code>any</code> | Configuration field for fuel. |
-| <code>give_mutation_when_removed</code> | <code>any</code> | Configuration field for give mutation when removed. |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>include_bionic</code> | <code>any</code> | Configuration field for include bionic. |
-| <code>installable_weapon_flag</code> | <code>any</code> | Configuration field for installable weapon flag. |
-| <code>learn_spell</code> | <code>any</code> | Configuration field for learn spell. |
-| <code>martial_art</code> | <code>any</code> | Configuration field for martial art. |
-| <code>occupies</code> | <code>any</code> | Configuration field for occupies. |
-| <code>passive_item</code> | <code>any</code> | Configuration field for passive item. |
-| <code>proficiency</code> | <code>any</code> | Configuration field for proficiency. |
-| <code>replace_bodypart</code> | <code>any</code> | Configuration field for replace bodypart. |
-| <code>toggled_item</code> | <code>any</code> | Configuration field for toggled item. |
-
-### VehicleDefinition
-
-<!-- ccb-lua-class:VehicleDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6868)
-
-Data structure for vehicle definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### ConstructionDefinition
+### `ConstructionDefinition` {#constructiondefinition}
 
 <!-- ccb-lua-class:ConstructionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4568</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4568)
@@ -2488,7 +2384,7 @@ Perform the using requirement operation on `ConstructionDefinition`.
 - **Returns**
     - [<code>ConstructionDefinition</code>](#constructiondefinition) — self
 
-### ScriptMapgenContext
+### `ScriptMapgenContext` {#scriptmapgencontext}
 
 <!-- ccb-lua-class:ScriptMapgenContext -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13528</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13528)
@@ -3197,7 +3093,7 @@ Perform the zlevel operation on `ScriptMapgenContext`.
 - **Returns**
     - <code>integer</code>
 
-### MapgenPatch
+### `MapgenPatch` {#mapgenpatch}
 
 <!-- ccb-lua-class:MapgenPatch -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13910</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13910)
@@ -3374,7 +3270,7 @@ Perform the terrain operation on `MapgenPatch`.
 - **Returns**
     - Nothing (side-effect only)
 
-### AchievementDefinition
+### `AchievementDefinition` {#achievementdefinition}
 
 <!-- ccb-lua-class:AchievementDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4795)
@@ -3399,23 +3295,7 @@ Perform the hidden by operation on `AchievementDefinition`.
 - **Returns**
     - [<code>AchievementDefinition</code>](#achievementdefinition) — self
 
-### AchievementDefinitionOptions
-
-<!-- ccb-lua-class:AchievementDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4789</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4789)
-
-Data structure for achievement definition options.
-
-**Fields (4):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable achievement id. |
-| <code>name</code> | <code>string</code> | Player-facing achievement name. |
-| <code>description?</code> | <code>string</code> | Achievement description. |
-| <code>is_conduct?</code> | <code>boolean</code> | Whether this is a conduct tracked by the legacy conduct UI. |
-
-### ActivityTypeDefinition
+### `ActivityTypeDefinition` {#activitytypedefinition}
 
 <!-- ccb-lua-class:ActivityTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4142)
@@ -3460,32 +3340,7 @@ Perform the on turn operation on `ActivityTypeDefinition`.
 - **Returns**
     - [<code>ActivityTypeDefinition</code>](#activitytypedefinition) — self
 
-### ActivityTypeDefinitionOptions
-
-<!-- ccb-lua-class:ActivityTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4109</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4109)
-
-Data structure for activity type definition options.
-
-**Fields (13):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native activity id. |
-| <code>verb</code> | <code>string&#124;LocalizedText</code> | Player-facing progressive verb used by activity UI; plural text is rejected. |
-| <code>rooted?</code> | <code>boolean</code> | Whether the character is rooted while the activity runs. |
-| <code>interruptable?</code> | <code>boolean</code> | Whether gameplay may interrupt the activity; defaults to true. |
-| <code>interruptable_with_keyboard?</code> | <code>boolean</code> | Whether keyboard input may interrupt it; defaults to true. |
-| <code>based_on?</code> | <code>&#x27;time&#x27;&#124;&#x27;speed&#x27;&#124;&#x27;neither&#x27;</code> | Progress model; defaults to `speed`. |
-| <code>can_resume?</code> | <code>boolean</code> | Whether compatible activities can resume this one; defaults to true. |
-| <code>multi_activity?</code> | <code>boolean</code> | Whether it participates in multi-activity workflows. |
-| <code>fetch_items_to_zone?</code> | <code>boolean</code> | Whether native fetching may supply the activity; defaults to true. |
-| <code>refuel_fires?</code> | <code>boolean</code> | Whether native fire-refuelling support is enabled. |
-| <code>auto_needs?</code> | <code>boolean</code> | Whether native auto-eat/drink support is enabled. |
-| <code>mute_npc_completion?</code> | <code>boolean</code> | Suppress the NPC activity completion message. Defaults to false. |
-| <code>activity_level?</code> | <code>number</code> | Positive finite native exertion multiplier; defaults to 1. |
-
-### AddictionTypeDefinition
+### `AddictionTypeDefinition` {#addictiontypedefinition}
 
 <!-- ccb-lua-class:AddictionTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3818</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3818)
@@ -3510,26 +3365,7 @@ Perform the tick policy operation on `AddictionTypeDefinition`.
 - **Returns**
     - [<code>AddictionTypeDefinition</code>](#addictiontypedefinition) — self
 
-### AddictionTypeDefinitionOptions
-
-<!-- ccb-lua-class:AddictionTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3803)
-
-Data structure for addiction type definition options.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable addiction-type id. |
-| <code>name</code> | <code>string</code> | Player-facing withdrawal name. |
-| <code>type_name</code> | <code>string</code> | Noun phrase completing “became addicted to …”. |
-| <code>description</code> | <code>string</code> | Player-facing effects description. |
-| <code>craving_morale?</code> | <code>string</code> | Native morale-type id used for cravings. |
-| <code>sated_turns?</code> | <code>integer</code> | Default sated duration in turns. |
-| <code>satisfying_effects?</code> | <code>string[]</code> | Effect type ids that satisfy cravings. |
-
-### AmmoEffectDefinition
+### `AmmoEffectDefinition` {#ammoeffectdefinition}
 
 <!-- ccb-lua-class:AmmoEffectDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3753)
@@ -3665,49 +3501,7 @@ Perform the trail operation on `AmmoEffectDefinition`.
 - **Returns**
     - [<code>AmmoEffectDefinition</code>](#ammoeffectdefinition) — self
 
-### AmmoEffectDefinitionOptions
-
-<!-- ccb-lua-class:AmmoEffectDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3691)
-
-Data structure for ammo effect definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable ammunition-effect id. |
-| <code>trigger_chance?</code> | <code>integer</code> | Percentage chance, from zero through 100, that the recipe runs on impact. |
-
-### AmmunitionTypeDefinition
-
-<!-- ccb-lua-class:AmmunitionTypeDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6384</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6384)
-
-Data structure for ammunition type definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### AmmunitionTypeDefinitionOptions
-
-<!-- ccb-lua-class:AmmunitionTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6379</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6379)
-
-Data structure for ammunition type definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable ammunition-family id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
-| <code>default_item?</code> | <code>string</code> | Default ammunition item id. |
-
-### AnatomyDefinition
+### `AnatomyDefinition` {#anatomydefinition}
 
 <!-- ccb-lua-class:AnatomyDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3098)
@@ -3732,53 +3526,7 @@ Perform the part operation on `AnatomyDefinition`.
 - **Returns**
     - [<code>AnatomyDefinition</code>](#anatomydefinition) — self
 
-### AnatomyDefinitionOptions
-
-<!-- ccb-lua-class:AnatomyDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3096</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3096)
-
-Data structure for anatomy definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native anatomy id. |
-
-### ArmorDefinitionOptions
-
-<!-- ccb-lua-class:ArmorDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1436</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1436)
-
-Data structure for armor definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>warmth?</code> | <code>integer</code> | Native signed-int warmth. Omission inherits; new armor defaults to zero. |
-| <code>max_worn?</code> | <code>integer</code> | Native signed-int per-type wear limit. Omission inherits or retains the engine default. |
-
-### ArmorPortionDefinitionOptions
-
-<!-- ccb-lua-class:ArmorPortionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1445</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1445)
-
-Data structure for armor portion definition options.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>covers</code> | <code>string[]</code> | Body-part IDs covered by this portion. An empty array covers none. |
-| <code>sub_parts?</code> | <code>string[]</code> | Explicit covered sub-body-part IDs. Omission retains native body-part expansion during finalization. |
-| <code>encumbrance?</code> | <code>integer</code> | Native signed-int encumbrance; defaults to zero. |
-| <code>coverage?</code> | <code>integer</code> | Native signed-int coverage; also supplies melee and ranged coverage. Vitals coverage retains the native zero default. |
-| <code>materials?</code> | <code>string[]</code> | Native material IDs at full material coverage. |
-| <code>material_thickness?</code> | <code>number</code> | Native average material thickness; defaults to zero. |
-| <code>environmental_protection?</code> | <code>integer</code> | Native environmental protection; defaults to zero. |
-
-### AsciiArtDefinition
+### `AsciiArtDefinition` {#asciiartdefinition}
 
 <!-- ccb-lua-class:AsciiArtDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3481</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3481)
@@ -3803,20 +3551,7 @@ Perform the line operation on `AsciiArtDefinition`.
 - **Returns**
     - [<code>AsciiArtDefinition</code>](#asciiartdefinition) — self
 
-### AsciiArtDefinitionOptions
-
-<!-- ccb-lua-class:AsciiArtDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3478</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3478)
-
-Data structure for ascii art definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable ASCII-art id. |
-
-### AttackVectorDefinition
+### `AttackVectorDefinition` {#attackvectordefinition}
 
 <!-- ccb-lua-class:AttackVectorDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4244</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4244)
@@ -3882,25 +3617,7 @@ Perform the requires limb operation on `AttackVectorDefinition`.
 - **Returns**
     - [<code>AttackVectorDefinition</code>](#attackvectordefinition) — self
 
-### AttackVectorDefinitionOptions
-
-<!-- ccb-lua-class:AttackVectorDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4236)
-
-Data structure for attack vector definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable attack-vector id. |
-| <code>weapon?</code> | <code>boolean</code> | Whether this vector represents the wielded weapon. |
-| <code>strict_limbs?</code> | <code>boolean</code> | Disable automatic substitution of anatomically similar parts. |
-| <code>armor_bonus?</code> | <code>boolean</code> | Include worn unarmed-weapon damage; defaults to true. |
-| <code>encumbrance_limit?</code> | <code>integer</code> | Maximum eligible limb encumbrance; defaults to 100. |
-| <code>health_percent_limit?</code> | <code>integer</code> | Minimum eligible limb health percentage from zero through 100. |
-
-### BashDamageProfileDefinition
+### `BashDamageProfileDefinition` {#bashdamageprofiledefinition}
 
 <!-- ccb-lua-class:BashDamageProfileDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3509</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3509)
@@ -3926,20 +3643,7 @@ Perform the factor operation on `BashDamageProfileDefinition`.
 - **Returns**
     - [<code>BashDamageProfileDefinition</code>](#bashdamageprofiledefinition) — self
 
-### BashDamageProfileDefinitionOptions
-
-<!-- ccb-lua-class:BashDamageProfileDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3506</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3506)
-
-Data structure for bash damage profile definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable bash-damage profile id. |
-
-### BehaviorDefinition
+### `BehaviorDefinition` {#behaviordefinition}
 
 <!-- ccb-lua-class:BehaviorDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2425</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2425)
@@ -4010,40 +3714,7 @@ Perform the when native operation on `BehaviorDefinition`.
 - **Returns**
     - [<code>BehaviorDefinition</code>](#behaviordefinition) — self
 
-### BehaviorDefinitionOptions
-
-<!-- ccb-lua-class:BehaviorDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2414</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2414)
-
-Data structure for behavior definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native behavior-node id. |
-| <code>strategy?</code> | <code>string</code> | Native traversal strategy for a branch node, such as `sequential`, `fallback`, or `utility`. |
-| <code>goal?</code> | <code>string</code> | Goal selected by a leaf node; a definition must provide either this field or one or more child() calls, never both. |
-
-### BionicDefinitionOptions
-
-<!-- ccb-lua-class:BionicDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7138</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7138)
-
-Data structure for bionic definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
-| <code>description</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
-| <code>cant_remove_reason?</code> | <code>string&#124;LocalizedText</code> | Translatable text for cant remove reason. |
-| <code>activation_spell?</code> | [<code>CcbFakeSpellOptions</code>](services-combat.md#ccbfakespelloptions) | Configuration field for activation spell. |
-| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
-
-### BlacklistDefinition
+### `BlacklistDefinition` {#blacklistdefinition}
 
 <!-- ccb-lua-class:BlacklistDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4813</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4813)
@@ -4082,22 +3753,7 @@ Add a native species to a monster blacklist or whitelist.
 - **Returns**
     - [<code>BlacklistDefinition</code>](#blacklistdefinition) — self
 
-### BlacklistDefinitionOptions
-
-<!-- ccb-lua-class:BlacklistDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4808</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4808)
-
-Data structure for blacklist definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>kind</code> | <code>&#x27;item&#x27;&#124;&#x27;trait&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;scenario&#x27;&#124;&#x27;profession&#x27;&#124;&#x27;charge_removal&#x27;&#124;&#x27;temperature_removal&#x27;</code> | Native blacklist target kind. |
-| <code>whitelist?</code> | <code>boolean</code> | Whether entries are whitelisted instead. |
-| <code>exclusive?</code> | <code>boolean</code> | Only for monster whitelists. A populated exclusive whitelist blocks monsters not matched by an entry, category, or species. |
-
-### BodyGraphDefinition
+### `BodyGraphDefinition` {#bodygraphdefinition}
 
 <!-- ccb-lua-class:BodyGraphDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3118</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3118)
@@ -4134,25 +3790,7 @@ Perform the row operation on `BodyGraphDefinition`.
 - **Returns**
     - [<code>BodyGraphDefinition</code>](#bodygraphdefinition) — self
 
-### BodyGraphDefinitionOptions
-
-<!-- ccb-lua-class:BodyGraphDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3111</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3111)
-
-Data structure for body graph definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native body-graph id. |
-| <code>parent_body_part?</code> | <code>string</code> | Existing or same-transaction BodyPart id. |
-| <code>mirror?</code> | <code>string</code> | Existing or same-transaction BodyGraph id; mirrored graphs omit rows. |
-| <code>label_fill?</code> | <code>string</code> | String or ID for label fill. |
-| <code>fill_symbol?</code> | <code>string</code> | Exactly one display-cell glyph. |
-| <code>fill_color?</code> | <code>string</code> | Native color name. |
-
-### BodyPartDefinition
+### `BodyPartDefinition` {#bodypartdefinition}
 
 <!-- ccb-lua-class:BodyPartDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3008)
@@ -4294,92 +3932,7 @@ Perform the weight encumbrance operation on `BodyPartDefinition`.
 - **Returns**
     - [<code>BodyPartDefinition</code>](#bodypartdefinition) — self
 
-### BodyPartDefinitionOptions
-
-<!-- ccb-lua-class:BodyPartDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2956</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2956)
-
-Data structure for body part definition options.
-
-**Fields (50):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native body-part id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing singular name. |
-| <code>plural_name?</code> | <code>string&#124;LocalizedText</code> | Pair/plural name. |
-| <code>accusative?</code> | <code>string&#124;LocalizedText</code> | Accusative singular name. |
-| <code>plural_accusative?</code> | <code>string&#124;LocalizedText</code> | Accusative pair/plural name. |
-| <code>heading?</code> | <code>string&#124;LocalizedText</code> | UI heading. |
-| <code>plural_heading?</code> | <code>string&#124;LocalizedText</code> | UI pair/plural heading. |
-| <code>encumbrance_text?</code> | <code>string&#124;LocalizedText</code> | Encumbrance UI label. |
-| <code>hp_bar_text?</code> | <code>string&#124;LocalizedText</code> | HP-bar UI label. |
-| <code>main_part?</code> | <code>string</code> | Existing or same-transaction main BodyPart; defaults to self. |
-| <code>connected_to?</code> | <code>string</code> | Existing or same-transaction connected BodyPart. |
-| <code>opposite?</code> | <code>string</code> | Existing or same-transaction opposite BodyPart; defaults to self. |
-| <code>side?</code> | <code>&#x27;left&#x27;&#124;&#x27;right&#x27;&#124;&#x27;both&#x27;</code> | Configuration field for side. |
-| <code>hit_size?</code> | <code>number</code> | Finite positive targeting size. |
-| <code>hit_difficulty?</code> | <code>number</code> | Finite non-negative targeting difficulty. |
-| <code>base_health?</code> | <code>integer</code> | Positive base HP. |
-| <code>drench_capacity?</code> | <code>integer</code> | Non-negative wetness capacity. |
-| <code>limb?</code> | <code>boolean</code> | Boolean flag for limb. |
-| <code>vital?</code> | <code>boolean</code> | Boolean flag for vital. |
-| <code>smash_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for smash message. |
-| <code>health_scaling?</code> | [<code>BodyPartHealthScaling</code>](class-index.md#bodyparthealthscaling) | Configuration field for health scaling. |
-| <code>legacy_id?</code> | <code>string</code> | Native slot for standard parts; omit for modded limbs. |
-| <code>similar_body_part?</code> | <code>string</code> | Part whose armor coverage applies to this part. |
-| <code>winded_effect?</code> | <code>string</code> | String or ID for winded effect. |
-| <code>no_power_effect?</code> | <code>string</code> | String or ID for no power effect. |
-| <code>heal_bonus?</code> | <code>integer</code> | Integer value for heal bonus. |
-| <code>mend_rate?</code> | <code>number</code> | Numeric value for mend rate. |
-| <code>drench_increment?</code> | <code>integer</code> | Integer value for drench increment. |
-| <code>drying_rate?</code> | <code>number</code> | Numeric value for drying rate. |
-| <code>wet_morale?</code> | <code>integer</code> | Integer value for wet morale. |
-| <code>ugliness?</code> | <code>integer</code> | Integer value for ugliness. |
-| <code>ugliness_mandatory?</code> | <code>integer</code> | Integer value for ugliness mandatory. |
-| <code>environmental_protection?</code> | <code>integer</code> | Integer value for environmental protection. |
-| <code>fire_warmth_c?</code> | <code>number</code> | Temperature difference in degrees Celsius. |
-| <code>minimum_temperature_c?</code> | <code>number</code> | Intrinsic temperature adjustment in degrees Celsius. |
-| <code>maximum_temperature_c?</code> | <code>number</code> | Temperature adjustment in degrees Celsius when not overheated. |
-| <code>smash_efficiency?</code> | <code>number</code> | Numeric value for smash efficiency. |
-| <code>pain_multiplier?</code> | <code>number</code> | Numeric value for pain multiplier. |
-| <code>hot_morale?</code> | <code>number</code> | Numeric value for hot morale. |
-| <code>cold_morale?</code> | <code>number</code> | Numeric value for cold morale. |
-| <code>feels_discomfort?</code> | <code>boolean</code> | Boolean flag for feels discomfort. |
-| <code>squeamish_penalty?</code> | <code>integer</code> | Integer value for squeamish penalty. |
-| <code>bionic_slots?</code> | <code>integer</code> | Integer value for bionic slots. |
-| <code>encumbrance_threshold?</code> | <code>integer</code> | Integer value for encumbrance threshold. |
-| <code>encumbrance_limit?</code> | <code>integer</code> | Integer value for encumbrance limit. |
-| <code>health_limit?</code> | <code>integer</code> | Integer value for health limit. |
-| <code>technique_encumbrance_limit?</code> | <code>integer</code> | Integer value for technique encumbrance limit. |
-| <code>bmi_encumbrance_threshold?</code> | <code>integer</code> | Integer value for bmi encumbrance threshold. |
-| <code>bmi_encumbrance_scalar?</code> | <code>number</code> | Numeric value for bmi encumbrance scalar. |
-| <code>power_efficiency?</code> | <code>integer</code> | Millijoules per stamina point. |
-
-### BookDefinitionOptions
-
-<!-- ccb-lua-class:BookDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1408)
-
-Data structure for book definition options.
-
-**Fields (11):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>skill?</code> | <code>string</code> | Existing or same-transaction skill id. Omit for a book with no skill training. |
-| <code>martial_art?</code> | <code>string</code> | Native martial art taught by a manual. |
-| <code>required_level</code> | <code>integer</code> | Minimum skill needed to understand the book. |
-| <code>maximum_level</code> | <code>integer</code> | Maximum skill level trained by the book. |
-| <code>intelligence</code> | <code>integer</code> | Minimum intelligence needed to read it. |
-| <code>read_time_turns</code> | <code>integer</code> | Non-negative native time per chapter. Zero is used for books without reading time. |
-| <code>fun</code> | <code>integer</code> | Reading enjoyment. |
-| <code>chapters?</code> | <code>integer</code> | Number of chapters; defaults to zero. |
-| <code>scannable?</code> | <code>boolean</code> | Whether the book supports scanning; defaults to false. |
-| <code>generic?</code> | <code>boolean</code> | Track chapters per item instance; defaults to false. |
-| <code>proficiencies?</code> | <code>BookProficiencyOptions[]</code> | Ordered proficiency bonuses granted by the book. |
-
-### ButcheryRequirementDefinition
+### `ButcheryRequirementDefinition` {#butcheryrequirementdefinition}
 
 <!-- ccb-lua-class:ButcheryRequirementDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2196</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2196)
@@ -4407,20 +3960,7 @@ Perform the requirement operation on `ButcheryRequirementDefinition`.
 - **Returns**
     - [<code>ButcheryRequirementDefinition</code>](#butcheryrequirementdefinition) — self
 
-### ButcheryRequirementDefinitionOptions
-
-<!-- ccb-lua-class:ButcheryRequirementDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2193</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2193)
-
-Data structure for butchery requirement definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable butchery-requirement id. |
-
-### CharacterModifierDefinition
+### `CharacterModifierDefinition` {#charactermodifierdefinition}
 
 <!-- ccb-lua-class:CharacterModifierDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3836</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3836)
@@ -4445,22 +3985,7 @@ Perform the evaluate with operation on `CharacterModifierDefinition`.
 - **Returns**
     - [<code>CharacterModifierDefinition</code>](#charactermodifierdefinition) — self
 
-### CharacterModifierDefinitionOptions
-
-<!-- ccb-lua-class:CharacterModifierDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3826)
-
-Data structure for character modifier definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable character-modifier id. |
-| <code>description</code> | <code>string</code> | Player-facing explanation of the modifier. |
-| <code>operation?</code> | <code>&#x27;add&#x27;&#124;&#x27;multiply&#x27;&#124;&#x27;none&#x27;</code> | How consumers display and combine the returned value; defaults to multiply. |
-
-### CityDefinition
+### `CityDefinition` {#citydefinition}
 
 <!-- ccb-lua-class:CityDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5832</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5832)
@@ -4537,26 +4062,7 @@ Perform the size operation on `CityDefinition`.
 - **Returns**
     - [<code>CityDefinition</code>](#citydefinition) — self
 
-### CityDefinitionOptions
-
-<!-- ccb-lua-class:CityDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5823)
-
-Data structure for city definition options.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable city id. |
-| <code>database_id</code> | <code>integer</code> | Native city database id. |
-| <code>name?</code> | <code>string</code> | City name; defaults to empty. |
-| <code>population?</code> | <code>integer</code> | Population; defaults to 0. |
-| <code>size?</code> | <code>integer</code> | Size; defaults to -1. |
-| <code>pos_om</code> | <code>integer[]&#124;{x: integer, y: integer}</code> | Overmap coordinate [x, y]. |
-| <code>pos</code> | <code>integer[]&#124;{x: integer, y: integer}</code> | Overmap-terrain coordinate [x, y]. |
-
-### ClimbingAidDefinition
+### `ClimbingAidDefinition` {#climbingaiddefinition}
 
 <!-- ccb-lua-class:ClimbingAidDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3907</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3907)
@@ -4611,21 +4117,7 @@ Perform the descent operation on `ClimbingAidDefinition`.
 - **Returns**
     - [<code>ClimbingAidDefinition</code>](#climbingaiddefinition) — self
 
-### ClimbingAidDefinitionOptions
-
-<!-- ccb-lua-class:ClimbingAidDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3880</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3880)
-
-Data structure for climbing aid definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable climbing-aid id. |
-| <code>slip_chance_modifier?</code> | <code>integer</code> | Signed modifier applied to native slip chance. |
-
-### ClothingModDefinition
+### `ClothingModDefinition` {#clothingmoddefinition}
 
 <!-- ccb-lua-class:ClothingModDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3532</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3532)
@@ -4650,162 +4142,7 @@ Perform the modifier operation on `ClothingModDefinition`.
 - **Returns**
     - [<code>ClothingModDefinition</code>](#clothingmoddefinition) — self
 
-### ClothingModDefinitionOptions
-
-<!-- ccb-lua-class:ClothingModDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3518</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3518)
-
-Data structure for clothing mod definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable clothing-modification id. |
-| <code>flag</code> | <code>string</code> | Item flag applied by the modification. |
-| <code>material_item</code> | <code>string</code> | Item consumed to apply the modification. |
-| <code>apply_prompt</code> | <code>string</code> | Player-facing action prompt. |
-| <code>remove_prompt</code> | <code>string</code> | Player-facing removal prompt. |
-| <code>restricted?</code> | <code>boolean</code> | Whether the modification is restricted to compatible armor. |
-
-### ComestibleDefinitionOptions
-
-<!-- ccb-lua-class:ComestibleDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1381</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1381)
-
-Data structure for comestible definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>type</code> | <code>&quot;FOOD&quot;&#124;&quot;DRINK&quot;&#124;&quot;MED&quot;</code> | Configuration field for type. |
-| <code>calories?</code> | <code>integer</code> | Fixed kilocalories per serving; required for food/drink, defaults to zero for medicine. |
-| <code>fun?</code> | <code>integer</code> | Base enjoyment; defaults to zero. |
-| <code>healthy?</code> | <code>integer</code> | Health modifier; defaults to zero. |
-| <code>quench?</code> | <code>integer</code> | Thirst modifier; defaults to zero. |
-| <code>spoils_in_turns?</code> | <code>integer</code> | Non-negative shelf life; zero never spoils. |
-| <code>freezing_point_celsius?</code> | <code>number</code> | Finite native-float freezing point in degrees Celsius; defaults to zero. Negative values retain native behavior. |
-| <code>charges?</code> | <code>integer</code> | Default serving count; defaults to one for food/drink and zero for medicine. Zero uses the native default for the item type. |
-| <code>stack_size?</code> | <code>integer</code> | Servings represented by the volume; defaults to charges. Zero derives the size during native finalization. |
-
-### ConductDefinitionOptions
-
-<!-- ccb-lua-class:ConductDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4803)
-
-Data structure for conduct definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable conduct id. |
-| <code>name</code> | <code>string</code> | Player-facing conduct name. |
-| <code>description?</code> | <code>string</code> | Conduct description. |
-
-### ConnectGroupDefinition
-
-<!-- ccb-lua-class:ConnectGroupDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3373)
-
-Data structure for connect group definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### ConnectGroupDefinitionOptions
-
-<!-- ccb-lua-class:ConnectGroupDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3370)
-
-Data structure for connect group definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable terrain/furniture connection-group id. |
-
-### ConstructionCategoryDefinition
-
-<!-- ccb-lua-class:ConstructionCategoryDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3400</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3400)
-
-Data structure for construction category definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### ConstructionCategoryDefinitionOptions
-
-<!-- ccb-lua-class:ConstructionCategoryDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3396)
-
-Data structure for construction category definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable construction-category id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing category name; defaults to id. |
-
-### ConstructionDefinitionOptions
-
-<!-- ccb-lua-class:ConstructionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4557)
-
-Data structure for construction definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable construction id. |
-| <code>group</code> | <code>string</code> | Native construction-group id. |
-| <code>category?</code> | <code>string</code> | Native construction-category id. |
-| <code>pre_note?</code> | <code>string</code> | Note shown alongside the requirements. |
-| <code>post_terrain?</code> | <code>string</code> | Terrain or furniture id created on success. |
-| <code>byproducts?</code> | <code>string</code> | Item group spawned on success. |
-| <code>requirements?</code> | [<code>RequirementDefinition</code>](#requirementdefinition) | Unnamed builder copied as the construction's inline requirements. |
-| <code>duration_moves?</code> | <code>integer</code> | Non-negative base duration in moves. |
-| <code>activity_level?</code> | <code>number</code> | Non-negative native exertion multiplier; defaults to 1. |
-
-### ConstructionGroupDefinition
-
-<!-- ccb-lua-class:ConstructionGroupDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3408)
-
-Data structure for construction group definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### ConstructionGroupDefinitionOptions
-
-<!-- ccb-lua-class:ConstructionGroupDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3404)
-
-Data structure for construction group definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable construction-group id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing group name; defaults to id. |
-
-### DamageInfoOrderDefinition
+### `DamageInfoOrderDefinition` {#damageinfoorderdefinition}
 
 <!-- ccb-lua-class:DamageInfoOrderDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3440</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3440)
@@ -4832,22 +4169,7 @@ Perform the section operation on `DamageInfoOrderDefinition`.
 - **Returns**
     - [<code>DamageInfoOrderDefinition</code>](#damageinfoorderdefinition) — self
 
-### DamageInfoOrderDefinitionOptions
-
-<!-- ccb-lua-class:DamageInfoOrderDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3435</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3435)
-
-Data structure for damage info order definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | DamageType id whose presentation this definition controls. |
-| <code>display?</code> | <code>&#x27;none&#x27;&#124;&#x27;basic&#x27;&#124;&#x27;detailed&#x27;</code> | Overall item-info detail level. |
-| <code>verb?</code> | <code>string&#124;LocalizedText</code> | Player-facing damage verb; defaults to the damage-type name. |
-
-### DamageTypeDefinition
+### `DamageTypeDefinition` {#damagetypedefinition}
 
 <!-- ccb-lua-class:DamageTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6274</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6274)
@@ -4913,35 +4235,7 @@ Perform the on hit operation on `DamageTypeDefinition`.
 - **Returns**
     - [<code>DamageTypeDefinition</code>](#damagetypedefinition) — self
 
-### DamageTypeDefinitionOptions
-
-<!-- ccb-lua-class:DamageTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6256)
-
-Data structure for damage type definition options.
-
-**Fields (16):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable damage-type id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
-| <code>skill?</code> | <code>string</code> | Associated Skill id. |
-| <code>magic_color?</code> | <code>string</code> | Native color name. |
-| <code>bash_conversion_factor?</code> | <code>number</code> | Non-negative conversion factor. |
-| <code>melee_crit_dmg_mult?</code> | <code>number</code> | Base critical damage multiplier. |
-| <code>melee_crit_dmg_mult_per_skill?</code> | <code>number</code> | Critical damage multiplier gained per skill level; requires a valid skill. |
-| <code>melee_crit_armor_mult?</code> | <code>number</code> | Armor multiplier applied on critical hits at full crit_mod; 1.0 disables it. |
-| <code>melee_crit_armor_penetration?</code> | <code>number</code> | Extra armor penetration applied on critical hits. |
-| <code>melee_only?</code> | <code>boolean</code> | Boolean flag for melee only. |
-| <code>physical?</code> | <code>boolean</code> | Boolean flag for physical. |
-| <code>monster_difficulty?</code> | <code>boolean</code> | Boolean flag for monster difficulty. |
-| <code>no_resist?</code> | <code>boolean</code> | Boolean flag for no resist. |
-| <code>edged?</code> | <code>boolean</code> | Boolean flag for edged. |
-| <code>environmental?</code> | <code>boolean</code> | Boolean flag for environmental. |
-| <code>material_required?</code> | <code>boolean</code> | Boolean flag for material required. |
-
-### DimensionDefinition
+### `DimensionDefinition` {#dimensiondefinition}
 
 <!-- ccb-lua-class:DimensionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5736</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5736)
@@ -4966,21 +4260,7 @@ Perform the region layout operation on `DimensionDefinition`.
 - **Returns**
     - [<code>DimensionDefinition</code>](#dimensiondefinition) — self
 
-### DimensionDefinitionOptions
-
-<!-- ccb-lua-class:DimensionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5732</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5732)
-
-Data structure for dimension definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable dimension id. |
-| <code>region_layout</code> | <code>string</code> | Dimension region-layout id. |
-
-### DimensionRegionLayoutDefinition
+### `DimensionRegionLayoutDefinition` {#dimensionregionlayoutdefinition}
 
 <!-- ccb-lua-class:DimensionRegionLayoutDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5720</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5720)
@@ -5015,22 +4295,7 @@ Perform the uniform region operation on `DimensionRegionLayoutDefinition`.
 - **Returns**
     - [<code>DimensionRegionLayoutDefinition</code>](#dimensionregionlayoutdefinition) — self
 
-### DimensionRegionLayoutDefinitionOptions
-
-<!-- ccb-lua-class:DimensionRegionLayoutDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5715</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5715)
-
-Data structure for dimension region layout definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable dimension region-layout id. |
-| <code>generation_mode?</code> | <code>&quot;UNIFORM&quot;</code> | The currently supported native generation mode. |
-| <code>uniform_region</code> | <code>string</code> | Region-settings id used by every generated overmap. |
-
-### DiseaseTypeDefinition
+### `DiseaseTypeDefinition` {#diseasetypedefinition}
 
 <!-- ccb-lua-class:DiseaseTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3281)
@@ -5055,26 +4320,7 @@ Perform the affected body part operation on `DiseaseTypeDefinition`.
 - **Returns**
     - [<code>DiseaseTypeDefinition</code>](#diseasetypedefinition) — self
 
-### DiseaseTypeDefinitionOptions
-
-<!-- ccb-lua-class:DiseaseTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3272</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3272)
-
-Data structure for disease type definition options.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable disease-type id. |
-| <code>symptoms</code> | <code>string</code> | Native effect id applied as symptoms. |
-| <code>minimum_duration_turns?</code> | <code>integer</code> | Positive minimum duration in game turns. |
-| <code>maximum_duration_turns?</code> | <code>integer</code> | Positive maximum duration no shorter than the minimum. |
-| <code>minimum_intensity?</code> | <code>integer</code> | Positive minimum symptom intensity. |
-| <code>maximum_intensity?</code> | <code>integer</code> | Positive maximum symptom intensity no lower than the minimum. |
-| <code>health_threshold?</code> | <code>integer</code> | Health above which the character is immune. |
-
-### DreamDefinition
+### `DreamDefinition` {#dreamdefinition}
 
 <!-- ccb-lua-class:DreamDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4782</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4782)
@@ -5093,62 +4339,7 @@ Perform the message operation on `DreamDefinition`.
 - **Returns**
     - [<code>DreamDefinition</code>](#dreamdefinition) — self
 
-### DreamDefinitionOptions
-
-<!-- ccb-lua-class:DreamDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4778</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4778)
-
-Data structure for dream definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>category</code> | <code>string</code> | Mutation category that triggers the dream. |
-| <code>strength?</code> | <code>integer</code> | Non-negative category strength required. |
-
-### EffectTypeDefinitionOptions
-
-<!-- ccb-lua-class:EffectTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2511</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2511)
-
-Data structure for effect type definition options.
-
-**Fields (29):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native effect-type id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | First intensity name; additional intensities use name(). |
-| <code>speed_name?</code> | <code>string&#124;LocalizedText</code> | Effect label for speed descriptions. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | First intensity description; additional intensities use description(). |
-| <code>remove_message?</code> | <code>string&#124;LocalizedText</code> | Player-facing removal message. |
-| <code>apply_message?</code> | <code>string&#124;LocalizedText</code> | Player-facing application message. |
-| <code>rating?</code> | <code>&#x27;neutral&#x27;&#124;&#x27;good&#x27;&#124;&#x27;bad&#x27;&#124;&#x27;mixed&#x27;</code> | Message rating; defaults to neutral. |
-| <code>death_message?</code> | <code>string&#124;LocalizedText</code> | Player-facing death message. |
-| <code>death_event?</code> | <code>string</code> | Native event with only a character field. When supplied, sent on avatar death from this effect. |
-| <code>harmful_cough?</code> | <code>boolean</code> | Whether coughing causes damage. |
-| <code>apply_memorial_log?</code> | <code>string</code> | Memorial text recorded when applied. |
-| <code>remove_memorial_log?</code> | <code>string</code> | Memorial text recorded when removed. |
-| <code>blood_analysis_description?</code> | <code>string&#124;LocalizedText</code> | Player-facing blood-analysis description. |
-| <code>maximum_intensity?</code> | <code>integer</code> | Positive native maximum intensity; defaults to one. |
-| <code>maximum_effective_intensity?</code> | <code>integer</code> | Cap used by native effect calculations. Zero leaves effective intensity uncapped. |
-| <code>maximum_duration_turns?</code> | <code>integer</code> | Non-negative maximum duration. |
-| <code>intensity_duration_turns?</code> | <code>integer</code> | Non-negative duration represented by one intensity. |
-| <code>duration_add_percent?</code> | <code>integer</code> | Duration stacking percentage; defaults to 100. |
-| <code>intensity_add_value?</code> | <code>integer</code> | Intensity added when stacking. |
-| <code>intensity_decay_step?</code> | <code>integer</code> | Decay step, where -1 is the native default. |
-| <code>intensity_decay_tick?</code> | <code>integer</code> | Non-negative turns per intensity-decay tick. |
-| <code>intensity_decay_removes?</code> | <code>boolean</code> | Whether decay removes the effect. |
-| <code>main_parts_only?</code> | <code>boolean</code> | Whether body-part application targets only main parts. |
-| <code>pain_sizing?</code> | <code>boolean</code> | Scale pain by the affected Creature's native body size. |
-| <code>hurt_sizing?</code> | <code>boolean</code> | Scale direct damage by the affected Creature's native body size. |
-| <code>painkiller_addiction_reduces?</code> | <code>boolean</code> | Reduce pain relief using the native addiction adjustment. |
-| <code>show_in_info?</code> | <code>boolean</code> | Whether the effect appears in item/character information. |
-| <code>show_intensity?</code> | <code>boolean</code> | Whether UI displays intensity; defaults to true. |
-| <code>part_descriptions?</code> | <code>boolean</code> | Whether descriptions vary by body part. |
-
-### EmissionDefinition
+### `EmissionDefinition` {#emissiondefinition}
 
 <!-- ccb-lua-class:EmissionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3342</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3342)
@@ -5173,73 +4364,7 @@ Perform the profile operation on `EmissionDefinition`.
 - **Returns**
     - [<code>EmissionDefinition</code>](#emissiondefinition) — self
 
-### EmissionDefinitionOptions
-
-<!-- ccb-lua-class:EmissionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3324)
-
-Data structure for emission definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable field-emission id. |
-| <code>field</code> | <code>string</code> | Native field-type id used by the static fallback profile. |
-| <code>intensity?</code> | <code>integer</code> | Positive fallback intensity no greater than the field type's maximum; defaults to one. |
-| <code>quantity?</code> | <code>integer</code> | Positive fallback field quantity; defaults to one. |
-| <code>chance?</code> | <code>integer</code> | Fallback emission chance from one through 100; defaults to 100. |
-
-### EnchantmentDefinition
-
-<!-- ccb-lua-class:EnchantmentDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6929)
-
-Data structure for enchantment definition.
-
-**Fields (18):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>active_when</code> | <code>any</code> | Configuration field for active when. |
-| <code>bodypart_change</code> | <code>any</code> | Configuration field for bodypart change. |
-| <code>custom</code> | <code>any</code> | Configuration field for custom. |
-| <code>effect</code> | <code>any</code> | Configuration field for effect. |
-| <code>encumbrance</code> | <code>any</code> | Configuration field for encumbrance. |
-| <code>every</code> | <code>fun(self:EnchantmentDefinition, turns:integer, options:CcbFakeSpellOptions):EnchantmentDefinition</code> | Callback function for every. |
-| <code>hit_me</code> | <code>fun(self:EnchantmentDefinition, options:CcbFakeSpellOptions):EnchantmentDefinition</code> | Callback function for hit me. |
-| <code>hit_you</code> | <code>fun(self:EnchantmentDefinition, options:CcbFakeSpellOptions):EnchantmentDefinition</code> | Callback function for hit you. |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>incoming_damage</code> | <code>any</code> | Configuration field for incoming damage. |
-| <code>limb_score</code> | <code>any</code> | Configuration field for limb score. |
-| <code>max_hp</code> | <code>any</code> | Configuration field for max hp. |
-| <code>melee_damage</code> | <code>any</code> | Configuration field for melee damage. |
-| <code>mutation</code> | <code>any</code> | Configuration field for mutation. |
-| <code>post_armor_damage</code> | <code>any</code> | Configuration field for post armor damage. |
-| <code>skill</code> | <code>any</code> | Configuration field for skill. |
-| <code>value</code> | <code>fun(self:EnchantmentDefinition, value:string, options:CcbEnchantmentValueModifierOptions):EnchantmentDefinition</code> | Callback function for value. |
-| <code>vision</code> | <code>fun(self:EnchantmentDefinition, options:CcbEnchantmentVisionOptions):EnchantmentDefinition</code> | Callback function for vision. |
-
-### EnchantmentDefinitionOptions
-
-<!-- ccb-lua-class:EnchantmentDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7336</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7336)
-
-Data structure for enchantment definition options.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>item_instance?</code> | <code>boolean</code> | Store constant modifiers in each relic item instance. Numeric and distance handlers are rejected; activation and vision predicates stay linked across saves. |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
-| <code>load_character_inputs?</code> | [<code>CcbEnchantmentCharacterInputs</code>](runtime-and-events.md#ccbenchantmentcharacterinputs) | Detached inputs available to activation, modifier and vision callbacks during save reconstruction. |
-| <code>native_modifier_order?</code> | <code>boolean</code> | Invoke modifier handlers in the engine’s normal stat and damage slot order. |
-| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
-
-### EndScreenDefinition
+### `EndScreenDefinition` {#endscreendefinition}
 
 <!-- ccb-lua-class:EndScreenDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4095</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4095)
@@ -5276,58 +4401,7 @@ Perform the info operation on `EndScreenDefinition`.
 - **Returns**
     - [<code>EndScreenDefinition</code>](#endscreendefinition) — self
 
-### EndScreenDefinitionOptions
-
-<!-- ccb-lua-class:EndScreenDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4081</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4081)
-
-Data structure for end screen definition options.
-
-**Fields (4):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable end-screen id. |
-| <code>picture</code> | <code>string</code> | Native ASCII-art id. |
-| <code>priority?</code> | <code>integer</code> | Higher priorities are considered first. |
-| <code>last_words_label?</code> | <code>string</code> | Optional label for the final text input. |
-
-### EventStatisticDefinition
-
-<!-- ccb-lua-class:EventStatisticDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6949)
-
-Data structure for event statistic definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-
-### EventTransformationDefinition
-
-<!-- ccb-lua-class:EventTransformationDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6952)
-
-Data structure for event transformation definition.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>derive</code> | <code>any</code> | Configuration field for derive. |
-| <code>drop</code> | <code>any</code> | Configuration field for drop. |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>where_any</code> | <code>any</code> | Configuration field for where any. |
-| <code>where_equals</code> | <code>any</code> | Configuration field for where equals. |
-| <code>where_gt</code> | <code>any</code> | Configuration field for where gt. |
-| <code>where_gte</code> | <code>any</code> | Configuration field for where gte. |
-| <code>where_lt</code> | <code>any</code> | Configuration field for where lt. |
-| <code>where_lte</code> | <code>any</code> | Configuration field for where lte. |
-| <code>where_statistic</code> | <code>any</code> | Configuration field for where statistic. |
-
-### ExplosionLightDefinition
+### `ExplosionLightDefinition` {#explosionlightdefinition}
 
 <!-- ccb-lua-class:ExplosionLightDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3663</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3663)
@@ -5396,79 +4470,7 @@ Perform the waves operation on `ExplosionLightDefinition`.
 - **Returns**
     - [<code>ExplosionLightDefinition</code>](#explosionlightdefinition) — self
 
-### ExplosionLightDefinitionOptions
-
-<!-- ccb-lua-class:ExplosionLightDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3637)
-
-Data structure for explosion light definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable explosion-light recipe id. |
-
-### ExternalOptionDefinitionOptions
-
-<!-- ccb-lua-class:ExternalOptionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7832</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7832)
-
-Data structure for external option definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>kind</code> | <code>&quot;bool&quot;&#124;&quot;int&quot;&#124;&quot;float&quot;&#124;&quot;string&quot;&#124;&quot;string_input&quot;</code> | Configuration field for kind. |
-| <code>value</code> | <code>boolean&#124;number&#124;string</code> | Configuration field for value. |
-
-### FactionDefinition
-
-<!-- ccb-lua-class:FactionDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6541</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6541)
-
-Data structure for faction definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### FactionDefinitionOptions
-
-<!-- ccb-lua-class:FactionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6520</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6520)
-
-Data structure for faction definition options.
-
-**Fields (19):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable faction id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing name; defaults to id. The native faction display uses context-free translation. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
-| <code>likes?</code> | <code>integer</code> | Initial player like score. |
-| <code>respects?</code> | <code>integer</code> | Initial player respect score. |
-| <code>trusts?</code> | <code>integer</code> | Initial player trust score. |
-| <code>known?</code> | <code>boolean</code> | Whether the player initially knows the faction. |
-| <code>size?</code> | <code>integer</code> | Initial member count. |
-| <code>power?</code> | <code>integer</code> | Initial power score. |
-| <code>wealth?</code> | <code>integer</code> | Initial wealth score. |
-| <code>food_calories?</code> | <code>integer</code> | Initial food energy in kilocalories. |
-| <code>food_vitamins?</code> | <code>table&lt;string, integer&gt;</code> | Initial native vitamin units keyed by vitamin id. |
-| <code>consumes_food?</code> | <code>boolean</code> | Whether faction members consume the shared supply. |
-| <code>lone_wolf?</code> | <code>boolean</code> | Whether the faction is a lone-wolf faction. |
-| <code>limited_area?</code> | <code>boolean</code> | Whether area claims are limited. |
-| <code>currency?</code> | <code>string</code> | Existing item id used as faction currency. |
-| <code>monster_faction?</code> | <code>string</code> | Existing monster-faction id; defaults to human. |
-| <code>relations?</code> | <code>table&lt;string, string[]&gt;</code> | Relation flags keyed by target faction id. |
-| <code>price_rules?</code> | <code>NpcPriceRuleOptions[]</code> | Faction trading rules; rule messages are singular text. |
-
-### FactionMissionDefinition
+### `FactionMissionDefinition` {#factionmissiondefinition}
 
 <!-- ccb-lua-class:FactionMissionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5878</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5878)
@@ -5653,33 +4655,7 @@ Perform the time operation on `FactionMissionDefinition`.
 - **Returns**
     - [<code>FactionMissionDefinition</code>](#factionmissiondefinition) — self
 
-### FactionMissionDefinitionOptions
-
-<!-- ccb-lua-class:FactionMissionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5862</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5862)
-
-Data structure for faction mission definition options.
-
-**Fields (14):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable faction mission id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Name; plural text is rejected. |
-| <code>desc</code> | <code>string&#124;LocalizedText</code> | Description; plural text is rejected. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Description alias; plural text is rejected. |
-| <code>skill?</code> | <code>string</code> | Required skill id. |
-| <code>difficulty?</code> | <code>string</code> | Difficulty enum name. |
-| <code>risk?</code> | <code>string</code> | Risk enum name. |
-| <code>activity?</code> | <code>string</code> | Activity level name. |
-| <code>time?</code> | <code>string&#124;LocalizedText</code> | Time estimate description; plural text is rejected. |
-| <code>positions?</code> | <code>integer</code> | Number of positions (0-65535). |
-| <code>items_label?</code> | <code>string&#124;LocalizedText</code> | Items label; plural text is rejected. |
-| <code>items_possibilities?</code> | <code>(string&#124;LocalizedText)[]</code> | Items possibilities; plural text is rejected. |
-| <code>effects?</code> | <code>(string&#124;LocalizedText)[]</code> | Mission effects descriptions; plural text is rejected. |
-| <code>footer?</code> | <code>string&#124;LocalizedText</code> | Footer text; plural text is rejected. |
-
-### FaultDefinition
+### `FaultDefinition` {#faultdefinition}
 
 <!-- ccb-lua-class:FaultDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4737</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4737)
@@ -5724,36 +4700,7 @@ Perform the flag operation on `FaultDefinition`.
 - **Returns**
     - [<code>FaultDefinition</code>](#faultdefinition) — self
 
-### FaultDefinitionOptions
-
-<!-- ccb-lua-class:FaultDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4718</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4718)
-
-Data structure for fault definition options.
-
-**Fields (17):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable fault id. |
-| <code>fault_type</code> | <code>string</code> | Fault type id grouping faults by item prefix. |
-| <code>name</code> | <code>string</code> | Player-facing fault name. |
-| <code>description?</code> | <code>string</code> | Fault description. |
-| <code>item_prefix?</code> | <code>string</code> | Prefix added to the affected item name. |
-| <code>item_suffix?</code> | <code>string</code> | Suffix added to the affected item name. |
-| <code>message?</code> | <code>string</code> | Message shown when the fault is discovered. |
-| <code>color?</code> | <code>string</code> | Native color name. |
-| <code>price_modifier?</code> | <code>number</code> | Item price multiplier; defaults to 1. |
-| <code>degradation_mod?</code> | <code>integer</code> | Temporary degradation added by the fault. |
-| <code>instant_damage?</code> | <code>integer</code> | Damage applied when the fault appears. |
-| <code>contact_area_mod?</code> | <code>number</code> | Contact-area multiplier. |
-| <code>rolling_resistance_mod?</code> | <code>number</code> | Rolling-resistance multiplier. |
-| <code>vehicle_move_penalty_mod?</code> | <code>integer</code> | Vehicle move penalty. |
-| <code>encumbrance_mod_flat?</code> | <code>integer</code> | Flat encumbrance modifier. |
-| <code>encumbrance_mod_mult?</code> | <code>number</code> | Encumbrance multiplier. |
-| <code>affected_by_degradation?</code> | <code>boolean</code> | Whether degradation affects the fault. |
-
-### FaultFixDefinition
+### `FaultFixDefinition` {#faultfixdefinition}
 
 <!-- ccb-lua-class:FaultFixDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4761</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4761)
@@ -5799,25 +4746,7 @@ Perform the requires skill operation on `FaultFixDefinition`.
 - **Returns**
     - [<code>FaultFixDefinition</code>](#faultfixdefinition) — self
 
-### FaultFixDefinitionOptions
-
-<!-- ccb-lua-class:FaultFixDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4753)
-
-Data structure for fault fix definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable fault-fix id. |
-| <code>name</code> | <code>string</code> | Player-facing fix name. |
-| <code>success_msg?</code> | <code>string</code> | Message shown on a successful fix. |
-| <code>time_seconds?</code> | <code>integer</code> | Non-negative fix duration in seconds. |
-| <code>mod_damage?</code> | <code>integer</code> | Damage modifier applied by the fix. |
-| <code>mod_degradation?</code> | <code>integer</code> | Degradation modifier applied by the fix. |
-
-### FaultGroupDefinition
+### `FaultGroupDefinition` {#faultgroupdefinition}
 
 <!-- ccb-lua-class:FaultGroupDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3628</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3628)
@@ -5843,20 +4772,7 @@ Perform the fault operation on `FaultGroupDefinition`.
 - **Returns**
     - [<code>FaultGroupDefinition</code>](#faultgroupdefinition) — self
 
-### FaultGroupDefinitionOptions
-
-<!-- ccb-lua-class:FaultGroupDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3625</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3625)
-
-Data structure for fault group definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable fault-group id. |
-
-### FieldTypeDefinition
+### `FieldTypeDefinition` {#fieldtypedefinition}
 
 <!-- ccb-lua-class:FieldTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2785</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2785)
@@ -5912,44 +4828,7 @@ Perform the intensity operation on `FieldTypeDefinition`.
 - **Returns**
     - [<code>FieldTypeDefinition</code>](#fieldtypedefinition) — self
 
-### FieldTypeDefinitionOptions
-
-<!-- ccb-lua-class:FieldTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2758</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2758)
-
-Data structure for field type definition options.
-
-**Fields (25):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native field-type id. |
-| <code>underwater_age_speedup_turns?</code> | <code>integer</code> | Integer value for underwater age speedup turns. |
-| <code>outdoor_age_speedup_turns?</code> | <code>integer</code> | Integer value for outdoor age speedup turns. |
-| <code>decay_amount_factor?</code> | <code>integer</code> | Integer value for decay amount factor. |
-| <code>percent_spread?</code> | <code>integer</code> | Chance from zero through 100. |
-| <code>gas_absorption_turns?</code> | <code>integer</code> | Non-negative absorption duration. |
-| <code>priority?</code> | <code>integer</code> | Integer value for priority. |
-| <code>half_life_turns?</code> | <code>integer</code> | Non-negative half life. |
-| <code>phase?</code> | <code>&#x27;null&#x27;&#124;&#x27;solid&#x27;&#124;&#x27;liquid&#x27;&#124;&#x27;gas&#x27;&#124;&#x27;plasma&#x27;</code> | Configuration field for phase. |
-| <code>description_affix?</code> | <code>&#x27;in&#x27;&#124;&#x27;covered_in&#x27;&#124;&#x27;on&#x27;&#124;&#x27;under&#x27;&#124;&#x27;illuminated_by&#x27;</code> | Configuration field for description affix. |
-| <code>wandering_field?</code> | <code>string</code> | Existing or same-transaction FieldType id. |
-| <code>looks_like?</code> | <code>string</code> | Tileset fallback id. |
-| <code>splattering?</code> | <code>boolean</code> | Boolean flag for splattering. |
-| <code>has_fire?</code> | <code>boolean</code> | Boolean flag for has fire. |
-| <code>has_acid?</code> | <code>boolean</code> | Boolean flag for has acid. |
-| <code>has_electricity?</code> | <code>boolean</code> | Boolean flag for has electricity. |
-| <code>has_fume?</code> | <code>boolean</code> | Boolean flag for has fume. |
-| <code>moppable?</code> | <code>boolean</code> | Boolean flag for moppable. |
-| <code>accelerated_decay?</code> | <code>boolean</code> | Boolean flag for accelerated decay. |
-| <code>display_items?</code> | <code>boolean</code> | Boolean flag for display items. |
-| <code>display_field?</code> | <code>boolean</code> | Boolean flag for display field. |
-| <code>linear_half_life?</code> | <code>boolean</code> | Boolean flag for linear half life. |
-| <code>indestructible?</code> | <code>boolean</code> | Boolean flag for indestructible. |
-| <code>mopsafe?</code> | <code>boolean</code> | Boolean flag for mopsafe. |
-| <code>decrease_intensity_on_contact?</code> | <code>boolean</code> | Boolean flag for decrease intensity on contact. |
-
-### ForestBiomeComponentDefinition
+### `ForestBiomeComponentDefinition` {#forestbiomecomponentdefinition}
 
 <!-- ccb-lua-class:ForestBiomeComponentDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5801</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5801)
@@ -6006,23 +4885,7 @@ Perform the type operation on `ForestBiomeComponentDefinition`.
 - **Returns**
     - [<code>ForestBiomeComponentDefinition</code>](#forestbiomecomponentdefinition) — self
 
-### ForestBiomeComponentDefinitionOptions
-
-<!-- ccb-lua-class:ForestBiomeComponentDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5795)
-
-Data structure for forest biome component definition options.
-
-**Fields (4):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable forest biome component id. |
-| <code>chance?</code> | <code>integer</code> | Feature chance; defaults to 0. |
-| <code>sequence?</code> | <code>integer</code> | Feature sequence; defaults to 0. |
-| <code>types?</code> | <code>PlatformWeightedEntry[]</code> | Component types; duplicate ids replace weights. |
-
-### ForestBiomeMapgenDefinition
+### `ForestBiomeMapgenDefinition` {#forestbiomemapgendefinition}
 
 <!-- ccb-lua-class:ForestBiomeMapgenDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6057)
@@ -6183,28 +5046,7 @@ Perform the terrains operation on `ForestBiomeMapgenDefinition`.
 - **Returns**
     - [<code>ForestBiomeMapgenDefinition</code>](#forestbiomemapgendefinition) — self
 
-### ForestBiomeMapgenDefinitionOptions
-
-<!-- ccb-lua-class:ForestBiomeMapgenDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6046)
-
-Data structure for forest biome mapgen definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable forest biome mapgen id. |
-| <code>sparseness_adjacency_factor?</code> | <code>integer</code> | Integer value for sparseness adjacency factor. |
-| <code>item_group?</code> | <code>string</code> | String or ID for item group. |
-| <code>item_group_chance?</code> | <code>integer</code> | Integer value for item group chance. |
-| <code>item_spawn_iterations?</code> | <code>integer</code> | Integer value for item spawn iterations. |
-| <code>terrains?</code> | <code>string[]</code> | Array list for terrains. |
-| <code>components?</code> | <code>string[]</code> | Array list for components. |
-| <code>groundcover?</code> | <code>PlatformWeightedEntry[]</code> | Array list for groundcover. |
-| <code>terrain_furniture?</code> | <code>table&lt;string, {chance: integer, furniture: PlatformWeightedEntry[]}&gt;</code> | Mapping table for terrain furniture. |
-
-### FurnitureDefinition
+### `FurnitureDefinition` {#furnituredefinition}
 
 <!-- ccb-lua-class:FurnitureDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4649)
@@ -6239,44 +5081,7 @@ Perform the on examine operation on `FurnitureDefinition`.
 - **Returns**
     - [<code>FurnitureDefinition</code>](#furnituredefinition) — self
 
-### FurnitureDefinitionOptions
-
-<!-- ccb-lua-class:FurnitureDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4622</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4622)
-
-Data structure for furniture definition options.
-
-**Fields (25):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable furniture id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing furniture name. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Furniture description. |
-| <code>color</code> | <code>string</code> | Native color name. |
-| <code>color_grading_mask?</code> | [<code>CcbMapColorGradingMask</code>](services-world.md#ccbmapcolorgradingmask) | Type-level sprite recoloring; omitted or nil means no grading in this complete definition. |
-| <code>symbol</code> | <code>string</code> | Single map symbol character. |
-| <code>looks_like?</code> | <code>string</code> | Native tileset fallback furniture id. |
-| <code>coverage?</code> | <code>integer</code> | Native signed-int concealment coverage. |
-| <code>move_cost_mod?</code> | <code>integer</code> | Native signed-int move cost modifier; negative values make the furniture impassable. |
-| <code>required_str?</code> | <code>integer</code> | Native movement strength requirement; -1 prevents moving the furniture. |
-| <code>light_emitted?</code> | <code>integer</code> | Non-negative light emitted. |
-| <code>comfort?</code> | <code>integer</code> | Non-negative sleeping comfort. |
-| <code>max_volume_ml?</code> | <code>integer</code> | Non-negative native signed-int tile storage volume in milliliters; omission uses the game's DEFAULT_TILE_VOLUME. |
-| <code>mass_grams?</code> | <code>integer</code> | Non-negative furniture mass in grams. |
-| <code>keg_capacity_ml?</code> | <code>integer</code> | Non-negative keg storage volume in milliliters. |
-| <code>transparent?</code> | <code>boolean</code> | Whether sight passes through. |
-| <code>open?</code> | <code>string</code> | Furniture id to transform into when opened. |
-| <code>close?</code> | <code>string</code> | Furniture id to transform into when closed. |
-| <code>lockpick_result?</code> | <code>string</code> | Furniture id to transform into when lockpicked. |
-| <code>crafting_pseudo_item?</code> | <code>string</code> | Item id used for in-place crafting. |
-| <code>deployed_item?</code> | <code>string</code> | Item id that deploys this furniture. |
-| <code>builtin_examine?</code> | <code>string</code> | Native examine action, such as deployed_furniture. |
-| <code>surgery_skill_multiplier?</code> | <code>number</code> | Positive native surgery skill multiplier for autodocs. |
-| <code>bash?</code> | [<code>TileBashOptions</code>](class-index.md#tilebashoptions) | Configuration field for bash. |
-| <code>deconstruct_drops?</code> | <code>string</code> | Item group recovered by deconstructing the furniture. |
-
-### GateDefinition
+### `GateDefinition` {#gatedefinition}
 
 <!-- ccb-lua-class:GateDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4710)
@@ -6301,28 +5106,7 @@ Perform the wall operation on `GateDefinition`.
 - **Returns**
     - [<code>GateDefinition</code>](#gatedefinition) — self
 
-### GateDefinitionOptions
-
-<!-- ccb-lua-class:GateDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4699)
-
-Data structure for gate definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable gate id; the matching terrain acts as the winch. |
-| <code>door</code> | <code>string</code> | Terrain id acting as the gate door. |
-| <code>floor</code> | <code>string</code> | Terrain id acting as the gate floor. |
-| <code>pull_message?</code> | <code>string</code> | Message shown when the gate is pulled. |
-| <code>open_message?</code> | <code>string</code> | Message shown when the gate opens. |
-| <code>close_message?</code> | <code>string</code> | Message shown when the gate closes. |
-| <code>fail_message?</code> | <code>string</code> | Message shown when the gate fails. |
-| <code>moves?</code> | <code>integer</code> | Non-negative operation cost in moves. |
-| <code>bashing_damage?</code> | <code>integer</code> | Non-negative damage dealt by the closing gate. |
-
-### HarvestDefinition
+### `HarvestDefinition` {#harvestdefinition}
 
 <!-- ccb-lua-class:HarvestDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2396)
@@ -6369,23 +5153,7 @@ Perform the item flag operation on `HarvestDefinition`.
 - **Returns**
     - [<code>HarvestDefinition</code>](#harvestdefinition) — self
 
-### HarvestDefinitionOptions
-
-<!-- ccb-lua-class:HarvestDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2380</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2380)
-
-Data structure for harvest definition options.
-
-**Fields (4):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable harvest-list id referenced by monsters or other native content. |
-| <code>message?</code> | <code>string</code> | Player-facing message used when this harvest is available. |
-| <code>leftovers?</code> | <code>string</code> | Native item id left after butchery; defaults to `ruined_chunks`. |
-| <code>butchery_requirements?</code> | <code>string</code> | Native butchery-requirements id; defaults to `default`. |
-
-### HarvestDropTypeDefinition
+### `HarvestDropTypeDefinition` {#harvestdroptypedefinition}
 
 <!-- ccb-lua-class:HarvestDropTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2372</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2372)
@@ -6410,28 +5178,7 @@ Perform the skill operation on `HarvestDropTypeDefinition`.
 - **Returns**
     - [<code>HarvestDropTypeDefinition</code>](#harvestdroptypedefinition) — self
 
-### HarvestDropTypeDefinitionOptions
-
-<!-- ccb-lua-class:HarvestDropTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2361</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2361)
-
-Data structure for harvest drop type definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable harvest-drop type id. |
-| <code>field_dress_success?</code> | <code>string</code> | Snippet category for successful field dressing. |
-| <code>field_dress_failure?</code> | <code>string</code> | Snippet category for failed field dressing. |
-| <code>butcher_success?</code> | <code>string</code> | Snippet category for successful butchery. |
-| <code>butcher_failure?</code> | <code>string</code> | Snippet category for failed butchery. |
-| <code>dissect_success?</code> | <code>string</code> | Snippet category for successful dissection. |
-| <code>dissect_failure?</code> | <code>string</code> | Snippet category for failed dissection. |
-| <code>item_group?</code> | <code>boolean</code> | Whether the harvested drop is an item-group id. |
-| <code>dissect_only?</code> | <code>boolean</code> | Whether the drop is available only through dissection. |
-
-### HelpTopicDefinition
+### `HelpTopicDefinition` {#helptopicdefinition}
 
 <!-- ccb-lua-class:HelpTopicDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4163)
@@ -6456,94 +5203,7 @@ Perform the paragraph operation on `HelpTopicDefinition`.
 - **Returns**
     - [<code>HelpTopicDefinition</code>](#helptopicdefinition) — self
 
-### HelpTopicDefinitionOptions
-
-<!-- ccb-lua-class:HelpTopicDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4158</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4158)
-
-Data structure for help topic definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable Lua-first help-topic id. |
-| <code>title</code> | <code>string&#124;LocalizedText</code> | Player-facing topic title; plural text is rejected. |
-| <code>order?</code> | <code>integer</code> | Optional global display order; omitted topics append in deterministic Mod load order. |
-
-### HitRangeDefinition
-
-<!-- ccb-lua-class:HitRangeDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3502</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3502)
-
-Data structure for hit range definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>&#x27;global&#x27;</code> | Singleton identity; use `content.replace`. |
-
-### HitRangeDefinitionOptions
-
-<!-- ccb-lua-class:HitRangeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3499)
-
-Data structure for hit range definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>even_good</code> | <code>integer[]</code> | Dense global dispersion table indexed by range. |
-
-### ItemActionDefinition
-
-<!-- ccb-lua-class:ItemActionDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2211</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2211)
-
-Data structure for item action definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### ItemActionDefinitionOptions
-
-<!-- ccb-lua-class:ItemActionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2207</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2207)
-
-Data structure for item action definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable item-action id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to the id. Plural text is rejected. |
-
-### ItemAmmunitionDefinitionOptions
-
-<!-- ccb-lua-class:ItemAmmunitionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1367</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1367)
-
-Data structure for item ammunition definition options.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>type</code> | <code>string</code> | Native ammunition-type id, including a type staged by this Mod. |
-| <code>count?</code> | <code>integer</code> | Positive native signed-int default charges. Omission preserves an inherited slot; a new slot defaults to one. |
-| <code>stack_size?</code> | <code>integer</code> | Positive native signed-int charges represented by the volume. Omission preserves an inherited slot; native finalization derives a new slot's size from default charges. |
-| <code>damage?</code> | <code>ItemDamageEntry[]</code> | Replace the native ammunition damage entries. |
-| <code>dispersion?</code> | <code>integer</code> | Nonnegative native ammunition dispersion. |
-| <code>loudness?</code> | <code>integer</code> | Nonnegative native ammunition loudness. Omit for inherited or calculated loudness. |
-| <code>recovery_chance?</code> | <code>integer</code> | Nonnegative native recovery chance after firing. |
-
-### ItemCategoryDefinition
+### `ItemCategoryDefinition` {#itemcategorydefinition}
 
 <!-- ccb-lua-class:ItemCategoryDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6396)
@@ -6570,85 +5230,7 @@ Perform the priority zone operation on `ItemCategoryDefinition`.
 - **Returns**
     - [<code>ItemCategoryDefinition</code>](#itemcategorydefinition) — self
 
-### ItemCategoryDefinitionOptions
-
-<!-- ccb-lua-class:ItemCategoryDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6388)
-
-Data structure for item category definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable inventory category id. |
-| <code>header?</code> | <code>string&#124;LocalizedText</code> | Inventory header; defaults to id. Plural text is rejected. |
-| <code>noun?</code> | <code>string&#124;LocalizedText</code> | Noun used in descriptive text; defaults to header. Plural text is rejected. |
-| <code>sort_rank?</code> | <code>integer</code> | Lower ranks sort first. |
-| <code>spawn_rate?</code> | <code>number</code> | Non-negative item spawn multiplier. |
-| <code>zone?</code> | <code>string</code> | Default zone id. |
-
-### ItemDefinitionOptions
-
-<!-- ccb-lua-class:ItemDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1125)
-
-Data structure for item definition options.
-
-**Fields (48):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable item type id. |
-| <code>abstract?</code> | <code>boolean</code> | Register an inheritance template without creating an item that can spawn. |
-| <code>copy_from?</code> | <code>string</code> | Existing item id used as the patch base. A replacement may use its own id to copy the preceding native definition. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Explicit plural text supplies counted names. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
-| <code>symbol?</code> | <code>string</code> | Map symbol; defaults to `?`. |
-| <code>color?</code> | <code>string</code> | Native color id. |
-| <code>color_grading_mask?</code> | [<code>CcbColorGradingMask</code>](services-world.md#ccbcolorgradingmask) | Omit to inherit from `copy_from`; `{}` sets an identity mask. |
-| <code>category?</code> | <code>string</code> | Native item-category id. |
-| <code>looks_like?</code> | <code>string</code> | Tileset key used for presentation fallback; need not identify a registered item. |
-| <code>ascii_picture?</code> | <code>string</code> | Native ASCII art id for the item. |
-| <code>snippet_category?</code> | <code>string</code> | Snippet category from which the item draws descriptions. |
-| <code>variant_kind?</code> | <code>&#x27;generic&#x27;&#124;&#x27;gun&#x27;&#124;&#x27;drug&#x27;</code> | Selects the category of the native item-variant option. |
-| <code>melee_to_hit?</code> | <code>integer</code> | Native melee accuracy modifier. |
-| <code>melee_accuracy?</code> | [<code>ItemMeleeAccuracyOptions</code>](class-index.md#itemmeleeaccuracyoptions) | Compute to-hit from the native melee profile. Supply either melee_accuracy or melee_to_hit. |
-| <code>electronic_size_kb?</code> | <code>integer</code> | Native electronic file size in kilobytes. |
-| <code>countdown_turns?</code> | <code>integer</code> | Native countdown interval for a newly created item. Zero disables an inherited interval. |
-| <code>stackable?</code> | <code>boolean</code> | Whether identical items combine into a stack. |
-| <code>stack_size?</code> | <code>integer</code> | Positive number of units represented by the item's volume. |
-| <code>light?</code> | <code>integer</code> | Native light emission. |
-| <code>max_worn?</code> | <code>integer</code> | Native per-type wear limit. |
-| <code>insulation?</code> | <code>number</code> | Native item insulation factor. |
-| <code>display_type?</code> | <code>&#x27;DEFAULT&#x27;&#124;&#x27;BY_WEIGHT&#x27;&#124;&#x27;BY_VOLUME&#x27;&#124;&#x27;BY_LENGTH&#x27;</code> | Native presentation units. |
-| <code>phase?</code> | <code>&#x27;null&#x27;&#124;&#x27;solid&#x27;&#124;&#x27;liquid&#x27;&#124;&#x27;gas&#x27;&#124;&#x27;plasma&#x27;</code> | Physical phase. Fresh liquids use the game's smart display default when no display type is specified. |
-| <code>fall_damage_reduction?</code> | <code>integer</code> | Native fall damage reduction when landing on this item. |
-| <code>repair_like?</code> | <code>string</code> | Item type used to resolve repair tools for this item. |
-| <code>source_monster?</code> | <code>string</code> | Native monster type used as the source of a corpse. |
-| <code>capture_capacity?</code> | <code>&#x27;TINY&#x27;&#124;&#x27;SMALL&#x27;&#124;&#x27;MEDIUM&#x27;&#124;&#x27;LARGE&#x27;&#124;&#x27;HUGE&#x27;</code> | Maximum creature size for native capture actions, including vehicle carriers. |
-| <code>field_emissions?</code> | <code>string[]</code> | Replace the native field emission IDs used while this item processes. |
-| <code>repair_materials?</code> | <code>string[]</code> | Replace the native material IDs used to resolve compatible repair tools. |
-| <code>expand_snippets?</code> | <code>boolean</code> | Expand description snippet tags when the item is created. |
-| <code>techniques?</code> | <code>string[]</code> | Replace the item's martial technique list. |
-| <code>remove_techniques?</code> | <code>string[]</code> | Remove these existing martial techniques after applying replacements. |
-| <code>weapon_categories?</code> | <code>string[]</code> | Replace the item's weapon categories. |
-| <code>replace_qualities?</code> | <code>boolean</code> | Clear inherited tool qualities before applying staged qualities. |
-| <code>charged_qualities?</code> | <code>ItemChargedQualityOptions[]</code> | Replace tool qualities that require power. An empty array clears the inherited list. |
-| <code>remove_qualities?</code> | <code>string[]</code> | Remove these existing tool qualities after applying staged qualities and adjustments. |
-| <code>replace_pockets?</code> | <code>boolean</code> | Clear inherited pockets before applying staged pockets. |
-| <code>minimum_skills?</code> | <code>table&lt;string, integer&gt;</code> | Replace native skill requirements by skill ID. |
-| <code>throwing_recovery_chance?</code> | <code>integer</code> | Native recovery probability after a throw, from 0 to 100. |
-| <code>default_container?</code> | <code>string</code> | Default package item id; `null` explicitly disables inherited packaging. |
-| <code>mass_grams?</code> | <code>integer</code> | Non-negative mass in grams. |
-| <code>mass_milligrams?</code> | <code>integer</code> | Non-negative native signed-64-bit mass in milligrams; cannot be combined with mass_grams in one constructor. |
-| <code>volume_ml?</code> | <code>integer</code> | Non-negative volume in milliliters. |
-| <code>longest_side_mm?</code> | <code>integer</code> | Longest side in millimeters. Omit to inherit; -1 derives length from volume. |
-| <code>price_cents?</code> | <code>integer</code> | Non-negative pre-Cataclysm price in cents. |
-| <code>price_postapoc_cents?</code> | <code>integer</code> | Non-negative post-Cataclysm price in cents. |
-| <code>magazine_capacity?</code> | <code>integer</code> | Positive legacy magazine capacity, independent of per-ammo pocket restrictions. |
-
-### ItemGroupDefinition
+### `ItemGroupDefinition` {#itemgroupdefinition}
 
 <!-- ccb-lua-class:ItemGroupDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2812)
@@ -6696,76 +5278,7 @@ Perform the item operation on `ItemGroupDefinition`.
 - **Returns**
     - [<code>ItemGroupDefinition</code>](#itemgroupdefinition) — self
 
-### ItemGroupDefinitionOptions
-
-<!-- ccb-lua-class:ItemGroupDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2802</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2802)
-
-Data structure for item group definition options.
-
-**Fields (8):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native item-group id. |
-| <code>kind?</code> | <code>&#x27;distribution&#x27;&#124;&#x27;collection&#x27;</code> | Configuration field for kind. |
-| <code>with_ammo?</code> | <code>integer</code> | Chance from zero through 100. |
-| <code>with_magazine?</code> | <code>integer</code> | Chance from zero through 100. |
-| <code>container?</code> | <code>string</code> | Item containing the group's output. |
-| <code>container_variant?</code> | <code>string</code> | Variant of the group's container item. |
-| <code>overflow?</code> | <code>&#x27;none&#x27;&#124;&#x27;spill&#x27;&#124;&#x27;discard&#x27;</code> | Native overflow behavior for a group with a container. |
-| <code>sealed?</code> | <code>boolean</code> | Whether the group's container is sealed. Defaults to true. |
-
-### ItemMigrationDefinition
-
-<!-- ccb-lua-class:ItemMigrationDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4911)
-
-Data structure for item migration definition.
-
-### ItemMigrationDefinitionOptions
-
-<!-- ccb-lua-class:ItemMigrationDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4900</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4900)
-
-Data structure for item migration definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>from</code> | <code>string&#124;string[]</code> | Legacy item id or dense array of ids. |
-| <code>to</code> | <code>string</code> | Replacement item id. |
-| <code>from_variant?</code> | <code>string</code> | Apply only when the old item has this variant. |
-| <code>variant?</code> | <code>string</code> | Variant assigned on the resulting item. |
-| <code>flags?</code> | <code>string[]</code> | Item flags added on migration. |
-| <code>charges?</code> | <code>integer</code> | Positive charges replace the saved charge count; zero preserves it. |
-| <code>contents?</code> | <code>ItemMigrationContentOptions[]</code> | Items inserted in the declared order. |
-| <code>sealed?</code> | <code>boolean</code> | Seal migrated contents; defaults to true. |
-| <code>reset_item_vars?</code> | <code>boolean</code> | Reset instance variables to the replacement item's defaults. |
-
-### ItemVariantDefinitionOptions
-
-<!-- ccb-lua-class:ItemVariantDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1340</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1340)
-
-Data structure for item variant definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native variant ID. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Localized variant name. Defaults to the base item's name. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Variant description. Defaults to the base item's description. |
-| <code>symbol?</code> | <code>string</code> | Map symbol override. |
-| <code>color?</code> | <code>string</code> | Native color override. |
-| <code>ascii_picture?</code> | <code>string</code> | Native ASCII art override. |
-| <code>weight?</code> | <code>integer</code> | Non-negative selection weight. Defaults to one. |
-| <code>append?</code> | <code>boolean</code> | Append the variant's description to the base description. |
-| <code>expand_snippets?</code> | <code>boolean</code> | Expand snippet tags on item creation. |
-
-### JsonFlagDefinition
+### `JsonFlagDefinition` {#jsonflagdefinition}
 
 <!-- ccb-lua-class:JsonFlagDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6248</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6248)
@@ -6790,71 +5303,7 @@ Perform the conflicts with operation on `JsonFlagDefinition`.
 - **Returns**
     - [<code>JsonFlagDefinition</code>](#jsonflagdefinition) — self
 
-### JsonFlagDefinitionOptions
-
-<!-- ccb-lua-class:JsonFlagDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6236)
-
-Data structure for json flag definition options.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable flag id. |
-| <code>info?</code> | <code>string&#124;LocalizedText</code> | Informative UI text; plural text is rejected. |
-| <code>restriction?</code> | <code>string&#124;LocalizedText</code> | Restriction phrase; plural text is rejected. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing name; plural text is rejected. |
-| <code>item_prefix?</code> | <code>string&#124;LocalizedText</code> | Item-name prefix; plural text is rejected. |
-| <code>item_suffix?</code> | <code>string&#124;LocalizedText</code> | Item-name suffix; plural text is rejected. |
-| <code>requires_flag?</code> | <code>string</code> | Required companion flag id. |
-| <code>taste_modifier?</code> | <code>integer</code> | Comestible fun modifier. |
-| <code>inherit?</code> | <code>boolean</code> | Whether attached items pass the flag to their base item. |
-| <code>craft_inherit?</code> | <code>boolean</code> | Whether components pass the flag to a crafted item. |
-
-### LimbScoreDefinition
-
-<!-- ccb-lua-class:LimbScoreDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3495</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3495)
-
-Data structure for limb score definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### LimbScoreDefinitionOptions
-
-<!-- ccb-lua-class:LimbScoreDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3489)
-
-Data structure for limb score definition options.
-
-**Fields (4):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable limb-score id. |
-| <code>name?</code> | <code>string</code> | Player-facing score name; defaults to id. |
-| <code>affected_by_wounds?</code> | <code>boolean</code> | Whether wounds reduce this score. |
-| <code>affected_by_encumbrance?</code> | <code>boolean</code> | Whether encumbrance reduces this score. |
-
-### MagazineWellDefinitionOptions
-
-<!-- ccb-lua-class:MagazineWellDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1823) · **Inherits:** [<code>ItemSizedPocketOptions</code>](class-index.md#itemsizedpocketoptions)
-
-Data structure for magazine well definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>flags?</code> | <code>string[]</code> | Alternative to allowed_flags for magazine wells. |
-
-### MagicTypeDefinition
+### `MagicTypeDefinition` {#magictypedefinition}
 
 <!-- ccb-lua-class:MagicTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4983)
@@ -6940,27 +5389,7 @@ Perform the progression operation on `MagicTypeDefinition`.
 - **Returns**
     - [<code>MagicTypeDefinition</code>](#magictypedefinition) — self
 
-### MagicTypeDefinitionOptions
-
-<!-- ccb-lua-class:MagicTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4973)
-
-Data structure for magic type definition options.
-
-**Fields (8):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable magic-system id. |
-| <code>energy?</code> | <code>&#x27;hp&#x27;&#124;&#x27;mana&#x27;&#124;&#x27;stamina&#x27;&#124;&#x27;bionic&#x27;&#124;&#x27;vitamin&#x27;&#124;&#x27;none&#x27;</code> | Native resource consumed by spells; defaults to none. |
-| <code>vitamin?</code> | <code>string</code> | Required native Vitamin id when energy is vitamin. |
-| <code>energy_color?</code> | <code>string</code> | Native color name used for the resource display; defaults to cyan. |
-| <code>cannot_cast_message?</code> | <code>string</code> | Message shown when a casting restriction is active. |
-| <code>max_book_level?</code> | <code>integer</code> | Maximum level learnable from books; omitted means no type-level override. |
-| <code>failure_cost_fraction?</code> | <code>number</code> | Non-negative default fraction of the successful spell cost paid on failure. |
-| <code>failure_experience_fraction?</code> | <code>number</code> | Non-negative default fraction of casting experience awarded on failure. |
-
-### MapExtraCollectionDefinition
+### `MapExtraCollectionDefinition` {#mapextracollectiondefinition}
 
 <!-- ccb-lua-class:MapExtraCollectionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3604</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3604)
@@ -6986,21 +5415,7 @@ Perform the extra operation on `MapExtraCollectionDefinition`.
 - **Returns**
     - [<code>MapExtraCollectionDefinition</code>](#mapextracollectiondefinition) — self
 
-### MapExtraCollectionDefinitionOptions
-
-<!-- ccb-lua-class:MapExtraCollectionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3600</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3600)
-
-Data structure for map extra collection definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable map-extra collection id. |
-| <code>chance?</code> | <code>integer</code> | Non-negative collection selection chance; defaults to zero. |
-
-### MapExtraDefinition
+### `MapExtraDefinition` {#mapextradefinition}
 
 <!-- ccb-lua-class:MapExtraDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4841)
@@ -7025,99 +5440,7 @@ Perform the flag operation on `MapExtraDefinition`.
 - **Returns**
     - [<code>MapExtraDefinition</code>](#mapextradefinition) — self
 
-### MapExtraDefinitionOptions
-
-<!-- ccb-lua-class:MapExtraDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4830)
-
-Data structure for map extra definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable map-extra id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing map-extra name. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Map-extra description. |
-| <code>generator_id?</code> | <code>string</code> | ID in the selected native generator registry. |
-| <code>generator_method?</code> | <code>&#x27;null&#x27;&#124;&#x27;map_extra_function&#x27;&#124;&#x27;mapgen&#x27;&#124;&#x27;update_mapgen&#x27;</code> | Defaults to `null`. |
-| <code>autonote_visibility?</code> | <code>&#x27;none&#x27;&#124;&#x27;always&#x27;&#124;&#x27;vague&#x27;&#124;&#x27;outlines&#x27;&#124;&#x27;details&#x27;&#124;&#x27;full&#x27;&#124;&#x27;same_tile&#x27;</code> | Defaults to `none`. |
-| <code>z_levels?</code> | <code>integer[]</code> | Inclusive minimum and maximum z levels. Defaults to all levels. |
-| <code>symbol?</code> | <code>string</code> | Single map symbol character. |
-| <code>color?</code> | <code>string</code> | Native color name. |
-
-### MapTileToken
-
-<!-- ccb-lua-class:MapTileToken -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L508)
-
-Data structure for map tile token.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Explicit absolute map-square position captured by this token. |
-| <code>runtime_generation</code> | <code>integer</code> | Lua Platform runtime generation bound at issuance. |
-| <code>world_generation</code> | <code>integer</code> | World generation bound at issuance. |
-| <code>owner_generation</code> | <code>integer</code> | Active map-token owner generation; changes on runtime/world/map reset. |
-| <code>is_valid</code> | <code>fun(self: MapTileToken): boolean</code> | False when the owner/runtime/world, z-level, bounds, or loaded bubble no longer match. |
-
-### MapgenTransactionFootprint
-
-<!-- ccb-lua-class:MapgenTransactionFootprint -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13863)
-
-Data structure for mapgen transaction footprint.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>min_submap_x</code> | <code>integer</code> | Inclusive minimum submap x offset relative to the target OMT. |
-| <code>max_submap_x</code> | <code>integer</code> | Inclusive maximum submap x offset relative to the target OMT. |
-| <code>min_submap_y</code> | <code>integer</code> | Inclusive minimum submap y offset relative to the target OMT. |
-| <code>max_submap_y</code> | <code>integer</code> | Inclusive maximum submap y offset relative to the target OMT. |
-| <code>min_z</code> | <code>integer</code> | Inclusive minimum z-level in the transactional footprint. |
-| <code>max_z</code> | <code>integer</code> | Inclusive maximum z-level in the transactional footprint. |
-| <code>complete_omt_z_stack</code> | <code>boolean</code> | True when the footprint covers the complete target OMT z-stack. |
-
-### MapgenTransactionResult
-
-<!-- ccb-lua-class:MapgenTransactionResult -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13872)
-
-Data structure for mapgen transaction result.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>state</code> | <code>&#x27;committed&#x27;</code> | Committed native transaction state; this value is published only after commit. |
-| <code>code</code> | <code>&#x27;committed&#x27;</code> | Stable native transaction success code. |
-| <code>message</code> | <code>&#x27;&#x27;</code> | Empty native transaction diagnostic on success. |
-| <code>footprint</code> | [<code>MapgenTransactionFootprint</code>](#mapgentransactionfootprint) | Exact valid transactional footprint committed by native mapgen. |
-| <code>target</code> | [<code>OvermapTileToken</code>](#overmaptiletoken) | Exact target token supplied to the transaction. |
-| <code>update</code> | [<code>MapgenUpdateToken</code>](#mapgenupdatetoken) | Exact update token supplied to the transaction. |
-
-### MapgenUpdateToken
-
-<!-- ccb-lua-class:MapgenUpdateToken -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13856</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13856)
-
-Data structure for mapgen update token.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;update_mapgen&gt; Typed identity of the registered update-mapgen definition. |
-| <code>runtime_generation</code> | <code>integer</code> | Lua Platform runtime generation bound at issuance. |
-| <code>world_generation</code> | <code>integer</code> | World generation bound at issuance. |
-| <code>owner_is_current</code> | <code>fun(self: MapgenUpdateToken): boolean</code> | False when the issuing runtime owner is no longer live. |
-| <code>is_valid</code> | <code>fun(self: MapgenUpdateToken): boolean</code> | False when the owner, runtime, world, or registered update-mapgen identity is stale. |
-
-### MartialArtDefinition
+### `MartialArtDefinition` {#martialartdefinition}
 
 <!-- ccb-lua-class:MartialArtDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4475</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4475)
@@ -7184,37 +5507,7 @@ Perform the weapon category operation on `MartialArtDefinition`.
 - **Returns**
     - [<code>MartialArtDefinition</code>](#martialartdefinition) — self
 
-### MartialArtDefinitionOptions
-
-<!-- ccb-lua-class:MartialArtDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4455</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4455)
-
-Data structure for martial art definition options.
-
-**Fields (18):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable martial-art style id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing style name; plural text is rejected. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Style description; plural text is rejected. |
-| <code>initiate_avatar?</code> | <code>string&#124;LocalizedText</code> | Message shown when the avatar starts the style; plural text is rejected. |
-| <code>initiate_npc?</code> | <code>string&#124;LocalizedText</code> | Message shown when an NPC starts the style; plural text is rejected. |
-| <code>priority?</code> | <code>integer</code> | Style selection priority; defaults to 0. |
-| <code>primary_skill?</code> | <code>string</code> | Primary skill id; empty means unarmed. |
-| <code>learn_difficulty?</code> | <code>integer</code> | Non-negative learning difficulty. |
-| <code>teachable?</code> | <code>boolean</code> | Whether the style is teachable; defaults to true. |
-| <code>arm_block?</code> | <code>integer</code> | Arm-block effectiveness from zero through 100. |
-| <code>leg_block?</code> | <code>integer</code> | Leg-block effectiveness from zero through 100. |
-| <code>arm_block_with_bio_armor_arms?</code> | <code>boolean</code> | Arm blocking works with bionic arms. |
-| <code>leg_block_with_bio_armor_legs?</code> | <code>boolean</code> | Leg blocking works with bionic legs. |
-| <code>strictly_unarmed?</code> | <code>boolean</code> | Punch daggers and similar only. |
-| <code>strictly_melee?</code> | <code>boolean</code> | A melee weapon is required. |
-| <code>allow_all_weapons?</code> | <code>boolean</code> | Any weapon or unarmed works. |
-| <code>force_unarmed?</code> | <code>boolean</code> | Never use weapons with this style. |
-| <code>prevent_weapon_blocking?</code> | <code>boolean</code> | Weapon blocking is disabled. |
-
-### MaterialDefinition
+### `MaterialDefinition` {#materialdefinition}
 
 <!-- ccb-lua-class:MaterialDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6332</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6332)
@@ -7314,63 +5607,7 @@ Perform the vitamin operation on `MaterialDefinition`.
 - **Returns**
     - [<code>MaterialDefinition</code>](#materialdefinition) — self
 
-### MaterialDefinitionOptions
-
-<!-- ccb-lua-class:MaterialDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6308</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6308)
-
-Data structure for material definition options.
-
-**Fields (22):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable material id. |
-| <code>copy_from?</code> | <code>string</code> | Native material or abstract to inherit. Omitted options retain the parent's values. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name. Fresh definitions default to the id. Plural text is rejected. |
-| <code>salvaged_into?</code> | <code>string</code> | Item id produced by salvage. |
-| <code>repaired_with?</code> | <code>string&#124;string[]</code> | One repair item id or a dense array of repair item ids; repair accepts any one of them. |
-| <code>repaired_with_name?</code> | <code>string&#124;LocalizedText</code> | Display name that overrides the automatic enumeration of the repaired_with items. |
-| <code>bash_damage_verb?</code> | <code>string&#124;LocalizedText</code> | Bash damage verb; plural text is rejected. |
-| <code>cut_damage_verb?</code> | <code>string&#124;LocalizedText</code> | Cut damage verb; plural text is rejected. |
-| <code>chip_resistance?</code> | <code>integer</code> | Non-negative native resistance. |
-| <code>breathability?</code> | <code>integer</code> | Native breathability rank from zero through five. |
-| <code>repair_difficulty?</code> | <code>integer</code> | Native skill difficulty. |
-| <code>wind_resistance?</code> | <code>integer</code> | Percentage from zero through 100. |
-| <code>density?</code> | <code>number</code> | Positive relative density. |
-| <code>sheet_thickness?</code> | <code>number</code> | Non-negative sheet thickness. |
-| <code>specific_heat_liquid?</code> | <code>number</code> | Numeric value for specific heat liquid. |
-| <code>specific_heat_solid?</code> | <code>number</code> | Numeric value for specific heat solid. |
-| <code>latent_heat?</code> | <code>number</code> | Numeric value for latent heat. |
-| <code>freezing_point?</code> | <code>number</code> | Celsius. |
-| <code>rotting?</code> | <code>boolean</code> | Boolean flag for rotting. |
-| <code>soft?</code> | <code>boolean</code> | Boolean flag for soft. |
-| <code>uncomfortable?</code> | <code>boolean</code> | Boolean flag for uncomfortable. |
-| <code>conductive?</code> | <code>boolean</code> | Boolean flag for conductive. |
-
-### MigrationDefinition
-
-<!-- ccb-lua-class:MigrationDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4893</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4893)
-
-Data structure for migration definition.
-
-### MigrationDefinitionOptions
-
-<!-- ccb-lua-class:MigrationDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4888</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4888)
-
-Data structure for migration definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>kind</code> | <code>&#x27;bionic&#x27;&#124;&#x27;effect&#x27;&#124;&#x27;field_type&#x27;&#124;&#x27;furniture&#x27;&#124;&#x27;oter&#x27;&#124;&#x27;overmap_special&#x27;&#124;&#x27;proficiency&#x27;&#124;&#x27;terrain&#x27;&#124;&#x27;trap&#x27;&#124;&#x27;var&#x27;&#124;&#x27;vehicle_part&#x27;</code> | Native migration target kind. |
-| <code>from</code> | <code>string</code> | Legacy id being migrated. |
-| <code>to?</code> | <code>string</code> | New id; empty means removed. |
-
-### MissionDefinition
+### `MissionDefinition` {#missiondefinition}
 
 <!-- ccb-lua-class:MissionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6971</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6971)
@@ -7433,69 +5670,7 @@ Perform the start with operation on `MissionDefinition`.
 - **Returns**
     - [<code>MissionDefinition</code>](#missiondefinition) — self
 
-### MissionDefinitionOptions
-
-<!-- ccb-lua-class:MissionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7415</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7415)
-
-Data structure for mission definition options.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
-| <code>goal?</code> | <code>string</code> | Native mission goal enum. |
-| <code>difficulty?</code> | <code>integer</code> | Native mission difficulty. |
-| <code>value?</code> | <code>integer</code> | Mission reward value. |
-| <code>origins?</code> | <code>string[]</code> | Native mission origin enums. |
-| <code>item?</code> | <code>string</code> | Item required by find-item goals. |
-| <code>item_count?</code> | <code>integer</code> | Required item count; defaults to one. |
-| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
-
-### ModMigrationDefinitionOptions
-
-<!-- ccb-lua-class:ModMigrationDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8101</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8101)
-
-Data structure for mod migration definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Old Mod ID in a saved world. |
-| <code>replace_with?</code> | <code>string</code> | Successor Mod ID. |
-| <code>removal_reason?</code> | <code>string&#124;LocalizedText</code> | Shown on removal when there is no successor. |
-
-### MonsterAdjustmentDefinition
-
-<!-- ccb-lua-class:MonsterAdjustmentDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4929)
-
-Data structure for monster adjustment definition.
-
-### MonsterAdjustmentDefinitionOptions
-
-<!-- ccb-lua-class:MonsterAdjustmentDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4921</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4921)
-
-Data structure for monster adjustment definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>species</code> | <code>string</code> | Native species id adjusted by this entry. |
-| <code>stat?</code> | <code>string</code> | Stat name adjusted (speed, hp, armor...). |
-| <code>stat_adjust?</code> | <code>number</code> | Stat multiplier; defaults to 1. |
-| <code>flag?</code> | <code>string</code> | Monster flag toggled by this entry. |
-| <code>flag_val?</code> | <code>boolean</code> | Flag value; defaults to false. |
-| <code>special?</code> | <code>string</code> | Special attack adjusted by this entry. |
-
-### MonsterAttackDefinition
+### `MonsterAttackDefinition` {#monsterattackdefinition}
 
 <!-- ccb-lua-class:MonsterAttackDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2493)
@@ -7540,92 +5715,7 @@ Perform the policy operation on `MonsterAttackDefinition`.
 - **Returns**
     - [<code>MonsterAttackDefinition</code>](#monsterattackdefinition) — self
 
-### MonsterAttackDefinitionOptions
-
-<!-- ccb-lua-class:MonsterAttackDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2455</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2455)
-
-Data structure for monster attack definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native monster-attack id. |
-| <code>cooldown?</code> | <code>number</code> | Finite non-negative default cooldown; defaults to one turn. |
-| <code>policy?</code> | <code>string</code> | Named Lua handler returning one boolean. |
-
-### MonsterDefenseDefinitionOptions
-
-<!-- ccb-lua-class:MonsterDefenseDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3130</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3130)
-
-Data structure for monster defense definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Native defense id. |
-| <code>chance</code> | <code>integer</code> | Trigger probability from zero through 100. |
-
-### MonsterDefinitionOptions
-
-<!-- ccb-lua-class:MonsterDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3134)
-
-Data structure for monster definition options.
-
-**Fields (44):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native monster id. |
-| <code>copy_from?</code> | <code>string</code> | Concrete monster or native abstract to inherit before data finalization. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Counted name. Omit to keep the inherited name. |
-| <code>defense?</code> | [<code>MonsterDefenseDefinitionOptions</code>](#monsterdefensedefinitionoptions) | Native reaction when the monster is struck. |
-| <code>plural_name?</code> | <code>string</code> | Player-facing plural name. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing description. |
-| <code>symbol?</code> | <code>string</code> | Exactly one display-cell glyph. |
-| <code>color?</code> | <code>string</code> | Native color name. |
-| <code>color_grading_mask?</code> | [<code>CcbColorGradingMask</code>](services-world.md#ccbcolorgradingmask) | Default sprite mask for instances of this monster type. |
-| <code>looks_like?</code> | <code>string</code> | Tileset fallback id. |
-| <code>body_type?</code> | <code>string</code> | Native visual body-type tag. |
-| <code>default_faction?</code> | <code>string</code> | Existing or same-transaction MonsterFaction id. Omit to inherit the parent's faction. |
-| <code>harvest?</code> | <code>string</code> | Existing or same-transaction Harvest id; defaults to `human`. |
-| <code>dissect?</code> | <code>string</code> | Existing or same-transaction Harvest id. |
-| <code>decay?</code> | <code>string</code> | Existing or same-transaction Harvest id. |
-| <code>speed_description?</code> | <code>string</code> | Existing or same-transaction SpeedDescription id. |
-| <code>death_drops?</code> | <code>string</code> | Existing or same-transaction ItemGroup id. |
-| <code>death_corpse_type?</code> | <code>&#x27;NORMAL&#x27;&#124;&#x27;SPLATTER&#x27;&#124;&#x27;BROKEN&#x27;&#124;&#x27;NO_CORPSE&#x27;</code> | Native corpse disposition; defaults to NORMAL. |
-| <code>death_message?</code> | <code>string&#124;LocalizedText</code> | Death message with the native monster-name `%s` substitution. |
-| <code>volume_ml?</code> | <code>integer</code> | Positive native volume. |
-| <code>weight_grams?</code> | <code>integer</code> | Positive native mass. |
-| <code>phase?</code> | <code>&#x27;null&#x27;&#124;&#x27;solid&#x27;&#124;&#x27;liquid&#x27;&#124;&#x27;gas&#x27;&#124;&#x27;plasma&#x27;</code> | Configuration field for phase. |
-| <code>difficulty_adjustment?</code> | <code>integer</code> | Integer value for difficulty adjustment. |
-| <code>hp?</code> | <code>integer</code> | Positive base HP before world scaling. |
-| <code>speed?</code> | <code>integer</code> | Non-negative base speed before world scaling. |
-| <code>aggression?</code> | <code>integer</code> | Value from -100 through 100. |
-| <code>morale?</code> | <code>integer</code> | Integer value for morale. |
-| <code>tracking_distance?</code> | <code>integer</code> | At least three tiles. |
-| <code>attack_cost?</code> | <code>integer</code> | Non-negative move cost. |
-| <code>grab_strength?</code> | <code>integer</code> | Native non-negative grab intensity; defaults to one. |
-| <code>melee_skill?</code> | <code>integer</code> | Non-negative melee skill. |
-| <code>melee_dice?</code> | <code>integer</code> | Non-negative bonus bash dice. |
-| <code>melee_sides?</code> | <code>integer</code> | Non-negative sides per bonus die. |
-| <code>melee_armor_penetration?</code> | <code>integer</code> | Integer value for melee armor penetration. |
-| <code>dodge?</code> | <code>integer</code> | Non-negative dodge skill. |
-| <code>vision_day?</code> | <code>integer</code> | Non-negative daylight vision. |
-| <code>vision_night?</code> | <code>integer</code> | Non-negative dark vision. |
-| <code>regenerates?</code> | <code>integer</code> | HP regenerated per turn. |
-| <code>bleed_rate?</code> | <code>integer</code> | Non-negative percentage. |
-| <code>status_chance_multiplier?</code> | <code>number</code> | Finite value from zero through five. |
-| <code>luminance?</code> | <code>number</code> | Finite non-negative light emission. |
-| <code>regenerates_in_dark?</code> | <code>boolean</code> | Boolean flag for regenerates in dark. |
-| <code>regenerates_morale?</code> | <code>boolean</code> | Boolean flag for regenerates morale. |
-| <code>aggressive_to_characters?</code> | <code>boolean</code> | Boolean flag for aggressive to characters. |
-
-### MonsterFactionDefinition
+### `MonsterFactionDefinition` {#monsterfactiondefinition}
 
 <!-- ccb-lua-class:MonsterFactionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3354)
@@ -7651,47 +5741,7 @@ Perform the attitude operation on `MonsterFactionDefinition`.
 - **Returns**
     - [<code>MonsterFactionDefinition</code>](#monsterfactiondefinition) — self
 
-### MonsterFactionDefinitionOptions
-
-<!-- ccb-lua-class:MonsterFactionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3350)
-
-Data structure for monster faction definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable monster-faction id. |
-| <code>base?</code> | <code>string</code> | Native MonsterFaction id inherited when no direct relation exists; defaults to the sentinel root. |
-
-### MonsterFlagDefinition
-
-<!-- ccb-lua-class:MonsterFlagDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3292)
-
-Data structure for monster flag definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### MonsterFlagDefinitionOptions
-
-<!-- ccb-lua-class:MonsterFlagDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3289)
-
-Data structure for monster flag definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable monster-flag id. |
-
-### MonsterGroupDefinition
+### `MonsterGroupDefinition` {#monstergroupdefinition}
 
 <!-- ccb-lua-class:MonsterGroupDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2312</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2312)
@@ -7736,24 +5786,7 @@ Perform the monster operation on `MonsterGroupDefinition`.
 - **Returns**
     - [<code>MonsterGroupDefinition</code>](#monstergroupdefinition) — self
 
-### MonsterGroupDefinitionOptions
-
-<!-- ccb-lua-class:MonsterGroupDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2292)
-
-Data structure for monster group definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable monster-group id. |
-| <code>default_monster?</code> | <code>string</code> | Native monster id used when no entry rolls. |
-| <code>is_animal?</code> | <code>boolean</code> | Marks the group as animal-only for missions. |
-| <code>is_safe?</code> | <code>boolean</code> | Sets the native safe-group flag. |
-| <code>load_mode?</code> | <code>&#x27;append&#x27;&#124;&#x27;replace&#x27;</code> | Use with content.add to place a group layer at this Mod's load position. Append creates the group if needed. Replace starts with an empty group. |
-
-### MoodFaceDefinition
+### `MoodFaceDefinition` {#moodfacedefinition}
 
 <!-- ccb-lua-class:MoodFaceDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3426)
@@ -7779,49 +5812,7 @@ Perform the value operation on `MoodFaceDefinition`.
 - **Returns**
     - [<code>MoodFaceDefinition</code>](#moodfacedefinition) — self
 
-### MoodFaceDefinitionOptions
-
-<!-- ccb-lua-class:MoodFaceDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3423</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3423)
-
-Data structure for mood face definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable mood-face table id. |
-
-### MoraleTypeDefinition
-
-<!-- ccb-lua-class:MoraleTypeDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3267)
-
-Data structure for morale type definition.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>text</code> | <code>fun(self:MoraleTypeDefinition, text:string&#124;LocalizedText):MoraleTypeDefinition</code> | Translatable text for text. |
-
-### MoraleTypeDefinitionOptions
-
-<!-- ccb-lua-class:MoraleTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3262)
-
-Data structure for morale type definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable morale-type id. |
-| <code>text</code> | <code>string&#124;LocalizedText</code> | Player-facing description; may contain one `%s` item-name placeholder. |
-| <code>permanent?</code> | <code>boolean</code> | Whether morale instances of this type are permanent. |
-
-### MovementModeDefinition
+### `MovementModeDefinition` {#movementmodedefinition}
 
 <!-- ccb-lua-class:MovementModeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5038</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5038)
@@ -7847,150 +5838,7 @@ Perform the messages operation on `MovementModeDefinition`.
 - **Returns**
     - [<code>MovementModeDefinition</code>](#movementmodedefinition) — self
 
-### MovementModeDefinitionOptions
-
-<!-- ccb-lua-class:MovementModeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5016</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5016)
-
-Data structure for movement mode definition options.
-
-**Fields (15):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable movement-mode id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing mode name; defaults to id. Plural text is rejected. |
-| <code>kind?</code> | <code>&#x27;prone&#x27;&#124;&#x27;crouching&#x27;&#124;&#x27;walking&#x27;&#124;&#x27;running&#x27;</code> | Native posture/movement category. |
-| <code>character_symbol</code> | <code>string</code> | Exactly one Unicode codepoint used in character state. |
-| <code>panel_symbol</code> | <code>string</code> | Exactly one Unicode codepoint used by the movement panel. |
-| <code>panel_color?</code> | <code>string</code> | Native panel color; defaults to white. |
-| <code>symbol_color?</code> | <code>string</code> | Native character-symbol color; defaults to white. |
-| <code>exertion?</code> | <code>number</code> | Non-negative metabolic activity level; defaults to 1. |
-| <code>riding_exertion?</code> | <code>number</code> | Non-negative metabolic level while riding; defaults to zero. |
-| <code>stamina_multiplier?</code> | <code>number</code> | Non-negative stamina cost multiplier; defaults to one. |
-| <code>sound_multiplier?</code> | <code>number</code> | Non-negative movement sound multiplier; defaults to one. |
-| <code>speed_multiplier?</code> | <code>number</code> | Positive movement-speed multiplier; defaults to one. |
-| <code>mech_power_kilojoules?</code> | <code>integer</code> | Non-negative mech energy cost; defaults to two. |
-| <code>swim_speed_modifier?</code> | <code>integer</code> | Native swim-speed adjustment; defaults to zero. |
-| <code>stop_hauling?</code> | <code>boolean</code> | Whether entering the mode stops hauling. |
-
-### MutationCategoryDefinition
-
-<!-- ccb-lua-class:MutationCategoryDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3390</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3390)
-
-Data structure for mutation category definition.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>name</code> | <code>fun(self:MutationCategoryDefinition, text:string&#124;LocalizedText):MutationCategoryDefinition</code> | Translatable text for name. |
-| <code>mutagen_message</code> | <code>fun(self:MutationCategoryDefinition, text:string&#124;LocalizedText):MutationCategoryDefinition</code> | Translatable text for mutagen message. |
-
-### MutationCategoryDefinitionOptions
-
-<!-- ccb-lua-class:MutationCategoryDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3377)
-
-Data structure for mutation category definition options.
-
-**Fields (11):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable mutation-category id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing category name; defaults to id. |
-| <code>threshold_mutation?</code> | <code>string</code> | Native Mutation id granted at the threshold. |
-| <code>mutagen_message</code> | <code>string&#124;LocalizedText</code> | Player-facing message after consuming category mutagen. |
-| <code>memorial_message?</code> | <code>string</code> | Memorial text after crossing the threshold. |
-| <code>vitamin?</code> | <code>string</code> | Native Vitamin id used as category mutagen; defaults to `null`. |
-| <code>threshold_minimum?</code> | <code>integer</code> | Non-negative vitamin amount required for a threshold attempt. |
-| <code>base_removal_chance?</code> | <code>integer</code> | Starting-trait removal chance from zero through 100. |
-| <code>base_removal_cost_multiplier?</code> | <code>number</code> | Finite non-negative vitamin-cost multiplier. |
-| <code>work_in_progress?</code> | <code>boolean</code> | Marks an intentionally unfinished content category. |
-| <code>skip_consistency_test?</code> | <code>boolean</code> | Skips category consistency review for dummy-only categories. |
-
-### MutationDefinitionOptions
-
-<!-- ccb-lua-class:MutationDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7435</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7435)
-
-Data structure for mutation definition options.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>on_activate?</code> | <code>string</code> | Registered handler called after native activation costs with a MutationActivationPayload. Requires active=true. |
-| <code>on_deactivate?</code> | <code>string</code> | Registered handler called after native deactivation and enchantment updates with a MutationActivationPayload, including repeated native deactivation. Requires active=true. |
-| <code>activation_stays_on?</code> | <code>boolean</code> | Keep the mutation powered after on_activate. Defaults to false. |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
-| <code>description</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
-| <code>activation_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for activation message. |
-| <code>spawn_item_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for spawn item message. |
-| <code>ranged_mutation_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for ranged mutation message. |
-| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
-
-### MutationTypeDefinition
-
-<!-- ccb-lua-class:MutationTypeDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3366</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3366)
-
-Data structure for mutation type definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### MutationTypeDefinitionOptions
-
-<!-- ccb-lua-class:MutationTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3363</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3363)
-
-Data structure for mutation type definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable mutation-type grouping id. |
-
-### NamedColorDefinition
-
-<!-- ccb-lua-class:NamedColorDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3467</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3467)
-
-Data structure for named color definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>name</code> | <code>string</code> | String or ID for name. |
-
-### NamedColorDefinitionOptions
-
-<!-- ccb-lua-class:NamedColorDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3460</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3460)
-
-Data structure for named color definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>name</code> | <code>string</code> | Stable player-facing color name. |
-| <code>red?</code> | <code>integer</code> | Red channel from 0 through 255. |
-| <code>green?</code> | <code>integer</code> | Green channel from 0 through 255. |
-| <code>blue?</code> | <code>integer</code> | Blue channel from 0 through 255. |
-| <code>alpha?</code> | <code>integer</code> | Alpha channel from 0 through 255; defaults to 255. |
-
-### NestedRecipeCategoryDefinition
+### `NestedRecipeCategoryDefinition` {#nestedrecipecategorydefinition}
 
 <!-- ccb-lua-class:NestedRecipeCategoryDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2089</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2089)
@@ -8027,112 +5875,7 @@ Perform the requires skill operation on `NestedRecipeCategoryDefinition`.
 - **Returns**
     - [<code>NestedRecipeCategoryDefinition</code>](#nestedrecipecategorydefinition) — self
 
-### NestedRecipeCategoryDefinitionOptions
-
-<!-- ccb-lua-class:NestedRecipeCategoryDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2079</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2079)
-
-Data structure for nested recipe category definition options.
-
-**Fields (8):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable nested-category recipe id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing nested category name; plural text is rejected. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing category description; plural text is rejected. |
-| <code>category</code> | <code>string</code> | Native crafting category id. |
-| <code>subcategory</code> | <code>string</code> | Native crafting subcategory id. |
-| <code>activity_level?</code> | <code>number</code> | Positive exertion multiplier; defaults to no exercise. |
-| <code>skill?</code> | <code>string</code> | Native primary skill used until a member supplies its own; omitted means none. |
-| <code>difficulty?</code> | <code>integer</code> | Native difficulty before member difficulty is derived. Defaults to 0. |
-
-### NpcClassDefinition
-
-<!-- ccb-lua-class:NpcClassDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6594</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6594)
-
-Data structure for npc class definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### NpcClassDefinitionOptions
-
-<!-- ccb-lua-class:NpcClassDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6573)
-
-Data structure for npc class definition options.
-
-**Fields (19):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable NPC-class id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing class name; defaults to id. Plural text is rejected. |
-| <code>job_description?</code> | <code>string&#124;LocalizedText</code> | Player-facing job description; plural text is rejected. |
-| <code>common?</code> | <code>boolean</code> | Whether random NPC generation may select the class. |
-| <code>sells_belongings?</code> | <code>boolean</code> | Whether the NPC sells personal belongings. |
-| <code>worn?</code> | <code>string</code> | Existing starting worn item-group id. |
-| <code>carry?</code> | <code>string</code> | Existing starting carried item-group id. |
-| <code>weapon?</code> | <code>string</code> | Existing starting weapon item-group id. |
-| <code>traits?</code> | <code>string</code> | Existing or same-transaction trait-group id. |
-| <code>consumption_rates?</code> | <code>string</code> | Existing shopkeeper-consumption-rates id. |
-| <code>whitelist?</code> | <code>string</code> | Existing or same-transaction shopkeeper whitelist id. |
-| <code>strength?</code> | [<code>NpcDistribution</code>](class-index.md#npcdistribution) | Configuration field for strength. |
-| <code>dexterity?</code> | [<code>NpcDistribution</code>](class-index.md#npcdistribution) | Configuration field for dexterity. |
-| <code>intelligence?</code> | [<code>NpcDistribution</code>](class-index.md#npcdistribution) | Configuration field for intelligence. |
-| <code>perception?</code> | [<code>NpcDistribution</code>](class-index.md#npcdistribution) | Configuration field for perception. |
-| <code>skills?</code> | <code>table&lt;string, number&#124;NpcDistribution&gt;</code> | Base skill distributions keyed by skill id. |
-| <code>bonus_skills?</code> | <code>table&lt;string, number&#124;NpcDistribution&gt;</code> | Bonus skill distributions keyed by skill id. |
-| <code>shop_groups?</code> | <code>NpcShopGroupOptions[]</code> | Array list for shop groups. |
-| <code>price_rules?</code> | <code>NpcPriceRuleOptions[]</code> | Array list for price rules. |
-
-### NpcDefinition
-
-<!-- ccb-lua-class:NpcDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6619</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6619)
-
-Data structure for npc definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### NpcDefinitionOptions
-
-<!-- ccb-lua-class:NpcDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6598</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6598)
-
-Data structure for npc definition options.
-
-**Fields (16):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable NPC-template id. |
-| <code>unique_name?</code> | <code>string&#124;LocalizedText</code> | Fixed personal name; plural text is rejected. |
-| <code>suffix?</code> | <code>string&#124;LocalizedText</code> | Display-name suffix; plural text is rejected. |
-| <code>temporary_suffix?</code> | <code>string&#124;LocalizedText</code> | Temporary display-name suffix; plural text is rejected. |
-| <code>gender?</code> | <code>&#x27;male&#x27;&#124;&#x27;female&#x27;&#124;&#x27;random&#x27;</code> | Configuration field for gender. |
-| <code>class</code> | <code>string</code> | Existing or same-transaction NPC-class id. |
-| <code>faction?</code> | <code>string</code> | Existing or same-transaction faction id. |
-| <code>attitude?</code> | <code>integer</code> | Native NPC-attitude value. |
-| <code>mission?</code> | <code>string</code> | Native NPC-mission enum name. |
-| <code>chat?</code> | <code>string</code> | Initial dialogue topic id. |
-| <code>stole_item_chat?</code> | <code>string</code> | Stolen-item dialogue topic id. |
-| <code>snippets?</code> | <code>table&lt;string, string&#124;LocalizedText&gt;</code> | Snippet slot ids mapped to singular player-facing text. |
-| <code>personality?</code> | <code>{aggression: integer, bravery: integer, collector: integer, altruism: integer}</code> | Generated personality overrides. |
-| <code>age?</code> | <code>integer</code> | Fixed generated age. |
-| <code>height?</code> | <code>integer</code> | Fixed generated height in centimeters. |
-| <code>on_death?</code> | <code>string</code> | Registered handler receiving CcbNpcDeathContext. |
-
-### OmtPlaceholderDefinition
+### `OmtPlaceholderDefinition` {#omtplaceholderdefinition}
 
 <!-- ccb-lua-class:OmtPlaceholderDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5748</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5748)
@@ -8157,21 +5900,7 @@ Perform the grid operation on `OmtPlaceholderDefinition`.
 - **Returns**
     - [<code>OmtPlaceholderDefinition</code>](#omtplaceholderdefinition) — self
 
-### OmtPlaceholderDefinitionOptions
-
-<!-- ccb-lua-class:OmtPlaceholderDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5744</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5744)
-
-Data structure for omt placeholder definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable overmap terrain placeholder id. |
-| <code>grid</code> | <code>string[]</code> | Exactly 24 strings of 24 binary cells (`0` or `1`). |
-
-### OptionSliderDefinition
+### `OptionSliderDefinition` {#optionsliderdefinition}
 
 <!-- ccb-lua-class:OptionSliderDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5691)
@@ -8236,342 +5965,7 @@ Perform the name operation on `OptionSliderDefinition`.
 - **Returns**
     - [<code>OptionSliderDefinition</code>](#optionsliderdefinition) — self
 
-### OptionSliderDefinitionOptions
-
-<!-- ccb-lua-class:OptionSliderDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5684)
-
-Data structure for option slider definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable option slider id. |
-| <code>name</code> | <code>string</code> | Display name. |
-| <code>context?</code> | <code>string</code> | Option-page context. |
-| <code>default_level?</code> | <code>integer</code> | Default level; defaults to zero. |
-| <code>levels</code> | <code>OptionSliderLevel[]</code> | One or more densely numbered levels. |
-
-### OrderedAmmunitionTypeOptions
-
-<!-- ccb-lua-class:OrderedAmmunitionTypeOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7860</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7860)
-
-Data structure for ordered ammunition type options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
-| <code>default_item</code> | <code>string</code> | String or ID for default item. |
-
-### OrderedMagicType
-
-<!-- ccb-lua-class:OrderedMagicType -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8024</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8024)
-
-Data structure for ordered magic type.
-
-**Fields (14):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id?</code> | <code>string</code> | Set id or abstract. |
-| <code>abstract?</code> | <code>string</code> | String or ID for abstract. |
-| <code>copy_from?</code> | <code>string</code> | Parent magic type or abstract id. |
-| <code>get_level_formula?</code> | <code>string</code> | Named Lua handler receiving `{ magic_type_id, spell_id, phase, input, experience, caster }` (`phase = "level_for_experience"`) and returning a non-negative level, paired with exp_for_level_formula. |
-| <code>exp_for_level_formula?</code> | <code>string</code> | Named Lua handler receiving `{ magic_type_id, spell_id, phase, input, level, caster }` (`phase = "experience_for_level"`) and returning non-negative required experience. |
-| <code>casting_xp_formula?</code> | <code>string</code> | Named Lua handler receiving `{ magic_type_id, spell_id, phase, input, caster }` (`phase = "casting_experience"`) and returning non-negative casting experience. |
-| <code>failure_chance_formula?</code> | <code>string</code> | Named Lua handler receiving `{ magic_type_id, spell_id, phase, input, caster }` (`phase = "failure_chance"`) and returning a failure chance in `0..1`. |
-| <code>energy_source?</code> | <code>string&#124;StaticSpellEnergy</code> | Configuration field for energy source. |
-| <code>cannot_cast_flags?</code> | <code>string&#124;string[]</code> | Native blocking Character flags, added to inherited flags. |
-| <code>cannot_cast_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for cannot cast message. |
-| <code>max_book_level?</code> | <code>integer</code> | Integer value for max book level. |
-| <code>failure_cost_fraction?</code> | <code>number</code> | Fraction of the casting cost paid on failure. Defaults to 0. |
-| <code>failure_experience_fraction?</code> | <code>number</code> | Fraction of casting experience gained on failure. Defaults to 0.2. |
-| <code>on_failure?</code> | <code>string</code> | Handler for a new magic type. Children inherit it with its defining Mod. |
-
-### OrderedMapExtraCollectionOptions
-
-<!-- ccb-lua-class:OrderedMapExtraCollectionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8073</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8073)
-
-Data structure for ordered map extra collection options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | String or ID for copy from. |
-| <code>chance?</code> | <code>integer</code> | Integer value for chance. |
-| <code>extras?</code> | <code>WeightedMapExtra[]</code> | Array list for extras. |
-| <code>add_extras?</code> | <code>WeightedMapExtra[]</code> | Array list for add extras. |
-
-### OrderedMapExtraGenerator
-
-<!-- ccb-lua-class:OrderedMapExtraGenerator -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7878</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7878)
-
-Data structure for ordered map extra generator.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>method</code> | <code>&quot;null&quot;&#124;&quot;mapgen&quot;&#124;&quot;update_mapgen&quot;&#124;&quot;map_extra_function&quot;</code> | Configuration field for method. |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### OrderedMapExtraOptions
-
-<!-- ccb-lua-class:OrderedMapExtraOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7882</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7882)
-
-Data structure for ordered map extra options.
-
-**Fields (11):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | String or ID for copy from. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
-| <code>generator?</code> | [<code>OrderedMapExtraGenerator</code>](#orderedmapextragenerator) | Configuration field for generator. |
-| <code>symbol?</code> | <code>string</code> | String or ID for symbol. |
-| <code>color?</code> | <code>string</code> | String or ID for color. |
-| <code>visibility?</code> | <code>string</code> | String or ID for visibility. |
-| <code>z_levels?</code> | <code>[integer, integer]</code> | Configuration field for z levels. |
-| <code>flags?</code> | <code>string[]</code> | Array list for flags. |
-| <code>add_flags?</code> | <code>string[]</code> | Array list for add flags. |
-
-### OrderedRegionSettingsForest
-
-<!-- ccb-lua-class:OrderedRegionSettingsForest -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7952)
-
-Data structure for ordered region settings forest.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>noise_threshold_forest?</code> | <code>number</code> | Numeric value for noise threshold forest. |
-| <code>noise_threshold_forest_thick?</code> | <code>number</code> | Numeric value for noise threshold forest thick. |
-| <code>noise_threshold_swamp_adjacent_water?</code> | <code>number</code> | Numeric value for noise threshold swamp adjacent water. |
-| <code>noise_threshold_swamp_isolated?</code> | <code>number</code> | Numeric value for noise threshold swamp isolated. |
-| <code>forest_threshold_limit?</code> | <code>number</code> | Numeric value for forest threshold limit. |
-| <code>river_floodplain_buffer_distance_min?</code> | <code>integer</code> | Integer value for river floodplain buffer distance min. |
-| <code>river_floodplain_buffer_distance_max?</code> | <code>integer</code> | Integer value for river floodplain buffer distance max. |
-| <code>forest_threshold_increase?</code> | <code>[number,number,number,number]</code> | North, east, south and west. |
-
-### OrderedRegionSettingsForestMapgen
-
-<!-- ccb-lua-class:OrderedRegionSettingsForestMapgen -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7983)
-
-Data structure for ordered region settings forest mapgen.
-
-**Fields (4):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>biomes?</code> | <code>string[]</code> | Array list for biomes. |
-| <code>add_biomes?</code> | <code>string[]</code> | Array list for add biomes. |
-
-### OrderedRegionSettingsForestTrail
-
-<!-- ccb-lua-class:OrderedRegionSettingsForestTrail -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7967</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7967)
-
-Data structure for ordered region settings forest trail.
-
-**Fields (11):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>chance?</code> | <code>integer</code> | Integer value for chance. |
-| <code>border_point_chance?</code> | <code>integer</code> | Integer value for border point chance. |
-| <code>minimum_forest_size?</code> | <code>integer</code> | Integer value for minimum forest size. |
-| <code>random_point_min?</code> | <code>integer</code> | Integer value for random point min. |
-| <code>random_point_max?</code> | <code>integer</code> | Integer value for random point max. |
-| <code>random_point_size_scalar?</code> | <code>integer</code> | Integer value for random point size scalar. |
-| <code>trailhead_chance?</code> | <code>integer</code> | Integer value for trailhead chance. |
-| <code>trailhead_road_distance?</code> | <code>integer</code> | Integer value for trailhead road distance. |
-| <code>trailheads?</code> | <code>RegionWeightedId[]</code> | Array list for trailheads. |
-
-### OrderedRegionSettingsLake
-
-<!-- ccb-lua-class:OrderedRegionSettingsLake -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7913)
-
-Data structure for ordered region settings lake.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>noise_threshold_lake?</code> | <code>number</code> | Numeric value for noise threshold lake. |
-| <code>lake_size_min?</code> | <code>integer</code> | Integer value for lake size min. |
-| <code>lake_depth?</code> | <code>integer</code> | Integer value for lake depth. |
-| <code>shore_terrains?</code> | <code>string[]</code> | Array list for shore terrains. |
-| <code>shore_aliases?</code> | <code>{terrain:string,match:string,alias:string}[]</code> | Array list for shore aliases. |
-
-### OrderedRegionSettingsMapExtras
-
-<!-- ccb-lua-class:OrderedRegionSettingsMapExtras -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8013</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8013)
-
-Data structure for ordered region settings map extras.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>extras?</code> | <code>string[]</code> | Array list for extras. |
-| <code>add_extras?</code> | <code>string[]</code> | Array list for add extras. |
-| <code>remove_extras?</code> | <code>string[]</code> | Array list for remove extras. |
-
-### OrderedRegionSettingsOcean
-
-<!-- ccb-lua-class:OrderedRegionSettingsOcean -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7925)
-
-Data structure for ordered region settings ocean.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>noise_threshold_ocean?</code> | <code>number</code> | Numeric value for noise threshold ocean. |
-| <code>ocean_size_min?</code> | <code>integer</code> | Integer value for ocean size min. |
-| <code>ocean_depth?</code> | <code>integer</code> | Integer value for ocean depth. |
-| <code>sandy_beach_width?</code> | <code>integer</code> | Integer value for sandy beach width. |
-| <code>ocean_start_north?</code> | <code>integer&#124;false</code> | Pass false to clear the inherited boundary. |
-| <code>ocean_start_east?</code> | <code>integer&#124;false</code> | Pass false to clear the inherited boundary. |
-| <code>ocean_start_west?</code> | <code>integer&#124;false</code> | Pass false to clear the inherited boundary. |
-| <code>ocean_start_south?</code> | <code>integer&#124;false</code> | Pass false to clear the inherited boundary. |
-
-### OrderedRegionSettingsRavine
-
-<!-- ccb-lua-class:OrderedRegionSettingsRavine -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7940</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7940)
-
-Data structure for ordered region settings ravine.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>num_ravines?</code> | <code>integer</code> | Integer value for num ravines. |
-| <code>ravine_width?</code> | <code>integer</code> | Integer value for ravine width. |
-| <code>ravine_range?</code> | <code>integer</code> | Integer value for ravine range. |
-| <code>ravine_depth?</code> | <code>integer</code> | Integer value for ravine depth. |
-| <code>bottom_terrain?</code> | <code>string</code> | String or ID for bottom terrain. |
-
-### OrderedRegionSettingsRiver
-
-<!-- ccb-lua-class:OrderedRegionSettingsRiver -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7901)
-
-Data structure for ordered region settings river.
-
-**Fields (7):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>river_scale?</code> | <code>integer</code> | Integer value for river scale. |
-| <code>river_frequency?</code> | <code>number</code> | Numeric value for river frequency. |
-| <code>river_branch_chance?</code> | <code>number</code> | Numeric value for river branch chance. |
-| <code>river_branch_remerge_chance?</code> | <code>number</code> | Numeric value for river branch remerge chance. |
-| <code>river_branch_scale_decrease?</code> | <code>number</code> | Numeric value for river branch scale decrease. |
-
-### OrderedRegionSettingsTerrainFurniture
-
-<!-- ccb-lua-class:OrderedRegionSettingsTerrainFurniture -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7992)
-
-Data structure for ordered region settings terrain furniture.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>replacements?</code> | <code>string[]</code> | Array list for replacements. |
-
-### OrderedRegionTerrainFurniture
-
-<!-- ccb-lua-class:OrderedRegionTerrainFurniture -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8000)
-
-Data structure for ordered region terrain furniture.
-
-**Fields (8):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
-| <code>terrain?</code> | <code>string</code> | String or ID for terrain. |
-| <code>furniture?</code> | <code>string</code> | String or ID for furniture. |
-| <code>terrain_choices?</code> | <code>RegionWeightedId[]</code> | Array list for terrain choices. |
-| <code>furniture_choices?</code> | <code>RegionWeightedId[]</code> | Array list for furniture choices. |
-| <code>add_terrain_choices?</code> | <code>RegionWeightedId[]</code> | Array list for add terrain choices. |
-| <code>add_furniture_choices?</code> | <code>RegionWeightedId[]</code> | Array list for add furniture choices. |
-
-### OrderedSpellStat
-
-<!-- ccb-lua-class:OrderedSpellStat -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21159</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21159)
-
-Data structure for ordered spell stat.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>handler</code> | <code>string</code> | Named runtime handler evaluated with the spell's dialogue participants. |
-| <code>fallback</code> | <code>number</code> | Value available before world callbacks are ready or if the handler fails. |
-
-### OrderedVehiclePartLocationOptions
-
-<!-- ccb-lua-class:OrderedVehiclePartLocationOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7868)
-
-Data structure for ordered vehicle part location options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
-| <code>z_order?</code> | <code>integer</code> | Integer value for z order. |
-| <code>list_order?</code> | <code>integer</code> | Integer value for list order. |
-
-### OverlayOrderDefinition
+### `OverlayOrderDefinition` {#overlayorderdefinition}
 
 <!-- ccb-lua-class:OverlayOrderDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4048)
@@ -8597,7 +5991,7 @@ Perform the mutation operation on `OverlayOrderDefinition`.
 - **Returns**
     - [<code>OverlayOrderDefinition</code>](#overlayorderdefinition) — self
 
-### OvermapConnectionDefinition
+### `OvermapConnectionDefinition` {#overmapconnectiondefinition}
 
 <!-- ccb-lua-class:OvermapConnectionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2337</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2337)
@@ -8626,51 +6020,7 @@ Perform the subtype operation on `OvermapConnectionDefinition`.
 - **Returns**
     - [<code>OvermapConnectionDefinition</code>](#overmapconnectiondefinition) — self
 
-### OvermapConnectionDefinitionOptions
-
-<!-- ccb-lua-class:OvermapConnectionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2334</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2334)
-
-Data structure for overmap connection definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable overmap-connection id. |
-
-### OvermapLandUseCodeDefinition
-
-<!-- ccb-lua-class:OvermapLandUseCodeDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3548</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3548)
-
-Data structure for overmap land use code definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### OvermapLandUseCodeDefinitionOptions
-
-<!-- ccb-lua-class:OvermapLandUseCodeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3540</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3540)
-
-Data structure for overmap land use code definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable overmap land-use id. |
-| <code>code?</code> | <code>integer</code> | External numeric classification code; defaults to zero. |
-| <code>name?</code> | <code>string</code> | Player-facing name; defaults to id. |
-| <code>description?</code> | <code>string</code> | Detailed player-facing definition. |
-| <code>symbol</code> | <code>string</code> | Exactly one Unicode codepoint. |
-| <code>color?</code> | <code>string</code> | Native color name; defaults to black. |
-
-### OvermapLocationDefinition
+### `OvermapLocationDefinition` {#overmaplocationdefinition}
 
 <!-- ccb-lua-class:OvermapLocationDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3577</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3577)
@@ -8705,118 +6055,7 @@ Perform the terrain flag operation on `OvermapLocationDefinition`.
 - **Returns**
     - [<code>OvermapLocationDefinition</code>](#overmaplocationdefinition) — self
 
-### OvermapLocationDefinitionOptions
-
-<!-- ccb-lua-class:OvermapLocationDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3572</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3572)
-
-Data structure for overmap location definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable overmap-location predicate id. |
-| <code>terrains?</code> | <code>string[]</code> | Native terrain-type IDs accepted by this location. |
-| <code>flags?</code> | <code>string[]</code> | Native terrain flags accepted by this location. |
-
-### OvermapSpecialDefinition
-
-<!-- ccb-lua-class:OvermapSpecialDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6680</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6680)
-
-Data structure for overmap special definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### OvermapSpecialDefinitionOptions
-
-<!-- ccb-lua-class:OvermapSpecialDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6664</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6664)
-
-Data structure for overmap special definition options.
-
-**Fields (14):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable overmap-special id. |
-| <code>condition_handler?</code> | <code>string</code> | Optional Platform placement-condition handler. |
-| <code>on_place?</code> | <code>string</code> | Platform handler invoked when the special is placed. |
-| <code>terrains?</code> | <code>OvermapSpecialTerrainOptions[]</code> | Array list for terrains. |
-| <code>mutable_overmaps?</code> | <code>table&lt;string, MutableOvermapSpecialTerrainOptions&gt;</code> | Mutable terrain descriptors keyed by overmap id. |
-| <code>overmaps?</code> | <code>table&lt;string, MutableOvermapSpecialTerrainOptions&gt;</code> | Alias for mutable_overmaps. |
-| <code>connections?</code> | <code>OvermapSpecialConnectionOptions[]</code> | Array list for connections. |
-| <code>locations?</code> | <code>string[]</code> | Default overmap-location ids. |
-| <code>flags?</code> | <code>string[]</code> | Native overmap-special flags. |
-| <code>city_size?</code> | <code>integer[]</code> | Two-element inclusive city-size interval. |
-| <code>city_distance?</code> | <code>integer[]</code> | Two-element inclusive city-distance interval. |
-| <code>occurrences?</code> | <code>integer[]</code> | Two-element inclusive occurrence interval. |
-| <code>priority?</code> | <code>integer</code> | Placement priority. |
-| <code>rotate?</code> | <code>boolean</code> | Whether the special may rotate. |
-
-### OvermapTerrainDefinition
-
-<!-- ccb-lua-class:OvermapTerrainDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6637)
-
-Data structure for overmap terrain definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### OvermapTerrainDefinitionOptions
-
-<!-- ccb-lua-class:OvermapTerrainDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6623</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6623)
-
-Data structure for overmap terrain definition options.
-
-**Fields (12):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable overmap-terrain type id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing name; defaults to id. Plural text is rejected. |
-| <code>symbol?</code> | <code>string</code> | Single display symbol. |
-| <code>color?</code> | <code>string</code> | Native color id. |
-| <code>see_cost?</code> | <code>string</code> | Native overmap see-cost enum name. |
-| <code>travel_cost?</code> | <code>string</code> | Native overmap travel-cost enum name. |
-| <code>on_entry?</code> | <code>string</code> | Platform handler invoked on entering this terrain. |
-| <code>on_exit?</code> | <code>string</code> | Platform handler invoked on leaving this terrain. |
-| <code>default_map_data?</code> | <code>string</code> | Native map-data-summary id; defaults to `full_omt`. |
-| <code>vision_levels?</code> | <code>string</code> | Native overmap-vision id; defaults to `default`. |
-| <code>monster_density?</code> | <code>integer</code> | Native monster density. |
-| <code>flags?</code> | <code>string[]</code> | Native overmap-terrain flags. |
-
-### OvermapTileToken
-
-<!-- ccb-lua-class:OvermapTileToken -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L515)
-
-Data structure for overmap tile token.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Explicit absolute overmap-terrain (`abs_omt`) position captured by this token. |
-| <code>runtime_generation</code> | <code>integer</code> | Lua Platform runtime generation bound at issuance. |
-| <code>world_generation</code> | <code>integer</code> | World generation bound at issuance. |
-| <code>owner_generation</code> | <code>integer</code> | Active overmap-token owner generation; changes when overmap token ownership is reset. |
-| <code>is_valid</code> | <code>fun(self: OvermapTileToken): boolean</code> | False after the owner/runtime/world or absolute OMT identity is invalidated. |
-| <code>__tostring</code> | <code>fun(self: OvermapTileToken): string</code> | Stable `OvermapTileToken<position:runtime:world:owner>` identity string. |
-
-**Operators:** <code>eq(OvermapTileToken): boolean Equality compares the absolute OMT position and runtime/world/owner identity generations.</code>
-
-### OvermapVisionDefinition
+### `OvermapVisionDefinition` {#overmapvisiondefinition}
 
 <!-- ccb-lua-class:OvermapVisionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3561</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3561)
@@ -8851,34 +6090,7 @@ Perform the blend adjacent operation on `OvermapVisionDefinition`.
 - **Returns**
     - [<code>OvermapVisionDefinition</code>](#overmapvisiondefinition) — self
 
-### OvermapVisionDefinitionOptions
-
-<!-- ccb-lua-class:OvermapVisionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3552</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3552)
-
-Data structure for overmap vision definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable overmap-vision profile id. |
-
-### PlantLifecycleDefinition
-
-<!-- ccb-lua-class:PlantLifecycleDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7017</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7017)
-
-Data structure for plant lifecycle definition.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>on</code> | <code>any</code> | Configuration field for on. |
-
-### PlaylistDefinition
+### `PlaylistDefinition` {#playlistdefinition}
 
 <!-- ccb-lua-class:PlaylistDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4204</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4204)
@@ -8904,85 +6116,7 @@ Perform the track operation on `PlaylistDefinition`.
 - **Returns**
     - [<code>PlaylistDefinition</code>](#playlistdefinition) — self
 
-### PlaylistDefinitionOptions
-
-<!-- ccb-lua-class:PlaylistDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4200</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4200)
-
-Data structure for playlist definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable playlist id; standard native contexts include `title`, `mp3`, `instrument`, and `sound`. |
-| <code>shuffle?</code> | <code>boolean</code> | Randomize track order per playlist cycle. |
-
-### PostProcessGeneratorDefinition
-
-<!-- ccb-lua-class:PostProcessGeneratorDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7021</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7021)
-
-Data structure for post process generator definition.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>stage</code> | <code>any</code> | Configuration field for stage. |
-
-### ProfessionDefinition
-
-<!-- ccb-lua-class:ProfessionDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7025</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7025)
-
-Data structure for profession definition.
-
-**Fields (18):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>addiction</code> | <code>any</code> | Configuration field for addiction. |
-| <code>cbm</code> | <code>any</code> | Configuration field for cbm. |
-| <code>flag</code> | <code>any</code> | Configuration field for flag. |
-| <code>forbid_trait</code> | <code>any</code> | Configuration field for forbid trait. |
-| <code>hobby</code> | <code>any</code> | Configuration field for hobby. |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>items</code> | <code>any</code> | Configuration field for items. |
-| <code>martial_art</code> | <code>any</code> | Configuration field for martial art. |
-| <code>martial_art_choice</code> | <code>any</code> | Configuration field for martial art choice. |
-| <code>mission</code> | <code>any</code> | Configuration field for mission. |
-| <code>on_start</code> | <code>any</code> | Configuration field for on start. |
-| <code>pet</code> | <code>any</code> | Configuration field for pet. |
-| <code>proficiency</code> | <code>any</code> | Configuration field for proficiency. |
-| <code>recipe</code> | <code>any</code> | Configuration field for recipe. |
-| <code>requirement</code> | <code>any</code> | Configuration field for requirement. |
-| <code>skill</code> | <code>any</code> | Configuration field for skill. |
-| <code>spell</code> | <code>any</code> | Configuration field for spell. |
-| <code>trait</code> | <code>any</code> | Configuration field for trait. |
-
-### ProfessionDefinitionOptions
-
-<!-- ccb-lua-class:ProfessionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7493)
-
-Data structure for profession definition options.
-
-**Fields (8):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
-| <code>name_male?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name male. |
-| <code>name_female?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name female. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
-| <code>description_male?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description male. |
-| <code>description_female?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description female. |
-| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
-
-### ProfessionGroupDefinition
+### `ProfessionGroupDefinition` {#professiongroupdefinition}
 
 <!-- ccb-lua-class:ProfessionGroupDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3592)
@@ -9007,76 +6141,7 @@ Perform the profession operation on `ProfessionGroupDefinition`.
 - **Returns**
     - [<code>ProfessionGroupDefinition</code>](#professiongroupdefinition) — self
 
-### ProfessionGroupDefinitionOptions
-
-<!-- ccb-lua-class:ProfessionGroupDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3589</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3589)
-
-Data structure for profession group definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable profession-group id. |
-
-### ProfessionItemBonusDefinition
-
-<!-- ccb-lua-class:ProfessionItemBonusDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7045</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7045)
-
-Data structure for profession item bonus definition.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>when</code> | <code>any</code> | Configuration field for when. |
-
-### ProfessionItemSubstitutionDefinition
-
-<!-- ccb-lua-class:ProfessionItemSubstitutionDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7049)
-
-Data structure for profession item substitution definition.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>when</code> | <code>any</code> | Configuration field for when. |
-
-### ProficiencyCategoryDefinition
-
-<!-- ccb-lua-class:ProficiencyCategoryDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6426)
-
-Data structure for proficiency category definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### ProficiencyCategoryDefinitionOptions
-
-<!-- ccb-lua-class:ProficiencyCategoryDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6421</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6421)
-
-Data structure for proficiency category definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable proficiency category id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
-| <code>description</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
-
-### ProficiencyDefinition
+### `ProficiencyDefinition` {#proficiencydefinition}
 
 <!-- ccb-lua-class:ProficiencyDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6444</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6444)
@@ -9113,31 +6178,7 @@ Perform the requires operation on `ProficiencyDefinition`.
 - **Returns**
     - [<code>ProficiencyDefinition</code>](#proficiencydefinition) — self
 
-### ProficiencyDefinitionOptions
-
-<!-- ccb-lua-class:ProficiencyDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6430</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6430)
-
-Data structure for proficiency definition options.
-
-**Fields (12):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable proficiency id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
-| <code>description</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
-| <code>category</code> | <code>string</code> | ProficiencyCategory id. |
-| <code>time_to_learn_turns?</code> | <code>integer</code> | Positive training time in game turns. |
-| <code>time_multiplier?</code> | <code>number</code> | Non-negative default crafting time multiplier. |
-| <code>skill_penalty?</code> | <code>number</code> | Non-negative default crafting skill penalty. |
-| <code>weakpoint_bonus?</code> | <code>number</code> | Numeric value for weakpoint bonus. |
-| <code>weakpoint_penalty?</code> | <code>number</code> | Numeric value for weakpoint penalty. |
-| <code>can_learn?</code> | <code>boolean</code> | Boolean flag for can learn. |
-| <code>ignore_focus?</code> | <code>boolean</code> | Boolean flag for ignore focus. |
-| <code>teachable?</code> | <code>boolean</code> | Boolean flag for teachable. |
-
-### RecipeCategoryDefinition
+### `RecipeCategoryDefinition` {#recipecategorydefinition}
 
 <!-- ccb-lua-class:RecipeCategoryDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6413</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6413)
@@ -9162,64 +6203,7 @@ Perform the subcategory operation on `RecipeCategoryDefinition`.
 - **Returns**
     - [<code>RecipeCategoryDefinition</code>](#recipecategorydefinition) — self
 
-### RecipeCategoryDefinitionOptions
-
-<!-- ccb-lua-class:RecipeCategoryDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6406</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6406)
-
-Data structure for recipe category definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable `CC_` crafting category id. |
-| <code>hidden?</code> | <code>boolean</code> | Boolean flag for hidden. |
-| <code>practice?</code> | <code>boolean</code> | Boolean flag for practice. |
-| <code>building?</code> | <code>boolean</code> | Boolean flag for building. |
-| <code>wildcard?</code> | <code>boolean</code> | Boolean flag for wildcard. |
-
-### RecipeDefinitionOptions
-
-<!-- ccb-lua-class:RecipeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1850)
-
-Data structure for recipe definition options.
-
-**Fields (28):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable recipe id. |
-| <code>obsolete?</code> | <code>boolean</code> | Retire the recipe while keeping its ID and result for native lookup. |
-| <code>result_multiplier?</code> | <code>integer</code> | Positive native signed-int multiplier for the produced results; defaults to one. |
-| <code>result?</code> | <code>string</code> | Stable result item id. Omit for a named recipe with a completion handler and no item output. |
-| <code>scripted_output?</code> | <code>boolean</code> | The completion handler supplies results. Use normal craft completion messages and memorization even with no primary item. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name. Required when the recipe has no item output. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Recipe description. |
-| <code>flags?</code> | <code>string[]</code> | Native recipe flags. |
-| <code>category?</code> | <code>string</code> | Native crafting category id. Can be absent for disassembly recipes. |
-| <code>subcategory?</code> | <code>string</code> | Native crafting subcategory id. Can be absent for disassembly recipes. |
-| <code>skill?</code> | <code>string</code> | Primary skill id. |
-| <code>difficulty?</code> | <code>integer</code> | Difficulty from zero through the native maximum skill level. |
-| <code>duration_moves?</code> | <code>integer</code> | Non-negative base duration in moves. |
-| <code>autolearn?</code> | <code>boolean</code> | Whether the recipe is automatically learnable. |
-| <code>never_learn?</code> | <code>boolean</code> | Prevent the recipe from appearing in learned character recipes. |
-| <code>reversible?</code> | <code>boolean</code> | Whether the recipe supplies disassembly data. |
-| <code>disassembly_moves?</code> | <code>integer</code> | Explicit disassembly duration in moves. A positive value makes the recipe reversible. |
-| <code>variant?</code> | <code>string</code> | Item variant of the crafted result. |
-| <code>contained?</code> | <code>boolean</code> | Wrap the result in its default container. |
-| <code>container?</code> | <code>string</code> | Use this item as the result container. |
-| <code>container_variant?</code> | <code>string</code> | Item variant of the result container. |
-| <code>sealed?</code> | <code>boolean</code> | Seal the result container; defaults to true. |
-| <code>practice?</code> | <code>boolean&#124;RecipePracticeOptions</code> | Native practice progression when supplied as options. The boolean form retains its existing scripted-recipe behavior. |
-| <code>character_resources?</code> | [<code>RecipeCharacterResources</code>](class-index.md#recipecharacterresources) | Resources charged through native crafting progress. |
-| <code>uncraft?</code> | <code>boolean</code> | Whether this is a disassembly recipe staged into the |
-| <code>activity_level?</code> | <code>number</code> | native uncraft dictionary. Positive native exertion multiplier. |
-| <code>morale_bonus?</code> | <code>integer</code> | Signed native morale modifier. |
-| <code>morale_duration_turns?</code> | <code>integer</code> | Non-negative duration of the recipe morale modifier in turns. |
-
-### RecipeGroupDefinition
+### `RecipeGroupDefinition` {#recipegroupdefinition}
 
 <!-- ccb-lua-class:RecipeGroupDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2161</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2161)
@@ -9269,21 +6253,7 @@ Perform the terrain parameter operation on `RecipeGroupDefinition`.
 - **Returns**
     - [<code>RecipeGroupDefinition</code>](#recipegroupdefinition) — self
 
-### RecipeGroupDefinitionOptions
-
-<!-- ccb-lua-class:RecipeGroupDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2157</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2157)
-
-Data structure for recipe group definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable recipe-group id. |
-| <code>building_type?</code> | <code>string</code> | Native camp/building group; defaults to `NONE`. |
-
-### RegionSettingsCityDefinition
+### `RegionSettingsCityDefinition` {#regionsettingscitydefinition}
 
 <!-- ccb-lua-class:RegionSettingsCityDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5968</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5968)
@@ -9474,35 +6444,7 @@ Perform the shops operation on `RegionSettingsCityDefinition`.
 - **Returns**
     - [<code>RegionSettingsCityDefinition</code>](#regionsettingscitydefinition) — self
 
-### RegionSettingsCityDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsCityDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5950</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5950)
-
-Data structure for region settings city definition options.
-
-**Fields (16):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings city id. |
-| <code>extends?</code> | <code>string</code> | Snapshot an earlier native city profile before applying these fields. |
-| <code>is_megacity?</code> | <code>boolean</code> | Boolean flag for is megacity. |
-| <code>city_size?</code> | <code>integer</code> | Native city-size bound. Required when there is no parent. |
-| <code>city_spacing?</code> | <code>integer</code> | Integer value for city spacing. |
-| <code>shop_radius?</code> | <code>integer</code> | Integer value for shop radius. |
-| <code>shop_sigma?</code> | <code>integer</code> | Integer value for shop sigma. |
-| <code>park_radius?</code> | <code>integer</code> | Integer value for park radius. |
-| <code>park_sigma?</code> | <code>integer</code> | Integer value for park sigma. |
-| <code>name_snippet?</code> | <code>string</code> | String or ID for name snippet. |
-| <code>houses?</code> | <code>PlatformWeightedEntry[]</code> | Replace the inherited building pool. |
-| <code>add_houses?</code> | <code>PlatformWeightedEntry[]</code> | Add or reweight buildings in the inherited pool. |
-| <code>shops?</code> | <code>PlatformWeightedEntry[]</code> | Replace the inherited building pool. |
-| <code>add_shops?</code> | <code>PlatformWeightedEntry[]</code> | Add or reweight buildings in the inherited pool. |
-| <code>parks?</code> | <code>PlatformWeightedEntry[]</code> | Replace the inherited building pool. |
-| <code>add_parks?</code> | <code>PlatformWeightedEntry[]</code> | Add or reweight buildings in the inherited pool. |
-
-### RegionSettingsDefinition
+### `RegionSettingsDefinition` {#regionsettingsdefinition}
 
 <!-- ccb-lua-class:RegionSettingsDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5542)
@@ -9828,46 +6770,7 @@ Perform the weather operation on `RegionSettingsDefinition`.
 - **Returns**
     - [<code>RegionSettingsDefinition</code>](#regionsettingsdefinition) — self
 
-### RegionSettingsDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5513</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5513)
-
-Data structure for region settings definition options.
-
-**Fields (27):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings id. |
-| <code>extends?</code> | <code>string</code> | Snapshot an earlier native region before applying these fields. |
-| <code>default_oter?</code> | <code>string[]</code> | Exactly 21 overmap terrain ids ordered from highest z-level to lowest. |
-| <code>default_groundcover?</code> | <code>PlatformWeightedEntry[]</code> | Weighted terrain ids. |
-| <code>cities?</code> | <code>string</code> | Region settings city id. Required when there is no parent. |
-| <code>forest_composition?</code> | <code>string</code> | Region settings forest mapgen id. |
-| <code>forest_trails?</code> | <code>string&#124;false</code> | Region settings forest trail id. Use false to disable the inherited setting. |
-| <code>weather?</code> | <code>string</code> | Weather generator id. |
-| <code>forests?</code> | <code>string&#124;false</code> | Region settings forest id. Use false to disable the inherited setting. |
-| <code>rivers?</code> | <code>string&#124;false</code> | Region settings river id. Use false to disable the inherited setting. |
-| <code>lakes?</code> | <code>string&#124;false</code> | Region settings lake id. Use false to disable the inherited setting. |
-| <code>ocean?</code> | <code>string&#124;false</code> | Region settings ocean id. Use false to disable the inherited setting. |
-| <code>highways?</code> | <code>string&#124;false</code> | Region settings highway id. Use false to disable the inherited setting. |
-| <code>ravines?</code> | <code>string&#124;false</code> | Region settings ravine id. Use false to disable the inherited setting. |
-| <code>map_extras?</code> | <code>string</code> | Region settings map extras id. |
-| <code>terrain_furniture?</code> | <code>string</code> | Region settings terrain furniture id. |
-| <code>feature_flag_settings?</code> | [<code>RegionSettingsFeatureFlagOptions</code>](class-index.md#regionsettingsfeatureflagoptions) | Configuration field for feature flag settings. |
-| <code>connections?</code> | [<code>RegionSettingsConnectionOptions</code>](class-index.md#regionsettingsconnectionoptions) | Configuration field for connections. |
-| <code>place_swamps?</code> | <code>boolean</code> | Whether swamp placement is enabled; defaults to true. |
-| <code>place_roads?</code> | <code>boolean</code> | Whether road placement is enabled; defaults to true. |
-| <code>place_railroads?</code> | <code>boolean</code> | Whether railroad placement is enabled; defaults to false. |
-| <code>place_railroads_before_roads?</code> | <code>boolean</code> | Whether railroads are placed before roads; defaults to false. |
-| <code>place_specials?</code> | <code>boolean</code> | Whether overmap special placement is enabled; defaults to true. |
-| <code>neighbor_connections?</code> | <code>boolean</code> | Whether connections may continue into neighboring overmaps; defaults to true. |
-| <code>max_urbanity?</code> | <code>number</code> | Maximum urbanity; defaults to 8. |
-| <code>npc_spawn_time?</code> | <code>number</code> | Native NPC spawn time; defaults to 4. |
-| <code>urbanity_increase?</code> | <code>number[]</code> | Exactly four north/east/south/west increases. |
-
-### RegionSettingsForestDefinition
+### `RegionSettingsForestDefinition` {#regionsettingsforestdefinition}
 
 <!-- ccb-lua-class:RegionSettingsForestDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5201</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5201)
@@ -9962,29 +6865,7 @@ Perform the river floodplain buffer distance min operation on `RegionSettingsFor
 - **Returns**
     - [<code>RegionSettingsForestDefinition</code>](#regionsettingsforestdefinition) — self
 
-### RegionSettingsForestDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsForestDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5189</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5189)
-
-Data structure for region settings forest definition options.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings forest id. |
-| <code>noise_threshold_forest?</code> | <code>number</code> | Forest noise threshold; defaults to 0.25. |
-| <code>noise_threshold_forest_thick?</code> | <code>number</code> | Thick forest noise threshold; defaults to 0.3. |
-| <code>noise_threshold_swamp_adjacent_water?</code> | <code>number</code> | Swamp adjacent water noise threshold; defaults to 0.3. |
-| <code>noise_threshold_swamp_isolated?</code> | <code>number</code> | Isolated swamp noise threshold; defaults to 0.6. |
-| <code>river_floodplain_buffer_distance_min?</code> | <code>integer</code> | Minimum floodplain buffer distance; defaults to 3. |
-| <code>river_floodplain_buffer_distance_max?</code> | <code>integer</code> | Maximum floodplain buffer distance; defaults to 15. |
-| <code>forest_threshold_limit?</code> | <code>number</code> | Forest threshold limit (max_forest); defaults to 0.395. |
-| <code>max_forest?</code> | <code>number</code> | Forest threshold limit; alias for forest_threshold_limit. |
-| <code>forest_threshold_increase?</code> | <code>number[]</code> | Forest threshold increase array of 4 floats; defaults to {0, 0, 0, 0}. |
-
-### RegionSettingsForestMapgenDefinition
+### `RegionSettingsForestMapgenDefinition` {#regionsettingsforestmapgendefinition}
 
 <!-- ccb-lua-class:RegionSettingsForestMapgenDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5273)
@@ -10019,21 +6900,7 @@ Perform the biomes operation on `RegionSettingsForestMapgenDefinition`.
 - **Returns**
     - [<code>RegionSettingsForestMapgenDefinition</code>](#regionsettingsforestmapgendefinition) — self
 
-### RegionSettingsForestMapgenDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsForestMapgenDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5269</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5269)
-
-Data structure for region settings forest mapgen definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings forest mapgen id. |
-| <code>biomes?</code> | <code>string[]</code> | Forest biome mapgen ids; defaults to {}. |
-
-### RegionSettingsForestTrailDefinition
+### `RegionSettingsForestTrailDefinition` {#regionsettingsforesttraildefinition}
 
 <!-- ccb-lua-class:RegionSettingsForestTrailDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5331</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5331)
@@ -10150,29 +7017,7 @@ Perform the trailhead road distance operation on `RegionSettingsForestTrailDefin
 - **Returns**
     - [<code>RegionSettingsForestTrailDefinition</code>](#regionsettingsforesttraildefinition) — self
 
-### RegionSettingsForestTrailDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsForestTrailDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5319</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5319)
-
-Data structure for region settings forest trail definition options.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings forest trail id. |
-| <code>chance?</code> | <code>integer</code> | Forest trail chance; defaults to 1. |
-| <code>border_point_chance?</code> | <code>integer</code> | Border point chance; defaults to 2. |
-| <code>minimum_forest_size?</code> | <code>integer</code> | Minimum forest size; defaults to 50. |
-| <code>random_point_min?</code> | <code>integer</code> | Random point min; defaults to 4. |
-| <code>random_point_max?</code> | <code>integer</code> | Random point max; defaults to 50. |
-| <code>random_point_size_scalar?</code> | <code>integer</code> | Random point size scalar; defaults to 100. |
-| <code>trailhead_chance?</code> | <code>integer</code> | Trailhead chance; defaults to 1. |
-| <code>trailhead_road_distance?</code> | <code>integer</code> | Trailhead road distance; defaults to 6. |
-| <code>trailheads?</code> | <code>PlatformWeightedEntry[]</code> | Trailheads; duplicate ids replace the prior weight. |
-
-### RegionSettingsHighwayDefinition
+### `RegionSettingsHighwayDefinition` {#regionsettingshighwaydefinition}
 
 <!-- ccb-lua-class:RegionSettingsHighwayDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5402</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5402)
@@ -10412,42 +7257,7 @@ Perform the width of segments operation on `RegionSettingsHighwayDefinition`.
 - **Returns**
     - [<code>RegionSettingsHighwayDefinition</code>](#regionsettingshighwaydefinition) — self
 
-### RegionSettingsHighwayDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsHighwayDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5377)
-
-Data structure for region settings highway definition options.
-
-**Fields (23):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings highway id. |
-| <code>width_of_segments?</code> | <code>integer</code> | Width of segments; defaults to 2. |
-| <code>straightness_chance?</code> | <code>number</code> | Straightness chance; defaults to 0.6. |
-| <code>reserved_terrain_id?</code> | <code>string</code> | Reserved terrain id. |
-| <code>reserved_terrain_water_id?</code> | <code>string</code> | Reserved terrain water id. |
-| <code>segment_flat_special?</code> | <code>string</code> | Segment flat special. |
-| <code>segment_ramp_special?</code> | <code>string</code> | Segment ramp special. |
-| <code>segment_road_bridge_special?</code> | <code>string</code> | Segment road bridge special. |
-| <code>segment_bridge_special?</code> | <code>string</code> | Segment bridge special. |
-| <code>segment_bridge_supports_special?</code> | <code>string</code> | Segment bridge supports special. |
-| <code>segment_overpass_special?</code> | <code>string</code> | Segment overpass special. |
-| <code>clockwise_slant_special?</code> | <code>string</code> | Clockwise slant special. |
-| <code>counterclockwise_slant_special?</code> | <code>string</code> | Counterclockwise slant special. |
-| <code>fallback_onramp_special?</code> | <code>string</code> | Fallback onramp special. |
-| <code>fallback_bend_special?</code> | <code>string</code> | Fallback bend special. |
-| <code>fallback_three_way_intersection_special?</code> | <code>string</code> | Fallback three way intersection special. |
-| <code>fallback_four_way_intersection_special?</code> | <code>string</code> | Fallback four way intersection special. |
-| <code>fallback_supports?</code> | <code>string</code> | Fallback supports. |
-| <code>four_way_intersections?</code> | <code>PlatformWeightedEntry[]</code> | Four way intersections; duplicate ids replace weights. |
-| <code>three_way_intersections?</code> | <code>PlatformWeightedEntry[]</code> | Three way intersections; duplicate ids replace weights. |
-| <code>bends?</code> | <code>PlatformWeightedEntry[]</code> | Bends; duplicate ids replace weights. |
-| <code>road_connections?</code> | <code>PlatformWeightedEntry[]</code> | Road connections; duplicate ids replace weights. |
-| <code>interchanges?</code> | <code>PlatformWeightedEntry[]</code> | Interchanges; duplicate ids replace weights. |
-
-### RegionSettingsLakeDefinition
+### `RegionSettingsLakeDefinition` {#regionsettingslakedefinition}
 
 <!-- ccb-lua-class:RegionSettingsLakeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5096</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5096)
@@ -10564,34 +7374,7 @@ Perform the surface ter operation on `RegionSettingsLakeDefinition`.
 - **Returns**
     - [<code>RegionSettingsLakeDefinition</code>](#regionsettingslakedefinition) — self
 
-### RegionSettingsLakeDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsLakeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5079</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5079)
-
-Data structure for region settings lake definition options.
-
-**Fields (15):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings lake id. |
-| <code>noise_threshold_lake?</code> | <code>number</code> | Lake noise threshold; defaults to 0.25. |
-| <code>lake_size_min?</code> | <code>integer</code> | Minimum lake size; defaults to 20. |
-| <code>lake_depth?</code> | <code>integer</code> | Lake depth; defaults to -5. |
-| <code>invert_lakes?</code> | <code>boolean</code> | Whether to invert lakes; defaults to false. |
-| <code>surface?</code> | <code>string</code> | Surface terrain id; defaults to "lake_surface". |
-| <code>surface_ter?</code> | <code>string</code> | Surface terrain id; alias for surface. |
-| <code>shore?</code> | <code>string</code> | Shore terrain id; defaults to "lake_shore". |
-| <code>shore_ter?</code> | <code>string</code> | Shore terrain id; alias for shore. |
-| <code>interior?</code> | <code>string</code> | Interior terrain id; defaults to "lake_water_cube". |
-| <code>interior_ter?</code> | <code>string</code> | Interior terrain id; alias for interior. |
-| <code>bed?</code> | <code>string</code> | Bed terrain id; defaults to "lake_bed". |
-| <code>bed_ter?</code> | <code>string</code> | Bed terrain id; alias for bed. |
-| <code>shore_extendable_overmap_terrain?</code> | <code>string[]</code> | Overmap terrains allowed for shore extension. |
-| <code>shore_extendable_overmap_terrain_aliases?</code> | <code>RegionSettingsLakeAliasOptions[]</code> | Overmap terrain aliases. |
-
-### RegionSettingsMapExtrasDefinition
+### `RegionSettingsMapExtrasDefinition` {#regionsettingsmapextrasdefinition}
 
 <!-- ccb-lua-class:RegionSettingsMapExtrasDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5289)
@@ -10626,21 +7409,7 @@ Perform the extras operation on `RegionSettingsMapExtrasDefinition`.
 - **Returns**
     - [<code>RegionSettingsMapExtrasDefinition</code>](#regionsettingsmapextrasdefinition) — self
 
-### RegionSettingsMapExtrasDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsMapExtrasDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5285)
-
-Data structure for region settings map extras definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings map extras id. |
-| <code>extras?</code> | <code>string[]</code> | Map extra collection ids; defaults to {}. |
-
-### RegionSettingsOceanDefinition
+### `RegionSettingsOceanDefinition` {#regionsettingsoceandefinition}
 
 <!-- ccb-lua-class:RegionSettingsOceanDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5153</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5153)
@@ -10735,28 +7504,7 @@ Perform the sandy beach width operation on `RegionSettingsOceanDefinition`.
 - **Returns**
     - [<code>RegionSettingsOceanDefinition</code>](#regionsettingsoceandefinition) — self
 
-### RegionSettingsOceanDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsOceanDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5142)
-
-Data structure for region settings ocean definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings ocean id. |
-| <code>noise_threshold_ocean?</code> | <code>number</code> | Ocean noise threshold; defaults to 0.25. |
-| <code>ocean_size_min?</code> | <code>integer</code> | Minimum ocean size; defaults to 100. |
-| <code>ocean_depth?</code> | <code>integer</code> | Ocean depth; defaults to -9. |
-| <code>ocean_start_north?</code> | <code>integer</code> | Distance to north edge; optional. |
-| <code>ocean_start_east?</code> | <code>integer</code> | Distance to east edge; optional. |
-| <code>ocean_start_west?</code> | <code>integer</code> | Distance to west edge; optional. |
-| <code>ocean_start_south?</code> | <code>integer</code> | Distance to south edge; optional. |
-| <code>sandy_beach_width?</code> | <code>integer</code> | Sandy beach width; defaults to 2. |
-
-### RegionSettingsRavineDefinition
+### `RegionSettingsRavineDefinition` {#regionsettingsravinedefinition}
 
 <!-- ccb-lua-class:RegionSettingsRavineDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5054</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5054)
@@ -10811,24 +7559,7 @@ Perform the ravine width operation on `RegionSettingsRavineDefinition`.
 - **Returns**
     - [<code>RegionSettingsRavineDefinition</code>](#regionsettingsravinedefinition) — self
 
-### RegionSettingsRavineDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsRavineDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5047</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5047)
-
-Data structure for region settings ravine definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings ravine id. |
-| <code>num_ravines?</code> | <code>integer</code> | Number of ravines; defaults to 0. |
-| <code>ravine_range?</code> | <code>integer</code> | Ravine range; defaults to 45. |
-| <code>ravine_width?</code> | <code>integer</code> | Ravine width; defaults to 1. |
-| <code>ravine_depth?</code> | <code>integer</code> | Ravine depth; defaults to -3. |
-
-### RegionSettingsRiverDefinition
+### `RegionSettingsRiverDefinition` {#regionsettingsriverdefinition}
 
 <!-- ccb-lua-class:RegionSettingsRiverDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5245</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5245)
@@ -10893,25 +7624,7 @@ Perform the river scale operation on `RegionSettingsRiverDefinition`.
 - **Returns**
     - [<code>RegionSettingsRiverDefinition</code>](#regionsettingsriverdefinition) — self
 
-### RegionSettingsRiverDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsRiverDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5237</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5237)
-
-Data structure for region settings river definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings river id. |
-| <code>river_scale?</code> | <code>integer</code> | River scale; defaults to 1. |
-| <code>river_frequency?</code> | <code>number</code> | River frequency; defaults to 1.5. |
-| <code>river_branch_chance?</code> | <code>number</code> | River branch chance; defaults to 64.0. |
-| <code>river_branch_remerge_chance?</code> | <code>number</code> | River branch remerge chance; defaults to 4.0. |
-| <code>river_branch_scale_decrease?</code> | <code>number</code> | River branch scale decrease; defaults to 1.0. |
-
-### RegionSettingsTerrainFurnitureDefinition
+### `RegionSettingsTerrainFurnitureDefinition` {#regionsettingsterrainfurnituredefinition}
 
 <!-- ccb-lua-class:RegionSettingsTerrainFurnitureDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5305</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5305)
@@ -10946,21 +7659,7 @@ Perform the terrain furniture operation on `RegionSettingsTerrainFurnitureDefini
 - **Returns**
     - [<code>RegionSettingsTerrainFurnitureDefinition</code>](#regionsettingsterrainfurnituredefinition) — self
 
-### RegionSettingsTerrainFurnitureDefinitionOptions
-
-<!-- ccb-lua-class:RegionSettingsTerrainFurnitureDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5301</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5301)
-
-Data structure for region settings terrain furniture definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region settings terrain furniture id. |
-| <code>ter_furn?</code> | <code>string[]</code> | Region terrain furniture ids; defaults to {}. |
-
-### RegionTerrainFurnitureDefinition
+### `RegionTerrainFurnitureDefinition` {#regionterrainfurnituredefinition}
 
 <!-- ccb-lua-class:RegionTerrainFurnitureDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5763</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5763)
@@ -11039,45 +7738,7 @@ Perform the ter id operation on `RegionTerrainFurnitureDefinition`.
 - **Returns**
     - [<code>RegionTerrainFurnitureDefinition</code>](#regionterrainfurnituredefinition) — self
 
-### RegionTerrainFurnitureDefinitionOptions
-
-<!-- ccb-lua-class:RegionTerrainFurnitureDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5756</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5756)
-
-Data structure for region terrain furniture definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable region terrain furniture id. |
-| <code>ter_id?</code> | <code>string</code> | Target terrain id. |
-| <code>furn_id?</code> | <code>string</code> | Target furniture id. |
-| <code>replace_with_terrain?</code> | <code>PlatformWeightedEntry[]</code> | Replacement terrains; duplicate ids replace weights. |
-| <code>replace_with_furniture?</code> | <code>PlatformWeightedEntry[]</code> | Replacement furniture; duplicate ids replace weights. |
-
-### RelicProcgenDefinition
-
-<!-- ccb-lua-class:RelicProcgenDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7053</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7053)
-
-Data structure for relic procgen definition.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>activated_spell</code> | <code>any</code> | Configuration field for activated spell. |
-| <code>charge</code> | <code>any</code> | Configuration field for charge. |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>item</code> | <code>any</code> | Configuration field for item. |
-| <code>on_hit_me</code> | <code>any</code> | Configuration field for on hit me. |
-| <code>on_hit_you</code> | <code>any</code> | Configuration field for on hit you. |
-| <code>passive_add</code> | <code>any</code> | Configuration field for passive add. |
-| <code>passive_multiplier</code> | <code>any</code> | Configuration field for passive multiplier. |
-| <code>type</code> | <code>any</code> | Configuration field for type. |
-
-### RequirementDefinition
+### `RequirementDefinition` {#requirementdefinition}
 
 <!-- ccb-lua-class:RequirementDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2117</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2117)
@@ -11170,47 +7831,7 @@ Perform the tool charges operation on `RequirementDefinition`.
 - **Returns**
     - [<code>RequirementDefinition</code>](#requirementdefinition) — self
 
-### RequirementDefinitionOptions
-
-<!-- ccb-lua-class:RequirementDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2103</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2103)
-
-Data structure for requirement definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id?</code> | <code>string</code> | Stable reusable requirement id. Omit for an inline builder. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Optional player-facing name; plural text is rejected. |
-
-### RotatableSymbolDefinition
-
-<!-- ccb-lua-class:RotatableSymbolDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3474)
-
-Data structure for rotatable symbol definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>key</code> | <code>string</code> | First glyph, used as the stable transaction identity. |
-
-### RotatableSymbolDefinitionOptions
-
-<!-- ccb-lua-class:RotatableSymbolDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3471</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3471)
-
-Data structure for rotatable symbol definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>symbols</code> | <code>string[]</code> | Dense array of two or four distinct, single-codepoint glyphs in clockwise order. |
-
-### ScenarioDefinition
+### `ScenarioDefinition` {#scenariodefinition}
 
 <!-- ccb-lua-class:ScenarioDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2243</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2243)
@@ -11305,43 +7926,7 @@ Perform the requirement operation on `ScenarioDefinition`.
 - **Returns**
     - [<code>ScenarioDefinition</code>](#scenariodefinition) — self
 
-### ScenarioDefinitionOptions
-
-<!-- ccb-lua-class:ScenarioDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2215)
-
-Data structure for scenario definition options.
-
-**Fields (24):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Calendar defaults match native JSON scenarios without explicit dates, using SEASON_LENGTH. Game start is at 08:00; the cataclysm begins five calendar days earlier at 00:00. Stable scenario id. |
-| <code>inherits?</code> | <code>string</code> | Existing scenario, or a scenario registered earlier in this transaction. Omitted fields inherit. Legacy startup behavior requires an explicit on_start replacement. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Scenario display name; also used for female characters unless female_name is supplied. Defaults to id for fresh definitions. |
-| <code>female_name?</code> | <code>string&#124;LocalizedText</code> | Female-character display name, including its own translation context. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Scenario description; also used for female characters unless female_description is supplied. |
-| <code>female_description?</code> | <code>string&#124;LocalizedText</code> | Female-character scenario description. |
-| <code>start_name?</code> | <code>string&#124;LocalizedText</code> | Start-location display name. |
-| <code>points?</code> | <code>integer</code> | Character-creation point cost; defaults to 0. |
-| <code>blacklist?</code> | <code>boolean</code> | Professions are a blacklist instead of a whitelist. |
-| <code>extra_professions?</code> | <code>boolean</code> | Professions add to the default set. |
-| <code>whitelist_hobbies?</code> | <code>boolean</code> | Use the hobby list as a whitelist. False excludes the listed hobbies. Omitted values inherit or default to true. |
-| <code>reveal_locale?</code> | <code>boolean</code> | Whether the start locale is revealed; defaults to true. |
-| <code>hard_requirement?</code> | <code>boolean</code> | Whether the unlock requirement applies with metaprogression disabled. |
-| <code>distance_initial_visibility?</code> | <code>integer</code> | Initial overmap visibility distance. |
-| <code>map_extra?</code> | <code>string</code> | Native map-extra id applied at game start; empty string clears an inherited value. |
-| <code>requirement?</code> | <code>string</code> | Unlock achievement id; empty string clears an inherited requirement. |
-| <code>on_start?</code> | <code>string</code> | Registered character-start handler; empty string removes an inherited handler. |
-| <code>locations?</code> | <code>string[]</code> | Starting-location ids. Arrays replace inherited lists, including an explicit empty array; a scenario must retain at least one location. |
-| <code>professions?</code> | <code>string[]</code> | Profession ids replacing the inherited list. |
-| <code>hobbies?</code> | <code>string[]</code> | Hobby ids replacing the inherited list. An explicit empty array clears the list. |
-| <code>allowed_traits?</code> | <code>string[]</code> | Selectable trait ids replacing the inherited set. |
-| <code>forced_traits?</code> | <code>string[]</code> | Forced trait ids replacing the inherited set. |
-| <code>forbidden_traits?</code> | <code>string[]</code> | Forbidden trait ids replacing the inherited set. |
-| <code>flags?</code> | <code>string[]</code> | Native scenario flags replacing the inherited set. |
-
-### ScentTypeDefinition
+### `ScentTypeDefinition` {#scenttypedefinition}
 
 <!-- ccb-lua-class:ScentTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2185</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2185)
@@ -11366,48 +7951,7 @@ Perform the receptive species operation on `ScentTypeDefinition`.
 - **Returns**
     - [<code>ScentTypeDefinition</code>](#scenttypedefinition) — self
 
-### ScentTypeDefinitionOptions
-
-<!-- ccb-lua-class:ScentTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2182)
-
-Data structure for scent type definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable scent-type id. |
-
-### ScoreDefinition
-
-<!-- ccb-lua-class:ScoreDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4044</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4044)
-
-Data structure for score definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### ScoreDefinitionOptions
-
-<!-- ccb-lua-class:ScoreDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4039</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4039)
-
-Data structure for score definition options.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable score id. |
-| <code>statistic</code> | <code>string</code> | Native event-statistic id whose value is displayed. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Optional format string receiving the statistic value; plural text is rejected. |
-
-### ShopkeeperDefinition
+### `ShopkeeperDefinition` {#shopkeeperdefinition}
 
 <!-- ccb-lua-class:ShopkeeperDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4960</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4960)
@@ -11437,24 +7981,7 @@ Perform the entry operation on `ShopkeeperDefinition`.
 - **Returns**
     - [<code>ShopkeeperDefinition</code>](#shopkeeperdefinition) — self
 
-### ShopkeeperDefinitionOptions
-
-<!-- ccb-lua-class:ShopkeeperDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4949)
-
-Data structure for shopkeeper definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable shopkeeper rule id. |
-| <code>message?</code> | <code>string&#124;LocalizedText</code> | Override message shown when entries match. |
-| <code>default_rate?</code> | <code>integer</code> | Default consumption rate. |
-| <code>junk_threshold_cents?</code> | <code>integer</code> | Minimum item value in cents before a shopkeeper treats it as junk; defaults to 1. |
-| <code>predicate?</code> | <code>string</code> | Named boolean handler for a dynamic whitelist; receives a detached ShopkeeperWhitelistPayload. |
-
-### SkillDefinition
+### `SkillDefinition` {#skilldefinition}
 
 <!-- ccb-lua-class:SkillDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6154)
@@ -11557,54 +8084,7 @@ Perform the tag operation on `SkillDefinition`.
 - **Returns**
     - [<code>SkillDefinition</code>](#skilldefinition) — self
 
-### SkillDefinitionOptions
-
-<!-- ccb-lua-class:SkillDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6144</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6144)
-
-Data structure for skill definition options.
-
-**Fields (8):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable skill id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
-| <code>description</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
-| <code>display_category?</code> | <code>string</code> | SkillDisplay id; defaults to `none`. |
-| <code>sort_rank?</code> | <code>integer</code> | Native display ordering rank. |
-| <code>teachable?</code> | <code>boolean</code> | Whether NPCs may teach the skill. |
-| <code>obsolete?</code> | <code>boolean</code> | Whether the skill is retained only for compatibility. |
-| <code>consumes_focus?</code> | <code>boolean</code> | Whether training consumes focus. |
-
-### SkillDisplayDefinition
-
-<!-- ccb-lua-class:SkillDisplayDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6140</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6140)
-
-Data structure for skill display definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### SkillDisplayDefinitionOptions
-
-<!-- ccb-lua-class:SkillDisplayDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6136)
-
-Data structure for skill display definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable skill display-category id. |
-| <code>label?</code> | <code>string&#124;LocalizedText</code> | Player-facing category label; defaults to id. Plural text is rejected. |
-
-### SnippetCategoryDefinition
+### `SnippetCategoryDefinition` {#snippetcategorydefinition}
 
 <!-- ccb-lua-class:SnippetCategoryDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4187</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4187)
@@ -11640,20 +8120,7 @@ Perform the text operation on `SnippetCategoryDefinition`.
 - **Returns**
     - [<code>SnippetCategoryDefinition</code>](#snippetcategorydefinition) — self
 
-### SnippetCategoryDefinitionOptions
-
-<!-- ccb-lua-class:SnippetCategoryDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4171)
-
-Data structure for snippet category definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable category/tag, including angle brackets when used by recursive expansion. |
-
-### SoundEffectDefinition
+### `SoundEffectDefinition` {#soundeffectdefinition}
 
 <!-- ccb-lua-class:SoundEffectDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4221</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4221)
@@ -11678,42 +8145,7 @@ Perform the file operation on `SoundEffectDefinition`.
 - **Returns**
     - [<code>SoundEffectDefinition</code>](#soundeffectdefinition) — self
 
-### SoundEffectDefinitionOptions
-
-<!-- ccb-lua-class:SoundEffectDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4213</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4213)
-
-Data structure for sound effect definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable ambient sound id. |
-| <code>variant?</code> | <code>string</code> | Sound variant id; defaults to `default`. |
-| <code>season?</code> | <code>string</code> | Season filter id; empty means every season. |
-| <code>is_indoors?</code> | <code>boolean</code> | Indoor filter; omitted means both indoor and outdoor. |
-| <code>is_night?</code> | <code>boolean</code> | Night filter; omitted means both day and night. |
-| <code>volume?</code> | <code>integer</code> | Native volume from 0 through 128; defaults to 100. |
-
-### SoundEffectPreloadDefinitionOptions
-
-<!-- ccb-lua-class:SoundEffectPreloadDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4229</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4229)
-
-Data structure for sound effect preload definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable ambient sound id to preload. |
-| <code>variant?</code> | <code>string</code> | Sound variant id; defaults to `default`. |
-| <code>season?</code> | <code>string</code> | Season filter id; empty means every season. |
-| <code>is_indoors?</code> | <code>boolean</code> | Indoor filter; omitted means both indoor and outdoor. |
-| <code>is_night?</code> | <code>boolean</code> | Night filter; omitted means both day and night. |
-
-### SpeciesDefinition
+### `SpeciesDefinition` {#speciesdefinition}
 
 <!-- ccb-lua-class:SpeciesDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3302</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3302)
@@ -11770,23 +8202,7 @@ Perform the placate operation on `SpeciesDefinition`.
 - **Returns**
     - [<code>SpeciesDefinition</code>](#speciesdefinition) — self
 
-### SpeciesDefinitionOptions
-
-<!-- ccb-lua-class:SpeciesDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3296</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3296)
-
-Data structure for species definition options.
-
-**Fields (4):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable monster-species id. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing species description. |
-| <code>footsteps?</code> | <code>string&#124;LocalizedText</code> | Player-facing footstep description; defaults to `footsteps.`. |
-| <code>bleeds?</code> | <code>string</code> | Native field-type id produced by bleeding; defaults to `fd_null`. |
-
-### SpeechPoolDefinition
+### `SpeechPoolDefinition` {#speechpooldefinition}
 
 <!-- ccb-lua-class:SpeechPoolDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4072</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4072)
@@ -11812,20 +8228,7 @@ Perform the line operation on `SpeechPoolDefinition`.
 - **Returns**
     - [<code>SpeechPoolDefinition</code>](#speechpooldefinition) — self
 
-### SpeechPoolDefinitionOptions
-
-<!-- ccb-lua-class:SpeechPoolDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4069)
-
-Data structure for speech pool definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable speaker or speech-pool label. |
-
-### SpeedDescriptionDefinition
+### `SpeedDescriptionDefinition` {#speeddescriptiondefinition}
 
 <!-- ccb-lua-class:SpeedDescriptionDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2352</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2352)
@@ -11851,41 +8254,7 @@ Perform the value operation on `SpeedDescriptionDefinition`.
 - **Returns**
     - [<code>SpeedDescriptionDefinition</code>](#speeddescriptiondefinition) — self
 
-### SpeedDescriptionDefinitionOptions
-
-<!-- ccb-lua-class:SpeedDescriptionDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2349</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2349)
-
-Data structure for speed description definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable speed-description id. |
-
-### SpellDefinitionOptions
-
-<!-- ccb-lua-class:SpellDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7526)
-
-Data structure for spell definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
-| <code>description</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
-| <code>skill?</code> | <code>string</code> | Native casting skill. Defaults to spellcraft, which is accepted in worlds without that skill. |
-| <code>message?</code> | <code>string&#124;LocalizedText</code> | Casting message. An explicit empty string suppresses it. |
-| <code>sound_description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for sound description. |
-| <code>caster_condition_fail_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for caster condition fail message. |
-| <code>target_condition_fail_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for target condition fail message. |
-| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
-
-### StartLocationDefinition
+### `StartLocationDefinition` {#startlocationdefinition}
 
 <!-- ccb-lua-class:StartLocationDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3852</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3852)
@@ -11954,51 +8323,7 @@ Perform the z levels operation on `StartLocationDefinition`.
 - **Returns**
     - [<code>StartLocationDefinition</code>](#startlocationdefinition) — self
 
-### StartLocationDefinitionOptions
-
-<!-- ccb-lua-class:StartLocationDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3844</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3844)
-
-Data structure for start location definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable start-location id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing location name. Plain strings remain literal; content.text retains native translation. |
-
-### StaticMapgenDefinitionOptions
-
-<!-- ccb-lua-class:StaticMapgenDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11493)
-
-Data structure for static mapgen definition options.
-
-**Fields (4):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>kind</code> | <code>&#x27;overmap&#x27;&#124;&#x27;nested&#x27;&#124;&#x27;update&#x27;</code> | Selects the native mapgen registry. |
-| <code>id</code> | <code>string&#124;string[]&#124;string[][]</code> | Single ID, or for overmap mapgen a shared-generator list or a grid in row-major order. |
-| <code>layout</code> | [<code>StaticOvermapMapgenLayout</code>](class-index.md#staticovermapmapgenlayout) | Configuration field for layout. |
-| <code>weight?</code> | <code>integer&#124;StaticMapgenGlobalWeight</code> | Native selection weight or global variable override for overmap and nested variants. |
-
-### StaticWidgetConditions
-
-<!-- ccb-lua-class:StaticWidgetConditions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8539</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8539)
-
-Data structure for static widget conditions.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>compare</code> | <code>fun(reading:WidgetReading, operator:&quot;==&quot;&#124;&quot;!=&quot;&#124;&quot;&gt;&quot;&#124;&quot;&gt;=&quot;&#124;&quot;&lt;&quot;&#124;&quot;&lt;=&quot;, threshold:number, argument?:string):StaticDialoguePredicate</code> | Item radiation takes a flag, vitamins, spells and effects take an ID, and variables take a key. Body-part readings use the displayed body part. |
-| <code>test</code> | <code>fun(state:WidgetState, argument?:string):StaticDialoguePredicate</code> | Direction, movement, equipment and terrain checks take their direction, ID or flag. |
-
-### SubBodyPartDefinition
+### `SubBodyPartDefinition` {#subbodypartdefinition}
 
 <!-- ccb-lua-class:SubBodyPartDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2879</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2879)
@@ -12036,29 +8361,7 @@ Perform the unarmed damage operation on `SubBodyPartDefinition`.
 - **Returns**
     - [<code>SubBodyPartDefinition</code>](#subbodypartdefinition) — self
 
-### SubBodyPartDefinitionOptions
-
-<!-- ccb-lua-class:SubBodyPartDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2867</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2867)
-
-Data structure for sub body part definition options.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native sub-body-part id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing singular name. |
-| <code>plural_name?</code> | <code>string&#124;LocalizedText</code> | Pair/plural name; defaults to name. |
-| <code>parent</code> | <code>string</code> | Existing or same-transaction BodyPart id. |
-| <code>opposite?</code> | <code>string</code> | Existing or same-transaction SubBodyPart id; defaults to self. |
-| <code>side?</code> | <code>&#x27;left&#x27;&#124;&#x27;right&#x27;&#124;&#x27;both&#x27;</code> | Configuration field for side. |
-| <code>secondary?</code> | <code>boolean</code> | Boolean flag for secondary. |
-| <code>maximum_coverage?</code> | <code>integer</code> | Positive percentage no greater than 100. |
-| <code>similar_body_part?</code> | <code>string</code> | Existing or same-transaction SubBodyPart id used for armor coverage. |
-| <code>locations_under?</code> | <code>string[]</code> | Lower locations in order; defaults to this part. |
-
-### TechniqueDefinition
+### `TechniqueDefinition` {#techniquedefinition}
 
 <!-- ccb-lua-class:TechniqueDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4404)
@@ -12195,63 +8498,7 @@ Perform the weapon category operation on `TechniqueDefinition`.
 - **Returns**
     - [<code>TechniqueDefinition</code>](#techniquedefinition) — self
 
-### TechniqueDefinitionOptions
-
-<!-- ccb-lua-class:TechniqueDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4269</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4269)
-
-Data structure for technique definition options.
-
-**Fields (44):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable technique id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing technique name; plural text is rejected. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Technique description; plural text is rejected. |
-| <code>avatar_message?</code> | <code>string&#124;LocalizedText</code> | Message shown to the avatar on use; plural text is rejected. |
-| <code>npc_message?</code> | <code>string&#124;LocalizedText</code> | Message shown to NPC observers on use; plural text is rejected. |
-| <code>crit_tec?</code> | <code>boolean</code> | Automatic critical-only technique; incompatible with manual_activation. |
-| <code>crit_ok?</code> | <code>boolean</code> | Usable on critical hits. |
-| <code>wall_adjacent?</code> | <code>boolean</code> | Only works near a wall. |
-| <code>reach_tec?</code> | <code>boolean</code> | Only usable during reach attacks. |
-| <code>reach_ok?</code> | <code>boolean</code> | Usable during reach attacks. |
-| <code>needs_ammo?</code> | <code>boolean</code> | Only works while the weapon is loaded. |
-| <code>defensive?</code> | <code>boolean</code> | Defensive technique. |
-| <code>disarms?</code> | <code>boolean</code> | Disarms the target. |
-| <code>take_weapon?</code> | <code>boolean</code> | Disarms and equips the weapon when hands are free. |
-| <code>side_switch?</code> | <code>boolean</code> | Moves the target behind the user. |
-| <code>dummy?</code> | <code>boolean</code> | Placeholder technique. |
-| <code>dodge_counter?</code> | <code>boolean</code> | Counter activated on a dodge. |
-| <code>block_counter?</code> | <code>boolean</code> | Counter activated on a block. |
-| <code>miss_recovery?</code> | <code>boolean</code> | Halves the move cost of a miss. |
-| <code>grab_break?</code> | <code>boolean</code> | Allows grab breaks. |
-| <code>weighting?</code> | <code>integer</code> | Non-negative usage frequency weight; defaults to 1. |
-| <code>repeat_min?</code> | <code>integer</code> | Minimum repeats; defaults to 1. |
-| <code>repeat_max?</code> | <code>integer</code> | Maximum repeats; defaults to 1. |
-| <code>down_dur?</code> | <code>integer</code> | Non-negative knockdown duration. |
-| <code>stun_dur?</code> | <code>integer</code> | Non-negative stun duration. |
-| <code>knockback_dist?</code> | <code>integer</code> | Non-negative knockback distance. |
-| <code>knockback_spread?</code> | <code>number</code> | Non-negative knockback randomness. |
-| <code>knockback_follow?</code> | <code>boolean</code> | Follow a knocked-back target. |
-| <code>aoe?</code> | <code>string</code> | Native area-of-effect shape id; empty means single target. |
-| <code>unarmed_allowed?</code> | <code>boolean</code> | Whether unarmed characters may use it. |
-| <code>melee_allowed?</code> | <code>boolean</code> | Whether armed characters may use it. |
-| <code>strictly_unarmed?</code> | <code>boolean</code> | Ignore force-unarmed styles. |
-| <code>manual_activation?</code> | <code>boolean</code> | Restrict activation to the active technique menu. Offensive non-counter, non-critical-only techniques are selectable by default. |
-| <code>active_when?</code> | <code>string</code> | Named Lua handler that decides whether the technique is available. |
-| <code>cooldown_seconds?</code> | <code>number</code> | Base manual-activation cooldown, 0..86400 game seconds; defaults to zero and rounds up to whole seconds. |
-| <code>cooldown_duration?</code> | <code>string</code> | Named handler receiving CcbTechniqueCooldownPayload; called only for an attempted execution, never to draw UI. Invalid results fall back to the base cooldown. |
-| <code>charge_damage?</code> | <code>string</code> | Named mounted-charge damage handler receiving CcbMountedChargeDamagePayload and returning one finite multiplier. Native code clamps it to 1..max_multiplier; unavailable or invalid callbacks use the native speed-based formula. |
-| <code>cooldown_turns?</code> | <code>integer</code> | Game-turn cooldown from zero through one day; defaults to zero. cooldown_seconds takes effect when this value is zero. A positive value requires manual_activation. |
-| <code>grapple_action?</code> | <code>&#x27;hold&#x27;&#124;&#x27;drag&#x27;&#124;&#x27;throw&#x27;</code> | Requires manual activation, strictly_unarmed, no reach, and positive grapple parameters. |
-| <code>grapple_power?</code> | <code>integer</code> | Positive grappling leverage percentage; defaults to 100. |
-| <code>grapple_stamina?</code> | <code>integer</code> | Positive base stamina requirement. |
-| <code>grapple_cooldown_turns?</code> | <code>integer</code> | Positive shared action cooldown in game turns. |
-| <code>grapple_plan?</code> | <code>string</code> | Registered handler receiving CcbTechniqueGrapplePayload and returning CcbTechniqueGrapplePlan. Errors reject execution without native fallback. |
-| <code>position_plan?</code> | <code>string</code> | Registered CcbTechniquePositionPayload -> CcbTechniquePositionPlan handler. Requires manual activation; incompatible with grapple_plan, on_apply and creature-only effects. Targets clear visible adjacent positions, not creatures or vehicles. |
-
-### TerrainDefinition
+### `TerrainDefinition` {#terraindefinition}
 
 <!-- ccb-lua-class:TerrainDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4688)
@@ -12286,83 +8533,7 @@ Perform the on examine operation on `TerrainDefinition`.
 - **Returns**
     - [<code>TerrainDefinition</code>](#terraindefinition) — self
 
-### TerrainDefinitionOptions
-
-<!-- ccb-lua-class:TerrainDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4660</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4660)
-
-Data structure for terrain definition options.
-
-**Fields (26):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable terrain id. |
-| <code>copy_from?</code> | <code>string</code> | Concrete terrain or native abstract to inherit. An earlier Lua terrain may also be inherited. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing terrain name. Required without copy_from. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Terrain description. |
-| <code>color?</code> | <code>string</code> | Native color name. Required without copy_from. |
-| <code>color_grading_mask?</code> | [<code>CcbMapColorGradingMask</code>](services-world.md#ccbmapcolorgradingmask) | Type-level sprite recoloring; omitted or nil means no grading in this complete definition. |
-| <code>symbol?</code> | <code>string</code> | Single map symbol character. Required without copy_from. |
-| <code>looks_like?</code> | <code>string</code> | Native tileset fallback id; defaults to the parent id when inherited. |
-| <code>move_cost?</code> | <code>integer</code> | Non-negative move cost modifier. |
-| <code>coverage?</code> | <code>integer</code> | Native signed-int concealment coverage. |
-| <code>light_emitted?</code> | <code>integer</code> | Non-negative light emitted. |
-| <code>light_color?</code> | <code>integer[]</code> | Three RGB channels from 0 through 255. |
-| <code>comfort?</code> | <code>integer</code> | Non-negative sleeping comfort. |
-| <code>max_volume_ml?</code> | <code>integer</code> | Non-negative tile storage volume in milliliters. Fresh terrain defaults to DEFAULT_TILE_VOLUME. |
-| <code>heat_radiation?</code> | <code>integer</code> | Non-negative heat radiated. |
-| <code>transparent?</code> | <code>boolean</code> | Whether sight passes through. |
-| <code>connect_groups?</code> | <code>string[]</code> | Replaces inherited groups that other terrain can connect to. |
-| <code>connects_to?</code> | <code>string[]</code> | Replaces inherited target groups this terrain connects to. |
-| <code>bash?</code> | [<code>TerrainBashOptions</code>](class-index.md#terrainbashoptions) | Replaces the inherited bash behavior. |
-| <code>shoot?</code> | [<code>TerrainShootOptions</code>](class-index.md#terrainshootoptions) | Replaces the inherited projectile resistance. |
-| <code>open?</code> | <code>string</code> | Terrain id to transform into when opened. |
-| <code>close?</code> | <code>string</code> | Terrain id to transform into when closed. |
-| <code>transforms_into?</code> | <code>string</code> | Terrain id to transform into. |
-| <code>roof?</code> | <code>string</code> | Terrain id acting as this terrain's roof. |
-| <code>lockpick_result?</code> | <code>string</code> | Terrain id to transform into when lockpicked. |
-| <code>trap?</code> | <code>string</code> | Native trap id embedded in this terrain. |
-
-### TerrainTransformDefinition
-
-<!-- ccb-lua-class:TerrainTransformDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7091</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7091)
-
-Data structure for terrain transform definition.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>field</code> | <code>fun(self:TerrainTransformDefinition, rule:TerrainTransformRuleOptions):TerrainTransformDefinition</code> | Callback function for field. |
-| <code>furniture</code> | <code>fun(self:TerrainTransformDefinition, rule:TerrainTransformRuleOptions):TerrainTransformDefinition</code> | Callback function for furniture. |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>terrain</code> | <code>fun(self:TerrainTransformDefinition, rule:TerrainTransformRuleOptions):TerrainTransformDefinition</code> | Callback function for terrain. |
-| <code>trap</code> | <code>fun(self:TerrainTransformDefinition, rule:TerrainTransformRuleOptions):TerrainTransformDefinition</code> | Callback function for trap. |
-
-### ToolDefinitionOptions
-
-<!-- ccb-lua-class:ToolDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1807</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1807)
-
-Data structure for tool definition options.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>ammo_types?</code> | <code>string[]</code> | Native ammunition types accepted by the tool. Omission inherits; an empty array clears them. |
-| <code>charges_per_use?</code> | <code>integer</code> | Non-negative native signed-int charge requirement for activation. Omission inherits; the use handler's return value controls actual consumption. |
-| <code>max_charges?</code> | <code>integer</code> | Non-negative native maximum charge count. |
-| <code>initial_charges?</code> | <code>integer</code> | Non-negative native starting charge count for newly created tools. |
-| <code>charge_factor?</code> | <code>integer</code> | Positive multiplier used for component and charge accounting. |
-| <code>turns_per_charge?</code> | <code>integer</code> | Non-negative native turns per charge while active. |
-| <code>power_milliwatts?</code> | <code>integer</code> | Non-negative power draw in milliwatts. |
-| <code>crafting_subtype?</code> | <code>string</code> | Item type treated as equivalent for tool requirements. |
-| <code>revert_message?</code> | <code>string&#124;LocalizedText</code> | Message displayed on the native tool reversion path. |
-
-### ToolQualityDefinition
+### `ToolQualityDefinition` {#toolqualitydefinition}
 
 <!-- ccb-lua-class:ToolQualityDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6127)
@@ -12388,21 +8559,7 @@ Perform the usage operation on `ToolQualityDefinition`.
 - **Returns**
     - [<code>ToolQualityDefinition</code>](#toolqualitydefinition) — self
 
-### ToolQualityDefinitionOptions
-
-<!-- ccb-lua-class:ToolQualityDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6123)
-
-Data structure for tool quality definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable tool-quality id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
-
-### TraitGroupDefinition
+### `TraitGroupDefinition` {#traitgroupdefinition}
 
 <!-- ccb-lua-class:TraitGroupDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4917</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4917)
@@ -12440,20 +8597,7 @@ Perform the trait operation on `TraitGroupDefinition`.
 - **Returns**
     - [<code>TraitGroupDefinition</code>](#traitgroupdefinition) — self
 
-### TraitGroupDefinitionOptions
-
-<!-- ccb-lua-class:TraitGroupDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4914</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4914)
-
-Data structure for trait group definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable trait-group id. |
-
-### TrapDefinition
+### `TrapDefinition` {#trapdefinition}
 
 <!-- ccb-lua-class:TrapDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4532</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4532)
@@ -12500,40 +8644,7 @@ Perform the on trigger operation on `TrapDefinition`.
 - **Returns**
     - [<code>TrapDefinition</code>](#trapdefinition) — self
 
-### TrapDefinitionOptions
-
-<!-- ccb-lua-class:TrapDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4509</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4509)
-
-Data structure for trap definition options.
-
-**Fields (21):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable trap id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing trap name. Use an explicit empty string for an unnamed trap. |
-| <code>color</code> | <code>string</code> | Native color name. |
-| <code>symbol</code> | <code>string</code> | Single map symbol character. |
-| <code>visibility?</code> | <code>integer</code> | Native signed spotting difficulty; smaller is easier. Negative native values are preserved. |
-| <code>avoidance?</code> | <code>integer</code> | Non-negative dodge difficulty. |
-| <code>difficulty?</code> | <code>integer</code> | Disarm difficulty from zero through 99; zero means always disarmable. |
-| <code>action</code> | <code>string</code> | Native trap action id, such as `spike` or `none`. |
-| <code>spell?</code> | <code>string</code> | Spell ID used by the native `spell` action. |
-| <code>memorial_male?</code> | <code>string&#124;LocalizedText</code> | Memorial message for male victims; must pair with memorial_female. |
-| <code>memorial_female?</code> | <code>string&#124;LocalizedText</code> | Memorial message for female victims; must pair with memorial_male. |
-| <code>trigger_message_u?</code> | <code>string&#124;LocalizedText</code> | Message shown when the avatar triggers the trap. |
-| <code>trigger_message_npc?</code> | <code>string&#124;LocalizedText</code> | Message shown when an NPC triggers the trap. |
-| <code>trap_radius?</code> | <code>integer</code> | Non-negative trigger radius. |
-| <code>benign?</code> | <code>boolean</code> | Non-dangerous trap without safety queries. |
-| <code>always_invisible?</code> | <code>boolean</code> | Never visible without special search. |
-| <code>funnel_radius?</code> | <code>integer</code> | Non-negative funnel collection radius. |
-| <code>comfort?</code> | <code>integer</code> | Non-negative sleeping comfort. |
-| <code>trigger_weight_grams?</code> | <code>integer</code> | Minimum thrown weight in grams that triggers the trap; defaults to 500. |
-| <code>sound_threshold_min?</code> | <code>integer</code> | Non-negative minimum triggering volume. |
-| <code>sound_threshold_max?</code> | <code>integer</code> | Non-negative maximum triggering volume. |
-
-### VehicleColorPaletteDefinition
+### `VehicleColorPaletteDefinition` {#vehiclecolorpalettedefinition}
 
 <!-- ccb-lua-class:VehicleColorPaletteDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2283</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2283)
@@ -12559,47 +8670,7 @@ Perform the group operation on `VehicleColorPaletteDefinition`.
 - **Returns**
     - [<code>VehicleColorPaletteDefinition</code>](#vehiclecolorpalettedefinition) — self
 
-### VehicleColorPaletteDefinitionOptions
-
-<!-- ccb-lua-class:VehicleColorPaletteDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2280</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2280)
-
-Data structure for vehicle color palette definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable vehicle color palette id. |
-
-### VehicleDefinitionOptions
-
-<!-- ccb-lua-class:VehicleDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6847</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6847)
-
-Data structure for vehicle definition options.
-
-**Fields (15):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable vehicle prototype id. |
-| <code>copy_from?</code> | <code>string</code> | Existing or same-transaction vehicle id used as the patch base. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing vehicle name; plural text is rejected. Omitted names inherit from copy_from or default to id. |
-| <code>grid_scale?</code> | <code>integer</code> | Sub-tile grid resolution (1..8). |
-| <code>curb_mass_grams?</code> | <code>integer</code> | Target curb mass in grams for chassis ballast calibration. |
-| <code>color_palette?</code> | <code>string</code> | Existing vehicle-color-palette id. |
-| <code>drive_layout?</code> | <code>&quot;FWD&quot;&#124;&quot;RWD&quot;&#124;&quot;AWD&quot;&#124;&quot;&quot;</code> | Populate physical driveline components; empty clears an inherited profile. |
-| <code>engine_orientation?</code> | <code>&quot;longitudinal&quot;&#124;&quot;transverse&quot;&#124;&quot;&quot;</code> | Prototype engine orientation; empty preserves explicit part directions. |
-| <code>gear_selector?</code> | <code>&quot;floor&quot;&#124;&quot;column&quot;&#124;&quot;&quot;</code> | Populate a selector at the controls; empty uses floor. |
-| <code>front_tire?</code> | <code>string</code> | Factory front-axle wheel-part id; omission inherits, empty keeps the authored wheel. |
-| <code>rear_tire?</code> | <code>string</code> | Factory rear-axle wheel-part id; omission inherits, empty keeps the authored wheel. |
-| <code>parts</code> | <code>VehiclePartPlacementOptions[]</code> | Array list for parts. |
-| <code>items?</code> | <code>VehicleItemPlacementOptions[]</code> | Array list for items. |
-| <code>zones?</code> | <code>VehicleZonePlacementOptions[]</code> | Array list for zones. |
-| <code>patch?</code> | [<code>VehicleDefinitionPatch</code>](class-index.md#vehicledefinitionpatch) | Typed extend/delete operations; requires copy_from. |
-
-### VehicleGroupDefinition
+### `VehicleGroupDefinition` {#vehiclegroupdefinition}
 
 <!-- ccb-lua-class:VehicleGroupDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3616</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3616)
@@ -12625,186 +8696,7 @@ Perform the vehicle operation on `VehicleGroupDefinition`.
 - **Returns**
     - [<code>VehicleGroupDefinition</code>](#vehiclegroupdefinition) — self
 
-### VehicleGroupDefinitionOptions
-
-<!-- ccb-lua-class:VehicleGroupDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3613</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3613)
-
-Data structure for vehicle group definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable vehicle-group id. |
-
-### VehiclePartCategoryDefinition
-
-<!-- ccb-lua-class:VehiclePartCategoryDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3456)
-
-Data structure for vehicle part category definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### VehiclePartCategoryDefinitionOptions
-
-<!-- ccb-lua-class:VehiclePartCategoryDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3450</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3450)
-
-Data structure for vehicle part category definition options.
-
-**Fields (4):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable vehicle-part category id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing category name; defaults to id. |
-| <code>short_name?</code> | <code>string&#124;LocalizedText</code> | Compact player-facing label; defaults to name. |
-| <code>priority?</code> | <code>integer</code> | UI tab order. |
-
-### VehiclePartDefinition
-
-<!-- ccb-lua-class:VehiclePartDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6815</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6815)
-
-Data structure for vehicle part definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### VehiclePartDefinitionOptions
-
-<!-- ccb-lua-class:VehiclePartDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6760</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6760)
-
-Data structure for vehicle part definition options.
-
-**Fields (53):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable vehicle-part id. |
-| <code>copy_from?</code> | <code>string</code> | Existing vehicle-part id used as the patch base. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing name; plural text is rejected. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
-| <code>item?</code> | <code>string</code> | Existing or same-transaction base item id. |
-| <code>location?</code> | <code>string</code> | Existing vehicle-part-location id. |
-| <code>looks_like?</code> | <code>string</code> | Existing vehicle-part id used for presentation. |
-| <code>color?</code> | <code>string</code> | Native color id. |
-| <code>broken_color?</code> | <code>string</code> | Native broken color id. |
-| <code>fuel_type?</code> | <code>string</code> | Existing fuel item id. |
-| <code>wheel?</code> | [<code>VehiclePartWheelOptions</code>](class-index.md#vehiclepartwheeloptions) | Optional wheel slot; replaces inherited wheel data. |
-| <code>durability?</code> | <code>integer</code> | Positive durability. |
-| <code>hardness?</code> | <code>integer</code> | Structural/material impact hardness rating. |
-| <code>sub_size?</code> | <code>[integer, integer]</code> | Physical footprint [length, width] in 0.125-tile units. |
-| <code>size_ml?</code> | <code>integer</code> | Cargo size in milliliters. |
-| <code>damage_modifier?</code> | <code>integer</code> | Native damage modifier. |
-| <code>power_watts?</code> | <code>integer</code> | Mechanical power in watts. |
-| <code>epower_watts?</code> | <code>integer</code> | Electrical power in watts. |
-| <code>energy_consumption_watts?</code> | <code>integer</code> | Fuel-energy consumption in watts. |
-| <code>typical_fuel_economy?</code> | [<code>VehiclePartFuelEconomyOptions</code>](class-index.md#vehiclepartfueleconomyoptions) | Reference consumption for a liquid-fuel road engine. |
-| <code>typical_acceleration?</code> | [<code>VehiclePartAccelerationReference</code>](class-index.md#vehiclepartaccelerationreference) | Detached real-world benchmark; never drives physics. |
-| <code>transmission?</code> | [<code>VehiclePartTransmissionOptions</code>](class-index.md#vehicleparttransmissionoptions) | Installable transmission metadata replacing the inherited gearbox. |
-| <code>shell?</code> | [<code>VehiclePartShellOptions</code>](class-index.md#vehiclepartshelloptions) | Optional aerodynamic/impact shell parameters; also sets VEHICLE_SHELL. |
-| <code>displacement_ml?</code> | <code>integer</code> | Engine displacement in millilitres. |
-| <code>rated_rpm?</code> | <code>integer</code> | Engine speed at rated power. |
-| <code>idle_rpm?</code> | <code>integer</code> | Positive idle RPM; defaults to 750. |
-| <code>redline_rpm?</code> | <code>integer</code> | RPM limiter threshold; zero derives a legacy default. |
-| <code>continuous_rpm?</code> | <code>integer</code> | Sustained engine RPM; zero derives 90% of redline. |
-| <code>peak_torque_nm?</code> | <code>integer</code> | Peak torque in newton metres. |
-| <code>peak_torque_rpm?</code> | <code>integer</code> | Engine speed at peak torque. |
-| <code>altitude_compensation_m?</code> | <code>integer</code> | Altitude compensation ceiling in meters. |
-| <code>fuel_model_turbine?</code> | <code>boolean</code> | Use Brayton-cycle turbine fuel curve. |
-| <code>max_flight_altitude_m?</code> | <code>integer</code> | Operating altitude ceiling in meters MSL for rotor or balloon parts. |
-| <code>balloon_height?</code> | <code>number</code> | Per-part balloon lift in kilograms. |
-| <code>backfire_threshold?</code> | <code>number</code> | Engine backfire threshold. |
-| <code>backfire_frequency?</code> | <code>integer</code> | Engine backfire frequency. |
-| <code>damaged_power_factor?</code> | <code>number</code> | Damaged engine power factor. |
-| <code>noise_factor?</code> | <code>integer</code> | Engine noise factor. |
-| <code>m2c?</code> | <code>integer</code> | Engine mechanical-to-combustion factor. |
-| <code>categories?</code> | <code>string[]</code> | Vehicle-part category ids replacing inherited categories. |
-| <code>flags?</code> | <code>string[]</code> | Vehicle-part flags replacing inherited flags. |
-| <code>variants?</code> | <code>VehiclePartVariantOptions[]</code> | Variants replacing inherited variants. |
-| <code>fuel_options?</code> | <code>string[]</code> | Engine fuel item ids replacing inherited options. |
-| <code>engine_exclusions?</code> | <code>string[]</code> | Engine exclusion flags replacing inherited exclusions. |
-| <code>variant_bases?</code> | <code>VehiclePartVariantOptions[]</code> | Ordered inherited variant bases. |
-| <code>on_activate?</code> | <code>string</code> | Platform handler invoked when the part activates. |
-| <code>damage_reduction?</code> | <code>table&lt;string, number&gt;</code> | Damage reduction keyed by damage-type id. |
-| <code>breaks_into?</code> | <code>string</code> | Existing or same-transaction item-group id. |
-| <code>install?</code> | [<code>VehiclePartRequirementOptions</code>](class-index.md#vehiclepartrequirementoptions) | Configuration field for install. |
-| <code>removal?</code> | [<code>VehiclePartRequirementOptions</code>](class-index.md#vehiclepartrequirementoptions) | Configuration field for removal. |
-| <code>repair?</code> | [<code>VehiclePartRequirementOptions</code>](class-index.md#vehiclepartrequirementoptions) | Configuration field for repair. |
-| <code>control?</code> | [<code>VehiclePartControlOptions</code>](class-index.md#vehiclepartcontroloptions) | Configuration field for control. |
-| <code>patch?</code> | [<code>VehiclePartCollectionPatch</code>](class-index.md#vehiclepartcollectionpatch) | Typed extend/delete operations; requires copy_from. |
-
-### VehiclePartLocationDefinition
-
-<!-- ccb-lua-class:VehiclePartLocationDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3419</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3419)
-
-Data structure for vehicle part location definition.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### VehiclePartLocationDefinitionOptions
-
-<!-- ccb-lua-class:VehiclePartLocationDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3412)
-
-Data structure for vehicle part location definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable vehicle-part location id. |
-| <code>name?</code> | <code>string</code> | Player-facing location name; defaults to id. |
-| <code>description?</code> | <code>string</code> | Player-facing location description. |
-| <code>z_order?</code> | <code>integer</code> | Rendering order; higher locations render above lower locations. |
-| <code>list_order?</code> | <code>integer</code> | Vehicle-interaction display order; lower locations appear first. |
-
-### VehiclePlacementDefinition
-
-<!-- ccb-lua-class:VehiclePlacementDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7098)
-
-Data structure for vehicle placement definition.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>location</code> | <code>any</code> | Configuration field for location. |
-
-### VehicleSpawnDefinition
-
-<!-- ccb-lua-class:VehicleSpawnDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7102</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7102)
-
-Data structure for vehicle spawn definition.
-
-**Fields (3):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>builtin</code> | <code>any</code> | Configuration field for builtin. |
-| <code>id</code> | <code>any</code> | Configuration field for id. |
-| <code>vehicle</code> | <code>any</code> | Configuration field for vehicle. |
-
-### VitaminDefinition
+### `VitaminDefinition` {#vitamindefinition}
 
 <!-- ccb-lua-class:VitaminDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6209</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6209)
@@ -12872,44 +8764,7 @@ Perform the weight micrograms operation on `VitaminDefinition`.
 - **Returns**
     - [<code>VitaminDefinition</code>](#vitamindefinition) — self
 
-### VitaminDefinitionOptions
-
-<!-- ccb-lua-class:VitaminDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6199</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6199)
-
-Data structure for vitamin definition options.
-
-**Fields (8):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable vitamin id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
-| <code>kind?</code> | <code>&#x27;vitamin&#x27;&#124;&#x27;toxin&#x27;&#124;&#x27;drug&#x27;&#124;&#x27;counter&#x27;</code> | Configuration field for kind. |
-| <code>deficiency?</code> | <code>string</code> | Effect id used for deficiency. |
-| <code>excess?</code> | <code>string</code> | Effect id used for excess. |
-| <code>minimum?</code> | <code>integer</code> | Lower native accumulation bound. |
-| <code>maximum?</code> | <code>integer</code> | Upper native accumulation bound. |
-| <code>rate_turns?</code> | <code>integer</code> | Native interval in turns. Positive consumes a unit, negative generates one, zero leaves it unchanged. |
-
-### WeakpointDefinitionOptions
-
-<!-- ccb-lua-class:WeakpointDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2678</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2678)
-
-Data structure for weakpoint definition options.
-
-**Fields (5):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Unique weakpoint id within its set. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing weakpoint name. |
-| <code>coverage?</code> | <code>number</code> | Finite non-negative selection weight; defaults to 100. |
-| <code>good?</code> | <code>boolean</code> | Whether hitting the point is beneficial to the attacker. |
-| <code>head?</code> | <code>boolean</code> | Whether this is a head weakpoint. |
-
-### WeakpointSetDefinition
+### `WeakpointSetDefinition` {#weakpointsetdefinition}
 
 <!-- ccb-lua-class:WeakpointSetDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2700</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2700)
@@ -12993,20 +8848,7 @@ Perform the weakpoint operation on `WeakpointSetDefinition`.
 - **Returns**
     - [<code>WeakpointSetDefinition</code>](#weakpointsetdefinition) — self
 
-### WeakpointSetDefinitionOptions
-
-<!-- ccb-lua-class:WeakpointSetDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2697</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2697)
-
-Data structure for weakpoint set definition options.
-
-**Fields (1):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native weakpoint-set id. |
-
-### WeaponCategoryDefinition
+### `WeaponCategoryDefinition` {#weaponcategorydefinition}
 
 <!-- ccb-lua-class:WeaponCategoryDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6462</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6462)
@@ -13031,21 +8873,7 @@ Perform the proficiency operation on `WeaponCategoryDefinition`.
 - **Returns**
     - [<code>WeaponCategoryDefinition</code>](#weaponcategorydefinition) — self
 
-### WeaponCategoryDefinitionOptions
-
-<!-- ccb-lua-class:WeaponCategoryDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6458</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6458)
-
-Data structure for weapon category definition options.
-
-**Fields (2):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable weapon category id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
-
-### WeatherGeneratorDefinition
+### `WeatherGeneratorDefinition` {#weathergeneratordefinition}
 
 <!-- ccb-lua-class:WeatherGeneratorDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4868)
@@ -13100,36 +8928,7 @@ Perform the whitelisted weather operation on `WeatherGeneratorDefinition`.
 - **Returns**
     - [<code>WeatherGeneratorDefinition</code>](#weathergeneratordefinition) — self
 
-### WeatherGeneratorDefinitionOptions
-
-<!-- ccb-lua-class:WeatherGeneratorDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4849</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4849)
-
-Data structure for weather generator definition options.
-
-**Fields (17):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable weather-generator id. |
-| <code>inherits?</code> | <code>string</code> | Existing generator or an earlier generator in this transaction. Omitted fields retain the parent value. |
-| <code>climate_station?</code> | <code>string</code> | Regional climate station id; an empty string disables station-based climate. |
-| <code>base_temperature?</code> | <code>number</code> | Base temperature. |
-| <code>base_humidity?</code> | <code>number</code> | Base humidity. |
-| <code>base_pressure?</code> | <code>number</code> | Base pressure. |
-| <code>base_wind?</code> | <code>number</code> | Base wind speed. |
-| <code>base_wind_distrib_peaks?</code> | <code>integer</code> | Non-negative wind distribution peaks. |
-| <code>base_wind_season_variation?</code> | <code>integer</code> | Signed native seasonal wind variation divisor. |
-| <code>summer_temp_manual_mod?</code> | <code>integer</code> | Summer temperature modifier. |
-| <code>spring_temp_manual_mod?</code> | <code>integer</code> | Spring temperature modifier. |
-| <code>autumn_temp_manual_mod?</code> | <code>integer</code> | Autumn temperature modifier. |
-| <code>winter_temp_manual_mod?</code> | <code>integer</code> | Winter temperature modifier. |
-| <code>spring_humidity_manual_mod?</code> | <code>integer</code> | Spring humidity modifier. |
-| <code>summer_humidity_manual_mod?</code> | <code>integer</code> | Summer humidity modifier. |
-| <code>autumn_humidity_manual_mod?</code> | <code>integer</code> | Autumn humidity modifier. |
-| <code>winter_humidity_manual_mod?</code> | <code>integer</code> | Winter humidity modifier. |
-
-### WeatherTypeDefinition
+### `WeatherTypeDefinition` {#weathertypedefinition}
 
 <!-- ccb-lua-class:WeatherTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4003</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4003)
@@ -13215,99 +9014,7 @@ Perform the tint operation on `WeatherTypeDefinition`.
 - **Returns**
     - [<code>WeatherTypeDefinition</code>](#weathertypedefinition) — self
 
-### WeatherTypeDefinitionOptions
-
-<!-- ccb-lua-class:WeatherTypeDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3927</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3927)
-
-Data structure for weather type definition options.
-
-**Fields (19):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable weather-type id. |
-| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing weather name. |
-| <code>color?</code> | <code>string</code> | Native text color; defaults to white. |
-| <code>map_color?</code> | <code>string</code> | Native overmap color; defaults to white. |
-| <code>symbol?</code> | <code>string</code> | Exactly one Unicode codepoint used by text displays. |
-| <code>sun_symbol?</code> | <code>string</code> | Exactly one Unicode codepoint used for the sun display. |
-| <code>ranged_penalty?</code> | <code>integer</code> | Signed native ranged-attack penalty. |
-| <code>sight_penalty?</code> | <code>number</code> | Non-negative per-tile visibility penalty. |
-| <code>light_modifier?</code> | <code>integer</code> | Signed ambient-light modifier. |
-| <code>temperature_delta_kelvin?</code> | <code>number</code> | Signed temperature delta in kelvins. |
-| <code>light_multiplier?</code> | <code>number</code> | Non-negative ambient-light multiplier. |
-| <code>sun_multiplier?</code> | <code>number</code> | Non-negative solar-radiation multiplier. |
-| <code>sound_attenuation?</code> | <code>integer</code> | Signed native sound attenuation. |
-| <code>dangerous?</code> | <code>boolean</code> | Whether entering this weather may interrupt activities. |
-| <code>precipitation?</code> | <code>&#x27;none&#x27;&#124;&#x27;very_light&#x27;&#124;&#x27;light&#x27;&#124;&#x27;heavy&#x27;</code> | Configuration field for precipitation. |
-| <code>rains?</code> | <code>boolean</code> | Whether precipitation falls as rain. |
-| <code>tiles_animation?</code> | <code>string</code> | Tiles animation id; an empty string disables it. |
-| <code>sound_category?</code> | <code>&#x27;silent&#x27;&#124;&#x27;drizzle&#x27;&#124;&#x27;rainy&#x27;&#124;&#x27;rainstorm&#x27;&#124;&#x27;thunder&#x27;&#124;&#x27;flurries&#x27;&#124;&#x27;snowstorm&#x27;&#124;&#x27;snow&#x27;&#124;&#x27;portal_storm&#x27;&#124;&#x27;clear&#x27;&#124;&#x27;sunny&#x27;&#124;&#x27;cloudy&#x27;</code> | Configuration field for sound category. |
-| <code>priority?</code> | <code>integer</code> | Higher matching priorities replace lower ones. |
-
-### WidgetClauseDefinitionOptions
-
-<!-- ccb-lua-class:WidgetClauseDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7107</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7107)
-
-Data structure for widget clause definition options.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id?</code> | <code>string</code> | Clause id passed to the condition handler. |
-| <code>text?</code> | <code>string&#124;LocalizedText</code> | Text displayed when this clause is selected. |
-| <code>symbol?</code> | <code>string</code> | String or ID for symbol. |
-| <code>sym?</code> | <code>string</code> | Alias of symbol. |
-| <code>color?</code> | <code>string</code> | Native color id. |
-| <code>value?</code> | <code>integer</code> | Native threshold. |
-| <code>condition?</code> | <code>string</code> | Named handler receiving avatar, widget, clause, and bodypart. Returns a boolean. |
-| <code>condition_handler?</code> | <code>string</code> | Alias of condition. |
-| <code>parse_tags?</code> | <code>boolean</code> | Boolean flag for parse tags. |
-| <code>widgets?</code> | <code>string[]</code> | Child widget ids. |
-
-### WidgetDefinition
-
-<!-- ccb-lua-class:WidgetDefinition -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7127)
-
-Data structure for widget definition.
-
-**Fields (9):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>bodypart</code> | <code>any</code> | Configuration field for bodypart. |
-| <code>break_at</code> | <code>any</code> | Configuration field for break at. |
-| <code>child</code> | <code>any</code> | Configuration field for child. |
-| <code>clause</code> | <code>fun(self:WidgetDefinition, options:WidgetClauseDefinitionOptions):WidgetDefinition</code> | Callback function for clause. |
-| <code>color</code> | <code>any</code> | Configuration field for color. |
-| <code>custom_value</code> | <code>any</code> | Configuration field for custom value. |
-| <code>default_clause</code> | <code>fun(self:WidgetDefinition, options:WidgetClauseDefinitionOptions):WidgetDefinition</code> | Callback function for default clause. |
-| <code>flag</code> | <code>any</code> | Configuration field for flag. |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-
-### WidgetDefinitionOptions
-
-<!-- ccb-lua-class:WidgetDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7119</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7119)
-
-Data structure for widget definition options.
-
-**Fields (6):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable widget id. |
-| <code>label?</code> | <code>string&#124;LocalizedText</code> | Player-facing label; plural text is rejected. |
-| <code>clauses?</code> | <code>WidgetClauseDefinitionOptions[]</code> | Array list for clauses. |
-| <code>default_clause?</code> | [<code>WidgetClauseDefinitionOptions</code>](#widgetclausedefinitionoptions) | Configuration field for default clause. |
-| <code>description?</code> | <code>string</code> | Native widget description. |
-| <code>[string]</code> | <code>any</code> | Other accepted native widget options. |
-
-### WoundDefinition
+### `WoundDefinition` {#wounddefinition}
 
 <!-- ccb-lua-class:WoundDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2908</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2908)
@@ -13377,33 +9084,7 @@ Require this body-part type during natural damage-selection candidate filtering.
 - **Returns**
     - [<code>WoundDefinition</code>](#wounddefinition) — self
 
-### WoundDefinitionOptions
-
-<!-- ccb-lua-class:WoundDefinitionOptions -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2892</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2892)
-
-Data structure for wound definition options.
-
-**Fields (14):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Stable native wound-type id. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | Counted name; defaults to id. |
-| <code>plural_name?</code> | <code>string</code> | Player-facing plural name; defaults to name. |
-| <code>description</code> | <code>string&#124;LocalizedText</code> | Non-empty player-facing description. |
-| <code>pain_min?</code> | <code>integer</code> | Minimum pain rolled when the wound is created; defaults to zero. |
-| <code>pain_max?</code> | <code>integer</code> | Maximum pain no lower than pain_min; defaults to zero. |
-| <code>healing_min_turns?</code> | <code>integer</code> | Positive minimum healing duration in turns; defaults to one. |
-| <code>healing_max_turns?</code> | <code>integer</code> | Maximum healing duration no shorter than healing_min_turns; defaults to one. |
-| <code>damage_min?</code> | <code>integer</code> | Non-negative minimum incoming damage used by natural wound candidate selection. |
-| <code>damage_max?</code> | <code>integer</code> | Maximum incoming damage no lower than damage_min, used by natural candidate selection. |
-| <code>weight?</code> | <code>integer</code> | Non-negative relative natural-selection weight; zero disables natural selection; defaults to one. |
-| <code>per_part_limit?</code> | <code>integer</code> | Non-negative per-body-part instance limit; zero is unlimited. |
-| <code>required_body_part_flag?</code> | <code>string</code> | Existing or same-transaction JsonFlag required when natural damage selection tests a body part. |
-| <code>forbidden_body_part_flag?</code> | <code>string</code> | Existing or same-transaction JsonFlag forbidden when natural damage selection tests a body part. |
-
-### WoundFixDefinition
+### `WoundFixDefinition` {#woundfixdefinition}
 
 <!-- ccb-lua-class:WoundFixDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3070</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3070)
@@ -13475,7 +9156,4328 @@ Perform the skill operation on `WoundFixDefinition`.
 - **Returns**
     - [<code>WoundFixDefinition</code>](#woundfixdefinition) — self
 
-### WoundFixDefinitionOptions
+## Option & Snapshot Tables (229)
+
+#### `SpellDefinition` {#spelldefinition}
+
+<!-- ccb-lua-class:SpellDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7064</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7064)
+
+Data structure for spell definition.
+
+**Fields (17):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>bodypart</code> | <code>any</code> | Configuration field for bodypart. |
+| <code>caster_when</code> | <code>fun(self:SpellDefinition, handler:string, failure_message:string&#124;LocalizedText):SpellDefinition</code> | Translatable text for caster when. |
+| <code>dynamic_stat</code> | <code>any</code> | Configuration field for dynamic stat. |
+| <code>extra_spell</code> | <code>fun(self:SpellDefinition, options:CcbFakeSpellOptions):SpellDefinition</code> | Callback function for extra spell. |
+| <code>flag</code> | <code>any</code> | Configuration field for flag. |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>ignore_species</code> | <code>any</code> | Configuration field for ignore species. |
+| <code>learn_spell</code> | <code>any</code> | Configuration field for learn spell. |
+| <code>lua_effect</code> | <code>any</code> | Configuration field for lua effect. |
+| <code>lua_impact</code> | <code>fun(self:SpellDefinition, handler:string):SpellDefinition</code> | Run the handler for each tile accepted by the native spell area. The payload includes the live caster, the bubble position and an optional target_creature. |
+| <code>progression</code> | <code>fun(self:SpellDefinition, level_handler:string, experience_handler:string):SpellDefinition</code> | Named handlers overriding level-for-experience and experience-for-level progression. |
+| <code>stat</code> | <code>any</code> | Configuration field for stat. |
+| <code>stat_range</code> | <code>any</code> | Configuration field for stat range. |
+| <code>target</code> | <code>any</code> | Configuration field for target. |
+| <code>target_monster</code> | <code>any</code> | Configuration field for target monster. |
+| <code>target_species</code> | <code>any</code> | Configuration field for target species. |
+| <code>target_when</code> | <code>fun(self:SpellDefinition, handler:string, failure_message:string&#124;LocalizedText):SpellDefinition</code> | Translatable text for target when. |
+
+#### `MutationDefinition` {#mutationdefinition}
+
+<!-- ccb-lua-class:MutationDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6999</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6999)
+
+Data structure for mutation definition.
+
+**Fields (16):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>name</code> | <code>fun(self:MutationDefinition, text:string&#124;LocalizedText):MutationDefinition</code> | Translatable text for name. |
+| <code>description</code> | <code>fun(self:MutationDefinition, text:string&#124;LocalizedText):MutationDefinition</code> | Translatable text for description. |
+| <code>activation_message</code> | <code>fun(self:MutationDefinition, text:string&#124;LocalizedText):MutationDefinition</code> | Translatable text for activation message. |
+| <code>armor</code> | <code>any</code> | Configuration field for armor. |
+| <code>attack</code> | <code>fun(self:MutationDefinition, options:CcbMutationAttackOptions):MutationDefinition</code> | Callback function for attack. |
+| <code>comfort</code> | <code>fun(self:MutationDefinition, options:CcbMutationComfortOptions):MutationDefinition</code> | Callback function for comfort. |
+| <code>decimal_value</code> | <code>any</code> | Configuration field for decimal value. |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>integer_value</code> | <code>any</code> | Configuration field for integer value. |
+| <code>personality</code> | <code>any</code> | Configuration field for personality. |
+| <code>reflex</code> | <code>fun(self:MutationDefinition, options:CcbMutationReflexOptions&#124;CcbMutationReflexCondition[]):MutationDefinition</code> | Callback function for reflex. |
+| <code>relationship</code> | <code>any</code> | Configuration field for relationship. |
+| <code>transform</code> | <code>fun(self:MutationDefinition, options:CcbMutationTransformOptions):MutationDefinition</code> | Callback function for transform. |
+| <code>variant</code> | <code>fun(self:MutationDefinition, options:CcbMutationVariantOptions):MutationDefinition</code> | Callback function for variant. |
+| <code>vitamin_absorption</code> | <code>any</code> | Configuration field for vitamin absorption. |
+| <code>wet_protection</code> | <code>any</code> | Configuration field for wet protection. |
+
+#### `BionicDefinition` {#bionicdefinition}
+
+<!-- ccb-lua-class:BionicDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6872)
+
+Data structure for bionic definition.
+
+**Fields (22):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>activation_spell</code> | <code>fun(self:BionicDefinition, options:CcbFakeSpellOptions):BionicDefinition</code> | Callback function for activation spell. |
+| <code>armor</code> | <code>any</code> | Configuration field for armor. |
+| <code>auto_deactivate</code> | <code>any</code> | Configuration field for auto deactivate. |
+| <code>available_upgrade</code> | <code>any</code> | Configuration field for available upgrade. |
+| <code>cancel_mutation</code> | <code>any</code> | Configuration field for cancel mutation. |
+| <code>conflict_mutation</code> | <code>any</code> | Configuration field for conflict mutation. |
+| <code>enchantment</code> | <code>any</code> | Configuration field for enchantment. |
+| <code>encumbers</code> | <code>any</code> | Configuration field for encumbers. |
+| <code>environment_protection</code> | <code>any</code> | Configuration field for environment protection. |
+| <code>flag</code> | <code>any</code> | Configuration field for flag. |
+| <code>fuel</code> | <code>any</code> | Configuration field for fuel. |
+| <code>give_mutation_when_removed</code> | <code>any</code> | Configuration field for give mutation when removed. |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>include_bionic</code> | <code>any</code> | Configuration field for include bionic. |
+| <code>installable_weapon_flag</code> | <code>any</code> | Configuration field for installable weapon flag. |
+| <code>learn_spell</code> | <code>any</code> | Configuration field for learn spell. |
+| <code>martial_art</code> | <code>any</code> | Configuration field for martial art. |
+| <code>occupies</code> | <code>any</code> | Configuration field for occupies. |
+| <code>passive_item</code> | <code>any</code> | Configuration field for passive item. |
+| <code>proficiency</code> | <code>any</code> | Configuration field for proficiency. |
+| <code>replace_bodypart</code> | <code>any</code> | Configuration field for replace bodypart. |
+| <code>toggled_item</code> | <code>any</code> | Configuration field for toggled item. |
+
+#### `VehicleDefinition` {#vehicledefinition}
+
+<!-- ccb-lua-class:VehicleDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6868)
+
+Data structure for vehicle definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `AchievementDefinitionOptions` {#achievementdefinitionoptions}
+
+<!-- ccb-lua-class:AchievementDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4789</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4789)
+
+Data structure for achievement definition options.
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable achievement id. |
+| <code>name</code> | <code>string</code> | Player-facing achievement name. |
+| <code>description?</code> | <code>string</code> | Achievement description. |
+| <code>is_conduct?</code> | <code>boolean</code> | Whether this is a conduct tracked by the legacy conduct UI. |
+
+#### `ActivityTypeDefinitionOptions` {#activitytypedefinitionoptions}
+
+<!-- ccb-lua-class:ActivityTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4109</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4109)
+
+Data structure for activity type definition options.
+
+**Fields (13):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native activity id. |
+| <code>verb</code> | <code>string&#124;LocalizedText</code> | Player-facing progressive verb used by activity UI; plural text is rejected. |
+| <code>rooted?</code> | <code>boolean</code> | Whether the character is rooted while the activity runs. |
+| <code>interruptable?</code> | <code>boolean</code> | Whether gameplay may interrupt the activity; defaults to true. |
+| <code>interruptable_with_keyboard?</code> | <code>boolean</code> | Whether keyboard input may interrupt it; defaults to true. |
+| <code>based_on?</code> | <code>&#x27;time&#x27;&#124;&#x27;speed&#x27;&#124;&#x27;neither&#x27;</code> | Progress model; defaults to `speed`. |
+| <code>can_resume?</code> | <code>boolean</code> | Whether compatible activities can resume this one; defaults to true. |
+| <code>multi_activity?</code> | <code>boolean</code> | Whether it participates in multi-activity workflows. |
+| <code>fetch_items_to_zone?</code> | <code>boolean</code> | Whether native fetching may supply the activity; defaults to true. |
+| <code>refuel_fires?</code> | <code>boolean</code> | Whether native fire-refuelling support is enabled. |
+| <code>auto_needs?</code> | <code>boolean</code> | Whether native auto-eat/drink support is enabled. |
+| <code>mute_npc_completion?</code> | <code>boolean</code> | Suppress the NPC activity completion message. Defaults to false. |
+| <code>activity_level?</code> | <code>number</code> | Positive finite native exertion multiplier; defaults to 1. |
+
+#### `AddictionTypeDefinitionOptions` {#addictiontypedefinitionoptions}
+
+<!-- ccb-lua-class:AddictionTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3803)
+
+Data structure for addiction type definition options.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable addiction-type id. |
+| <code>name</code> | <code>string</code> | Player-facing withdrawal name. |
+| <code>type_name</code> | <code>string</code> | Noun phrase completing “became addicted to …”. |
+| <code>description</code> | <code>string</code> | Player-facing effects description. |
+| <code>craving_morale?</code> | <code>string</code> | Native morale-type id used for cravings. |
+| <code>sated_turns?</code> | <code>integer</code> | Default sated duration in turns. |
+| <code>satisfying_effects?</code> | <code>string[]</code> | Effect type ids that satisfy cravings. |
+
+#### `AmmoEffectDefinitionOptions` {#ammoeffectdefinitionoptions}
+
+<!-- ccb-lua-class:AmmoEffectDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3691)
+
+Data structure for ammo effect definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable ammunition-effect id. |
+| <code>trigger_chance?</code> | <code>integer</code> | Percentage chance, from zero through 100, that the recipe runs on impact. |
+
+#### `AmmunitionTypeDefinition` {#ammunitiontypedefinition}
+
+<!-- ccb-lua-class:AmmunitionTypeDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6384</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6384)
+
+Data structure for ammunition type definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `AmmunitionTypeDefinitionOptions` {#ammunitiontypedefinitionoptions}
+
+<!-- ccb-lua-class:AmmunitionTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6379</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6379)
+
+Data structure for ammunition type definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable ammunition-family id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
+| <code>default_item?</code> | <code>string</code> | Default ammunition item id. |
+
+#### `AnatomyDefinitionOptions` {#anatomydefinitionoptions}
+
+<!-- ccb-lua-class:AnatomyDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3096</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3096)
+
+Data structure for anatomy definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native anatomy id. |
+
+#### `ArmorDefinitionOptions` {#armordefinitionoptions}
+
+<!-- ccb-lua-class:ArmorDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1436</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1436)
+
+Data structure for armor definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>warmth?</code> | <code>integer</code> | Native signed-int warmth. Omission inherits; new armor defaults to zero. |
+| <code>max_worn?</code> | <code>integer</code> | Native signed-int per-type wear limit. Omission inherits or retains the engine default. |
+
+#### `ArmorPortionDefinitionOptions` {#armorportiondefinitionoptions}
+
+<!-- ccb-lua-class:ArmorPortionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1445</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1445)
+
+Data structure for armor portion definition options.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>covers</code> | <code>string[]</code> | Body-part IDs covered by this portion. An empty array covers none. |
+| <code>sub_parts?</code> | <code>string[]</code> | Explicit covered sub-body-part IDs. Omission retains native body-part expansion during finalization. |
+| <code>encumbrance?</code> | <code>integer</code> | Native signed-int encumbrance; defaults to zero. |
+| <code>coverage?</code> | <code>integer</code> | Native signed-int coverage; also supplies melee and ranged coverage. Vitals coverage retains the native zero default. |
+| <code>materials?</code> | <code>string[]</code> | Native material IDs at full material coverage. |
+| <code>material_thickness?</code> | <code>number</code> | Native average material thickness; defaults to zero. |
+| <code>environmental_protection?</code> | <code>integer</code> | Native environmental protection; defaults to zero. |
+
+#### `AsciiArtDefinitionOptions` {#asciiartdefinitionoptions}
+
+<!-- ccb-lua-class:AsciiArtDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3478</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3478)
+
+Data structure for ascii art definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable ASCII-art id. |
+
+#### `AttackVectorDefinitionOptions` {#attackvectordefinitionoptions}
+
+<!-- ccb-lua-class:AttackVectorDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4236)
+
+Data structure for attack vector definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable attack-vector id. |
+| <code>weapon?</code> | <code>boolean</code> | Whether this vector represents the wielded weapon. |
+| <code>strict_limbs?</code> | <code>boolean</code> | Disable automatic substitution of anatomically similar parts. |
+| <code>armor_bonus?</code> | <code>boolean</code> | Include worn unarmed-weapon damage; defaults to true. |
+| <code>encumbrance_limit?</code> | <code>integer</code> | Maximum eligible limb encumbrance; defaults to 100. |
+| <code>health_percent_limit?</code> | <code>integer</code> | Minimum eligible limb health percentage from zero through 100. |
+
+#### `BashDamageProfileDefinitionOptions` {#bashdamageprofiledefinitionoptions}
+
+<!-- ccb-lua-class:BashDamageProfileDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3506</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3506)
+
+Data structure for bash damage profile definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable bash-damage profile id. |
+
+#### `BehaviorDefinitionOptions` {#behaviordefinitionoptions}
+
+<!-- ccb-lua-class:BehaviorDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2414</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2414)
+
+Data structure for behavior definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native behavior-node id. |
+| <code>strategy?</code> | <code>string</code> | Native traversal strategy for a branch node, such as `sequential`, `fallback`, or `utility`. |
+| <code>goal?</code> | <code>string</code> | Goal selected by a leaf node; a definition must provide either this field or one or more child() calls, never both. |
+
+#### `BionicDefinitionOptions` {#bionicdefinitionoptions}
+
+<!-- ccb-lua-class:BionicDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7138</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7138)
+
+Data structure for bionic definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
+| <code>description</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
+| <code>cant_remove_reason?</code> | <code>string&#124;LocalizedText</code> | Translatable text for cant remove reason. |
+| <code>activation_spell?</code> | [<code>CcbFakeSpellOptions</code>](services-combat.md#ccbfakespelloptions) | Configuration field for activation spell. |
+| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
+
+#### `BlacklistDefinitionOptions` {#blacklistdefinitionoptions}
+
+<!-- ccb-lua-class:BlacklistDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4808</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4808)
+
+Data structure for blacklist definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>kind</code> | <code>&#x27;item&#x27;&#124;&#x27;trait&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;scenario&#x27;&#124;&#x27;profession&#x27;&#124;&#x27;charge_removal&#x27;&#124;&#x27;temperature_removal&#x27;</code> | Native blacklist target kind. |
+| <code>whitelist?</code> | <code>boolean</code> | Whether entries are whitelisted instead. |
+| <code>exclusive?</code> | <code>boolean</code> | Only for monster whitelists. A populated exclusive whitelist blocks monsters not matched by an entry, category, or species. |
+
+#### `BodyGraphDefinitionOptions` {#bodygraphdefinitionoptions}
+
+<!-- ccb-lua-class:BodyGraphDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3111</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3111)
+
+Data structure for body graph definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native body-graph id. |
+| <code>parent_body_part?</code> | <code>string</code> | Existing or same-transaction BodyPart id. |
+| <code>mirror?</code> | <code>string</code> | Existing or same-transaction BodyGraph id; mirrored graphs omit rows. |
+| <code>label_fill?</code> | <code>string</code> | String or ID for label fill. |
+| <code>fill_symbol?</code> | <code>string</code> | Exactly one display-cell glyph. |
+| <code>fill_color?</code> | <code>string</code> | Native color name. |
+
+#### `BodyPartDefinitionOptions` {#bodypartdefinitionoptions}
+
+<!-- ccb-lua-class:BodyPartDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2956</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2956)
+
+Data structure for body part definition options.
+
+**Fields (50):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native body-part id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing singular name. |
+| <code>plural_name?</code> | <code>string&#124;LocalizedText</code> | Pair/plural name. |
+| <code>accusative?</code> | <code>string&#124;LocalizedText</code> | Accusative singular name. |
+| <code>plural_accusative?</code> | <code>string&#124;LocalizedText</code> | Accusative pair/plural name. |
+| <code>heading?</code> | <code>string&#124;LocalizedText</code> | UI heading. |
+| <code>plural_heading?</code> | <code>string&#124;LocalizedText</code> | UI pair/plural heading. |
+| <code>encumbrance_text?</code> | <code>string&#124;LocalizedText</code> | Encumbrance UI label. |
+| <code>hp_bar_text?</code> | <code>string&#124;LocalizedText</code> | HP-bar UI label. |
+| <code>main_part?</code> | <code>string</code> | Existing or same-transaction main BodyPart; defaults to self. |
+| <code>connected_to?</code> | <code>string</code> | Existing or same-transaction connected BodyPart. |
+| <code>opposite?</code> | <code>string</code> | Existing or same-transaction opposite BodyPart; defaults to self. |
+| <code>side?</code> | <code>&#x27;left&#x27;&#124;&#x27;right&#x27;&#124;&#x27;both&#x27;</code> | Configuration field for side. |
+| <code>hit_size?</code> | <code>number</code> | Finite positive targeting size. |
+| <code>hit_difficulty?</code> | <code>number</code> | Finite non-negative targeting difficulty. |
+| <code>base_health?</code> | <code>integer</code> | Positive base HP. |
+| <code>drench_capacity?</code> | <code>integer</code> | Non-negative wetness capacity. |
+| <code>limb?</code> | <code>boolean</code> | Boolean flag for limb. |
+| <code>vital?</code> | <code>boolean</code> | Boolean flag for vital. |
+| <code>smash_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for smash message. |
+| <code>health_scaling?</code> | [<code>BodyPartHealthScaling</code>](class-index.md#bodyparthealthscaling) | Configuration field for health scaling. |
+| <code>legacy_id?</code> | <code>string</code> | Native slot for standard parts; omit for modded limbs. |
+| <code>similar_body_part?</code> | <code>string</code> | Part whose armor coverage applies to this part. |
+| <code>winded_effect?</code> | <code>string</code> | String or ID for winded effect. |
+| <code>no_power_effect?</code> | <code>string</code> | String or ID for no power effect. |
+| <code>heal_bonus?</code> | <code>integer</code> | Integer value for heal bonus. |
+| <code>mend_rate?</code> | <code>number</code> | Numeric value for mend rate. |
+| <code>drench_increment?</code> | <code>integer</code> | Integer value for drench increment. |
+| <code>drying_rate?</code> | <code>number</code> | Numeric value for drying rate. |
+| <code>wet_morale?</code> | <code>integer</code> | Integer value for wet morale. |
+| <code>ugliness?</code> | <code>integer</code> | Integer value for ugliness. |
+| <code>ugliness_mandatory?</code> | <code>integer</code> | Integer value for ugliness mandatory. |
+| <code>environmental_protection?</code> | <code>integer</code> | Integer value for environmental protection. |
+| <code>fire_warmth_c?</code> | <code>number</code> | Temperature difference in degrees Celsius. |
+| <code>minimum_temperature_c?</code> | <code>number</code> | Intrinsic temperature adjustment in degrees Celsius. |
+| <code>maximum_temperature_c?</code> | <code>number</code> | Temperature adjustment in degrees Celsius when not overheated. |
+| <code>smash_efficiency?</code> | <code>number</code> | Numeric value for smash efficiency. |
+| <code>pain_multiplier?</code> | <code>number</code> | Numeric value for pain multiplier. |
+| <code>hot_morale?</code> | <code>number</code> | Numeric value for hot morale. |
+| <code>cold_morale?</code> | <code>number</code> | Numeric value for cold morale. |
+| <code>feels_discomfort?</code> | <code>boolean</code> | Boolean flag for feels discomfort. |
+| <code>squeamish_penalty?</code> | <code>integer</code> | Integer value for squeamish penalty. |
+| <code>bionic_slots?</code> | <code>integer</code> | Integer value for bionic slots. |
+| <code>encumbrance_threshold?</code> | <code>integer</code> | Integer value for encumbrance threshold. |
+| <code>encumbrance_limit?</code> | <code>integer</code> | Integer value for encumbrance limit. |
+| <code>health_limit?</code> | <code>integer</code> | Integer value for health limit. |
+| <code>technique_encumbrance_limit?</code> | <code>integer</code> | Integer value for technique encumbrance limit. |
+| <code>bmi_encumbrance_threshold?</code> | <code>integer</code> | Integer value for bmi encumbrance threshold. |
+| <code>bmi_encumbrance_scalar?</code> | <code>number</code> | Numeric value for bmi encumbrance scalar. |
+| <code>power_efficiency?</code> | <code>integer</code> | Millijoules per stamina point. |
+
+#### `BookDefinitionOptions` {#bookdefinitionoptions}
+
+<!-- ccb-lua-class:BookDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1408)
+
+Data structure for book definition options.
+
+**Fields (11):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>skill?</code> | <code>string</code> | Existing or same-transaction skill id. Omit for a book with no skill training. |
+| <code>martial_art?</code> | <code>string</code> | Native martial art taught by a manual. |
+| <code>required_level</code> | <code>integer</code> | Minimum skill needed to understand the book. |
+| <code>maximum_level</code> | <code>integer</code> | Maximum skill level trained by the book. |
+| <code>intelligence</code> | <code>integer</code> | Minimum intelligence needed to read it. |
+| <code>read_time_turns</code> | <code>integer</code> | Non-negative native time per chapter. Zero is used for books without reading time. |
+| <code>fun</code> | <code>integer</code> | Reading enjoyment. |
+| <code>chapters?</code> | <code>integer</code> | Number of chapters; defaults to zero. |
+| <code>scannable?</code> | <code>boolean</code> | Whether the book supports scanning; defaults to false. |
+| <code>generic?</code> | <code>boolean</code> | Track chapters per item instance; defaults to false. |
+| <code>proficiencies?</code> | <code>BookProficiencyOptions[]</code> | Ordered proficiency bonuses granted by the book. |
+
+#### `ButcheryRequirementDefinitionOptions` {#butcheryrequirementdefinitionoptions}
+
+<!-- ccb-lua-class:ButcheryRequirementDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2193</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2193)
+
+Data structure for butchery requirement definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable butchery-requirement id. |
+
+#### `CharacterModifierDefinitionOptions` {#charactermodifierdefinitionoptions}
+
+<!-- ccb-lua-class:CharacterModifierDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3826)
+
+Data structure for character modifier definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable character-modifier id. |
+| <code>description</code> | <code>string</code> | Player-facing explanation of the modifier. |
+| <code>operation?</code> | <code>&#x27;add&#x27;&#124;&#x27;multiply&#x27;&#124;&#x27;none&#x27;</code> | How consumers display and combine the returned value; defaults to multiply. |
+
+#### `CityDefinitionOptions` {#citydefinitionoptions}
+
+<!-- ccb-lua-class:CityDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5823)
+
+Data structure for city definition options.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable city id. |
+| <code>database_id</code> | <code>integer</code> | Native city database id. |
+| <code>name?</code> | <code>string</code> | City name; defaults to empty. |
+| <code>population?</code> | <code>integer</code> | Population; defaults to 0. |
+| <code>size?</code> | <code>integer</code> | Size; defaults to -1. |
+| <code>pos_om</code> | <code>integer[]&#124;{x: integer, y: integer}</code> | Overmap coordinate [x, y]. |
+| <code>pos</code> | <code>integer[]&#124;{x: integer, y: integer}</code> | Overmap-terrain coordinate [x, y]. |
+
+#### `ClimbingAidDefinitionOptions` {#climbingaiddefinitionoptions}
+
+<!-- ccb-lua-class:ClimbingAidDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3880</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3880)
+
+Data structure for climbing aid definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable climbing-aid id. |
+| <code>slip_chance_modifier?</code> | <code>integer</code> | Signed modifier applied to native slip chance. |
+
+#### `ClothingModDefinitionOptions` {#clothingmoddefinitionoptions}
+
+<!-- ccb-lua-class:ClothingModDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3518</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3518)
+
+Data structure for clothing mod definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable clothing-modification id. |
+| <code>flag</code> | <code>string</code> | Item flag applied by the modification. |
+| <code>material_item</code> | <code>string</code> | Item consumed to apply the modification. |
+| <code>apply_prompt</code> | <code>string</code> | Player-facing action prompt. |
+| <code>remove_prompt</code> | <code>string</code> | Player-facing removal prompt. |
+| <code>restricted?</code> | <code>boolean</code> | Whether the modification is restricted to compatible armor. |
+
+#### `ComestibleDefinitionOptions` {#comestibledefinitionoptions}
+
+<!-- ccb-lua-class:ComestibleDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1381</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1381)
+
+Data structure for comestible definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>type</code> | <code>&quot;FOOD&quot;&#124;&quot;DRINK&quot;&#124;&quot;MED&quot;</code> | Configuration field for type. |
+| <code>calories?</code> | <code>integer</code> | Fixed kilocalories per serving; required for food/drink, defaults to zero for medicine. |
+| <code>fun?</code> | <code>integer</code> | Base enjoyment; defaults to zero. |
+| <code>healthy?</code> | <code>integer</code> | Health modifier; defaults to zero. |
+| <code>quench?</code> | <code>integer</code> | Thirst modifier; defaults to zero. |
+| <code>spoils_in_turns?</code> | <code>integer</code> | Non-negative shelf life; zero never spoils. |
+| <code>freezing_point_celsius?</code> | <code>number</code> | Finite native-float freezing point in degrees Celsius; defaults to zero. Negative values retain native behavior. |
+| <code>charges?</code> | <code>integer</code> | Default serving count; defaults to one for food/drink and zero for medicine. Zero uses the native default for the item type. |
+| <code>stack_size?</code> | <code>integer</code> | Servings represented by the volume; defaults to charges. Zero derives the size during native finalization. |
+
+#### `ConductDefinitionOptions` {#conductdefinitionoptions}
+
+<!-- ccb-lua-class:ConductDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4803)
+
+Data structure for conduct definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable conduct id. |
+| <code>name</code> | <code>string</code> | Player-facing conduct name. |
+| <code>description?</code> | <code>string</code> | Conduct description. |
+
+#### `ConnectGroupDefinition` {#connectgroupdefinition}
+
+<!-- ccb-lua-class:ConnectGroupDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3373)
+
+Data structure for connect group definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `ConnectGroupDefinitionOptions` {#connectgroupdefinitionoptions}
+
+<!-- ccb-lua-class:ConnectGroupDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3370)
+
+Data structure for connect group definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable terrain/furniture connection-group id. |
+
+#### `ConstructionCategoryDefinition` {#constructioncategorydefinition}
+
+<!-- ccb-lua-class:ConstructionCategoryDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3400</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3400)
+
+Data structure for construction category definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `ConstructionCategoryDefinitionOptions` {#constructioncategorydefinitionoptions}
+
+<!-- ccb-lua-class:ConstructionCategoryDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3396)
+
+Data structure for construction category definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable construction-category id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing category name; defaults to id. |
+
+#### `ConstructionDefinitionOptions` {#constructiondefinitionoptions}
+
+<!-- ccb-lua-class:ConstructionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4557)
+
+Data structure for construction definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable construction id. |
+| <code>group</code> | <code>string</code> | Native construction-group id. |
+| <code>category?</code> | <code>string</code> | Native construction-category id. |
+| <code>pre_note?</code> | <code>string</code> | Note shown alongside the requirements. |
+| <code>post_terrain?</code> | <code>string</code> | Terrain or furniture id created on success. |
+| <code>byproducts?</code> | <code>string</code> | Item group spawned on success. |
+| <code>requirements?</code> | [<code>RequirementDefinition</code>](#requirementdefinition) | Unnamed builder copied as the construction's inline requirements. |
+| <code>duration_moves?</code> | <code>integer</code> | Non-negative base duration in moves. |
+| <code>activity_level?</code> | <code>number</code> | Non-negative native exertion multiplier; defaults to 1. |
+
+#### `ConstructionGroupDefinition` {#constructiongroupdefinition}
+
+<!-- ccb-lua-class:ConstructionGroupDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3408)
+
+Data structure for construction group definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `ConstructionGroupDefinitionOptions` {#constructiongroupdefinitionoptions}
+
+<!-- ccb-lua-class:ConstructionGroupDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3404)
+
+Data structure for construction group definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable construction-group id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing group name; defaults to id. |
+
+#### `DamageInfoOrderDefinitionOptions` {#damageinfoorderdefinitionoptions}
+
+<!-- ccb-lua-class:DamageInfoOrderDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3435</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3435)
+
+Data structure for damage info order definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | DamageType id whose presentation this definition controls. |
+| <code>display?</code> | <code>&#x27;none&#x27;&#124;&#x27;basic&#x27;&#124;&#x27;detailed&#x27;</code> | Overall item-info detail level. |
+| <code>verb?</code> | <code>string&#124;LocalizedText</code> | Player-facing damage verb; defaults to the damage-type name. |
+
+#### `DamageTypeDefinitionOptions` {#damagetypedefinitionoptions}
+
+<!-- ccb-lua-class:DamageTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6256)
+
+Data structure for damage type definition options.
+
+**Fields (16):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable damage-type id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
+| <code>skill?</code> | <code>string</code> | Associated Skill id. |
+| <code>magic_color?</code> | <code>string</code> | Native color name. |
+| <code>bash_conversion_factor?</code> | <code>number</code> | Non-negative conversion factor. |
+| <code>melee_crit_dmg_mult?</code> | <code>number</code> | Base critical damage multiplier. |
+| <code>melee_crit_dmg_mult_per_skill?</code> | <code>number</code> | Critical damage multiplier gained per skill level; requires a valid skill. |
+| <code>melee_crit_armor_mult?</code> | <code>number</code> | Armor multiplier applied on critical hits at full crit_mod; 1.0 disables it. |
+| <code>melee_crit_armor_penetration?</code> | <code>number</code> | Extra armor penetration applied on critical hits. |
+| <code>melee_only?</code> | <code>boolean</code> | Boolean flag for melee only. |
+| <code>physical?</code> | <code>boolean</code> | Boolean flag for physical. |
+| <code>monster_difficulty?</code> | <code>boolean</code> | Boolean flag for monster difficulty. |
+| <code>no_resist?</code> | <code>boolean</code> | Boolean flag for no resist. |
+| <code>edged?</code> | <code>boolean</code> | Boolean flag for edged. |
+| <code>environmental?</code> | <code>boolean</code> | Boolean flag for environmental. |
+| <code>material_required?</code> | <code>boolean</code> | Boolean flag for material required. |
+
+#### `DimensionDefinitionOptions` {#dimensiondefinitionoptions}
+
+<!-- ccb-lua-class:DimensionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5732</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5732)
+
+Data structure for dimension definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable dimension id. |
+| <code>region_layout</code> | <code>string</code> | Dimension region-layout id. |
+
+#### `DimensionRegionLayoutDefinitionOptions` {#dimensionregionlayoutdefinitionoptions}
+
+<!-- ccb-lua-class:DimensionRegionLayoutDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5715</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5715)
+
+Data structure for dimension region layout definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable dimension region-layout id. |
+| <code>generation_mode?</code> | <code>&quot;UNIFORM&quot;</code> | The currently supported native generation mode. |
+| <code>uniform_region</code> | <code>string</code> | Region-settings id used by every generated overmap. |
+
+#### `DiseaseTypeDefinitionOptions` {#diseasetypedefinitionoptions}
+
+<!-- ccb-lua-class:DiseaseTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3272</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3272)
+
+Data structure for disease type definition options.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable disease-type id. |
+| <code>symptoms</code> | <code>string</code> | Native effect id applied as symptoms. |
+| <code>minimum_duration_turns?</code> | <code>integer</code> | Positive minimum duration in game turns. |
+| <code>maximum_duration_turns?</code> | <code>integer</code> | Positive maximum duration no shorter than the minimum. |
+| <code>minimum_intensity?</code> | <code>integer</code> | Positive minimum symptom intensity. |
+| <code>maximum_intensity?</code> | <code>integer</code> | Positive maximum symptom intensity no lower than the minimum. |
+| <code>health_threshold?</code> | <code>integer</code> | Health above which the character is immune. |
+
+#### `DreamDefinitionOptions` {#dreamdefinitionoptions}
+
+<!-- ccb-lua-class:DreamDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4778</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4778)
+
+Data structure for dream definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>category</code> | <code>string</code> | Mutation category that triggers the dream. |
+| <code>strength?</code> | <code>integer</code> | Non-negative category strength required. |
+
+#### `EffectTypeDefinitionOptions` {#effecttypedefinitionoptions}
+
+<!-- ccb-lua-class:EffectTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2511</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2511)
+
+Data structure for effect type definition options.
+
+**Fields (29):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native effect-type id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | First intensity name; additional intensities use name(). |
+| <code>speed_name?</code> | <code>string&#124;LocalizedText</code> | Effect label for speed descriptions. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | First intensity description; additional intensities use description(). |
+| <code>remove_message?</code> | <code>string&#124;LocalizedText</code> | Player-facing removal message. |
+| <code>apply_message?</code> | <code>string&#124;LocalizedText</code> | Player-facing application message. |
+| <code>rating?</code> | <code>&#x27;neutral&#x27;&#124;&#x27;good&#x27;&#124;&#x27;bad&#x27;&#124;&#x27;mixed&#x27;</code> | Message rating; defaults to neutral. |
+| <code>death_message?</code> | <code>string&#124;LocalizedText</code> | Player-facing death message. |
+| <code>death_event?</code> | <code>string</code> | Native event with only a character field. When supplied, sent on avatar death from this effect. |
+| <code>harmful_cough?</code> | <code>boolean</code> | Whether coughing causes damage. |
+| <code>apply_memorial_log?</code> | <code>string</code> | Memorial text recorded when applied. |
+| <code>remove_memorial_log?</code> | <code>string</code> | Memorial text recorded when removed. |
+| <code>blood_analysis_description?</code> | <code>string&#124;LocalizedText</code> | Player-facing blood-analysis description. |
+| <code>maximum_intensity?</code> | <code>integer</code> | Positive native maximum intensity; defaults to one. |
+| <code>maximum_effective_intensity?</code> | <code>integer</code> | Cap used by native effect calculations. Zero leaves effective intensity uncapped. |
+| <code>maximum_duration_turns?</code> | <code>integer</code> | Non-negative maximum duration. |
+| <code>intensity_duration_turns?</code> | <code>integer</code> | Non-negative duration represented by one intensity. |
+| <code>duration_add_percent?</code> | <code>integer</code> | Duration stacking percentage; defaults to 100. |
+| <code>intensity_add_value?</code> | <code>integer</code> | Intensity added when stacking. |
+| <code>intensity_decay_step?</code> | <code>integer</code> | Decay step, where -1 is the native default. |
+| <code>intensity_decay_tick?</code> | <code>integer</code> | Non-negative turns per intensity-decay tick. |
+| <code>intensity_decay_removes?</code> | <code>boolean</code> | Whether decay removes the effect. |
+| <code>main_parts_only?</code> | <code>boolean</code> | Whether body-part application targets only main parts. |
+| <code>pain_sizing?</code> | <code>boolean</code> | Scale pain by the affected Creature's native body size. |
+| <code>hurt_sizing?</code> | <code>boolean</code> | Scale direct damage by the affected Creature's native body size. |
+| <code>painkiller_addiction_reduces?</code> | <code>boolean</code> | Reduce pain relief using the native addiction adjustment. |
+| <code>show_in_info?</code> | <code>boolean</code> | Whether the effect appears in item/character information. |
+| <code>show_intensity?</code> | <code>boolean</code> | Whether UI displays intensity; defaults to true. |
+| <code>part_descriptions?</code> | <code>boolean</code> | Whether descriptions vary by body part. |
+
+#### `EmissionDefinitionOptions` {#emissiondefinitionoptions}
+
+<!-- ccb-lua-class:EmissionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3324)
+
+Data structure for emission definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable field-emission id. |
+| <code>field</code> | <code>string</code> | Native field-type id used by the static fallback profile. |
+| <code>intensity?</code> | <code>integer</code> | Positive fallback intensity no greater than the field type's maximum; defaults to one. |
+| <code>quantity?</code> | <code>integer</code> | Positive fallback field quantity; defaults to one. |
+| <code>chance?</code> | <code>integer</code> | Fallback emission chance from one through 100; defaults to 100. |
+
+#### `EnchantmentDefinition` {#enchantmentdefinition}
+
+<!-- ccb-lua-class:EnchantmentDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6929)
+
+Data structure for enchantment definition.
+
+**Fields (18):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>active_when</code> | <code>any</code> | Configuration field for active when. |
+| <code>bodypart_change</code> | <code>any</code> | Configuration field for bodypart change. |
+| <code>custom</code> | <code>any</code> | Configuration field for custom. |
+| <code>effect</code> | <code>any</code> | Configuration field for effect. |
+| <code>encumbrance</code> | <code>any</code> | Configuration field for encumbrance. |
+| <code>every</code> | <code>fun(self:EnchantmentDefinition, turns:integer, options:CcbFakeSpellOptions):EnchantmentDefinition</code> | Callback function for every. |
+| <code>hit_me</code> | <code>fun(self:EnchantmentDefinition, options:CcbFakeSpellOptions):EnchantmentDefinition</code> | Callback function for hit me. |
+| <code>hit_you</code> | <code>fun(self:EnchantmentDefinition, options:CcbFakeSpellOptions):EnchantmentDefinition</code> | Callback function for hit you. |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>incoming_damage</code> | <code>any</code> | Configuration field for incoming damage. |
+| <code>limb_score</code> | <code>any</code> | Configuration field for limb score. |
+| <code>max_hp</code> | <code>any</code> | Configuration field for max hp. |
+| <code>melee_damage</code> | <code>any</code> | Configuration field for melee damage. |
+| <code>mutation</code> | <code>any</code> | Configuration field for mutation. |
+| <code>post_armor_damage</code> | <code>any</code> | Configuration field for post armor damage. |
+| <code>skill</code> | <code>any</code> | Configuration field for skill. |
+| <code>value</code> | <code>fun(self:EnchantmentDefinition, value:string, options:CcbEnchantmentValueModifierOptions):EnchantmentDefinition</code> | Callback function for value. |
+| <code>vision</code> | <code>fun(self:EnchantmentDefinition, options:CcbEnchantmentVisionOptions):EnchantmentDefinition</code> | Callback function for vision. |
+
+#### `EnchantmentDefinitionOptions` {#enchantmentdefinitionoptions}
+
+<!-- ccb-lua-class:EnchantmentDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7336</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7336)
+
+Data structure for enchantment definition options.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>item_instance?</code> | <code>boolean</code> | Store constant modifiers in each relic item instance. Numeric and distance handlers are rejected; activation and vision predicates stay linked across saves. |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
+| <code>load_character_inputs?</code> | [<code>CcbEnchantmentCharacterInputs</code>](runtime-and-events.md#ccbenchantmentcharacterinputs) | Detached inputs available to activation, modifier and vision callbacks during save reconstruction. |
+| <code>native_modifier_order?</code> | <code>boolean</code> | Invoke modifier handlers in the engine’s normal stat and damage slot order. |
+| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
+
+#### `EndScreenDefinitionOptions` {#endscreendefinitionoptions}
+
+<!-- ccb-lua-class:EndScreenDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4081</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4081)
+
+Data structure for end screen definition options.
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable end-screen id. |
+| <code>picture</code> | <code>string</code> | Native ASCII-art id. |
+| <code>priority?</code> | <code>integer</code> | Higher priorities are considered first. |
+| <code>last_words_label?</code> | <code>string</code> | Optional label for the final text input. |
+
+#### `EventStatisticDefinition` {#eventstatisticdefinition}
+
+<!-- ccb-lua-class:EventStatisticDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6949)
+
+Data structure for event statistic definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+
+#### `EventTransformationDefinition` {#eventtransformationdefinition}
+
+<!-- ccb-lua-class:EventTransformationDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6952)
+
+Data structure for event transformation definition.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>derive</code> | <code>any</code> | Configuration field for derive. |
+| <code>drop</code> | <code>any</code> | Configuration field for drop. |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>where_any</code> | <code>any</code> | Configuration field for where any. |
+| <code>where_equals</code> | <code>any</code> | Configuration field for where equals. |
+| <code>where_gt</code> | <code>any</code> | Configuration field for where gt. |
+| <code>where_gte</code> | <code>any</code> | Configuration field for where gte. |
+| <code>where_lt</code> | <code>any</code> | Configuration field for where lt. |
+| <code>where_lte</code> | <code>any</code> | Configuration field for where lte. |
+| <code>where_statistic</code> | <code>any</code> | Configuration field for where statistic. |
+
+#### `ExplosionLightDefinitionOptions` {#explosionlightdefinitionoptions}
+
+<!-- ccb-lua-class:ExplosionLightDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3637)
+
+Data structure for explosion light definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable explosion-light recipe id. |
+
+#### `ExternalOptionDefinitionOptions` {#externaloptiondefinitionoptions}
+
+<!-- ccb-lua-class:ExternalOptionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7832</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7832)
+
+Data structure for external option definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>kind</code> | <code>&quot;bool&quot;&#124;&quot;int&quot;&#124;&quot;float&quot;&#124;&quot;string&quot;&#124;&quot;string_input&quot;</code> | Configuration field for kind. |
+| <code>value</code> | <code>boolean&#124;number&#124;string</code> | Configuration field for value. |
+
+#### `FactionDefinition` {#factiondefinition}
+
+<!-- ccb-lua-class:FactionDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6541</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6541)
+
+Data structure for faction definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `FactionDefinitionOptions` {#factiondefinitionoptions}
+
+<!-- ccb-lua-class:FactionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6520</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6520)
+
+Data structure for faction definition options.
+
+**Fields (19):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable faction id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing name; defaults to id. The native faction display uses context-free translation. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
+| <code>likes?</code> | <code>integer</code> | Initial player like score. |
+| <code>respects?</code> | <code>integer</code> | Initial player respect score. |
+| <code>trusts?</code> | <code>integer</code> | Initial player trust score. |
+| <code>known?</code> | <code>boolean</code> | Whether the player initially knows the faction. |
+| <code>size?</code> | <code>integer</code> | Initial member count. |
+| <code>power?</code> | <code>integer</code> | Initial power score. |
+| <code>wealth?</code> | <code>integer</code> | Initial wealth score. |
+| <code>food_calories?</code> | <code>integer</code> | Initial food energy in kilocalories. |
+| <code>food_vitamins?</code> | <code>table&lt;string, integer&gt;</code> | Initial native vitamin units keyed by vitamin id. |
+| <code>consumes_food?</code> | <code>boolean</code> | Whether faction members consume the shared supply. |
+| <code>lone_wolf?</code> | <code>boolean</code> | Whether the faction is a lone-wolf faction. |
+| <code>limited_area?</code> | <code>boolean</code> | Whether area claims are limited. |
+| <code>currency?</code> | <code>string</code> | Existing item id used as faction currency. |
+| <code>monster_faction?</code> | <code>string</code> | Existing monster-faction id; defaults to human. |
+| <code>relations?</code> | <code>table&lt;string, string[]&gt;</code> | Relation flags keyed by target faction id. |
+| <code>price_rules?</code> | <code>NpcPriceRuleOptions[]</code> | Faction trading rules; rule messages are singular text. |
+
+#### `FactionMissionDefinitionOptions` {#factionmissiondefinitionoptions}
+
+<!-- ccb-lua-class:FactionMissionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5862</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5862)
+
+Data structure for faction mission definition options.
+
+**Fields (14):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable faction mission id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Name; plural text is rejected. |
+| <code>desc</code> | <code>string&#124;LocalizedText</code> | Description; plural text is rejected. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Description alias; plural text is rejected. |
+| <code>skill?</code> | <code>string</code> | Required skill id. |
+| <code>difficulty?</code> | <code>string</code> | Difficulty enum name. |
+| <code>risk?</code> | <code>string</code> | Risk enum name. |
+| <code>activity?</code> | <code>string</code> | Activity level name. |
+| <code>time?</code> | <code>string&#124;LocalizedText</code> | Time estimate description; plural text is rejected. |
+| <code>positions?</code> | <code>integer</code> | Number of positions (0-65535). |
+| <code>items_label?</code> | <code>string&#124;LocalizedText</code> | Items label; plural text is rejected. |
+| <code>items_possibilities?</code> | <code>(string&#124;LocalizedText)[]</code> | Items possibilities; plural text is rejected. |
+| <code>effects?</code> | <code>(string&#124;LocalizedText)[]</code> | Mission effects descriptions; plural text is rejected. |
+| <code>footer?</code> | <code>string&#124;LocalizedText</code> | Footer text; plural text is rejected. |
+
+#### `FaultDefinitionOptions` {#faultdefinitionoptions}
+
+<!-- ccb-lua-class:FaultDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4718</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4718)
+
+Data structure for fault definition options.
+
+**Fields (17):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable fault id. |
+| <code>fault_type</code> | <code>string</code> | Fault type id grouping faults by item prefix. |
+| <code>name</code> | <code>string</code> | Player-facing fault name. |
+| <code>description?</code> | <code>string</code> | Fault description. |
+| <code>item_prefix?</code> | <code>string</code> | Prefix added to the affected item name. |
+| <code>item_suffix?</code> | <code>string</code> | Suffix added to the affected item name. |
+| <code>message?</code> | <code>string</code> | Message shown when the fault is discovered. |
+| <code>color?</code> | <code>string</code> | Native color name. |
+| <code>price_modifier?</code> | <code>number</code> | Item price multiplier; defaults to 1. |
+| <code>degradation_mod?</code> | <code>integer</code> | Temporary degradation added by the fault. |
+| <code>instant_damage?</code> | <code>integer</code> | Damage applied when the fault appears. |
+| <code>contact_area_mod?</code> | <code>number</code> | Contact-area multiplier. |
+| <code>rolling_resistance_mod?</code> | <code>number</code> | Rolling-resistance multiplier. |
+| <code>vehicle_move_penalty_mod?</code> | <code>integer</code> | Vehicle move penalty. |
+| <code>encumbrance_mod_flat?</code> | <code>integer</code> | Flat encumbrance modifier. |
+| <code>encumbrance_mod_mult?</code> | <code>number</code> | Encumbrance multiplier. |
+| <code>affected_by_degradation?</code> | <code>boolean</code> | Whether degradation affects the fault. |
+
+#### `FaultFixDefinitionOptions` {#faultfixdefinitionoptions}
+
+<!-- ccb-lua-class:FaultFixDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4753)
+
+Data structure for fault fix definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable fault-fix id. |
+| <code>name</code> | <code>string</code> | Player-facing fix name. |
+| <code>success_msg?</code> | <code>string</code> | Message shown on a successful fix. |
+| <code>time_seconds?</code> | <code>integer</code> | Non-negative fix duration in seconds. |
+| <code>mod_damage?</code> | <code>integer</code> | Damage modifier applied by the fix. |
+| <code>mod_degradation?</code> | <code>integer</code> | Degradation modifier applied by the fix. |
+
+#### `FaultGroupDefinitionOptions` {#faultgroupdefinitionoptions}
+
+<!-- ccb-lua-class:FaultGroupDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3625</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3625)
+
+Data structure for fault group definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable fault-group id. |
+
+#### `FieldTypeDefinitionOptions` {#fieldtypedefinitionoptions}
+
+<!-- ccb-lua-class:FieldTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2758</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2758)
+
+Data structure for field type definition options.
+
+**Fields (25):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native field-type id. |
+| <code>underwater_age_speedup_turns?</code> | <code>integer</code> | Integer value for underwater age speedup turns. |
+| <code>outdoor_age_speedup_turns?</code> | <code>integer</code> | Integer value for outdoor age speedup turns. |
+| <code>decay_amount_factor?</code> | <code>integer</code> | Integer value for decay amount factor. |
+| <code>percent_spread?</code> | <code>integer</code> | Chance from zero through 100. |
+| <code>gas_absorption_turns?</code> | <code>integer</code> | Non-negative absorption duration. |
+| <code>priority?</code> | <code>integer</code> | Integer value for priority. |
+| <code>half_life_turns?</code> | <code>integer</code> | Non-negative half life. |
+| <code>phase?</code> | <code>&#x27;null&#x27;&#124;&#x27;solid&#x27;&#124;&#x27;liquid&#x27;&#124;&#x27;gas&#x27;&#124;&#x27;plasma&#x27;</code> | Configuration field for phase. |
+| <code>description_affix?</code> | <code>&#x27;in&#x27;&#124;&#x27;covered_in&#x27;&#124;&#x27;on&#x27;&#124;&#x27;under&#x27;&#124;&#x27;illuminated_by&#x27;</code> | Configuration field for description affix. |
+| <code>wandering_field?</code> | <code>string</code> | Existing or same-transaction FieldType id. |
+| <code>looks_like?</code> | <code>string</code> | Tileset fallback id. |
+| <code>splattering?</code> | <code>boolean</code> | Boolean flag for splattering. |
+| <code>has_fire?</code> | <code>boolean</code> | Boolean flag for has fire. |
+| <code>has_acid?</code> | <code>boolean</code> | Boolean flag for has acid. |
+| <code>has_electricity?</code> | <code>boolean</code> | Boolean flag for has electricity. |
+| <code>has_fume?</code> | <code>boolean</code> | Boolean flag for has fume. |
+| <code>moppable?</code> | <code>boolean</code> | Boolean flag for moppable. |
+| <code>accelerated_decay?</code> | <code>boolean</code> | Boolean flag for accelerated decay. |
+| <code>display_items?</code> | <code>boolean</code> | Boolean flag for display items. |
+| <code>display_field?</code> | <code>boolean</code> | Boolean flag for display field. |
+| <code>linear_half_life?</code> | <code>boolean</code> | Boolean flag for linear half life. |
+| <code>indestructible?</code> | <code>boolean</code> | Boolean flag for indestructible. |
+| <code>mopsafe?</code> | <code>boolean</code> | Boolean flag for mopsafe. |
+| <code>decrease_intensity_on_contact?</code> | <code>boolean</code> | Boolean flag for decrease intensity on contact. |
+
+#### `ForestBiomeComponentDefinitionOptions` {#forestbiomecomponentdefinitionoptions}
+
+<!-- ccb-lua-class:ForestBiomeComponentDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5795)
+
+Data structure for forest biome component definition options.
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable forest biome component id. |
+| <code>chance?</code> | <code>integer</code> | Feature chance; defaults to 0. |
+| <code>sequence?</code> | <code>integer</code> | Feature sequence; defaults to 0. |
+| <code>types?</code> | <code>PlatformWeightedEntry[]</code> | Component types; duplicate ids replace weights. |
+
+#### `ForestBiomeMapgenDefinitionOptions` {#forestbiomemapgendefinitionoptions}
+
+<!-- ccb-lua-class:ForestBiomeMapgenDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6046)
+
+Data structure for forest biome mapgen definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable forest biome mapgen id. |
+| <code>sparseness_adjacency_factor?</code> | <code>integer</code> | Integer value for sparseness adjacency factor. |
+| <code>item_group?</code> | <code>string</code> | String or ID for item group. |
+| <code>item_group_chance?</code> | <code>integer</code> | Integer value for item group chance. |
+| <code>item_spawn_iterations?</code> | <code>integer</code> | Integer value for item spawn iterations. |
+| <code>terrains?</code> | <code>string[]</code> | Array list for terrains. |
+| <code>components?</code> | <code>string[]</code> | Array list for components. |
+| <code>groundcover?</code> | <code>PlatformWeightedEntry[]</code> | Array list for groundcover. |
+| <code>terrain_furniture?</code> | <code>table&lt;string, {chance: integer, furniture: PlatformWeightedEntry[]}&gt;</code> | Mapping table for terrain furniture. |
+
+#### `FurnitureDefinitionOptions` {#furnituredefinitionoptions}
+
+<!-- ccb-lua-class:FurnitureDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4622</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4622)
+
+Data structure for furniture definition options.
+
+**Fields (25):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable furniture id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing furniture name. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Furniture description. |
+| <code>color</code> | <code>string</code> | Native color name. |
+| <code>color_grading_mask?</code> | [<code>CcbMapColorGradingMask</code>](services-world.md#ccbmapcolorgradingmask) | Type-level sprite recoloring; omitted or nil means no grading in this complete definition. |
+| <code>symbol</code> | <code>string</code> | Single map symbol character. |
+| <code>looks_like?</code> | <code>string</code> | Native tileset fallback furniture id. |
+| <code>coverage?</code> | <code>integer</code> | Native signed-int concealment coverage. |
+| <code>move_cost_mod?</code> | <code>integer</code> | Native signed-int move cost modifier; negative values make the furniture impassable. |
+| <code>required_str?</code> | <code>integer</code> | Native movement strength requirement; -1 prevents moving the furniture. |
+| <code>light_emitted?</code> | <code>integer</code> | Non-negative light emitted. |
+| <code>comfort?</code> | <code>integer</code> | Non-negative sleeping comfort. |
+| <code>max_volume_ml?</code> | <code>integer</code> | Non-negative native signed-int tile storage volume in milliliters; omission uses the game's DEFAULT_TILE_VOLUME. |
+| <code>mass_grams?</code> | <code>integer</code> | Non-negative furniture mass in grams. |
+| <code>keg_capacity_ml?</code> | <code>integer</code> | Non-negative keg storage volume in milliliters. |
+| <code>transparent?</code> | <code>boolean</code> | Whether sight passes through. |
+| <code>open?</code> | <code>string</code> | Furniture id to transform into when opened. |
+| <code>close?</code> | <code>string</code> | Furniture id to transform into when closed. |
+| <code>lockpick_result?</code> | <code>string</code> | Furniture id to transform into when lockpicked. |
+| <code>crafting_pseudo_item?</code> | <code>string</code> | Item id used for in-place crafting. |
+| <code>deployed_item?</code> | <code>string</code> | Item id that deploys this furniture. |
+| <code>builtin_examine?</code> | <code>string</code> | Native examine action, such as deployed_furniture. |
+| <code>surgery_skill_multiplier?</code> | <code>number</code> | Positive native surgery skill multiplier for autodocs. |
+| <code>bash?</code> | [<code>TileBashOptions</code>](class-index.md#tilebashoptions) | Configuration field for bash. |
+| <code>deconstruct_drops?</code> | <code>string</code> | Item group recovered by deconstructing the furniture. |
+
+#### `GateDefinitionOptions` {#gatedefinitionoptions}
+
+<!-- ccb-lua-class:GateDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4699)
+
+Data structure for gate definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable gate id; the matching terrain acts as the winch. |
+| <code>door</code> | <code>string</code> | Terrain id acting as the gate door. |
+| <code>floor</code> | <code>string</code> | Terrain id acting as the gate floor. |
+| <code>pull_message?</code> | <code>string</code> | Message shown when the gate is pulled. |
+| <code>open_message?</code> | <code>string</code> | Message shown when the gate opens. |
+| <code>close_message?</code> | <code>string</code> | Message shown when the gate closes. |
+| <code>fail_message?</code> | <code>string</code> | Message shown when the gate fails. |
+| <code>moves?</code> | <code>integer</code> | Non-negative operation cost in moves. |
+| <code>bashing_damage?</code> | <code>integer</code> | Non-negative damage dealt by the closing gate. |
+
+#### `HarvestDefinitionOptions` {#harvestdefinitionoptions}
+
+<!-- ccb-lua-class:HarvestDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2380</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2380)
+
+Data structure for harvest definition options.
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable harvest-list id referenced by monsters or other native content. |
+| <code>message?</code> | <code>string</code> | Player-facing message used when this harvest is available. |
+| <code>leftovers?</code> | <code>string</code> | Native item id left after butchery; defaults to `ruined_chunks`. |
+| <code>butchery_requirements?</code> | <code>string</code> | Native butchery-requirements id; defaults to `default`. |
+
+#### `HarvestDropTypeDefinitionOptions` {#harvestdroptypedefinitionoptions}
+
+<!-- ccb-lua-class:HarvestDropTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2361</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2361)
+
+Data structure for harvest drop type definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable harvest-drop type id. |
+| <code>field_dress_success?</code> | <code>string</code> | Snippet category for successful field dressing. |
+| <code>field_dress_failure?</code> | <code>string</code> | Snippet category for failed field dressing. |
+| <code>butcher_success?</code> | <code>string</code> | Snippet category for successful butchery. |
+| <code>butcher_failure?</code> | <code>string</code> | Snippet category for failed butchery. |
+| <code>dissect_success?</code> | <code>string</code> | Snippet category for successful dissection. |
+| <code>dissect_failure?</code> | <code>string</code> | Snippet category for failed dissection. |
+| <code>item_group?</code> | <code>boolean</code> | Whether the harvested drop is an item-group id. |
+| <code>dissect_only?</code> | <code>boolean</code> | Whether the drop is available only through dissection. |
+
+#### `HelpTopicDefinitionOptions` {#helptopicdefinitionoptions}
+
+<!-- ccb-lua-class:HelpTopicDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4158</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4158)
+
+Data structure for help topic definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable Lua-first help-topic id. |
+| <code>title</code> | <code>string&#124;LocalizedText</code> | Player-facing topic title; plural text is rejected. |
+| <code>order?</code> | <code>integer</code> | Optional global display order; omitted topics append in deterministic Mod load order. |
+
+#### `HitRangeDefinition` {#hitrangedefinition}
+
+<!-- ccb-lua-class:HitRangeDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3502</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3502)
+
+Data structure for hit range definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>&#x27;global&#x27;</code> | Singleton identity; use `content.replace`. |
+
+#### `HitRangeDefinitionOptions` {#hitrangedefinitionoptions}
+
+<!-- ccb-lua-class:HitRangeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3499)
+
+Data structure for hit range definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>even_good</code> | <code>integer[]</code> | Dense global dispersion table indexed by range. |
+
+#### `ItemActionDefinition` {#itemactiondefinition}
+
+<!-- ccb-lua-class:ItemActionDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2211</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2211)
+
+Data structure for item action definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `ItemActionDefinitionOptions` {#itemactiondefinitionoptions}
+
+<!-- ccb-lua-class:ItemActionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2207</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2207)
+
+Data structure for item action definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable item-action id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to the id. Plural text is rejected. |
+
+#### `ItemAmmunitionDefinitionOptions` {#itemammunitiondefinitionoptions}
+
+<!-- ccb-lua-class:ItemAmmunitionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1367</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1367)
+
+Data structure for item ammunition definition options.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>type</code> | <code>string</code> | Native ammunition-type id, including a type staged by this Mod. |
+| <code>count?</code> | <code>integer</code> | Positive native signed-int default charges. Omission preserves an inherited slot; a new slot defaults to one. |
+| <code>stack_size?</code> | <code>integer</code> | Positive native signed-int charges represented by the volume. Omission preserves an inherited slot; native finalization derives a new slot's size from default charges. |
+| <code>damage?</code> | <code>ItemDamageEntry[]</code> | Replace the native ammunition damage entries. |
+| <code>dispersion?</code> | <code>integer</code> | Nonnegative native ammunition dispersion. |
+| <code>loudness?</code> | <code>integer</code> | Nonnegative native ammunition loudness. Omit for inherited or calculated loudness. |
+| <code>recovery_chance?</code> | <code>integer</code> | Nonnegative native recovery chance after firing. |
+
+#### `ItemCategoryDefinitionOptions` {#itemcategorydefinitionoptions}
+
+<!-- ccb-lua-class:ItemCategoryDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6388)
+
+Data structure for item category definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable inventory category id. |
+| <code>header?</code> | <code>string&#124;LocalizedText</code> | Inventory header; defaults to id. Plural text is rejected. |
+| <code>noun?</code> | <code>string&#124;LocalizedText</code> | Noun used in descriptive text; defaults to header. Plural text is rejected. |
+| <code>sort_rank?</code> | <code>integer</code> | Lower ranks sort first. |
+| <code>spawn_rate?</code> | <code>number</code> | Non-negative item spawn multiplier. |
+| <code>zone?</code> | <code>string</code> | Default zone id. |
+
+#### `ItemDefinitionOptions` {#itemdefinitionoptions}
+
+<!-- ccb-lua-class:ItemDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1125)
+
+Data structure for item definition options.
+
+**Fields (48):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable item type id. |
+| <code>abstract?</code> | <code>boolean</code> | Register an inheritance template without creating an item that can spawn. |
+| <code>copy_from?</code> | <code>string</code> | Existing item id used as the patch base. A replacement may use its own id to copy the preceding native definition. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Explicit plural text supplies counted names. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
+| <code>symbol?</code> | <code>string</code> | Map symbol; defaults to `?`. |
+| <code>color?</code> | <code>string</code> | Native color id. |
+| <code>color_grading_mask?</code> | [<code>CcbColorGradingMask</code>](services-world.md#ccbcolorgradingmask) | Omit to inherit from `copy_from`; `{}` sets an identity mask. |
+| <code>category?</code> | <code>string</code> | Native item-category id. |
+| <code>looks_like?</code> | <code>string</code> | Tileset key used for presentation fallback; need not identify a registered item. |
+| <code>ascii_picture?</code> | <code>string</code> | Native ASCII art id for the item. |
+| <code>snippet_category?</code> | <code>string</code> | Snippet category from which the item draws descriptions. |
+| <code>variant_kind?</code> | <code>&#x27;generic&#x27;&#124;&#x27;gun&#x27;&#124;&#x27;drug&#x27;</code> | Selects the category of the native item-variant option. |
+| <code>melee_to_hit?</code> | <code>integer</code> | Native melee accuracy modifier. |
+| <code>melee_accuracy?</code> | [<code>ItemMeleeAccuracyOptions</code>](class-index.md#itemmeleeaccuracyoptions) | Compute to-hit from the native melee profile. Supply either melee_accuracy or melee_to_hit. |
+| <code>electronic_size_kb?</code> | <code>integer</code> | Native electronic file size in kilobytes. |
+| <code>countdown_turns?</code> | <code>integer</code> | Native countdown interval for a newly created item. Zero disables an inherited interval. |
+| <code>stackable?</code> | <code>boolean</code> | Whether identical items combine into a stack. |
+| <code>stack_size?</code> | <code>integer</code> | Positive number of units represented by the item's volume. |
+| <code>light?</code> | <code>integer</code> | Native light emission. |
+| <code>max_worn?</code> | <code>integer</code> | Native per-type wear limit. |
+| <code>insulation?</code> | <code>number</code> | Native item insulation factor. |
+| <code>display_type?</code> | <code>&#x27;DEFAULT&#x27;&#124;&#x27;BY_WEIGHT&#x27;&#124;&#x27;BY_VOLUME&#x27;&#124;&#x27;BY_LENGTH&#x27;</code> | Native presentation units. |
+| <code>phase?</code> | <code>&#x27;null&#x27;&#124;&#x27;solid&#x27;&#124;&#x27;liquid&#x27;&#124;&#x27;gas&#x27;&#124;&#x27;plasma&#x27;</code> | Physical phase. Fresh liquids use the game's smart display default when no display type is specified. |
+| <code>fall_damage_reduction?</code> | <code>integer</code> | Native fall damage reduction when landing on this item. |
+| <code>repair_like?</code> | <code>string</code> | Item type used to resolve repair tools for this item. |
+| <code>source_monster?</code> | <code>string</code> | Native monster type used as the source of a corpse. |
+| <code>capture_capacity?</code> | <code>&#x27;TINY&#x27;&#124;&#x27;SMALL&#x27;&#124;&#x27;MEDIUM&#x27;&#124;&#x27;LARGE&#x27;&#124;&#x27;HUGE&#x27;</code> | Maximum creature size for native capture actions, including vehicle carriers. |
+| <code>field_emissions?</code> | <code>string[]</code> | Replace the native field emission IDs used while this item processes. |
+| <code>repair_materials?</code> | <code>string[]</code> | Replace the native material IDs used to resolve compatible repair tools. |
+| <code>expand_snippets?</code> | <code>boolean</code> | Expand description snippet tags when the item is created. |
+| <code>techniques?</code> | <code>string[]</code> | Replace the item's martial technique list. |
+| <code>remove_techniques?</code> | <code>string[]</code> | Remove these existing martial techniques after applying replacements. |
+| <code>weapon_categories?</code> | <code>string[]</code> | Replace the item's weapon categories. |
+| <code>replace_qualities?</code> | <code>boolean</code> | Clear inherited tool qualities before applying staged qualities. |
+| <code>charged_qualities?</code> | <code>ItemChargedQualityOptions[]</code> | Replace tool qualities that require power. An empty array clears the inherited list. |
+| <code>remove_qualities?</code> | <code>string[]</code> | Remove these existing tool qualities after applying staged qualities and adjustments. |
+| <code>replace_pockets?</code> | <code>boolean</code> | Clear inherited pockets before applying staged pockets. |
+| <code>minimum_skills?</code> | <code>table&lt;string, integer&gt;</code> | Replace native skill requirements by skill ID. |
+| <code>throwing_recovery_chance?</code> | <code>integer</code> | Native recovery probability after a throw, from 0 to 100. |
+| <code>default_container?</code> | <code>string</code> | Default package item id; `null` explicitly disables inherited packaging. |
+| <code>mass_grams?</code> | <code>integer</code> | Non-negative mass in grams. |
+| <code>mass_milligrams?</code> | <code>integer</code> | Non-negative native signed-64-bit mass in milligrams; cannot be combined with mass_grams in one constructor. |
+| <code>volume_ml?</code> | <code>integer</code> | Non-negative volume in milliliters. |
+| <code>longest_side_mm?</code> | <code>integer</code> | Longest side in millimeters. Omit to inherit; -1 derives length from volume. |
+| <code>price_cents?</code> | <code>integer</code> | Non-negative pre-Cataclysm price in cents. |
+| <code>price_postapoc_cents?</code> | <code>integer</code> | Non-negative post-Cataclysm price in cents. |
+| <code>magazine_capacity?</code> | <code>integer</code> | Positive legacy magazine capacity, independent of per-ammo pocket restrictions. |
+
+#### `ItemGroupDefinitionOptions` {#itemgroupdefinitionoptions}
+
+<!-- ccb-lua-class:ItemGroupDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2802</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2802)
+
+Data structure for item group definition options.
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native item-group id. |
+| <code>kind?</code> | <code>&#x27;distribution&#x27;&#124;&#x27;collection&#x27;</code> | Configuration field for kind. |
+| <code>with_ammo?</code> | <code>integer</code> | Chance from zero through 100. |
+| <code>with_magazine?</code> | <code>integer</code> | Chance from zero through 100. |
+| <code>container?</code> | <code>string</code> | Item containing the group's output. |
+| <code>container_variant?</code> | <code>string</code> | Variant of the group's container item. |
+| <code>overflow?</code> | <code>&#x27;none&#x27;&#124;&#x27;spill&#x27;&#124;&#x27;discard&#x27;</code> | Native overflow behavior for a group with a container. |
+| <code>sealed?</code> | <code>boolean</code> | Whether the group's container is sealed. Defaults to true. |
+
+#### `ItemMigrationDefinition` {#itemmigrationdefinition}
+
+<!-- ccb-lua-class:ItemMigrationDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4911)
+
+Data structure for item migration definition.
+
+#### `ItemMigrationDefinitionOptions` {#itemmigrationdefinitionoptions}
+
+<!-- ccb-lua-class:ItemMigrationDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4900</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4900)
+
+Data structure for item migration definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>from</code> | <code>string&#124;string[]</code> | Legacy item id or dense array of ids. |
+| <code>to</code> | <code>string</code> | Replacement item id. |
+| <code>from_variant?</code> | <code>string</code> | Apply only when the old item has this variant. |
+| <code>variant?</code> | <code>string</code> | Variant assigned on the resulting item. |
+| <code>flags?</code> | <code>string[]</code> | Item flags added on migration. |
+| <code>charges?</code> | <code>integer</code> | Positive charges replace the saved charge count; zero preserves it. |
+| <code>contents?</code> | <code>ItemMigrationContentOptions[]</code> | Items inserted in the declared order. |
+| <code>sealed?</code> | <code>boolean</code> | Seal migrated contents; defaults to true. |
+| <code>reset_item_vars?</code> | <code>boolean</code> | Reset instance variables to the replacement item's defaults. |
+
+#### `ItemVariantDefinitionOptions` {#itemvariantdefinitionoptions}
+
+<!-- ccb-lua-class:ItemVariantDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1340</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1340)
+
+Data structure for item variant definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native variant ID. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Localized variant name. Defaults to the base item's name. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Variant description. Defaults to the base item's description. |
+| <code>symbol?</code> | <code>string</code> | Map symbol override. |
+| <code>color?</code> | <code>string</code> | Native color override. |
+| <code>ascii_picture?</code> | <code>string</code> | Native ASCII art override. |
+| <code>weight?</code> | <code>integer</code> | Non-negative selection weight. Defaults to one. |
+| <code>append?</code> | <code>boolean</code> | Append the variant's description to the base description. |
+| <code>expand_snippets?</code> | <code>boolean</code> | Expand snippet tags on item creation. |
+
+#### `JsonFlagDefinitionOptions` {#jsonflagdefinitionoptions}
+
+<!-- ccb-lua-class:JsonFlagDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6236)
+
+Data structure for json flag definition options.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable flag id. |
+| <code>info?</code> | <code>string&#124;LocalizedText</code> | Informative UI text; plural text is rejected. |
+| <code>restriction?</code> | <code>string&#124;LocalizedText</code> | Restriction phrase; plural text is rejected. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing name; plural text is rejected. |
+| <code>item_prefix?</code> | <code>string&#124;LocalizedText</code> | Item-name prefix; plural text is rejected. |
+| <code>item_suffix?</code> | <code>string&#124;LocalizedText</code> | Item-name suffix; plural text is rejected. |
+| <code>requires_flag?</code> | <code>string</code> | Required companion flag id. |
+| <code>taste_modifier?</code> | <code>integer</code> | Comestible fun modifier. |
+| <code>inherit?</code> | <code>boolean</code> | Whether attached items pass the flag to their base item. |
+| <code>craft_inherit?</code> | <code>boolean</code> | Whether components pass the flag to a crafted item. |
+
+#### `LimbScoreDefinition` {#limbscoredefinition}
+
+<!-- ccb-lua-class:LimbScoreDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3495</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3495)
+
+Data structure for limb score definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `LimbScoreDefinitionOptions` {#limbscoredefinitionoptions}
+
+<!-- ccb-lua-class:LimbScoreDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3489)
+
+Data structure for limb score definition options.
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable limb-score id. |
+| <code>name?</code> | <code>string</code> | Player-facing score name; defaults to id. |
+| <code>affected_by_wounds?</code> | <code>boolean</code> | Whether wounds reduce this score. |
+| <code>affected_by_encumbrance?</code> | <code>boolean</code> | Whether encumbrance reduces this score. |
+
+#### `MagazineWellDefinitionOptions` {#magazinewelldefinitionoptions}
+
+<!-- ccb-lua-class:MagazineWellDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1823) · **Inherits:** [<code>ItemSizedPocketOptions</code>](class-index.md#itemsizedpocketoptions)
+
+Data structure for magazine well definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>flags?</code> | <code>string[]</code> | Alternative to allowed_flags for magazine wells. |
+
+#### `MagicTypeDefinitionOptions` {#magictypedefinitionoptions}
+
+<!-- ccb-lua-class:MagicTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4973)
+
+Data structure for magic type definition options.
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable magic-system id. |
+| <code>energy?</code> | <code>&#x27;hp&#x27;&#124;&#x27;mana&#x27;&#124;&#x27;stamina&#x27;&#124;&#x27;bionic&#x27;&#124;&#x27;vitamin&#x27;&#124;&#x27;none&#x27;</code> | Native resource consumed by spells; defaults to none. |
+| <code>vitamin?</code> | <code>string</code> | Required native Vitamin id when energy is vitamin. |
+| <code>energy_color?</code> | <code>string</code> | Native color name used for the resource display; defaults to cyan. |
+| <code>cannot_cast_message?</code> | <code>string</code> | Message shown when a casting restriction is active. |
+| <code>max_book_level?</code> | <code>integer</code> | Maximum level learnable from books; omitted means no type-level override. |
+| <code>failure_cost_fraction?</code> | <code>number</code> | Non-negative default fraction of the successful spell cost paid on failure. |
+| <code>failure_experience_fraction?</code> | <code>number</code> | Non-negative default fraction of casting experience awarded on failure. |
+
+#### `MapExtraCollectionDefinitionOptions` {#mapextracollectiondefinitionoptions}
+
+<!-- ccb-lua-class:MapExtraCollectionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3600</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3600)
+
+Data structure for map extra collection definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable map-extra collection id. |
+| <code>chance?</code> | <code>integer</code> | Non-negative collection selection chance; defaults to zero. |
+
+#### `MapExtraDefinitionOptions` {#mapextradefinitionoptions}
+
+<!-- ccb-lua-class:MapExtraDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4830)
+
+Data structure for map extra definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable map-extra id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing map-extra name. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Map-extra description. |
+| <code>generator_id?</code> | <code>string</code> | ID in the selected native generator registry. |
+| <code>generator_method?</code> | <code>&#x27;null&#x27;&#124;&#x27;map_extra_function&#x27;&#124;&#x27;mapgen&#x27;&#124;&#x27;update_mapgen&#x27;</code> | Defaults to `null`. |
+| <code>autonote_visibility?</code> | <code>&#x27;none&#x27;&#124;&#x27;always&#x27;&#124;&#x27;vague&#x27;&#124;&#x27;outlines&#x27;&#124;&#x27;details&#x27;&#124;&#x27;full&#x27;&#124;&#x27;same_tile&#x27;</code> | Defaults to `none`. |
+| <code>z_levels?</code> | <code>integer[]</code> | Inclusive minimum and maximum z levels. Defaults to all levels. |
+| <code>symbol?</code> | <code>string</code> | Single map symbol character. |
+| <code>color?</code> | <code>string</code> | Native color name. |
+
+#### `MapTileToken` {#maptiletoken}
+
+<!-- ccb-lua-class:MapTileToken -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L508)
+
+Data structure for map tile token.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Explicit absolute map-square position captured by this token. |
+| <code>runtime_generation</code> | <code>integer</code> | Lua Platform runtime generation bound at issuance. |
+| <code>world_generation</code> | <code>integer</code> | World generation bound at issuance. |
+| <code>owner_generation</code> | <code>integer</code> | Active map-token owner generation; changes on runtime/world/map reset. |
+| <code>is_valid</code> | <code>fun(self: MapTileToken): boolean</code> | False when the owner/runtime/world, z-level, bounds, or loaded bubble no longer match. |
+
+#### `MapgenTransactionFootprint` {#mapgentransactionfootprint}
+
+<!-- ccb-lua-class:MapgenTransactionFootprint -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13863)
+
+Data structure for mapgen transaction footprint.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>min_submap_x</code> | <code>integer</code> | Inclusive minimum submap x offset relative to the target OMT. |
+| <code>max_submap_x</code> | <code>integer</code> | Inclusive maximum submap x offset relative to the target OMT. |
+| <code>min_submap_y</code> | <code>integer</code> | Inclusive minimum submap y offset relative to the target OMT. |
+| <code>max_submap_y</code> | <code>integer</code> | Inclusive maximum submap y offset relative to the target OMT. |
+| <code>min_z</code> | <code>integer</code> | Inclusive minimum z-level in the transactional footprint. |
+| <code>max_z</code> | <code>integer</code> | Inclusive maximum z-level in the transactional footprint. |
+| <code>complete_omt_z_stack</code> | <code>boolean</code> | True when the footprint covers the complete target OMT z-stack. |
+
+#### `MapgenTransactionResult` {#mapgentransactionresult}
+
+<!-- ccb-lua-class:MapgenTransactionResult -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13872)
+
+Data structure for mapgen transaction result.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>state</code> | <code>&#x27;committed&#x27;</code> | Committed native transaction state; this value is published only after commit. |
+| <code>code</code> | <code>&#x27;committed&#x27;</code> | Stable native transaction success code. |
+| <code>message</code> | <code>&#x27;&#x27;</code> | Empty native transaction diagnostic on success. |
+| <code>footprint</code> | [<code>MapgenTransactionFootprint</code>](#mapgentransactionfootprint) | Exact valid transactional footprint committed by native mapgen. |
+| <code>target</code> | [<code>OvermapTileToken</code>](#overmaptiletoken) | Exact target token supplied to the transaction. |
+| <code>update</code> | [<code>MapgenUpdateToken</code>](#mapgenupdatetoken) | Exact update token supplied to the transaction. |
+
+#### `MapgenUpdateToken` {#mapgenupdatetoken}
+
+<!-- ccb-lua-class:MapgenUpdateToken -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13856</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13856)
+
+Data structure for mapgen update token.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;update_mapgen&gt; Typed identity of the registered update-mapgen definition. |
+| <code>runtime_generation</code> | <code>integer</code> | Lua Platform runtime generation bound at issuance. |
+| <code>world_generation</code> | <code>integer</code> | World generation bound at issuance. |
+| <code>owner_is_current</code> | <code>fun(self: MapgenUpdateToken): boolean</code> | False when the issuing runtime owner is no longer live. |
+| <code>is_valid</code> | <code>fun(self: MapgenUpdateToken): boolean</code> | False when the owner, runtime, world, or registered update-mapgen identity is stale. |
+
+#### `MartialArtDefinitionOptions` {#martialartdefinitionoptions}
+
+<!-- ccb-lua-class:MartialArtDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4455</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4455)
+
+Data structure for martial art definition options.
+
+**Fields (18):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable martial-art style id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing style name; plural text is rejected. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Style description; plural text is rejected. |
+| <code>initiate_avatar?</code> | <code>string&#124;LocalizedText</code> | Message shown when the avatar starts the style; plural text is rejected. |
+| <code>initiate_npc?</code> | <code>string&#124;LocalizedText</code> | Message shown when an NPC starts the style; plural text is rejected. |
+| <code>priority?</code> | <code>integer</code> | Style selection priority; defaults to 0. |
+| <code>primary_skill?</code> | <code>string</code> | Primary skill id; empty means unarmed. |
+| <code>learn_difficulty?</code> | <code>integer</code> | Non-negative learning difficulty. |
+| <code>teachable?</code> | <code>boolean</code> | Whether the style is teachable; defaults to true. |
+| <code>arm_block?</code> | <code>integer</code> | Arm-block effectiveness from zero through 100. |
+| <code>leg_block?</code> | <code>integer</code> | Leg-block effectiveness from zero through 100. |
+| <code>arm_block_with_bio_armor_arms?</code> | <code>boolean</code> | Arm blocking works with bionic arms. |
+| <code>leg_block_with_bio_armor_legs?</code> | <code>boolean</code> | Leg blocking works with bionic legs. |
+| <code>strictly_unarmed?</code> | <code>boolean</code> | Punch daggers and similar only. |
+| <code>strictly_melee?</code> | <code>boolean</code> | A melee weapon is required. |
+| <code>allow_all_weapons?</code> | <code>boolean</code> | Any weapon or unarmed works. |
+| <code>force_unarmed?</code> | <code>boolean</code> | Never use weapons with this style. |
+| <code>prevent_weapon_blocking?</code> | <code>boolean</code> | Weapon blocking is disabled. |
+
+#### `MaterialDefinitionOptions` {#materialdefinitionoptions}
+
+<!-- ccb-lua-class:MaterialDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6308</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6308)
+
+Data structure for material definition options.
+
+**Fields (22):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable material id. |
+| <code>copy_from?</code> | <code>string</code> | Native material or abstract to inherit. Omitted options retain the parent's values. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name. Fresh definitions default to the id. Plural text is rejected. |
+| <code>salvaged_into?</code> | <code>string</code> | Item id produced by salvage. |
+| <code>repaired_with?</code> | <code>string&#124;string[]</code> | One repair item id or a dense array of repair item ids; repair accepts any one of them. |
+| <code>repaired_with_name?</code> | <code>string&#124;LocalizedText</code> | Display name that overrides the automatic enumeration of the repaired_with items. |
+| <code>bash_damage_verb?</code> | <code>string&#124;LocalizedText</code> | Bash damage verb; plural text is rejected. |
+| <code>cut_damage_verb?</code> | <code>string&#124;LocalizedText</code> | Cut damage verb; plural text is rejected. |
+| <code>chip_resistance?</code> | <code>integer</code> | Non-negative native resistance. |
+| <code>breathability?</code> | <code>integer</code> | Native breathability rank from zero through five. |
+| <code>repair_difficulty?</code> | <code>integer</code> | Native skill difficulty. |
+| <code>wind_resistance?</code> | <code>integer</code> | Percentage from zero through 100. |
+| <code>density?</code> | <code>number</code> | Positive relative density. |
+| <code>sheet_thickness?</code> | <code>number</code> | Non-negative sheet thickness. |
+| <code>specific_heat_liquid?</code> | <code>number</code> | Numeric value for specific heat liquid. |
+| <code>specific_heat_solid?</code> | <code>number</code> | Numeric value for specific heat solid. |
+| <code>latent_heat?</code> | <code>number</code> | Numeric value for latent heat. |
+| <code>freezing_point?</code> | <code>number</code> | Celsius. |
+| <code>rotting?</code> | <code>boolean</code> | Boolean flag for rotting. |
+| <code>soft?</code> | <code>boolean</code> | Boolean flag for soft. |
+| <code>uncomfortable?</code> | <code>boolean</code> | Boolean flag for uncomfortable. |
+| <code>conductive?</code> | <code>boolean</code> | Boolean flag for conductive. |
+
+#### `MigrationDefinition` {#migrationdefinition}
+
+<!-- ccb-lua-class:MigrationDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4893</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4893)
+
+Data structure for migration definition.
+
+#### `MigrationDefinitionOptions` {#migrationdefinitionoptions}
+
+<!-- ccb-lua-class:MigrationDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4888</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4888)
+
+Data structure for migration definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>kind</code> | <code>&#x27;bionic&#x27;&#124;&#x27;effect&#x27;&#124;&#x27;field_type&#x27;&#124;&#x27;furniture&#x27;&#124;&#x27;oter&#x27;&#124;&#x27;overmap_special&#x27;&#124;&#x27;proficiency&#x27;&#124;&#x27;terrain&#x27;&#124;&#x27;trap&#x27;&#124;&#x27;var&#x27;&#124;&#x27;vehicle_part&#x27;</code> | Native migration target kind. |
+| <code>from</code> | <code>string</code> | Legacy id being migrated. |
+| <code>to?</code> | <code>string</code> | New id; empty means removed. |
+
+#### `MissionDefinitionOptions` {#missiondefinitionoptions}
+
+<!-- ccb-lua-class:MissionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7415</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7415)
+
+Data structure for mission definition options.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
+| <code>goal?</code> | <code>string</code> | Native mission goal enum. |
+| <code>difficulty?</code> | <code>integer</code> | Native mission difficulty. |
+| <code>value?</code> | <code>integer</code> | Mission reward value. |
+| <code>origins?</code> | <code>string[]</code> | Native mission origin enums. |
+| <code>item?</code> | <code>string</code> | Item required by find-item goals. |
+| <code>item_count?</code> | <code>integer</code> | Required item count; defaults to one. |
+| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
+
+#### `ModMigrationDefinitionOptions` {#modmigrationdefinitionoptions}
+
+<!-- ccb-lua-class:ModMigrationDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8101</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8101)
+
+Data structure for mod migration definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Old Mod ID in a saved world. |
+| <code>replace_with?</code> | <code>string</code> | Successor Mod ID. |
+| <code>removal_reason?</code> | <code>string&#124;LocalizedText</code> | Shown on removal when there is no successor. |
+
+#### `MonsterAdjustmentDefinition` {#monsteradjustmentdefinition}
+
+<!-- ccb-lua-class:MonsterAdjustmentDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4929)
+
+Data structure for monster adjustment definition.
+
+#### `MonsterAdjustmentDefinitionOptions` {#monsteradjustmentdefinitionoptions}
+
+<!-- ccb-lua-class:MonsterAdjustmentDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4921</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4921)
+
+Data structure for monster adjustment definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>species</code> | <code>string</code> | Native species id adjusted by this entry. |
+| <code>stat?</code> | <code>string</code> | Stat name adjusted (speed, hp, armor...). |
+| <code>stat_adjust?</code> | <code>number</code> | Stat multiplier; defaults to 1. |
+| <code>flag?</code> | <code>string</code> | Monster flag toggled by this entry. |
+| <code>flag_val?</code> | <code>boolean</code> | Flag value; defaults to false. |
+| <code>special?</code> | <code>string</code> | Special attack adjusted by this entry. |
+
+#### `MonsterAttackDefinitionOptions` {#monsterattackdefinitionoptions}
+
+<!-- ccb-lua-class:MonsterAttackDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2455</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2455)
+
+Data structure for monster attack definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native monster-attack id. |
+| <code>cooldown?</code> | <code>number</code> | Finite non-negative default cooldown; defaults to one turn. |
+| <code>policy?</code> | <code>string</code> | Named Lua handler returning one boolean. |
+
+#### `MonsterDefenseDefinitionOptions` {#monsterdefensedefinitionoptions}
+
+<!-- ccb-lua-class:MonsterDefenseDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3130</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3130)
+
+Data structure for monster defense definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Native defense id. |
+| <code>chance</code> | <code>integer</code> | Trigger probability from zero through 100. |
+
+#### `MonsterDefinitionOptions` {#monsterdefinitionoptions}
+
+<!-- ccb-lua-class:MonsterDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3134)
+
+Data structure for monster definition options.
+
+**Fields (44):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native monster id. |
+| <code>copy_from?</code> | <code>string</code> | Concrete monster or native abstract to inherit before data finalization. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Counted name. Omit to keep the inherited name. |
+| <code>defense?</code> | [<code>MonsterDefenseDefinitionOptions</code>](#monsterdefensedefinitionoptions) | Native reaction when the monster is struck. |
+| <code>plural_name?</code> | <code>string</code> | Player-facing plural name. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing description. |
+| <code>symbol?</code> | <code>string</code> | Exactly one display-cell glyph. |
+| <code>color?</code> | <code>string</code> | Native color name. |
+| <code>color_grading_mask?</code> | [<code>CcbColorGradingMask</code>](services-world.md#ccbcolorgradingmask) | Default sprite mask for instances of this monster type. |
+| <code>looks_like?</code> | <code>string</code> | Tileset fallback id. |
+| <code>body_type?</code> | <code>string</code> | Native visual body-type tag. |
+| <code>default_faction?</code> | <code>string</code> | Existing or same-transaction MonsterFaction id. Omit to inherit the parent's faction. |
+| <code>harvest?</code> | <code>string</code> | Existing or same-transaction Harvest id; defaults to `human`. |
+| <code>dissect?</code> | <code>string</code> | Existing or same-transaction Harvest id. |
+| <code>decay?</code> | <code>string</code> | Existing or same-transaction Harvest id. |
+| <code>speed_description?</code> | <code>string</code> | Existing or same-transaction SpeedDescription id. |
+| <code>death_drops?</code> | <code>string</code> | Existing or same-transaction ItemGroup id. |
+| <code>death_corpse_type?</code> | <code>&#x27;NORMAL&#x27;&#124;&#x27;SPLATTER&#x27;&#124;&#x27;BROKEN&#x27;&#124;&#x27;NO_CORPSE&#x27;</code> | Native corpse disposition; defaults to NORMAL. |
+| <code>death_message?</code> | <code>string&#124;LocalizedText</code> | Death message with the native monster-name `%s` substitution. |
+| <code>volume_ml?</code> | <code>integer</code> | Positive native volume. |
+| <code>weight_grams?</code> | <code>integer</code> | Positive native mass. |
+| <code>phase?</code> | <code>&#x27;null&#x27;&#124;&#x27;solid&#x27;&#124;&#x27;liquid&#x27;&#124;&#x27;gas&#x27;&#124;&#x27;plasma&#x27;</code> | Configuration field for phase. |
+| <code>difficulty_adjustment?</code> | <code>integer</code> | Integer value for difficulty adjustment. |
+| <code>hp?</code> | <code>integer</code> | Positive base HP before world scaling. |
+| <code>speed?</code> | <code>integer</code> | Non-negative base speed before world scaling. |
+| <code>aggression?</code> | <code>integer</code> | Value from -100 through 100. |
+| <code>morale?</code> | <code>integer</code> | Integer value for morale. |
+| <code>tracking_distance?</code> | <code>integer</code> | At least three tiles. |
+| <code>attack_cost?</code> | <code>integer</code> | Non-negative move cost. |
+| <code>grab_strength?</code> | <code>integer</code> | Native non-negative grab intensity; defaults to one. |
+| <code>melee_skill?</code> | <code>integer</code> | Non-negative melee skill. |
+| <code>melee_dice?</code> | <code>integer</code> | Non-negative bonus bash dice. |
+| <code>melee_sides?</code> | <code>integer</code> | Non-negative sides per bonus die. |
+| <code>melee_armor_penetration?</code> | <code>integer</code> | Integer value for melee armor penetration. |
+| <code>dodge?</code> | <code>integer</code> | Non-negative dodge skill. |
+| <code>vision_day?</code> | <code>integer</code> | Non-negative daylight vision. |
+| <code>vision_night?</code> | <code>integer</code> | Non-negative dark vision. |
+| <code>regenerates?</code> | <code>integer</code> | HP regenerated per turn. |
+| <code>bleed_rate?</code> | <code>integer</code> | Non-negative percentage. |
+| <code>status_chance_multiplier?</code> | <code>number</code> | Finite value from zero through five. |
+| <code>luminance?</code> | <code>number</code> | Finite non-negative light emission. |
+| <code>regenerates_in_dark?</code> | <code>boolean</code> | Boolean flag for regenerates in dark. |
+| <code>regenerates_morale?</code> | <code>boolean</code> | Boolean flag for regenerates morale. |
+| <code>aggressive_to_characters?</code> | <code>boolean</code> | Boolean flag for aggressive to characters. |
+
+#### `MonsterFactionDefinitionOptions` {#monsterfactiondefinitionoptions}
+
+<!-- ccb-lua-class:MonsterFactionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3350)
+
+Data structure for monster faction definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable monster-faction id. |
+| <code>base?</code> | <code>string</code> | Native MonsterFaction id inherited when no direct relation exists; defaults to the sentinel root. |
+
+#### `MonsterFlagDefinition` {#monsterflagdefinition}
+
+<!-- ccb-lua-class:MonsterFlagDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3292)
+
+Data structure for monster flag definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `MonsterFlagDefinitionOptions` {#monsterflagdefinitionoptions}
+
+<!-- ccb-lua-class:MonsterFlagDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3289)
+
+Data structure for monster flag definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable monster-flag id. |
+
+#### `MonsterGroupDefinitionOptions` {#monstergroupdefinitionoptions}
+
+<!-- ccb-lua-class:MonsterGroupDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2292)
+
+Data structure for monster group definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable monster-group id. |
+| <code>default_monster?</code> | <code>string</code> | Native monster id used when no entry rolls. |
+| <code>is_animal?</code> | <code>boolean</code> | Marks the group as animal-only for missions. |
+| <code>is_safe?</code> | <code>boolean</code> | Sets the native safe-group flag. |
+| <code>load_mode?</code> | <code>&#x27;append&#x27;&#124;&#x27;replace&#x27;</code> | Use with content.add to place a group layer at this Mod's load position. Append creates the group if needed. Replace starts with an empty group. |
+
+#### `MoodFaceDefinitionOptions` {#moodfacedefinitionoptions}
+
+<!-- ccb-lua-class:MoodFaceDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3423</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3423)
+
+Data structure for mood face definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable mood-face table id. |
+
+#### `MoraleTypeDefinition` {#moraletypedefinition}
+
+<!-- ccb-lua-class:MoraleTypeDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3267)
+
+Data structure for morale type definition.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>text</code> | <code>fun(self:MoraleTypeDefinition, text:string&#124;LocalizedText):MoraleTypeDefinition</code> | Translatable text for text. |
+
+#### `MoraleTypeDefinitionOptions` {#moraletypedefinitionoptions}
+
+<!-- ccb-lua-class:MoraleTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3262)
+
+Data structure for morale type definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable morale-type id. |
+| <code>text</code> | <code>string&#124;LocalizedText</code> | Player-facing description; may contain one `%s` item-name placeholder. |
+| <code>permanent?</code> | <code>boolean</code> | Whether morale instances of this type are permanent. |
+
+#### `MovementModeDefinitionOptions` {#movementmodedefinitionoptions}
+
+<!-- ccb-lua-class:MovementModeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5016</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5016)
+
+Data structure for movement mode definition options.
+
+**Fields (15):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable movement-mode id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing mode name; defaults to id. Plural text is rejected. |
+| <code>kind?</code> | <code>&#x27;prone&#x27;&#124;&#x27;crouching&#x27;&#124;&#x27;walking&#x27;&#124;&#x27;running&#x27;</code> | Native posture/movement category. |
+| <code>character_symbol</code> | <code>string</code> | Exactly one Unicode codepoint used in character state. |
+| <code>panel_symbol</code> | <code>string</code> | Exactly one Unicode codepoint used by the movement panel. |
+| <code>panel_color?</code> | <code>string</code> | Native panel color; defaults to white. |
+| <code>symbol_color?</code> | <code>string</code> | Native character-symbol color; defaults to white. |
+| <code>exertion?</code> | <code>number</code> | Non-negative metabolic activity level; defaults to 1. |
+| <code>riding_exertion?</code> | <code>number</code> | Non-negative metabolic level while riding; defaults to zero. |
+| <code>stamina_multiplier?</code> | <code>number</code> | Non-negative stamina cost multiplier; defaults to one. |
+| <code>sound_multiplier?</code> | <code>number</code> | Non-negative movement sound multiplier; defaults to one. |
+| <code>speed_multiplier?</code> | <code>number</code> | Positive movement-speed multiplier; defaults to one. |
+| <code>mech_power_kilojoules?</code> | <code>integer</code> | Non-negative mech energy cost; defaults to two. |
+| <code>swim_speed_modifier?</code> | <code>integer</code> | Native swim-speed adjustment; defaults to zero. |
+| <code>stop_hauling?</code> | <code>boolean</code> | Whether entering the mode stops hauling. |
+
+#### `MutationCategoryDefinition` {#mutationcategorydefinition}
+
+<!-- ccb-lua-class:MutationCategoryDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3390</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3390)
+
+Data structure for mutation category definition.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name</code> | <code>fun(self:MutationCategoryDefinition, text:string&#124;LocalizedText):MutationCategoryDefinition</code> | Translatable text for name. |
+| <code>mutagen_message</code> | <code>fun(self:MutationCategoryDefinition, text:string&#124;LocalizedText):MutationCategoryDefinition</code> | Translatable text for mutagen message. |
+
+#### `MutationCategoryDefinitionOptions` {#mutationcategorydefinitionoptions}
+
+<!-- ccb-lua-class:MutationCategoryDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3377)
+
+Data structure for mutation category definition options.
+
+**Fields (11):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable mutation-category id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing category name; defaults to id. |
+| <code>threshold_mutation?</code> | <code>string</code> | Native Mutation id granted at the threshold. |
+| <code>mutagen_message</code> | <code>string&#124;LocalizedText</code> | Player-facing message after consuming category mutagen. |
+| <code>memorial_message?</code> | <code>string</code> | Memorial text after crossing the threshold. |
+| <code>vitamin?</code> | <code>string</code> | Native Vitamin id used as category mutagen; defaults to `null`. |
+| <code>threshold_minimum?</code> | <code>integer</code> | Non-negative vitamin amount required for a threshold attempt. |
+| <code>base_removal_chance?</code> | <code>integer</code> | Starting-trait removal chance from zero through 100. |
+| <code>base_removal_cost_multiplier?</code> | <code>number</code> | Finite non-negative vitamin-cost multiplier. |
+| <code>work_in_progress?</code> | <code>boolean</code> | Marks an intentionally unfinished content category. |
+| <code>skip_consistency_test?</code> | <code>boolean</code> | Skips category consistency review for dummy-only categories. |
+
+#### `MutationDefinitionOptions` {#mutationdefinitionoptions}
+
+<!-- ccb-lua-class:MutationDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7435</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7435)
+
+Data structure for mutation definition options.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>on_activate?</code> | <code>string</code> | Registered handler called after native activation costs with a MutationActivationPayload. Requires active=true. |
+| <code>on_deactivate?</code> | <code>string</code> | Registered handler called after native deactivation and enchantment updates with a MutationActivationPayload, including repeated native deactivation. Requires active=true. |
+| <code>activation_stays_on?</code> | <code>boolean</code> | Keep the mutation powered after on_activate. Defaults to false. |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
+| <code>description</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
+| <code>activation_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for activation message. |
+| <code>spawn_item_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for spawn item message. |
+| <code>ranged_mutation_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for ranged mutation message. |
+| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
+
+#### `MutationTypeDefinition` {#mutationtypedefinition}
+
+<!-- ccb-lua-class:MutationTypeDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3366</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3366)
+
+Data structure for mutation type definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `MutationTypeDefinitionOptions` {#mutationtypedefinitionoptions}
+
+<!-- ccb-lua-class:MutationTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3363</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3363)
+
+Data structure for mutation type definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable mutation-type grouping id. |
+
+#### `NamedColorDefinition` {#namedcolordefinition}
+
+<!-- ccb-lua-class:NamedColorDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3467</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3467)
+
+Data structure for named color definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>name</code> | <code>string</code> | String or ID for name. |
+
+#### `NamedColorDefinitionOptions` {#namedcolordefinitionoptions}
+
+<!-- ccb-lua-class:NamedColorDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3460</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3460)
+
+Data structure for named color definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>name</code> | <code>string</code> | Stable player-facing color name. |
+| <code>red?</code> | <code>integer</code> | Red channel from 0 through 255. |
+| <code>green?</code> | <code>integer</code> | Green channel from 0 through 255. |
+| <code>blue?</code> | <code>integer</code> | Blue channel from 0 through 255. |
+| <code>alpha?</code> | <code>integer</code> | Alpha channel from 0 through 255; defaults to 255. |
+
+#### `NestedRecipeCategoryDefinitionOptions` {#nestedrecipecategorydefinitionoptions}
+
+<!-- ccb-lua-class:NestedRecipeCategoryDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2079</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2079)
+
+Data structure for nested recipe category definition options.
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable nested-category recipe id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing nested category name; plural text is rejected. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing category description; plural text is rejected. |
+| <code>category</code> | <code>string</code> | Native crafting category id. |
+| <code>subcategory</code> | <code>string</code> | Native crafting subcategory id. |
+| <code>activity_level?</code> | <code>number</code> | Positive exertion multiplier; defaults to no exercise. |
+| <code>skill?</code> | <code>string</code> | Native primary skill used until a member supplies its own; omitted means none. |
+| <code>difficulty?</code> | <code>integer</code> | Native difficulty before member difficulty is derived. Defaults to 0. |
+
+#### `NpcClassDefinition` {#npcclassdefinition}
+
+<!-- ccb-lua-class:NpcClassDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6594</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6594)
+
+Data structure for npc class definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `NpcClassDefinitionOptions` {#npcclassdefinitionoptions}
+
+<!-- ccb-lua-class:NpcClassDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6573)
+
+Data structure for npc class definition options.
+
+**Fields (19):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable NPC-class id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing class name; defaults to id. Plural text is rejected. |
+| <code>job_description?</code> | <code>string&#124;LocalizedText</code> | Player-facing job description; plural text is rejected. |
+| <code>common?</code> | <code>boolean</code> | Whether random NPC generation may select the class. |
+| <code>sells_belongings?</code> | <code>boolean</code> | Whether the NPC sells personal belongings. |
+| <code>worn?</code> | <code>string</code> | Existing starting worn item-group id. |
+| <code>carry?</code> | <code>string</code> | Existing starting carried item-group id. |
+| <code>weapon?</code> | <code>string</code> | Existing starting weapon item-group id. |
+| <code>traits?</code> | <code>string</code> | Existing or same-transaction trait-group id. |
+| <code>consumption_rates?</code> | <code>string</code> | Existing shopkeeper-consumption-rates id. |
+| <code>whitelist?</code> | <code>string</code> | Existing or same-transaction shopkeeper whitelist id. |
+| <code>strength?</code> | [<code>NpcDistribution</code>](class-index.md#npcdistribution) | Configuration field for strength. |
+| <code>dexterity?</code> | [<code>NpcDistribution</code>](class-index.md#npcdistribution) | Configuration field for dexterity. |
+| <code>intelligence?</code> | [<code>NpcDistribution</code>](class-index.md#npcdistribution) | Configuration field for intelligence. |
+| <code>perception?</code> | [<code>NpcDistribution</code>](class-index.md#npcdistribution) | Configuration field for perception. |
+| <code>skills?</code> | <code>table&lt;string, number&#124;NpcDistribution&gt;</code> | Base skill distributions keyed by skill id. |
+| <code>bonus_skills?</code> | <code>table&lt;string, number&#124;NpcDistribution&gt;</code> | Bonus skill distributions keyed by skill id. |
+| <code>shop_groups?</code> | <code>NpcShopGroupOptions[]</code> | Array list for shop groups. |
+| <code>price_rules?</code> | <code>NpcPriceRuleOptions[]</code> | Array list for price rules. |
+
+#### `NpcDefinition` {#npcdefinition}
+
+<!-- ccb-lua-class:NpcDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6619</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6619)
+
+Data structure for npc definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `NpcDefinitionOptions` {#npcdefinitionoptions}
+
+<!-- ccb-lua-class:NpcDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6598</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6598)
+
+Data structure for npc definition options.
+
+**Fields (16):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable NPC-template id. |
+| <code>unique_name?</code> | <code>string&#124;LocalizedText</code> | Fixed personal name; plural text is rejected. |
+| <code>suffix?</code> | <code>string&#124;LocalizedText</code> | Display-name suffix; plural text is rejected. |
+| <code>temporary_suffix?</code> | <code>string&#124;LocalizedText</code> | Temporary display-name suffix; plural text is rejected. |
+| <code>gender?</code> | <code>&#x27;male&#x27;&#124;&#x27;female&#x27;&#124;&#x27;random&#x27;</code> | Configuration field for gender. |
+| <code>class</code> | <code>string</code> | Existing or same-transaction NPC-class id. |
+| <code>faction?</code> | <code>string</code> | Existing or same-transaction faction id. |
+| <code>attitude?</code> | <code>integer</code> | Native NPC-attitude value. |
+| <code>mission?</code> | <code>string</code> | Native NPC-mission enum name. |
+| <code>chat?</code> | <code>string</code> | Initial dialogue topic id. |
+| <code>stole_item_chat?</code> | <code>string</code> | Stolen-item dialogue topic id. |
+| <code>snippets?</code> | <code>table&lt;string, string&#124;LocalizedText&gt;</code> | Snippet slot ids mapped to singular player-facing text. |
+| <code>personality?</code> | <code>{aggression: integer, bravery: integer, collector: integer, altruism: integer}</code> | Generated personality overrides. |
+| <code>age?</code> | <code>integer</code> | Fixed generated age. |
+| <code>height?</code> | <code>integer</code> | Fixed generated height in centimeters. |
+| <code>on_death?</code> | <code>string</code> | Registered handler receiving CcbNpcDeathContext. |
+
+#### `OmtPlaceholderDefinitionOptions` {#omtplaceholderdefinitionoptions}
+
+<!-- ccb-lua-class:OmtPlaceholderDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5744</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5744)
+
+Data structure for omt placeholder definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable overmap terrain placeholder id. |
+| <code>grid</code> | <code>string[]</code> | Exactly 24 strings of 24 binary cells (`0` or `1`). |
+
+#### `OptionSliderDefinitionOptions` {#optionsliderdefinitionoptions}
+
+<!-- ccb-lua-class:OptionSliderDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5684)
+
+Data structure for option slider definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable option slider id. |
+| <code>name</code> | <code>string</code> | Display name. |
+| <code>context?</code> | <code>string</code> | Option-page context. |
+| <code>default_level?</code> | <code>integer</code> | Default level; defaults to zero. |
+| <code>levels</code> | <code>OptionSliderLevel[]</code> | One or more densely numbered levels. |
+
+#### `OrderedAmmunitionTypeOptions` {#orderedammunitiontypeoptions}
+
+<!-- ccb-lua-class:OrderedAmmunitionTypeOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7860</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7860)
+
+Data structure for ordered ammunition type options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
+| <code>default_item</code> | <code>string</code> | String or ID for default item. |
+
+#### `OrderedMagicType` {#orderedmagictype}
+
+<!-- ccb-lua-class:OrderedMagicType -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8024</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8024)
+
+Data structure for ordered magic type.
+
+**Fields (14):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id?</code> | <code>string</code> | Set id or abstract. |
+| <code>abstract?</code> | <code>string</code> | String or ID for abstract. |
+| <code>copy_from?</code> | <code>string</code> | Parent magic type or abstract id. |
+| <code>get_level_formula?</code> | <code>string</code> | Named Lua handler receiving `{ magic_type_id, spell_id, phase, input, experience, caster }` (`phase = "level_for_experience"`) and returning a non-negative level, paired with exp_for_level_formula. |
+| <code>exp_for_level_formula?</code> | <code>string</code> | Named Lua handler receiving `{ magic_type_id, spell_id, phase, input, level, caster }` (`phase = "experience_for_level"`) and returning non-negative required experience. |
+| <code>casting_xp_formula?</code> | <code>string</code> | Named Lua handler receiving `{ magic_type_id, spell_id, phase, input, caster }` (`phase = "casting_experience"`) and returning non-negative casting experience. |
+| <code>failure_chance_formula?</code> | <code>string</code> | Named Lua handler receiving `{ magic_type_id, spell_id, phase, input, caster }` (`phase = "failure_chance"`) and returning a failure chance in `0..1`. |
+| <code>energy_source?</code> | <code>string&#124;StaticSpellEnergy</code> | Configuration field for energy source. |
+| <code>cannot_cast_flags?</code> | <code>string&#124;string[]</code> | Native blocking Character flags, added to inherited flags. |
+| <code>cannot_cast_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for cannot cast message. |
+| <code>max_book_level?</code> | <code>integer</code> | Integer value for max book level. |
+| <code>failure_cost_fraction?</code> | <code>number</code> | Fraction of the casting cost paid on failure. Defaults to 0. |
+| <code>failure_experience_fraction?</code> | <code>number</code> | Fraction of casting experience gained on failure. Defaults to 0.2. |
+| <code>on_failure?</code> | <code>string</code> | Handler for a new magic type. Children inherit it with its defining Mod. |
+
+#### `OrderedMapExtraCollectionOptions` {#orderedmapextracollectionoptions}
+
+<!-- ccb-lua-class:OrderedMapExtraCollectionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8073</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8073)
+
+Data structure for ordered map extra collection options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | String or ID for copy from. |
+| <code>chance?</code> | <code>integer</code> | Integer value for chance. |
+| <code>extras?</code> | <code>WeightedMapExtra[]</code> | Array list for extras. |
+| <code>add_extras?</code> | <code>WeightedMapExtra[]</code> | Array list for add extras. |
+
+#### `OrderedMapExtraGenerator` {#orderedmapextragenerator}
+
+<!-- ccb-lua-class:OrderedMapExtraGenerator -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7878</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7878)
+
+Data structure for ordered map extra generator.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>method</code> | <code>&quot;null&quot;&#124;&quot;mapgen&quot;&#124;&quot;update_mapgen&quot;&#124;&quot;map_extra_function&quot;</code> | Configuration field for method. |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `OrderedMapExtraOptions` {#orderedmapextraoptions}
+
+<!-- ccb-lua-class:OrderedMapExtraOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7882</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7882)
+
+Data structure for ordered map extra options.
+
+**Fields (11):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | String or ID for copy from. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
+| <code>generator?</code> | [<code>OrderedMapExtraGenerator</code>](#orderedmapextragenerator) | Configuration field for generator. |
+| <code>symbol?</code> | <code>string</code> | String or ID for symbol. |
+| <code>color?</code> | <code>string</code> | String or ID for color. |
+| <code>visibility?</code> | <code>string</code> | String or ID for visibility. |
+| <code>z_levels?</code> | <code>[integer, integer]</code> | Configuration field for z levels. |
+| <code>flags?</code> | <code>string[]</code> | Array list for flags. |
+| <code>add_flags?</code> | <code>string[]</code> | Array list for add flags. |
+
+#### `OrderedRegionSettingsForest` {#orderedregionsettingsforest}
+
+<!-- ccb-lua-class:OrderedRegionSettingsForest -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7952)
+
+Data structure for ordered region settings forest.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>noise_threshold_forest?</code> | <code>number</code> | Numeric value for noise threshold forest. |
+| <code>noise_threshold_forest_thick?</code> | <code>number</code> | Numeric value for noise threshold forest thick. |
+| <code>noise_threshold_swamp_adjacent_water?</code> | <code>number</code> | Numeric value for noise threshold swamp adjacent water. |
+| <code>noise_threshold_swamp_isolated?</code> | <code>number</code> | Numeric value for noise threshold swamp isolated. |
+| <code>forest_threshold_limit?</code> | <code>number</code> | Numeric value for forest threshold limit. |
+| <code>river_floodplain_buffer_distance_min?</code> | <code>integer</code> | Integer value for river floodplain buffer distance min. |
+| <code>river_floodplain_buffer_distance_max?</code> | <code>integer</code> | Integer value for river floodplain buffer distance max. |
+| <code>forest_threshold_increase?</code> | <code>[number,number,number,number]</code> | North, east, south and west. |
+
+#### `OrderedRegionSettingsForestMapgen` {#orderedregionsettingsforestmapgen}
+
+<!-- ccb-lua-class:OrderedRegionSettingsForestMapgen -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7983)
+
+Data structure for ordered region settings forest mapgen.
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>biomes?</code> | <code>string[]</code> | Array list for biomes. |
+| <code>add_biomes?</code> | <code>string[]</code> | Array list for add biomes. |
+
+#### `OrderedRegionSettingsForestTrail` {#orderedregionsettingsforesttrail}
+
+<!-- ccb-lua-class:OrderedRegionSettingsForestTrail -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7967</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7967)
+
+Data structure for ordered region settings forest trail.
+
+**Fields (11):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>chance?</code> | <code>integer</code> | Integer value for chance. |
+| <code>border_point_chance?</code> | <code>integer</code> | Integer value for border point chance. |
+| <code>minimum_forest_size?</code> | <code>integer</code> | Integer value for minimum forest size. |
+| <code>random_point_min?</code> | <code>integer</code> | Integer value for random point min. |
+| <code>random_point_max?</code> | <code>integer</code> | Integer value for random point max. |
+| <code>random_point_size_scalar?</code> | <code>integer</code> | Integer value for random point size scalar. |
+| <code>trailhead_chance?</code> | <code>integer</code> | Integer value for trailhead chance. |
+| <code>trailhead_road_distance?</code> | <code>integer</code> | Integer value for trailhead road distance. |
+| <code>trailheads?</code> | <code>RegionWeightedId[]</code> | Array list for trailheads. |
+
+#### `OrderedRegionSettingsLake` {#orderedregionsettingslake}
+
+<!-- ccb-lua-class:OrderedRegionSettingsLake -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7913)
+
+Data structure for ordered region settings lake.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>noise_threshold_lake?</code> | <code>number</code> | Numeric value for noise threshold lake. |
+| <code>lake_size_min?</code> | <code>integer</code> | Integer value for lake size min. |
+| <code>lake_depth?</code> | <code>integer</code> | Integer value for lake depth. |
+| <code>shore_terrains?</code> | <code>string[]</code> | Array list for shore terrains. |
+| <code>shore_aliases?</code> | <code>{terrain:string,match:string,alias:string}[]</code> | Array list for shore aliases. |
+
+#### `OrderedRegionSettingsMapExtras` {#orderedregionsettingsmapextras}
+
+<!-- ccb-lua-class:OrderedRegionSettingsMapExtras -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8013</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8013)
+
+Data structure for ordered region settings map extras.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>extras?</code> | <code>string[]</code> | Array list for extras. |
+| <code>add_extras?</code> | <code>string[]</code> | Array list for add extras. |
+| <code>remove_extras?</code> | <code>string[]</code> | Array list for remove extras. |
+
+#### `OrderedRegionSettingsOcean` {#orderedregionsettingsocean}
+
+<!-- ccb-lua-class:OrderedRegionSettingsOcean -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7925)
+
+Data structure for ordered region settings ocean.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>noise_threshold_ocean?</code> | <code>number</code> | Numeric value for noise threshold ocean. |
+| <code>ocean_size_min?</code> | <code>integer</code> | Integer value for ocean size min. |
+| <code>ocean_depth?</code> | <code>integer</code> | Integer value for ocean depth. |
+| <code>sandy_beach_width?</code> | <code>integer</code> | Integer value for sandy beach width. |
+| <code>ocean_start_north?</code> | <code>integer&#124;false</code> | Pass false to clear the inherited boundary. |
+| <code>ocean_start_east?</code> | <code>integer&#124;false</code> | Pass false to clear the inherited boundary. |
+| <code>ocean_start_west?</code> | <code>integer&#124;false</code> | Pass false to clear the inherited boundary. |
+| <code>ocean_start_south?</code> | <code>integer&#124;false</code> | Pass false to clear the inherited boundary. |
+
+#### `OrderedRegionSettingsRavine` {#orderedregionsettingsravine}
+
+<!-- ccb-lua-class:OrderedRegionSettingsRavine -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7940</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7940)
+
+Data structure for ordered region settings ravine.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>num_ravines?</code> | <code>integer</code> | Integer value for num ravines. |
+| <code>ravine_width?</code> | <code>integer</code> | Integer value for ravine width. |
+| <code>ravine_range?</code> | <code>integer</code> | Integer value for ravine range. |
+| <code>ravine_depth?</code> | <code>integer</code> | Integer value for ravine depth. |
+| <code>bottom_terrain?</code> | <code>string</code> | String or ID for bottom terrain. |
+
+#### `OrderedRegionSettingsRiver` {#orderedregionsettingsriver}
+
+<!-- ccb-lua-class:OrderedRegionSettingsRiver -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7901)
+
+Data structure for ordered region settings river.
+
+**Fields (7):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>river_scale?</code> | <code>integer</code> | Integer value for river scale. |
+| <code>river_frequency?</code> | <code>number</code> | Numeric value for river frequency. |
+| <code>river_branch_chance?</code> | <code>number</code> | Numeric value for river branch chance. |
+| <code>river_branch_remerge_chance?</code> | <code>number</code> | Numeric value for river branch remerge chance. |
+| <code>river_branch_scale_decrease?</code> | <code>number</code> | Numeric value for river branch scale decrease. |
+
+#### `OrderedRegionSettingsTerrainFurniture` {#orderedregionsettingsterrainfurniture}
+
+<!-- ccb-lua-class:OrderedRegionSettingsTerrainFurniture -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7992)
+
+Data structure for ordered region settings terrain furniture.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>replacements?</code> | <code>string[]</code> | Array list for replacements. |
+
+#### `OrderedRegionTerrainFurniture` {#orderedregionterrainfurniture}
+
+<!-- ccb-lua-class:OrderedRegionTerrainFurniture -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8000)
+
+Data structure for ordered region terrain furniture.
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>copy_from?</code> | <code>string</code> | Parent id; a matching id overrides the previous definition. |
+| <code>terrain?</code> | <code>string</code> | String or ID for terrain. |
+| <code>furniture?</code> | <code>string</code> | String or ID for furniture. |
+| <code>terrain_choices?</code> | <code>RegionWeightedId[]</code> | Array list for terrain choices. |
+| <code>furniture_choices?</code> | <code>RegionWeightedId[]</code> | Array list for furniture choices. |
+| <code>add_terrain_choices?</code> | <code>RegionWeightedId[]</code> | Array list for add terrain choices. |
+| <code>add_furniture_choices?</code> | <code>RegionWeightedId[]</code> | Array list for add furniture choices. |
+
+#### `OrderedSpellStat` {#orderedspellstat}
+
+<!-- ccb-lua-class:OrderedSpellStat -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21159</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21159)
+
+Data structure for ordered spell stat.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>handler</code> | <code>string</code> | Named runtime handler evaluated with the spell's dialogue participants. |
+| <code>fallback</code> | <code>number</code> | Value available before world callbacks are ready or if the handler fails. |
+
+#### `OrderedVehiclePartLocationOptions` {#orderedvehiclepartlocationoptions}
+
+<!-- ccb-lua-class:OrderedVehiclePartLocationOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7868)
+
+Data structure for ordered vehicle part location options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
+| <code>z_order?</code> | <code>integer</code> | Integer value for z order. |
+| <code>list_order?</code> | <code>integer</code> | Integer value for list order. |
+
+#### `OvermapConnectionDefinitionOptions` {#overmapconnectiondefinitionoptions}
+
+<!-- ccb-lua-class:OvermapConnectionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2334</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2334)
+
+Data structure for overmap connection definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable overmap-connection id. |
+
+#### `OvermapLandUseCodeDefinition` {#overmaplandusecodedefinition}
+
+<!-- ccb-lua-class:OvermapLandUseCodeDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3548</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3548)
+
+Data structure for overmap land use code definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `OvermapLandUseCodeDefinitionOptions` {#overmaplandusecodedefinitionoptions}
+
+<!-- ccb-lua-class:OvermapLandUseCodeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3540</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3540)
+
+Data structure for overmap land use code definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable overmap land-use id. |
+| <code>code?</code> | <code>integer</code> | External numeric classification code; defaults to zero. |
+| <code>name?</code> | <code>string</code> | Player-facing name; defaults to id. |
+| <code>description?</code> | <code>string</code> | Detailed player-facing definition. |
+| <code>symbol</code> | <code>string</code> | Exactly one Unicode codepoint. |
+| <code>color?</code> | <code>string</code> | Native color name; defaults to black. |
+
+#### `OvermapLocationDefinitionOptions` {#overmaplocationdefinitionoptions}
+
+<!-- ccb-lua-class:OvermapLocationDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3572</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3572)
+
+Data structure for overmap location definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable overmap-location predicate id. |
+| <code>terrains?</code> | <code>string[]</code> | Native terrain-type IDs accepted by this location. |
+| <code>flags?</code> | <code>string[]</code> | Native terrain flags accepted by this location. |
+
+#### `OvermapSpecialDefinition` {#overmapspecialdefinition}
+
+<!-- ccb-lua-class:OvermapSpecialDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6680</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6680)
+
+Data structure for overmap special definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `OvermapSpecialDefinitionOptions` {#overmapspecialdefinitionoptions}
+
+<!-- ccb-lua-class:OvermapSpecialDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6664</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6664)
+
+Data structure for overmap special definition options.
+
+**Fields (14):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable overmap-special id. |
+| <code>condition_handler?</code> | <code>string</code> | Optional Platform placement-condition handler. |
+| <code>on_place?</code> | <code>string</code> | Platform handler invoked when the special is placed. |
+| <code>terrains?</code> | <code>OvermapSpecialTerrainOptions[]</code> | Array list for terrains. |
+| <code>mutable_overmaps?</code> | <code>table&lt;string, MutableOvermapSpecialTerrainOptions&gt;</code> | Mutable terrain descriptors keyed by overmap id. |
+| <code>overmaps?</code> | <code>table&lt;string, MutableOvermapSpecialTerrainOptions&gt;</code> | Alias for mutable_overmaps. |
+| <code>connections?</code> | <code>OvermapSpecialConnectionOptions[]</code> | Array list for connections. |
+| <code>locations?</code> | <code>string[]</code> | Default overmap-location ids. |
+| <code>flags?</code> | <code>string[]</code> | Native overmap-special flags. |
+| <code>city_size?</code> | <code>integer[]</code> | Two-element inclusive city-size interval. |
+| <code>city_distance?</code> | <code>integer[]</code> | Two-element inclusive city-distance interval. |
+| <code>occurrences?</code> | <code>integer[]</code> | Two-element inclusive occurrence interval. |
+| <code>priority?</code> | <code>integer</code> | Placement priority. |
+| <code>rotate?</code> | <code>boolean</code> | Whether the special may rotate. |
+
+#### `OvermapTerrainDefinition` {#overmapterraindefinition}
+
+<!-- ccb-lua-class:OvermapTerrainDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6637)
+
+Data structure for overmap terrain definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `OvermapTerrainDefinitionOptions` {#overmapterraindefinitionoptions}
+
+<!-- ccb-lua-class:OvermapTerrainDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6623</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6623)
+
+Data structure for overmap terrain definition options.
+
+**Fields (12):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable overmap-terrain type id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing name; defaults to id. Plural text is rejected. |
+| <code>symbol?</code> | <code>string</code> | Single display symbol. |
+| <code>color?</code> | <code>string</code> | Native color id. |
+| <code>see_cost?</code> | <code>string</code> | Native overmap see-cost enum name. |
+| <code>travel_cost?</code> | <code>string</code> | Native overmap travel-cost enum name. |
+| <code>on_entry?</code> | <code>string</code> | Platform handler invoked on entering this terrain. |
+| <code>on_exit?</code> | <code>string</code> | Platform handler invoked on leaving this terrain. |
+| <code>default_map_data?</code> | <code>string</code> | Native map-data-summary id; defaults to `full_omt`. |
+| <code>vision_levels?</code> | <code>string</code> | Native overmap-vision id; defaults to `default`. |
+| <code>monster_density?</code> | <code>integer</code> | Native monster density. |
+| <code>flags?</code> | <code>string[]</code> | Native overmap-terrain flags. |
+
+#### `OvermapTileToken` {#overmaptiletoken}
+
+<!-- ccb-lua-class:OvermapTileToken -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L515)
+
+Data structure for overmap tile token.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Explicit absolute overmap-terrain (`abs_omt`) position captured by this token. |
+| <code>runtime_generation</code> | <code>integer</code> | Lua Platform runtime generation bound at issuance. |
+| <code>world_generation</code> | <code>integer</code> | World generation bound at issuance. |
+| <code>owner_generation</code> | <code>integer</code> | Active overmap-token owner generation; changes when overmap token ownership is reset. |
+| <code>is_valid</code> | <code>fun(self: OvermapTileToken): boolean</code> | False after the owner/runtime/world or absolute OMT identity is invalidated. |
+| <code>__tostring</code> | <code>fun(self: OvermapTileToken): string</code> | Stable `OvermapTileToken<position:runtime:world:owner>` identity string. |
+
+**Operators:** <code>eq(OvermapTileToken): boolean Equality compares the absolute OMT position and runtime/world/owner identity generations.</code>
+
+#### `OvermapVisionDefinitionOptions` {#overmapvisiondefinitionoptions}
+
+<!-- ccb-lua-class:OvermapVisionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3552</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3552)
+
+Data structure for overmap vision definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable overmap-vision profile id. |
+
+#### `PlantLifecycleDefinition` {#plantlifecycledefinition}
+
+<!-- ccb-lua-class:PlantLifecycleDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7017</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7017)
+
+Data structure for plant lifecycle definition.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>on</code> | <code>any</code> | Configuration field for on. |
+
+#### `PlaylistDefinitionOptions` {#playlistdefinitionoptions}
+
+<!-- ccb-lua-class:PlaylistDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4200</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4200)
+
+Data structure for playlist definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable playlist id; standard native contexts include `title`, `mp3`, `instrument`, and `sound`. |
+| <code>shuffle?</code> | <code>boolean</code> | Randomize track order per playlist cycle. |
+
+#### `PostProcessGeneratorDefinition` {#postprocessgeneratordefinition}
+
+<!-- ccb-lua-class:PostProcessGeneratorDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7021</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7021)
+
+Data structure for post process generator definition.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>stage</code> | <code>any</code> | Configuration field for stage. |
+
+#### `ProfessionDefinition` {#professiondefinition}
+
+<!-- ccb-lua-class:ProfessionDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7025</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7025)
+
+Data structure for profession definition.
+
+**Fields (18):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>addiction</code> | <code>any</code> | Configuration field for addiction. |
+| <code>cbm</code> | <code>any</code> | Configuration field for cbm. |
+| <code>flag</code> | <code>any</code> | Configuration field for flag. |
+| <code>forbid_trait</code> | <code>any</code> | Configuration field for forbid trait. |
+| <code>hobby</code> | <code>any</code> | Configuration field for hobby. |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>items</code> | <code>any</code> | Configuration field for items. |
+| <code>martial_art</code> | <code>any</code> | Configuration field for martial art. |
+| <code>martial_art_choice</code> | <code>any</code> | Configuration field for martial art choice. |
+| <code>mission</code> | <code>any</code> | Configuration field for mission. |
+| <code>on_start</code> | <code>any</code> | Configuration field for on start. |
+| <code>pet</code> | <code>any</code> | Configuration field for pet. |
+| <code>proficiency</code> | <code>any</code> | Configuration field for proficiency. |
+| <code>recipe</code> | <code>any</code> | Configuration field for recipe. |
+| <code>requirement</code> | <code>any</code> | Configuration field for requirement. |
+| <code>skill</code> | <code>any</code> | Configuration field for skill. |
+| <code>spell</code> | <code>any</code> | Configuration field for spell. |
+| <code>trait</code> | <code>any</code> | Configuration field for trait. |
+
+#### `ProfessionDefinitionOptions` {#professiondefinitionoptions}
+
+<!-- ccb-lua-class:ProfessionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7493)
+
+Data structure for profession definition options.
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
+| <code>name_male?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name male. |
+| <code>name_female?</code> | <code>string&#124;LocalizedText</code> | Translatable text for name female. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
+| <code>description_male?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description male. |
+| <code>description_female?</code> | <code>string&#124;LocalizedText</code> | Translatable text for description female. |
+| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
+
+#### `ProfessionGroupDefinitionOptions` {#professiongroupdefinitionoptions}
+
+<!-- ccb-lua-class:ProfessionGroupDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3589</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3589)
+
+Data structure for profession group definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable profession-group id. |
+
+#### `ProfessionItemBonusDefinition` {#professionitembonusdefinition}
+
+<!-- ccb-lua-class:ProfessionItemBonusDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7045</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7045)
+
+Data structure for profession item bonus definition.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>when</code> | <code>any</code> | Configuration field for when. |
+
+#### `ProfessionItemSubstitutionDefinition` {#professionitemsubstitutiondefinition}
+
+<!-- ccb-lua-class:ProfessionItemSubstitutionDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7049)
+
+Data structure for profession item substitution definition.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>when</code> | <code>any</code> | Configuration field for when. |
+
+#### `ProficiencyCategoryDefinition` {#proficiencycategorydefinition}
+
+<!-- ccb-lua-class:ProficiencyCategoryDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6426)
+
+Data structure for proficiency category definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `ProficiencyCategoryDefinitionOptions` {#proficiencycategorydefinitionoptions}
+
+<!-- ccb-lua-class:ProficiencyCategoryDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6421</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6421)
+
+Data structure for proficiency category definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable proficiency category id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
+| <code>description</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
+
+#### `ProficiencyDefinitionOptions` {#proficiencydefinitionoptions}
+
+<!-- ccb-lua-class:ProficiencyDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6430</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6430)
+
+Data structure for proficiency definition options.
+
+**Fields (12):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable proficiency id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
+| <code>description</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
+| <code>category</code> | <code>string</code> | ProficiencyCategory id. |
+| <code>time_to_learn_turns?</code> | <code>integer</code> | Positive training time in game turns. |
+| <code>time_multiplier?</code> | <code>number</code> | Non-negative default crafting time multiplier. |
+| <code>skill_penalty?</code> | <code>number</code> | Non-negative default crafting skill penalty. |
+| <code>weakpoint_bonus?</code> | <code>number</code> | Numeric value for weakpoint bonus. |
+| <code>weakpoint_penalty?</code> | <code>number</code> | Numeric value for weakpoint penalty. |
+| <code>can_learn?</code> | <code>boolean</code> | Boolean flag for can learn. |
+| <code>ignore_focus?</code> | <code>boolean</code> | Boolean flag for ignore focus. |
+| <code>teachable?</code> | <code>boolean</code> | Boolean flag for teachable. |
+
+#### `RecipeCategoryDefinitionOptions` {#recipecategorydefinitionoptions}
+
+<!-- ccb-lua-class:RecipeCategoryDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6406</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6406)
+
+Data structure for recipe category definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable `CC_` crafting category id. |
+| <code>hidden?</code> | <code>boolean</code> | Boolean flag for hidden. |
+| <code>practice?</code> | <code>boolean</code> | Boolean flag for practice. |
+| <code>building?</code> | <code>boolean</code> | Boolean flag for building. |
+| <code>wildcard?</code> | <code>boolean</code> | Boolean flag for wildcard. |
+
+#### `RecipeDefinitionOptions` {#recipedefinitionoptions}
+
+<!-- ccb-lua-class:RecipeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1850)
+
+Data structure for recipe definition options.
+
+**Fields (28):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable recipe id. |
+| <code>obsolete?</code> | <code>boolean</code> | Retire the recipe while keeping its ID and result for native lookup. |
+| <code>result_multiplier?</code> | <code>integer</code> | Positive native signed-int multiplier for the produced results; defaults to one. |
+| <code>result?</code> | <code>string</code> | Stable result item id. Omit for a named recipe with a completion handler and no item output. |
+| <code>scripted_output?</code> | <code>boolean</code> | The completion handler supplies results. Use normal craft completion messages and memorization even with no primary item. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name. Required when the recipe has no item output. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Recipe description. |
+| <code>flags?</code> | <code>string[]</code> | Native recipe flags. |
+| <code>category?</code> | <code>string</code> | Native crafting category id. Can be absent for disassembly recipes. |
+| <code>subcategory?</code> | <code>string</code> | Native crafting subcategory id. Can be absent for disassembly recipes. |
+| <code>skill?</code> | <code>string</code> | Primary skill id. |
+| <code>difficulty?</code> | <code>integer</code> | Difficulty from zero through the native maximum skill level. |
+| <code>duration_moves?</code> | <code>integer</code> | Non-negative base duration in moves. |
+| <code>autolearn?</code> | <code>boolean</code> | Whether the recipe is automatically learnable. |
+| <code>never_learn?</code> | <code>boolean</code> | Prevent the recipe from appearing in learned character recipes. |
+| <code>reversible?</code> | <code>boolean</code> | Whether the recipe supplies disassembly data. |
+| <code>disassembly_moves?</code> | <code>integer</code> | Explicit disassembly duration in moves. A positive value makes the recipe reversible. |
+| <code>variant?</code> | <code>string</code> | Item variant of the crafted result. |
+| <code>contained?</code> | <code>boolean</code> | Wrap the result in its default container. |
+| <code>container?</code> | <code>string</code> | Use this item as the result container. |
+| <code>container_variant?</code> | <code>string</code> | Item variant of the result container. |
+| <code>sealed?</code> | <code>boolean</code> | Seal the result container; defaults to true. |
+| <code>practice?</code> | <code>boolean&#124;RecipePracticeOptions</code> | Native practice progression when supplied as options. The boolean form retains its existing scripted-recipe behavior. |
+| <code>character_resources?</code> | [<code>RecipeCharacterResources</code>](class-index.md#recipecharacterresources) | Resources charged through native crafting progress. |
+| <code>uncraft?</code> | <code>boolean</code> | Whether this is a disassembly recipe staged into the |
+| <code>activity_level?</code> | <code>number</code> | native uncraft dictionary. Positive native exertion multiplier. |
+| <code>morale_bonus?</code> | <code>integer</code> | Signed native morale modifier. |
+| <code>morale_duration_turns?</code> | <code>integer</code> | Non-negative duration of the recipe morale modifier in turns. |
+
+#### `RecipeGroupDefinitionOptions` {#recipegroupdefinitionoptions}
+
+<!-- ccb-lua-class:RecipeGroupDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2157</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2157)
+
+Data structure for recipe group definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable recipe-group id. |
+| <code>building_type?</code> | <code>string</code> | Native camp/building group; defaults to `NONE`. |
+
+#### `RegionSettingsCityDefinitionOptions` {#regionsettingscitydefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsCityDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5950</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5950)
+
+Data structure for region settings city definition options.
+
+**Fields (16):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings city id. |
+| <code>extends?</code> | <code>string</code> | Snapshot an earlier native city profile before applying these fields. |
+| <code>is_megacity?</code> | <code>boolean</code> | Boolean flag for is megacity. |
+| <code>city_size?</code> | <code>integer</code> | Native city-size bound. Required when there is no parent. |
+| <code>city_spacing?</code> | <code>integer</code> | Integer value for city spacing. |
+| <code>shop_radius?</code> | <code>integer</code> | Integer value for shop radius. |
+| <code>shop_sigma?</code> | <code>integer</code> | Integer value for shop sigma. |
+| <code>park_radius?</code> | <code>integer</code> | Integer value for park radius. |
+| <code>park_sigma?</code> | <code>integer</code> | Integer value for park sigma. |
+| <code>name_snippet?</code> | <code>string</code> | String or ID for name snippet. |
+| <code>houses?</code> | <code>PlatformWeightedEntry[]</code> | Replace the inherited building pool. |
+| <code>add_houses?</code> | <code>PlatformWeightedEntry[]</code> | Add or reweight buildings in the inherited pool. |
+| <code>shops?</code> | <code>PlatformWeightedEntry[]</code> | Replace the inherited building pool. |
+| <code>add_shops?</code> | <code>PlatformWeightedEntry[]</code> | Add or reweight buildings in the inherited pool. |
+| <code>parks?</code> | <code>PlatformWeightedEntry[]</code> | Replace the inherited building pool. |
+| <code>add_parks?</code> | <code>PlatformWeightedEntry[]</code> | Add or reweight buildings in the inherited pool. |
+
+#### `RegionSettingsDefinitionOptions` {#regionsettingsdefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5513</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5513)
+
+Data structure for region settings definition options.
+
+**Fields (27):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings id. |
+| <code>extends?</code> | <code>string</code> | Snapshot an earlier native region before applying these fields. |
+| <code>default_oter?</code> | <code>string[]</code> | Exactly 21 overmap terrain ids ordered from highest z-level to lowest. |
+| <code>default_groundcover?</code> | <code>PlatformWeightedEntry[]</code> | Weighted terrain ids. |
+| <code>cities?</code> | <code>string</code> | Region settings city id. Required when there is no parent. |
+| <code>forest_composition?</code> | <code>string</code> | Region settings forest mapgen id. |
+| <code>forest_trails?</code> | <code>string&#124;false</code> | Region settings forest trail id. Use false to disable the inherited setting. |
+| <code>weather?</code> | <code>string</code> | Weather generator id. |
+| <code>forests?</code> | <code>string&#124;false</code> | Region settings forest id. Use false to disable the inherited setting. |
+| <code>rivers?</code> | <code>string&#124;false</code> | Region settings river id. Use false to disable the inherited setting. |
+| <code>lakes?</code> | <code>string&#124;false</code> | Region settings lake id. Use false to disable the inherited setting. |
+| <code>ocean?</code> | <code>string&#124;false</code> | Region settings ocean id. Use false to disable the inherited setting. |
+| <code>highways?</code> | <code>string&#124;false</code> | Region settings highway id. Use false to disable the inherited setting. |
+| <code>ravines?</code> | <code>string&#124;false</code> | Region settings ravine id. Use false to disable the inherited setting. |
+| <code>map_extras?</code> | <code>string</code> | Region settings map extras id. |
+| <code>terrain_furniture?</code> | <code>string</code> | Region settings terrain furniture id. |
+| <code>feature_flag_settings?</code> | [<code>RegionSettingsFeatureFlagOptions</code>](class-index.md#regionsettingsfeatureflagoptions) | Configuration field for feature flag settings. |
+| <code>connections?</code> | [<code>RegionSettingsConnectionOptions</code>](class-index.md#regionsettingsconnectionoptions) | Configuration field for connections. |
+| <code>place_swamps?</code> | <code>boolean</code> | Whether swamp placement is enabled; defaults to true. |
+| <code>place_roads?</code> | <code>boolean</code> | Whether road placement is enabled; defaults to true. |
+| <code>place_railroads?</code> | <code>boolean</code> | Whether railroad placement is enabled; defaults to false. |
+| <code>place_railroads_before_roads?</code> | <code>boolean</code> | Whether railroads are placed before roads; defaults to false. |
+| <code>place_specials?</code> | <code>boolean</code> | Whether overmap special placement is enabled; defaults to true. |
+| <code>neighbor_connections?</code> | <code>boolean</code> | Whether connections may continue into neighboring overmaps; defaults to true. |
+| <code>max_urbanity?</code> | <code>number</code> | Maximum urbanity; defaults to 8. |
+| <code>npc_spawn_time?</code> | <code>number</code> | Native NPC spawn time; defaults to 4. |
+| <code>urbanity_increase?</code> | <code>number[]</code> | Exactly four north/east/south/west increases. |
+
+#### `RegionSettingsForestDefinitionOptions` {#regionsettingsforestdefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsForestDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5189</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5189)
+
+Data structure for region settings forest definition options.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings forest id. |
+| <code>noise_threshold_forest?</code> | <code>number</code> | Forest noise threshold; defaults to 0.25. |
+| <code>noise_threshold_forest_thick?</code> | <code>number</code> | Thick forest noise threshold; defaults to 0.3. |
+| <code>noise_threshold_swamp_adjacent_water?</code> | <code>number</code> | Swamp adjacent water noise threshold; defaults to 0.3. |
+| <code>noise_threshold_swamp_isolated?</code> | <code>number</code> | Isolated swamp noise threshold; defaults to 0.6. |
+| <code>river_floodplain_buffer_distance_min?</code> | <code>integer</code> | Minimum floodplain buffer distance; defaults to 3. |
+| <code>river_floodplain_buffer_distance_max?</code> | <code>integer</code> | Maximum floodplain buffer distance; defaults to 15. |
+| <code>forest_threshold_limit?</code> | <code>number</code> | Forest threshold limit (max_forest); defaults to 0.395. |
+| <code>max_forest?</code> | <code>number</code> | Forest threshold limit; alias for forest_threshold_limit. |
+| <code>forest_threshold_increase?</code> | <code>number[]</code> | Forest threshold increase array of 4 floats; defaults to {0, 0, 0, 0}. |
+
+#### `RegionSettingsForestMapgenDefinitionOptions` {#regionsettingsforestmapgendefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsForestMapgenDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5269</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5269)
+
+Data structure for region settings forest mapgen definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings forest mapgen id. |
+| <code>biomes?</code> | <code>string[]</code> | Forest biome mapgen ids; defaults to {}. |
+
+#### `RegionSettingsForestTrailDefinitionOptions` {#regionsettingsforesttraildefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsForestTrailDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5319</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5319)
+
+Data structure for region settings forest trail definition options.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings forest trail id. |
+| <code>chance?</code> | <code>integer</code> | Forest trail chance; defaults to 1. |
+| <code>border_point_chance?</code> | <code>integer</code> | Border point chance; defaults to 2. |
+| <code>minimum_forest_size?</code> | <code>integer</code> | Minimum forest size; defaults to 50. |
+| <code>random_point_min?</code> | <code>integer</code> | Random point min; defaults to 4. |
+| <code>random_point_max?</code> | <code>integer</code> | Random point max; defaults to 50. |
+| <code>random_point_size_scalar?</code> | <code>integer</code> | Random point size scalar; defaults to 100. |
+| <code>trailhead_chance?</code> | <code>integer</code> | Trailhead chance; defaults to 1. |
+| <code>trailhead_road_distance?</code> | <code>integer</code> | Trailhead road distance; defaults to 6. |
+| <code>trailheads?</code> | <code>PlatformWeightedEntry[]</code> | Trailheads; duplicate ids replace the prior weight. |
+
+#### `RegionSettingsHighwayDefinitionOptions` {#regionsettingshighwaydefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsHighwayDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5377)
+
+Data structure for region settings highway definition options.
+
+**Fields (23):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings highway id. |
+| <code>width_of_segments?</code> | <code>integer</code> | Width of segments; defaults to 2. |
+| <code>straightness_chance?</code> | <code>number</code> | Straightness chance; defaults to 0.6. |
+| <code>reserved_terrain_id?</code> | <code>string</code> | Reserved terrain id. |
+| <code>reserved_terrain_water_id?</code> | <code>string</code> | Reserved terrain water id. |
+| <code>segment_flat_special?</code> | <code>string</code> | Segment flat special. |
+| <code>segment_ramp_special?</code> | <code>string</code> | Segment ramp special. |
+| <code>segment_road_bridge_special?</code> | <code>string</code> | Segment road bridge special. |
+| <code>segment_bridge_special?</code> | <code>string</code> | Segment bridge special. |
+| <code>segment_bridge_supports_special?</code> | <code>string</code> | Segment bridge supports special. |
+| <code>segment_overpass_special?</code> | <code>string</code> | Segment overpass special. |
+| <code>clockwise_slant_special?</code> | <code>string</code> | Clockwise slant special. |
+| <code>counterclockwise_slant_special?</code> | <code>string</code> | Counterclockwise slant special. |
+| <code>fallback_onramp_special?</code> | <code>string</code> | Fallback onramp special. |
+| <code>fallback_bend_special?</code> | <code>string</code> | Fallback bend special. |
+| <code>fallback_three_way_intersection_special?</code> | <code>string</code> | Fallback three way intersection special. |
+| <code>fallback_four_way_intersection_special?</code> | <code>string</code> | Fallback four way intersection special. |
+| <code>fallback_supports?</code> | <code>string</code> | Fallback supports. |
+| <code>four_way_intersections?</code> | <code>PlatformWeightedEntry[]</code> | Four way intersections; duplicate ids replace weights. |
+| <code>three_way_intersections?</code> | <code>PlatformWeightedEntry[]</code> | Three way intersections; duplicate ids replace weights. |
+| <code>bends?</code> | <code>PlatformWeightedEntry[]</code> | Bends; duplicate ids replace weights. |
+| <code>road_connections?</code> | <code>PlatformWeightedEntry[]</code> | Road connections; duplicate ids replace weights. |
+| <code>interchanges?</code> | <code>PlatformWeightedEntry[]</code> | Interchanges; duplicate ids replace weights. |
+
+#### `RegionSettingsLakeDefinitionOptions` {#regionsettingslakedefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsLakeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5079</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5079)
+
+Data structure for region settings lake definition options.
+
+**Fields (15):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings lake id. |
+| <code>noise_threshold_lake?</code> | <code>number</code> | Lake noise threshold; defaults to 0.25. |
+| <code>lake_size_min?</code> | <code>integer</code> | Minimum lake size; defaults to 20. |
+| <code>lake_depth?</code> | <code>integer</code> | Lake depth; defaults to -5. |
+| <code>invert_lakes?</code> | <code>boolean</code> | Whether to invert lakes; defaults to false. |
+| <code>surface?</code> | <code>string</code> | Surface terrain id; defaults to "lake_surface". |
+| <code>surface_ter?</code> | <code>string</code> | Surface terrain id; alias for surface. |
+| <code>shore?</code> | <code>string</code> | Shore terrain id; defaults to "lake_shore". |
+| <code>shore_ter?</code> | <code>string</code> | Shore terrain id; alias for shore. |
+| <code>interior?</code> | <code>string</code> | Interior terrain id; defaults to "lake_water_cube". |
+| <code>interior_ter?</code> | <code>string</code> | Interior terrain id; alias for interior. |
+| <code>bed?</code> | <code>string</code> | Bed terrain id; defaults to "lake_bed". |
+| <code>bed_ter?</code> | <code>string</code> | Bed terrain id; alias for bed. |
+| <code>shore_extendable_overmap_terrain?</code> | <code>string[]</code> | Overmap terrains allowed for shore extension. |
+| <code>shore_extendable_overmap_terrain_aliases?</code> | <code>RegionSettingsLakeAliasOptions[]</code> | Overmap terrain aliases. |
+
+#### `RegionSettingsMapExtrasDefinitionOptions` {#regionsettingsmapextrasdefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsMapExtrasDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5285)
+
+Data structure for region settings map extras definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings map extras id. |
+| <code>extras?</code> | <code>string[]</code> | Map extra collection ids; defaults to {}. |
+
+#### `RegionSettingsOceanDefinitionOptions` {#regionsettingsoceandefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsOceanDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5142)
+
+Data structure for region settings ocean definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings ocean id. |
+| <code>noise_threshold_ocean?</code> | <code>number</code> | Ocean noise threshold; defaults to 0.25. |
+| <code>ocean_size_min?</code> | <code>integer</code> | Minimum ocean size; defaults to 100. |
+| <code>ocean_depth?</code> | <code>integer</code> | Ocean depth; defaults to -9. |
+| <code>ocean_start_north?</code> | <code>integer</code> | Distance to north edge; optional. |
+| <code>ocean_start_east?</code> | <code>integer</code> | Distance to east edge; optional. |
+| <code>ocean_start_west?</code> | <code>integer</code> | Distance to west edge; optional. |
+| <code>ocean_start_south?</code> | <code>integer</code> | Distance to south edge; optional. |
+| <code>sandy_beach_width?</code> | <code>integer</code> | Sandy beach width; defaults to 2. |
+
+#### `RegionSettingsRavineDefinitionOptions` {#regionsettingsravinedefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsRavineDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5047</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5047)
+
+Data structure for region settings ravine definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings ravine id. |
+| <code>num_ravines?</code> | <code>integer</code> | Number of ravines; defaults to 0. |
+| <code>ravine_range?</code> | <code>integer</code> | Ravine range; defaults to 45. |
+| <code>ravine_width?</code> | <code>integer</code> | Ravine width; defaults to 1. |
+| <code>ravine_depth?</code> | <code>integer</code> | Ravine depth; defaults to -3. |
+
+#### `RegionSettingsRiverDefinitionOptions` {#regionsettingsriverdefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsRiverDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5237</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5237)
+
+Data structure for region settings river definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings river id. |
+| <code>river_scale?</code> | <code>integer</code> | River scale; defaults to 1. |
+| <code>river_frequency?</code> | <code>number</code> | River frequency; defaults to 1.5. |
+| <code>river_branch_chance?</code> | <code>number</code> | River branch chance; defaults to 64.0. |
+| <code>river_branch_remerge_chance?</code> | <code>number</code> | River branch remerge chance; defaults to 4.0. |
+| <code>river_branch_scale_decrease?</code> | <code>number</code> | River branch scale decrease; defaults to 1.0. |
+
+#### `RegionSettingsTerrainFurnitureDefinitionOptions` {#regionsettingsterrainfurnituredefinitionoptions}
+
+<!-- ccb-lua-class:RegionSettingsTerrainFurnitureDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5301</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5301)
+
+Data structure for region settings terrain furniture definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region settings terrain furniture id. |
+| <code>ter_furn?</code> | <code>string[]</code> | Region terrain furniture ids; defaults to {}. |
+
+#### `RegionTerrainFurnitureDefinitionOptions` {#regionterrainfurnituredefinitionoptions}
+
+<!-- ccb-lua-class:RegionTerrainFurnitureDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5756</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5756)
+
+Data structure for region terrain furniture definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable region terrain furniture id. |
+| <code>ter_id?</code> | <code>string</code> | Target terrain id. |
+| <code>furn_id?</code> | <code>string</code> | Target furniture id. |
+| <code>replace_with_terrain?</code> | <code>PlatformWeightedEntry[]</code> | Replacement terrains; duplicate ids replace weights. |
+| <code>replace_with_furniture?</code> | <code>PlatformWeightedEntry[]</code> | Replacement furniture; duplicate ids replace weights. |
+
+#### `RelicProcgenDefinition` {#relicprocgendefinition}
+
+<!-- ccb-lua-class:RelicProcgenDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7053</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7053)
+
+Data structure for relic procgen definition.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>activated_spell</code> | <code>any</code> | Configuration field for activated spell. |
+| <code>charge</code> | <code>any</code> | Configuration field for charge. |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>item</code> | <code>any</code> | Configuration field for item. |
+| <code>on_hit_me</code> | <code>any</code> | Configuration field for on hit me. |
+| <code>on_hit_you</code> | <code>any</code> | Configuration field for on hit you. |
+| <code>passive_add</code> | <code>any</code> | Configuration field for passive add. |
+| <code>passive_multiplier</code> | <code>any</code> | Configuration field for passive multiplier. |
+| <code>type</code> | <code>any</code> | Configuration field for type. |
+
+#### `RequirementDefinitionOptions` {#requirementdefinitionoptions}
+
+<!-- ccb-lua-class:RequirementDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2103</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2103)
+
+Data structure for requirement definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id?</code> | <code>string</code> | Stable reusable requirement id. Omit for an inline builder. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Optional player-facing name; plural text is rejected. |
+
+#### `RotatableSymbolDefinition` {#rotatablesymboldefinition}
+
+<!-- ccb-lua-class:RotatableSymbolDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3474)
+
+Data structure for rotatable symbol definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>key</code> | <code>string</code> | First glyph, used as the stable transaction identity. |
+
+#### `RotatableSymbolDefinitionOptions` {#rotatablesymboldefinitionoptions}
+
+<!-- ccb-lua-class:RotatableSymbolDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3471</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3471)
+
+Data structure for rotatable symbol definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>symbols</code> | <code>string[]</code> | Dense array of two or four distinct, single-codepoint glyphs in clockwise order. |
+
+#### `ScenarioDefinitionOptions` {#scenariodefinitionoptions}
+
+<!-- ccb-lua-class:ScenarioDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2215)
+
+Data structure for scenario definition options.
+
+**Fields (24):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Calendar defaults match native JSON scenarios without explicit dates, using SEASON_LENGTH. Game start is at 08:00; the cataclysm begins five calendar days earlier at 00:00. Stable scenario id. |
+| <code>inherits?</code> | <code>string</code> | Existing scenario, or a scenario registered earlier in this transaction. Omitted fields inherit. Legacy startup behavior requires an explicit on_start replacement. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Scenario display name; also used for female characters unless female_name is supplied. Defaults to id for fresh definitions. |
+| <code>female_name?</code> | <code>string&#124;LocalizedText</code> | Female-character display name, including its own translation context. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Scenario description; also used for female characters unless female_description is supplied. |
+| <code>female_description?</code> | <code>string&#124;LocalizedText</code> | Female-character scenario description. |
+| <code>start_name?</code> | <code>string&#124;LocalizedText</code> | Start-location display name. |
+| <code>points?</code> | <code>integer</code> | Character-creation point cost; defaults to 0. |
+| <code>blacklist?</code> | <code>boolean</code> | Professions are a blacklist instead of a whitelist. |
+| <code>extra_professions?</code> | <code>boolean</code> | Professions add to the default set. |
+| <code>whitelist_hobbies?</code> | <code>boolean</code> | Use the hobby list as a whitelist. False excludes the listed hobbies. Omitted values inherit or default to true. |
+| <code>reveal_locale?</code> | <code>boolean</code> | Whether the start locale is revealed; defaults to true. |
+| <code>hard_requirement?</code> | <code>boolean</code> | Whether the unlock requirement applies with metaprogression disabled. |
+| <code>distance_initial_visibility?</code> | <code>integer</code> | Initial overmap visibility distance. |
+| <code>map_extra?</code> | <code>string</code> | Native map-extra id applied at game start; empty string clears an inherited value. |
+| <code>requirement?</code> | <code>string</code> | Unlock achievement id; empty string clears an inherited requirement. |
+| <code>on_start?</code> | <code>string</code> | Registered character-start handler; empty string removes an inherited handler. |
+| <code>locations?</code> | <code>string[]</code> | Starting-location ids. Arrays replace inherited lists, including an explicit empty array; a scenario must retain at least one location. |
+| <code>professions?</code> | <code>string[]</code> | Profession ids replacing the inherited list. |
+| <code>hobbies?</code> | <code>string[]</code> | Hobby ids replacing the inherited list. An explicit empty array clears the list. |
+| <code>allowed_traits?</code> | <code>string[]</code> | Selectable trait ids replacing the inherited set. |
+| <code>forced_traits?</code> | <code>string[]</code> | Forced trait ids replacing the inherited set. |
+| <code>forbidden_traits?</code> | <code>string[]</code> | Forbidden trait ids replacing the inherited set. |
+| <code>flags?</code> | <code>string[]</code> | Native scenario flags replacing the inherited set. |
+
+#### `ScentTypeDefinitionOptions` {#scenttypedefinitionoptions}
+
+<!-- ccb-lua-class:ScentTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2182)
+
+Data structure for scent type definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable scent-type id. |
+
+#### `ScoreDefinition` {#scoredefinition}
+
+<!-- ccb-lua-class:ScoreDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4044</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4044)
+
+Data structure for score definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `ScoreDefinitionOptions` {#scoredefinitionoptions}
+
+<!-- ccb-lua-class:ScoreDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4039</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4039)
+
+Data structure for score definition options.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable score id. |
+| <code>statistic</code> | <code>string</code> | Native event-statistic id whose value is displayed. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Optional format string receiving the statistic value; plural text is rejected. |
+
+#### `ShopkeeperDefinitionOptions` {#shopkeeperdefinitionoptions}
+
+<!-- ccb-lua-class:ShopkeeperDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4949)
+
+Data structure for shopkeeper definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable shopkeeper rule id. |
+| <code>message?</code> | <code>string&#124;LocalizedText</code> | Override message shown when entries match. |
+| <code>default_rate?</code> | <code>integer</code> | Default consumption rate. |
+| <code>junk_threshold_cents?</code> | <code>integer</code> | Minimum item value in cents before a shopkeeper treats it as junk; defaults to 1. |
+| <code>predicate?</code> | <code>string</code> | Named boolean handler for a dynamic whitelist; receives a detached ShopkeeperWhitelistPayload. |
+
+#### `SkillDefinitionOptions` {#skilldefinitionoptions}
+
+<!-- ccb-lua-class:SkillDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6144</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6144)
+
+Data structure for skill definition options.
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable skill id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
+| <code>description</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
+| <code>display_category?</code> | <code>string</code> | SkillDisplay id; defaults to `none`. |
+| <code>sort_rank?</code> | <code>integer</code> | Native display ordering rank. |
+| <code>teachable?</code> | <code>boolean</code> | Whether NPCs may teach the skill. |
+| <code>obsolete?</code> | <code>boolean</code> | Whether the skill is retained only for compatibility. |
+| <code>consumes_focus?</code> | <code>boolean</code> | Whether training consumes focus. |
+
+#### `SkillDisplayDefinition` {#skilldisplaydefinition}
+
+<!-- ccb-lua-class:SkillDisplayDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6140</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6140)
+
+Data structure for skill display definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `SkillDisplayDefinitionOptions` {#skilldisplaydefinitionoptions}
+
+<!-- ccb-lua-class:SkillDisplayDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6136)
+
+Data structure for skill display definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable skill display-category id. |
+| <code>label?</code> | <code>string&#124;LocalizedText</code> | Player-facing category label; defaults to id. Plural text is rejected. |
+
+#### `SnippetCategoryDefinitionOptions` {#snippetcategorydefinitionoptions}
+
+<!-- ccb-lua-class:SnippetCategoryDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4171)
+
+Data structure for snippet category definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable category/tag, including angle brackets when used by recursive expansion. |
+
+#### `SoundEffectDefinitionOptions` {#soundeffectdefinitionoptions}
+
+<!-- ccb-lua-class:SoundEffectDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4213</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4213)
+
+Data structure for sound effect definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable ambient sound id. |
+| <code>variant?</code> | <code>string</code> | Sound variant id; defaults to `default`. |
+| <code>season?</code> | <code>string</code> | Season filter id; empty means every season. |
+| <code>is_indoors?</code> | <code>boolean</code> | Indoor filter; omitted means both indoor and outdoor. |
+| <code>is_night?</code> | <code>boolean</code> | Night filter; omitted means both day and night. |
+| <code>volume?</code> | <code>integer</code> | Native volume from 0 through 128; defaults to 100. |
+
+#### `SoundEffectPreloadDefinitionOptions` {#soundeffectpreloaddefinitionoptions}
+
+<!-- ccb-lua-class:SoundEffectPreloadDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4229</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4229)
+
+Data structure for sound effect preload definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable ambient sound id to preload. |
+| <code>variant?</code> | <code>string</code> | Sound variant id; defaults to `default`. |
+| <code>season?</code> | <code>string</code> | Season filter id; empty means every season. |
+| <code>is_indoors?</code> | <code>boolean</code> | Indoor filter; omitted means both indoor and outdoor. |
+| <code>is_night?</code> | <code>boolean</code> | Night filter; omitted means both day and night. |
+
+#### `SpeciesDefinitionOptions` {#speciesdefinitionoptions}
+
+<!-- ccb-lua-class:SpeciesDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3296</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3296)
+
+Data structure for species definition options.
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable monster-species id. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing species description. |
+| <code>footsteps?</code> | <code>string&#124;LocalizedText</code> | Player-facing footstep description; defaults to `footsteps.`. |
+| <code>bleeds?</code> | <code>string</code> | Native field-type id produced by bleeding; defaults to `fd_null`. |
+
+#### `SpeechPoolDefinitionOptions` {#speechpooldefinitionoptions}
+
+<!-- ccb-lua-class:SpeechPoolDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4069)
+
+Data structure for speech pool definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable speaker or speech-pool label. |
+
+#### `SpeedDescriptionDefinitionOptions` {#speeddescriptiondefinitionoptions}
+
+<!-- ccb-lua-class:SpeedDescriptionDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2349</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2349)
+
+Data structure for speed description definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable speed-description id. |
+
+#### `SpellDefinitionOptions` {#spelldefinitionoptions}
+
+<!-- ccb-lua-class:SpellDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7526)
+
+Data structure for spell definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Translatable text for name. |
+| <code>description</code> | <code>string&#124;LocalizedText</code> | Translatable text for description. |
+| <code>skill?</code> | <code>string</code> | Native casting skill. Defaults to spellcraft, which is accepted in worlds without that skill. |
+| <code>message?</code> | <code>string&#124;LocalizedText</code> | Casting message. An explicit empty string suppresses it. |
+| <code>sound_description?</code> | <code>string&#124;LocalizedText</code> | Translatable text for sound description. |
+| <code>caster_condition_fail_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for caster condition fail message. |
+| <code>target_condition_fail_message?</code> | <code>string&#124;LocalizedText</code> | Translatable text for target condition fail message. |
+| <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
+
+#### `StartLocationDefinitionOptions` {#startlocationdefinitionoptions}
+
+<!-- ccb-lua-class:StartLocationDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3844</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3844)
+
+Data structure for start location definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable start-location id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing location name. Plain strings remain literal; content.text retains native translation. |
+
+#### `StaticMapgenDefinitionOptions` {#staticmapgendefinitionoptions}
+
+<!-- ccb-lua-class:StaticMapgenDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11493)
+
+Data structure for static mapgen definition options.
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>kind</code> | <code>&#x27;overmap&#x27;&#124;&#x27;nested&#x27;&#124;&#x27;update&#x27;</code> | Selects the native mapgen registry. |
+| <code>id</code> | <code>string&#124;string[]&#124;string[][]</code> | Single ID, or for overmap mapgen a shared-generator list or a grid in row-major order. |
+| <code>layout</code> | [<code>StaticOvermapMapgenLayout</code>](class-index.md#staticovermapmapgenlayout) | Configuration field for layout. |
+| <code>weight?</code> | <code>integer&#124;StaticMapgenGlobalWeight</code> | Native selection weight or global variable override for overmap and nested variants. |
+
+#### `StaticWidgetConditions` {#staticwidgetconditions}
+
+<!-- ccb-lua-class:StaticWidgetConditions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8539</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8539)
+
+Data structure for static widget conditions.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>compare</code> | <code>fun(reading:WidgetReading, operator:&quot;==&quot;&#124;&quot;!=&quot;&#124;&quot;&gt;&quot;&#124;&quot;&gt;=&quot;&#124;&quot;&lt;&quot;&#124;&quot;&lt;=&quot;, threshold:number, argument?:string):StaticDialoguePredicate</code> | Item radiation takes a flag, vitamins, spells and effects take an ID, and variables take a key. Body-part readings use the displayed body part. |
+| <code>test</code> | <code>fun(state:WidgetState, argument?:string):StaticDialoguePredicate</code> | Direction, movement, equipment and terrain checks take their direction, ID or flag. |
+
+#### `SubBodyPartDefinitionOptions` {#subbodypartdefinitionoptions}
+
+<!-- ccb-lua-class:SubBodyPartDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2867</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2867)
+
+Data structure for sub body part definition options.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native sub-body-part id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing singular name. |
+| <code>plural_name?</code> | <code>string&#124;LocalizedText</code> | Pair/plural name; defaults to name. |
+| <code>parent</code> | <code>string</code> | Existing or same-transaction BodyPart id. |
+| <code>opposite?</code> | <code>string</code> | Existing or same-transaction SubBodyPart id; defaults to self. |
+| <code>side?</code> | <code>&#x27;left&#x27;&#124;&#x27;right&#x27;&#124;&#x27;both&#x27;</code> | Configuration field for side. |
+| <code>secondary?</code> | <code>boolean</code> | Boolean flag for secondary. |
+| <code>maximum_coverage?</code> | <code>integer</code> | Positive percentage no greater than 100. |
+| <code>similar_body_part?</code> | <code>string</code> | Existing or same-transaction SubBodyPart id used for armor coverage. |
+| <code>locations_under?</code> | <code>string[]</code> | Lower locations in order; defaults to this part. |
+
+#### `TechniqueDefinitionOptions` {#techniquedefinitionoptions}
+
+<!-- ccb-lua-class:TechniqueDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4269</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4269)
+
+Data structure for technique definition options.
+
+**Fields (44):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable technique id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing technique name; plural text is rejected. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Technique description; plural text is rejected. |
+| <code>avatar_message?</code> | <code>string&#124;LocalizedText</code> | Message shown to the avatar on use; plural text is rejected. |
+| <code>npc_message?</code> | <code>string&#124;LocalizedText</code> | Message shown to NPC observers on use; plural text is rejected. |
+| <code>crit_tec?</code> | <code>boolean</code> | Automatic critical-only technique; incompatible with manual_activation. |
+| <code>crit_ok?</code> | <code>boolean</code> | Usable on critical hits. |
+| <code>wall_adjacent?</code> | <code>boolean</code> | Only works near a wall. |
+| <code>reach_tec?</code> | <code>boolean</code> | Only usable during reach attacks. |
+| <code>reach_ok?</code> | <code>boolean</code> | Usable during reach attacks. |
+| <code>needs_ammo?</code> | <code>boolean</code> | Only works while the weapon is loaded. |
+| <code>defensive?</code> | <code>boolean</code> | Defensive technique. |
+| <code>disarms?</code> | <code>boolean</code> | Disarms the target. |
+| <code>take_weapon?</code> | <code>boolean</code> | Disarms and equips the weapon when hands are free. |
+| <code>side_switch?</code> | <code>boolean</code> | Moves the target behind the user. |
+| <code>dummy?</code> | <code>boolean</code> | Placeholder technique. |
+| <code>dodge_counter?</code> | <code>boolean</code> | Counter activated on a dodge. |
+| <code>block_counter?</code> | <code>boolean</code> | Counter activated on a block. |
+| <code>miss_recovery?</code> | <code>boolean</code> | Halves the move cost of a miss. |
+| <code>grab_break?</code> | <code>boolean</code> | Allows grab breaks. |
+| <code>weighting?</code> | <code>integer</code> | Non-negative usage frequency weight; defaults to 1. |
+| <code>repeat_min?</code> | <code>integer</code> | Minimum repeats; defaults to 1. |
+| <code>repeat_max?</code> | <code>integer</code> | Maximum repeats; defaults to 1. |
+| <code>down_dur?</code> | <code>integer</code> | Non-negative knockdown duration. |
+| <code>stun_dur?</code> | <code>integer</code> | Non-negative stun duration. |
+| <code>knockback_dist?</code> | <code>integer</code> | Non-negative knockback distance. |
+| <code>knockback_spread?</code> | <code>number</code> | Non-negative knockback randomness. |
+| <code>knockback_follow?</code> | <code>boolean</code> | Follow a knocked-back target. |
+| <code>aoe?</code> | <code>string</code> | Native area-of-effect shape id; empty means single target. |
+| <code>unarmed_allowed?</code> | <code>boolean</code> | Whether unarmed characters may use it. |
+| <code>melee_allowed?</code> | <code>boolean</code> | Whether armed characters may use it. |
+| <code>strictly_unarmed?</code> | <code>boolean</code> | Ignore force-unarmed styles. |
+| <code>manual_activation?</code> | <code>boolean</code> | Restrict activation to the active technique menu. Offensive non-counter, non-critical-only techniques are selectable by default. |
+| <code>active_when?</code> | <code>string</code> | Named Lua handler that decides whether the technique is available. |
+| <code>cooldown_seconds?</code> | <code>number</code> | Base manual-activation cooldown, 0..86400 game seconds; defaults to zero and rounds up to whole seconds. |
+| <code>cooldown_duration?</code> | <code>string</code> | Named handler receiving CcbTechniqueCooldownPayload; called only for an attempted execution, never to draw UI. Invalid results fall back to the base cooldown. |
+| <code>charge_damage?</code> | <code>string</code> | Named mounted-charge damage handler receiving CcbMountedChargeDamagePayload and returning one finite multiplier. Native code clamps it to 1..max_multiplier; unavailable or invalid callbacks use the native speed-based formula. |
+| <code>cooldown_turns?</code> | <code>integer</code> | Game-turn cooldown from zero through one day; defaults to zero. cooldown_seconds takes effect when this value is zero. A positive value requires manual_activation. |
+| <code>grapple_action?</code> | <code>&#x27;hold&#x27;&#124;&#x27;drag&#x27;&#124;&#x27;throw&#x27;</code> | Requires manual activation, strictly_unarmed, no reach, and positive grapple parameters. |
+| <code>grapple_power?</code> | <code>integer</code> | Positive grappling leverage percentage; defaults to 100. |
+| <code>grapple_stamina?</code> | <code>integer</code> | Positive base stamina requirement. |
+| <code>grapple_cooldown_turns?</code> | <code>integer</code> | Positive shared action cooldown in game turns. |
+| <code>grapple_plan?</code> | <code>string</code> | Registered handler receiving CcbTechniqueGrapplePayload and returning CcbTechniqueGrapplePlan. Errors reject execution without native fallback. |
+| <code>position_plan?</code> | <code>string</code> | Registered CcbTechniquePositionPayload -> CcbTechniquePositionPlan handler. Requires manual activation; incompatible with grapple_plan, on_apply and creature-only effects. Targets clear visible adjacent positions, not creatures or vehicles. |
+
+#### `TerrainDefinitionOptions` {#terraindefinitionoptions}
+
+<!-- ccb-lua-class:TerrainDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4660</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4660)
+
+Data structure for terrain definition options.
+
+**Fields (26):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable terrain id. |
+| <code>copy_from?</code> | <code>string</code> | Concrete terrain or native abstract to inherit. An earlier Lua terrain may also be inherited. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing terrain name. Required without copy_from. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Terrain description. |
+| <code>color?</code> | <code>string</code> | Native color name. Required without copy_from. |
+| <code>color_grading_mask?</code> | [<code>CcbMapColorGradingMask</code>](services-world.md#ccbmapcolorgradingmask) | Type-level sprite recoloring; omitted or nil means no grading in this complete definition. |
+| <code>symbol?</code> | <code>string</code> | Single map symbol character. Required without copy_from. |
+| <code>looks_like?</code> | <code>string</code> | Native tileset fallback id; defaults to the parent id when inherited. |
+| <code>move_cost?</code> | <code>integer</code> | Non-negative move cost modifier. |
+| <code>coverage?</code> | <code>integer</code> | Native signed-int concealment coverage. |
+| <code>light_emitted?</code> | <code>integer</code> | Non-negative light emitted. |
+| <code>light_color?</code> | <code>integer[]</code> | Three RGB channels from 0 through 255. |
+| <code>comfort?</code> | <code>integer</code> | Non-negative sleeping comfort. |
+| <code>max_volume_ml?</code> | <code>integer</code> | Non-negative tile storage volume in milliliters. Fresh terrain defaults to DEFAULT_TILE_VOLUME. |
+| <code>heat_radiation?</code> | <code>integer</code> | Non-negative heat radiated. |
+| <code>transparent?</code> | <code>boolean</code> | Whether sight passes through. |
+| <code>connect_groups?</code> | <code>string[]</code> | Replaces inherited groups that other terrain can connect to. |
+| <code>connects_to?</code> | <code>string[]</code> | Replaces inherited target groups this terrain connects to. |
+| <code>bash?</code> | [<code>TerrainBashOptions</code>](class-index.md#terrainbashoptions) | Replaces the inherited bash behavior. |
+| <code>shoot?</code> | [<code>TerrainShootOptions</code>](class-index.md#terrainshootoptions) | Replaces the inherited projectile resistance. |
+| <code>open?</code> | <code>string</code> | Terrain id to transform into when opened. |
+| <code>close?</code> | <code>string</code> | Terrain id to transform into when closed. |
+| <code>transforms_into?</code> | <code>string</code> | Terrain id to transform into. |
+| <code>roof?</code> | <code>string</code> | Terrain id acting as this terrain's roof. |
+| <code>lockpick_result?</code> | <code>string</code> | Terrain id to transform into when lockpicked. |
+| <code>trap?</code> | <code>string</code> | Native trap id embedded in this terrain. |
+
+#### `TerrainTransformDefinition` {#terraintransformdefinition}
+
+<!-- ccb-lua-class:TerrainTransformDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7091</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7091)
+
+Data structure for terrain transform definition.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>field</code> | <code>fun(self:TerrainTransformDefinition, rule:TerrainTransformRuleOptions):TerrainTransformDefinition</code> | Callback function for field. |
+| <code>furniture</code> | <code>fun(self:TerrainTransformDefinition, rule:TerrainTransformRuleOptions):TerrainTransformDefinition</code> | Callback function for furniture. |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>terrain</code> | <code>fun(self:TerrainTransformDefinition, rule:TerrainTransformRuleOptions):TerrainTransformDefinition</code> | Callback function for terrain. |
+| <code>trap</code> | <code>fun(self:TerrainTransformDefinition, rule:TerrainTransformRuleOptions):TerrainTransformDefinition</code> | Callback function for trap. |
+
+#### `ToolDefinitionOptions` {#tooldefinitionoptions}
+
+<!-- ccb-lua-class:ToolDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1807</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1807)
+
+Data structure for tool definition options.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>ammo_types?</code> | <code>string[]</code> | Native ammunition types accepted by the tool. Omission inherits; an empty array clears them. |
+| <code>charges_per_use?</code> | <code>integer</code> | Non-negative native signed-int charge requirement for activation. Omission inherits; the use handler's return value controls actual consumption. |
+| <code>max_charges?</code> | <code>integer</code> | Non-negative native maximum charge count. |
+| <code>initial_charges?</code> | <code>integer</code> | Non-negative native starting charge count for newly created tools. |
+| <code>charge_factor?</code> | <code>integer</code> | Positive multiplier used for component and charge accounting. |
+| <code>turns_per_charge?</code> | <code>integer</code> | Non-negative native turns per charge while active. |
+| <code>power_milliwatts?</code> | <code>integer</code> | Non-negative power draw in milliwatts. |
+| <code>crafting_subtype?</code> | <code>string</code> | Item type treated as equivalent for tool requirements. |
+| <code>revert_message?</code> | <code>string&#124;LocalizedText</code> | Message displayed on the native tool reversion path. |
+
+#### `ToolQualityDefinitionOptions` {#toolqualitydefinitionoptions}
+
+<!-- ccb-lua-class:ToolQualityDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6123)
+
+Data structure for tool quality definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable tool-quality id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
+
+#### `TraitGroupDefinitionOptions` {#traitgroupdefinitionoptions}
+
+<!-- ccb-lua-class:TraitGroupDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4914</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4914)
+
+Data structure for trait group definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable trait-group id. |
+
+#### `TrapDefinitionOptions` {#trapdefinitionoptions}
+
+<!-- ccb-lua-class:TrapDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4509</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4509)
+
+Data structure for trap definition options.
+
+**Fields (21):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable trap id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing trap name. Use an explicit empty string for an unnamed trap. |
+| <code>color</code> | <code>string</code> | Native color name. |
+| <code>symbol</code> | <code>string</code> | Single map symbol character. |
+| <code>visibility?</code> | <code>integer</code> | Native signed spotting difficulty; smaller is easier. Negative native values are preserved. |
+| <code>avoidance?</code> | <code>integer</code> | Non-negative dodge difficulty. |
+| <code>difficulty?</code> | <code>integer</code> | Disarm difficulty from zero through 99; zero means always disarmable. |
+| <code>action</code> | <code>string</code> | Native trap action id, such as `spike` or `none`. |
+| <code>spell?</code> | <code>string</code> | Spell ID used by the native `spell` action. |
+| <code>memorial_male?</code> | <code>string&#124;LocalizedText</code> | Memorial message for male victims; must pair with memorial_female. |
+| <code>memorial_female?</code> | <code>string&#124;LocalizedText</code> | Memorial message for female victims; must pair with memorial_male. |
+| <code>trigger_message_u?</code> | <code>string&#124;LocalizedText</code> | Message shown when the avatar triggers the trap. |
+| <code>trigger_message_npc?</code> | <code>string&#124;LocalizedText</code> | Message shown when an NPC triggers the trap. |
+| <code>trap_radius?</code> | <code>integer</code> | Non-negative trigger radius. |
+| <code>benign?</code> | <code>boolean</code> | Non-dangerous trap without safety queries. |
+| <code>always_invisible?</code> | <code>boolean</code> | Never visible without special search. |
+| <code>funnel_radius?</code> | <code>integer</code> | Non-negative funnel collection radius. |
+| <code>comfort?</code> | <code>integer</code> | Non-negative sleeping comfort. |
+| <code>trigger_weight_grams?</code> | <code>integer</code> | Minimum thrown weight in grams that triggers the trap; defaults to 500. |
+| <code>sound_threshold_min?</code> | <code>integer</code> | Non-negative minimum triggering volume. |
+| <code>sound_threshold_max?</code> | <code>integer</code> | Non-negative maximum triggering volume. |
+
+#### `VehicleColorPaletteDefinitionOptions` {#vehiclecolorpalettedefinitionoptions}
+
+<!-- ccb-lua-class:VehicleColorPaletteDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2280</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2280)
+
+Data structure for vehicle color palette definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable vehicle color palette id. |
+
+#### `VehicleDefinitionOptions` {#vehicledefinitionoptions}
+
+<!-- ccb-lua-class:VehicleDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6847</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6847)
+
+Data structure for vehicle definition options.
+
+**Fields (15):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable vehicle prototype id. |
+| <code>copy_from?</code> | <code>string</code> | Existing or same-transaction vehicle id used as the patch base. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing vehicle name; plural text is rejected. Omitted names inherit from copy_from or default to id. |
+| <code>grid_scale?</code> | <code>integer</code> | Sub-tile grid resolution (1..8). |
+| <code>curb_mass_grams?</code> | <code>integer</code> | Target curb mass in grams for chassis ballast calibration. |
+| <code>color_palette?</code> | <code>string</code> | Existing vehicle-color-palette id. |
+| <code>drive_layout?</code> | <code>&quot;FWD&quot;&#124;&quot;RWD&quot;&#124;&quot;AWD&quot;&#124;&quot;&quot;</code> | Populate physical driveline components; empty clears an inherited profile. |
+| <code>engine_orientation?</code> | <code>&quot;longitudinal&quot;&#124;&quot;transverse&quot;&#124;&quot;&quot;</code> | Prototype engine orientation; empty preserves explicit part directions. |
+| <code>gear_selector?</code> | <code>&quot;floor&quot;&#124;&quot;column&quot;&#124;&quot;&quot;</code> | Populate a selector at the controls; empty uses floor. |
+| <code>front_tire?</code> | <code>string</code> | Factory front-axle wheel-part id; omission inherits, empty keeps the authored wheel. |
+| <code>rear_tire?</code> | <code>string</code> | Factory rear-axle wheel-part id; omission inherits, empty keeps the authored wheel. |
+| <code>parts</code> | <code>VehiclePartPlacementOptions[]</code> | Array list for parts. |
+| <code>items?</code> | <code>VehicleItemPlacementOptions[]</code> | Array list for items. |
+| <code>zones?</code> | <code>VehicleZonePlacementOptions[]</code> | Array list for zones. |
+| <code>patch?</code> | [<code>VehicleDefinitionPatch</code>](class-index.md#vehicledefinitionpatch) | Typed extend/delete operations; requires copy_from. |
+
+#### `VehicleGroupDefinitionOptions` {#vehiclegroupdefinitionoptions}
+
+<!-- ccb-lua-class:VehicleGroupDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3613</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3613)
+
+Data structure for vehicle group definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable vehicle-group id. |
+
+#### `VehiclePartCategoryDefinition` {#vehiclepartcategorydefinition}
+
+<!-- ccb-lua-class:VehiclePartCategoryDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3456)
+
+Data structure for vehicle part category definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `VehiclePartCategoryDefinitionOptions` {#vehiclepartcategorydefinitionoptions}
+
+<!-- ccb-lua-class:VehiclePartCategoryDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3450</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3450)
+
+Data structure for vehicle part category definition options.
+
+**Fields (4):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable vehicle-part category id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing category name; defaults to id. |
+| <code>short_name?</code> | <code>string&#124;LocalizedText</code> | Compact player-facing label; defaults to name. |
+| <code>priority?</code> | <code>integer</code> | UI tab order. |
+
+#### `VehiclePartDefinition` {#vehiclepartdefinition}
+
+<!-- ccb-lua-class:VehiclePartDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6815</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6815)
+
+Data structure for vehicle part definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `VehiclePartDefinitionOptions` {#vehiclepartdefinitionoptions}
+
+<!-- ccb-lua-class:VehiclePartDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6760</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6760)
+
+Data structure for vehicle part definition options.
+
+**Fields (53):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable vehicle-part id. |
+| <code>copy_from?</code> | <code>string</code> | Existing vehicle-part id used as the patch base. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing name; plural text is rejected. |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing description; plural text is rejected. |
+| <code>item?</code> | <code>string</code> | Existing or same-transaction base item id. |
+| <code>location?</code> | <code>string</code> | Existing vehicle-part-location id. |
+| <code>looks_like?</code> | <code>string</code> | Existing vehicle-part id used for presentation. |
+| <code>color?</code> | <code>string</code> | Native color id. |
+| <code>broken_color?</code> | <code>string</code> | Native broken color id. |
+| <code>fuel_type?</code> | <code>string</code> | Existing fuel item id. |
+| <code>wheel?</code> | [<code>VehiclePartWheelOptions</code>](class-index.md#vehiclepartwheeloptions) | Optional wheel slot; replaces inherited wheel data. |
+| <code>durability?</code> | <code>integer</code> | Positive durability. |
+| <code>hardness?</code> | <code>integer</code> | Structural/material impact hardness rating. |
+| <code>sub_size?</code> | <code>[integer, integer]</code> | Physical footprint [length, width] in 0.125-tile units. |
+| <code>size_ml?</code> | <code>integer</code> | Cargo size in milliliters. |
+| <code>damage_modifier?</code> | <code>integer</code> | Native damage modifier. |
+| <code>power_watts?</code> | <code>integer</code> | Mechanical power in watts. |
+| <code>epower_watts?</code> | <code>integer</code> | Electrical power in watts. |
+| <code>energy_consumption_watts?</code> | <code>integer</code> | Fuel-energy consumption in watts. |
+| <code>typical_fuel_economy?</code> | [<code>VehiclePartFuelEconomyOptions</code>](class-index.md#vehiclepartfueleconomyoptions) | Reference consumption for a liquid-fuel road engine. |
+| <code>typical_acceleration?</code> | [<code>VehiclePartAccelerationReference</code>](class-index.md#vehiclepartaccelerationreference) | Detached real-world benchmark; never drives physics. |
+| <code>transmission?</code> | [<code>VehiclePartTransmissionOptions</code>](class-index.md#vehicleparttransmissionoptions) | Installable transmission metadata replacing the inherited gearbox. |
+| <code>shell?</code> | [<code>VehiclePartShellOptions</code>](class-index.md#vehiclepartshelloptions) | Optional aerodynamic/impact shell parameters; also sets VEHICLE_SHELL. |
+| <code>displacement_ml?</code> | <code>integer</code> | Engine displacement in millilitres. |
+| <code>rated_rpm?</code> | <code>integer</code> | Engine speed at rated power. |
+| <code>idle_rpm?</code> | <code>integer</code> | Positive idle RPM; defaults to 750. |
+| <code>redline_rpm?</code> | <code>integer</code> | RPM limiter threshold; zero derives a legacy default. |
+| <code>continuous_rpm?</code> | <code>integer</code> | Sustained engine RPM; zero derives 90% of redline. |
+| <code>peak_torque_nm?</code> | <code>integer</code> | Peak torque in newton metres. |
+| <code>peak_torque_rpm?</code> | <code>integer</code> | Engine speed at peak torque. |
+| <code>altitude_compensation_m?</code> | <code>integer</code> | Altitude compensation ceiling in meters. |
+| <code>fuel_model_turbine?</code> | <code>boolean</code> | Use Brayton-cycle turbine fuel curve. |
+| <code>max_flight_altitude_m?</code> | <code>integer</code> | Operating altitude ceiling in meters MSL for rotor or balloon parts. |
+| <code>balloon_height?</code> | <code>number</code> | Per-part balloon lift in kilograms. |
+| <code>backfire_threshold?</code> | <code>number</code> | Engine backfire threshold. |
+| <code>backfire_frequency?</code> | <code>integer</code> | Engine backfire frequency. |
+| <code>damaged_power_factor?</code> | <code>number</code> | Damaged engine power factor. |
+| <code>noise_factor?</code> | <code>integer</code> | Engine noise factor. |
+| <code>m2c?</code> | <code>integer</code> | Engine mechanical-to-combustion factor. |
+| <code>categories?</code> | <code>string[]</code> | Vehicle-part category ids replacing inherited categories. |
+| <code>flags?</code> | <code>string[]</code> | Vehicle-part flags replacing inherited flags. |
+| <code>variants?</code> | <code>VehiclePartVariantOptions[]</code> | Variants replacing inherited variants. |
+| <code>fuel_options?</code> | <code>string[]</code> | Engine fuel item ids replacing inherited options. |
+| <code>engine_exclusions?</code> | <code>string[]</code> | Engine exclusion flags replacing inherited exclusions. |
+| <code>variant_bases?</code> | <code>VehiclePartVariantOptions[]</code> | Ordered inherited variant bases. |
+| <code>on_activate?</code> | <code>string</code> | Platform handler invoked when the part activates. |
+| <code>damage_reduction?</code> | <code>table&lt;string, number&gt;</code> | Damage reduction keyed by damage-type id. |
+| <code>breaks_into?</code> | <code>string</code> | Existing or same-transaction item-group id. |
+| <code>install?</code> | [<code>VehiclePartRequirementOptions</code>](class-index.md#vehiclepartrequirementoptions) | Configuration field for install. |
+| <code>removal?</code> | [<code>VehiclePartRequirementOptions</code>](class-index.md#vehiclepartrequirementoptions) | Configuration field for removal. |
+| <code>repair?</code> | [<code>VehiclePartRequirementOptions</code>](class-index.md#vehiclepartrequirementoptions) | Configuration field for repair. |
+| <code>control?</code> | [<code>VehiclePartControlOptions</code>](class-index.md#vehiclepartcontroloptions) | Configuration field for control. |
+| <code>patch?</code> | [<code>VehiclePartCollectionPatch</code>](class-index.md#vehiclepartcollectionpatch) | Typed extend/delete operations; requires copy_from. |
+
+#### `VehiclePartLocationDefinition` {#vehiclepartlocationdefinition}
+
+<!-- ccb-lua-class:VehiclePartLocationDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3419</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3419)
+
+Data structure for vehicle part location definition.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `VehiclePartLocationDefinitionOptions` {#vehiclepartlocationdefinitionoptions}
+
+<!-- ccb-lua-class:VehiclePartLocationDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3412)
+
+Data structure for vehicle part location definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable vehicle-part location id. |
+| <code>name?</code> | <code>string</code> | Player-facing location name; defaults to id. |
+| <code>description?</code> | <code>string</code> | Player-facing location description. |
+| <code>z_order?</code> | <code>integer</code> | Rendering order; higher locations render above lower locations. |
+| <code>list_order?</code> | <code>integer</code> | Vehicle-interaction display order; lower locations appear first. |
+
+#### `VehiclePlacementDefinition` {#vehicleplacementdefinition}
+
+<!-- ccb-lua-class:VehiclePlacementDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7098)
+
+Data structure for vehicle placement definition.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>location</code> | <code>any</code> | Configuration field for location. |
+
+#### `VehicleSpawnDefinition` {#vehiclespawndefinition}
+
+<!-- ccb-lua-class:VehicleSpawnDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7102</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7102)
+
+Data structure for vehicle spawn definition.
+
+**Fields (3):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>builtin</code> | <code>any</code> | Configuration field for builtin. |
+| <code>id</code> | <code>any</code> | Configuration field for id. |
+| <code>vehicle</code> | <code>any</code> | Configuration field for vehicle. |
+
+#### `VitaminDefinitionOptions` {#vitamindefinitionoptions}
+
+<!-- ccb-lua-class:VitaminDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6199</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6199)
+
+Data structure for vitamin definition options.
+
+**Fields (8):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable vitamin id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
+| <code>kind?</code> | <code>&#x27;vitamin&#x27;&#124;&#x27;toxin&#x27;&#124;&#x27;drug&#x27;&#124;&#x27;counter&#x27;</code> | Configuration field for kind. |
+| <code>deficiency?</code> | <code>string</code> | Effect id used for deficiency. |
+| <code>excess?</code> | <code>string</code> | Effect id used for excess. |
+| <code>minimum?</code> | <code>integer</code> | Lower native accumulation bound. |
+| <code>maximum?</code> | <code>integer</code> | Upper native accumulation bound. |
+| <code>rate_turns?</code> | <code>integer</code> | Native interval in turns. Positive consumes a unit, negative generates one, zero leaves it unchanged. |
+
+#### `WeakpointDefinitionOptions` {#weakpointdefinitionoptions}
+
+<!-- ccb-lua-class:WeakpointDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2678</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2678)
+
+Data structure for weakpoint definition options.
+
+**Fields (5):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Unique weakpoint id within its set. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Player-facing weakpoint name. |
+| <code>coverage?</code> | <code>number</code> | Finite non-negative selection weight; defaults to 100. |
+| <code>good?</code> | <code>boolean</code> | Whether hitting the point is beneficial to the attacker. |
+| <code>head?</code> | <code>boolean</code> | Whether this is a head weakpoint. |
+
+#### `WeakpointSetDefinitionOptions` {#weakpointsetdefinitionoptions}
+
+<!-- ccb-lua-class:WeakpointSetDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2697</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2697)
+
+Data structure for weakpoint set definition options.
+
+**Fields (1):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native weakpoint-set id. |
+
+#### `WeaponCategoryDefinitionOptions` {#weaponcategorydefinitionoptions}
+
+<!-- ccb-lua-class:WeaponCategoryDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6458</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6458)
+
+Data structure for weapon category definition options.
+
+**Fields (2):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable weapon category id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Display name; defaults to id. Plural text is rejected. |
+
+#### `WeatherGeneratorDefinitionOptions` {#weathergeneratordefinitionoptions}
+
+<!-- ccb-lua-class:WeatherGeneratorDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4849</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4849)
+
+Data structure for weather generator definition options.
+
+**Fields (17):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable weather-generator id. |
+| <code>inherits?</code> | <code>string</code> | Existing generator or an earlier generator in this transaction. Omitted fields retain the parent value. |
+| <code>climate_station?</code> | <code>string</code> | Regional climate station id; an empty string disables station-based climate. |
+| <code>base_temperature?</code> | <code>number</code> | Base temperature. |
+| <code>base_humidity?</code> | <code>number</code> | Base humidity. |
+| <code>base_pressure?</code> | <code>number</code> | Base pressure. |
+| <code>base_wind?</code> | <code>number</code> | Base wind speed. |
+| <code>base_wind_distrib_peaks?</code> | <code>integer</code> | Non-negative wind distribution peaks. |
+| <code>base_wind_season_variation?</code> | <code>integer</code> | Signed native seasonal wind variation divisor. |
+| <code>summer_temp_manual_mod?</code> | <code>integer</code> | Summer temperature modifier. |
+| <code>spring_temp_manual_mod?</code> | <code>integer</code> | Spring temperature modifier. |
+| <code>autumn_temp_manual_mod?</code> | <code>integer</code> | Autumn temperature modifier. |
+| <code>winter_temp_manual_mod?</code> | <code>integer</code> | Winter temperature modifier. |
+| <code>spring_humidity_manual_mod?</code> | <code>integer</code> | Spring humidity modifier. |
+| <code>summer_humidity_manual_mod?</code> | <code>integer</code> | Summer humidity modifier. |
+| <code>autumn_humidity_manual_mod?</code> | <code>integer</code> | Autumn humidity modifier. |
+| <code>winter_humidity_manual_mod?</code> | <code>integer</code> | Winter humidity modifier. |
+
+#### `WeatherTypeDefinitionOptions` {#weathertypedefinitionoptions}
+
+<!-- ccb-lua-class:WeatherTypeDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3927</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3927)
+
+Data structure for weather type definition options.
+
+**Fields (19):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable weather-type id. |
+| <code>name</code> | <code>string&#124;LocalizedText</code> | Player-facing weather name. |
+| <code>color?</code> | <code>string</code> | Native text color; defaults to white. |
+| <code>map_color?</code> | <code>string</code> | Native overmap color; defaults to white. |
+| <code>symbol?</code> | <code>string</code> | Exactly one Unicode codepoint used by text displays. |
+| <code>sun_symbol?</code> | <code>string</code> | Exactly one Unicode codepoint used for the sun display. |
+| <code>ranged_penalty?</code> | <code>integer</code> | Signed native ranged-attack penalty. |
+| <code>sight_penalty?</code> | <code>number</code> | Non-negative per-tile visibility penalty. |
+| <code>light_modifier?</code> | <code>integer</code> | Signed ambient-light modifier. |
+| <code>temperature_delta_kelvin?</code> | <code>number</code> | Signed temperature delta in kelvins. |
+| <code>light_multiplier?</code> | <code>number</code> | Non-negative ambient-light multiplier. |
+| <code>sun_multiplier?</code> | <code>number</code> | Non-negative solar-radiation multiplier. |
+| <code>sound_attenuation?</code> | <code>integer</code> | Signed native sound attenuation. |
+| <code>dangerous?</code> | <code>boolean</code> | Whether entering this weather may interrupt activities. |
+| <code>precipitation?</code> | <code>&#x27;none&#x27;&#124;&#x27;very_light&#x27;&#124;&#x27;light&#x27;&#124;&#x27;heavy&#x27;</code> | Configuration field for precipitation. |
+| <code>rains?</code> | <code>boolean</code> | Whether precipitation falls as rain. |
+| <code>tiles_animation?</code> | <code>string</code> | Tiles animation id; an empty string disables it. |
+| <code>sound_category?</code> | <code>&#x27;silent&#x27;&#124;&#x27;drizzle&#x27;&#124;&#x27;rainy&#x27;&#124;&#x27;rainstorm&#x27;&#124;&#x27;thunder&#x27;&#124;&#x27;flurries&#x27;&#124;&#x27;snowstorm&#x27;&#124;&#x27;snow&#x27;&#124;&#x27;portal_storm&#x27;&#124;&#x27;clear&#x27;&#124;&#x27;sunny&#x27;&#124;&#x27;cloudy&#x27;</code> | Configuration field for sound category. |
+| <code>priority?</code> | <code>integer</code> | Higher matching priorities replace lower ones. |
+
+#### `WidgetClauseDefinitionOptions` {#widgetclausedefinitionoptions}
+
+<!-- ccb-lua-class:WidgetClauseDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7107</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7107)
+
+Data structure for widget clause definition options.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id?</code> | <code>string</code> | Clause id passed to the condition handler. |
+| <code>text?</code> | <code>string&#124;LocalizedText</code> | Text displayed when this clause is selected. |
+| <code>symbol?</code> | <code>string</code> | String or ID for symbol. |
+| <code>sym?</code> | <code>string</code> | Alias of symbol. |
+| <code>color?</code> | <code>string</code> | Native color id. |
+| <code>value?</code> | <code>integer</code> | Native threshold. |
+| <code>condition?</code> | <code>string</code> | Named handler receiving avatar, widget, clause, and bodypart. Returns a boolean. |
+| <code>condition_handler?</code> | <code>string</code> | Alias of condition. |
+| <code>parse_tags?</code> | <code>boolean</code> | Boolean flag for parse tags. |
+| <code>widgets?</code> | <code>string[]</code> | Child widget ids. |
+
+#### `WidgetDefinition` {#widgetdefinition}
+
+<!-- ccb-lua-class:WidgetDefinition -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7127)
+
+Data structure for widget definition.
+
+**Fields (9):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>bodypart</code> | <code>any</code> | Configuration field for bodypart. |
+| <code>break_at</code> | <code>any</code> | Configuration field for break at. |
+| <code>child</code> | <code>any</code> | Configuration field for child. |
+| <code>clause</code> | <code>fun(self:WidgetDefinition, options:WidgetClauseDefinitionOptions):WidgetDefinition</code> | Callback function for clause. |
+| <code>color</code> | <code>any</code> | Configuration field for color. |
+| <code>custom_value</code> | <code>any</code> | Configuration field for custom value. |
+| <code>default_clause</code> | <code>fun(self:WidgetDefinition, options:WidgetClauseDefinitionOptions):WidgetDefinition</code> | Callback function for default clause. |
+| <code>flag</code> | <code>any</code> | Configuration field for flag. |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+
+#### `WidgetDefinitionOptions` {#widgetdefinitionoptions}
+
+<!-- ccb-lua-class:WidgetDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7119</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7119)
+
+Data structure for widget definition options.
+
+**Fields (6):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable widget id. |
+| <code>label?</code> | <code>string&#124;LocalizedText</code> | Player-facing label; plural text is rejected. |
+| <code>clauses?</code> | <code>WidgetClauseDefinitionOptions[]</code> | Array list for clauses. |
+| <code>default_clause?</code> | [<code>WidgetClauseDefinitionOptions</code>](#widgetclausedefinitionoptions) | Configuration field for default clause. |
+| <code>description?</code> | <code>string</code> | Native widget description. |
+| <code>[string]</code> | <code>any</code> | Other accepted native widget options. |
+
+#### `WoundDefinitionOptions` {#wounddefinitionoptions}
+
+<!-- ccb-lua-class:WoundDefinitionOptions -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2892</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2892)
+
+Data structure for wound definition options.
+
+**Fields (14):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | Stable native wound-type id. |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | Counted name; defaults to id. |
+| <code>plural_name?</code> | <code>string</code> | Player-facing plural name; defaults to name. |
+| <code>description</code> | <code>string&#124;LocalizedText</code> | Non-empty player-facing description. |
+| <code>pain_min?</code> | <code>integer</code> | Minimum pain rolled when the wound is created; defaults to zero. |
+| <code>pain_max?</code> | <code>integer</code> | Maximum pain no lower than pain_min; defaults to zero. |
+| <code>healing_min_turns?</code> | <code>integer</code> | Positive minimum healing duration in turns; defaults to one. |
+| <code>healing_max_turns?</code> | <code>integer</code> | Maximum healing duration no shorter than healing_min_turns; defaults to one. |
+| <code>damage_min?</code> | <code>integer</code> | Non-negative minimum incoming damage used by natural wound candidate selection. |
+| <code>damage_max?</code> | <code>integer</code> | Maximum incoming damage no lower than damage_min, used by natural candidate selection. |
+| <code>weight?</code> | <code>integer</code> | Non-negative relative natural-selection weight; zero disables natural selection; defaults to one. |
+| <code>per_part_limit?</code> | <code>integer</code> | Non-negative per-body-part instance limit; zero is unlimited. |
+| <code>required_body_part_flag?</code> | <code>string</code> | Existing or same-transaction JsonFlag required when natural damage selection tests a body part. |
+| <code>forbidden_body_part_flag?</code> | <code>string</code> | Existing or same-transaction JsonFlag forbidden when natural damage selection tests a body part. |
+
+#### `WoundFixDefinitionOptions` {#woundfixdefinitionoptions}
 
 <!-- ccb-lua-class:WoundFixDefinitionOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3062</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3062)
@@ -13493,7 +13495,7 @@ Data structure for wound fix definition options.
 | <code>duration_turns?</code> | <code>integer</code> | Non-negative base duration whose move cost fits the native integer range. |
 | <code>health_delta?</code> | <code>integer</code> | Signed body-part HP change applied by the treatment. |
 
-### ZoneToken
+#### `ZoneToken` {#zonetoken}
 
 <!-- ccb-lua-class:ZoneToken -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15730)
@@ -13517,7 +13519,7 @@ Data structure for zone token.
 | <code>is_valid</code> | <code>fun(self: ZoneToken): boolean</code> | False after the native zone, runtime, or world identity becomes stale. |
 | <code>status</code> | <code>fun(self: ZoneToken): CcbResult</code> | Typed status with a fail-closed error when the token is stale or no longer resolves. |
 
-### ZoneTypeDefinition
+#### `ZoneTypeDefinition` {#zonetypedefinition}
 
 <!-- ccb-lua-class:ZoneTypeDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4065)
@@ -13530,7 +13532,7 @@ Data structure for zone type definition.
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | String or ID for id. |
 
-### ZoneTypeDefinitionOptions
+#### `ZoneTypeDefinitionOptions` {#zonetypedefinitionoptions}
 
 <!-- ccb-lua-class:ZoneTypeDefinitionOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4057)

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 64348747467045b4b2c11df21948e88c1d2fddcf239efdbe6299712f957f457c
+translation_source_fingerprint: aa95d1c8021401f43ede060bcae8ea368a82c0aa186062de24c4dcd6016fe03a
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -106,9 +106,9 @@ end
 | [<code>ccb.services.gameplay</code>](#ccbplatformgameplayapi) | Shortcuts for string, Mod, environment, and option queries | 0 |
 | [<code>ccb.services.native_events</code>](runtime-and-events.md#ccbplatformnativeeventsapi) | Emit a native game event notification | 1 |
 
-## Types & Functions
+## Modules & Functions
 
-### CcbTimeApi
+### `ccb.services.time` {#ccbtimeapi}
 
 <!-- ccb-lua-class:CcbTimeApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:357</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L357)
@@ -257,7 +257,7 @@ Perform the turn zero operation on `CcbTimeApi`.
 - **Returns**
     - [<code>TimePoint</code>](entrypoint-and-core.md#timepoint) — Native turn zero.
 
-### CcbUnitsApi
+### `ccb.services.units` {#ccbunitsapi}
 
 <!-- ccb-lua-class:CcbUnitsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16411</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16411)
@@ -298,7 +298,7 @@ Perform the units operation on `CcbUnitsApi`.
 - **Returns**
     - <code>string[]</code> — Supported unit names for `kind`.
 
-### CcbPlatformRandomApi
+### `ccb.services.random` {#ccbplatformrandomapi}
 
 <!-- ccb-lua-class:CcbPlatformRandomApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20101</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20101) · **Inherits:** [<code>CcbRandomApi</code>](#ccbrandomapi)
@@ -418,7 +418,7 @@ Pick an original 1-based row using native weighted_int_list semantics and the sh
 - **Returns**
     - <code>integer|nil</code> — index Original 1-based row selected, or nil when no row has positive weight.
 
-### CcbRandomApi
+### `CcbRandomApi` {#ccbrandomapi}
 
 <!-- ccb-lua-class:CcbRandomApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20093</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20093)
@@ -438,7 +438,7 @@ Perform the real operation on `CcbRandomApi`.
 - **Returns**
     - <code>number</code> — Random real number drawn from `[minimum, maximum]`.
 
-### CcbConstantsApi
+### `ccb.services.constants` {#ccbconstantsapi}
 
 <!-- ccb-lua-class:CcbConstantsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16272</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16272)
@@ -457,7 +457,7 @@ Perform the snapshot operation on `CcbConstantsApi`.
 - **Returns**
     - <code>table</code> — Detached engine constants snapshot (map sizes, z-levels, coordinate scales, timing).
 
-### CcbVariablesApi
+### `ccb.services.variables` {#ccbvariablesapi}
 
 <!-- ccb-lua-class:CcbVariablesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19108</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19108)
@@ -689,7 +689,7 @@ Store a native Character string and emit its variable-changed event during a wri
 - **Returns**
     - Nothing (side-effect only)
 
-### CcbEnumsApi
+### `ccb.services.enums` {#ccbenumsapi}
 
 <!-- ccb-lua-class:CcbEnumsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16278</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16278)
@@ -752,7 +752,7 @@ Perform the values operation on `CcbEnumsApi`.
 - **Returns**
     - <code>table</code> — Detached bounded page of enum value names.
 
-### CcbTypesApi
+### `ccb.services.types` {#ccbtypesapi}
 
 <!-- ccb-lua-class:CcbTypesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19085</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19085)
@@ -795,7 +795,7 @@ Perform the id kinds operation on `CcbTypesApi`.
 - **Returns**
     - <code>string[]</code> — Supported native ID kinds.
 
-### CcbRegistryApi
+### `ccb.services.registry` {#ccbregistryapi}
 
 <!-- ccb-lua-class:CcbRegistryApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20863)
@@ -862,7 +862,7 @@ Perform the revision operation on `CcbRegistryApi`.
 - **Returns**
     - <code>integer</code> — Monotonic registry revision counter.
 
-### CcbRegistryDefinitionsApi
+### `CcbRegistryDefinitionsApi` {#ccbregistrydefinitionsapi}
 
 <!-- ccb-lua-class:CcbRegistryDefinitionsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20837</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20837)
@@ -932,7 +932,7 @@ Perform the revision operation on `CcbRegistryDefinitionsApi`.
 - **Returns**
     - <code>integer</code> — Monotonic registry revision counter.
 
-### CcbSerdeApi
+### `ccb.services.serde` {#ccbserdeapi}
 
 <!-- ccb-lua-class:CcbSerdeApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16341</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16341)
@@ -982,7 +982,7 @@ Perform the types operation on `CcbSerdeApi`.
 - **Returns**
     - <code>string[]</code> — Supported serializable Platform value type names.
 
-### CcbModsApi
+### `ccb.services.mods` {#ccbmodsapi}
 
 <!-- ccb-lua-class:CcbModsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16318</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16318)
@@ -1011,7 +1011,7 @@ Perform the is active operation on `CcbModsApi`.
 - **Returns**
     - <code>boolean</code>
 
-### CcbOptionsApi
+### `ccb.services.options` {#ccboptionsapi}
 
 <!-- ccb-lua-class:CcbOptionsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16328</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16328)
@@ -1030,7 +1030,7 @@ Perform the get operation on `CcbOptionsApi`.
 - **Returns**
     - <code>string</code> — Serialized native option value.
 
-### CcbSafetyApi
+### `ccb.services.safety` {#ccbsafetyapi}
 
 <!-- ccb-lua-class:CcbSafetyApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16335</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16335)
@@ -1049,7 +1049,7 @@ Perform the snapshot operation on `CcbSafetyApi`.
 - **Returns**
     - <code>table</code> — Detached safe-mode and danger-state snapshot.
 
-### CcbPlatformMessagesApi
+### `ccb.services.messages` {#ccbplatformmessagesapi}
 
 <!-- ccb-lua-class:CcbPlatformMessagesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7668</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7668)
@@ -1101,7 +1101,7 @@ Perform the recent operation on `CcbPlatformMessagesApi`.
 - **Returns**
     - <code>table</code> — Detached recent message history entries.
 
-### CcbPlatformSoundApi
+### `ccb.services.sound` {#ccbplatformsoundapi}
 
 <!-- ccb-lua-class:CcbPlatformSoundApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7712</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7712)
@@ -1187,7 +1187,7 @@ Perform the play if audible operation on `CcbPlatformSoundApi`.
 - **Returns**
     - <code>boolean</code> — Whether playback passed the player's hearing gate; this does not confirm backend audio output.
 
-### CcbPlatformTilesetApi
+### `ccb.services.tileset` {#ccbplatformtilesetapi}
 
 <!-- ccb-lua-class:CcbPlatformTilesetApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7797</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7797)
@@ -1216,7 +1216,7 @@ Tiles and subtiles in `descriptor` accept optional `subtile_scale? boolean` alon
 - **Returns**
     - <code>any</code>
 
-### CcbPlatformGameplayApi
+### `ccb.services.gameplay` {#ccbplatformgameplayapi}
 
 <!-- ccb-lua-class:CcbPlatformGameplayApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20317</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20317)
@@ -1232,7 +1232,7 @@ Data structure for ccb platform gameplay api.
 | <code>environment</code> | [<code>CcbPlatformEnvironmentQueries</code>](#ccbplatformenvironmentqueries) | Configuration field for environment. |
 | <code>options</code> | [<code>CcbPlatformGameplayOptionsApi</code>](#ccbplatformgameplayoptionsapi) | Configuration field for options. |
 
-### CcbPlatformGameplayOptionsApi
+### `CcbPlatformGameplayOptionsApi` {#ccbplatformgameplayoptionsapi}
 
 <!-- ccb-lua-class:CcbPlatformGameplayOptionsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7631</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7631)
@@ -1291,29 +1291,7 @@ Perform the value operation on `CcbPlatformGameplayOptionsApi`.
 - **Returns**
     - <code>string?</code> — Native serialized value, or nil for an unknown option.
 
-### CcbGameplayOptionSnapshot
-
-<!-- ccb-lua-class:CcbGameplayOptionSnapshot -->
-**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7618</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7618)
-
-Data structure for ccb gameplay option snapshot.
-
-**Fields (10):**
-
-| Field | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>type</code> | <code>string</code> | Native option type, such as string_select, string_input, bool, int, or float. |
-| <code>value</code> | <code>string</code> | Native serialized value; not the localized display text. |
-| <code>display_value</code> | <code>string</code> | Localized value shown to players. |
-| <code>default_value</code> | <code>string</code> | Native default description. |
-| <code>name</code> | <code>string</code> | Localized menu text. |
-| <code>description</code> | <code>string</code> | Localized tooltip. |
-| <code>page</code> | <code>string</code> | Native options page. |
-| <code>hidden</code> | <code>boolean</code> | Boolean flag for hidden. |
-| <code>prerequisite_satisfied</code> | <code>boolean</code> | Boolean flag for prerequisite satisfied. |
-
-### CcbPlatformEnvironmentQueries
+### `CcbPlatformEnvironmentQueries` {#ccbplatformenvironmentqueries}
 
 <!-- ccb-lua-class:CcbPlatformEnvironmentQueries -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7612</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7612)
@@ -1532,7 +1510,7 @@ Perform the terrain has flag operation on `CcbPlatformEnvironmentQueries`.
 - **Returns**
     - <code>string</code>
 
-### CcbPlatformModQueries
+### `CcbPlatformModQueries` {#ccbplatformmodqueries}
 
 <!-- ccb-lua-class:CcbPlatformModQueries -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:16581</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L16581)
@@ -1571,7 +1549,7 @@ Perform the load order operation on `CcbPlatformModQueries`.
 - **Returns**
     - <code>any</code>
 
-### CcbPlatformStringPredicates
+### `CcbPlatformStringPredicates` {#ccbplatformstringpredicates}
 
 <!-- ccb-lua-class:CcbPlatformStringPredicates -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20187</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20187)
@@ -1600,7 +1578,31 @@ Perform the any equal operation on `CcbPlatformStringPredicates`.
 - **Returns**
     - <code>boolean</code> — duplicate_found
 
-### CcbRegistryQuery
+## Option & Snapshot Tables (20)
+
+#### `CcbGameplayOptionSnapshot` {#ccbgameplayoptionsnapshot}
+
+<!-- ccb-lua-class:CcbGameplayOptionSnapshot -->
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7618</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7618)
+
+Data structure for ccb gameplay option snapshot.
+
+**Fields (10):**
+
+| Field | Type | Description |
+| --- | --- | --- |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>type</code> | <code>string</code> | Native option type, such as string_select, string_input, bool, int, or float. |
+| <code>value</code> | <code>string</code> | Native serialized value; not the localized display text. |
+| <code>display_value</code> | <code>string</code> | Localized value shown to players. |
+| <code>default_value</code> | <code>string</code> | Native default description. |
+| <code>name</code> | <code>string</code> | Localized menu text. |
+| <code>description</code> | <code>string</code> | Localized tooltip. |
+| <code>page</code> | <code>string</code> | Native options page. |
+| <code>hidden</code> | <code>boolean</code> | Boolean flag for hidden. |
+| <code>prerequisite_satisfied</code> | <code>boolean</code> | Boolean flag for prerequisite satisfied. |
+
+#### `CcbRegistryQuery` {#ccbregistryquery}
 
 <!-- ccb-lua-class:CcbRegistryQuery -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20816</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20816)
@@ -1617,7 +1619,7 @@ Data structure for ccb registry query.
 | <code>details?</code> | <code>boolean</code> | Boolean flag for details. |
 | <code>order?</code> | <code>&quot;id&quot;&#124;&quot;native&quot;</code> | Default id; native retains registry enumeration order before filtering and pagination. |
 
-### CcbRegistryRawSnapshot
+#### `CcbRegistryRawSnapshot` {#ccbregistryrawsnapshot}
 
 <!-- ccb-lua-class:CcbRegistryRawSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20828</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20828) · **Inherits:** [<code>CcbRegistrySnapshot</code>](#ccbregistrysnapshot)
@@ -1630,7 +1632,7 @@ Data structure for ccb registry raw snapshot.
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | String or ID for id. |
 
-### CcbRegistrySnapshot
+#### `CcbRegistrySnapshot` {#ccbregistrysnapshot}
 
 <!-- ccb-lua-class:CcbRegistrySnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20823)
@@ -1645,7 +1647,7 @@ Data structure for ccb registry snapshot.
 | <code>name?</code> | <code>string</code> | String or ID for name. |
 | <code>book_skill?</code> | <code>string</code> | Raw skill ID, present only for books that teach a skill. |
 
-### CcbRegistryTypedSnapshot
+#### `CcbRegistryTypedSnapshot` {#ccbregistrytypedsnapshot}
 
 <!-- ccb-lua-class:CcbRegistryTypedSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20831</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20831) · **Inherits:** [<code>CcbRegistrySnapshot</code>](#ccbregistrysnapshot)
@@ -1661,7 +1663,7 @@ Data structure for ccb registry typed snapshot.
 | <code>valid</code> | <code>true</code> | Configuration field for valid. |
 | <code>detail_level</code> | <code>&quot;snapshot&quot;&#124;&quot;identity&quot;</code> | Configuration field for detail level. |
 
-### CcbSoundAmbientOptions
+#### `CcbSoundAmbientOptions` {#ccbsoundambientoptions}
 
 <!-- ccb-lua-class:CcbSoundAmbientOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7706</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7706)
@@ -1677,7 +1679,7 @@ Data structure for ccb sound ambient options.
 | <code>pitch?</code> | <code>number</code> | Playback pitch multiplier. |
 | <code>loops?</code> | <code>integer</code> | Loop count. |
 
-### CcbSoundPlayOptions
+#### `CcbSoundPlayOptions` {#ccbsoundplayoptions}
 
 <!-- ccb-lua-class:CcbSoundPlayOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7701</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7701)
@@ -1692,7 +1694,7 @@ Data structure for ccb sound play options.
 | <code>pitch_min?</code> | <code>number</code> | Minimum random pitch multiplier. |
 | <code>pitch_max?</code> | <code>number</code> | Maximum random pitch multiplier. |
 
-### CcbTimeSnapshot
+#### `CcbTimeSnapshot` {#ccbtimesnapshot}
 
 <!-- ccb-lua-class:CcbTimeSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20637)
@@ -1708,7 +1710,7 @@ Data structure for ccb time snapshot.
 | <code>season_id</code> | <code>string</code> | String or ID for season id. |
 | <code>season_name</code> | <code>string</code> | String or ID for season name. |
 
-### CcbVariableCopyResult
+#### `CcbVariableCopyResult` {#ccbvariablecopyresult}
 
 <!-- ccb-lua-class:CcbVariableCopyResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19118</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19118) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1721,7 +1723,7 @@ Data structure for ccb variable copy result.
 | --- | --- | --- |
 | <code>value?</code> | [<code>CcbVariableCopyValue</code>](#ccbvariablecopyvalue) | Configuration field for value. |
 
-### CcbVariableCopyValue
+#### `CcbVariableCopyValue` {#ccbvariablecopyvalue}
 
 <!-- ccb-lua-class:CcbVariableCopyValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19114</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19114)
@@ -1735,7 +1737,7 @@ Data structure for ccb variable copy value.
 | <code>source_exists</code> | <code>boolean</code> | Boolean flag for source exists. |
 | <code>destination_existed</code> | <code>boolean</code> | Boolean flag for destination existed. |
 
-### CcbVariableMutationOptions
+#### `CcbVariableMutationOptions` {#ccbvariablemutationoptions}
 
 <!-- ccb-lua-class:CcbVariableMutationOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19105)
@@ -1748,7 +1750,7 @@ Data structure for ccb variable mutation options.
 | --- | --- | --- |
 | <code>include_before?</code> | <code>boolean</code> | Include the prior value in the result (default true). False omits `value.before` and skips converting the prior value to Lua. |
 
-### CcbVariableNumberReadOptions
+#### `CcbVariableNumberReadOptions` {#ccbvariablenumberreadoptions}
 
 <!-- ccb-lua-class:CcbVariableNumberReadOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19199</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19199)
@@ -1761,7 +1763,7 @@ Data structure for ccb variable number read options.
 | --- | --- | --- |
 | <code>strict?</code> | <code>boolean</code> | Default false. True returns a variable_type_mismatch error for incompatible stored types, preserving valid zero and missing keys. |
 
-### CcbVariableNumberReadResult
+#### `CcbVariableNumberReadResult` {#ccbvariablenumberreadresult}
 
 <!-- ccb-lua-class:CcbVariableNumberReadResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19196</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19196) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1774,7 +1776,7 @@ Data structure for ccb variable number read result.
 | --- | --- | --- |
 | <code>value?</code> | [<code>CcbVariableNumberReadValue</code>](#ccbvariablenumberreadvalue) | Configuration field for value. |
 
-### CcbVariableNumberReadValue
+#### `CcbVariableNumberReadValue` {#ccbvariablenumberreadvalue}
 
 <!-- ccb-lua-class:CcbVariableNumberReadValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19192</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19192)
@@ -1788,7 +1790,7 @@ Data structure for ccb variable number read value.
 | <code>exists</code> | <code>boolean</code> | Whether the selected native storage key is present. |
 | <code>value?</code> | <code>number</code> | Native numeric read; explicit empty values yield zero, missing keys yield nil. |
 
-### CcbVariableReadResult
+#### `CcbVariableReadResult` {#ccbvariablereadresult}
 
 <!-- ccb-lua-class:CcbVariableReadResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19102</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19102) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1801,7 +1803,7 @@ Data structure for ccb variable read result.
 | --- | --- | --- |
 | <code>value?</code> | [<code>CcbVariableReadValue</code>](#ccbvariablereadvalue) | Configuration field for value. |
 
-### CcbVariableReadValue
+#### `CcbVariableReadValue` {#ccbvariablereadvalue}
 
 <!-- ccb-lua-class:CcbVariableReadValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19098)
@@ -1815,7 +1817,7 @@ Data structure for ccb variable read value.
 | <code>exists</code> | <code>boolean</code> | Whether the requested variable is present. |
 | <code>value?</code> | <code>any</code> | Stored value; empty array slots use NullValue. Top-level empty and missing values are nil; use exists to distinguish. |
 
-### CcbVariableStringReadResult
+#### `CcbVariableStringReadResult` {#ccbvariablestringreadresult}
 
 <!-- ccb-lua-class:CcbVariableStringReadResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19167</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19167) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1828,7 +1830,7 @@ Data structure for ccb variable string read result.
 | --- | --- | --- |
 | <code>value?</code> | [<code>CcbVariableStringReadValue</code>](#ccbvariablestringreadvalue) | Configuration field for value. |
 
-### CcbVariableStringReadValue
+#### `CcbVariableStringReadValue` {#ccbvariablestringreadvalue}
 
 <!-- ccb-lua-class:CcbVariableStringReadValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19163)
@@ -1842,7 +1844,7 @@ Data structure for ccb variable string read value.
 | <code>exists</code> | <code>boolean</code> | Whether the selected storage key is present. |
 | <code>value?</code> | <code>string</code> | Native string value; stored empty or incompatible values return the native empty string, while missing keys return nil. |
 
-### CcbVariableTripointReadResult
+#### `CcbVariableTripointReadResult` {#ccbvariabletripointreadresult}
 
 <!-- ccb-lua-class:CcbVariableTripointReadResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19233</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19233) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1855,7 +1857,7 @@ Data structure for ccb variable tripoint read result.
 | --- | --- | --- |
 | <code>value?</code> | [<code>CcbVariableTripointReadValue</code>](#ccbvariabletripointreadvalue) | Configuration field for value. |
 
-### CcbVariableTripointReadValue
+#### `CcbVariableTripointReadValue` {#ccbvariabletripointreadvalue}
 
 <!-- ccb-lua-class:CcbVariableTripointReadValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19229</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19229)

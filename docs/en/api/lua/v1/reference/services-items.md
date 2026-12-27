@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 154d159c7a80291bb432b3d3279f958217e2ecb00034cb081c94cb6c0a96d6b5
+translation_source_fingerprint: 2e81d92abae03aa75cf15ceedb68d9acb28d39a5a894232f2bc28ef6ed717553
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -98,9 +98,9 @@ end
 | [<code>ccb.services.trade</code>](#ccbtradeapi) | Open trades, quote prices, and commit exchanges | 7 |
 | [<code>ccb.services.item_categories</code>](#ccbitemcategoriesapi) | Read or adjust spawn rates for item categories | 3 |
 
-## Types & Functions
+## Modules & Functions
 
-### CcbItemsApi
+### `ccb.services.items` {#ccbitemsapi}
 
 <!-- ccb-lua-class:CcbItemsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17407</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17407)
@@ -442,7 +442,7 @@ Perform the update operation on `CcbItemsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbPlatformInventoryApi
+### `ccb.services.inventory` {#ccbplatforminventoryapi}
 
 <!-- ccb-lua-class:CcbPlatformInventoryApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18689</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18689) · **Inherits:** [<code>CcbInventoryApi</code>](#ccbinventoryapi)
@@ -472,7 +472,7 @@ Return the Character's singular physical wielded item without scanning a page. A
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a live item GameHandle or nil when no item is wielded.
 
-### CcbEquipmentApi
+### `ccb.services.equipment` {#ccbequipmentapi}
 
 <!-- ccb-lua-class:CcbEquipmentApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17855</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17855)
@@ -529,7 +529,7 @@ Perform the wield operation on `CcbEquipmentApi`.
 - **Returns**
     - [<code>CcbEquipmentResult</code>](#ccbequipmentresult) — result `value` is published only after the complete wield transaction commits; `error` preserves source/equipment/destination on rejection.
 
-### CcbCraftingApi
+### `ccb.services.crafting` {#ccbcraftingapi}
 
 <!-- ccb-lua-class:CcbCraftingApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19796</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19796)
@@ -551,7 +551,7 @@ Perform the start operation on `CcbCraftingApi`.
 - **Returns**
     - [<code>CcbCraftingStartResult</code>](#ccbcraftingstartresult) — result Native component selection may open prompts or be cancelled; the value reports the resulting activity.
 
-### CcbPlatformRecipesApi
+### `ccb.services.recipes` {#ccbplatformrecipesapi}
 
 <!-- ccb-lua-class:CcbPlatformRecipesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19812) · **Inherits:** [<code>CcbRecipesApi</code>](#ccbrecipesapi)
@@ -684,7 +684,7 @@ All recipe availability queries require an exact Character handle; no avatar fal
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a CcbRecipePage.
 
-### CcbRequirementsApi
+### `ccb.services.requirements` {#ccbrequirementsapi}
 
 <!-- ccb-lua-class:CcbRequirementsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19806</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19806)
@@ -738,7 +738,7 @@ Perform the list operation on `CcbRequirementsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is a bounded requirement page.
 
-### CcbTradeApi
+### `ccb.services.trade` {#ccbtradeapi}
 
 <!-- ccb-lua-class:CcbTradeApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18632</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18632)
@@ -830,7 +830,7 @@ Perform the selling offers operation on `CcbTradeApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result Value is a dense CcbSellingOffer[] in native order, without truncation. Query does not reserve or transfer items; revalidate through exact-item transactions.
 
-### CcbItemCategoriesApi
+### `ccb.services.item_categories` {#ccbitemcategoriesapi}
 
 <!-- ccb-lua-class:CcbItemCategoriesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17386</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17386)
@@ -870,7 +870,7 @@ Perform the spawn rate operation on `CcbItemCategoriesApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result `value` is the current runtime spawn-rate number.
 
-### CcbInventoryApi
+### `CcbInventoryApi` {#ccbinventoryapi}
 
 <!-- ccb-lua-class:CcbInventoryApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17547</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17547)
@@ -1279,14 +1279,16 @@ Capture all directly worn items in native carried-item order.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult) — result value is a dense array of live item handles.
 
-### CcbRecipesApi
+## Option & Snapshot Tables (54)
+
+#### `CcbRecipesApi` {#ccbrecipesapi}
 
 <!-- ccb-lua-class:CcbRecipesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19783</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19783)
 
 Data structure for ccb recipes api.
 
-### CcbBoundedItemList
+#### `CcbBoundedItemList` {#ccbboundeditemlist}
 
 <!-- ccb-lua-class:CcbBoundedItemList -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:20480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L20480)
@@ -1303,7 +1305,7 @@ Data structure for ccb bounded item list.
 | <code>limit</code> | <code>integer</code> | Integer value for limit. |
 | <code>truncated</code> | <code>boolean</code> | Boolean flag for truncated. |
 
-### CcbCraftingStartResult
+#### `CcbCraftingStartResult` {#ccbcraftingstartresult}
 
 <!-- ccb-lua-class:CcbCraftingStartResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19793</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19793) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1316,7 +1318,7 @@ Data structure for ccb crafting start result.
 | --- | --- | --- |
 | <code>value?</code> | [<code>CcbCraftingStartValue</code>](#ccbcraftingstartvalue) | Configuration field for value. |
 
-### CcbCraftingStartValue
+#### `CcbCraftingStartValue` {#ccbcraftingstartvalue}
 
 <!-- ccb-lua-class:CcbCraftingStartValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19786</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19786)
@@ -1333,7 +1335,7 @@ Data structure for ccb crafting start value.
 | <code>craft_activity_active</code> | <code>boolean</code> | Boolean flag for craft activity active. |
 | <code>activity?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;activity&gt; |
 
-### CcbEquipmentDisplacedItem
+#### `CcbEquipmentDisplacedItem` {#ccbequipmentdisplaceditem}
 
 <!-- ccb-lua-class:CcbEquipmentDisplacedItem -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17822</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17822)
@@ -1349,7 +1351,7 @@ Data structure for ccb equipment displaced item.
 | <code>handle</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | New exact handle after displacement into the destination holder. |
 | <code>item</code> | <code>table&lt;string, any&gt;</code> | Detached bounded snapshot of the displaced Item. |
 
-### CcbEquipmentError
+#### `CcbEquipmentError` {#ccbequipmenterror}
 
 <!-- ccb-lua-class:CcbEquipmentError -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17819</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17819) · **Inherits:** [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror)
@@ -1362,7 +1364,7 @@ Data structure for ccb equipment error.
 | --- | --- | --- |
 | <code>code</code> | <code>CcbEquipmentErrorCode</code> | Stable preflight, operation, or rollback rejection. |
 
-### CcbEquipmentResult
+#### `CcbEquipmentResult` {#ccbequipmentresult}
 
 <!-- ccb-lua-class:CcbEquipmentResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17842</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17842) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1376,7 +1378,7 @@ Data structure for ccb equipment result.
 | <code>value?</code> | [<code>CcbEquipmentValue</code>](#ccbequipmentvalue) | Present only after the atomic equipment transaction commits. |
 | <code>error?</code> | [<code>CcbEquipmentError</code>](#ccbequipmenterror) | Present when preflight, operation, or rollback rejects the request. |
 
-### CcbEquipmentStowResult
+#### `CcbEquipmentStowResult` {#ccbequipmentstowresult}
 
 <!-- ccb-lua-class:CcbEquipmentStowResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17851</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17851) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1390,7 +1392,7 @@ Data structure for ccb equipment stow result.
 | <code>value?</code> | [<code>CcbEquipmentStowValue</code>](#ccbequipmentstowvalue) | Present when the native operation was invoked. |
 | <code>error?</code> | [<code>CcbEquipmentError</code>](#ccbequipmenterror) | Present when the exact actor handle is rejected. |
 
-### CcbEquipmentStowValue
+#### `CcbEquipmentStowValue` {#ccbequipmentstowvalue}
 
 <!-- ccb-lua-class:CcbEquipmentStowValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17846</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17846)
@@ -1405,7 +1407,7 @@ Data structure for ccb equipment stow value.
 | <code>path</code> | <code>CcbEquipmentStowPath</code> | 'weapon_bionic' deactivates the selected weapon bionic; 'remove_weapon_i_add' force-runs the native physical-item path. |
 | <code>bionic_deactivated?</code> | <code>boolean</code> | Native deactivate_bionic result; false does not fall through to inventory stowing. |
 
-### CcbEquipmentValue
+#### `CcbEquipmentValue` {#ccbequipmentvalue}
 
 <!-- ccb-lua-class:CcbEquipmentValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17828</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17828)
@@ -1429,7 +1431,7 @@ Data structure for ccb equipment value.
 | <code>displaced</code> | <code>CcbEquipmentDisplacedItem[]</code> | Dense displaced-item results; empty when no Item was displaced. |
 | <code>displaced_count</code> | <code>integer</code> | Number of displaced Items returned. |
 
-### CcbInventoryChoiceOptions
+#### `CcbInventoryChoiceOptions` {#ccbinventorychoiceoptions}
 
 <!-- ccb-lua-class:CcbInventoryChoiceOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:476</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L476)
@@ -1443,7 +1445,7 @@ Data structure for ccb inventory choice options.
 | <code>title?</code> | <code>string</code> | String or ID for title. |
 | <code>allow_cancel?</code> | <code>boolean</code> | Boolean flag for allow cancel. |
 
-### CcbInventoryConsumeByTypeResult
+#### `CcbInventoryConsumeByTypeResult` {#ccbinventoryconsumebytyperesult}
 
 <!-- ccb-lua-class:CcbInventoryConsumeByTypeResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17734</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17734)
@@ -1459,7 +1461,7 @@ Data structure for ccb inventory consume by type result.
 | <code>charges</code> | <code>integer</code> | Effective native charge count after count-by-charges conversion. |
 | <code>matched</code> | <code>boolean</code> | Whether the native amount-or-charge branch matched; zero-count requests can match without changing items. |
 
-### CcbInventoryConsumeSumEntry
+#### `CcbInventoryConsumeSumEntry` {#ccbinventoryconsumesumentry}
 
 <!-- ccb-lua-class:CcbInventoryConsumeSumEntry -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17550</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17550)
@@ -1473,7 +1475,7 @@ Data structure for ccb inventory consume sum entry.
 | <code>item</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;item&gt; Static item type ID. Unknown IDs are accepted and match no items, as in native itype_id lookup. |
 | <code>amount</code> | <code>number</code> | Finite positive value no greater than 1000000000. |
 
-### CcbInventoryGiveOptions
+#### `CcbInventoryGiveOptions` {#ccbinventorygiveoptions}
 
 <!-- ccb-lua-class:CcbInventoryGiveOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L480)
@@ -1487,7 +1489,7 @@ Data structure for ccb inventory give options.
 | <code>birthday?</code> | [<code>TimePoint</code>](entrypoint-and-core.md#timepoint) | Configuration field for birthday. |
 | <code>charges?</code> | <code>integer</code> | Integer value for charges. |
 
-### CcbInventoryReceiptOptions
+#### `CcbInventoryReceiptOptions` {#ccbinventoryreceiptoptions}
 
 <!-- ccb-lua-class:CcbInventoryReceiptOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17710)
@@ -1501,7 +1503,7 @@ Data structure for ccb inventory receipt options.
 | <code>force_equip?</code> | <code>boolean</code> | Use native wear/wield/inventory fallback; defaults to false. This native dispatch has no success return and counts as an accepted attempt after dispatch. |
 | <code>container?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | For receive_item, create one container of this item type and attempt to fill it with the requested charges before delivery. |
 
-### CcbInventorySumEntry
+#### `CcbInventorySumEntry` {#ccbinventorysumentry}
 
 <!-- ccb-lua-class:CcbInventorySumEntry -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17639</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17639)
@@ -1515,7 +1517,7 @@ Data structure for ccb inventory sum entry.
 | <code>item</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;item&gt; queried by native item type id. |
 | <code>amount</code> | <code>number</code> | Finite desired quantity in (0, 1000000000]. |
 
-### CcbInventoryTransferByTypeResult
+#### `CcbInventoryTransferByTypeResult` {#ccbinventorytransferbytyperesult}
 
 <!-- ccb-lua-class:CcbInventoryTransferByTypeResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17758</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17758)
@@ -1533,7 +1535,7 @@ Data structure for ccb inventory transfer by type result.
 | <code>fragments</code> | <code>integer</code> | Number of item fragments returned by the native inventory operation. |
 | <code>notice</code> | <code>string</code> | Native success or missing-item popup text. |
 
-### CcbInventoryWeaponState
+#### `CcbInventoryWeaponState` {#ccbinventoryweaponstate}
 
 <!-- ccb-lua-class:CcbInventoryWeaponState -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17563</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17563)
@@ -1550,7 +1552,7 @@ Data structure for ccb inventory weapon state.
 | <code>id?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | The native NO_UNWIELD flag prevents dropping; an unarmed Character returns false. Wielded item type id, when an item is wielded. |
 | <code>uid?</code> | <code>integer</code> | Wielded item UID, when an item is wielded. |
 
-### CcbItemActivationOptions
+#### `CcbItemActivationOptions` {#ccbitemactivationoptions}
 
 <!-- ccb-lua-class:CcbItemActivationOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17327</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17327)
@@ -1563,7 +1565,7 @@ Data structure for ccb item activation options.
 | --- | --- | --- |
 | <code>target</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Required explicit absolute map-square target; no current-tile fallback. |
 
-### CcbItemActivationResult
+#### `CcbItemActivationResult` {#ccbitemactivationresult}
 
 <!-- ccb-lua-class:CcbItemActivationResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17330</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17330)
@@ -1581,7 +1583,7 @@ Data structure for ccb item activation result.
 | <code>item?</code> | <code>table&lt;string, any&gt;</code> | Detached item snapshot when still live. |
 | <code>handle?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Replacement/current handle when still live. |
 
-### CcbItemActivityResult
+#### `CcbItemActivityResult` {#ccbitemactivityresult}
 
 <!-- ccb-lua-class:CcbItemActivityResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17338)
@@ -1597,7 +1599,7 @@ Data structure for ccb item activity result.
 | <code>input_handle_retired</code> | <code>boolean</code> | The scheduled operation retires the input handle before it runs. |
 | <code>activity</code> | <code>table&lt;string, any&gt;</code> | Detached activity snapshot. |
 
-### CcbItemCategorySpawnRateBatchResult
+#### `CcbItemCategorySpawnRateBatchResult` {#ccbitemcategoryspawnratebatchresult}
 
 <!-- ccb-lua-class:CcbItemCategorySpawnRateBatchResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17382</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17382)
@@ -1611,7 +1613,7 @@ Data structure for ccb item category spawn rate batch result.
 | <code>items</code> | <code>CcbItemCategorySpawnRateResult[]</code> | Results in submitted order. |
 | <code>count</code> | <code>integer</code> | Number of committed unique category updates. |
 
-### CcbItemCategorySpawnRateOptions
+#### `CcbItemCategorySpawnRateOptions` {#ccbitemcategoryspawnrateoptions}
 
 <!-- ccb-lua-class:CcbItemCategorySpawnRateOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17372</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17372)
@@ -1625,7 +1627,7 @@ Data structure for ccb item category spawn rate options.
 | <code>id</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;item_category&gt; Existing native item category. |
 | <code>spawn_rate</code> | <code>number</code> | Finite multiplier in the inclusive range 0..1000000. |
 
-### CcbItemCategorySpawnRateResult
+#### `CcbItemCategorySpawnRateResult` {#ccbitemcategoryspawnrateresult}
 
 <!-- ccb-lua-class:CcbItemCategorySpawnRateResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17376</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17376)
@@ -1641,7 +1643,7 @@ Data structure for ccb item category spawn rate result.
 | <code>after</code> | <code>number</code> | Runtime spawn rate after the commit. |
 | <code>changed</code> | <code>boolean</code> | Whether the runtime spawn rate changed. |
 
-### CcbItemFaultOptions
+#### `CcbItemFaultOptions` {#ccbitemfaultoptions}
 
 <!-- ccb-lua-class:CcbItemFaultOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17365</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17365)
@@ -1656,7 +1658,7 @@ Data structure for ccb item fault options.
 | <code>message?</code> | <code>boolean</code> | Boolean flag for message. |
 | <code>holder?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact Character handle owning the item; never inferred. |
 
-### CcbItemHolder
+#### `CcbItemHolder` {#ccbitemholder}
 
 <!-- ccb-lua-class:CcbItemHolder -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17273)
@@ -1676,7 +1678,7 @@ Data structure for ccb item holder.
 | <code>vehicle?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact Vehicle handle when kind is vehicle_cargo. |
 | <code>part?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact stable VehiclePart handle owned by `vehicle`; no part-index lookup is accepted. |
 
-### CcbItemPageContinuation
+#### `CcbItemPageContinuation` {#ccbitempagecontinuation}
 
 <!-- ccb-lua-class:CcbItemPageContinuation -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17264</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17264)
@@ -1695,7 +1697,7 @@ Data structure for ccb item page continuation.
 | <code>same_runtime_world_holder</code> | <code>boolean</code> | True; runtime, world, holder, options, and holder mutation must remain unchanged. |
 | <code>reason</code> | <code>&#x27;page&#x27;&#124;&#x27;node_budget&#x27;</code> | Configuration field for reason. |
 
-### CcbItemPageEntry
+#### `CcbItemPageEntry` {#ccbitempageentry}
 
 <!-- ccb-lua-class:CcbItemPageEntry -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17283</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17283)
@@ -1713,7 +1715,7 @@ Data structure for ccb item page entry.
 | <code>uid</code> | <code>integer</code> | Display-only UID; never used to resume a cursor. |
 | <code>parent_uid?</code> | <code>integer</code> | Display-only immediate parent UID. |
 
-### CcbItemPageResult
+#### `CcbItemPageResult` {#ccbitempageresult}
 
 <!-- ccb-lua-class:CcbItemPageResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17291</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17291)
@@ -1736,7 +1738,7 @@ Data structure for ccb item page result.
 | <code>continuation?</code> | [<code>CcbItemPageContinuation</code>](#ccbitempagecontinuation) | Single-use continuation when traversal can safely resume. |
 | <code>next?</code> | [<code>CcbItemPageContinuation</code>](#ccbitempagecontinuation) | Alias of continuation for callers that use next cursors. |
 
-### CcbItemRelocationValue
+#### `CcbItemRelocationValue` {#ccbitemrelocationvalue}
 
 <!-- ccb-lua-class:CcbItemRelocationValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15434</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15434)
@@ -1757,7 +1759,7 @@ Data structure for ccb item relocation value.
 | <code>remote?</code> | <code>boolean</code> | Whether acceptance used a detached destination map. |
 | <code>reason?</code> | <code>string</code> | Native rejection reason. |
 
-### CcbItemTransferResult
+#### `CcbItemTransferResult` {#ccbitemtransferresult}
 
 <!-- ccb-lua-class:CcbItemTransferResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17354)
@@ -1778,7 +1780,7 @@ Data structure for ccb item transfer result.
 | <code>holder</code> | [<code>CcbItemHolder</code>](#ccbitemholder) | Current typed destination holder. |
 | <code>item</code> | <code>table&lt;string, any&gt;</code> | Detached bounded snapshot of the destination item. |
 
-### CcbItemTransformOptions
+#### `CcbItemTransformOptions` {#ccbitemtransformoptions}
 
 <!-- ccb-lua-class:CcbItemTransformOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17315</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17315)
@@ -1793,7 +1795,7 @@ Data structure for ccb item transform options.
 | <code>active?</code> | <code>boolean</code> | Boolean flag for active. |
 | <code>browsed?</code> | <code>boolean</code> | Boolean flag for browsed. |
 
-### CcbItemTransformResult
+#### `CcbItemTransformResult` {#ccbitemtransformresult}
 
 <!-- ccb-lua-class:CcbItemTransformResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17320</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17320)
@@ -1810,7 +1812,7 @@ Data structure for ccb item transform result.
 | <code>old_handle_stale</code> | <code>boolean</code> | Always true; the input handle is retired. |
 | <code>handle</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | New generation-safe handle for the replacement identity. |
 
-### CcbItemUpdateOptions
+#### `CcbItemUpdateOptions` {#ccbitemupdateoptions}
 
 <!-- ccb-lua-class:CcbItemUpdateOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17304</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17304)
@@ -1831,7 +1833,7 @@ Data structure for ccb item update options.
 | <code>relative_rot?</code> | <code>number</code> | Numeric value for relative rot. |
 | <code>rot?</code> | [<code>TimeDuration</code>](entrypoint-and-core.md#timeduration) | Configuration field for rot. |
 
-### CcbPickupAtOptions
+#### `CcbPickupAtOptions` {#ccbpickupatoptions}
 
 <!-- ccb-lua-class:CcbPickupAtOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17344</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17344)
@@ -1846,7 +1848,7 @@ Data structure for ccb pickup at options.
 | <code>max_volume_ml?</code> | <code>number</code> | Truncated toward zero to the native integer milliliter volume; values outside the native int range are rejected, and negative values are passed through. |
 | <code>max_mass_g?</code> | <code>number</code> | Converted to integer milligrams by truncation toward zero; values outside native mass range are rejected, and negative values are passed through. This is the manual API's numeric limit, not a claim that legacy EOC max_mass migrates equivalently. |
 
-### CcbPickupAtResult
+#### `CcbPickupAtResult` {#ccbpickupatresult}
 
 <!-- ccb-lua-class:CcbPickupAtResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17349</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17349)
@@ -1861,7 +1863,7 @@ Data structure for ccb pickup at result.
 | <code>selected_count</code> | <code>integer</code> | Number of selected drop locations returned by the native picker. |
 | <code>activity</code> | <code>table&lt;string, any&gt;</code> | Detached activity snapshot after selection; unchanged when scheduled is false. |
 
-### CcbPlatformRecipeCategoryForget
+#### `CcbPlatformRecipeCategoryForget` {#ccbplatformrecipecategoryforget}
 
 <!-- ccb-lua-class:CcbPlatformRecipeCategoryForget -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19880</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19880)
@@ -1879,7 +1881,7 @@ Data structure for ccb platform recipe category forget.
 | <code>category</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;crafting_category&gt; used for selection. |
 | <code>subcategory?</code> | <code>string</code> | Optional native subcategory selector. |
 
-### CcbRecipePage
+#### `CcbRecipePage` {#ccbrecipepage}
 
 <!-- ccb-lua-class:CcbRecipePage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19769</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19769)
@@ -1898,7 +1900,7 @@ Data structure for ccb recipe page.
 | <code>has_more</code> | <code>boolean</code> | Boolean flag for has more. |
 | <code>batch</code> | <code>integer</code> | Integer value for batch. |
 
-### CcbRecipeQueryOptions
+#### `CcbRecipeQueryOptions` {#ccbrecipequeryoptions}
 
 <!-- ccb-lua-class:CcbRecipeQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19758</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19758)
@@ -1919,7 +1921,7 @@ Data structure for ccb recipe query options.
 | <code>result?</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;item&gt; |
 | <code>flag?</code> | <code>string</code> | String or ID for flag. |
 
-### CcbRequirementQueryOptions
+#### `CcbRequirementQueryOptions` {#ccbrequirementqueryoptions}
 
 <!-- ccb-lua-class:CcbRequirementQueryOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19778</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19778)
@@ -1934,7 +1936,7 @@ Data structure for ccb requirement query options.
 | <code>limit?</code> | <code>integer</code> | Positive bounded page size. |
 | <code>batch?</code> | <code>integer</code> | Positive native crafting batch. |
 
-### CcbTradeAllowanceSettlement
+#### `CcbTradeAllowanceSettlement` {#ccbtradeallowancesettlement}
 
 <!-- ccb-lua-class:CcbTradeAllowanceSettlement -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18469</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18469)
@@ -1948,7 +1950,7 @@ Data structure for ccb trade allowance settlement.
 | <code>strategy</code> | <code>&#x27;npc_allowance&#x27;</code> | Commit the allowance and native offer price already bound into the quote. |
 | <code>currency</code> | <code>&#x27;cash&#x27;</code> | Cash-denominated NPC allowance; no cash balance is transferred. |
 
-### CcbTradeCommitError
+#### `CcbTradeCommitError` {#ccbtradecommiterror}
 
 <!-- ccb-lua-class:CcbTradeCommitError -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18598</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18598) · **Inherits:** [<code>CcbPlatformResultError</code>](entrypoint-and-core.md#ccbplatformresulterror)
@@ -1961,7 +1963,7 @@ Data structure for ccb trade commit error.
 | --- | --- | --- |
 | <code>code</code> | <code>CcbTradeCommitErrorCode</code> | Stable commit rejection, stale, or rollback code. |
 
-### CcbTradeCommitLineResult
+#### `CcbTradeCommitLineResult` {#ccbtradecommitlineresult}
 
 <!-- ccb-lua-class:CcbTradeCommitLineResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18601</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18601)
@@ -1978,7 +1980,7 @@ Data structure for ccb trade commit line result.
 | <code>quantity</code> | <code>integer</code> | Exact quantity transferred. |
 | <code>total</code> | <code>integer</code> | Detached authoritative quoted line total. |
 
-### CcbTradeCommitResult
+#### `CcbTradeCommitResult` {#ccbtradecommitresult}
 
 <!-- ccb-lua-class:CcbTradeCommitResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18628</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18628) · **Inherits:** [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
@@ -1992,7 +1994,7 @@ Data structure for ccb trade commit result.
 | <code>value?</code> | [<code>CcbTradeCommitValue</code>](#ccbtradecommitvalue) | Present only after atomic Item transfer and publication of the selected NPC debt or allowance settlement. |
 | <code>error?</code> | [<code>CcbTradeCommitError</code>](#ccbtradecommiterror) | Present for invalid, consumed, stale, rejected, or rollback-failed commits. |
 
-### CcbTradeCommitValue
+#### `CcbTradeCommitValue` {#ccbtradecommitvalue}
 
 <!-- ccb-lua-class:CcbTradeCommitValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18608</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18608)
@@ -2022,7 +2024,7 @@ Data structure for ccb trade commit value.
 | <code>seller_cash_after</code> | <code>integer</code> | Detached seller cash after the selected settlement plan. |
 | <code>lines</code> | <code>CcbTradeCommitLineResult[]</code> | Detached per-line transfer results. |
 
-### CcbTradeNpcDebtSettlement
+#### `CcbTradeNpcDebtSettlement` {#ccbtradenpcdebtsettlement}
 
 <!-- ccb-lua-class:CcbTradeNpcDebtSettlement -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18465</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18465)
@@ -2036,7 +2038,7 @@ Data structure for ccb trade npc debt settlement.
 | <code>strategy</code> | <code>&#x27;npc_debt&#x27;</code> | Ordinary NPC debt settlement. |
 | <code>currency</code> | <code>&#x27;cash&#x27;</code> | Explicit cash-denominated NPC debt account. |
 
-### CcbTradeQuoteHolder
+#### `CcbTradeQuoteHolder` {#ccbtradequoteholder}
 
 <!-- ccb-lua-class:CcbTradeQuoteHolder -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18476</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18476)
@@ -2053,7 +2055,7 @@ Data structure for ccb trade quote holder.
 | <code>container?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Required only for contained sources: exact Item container held by character. |
 | <code>pocket_index?</code> | <code>integer</code> | Required only for contained sources: zero-based index across all native pockets; the Item must be a direct member. |
 
-### CcbTradeQuoteHolderSnapshot
+#### `CcbTradeQuoteHolderSnapshot` {#ccbtradequoteholdersnapshot}
 
 <!-- ccb-lua-class:CcbTradeQuoteHolderSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18483</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18483) · **Inherits:** [<code>CcbTradeQuoteHolder</code>](#ccbtradequoteholder)
@@ -2067,7 +2069,7 @@ Data structure for ccb trade quote holder snapshot.
 | <code>locator</code> | <code>table&lt;string, any&gt;</code> | Detached canonical holder locator captured at quote time. |
 | <code>mutation_generation</code> | <code>integer</code> | Global holder epoch captured at quote time. |
 
-### CcbTradeQuoteLineInput
+#### `CcbTradeQuoteLineInput` {#ccbtradequotelineinput}
 
 <!-- ccb-lua-class:CcbTradeQuoteLineInput -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18487</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18487)
@@ -2084,7 +2086,7 @@ Data structure for ccb trade quote line input.
 | <code>source_holder</code> | [<code>CcbTradeQuoteHolder</code>](#ccbtradequoteholder) | Exact source holder matching direction. |
 | <code>destination_holder</code> | [<code>CcbTradeQuoteHolder</code>](#ccbtradequoteholder) | Exact destination holder matching direction. |
 
-### CcbTradeQuoteLineSnapshot
+#### `CcbTradeQuoteLineSnapshot` {#ccbtradequotelinesnapshot}
 
 <!-- ccb-lua-class:CcbTradeQuoteLineSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18498</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18498)
@@ -2111,7 +2113,7 @@ Data structure for ccb trade quote line snapshot.
 | <code>accepted</code> | <code>boolean</code> | True for a line in a successful detached quote. |
 | <code>rejection_reason?</code> | <code>string</code> | Present only when a line is rejected. |
 
-### CcbTradeQuoteOptions
+#### `CcbTradeQuoteOptions` {#ccbtradequoteoptions}
 
 <!-- ccb-lua-class:CcbTradeQuoteOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18494</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18494)
@@ -2125,7 +2127,7 @@ Data structure for ccb trade quote options.
 | <code>settlement</code> | [<code>CcbTradeQuoteSettlement</code>](#ccbtradequotesettlement) | Explicit settlement options with `strategy` and `currency`; no implicit participant or player-cash default. |
 | <code>expiry_turns?</code> | <code>integer</code> | Positive bounded quote lifetime in turns. |
 
-### CcbTradeQuoteSettlement
+#### `CcbTradeQuoteSettlement` {#ccbtradequotesettlement}
 
 <!-- ccb-lua-class:CcbTradeQuoteSettlement -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18458</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18458)
@@ -2140,7 +2142,7 @@ Data structure for ccb trade quote settlement.
 | <code>currency</code> | <code>&#x27;cash&#x27;</code> | Explicit supported currency; quote rejects other currencies. |
 | <code>allowance?</code> | <code>integer</code> | Required only for npc_allowance; native signed int. One whole native offered Item, NPC seller and active avatar buyer required; strict price < owed + allowance. The native offer price is recomputed, never supplied by Lua. |
 
-### CcbTradeQuoteSnapshot
+#### `CcbTradeQuoteSnapshot` {#ccbtradequotesnapshot}
 
 <!-- ccb-lua-class:CcbTradeQuoteSnapshot -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18515)
@@ -2185,7 +2187,7 @@ Data structure for ccb trade quote snapshot.
 | <code>lines</code> | <code>CcbTradeQuoteLineSnapshot[]</code> | Detached line snapshots. |
 | <code>rejection_reasons</code> | <code>string[]</code> | Empty for a successful quote; rejected requests return CcbResult.error instead. |
 
-### TradeQuoteToken
+#### `TradeQuoteToken` {#tradequotetoken}
 
 <!-- ccb-lua-class:TradeQuoteToken -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18438</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18438)

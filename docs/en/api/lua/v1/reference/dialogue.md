@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 29707f332098cb5b39049cbe3f2fdc1161d41b912172c00d1cbbd527e9ef3166
+translation_source_fingerprint: 9409a0aac4f3cf7c98523917912ecc88e25e469b93e73c4cac999c22079e6bdb
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -83,9 +83,9 @@ Register or extend NPC dialogue topics in `main.lua`, plus built-in checks and a
 | <code>ccb.content.dialogue_actions</code> | [<code>StaticDialogueActions</code>](#staticdialogueactions) | 24 |
 | <code>PlatformDialogueContext</code> | [<code>PlatformDialogueContext</code>](#platformdialoguecontext) | 38 |
 
-## Types & Functions
+## Modules & Functions
 
-### CcbPlatformDialogueApi
+### `ccb.dialogue` {#ccbplatformdialogueapi}
 
 <!-- ccb-lua-class:CcbPlatformDialogueApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13060</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13060)
@@ -145,7 +145,7 @@ Perform the register topic operation on `CcbPlatformDialogueApi`.
   }
   ```
 
-### PlatformDialogueContext
+### `PlatformDialogueContext` {#platformdialoguecontext}
 
 <!-- ccb-lua-class:PlatformDialogueContext -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:12816</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12816)
@@ -548,7 +548,7 @@ Perform the valid operation on `PlatformDialogueContext`.
 - **Returns**
     - <code>boolean</code> — Whether this callback-scoped context can still be used.
 
-### StaticDialogueActions
+### `StaticDialogueActions` {#staticdialogueactions}
 
 <!-- ccb-lua-class:StaticDialogueActions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10332</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10332)
@@ -822,7 +822,7 @@ Run a named native mapgen update at the speaker's terrain or the nearest matchin
 - **Returns**
     - [<code>StaticDialogueAction</code>](#staticdialogueaction)
 
-### StaticDialoguePredicates
+### `StaticDialoguePredicates` {#staticdialoguepredicates}
 
 <!-- ccb-lua-class:StaticDialoguePredicates -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10160</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10160)
@@ -1028,7 +1028,7 @@ Perform the wears operation on `StaticDialoguePredicates`.
 - **Returns**
     - [<code>StaticDialoguePredicate</code>](#staticdialoguepredicate)
 
-### CcbNpcDialogueActionsApi
+### `CcbNpcDialogueActionsApi` {#ccbnpcdialogueactionsapi}
 
 <!-- ccb-lua-class:CcbNpcDialogueActionsApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18167</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18167)
@@ -1057,7 +1057,9 @@ Perform the provoke combat operation on `CcbNpcDialogueActionsApi`.
 - **Returns**
     - [<code>CcbResult</code>](entrypoint-and-core.md#ccbresult)
 
-### CcbDetachedDialogueParticipant
+## Option & Snapshot Tables (36)
+
+#### `CcbDetachedDialogueParticipant` {#ccbdetacheddialogueparticipant}
 
 <!-- ccb-lua-class:CcbDetachedDialogueParticipant -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:12655</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12655)
@@ -1072,7 +1074,7 @@ Data structure for ccb detached dialogue participant.
 | <code>name</code> | <code>string</code> | Bounded display name snapshot. |
 | <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Bounded absolute map-square position snapshot. |
 
-### CcbInventoryConsumeDialogueSumValue
+#### `CcbInventoryConsumeDialogueSumValue` {#ccbinventoryconsumedialoguesumvalue}
 
 <!-- ccb-lua-class:CcbInventoryConsumeDialogueSumValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17554</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17554)
@@ -1089,7 +1091,7 @@ Data structure for ccb inventory consume dialogue sum value.
 | <code>removed_items</code> | <code>integer</code> | Number of whole item locations removed. |
 | <code>modified_charge_stacks</code> | <code>integer</code> | Number of charge stacks partially modified. |
 
-### CcbNpcDialogueMissions
+#### `CcbNpcDialogueMissions` {#ccbnpcdialoguemissions}
 
 <!-- ccb-lua-class:CcbNpcDialogueMissions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17925)
@@ -1105,7 +1107,7 @@ Data structure for ccb npc dialogue missions.
 | <code>selected?</code> | [<code>CcbNpcSelectedMissionSnapshot</code>](services-npcs.md#ccbnpcselectedmissionsnapshot) | Configuration field for selected. |
 | <code>selected_stale</code> | <code>boolean</code> | Boolean flag for selected stale. |
 
-### CcbNpcDialogueResult
+#### `CcbNpcDialogueResult` {#ccbnpcdialogueresult}
 
 <!-- ccb-lua-class:CcbNpcDialogueResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:18178</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L18178)
@@ -1120,7 +1122,7 @@ Data structure for ccb npc dialogue result.
 | <code>started</code> | <code>boolean</code> | True only when the native dialogue UI started. |
 | <code>completed</code> | <code>boolean</code> | True only after a started dialogue synchronously ended. |
 
-### CcbPlatformDialogueDeferredTranslation
+#### `CcbPlatformDialogueDeferredTranslation` {#ccbplatformdialoguedeferredtranslation}
 
 <!-- ccb-lua-class:CcbPlatformDialogueDeferredTranslation -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13018</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13018)
@@ -1133,7 +1135,7 @@ Data structure for ccb platform dialogue deferred translation.
 | --- | --- | --- |
 | <code>context?</code> | <code>string</code> | Optional GNU gettext context for the source text. |
 
-### CcbPlatformDialogueEndHook
+#### `CcbPlatformDialogueEndHook` {#ccbplatformdialogueendhook}
 
 <!-- ccb-lua-class:CcbPlatformDialogueEndHook -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:12677</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12677)
@@ -1150,7 +1152,7 @@ Data structure for ccb platform dialogue end hook.
 | <code>by_radio?</code> | <code>boolean</code> | Present and true only when the dialogue runs over radio contact. |
 | <code>reason?</code> | <code>string</code> | Present only when the dialogue was opened with a reason string. |
 
-### CcbPlatformDialogueExtensionDescriptor
+#### `CcbPlatformDialogueExtensionDescriptor` {#ccbplatformdialogueextensiondescriptor}
 
 <!-- ccb-lua-class:CcbPlatformDialogueExtensionDescriptor -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13048)
@@ -1165,7 +1167,7 @@ Data structure for ccb platform dialogue extension descriptor.
 | <code>insert_before_standard_exits?</code> | <code>boolean</code> | Insert responses before the native standard exits. |
 | <code>responses</code> | <code>CcbPlatformDialogueResponses</code> | Configuration field for responses. |
 
-### CcbPlatformDialogueLimits
+#### `CcbPlatformDialogueLimits` {#ccbplatformdialoguelimits}
 
 <!-- ccb-lua-class:CcbPlatformDialogueLimits -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13053</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13053)
@@ -1182,7 +1184,7 @@ Data structure for ccb platform dialogue limits.
 | <code>id_bytes</code> | <code>integer</code> | Integer value for id bytes. |
 | <code>text_bytes</code> | <code>integer</code> | Integer value for text bytes. |
 
-### CcbPlatformDialogueOptionHook
+#### `CcbPlatformDialogueOptionHook` {#ccbplatformdialogueoptionhook}
 
 <!-- ccb-lua-class:CcbPlatformDialogueOptionHook -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:12669</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12669)
@@ -1200,7 +1202,7 @@ Data structure for ccb platform dialogue option hook.
 | <code>by_radio?</code> | <code>boolean</code> | Present and true only when the dialogue runs over radio contact. |
 | <code>reason?</code> | <code>string</code> | Present only when the dialogue was opened with a reason string. |
 
-### CcbPlatformDialogueRenderHook
+#### `CcbPlatformDialogueRenderHook` {#ccbplatformdialoguerenderhook}
 
 <!-- ccb-lua-class:CcbPlatformDialogueRenderHook -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13074</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13074)
@@ -1220,7 +1222,7 @@ Data structure for ccb platform dialogue render hook.
 | <code>topic</code> | <code>string</code> | Topic currently being rendered. |
 | <code>phase</code> | <code>&#x27;line&#x27;&#124;&#x27;responses&#x27;</code> | Return a string for `line`, or CcbPlatformDialogueResponse[] for `responses`. |
 
-### CcbPlatformDialogueResponse
+#### `CcbPlatformDialogueResponse` {#ccbplatformdialogueresponse}
 
 <!-- ccb-lua-class:CcbPlatformDialogueResponse -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:12812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12812)
@@ -1234,7 +1236,7 @@ Data structure for ccb platform dialogue response.
 | <code>text</code> | <code>string</code> | Player response displayed by the native dialogue window. |
 | <code>topic?</code> | <code>string</code> | Next native or Lua-owned topic; defaults to `TALK_NONE`. |
 
-### CcbPlatformDialogueResponseDescriptor
+#### `CcbPlatformDialogueResponseDescriptor` {#ccbplatformdialogueresponsedescriptor}
 
 <!-- ccb-lua-class:CcbPlatformDialogueResponseDescriptor -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13021</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13021)
@@ -1259,7 +1261,7 @@ Data structure for ccb platform dialogue response descriptor.
 | <code>success_opinion?</code> | <code>table&lt;string, integer&gt;</code> | Native success opinion deltas (`trust`, `fear`, `value`, `anger`, `owed`, `sold`), applied after `on_action`. |
 | <code>on_select?</code> | <code>fun(context: PlatformDialogueContext): string&#124;{ topic?: string }&#124;nil</code> | Runs after the native response effect and may override its next topic. |
 
-### CcbPlatformDialogueStartHook
+#### `CcbPlatformDialogueStartHook` {#ccbplatformdialoguestarthook}
 
 <!-- ccb-lua-class:CcbPlatformDialogueStartHook -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:12662</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12662)
@@ -1276,7 +1278,7 @@ Data structure for ccb platform dialogue start hook.
 | <code>by_radio?</code> | <code>boolean</code> | Present and true only when the dialogue runs over radio contact. |
 | <code>reason?</code> | <code>string</code> | Present only when the dialogue was opened with a reason string. |
 
-### CcbPlatformDialogueTopicDescriptor
+#### `CcbPlatformDialogueTopicDescriptor` {#ccbplatformdialoguetopicdescriptor}
 
 <!-- ccb-lua-class:CcbPlatformDialogueTopicDescriptor -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13039</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13039)
@@ -1294,14 +1296,14 @@ Data structure for ccb platform dialogue topic descriptor.
 | <code>on_enter?</code> | <code>fun(context: PlatformDialogueContext): nil</code> | Writable callback run in the native speaker-effect stage after response generation. Store any once-only marker explicitly on the intended actor. |
 | <code>speaker_effects?</code> | <code>(fun(context: PlatformDialogueContext): nil)&#124;(fun(context: PlatformDialogueContext): nil)[]</code> | Alternative function or ordered callback array for the same stage; takes precedence over on_enter. |
 
-### StaticDialogueAction
+#### `StaticDialogueAction` {#staticdialogueaction}
 
 <!-- ccb-lua-class:StaticDialogueAction -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10319</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10319)
 
 A native effect usable in an ordered dialogue definition.
 
-### StaticDialogueConditionalLine
+#### `StaticDialogueConditionalLine` {#staticdialogueconditionalline}
 
 <!-- ccb-lua-class:StaticDialogueConditionalLine -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10270</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10270)
@@ -1316,7 +1318,7 @@ Data structure for static dialogue conditional line.
 | <code>yes?</code> | <code>StaticDialogueLine</code> | Configuration field for yes. |
 | <code>no?</code> | <code>StaticDialogueLine</code> | Configuration field for no. |
 
-### StaticDialogueEffectOptions
+#### `StaticDialogueEffectOptions` {#staticdialogueeffectoptions}
 
 <!-- ccb-lua-class:StaticDialogueEffectOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10321</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10321)
@@ -1333,7 +1335,7 @@ Data structure for static dialogue effect options.
 | <code>force?</code> | <code>boolean</code> | Apply despite ordinary immunity rules. |
 | <code>intensity?</code> | <code>number</code> | Defaults to the native initial intensity. |
 
-### StaticDialogueEntryRule
+#### `StaticDialogueEntryRule` {#staticdialogueentryrule}
 
 <!-- ccb-lua-class:StaticDialogueEntryRule -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10526)
@@ -1350,7 +1352,7 @@ Data structure for static dialogue entry rule.
 | <code>opinion?</code> | [<code>StaticDialogueOpinion</code>](#staticdialogueopinion) | Configuration field for opinion. |
 | <code>mission_opinion?</code> | [<code>StaticDialogueOpinion</code>](#staticdialogueopinion) | Configuration field for mission opinion. |
 
-### StaticDialogueGenderedLine
+#### `StaticDialogueGenderedLine` {#staticdialoguegenderedline}
 
 <!-- ccb-lua-class:StaticDialogueGenderedLine -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10260</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10260)
@@ -1364,7 +1366,7 @@ Data structure for static dialogue gendered line.
 | <code>gendered</code> | <code>string</code> | String or ID for gendered. |
 | <code>participants</code> | <code>StaticDialogueParticipant[]</code> | Array list for participants. |
 
-### StaticDialogueHandlerLine
+#### `StaticDialogueHandlerLine` {#staticdialoguehandlerline}
 
 <!-- ccb-lua-class:StaticDialogueHandlerLine -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10278</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10278)
@@ -1377,7 +1379,7 @@ Data structure for static dialogue handler line.
 | --- | --- | --- |
 | <code>handler</code> | <code>string</code> | Registered handler id returning a dialogue string. |
 
-### StaticDialogueJoinedLine
+#### `StaticDialogueJoinedLine` {#staticdialoguejoinedline}
 
 <!-- ccb-lua-class:StaticDialogueJoinedLine -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10267)
@@ -1390,7 +1392,7 @@ Data structure for static dialogue joined line.
 | --- | --- | --- |
 | <code>joined</code> | <code>StaticDialogueLine[]</code> | Concatenate each line in order. |
 
-### StaticDialogueLocalizedVariable
+#### `StaticDialogueLocalizedVariable` {#staticdialoguelocalizedvariable}
 
 <!-- ccb-lua-class:StaticDialogueLocalizedVariable -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10151</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10151) · **Inherits:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
@@ -1403,7 +1405,7 @@ Data structure for static dialogue localized variable.
 | --- | --- | --- |
 | <code>fallback?</code> | <code>string&#124;LocalizedText</code> | Text to translate when the variable is missing. |
 
-### StaticDialogueMissionResult
+#### `StaticDialogueMissionResult` {#staticdialoguemissionresult}
 
 <!-- ccb-lua-class:StaticDialogueMissionResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10328</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10328)
@@ -1417,7 +1419,7 @@ Data structure for static dialogue mission result.
 | <code>success?</code> | <code>boolean</code> | Conclude the mission. |
 | <code>step?</code> | <code>integer</code> | Advance the mission to this step. Supply either step or success. |
 
-### StaticDialogueOpinion
+#### `StaticDialogueOpinion` {#staticdialogueopinion}
 
 <!-- ccb-lua-class:StaticDialogueOpinion -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10477</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10477)
@@ -1435,7 +1437,7 @@ Data structure for static dialogue opinion.
 | <code>owed?</code> | <code>integer</code> | Integer value for owed. |
 | <code>sold?</code> | <code>integer</code> | Integer value for sold. |
 
-### StaticDialogueOutcome
+#### `StaticDialogueOutcome` {#staticdialogueoutcome}
 
 <!-- ccb-lua-class:StaticDialogueOutcome -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10485</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10485)
@@ -1452,7 +1454,7 @@ Data structure for static dialogue outcome.
 | <code>opinion?</code> | [<code>StaticDialogueOpinion</code>](#staticdialogueopinion) | Configuration field for opinion. |
 | <code>mission_opinion?</code> | [<code>StaticDialogueOpinion</code>](#staticdialogueopinion) | Configuration field for mission opinion. |
 
-### StaticDialoguePetOptions
+#### `StaticDialoguePetOptions` {#staticdialoguepetoptions}
 
 <!-- ccb-lua-class:StaticDialoguePetOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10447</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10447)
@@ -1468,14 +1470,14 @@ Data structure for static dialogue pet options.
 | <code>pacified?</code> | <code>boolean</code> | Boolean flag for pacified. |
 | <code>name?</code> | <code>string&#124;LocalizedText&#124;StaticDialogueLocalizedVariable</code> | Translatable text for name. |
 
-### StaticDialoguePredicate
+#### `StaticDialoguePredicate` {#staticdialoguepredicate}
 
 <!-- ccb-lua-class:StaticDialoguePredicate -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10142)
 
 A native predicate usable in ordered dialogue definitions.
 
-### StaticDialogueRandomLine
+#### `StaticDialogueRandomLine` {#staticdialoguerandomline}
 
 <!-- ccb-lua-class:StaticDialogueRandomLine -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10264</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10264)
@@ -1488,7 +1490,7 @@ Data structure for static dialogue random line.
 | --- | --- | --- |
 | <code>choices</code> | <code>StaticDialogueLine[]</code> | Choose one with the native dialogue RNG. |
 
-### StaticDialogueRepeatReply
+#### `StaticDialogueRepeatReply` {#staticdialoguerepeatreply}
 
 <!-- ccb-lua-class:StaticDialogueRepeatReply -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10519</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10519)
@@ -1505,7 +1507,7 @@ Data structure for static dialogue repeat reply.
 | <code>interlocutor_inventory?</code> | <code>boolean</code> | Use the interlocutor's inventory. |
 | <code>include_containers?</code> | <code>boolean</code> | Compare category against a container's contents. |
 
-### StaticDialogueReply
+#### `StaticDialogueReply` {#staticdialoguereply}
 
 <!-- ccb-lua-class:StaticDialogueReply -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10503</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10503) · **Inherits:** [<code>StaticDialogueOutcome</code>](#staticdialogueoutcome)
@@ -1531,7 +1533,7 @@ Data structure for static dialogue reply.
 | <code>failure_topic?</code> | <code>string</code> | String or ID for failure topic. |
 | <code>failure_explanation?</code> | <code>string&#124;LocalizedText</code> | Translatable text for failure explanation. |
 
-### StaticDialogueSpecialLine
+#### `StaticDialogueSpecialLine` {#staticdialoguespecialline}
 
 <!-- ccb-lua-class:StaticDialogueSpecialLine -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10275</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10275)
@@ -1544,7 +1546,7 @@ Data structure for static dialogue special line.
 | --- | --- | --- |
 | <code>special</code> | <code>&#x27;hint&#x27;&#124;&#x27;consume_reason&#x27;&#124;&#x27;list_faction_camp_sites&#x27;</code> | Configuration field for special. |
 
-### StaticDialogueStringVariable
+#### `StaticDialogueStringVariable` {#staticdialoguestringvariable}
 
 <!-- ccb-lua-class:StaticDialogueStringVariable -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10148</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10148) · **Inherits:** [<code>StaticDialogueVariable</code>](#staticdialoguevariable)
@@ -1557,7 +1559,7 @@ Data structure for static dialogue string variable.
 | --- | --- | --- |
 | <code>fallback?</code> | <code>string</code> | String used when the variable is missing, defaulting to an empty string. |
 
-### StaticDialogueTopicOptions
+#### `StaticDialogueTopicOptions` {#staticdialoguetopicoptions}
 
 <!-- ccb-lua-class:StaticDialogueTopicOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10533</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10533)
@@ -1576,7 +1578,7 @@ Data structure for static dialogue topic options.
 | <code>insert_before_standard_exits?</code> | <code>boolean</code> | Boolean flag for insert before standard exits. |
 | <code>replace_native_replies?</code> | <code>boolean</code> | Boolean flag for replace native replies. |
 
-### StaticDialogueTrial
+#### `StaticDialogueTrial` {#staticdialoguetrial}
 
 <!-- ccb-lua-class:StaticDialogueTrial -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10496</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10496)
@@ -1593,7 +1595,7 @@ Data structure for static dialogue trial.
 | <code>when?</code> | [<code>StaticDialoguePredicate</code>](#staticdialoguepredicate) | Required when kind is 'condition'. |
 | <code>modifiers?</code> | <code>StaticDialogueTrialModifier[]</code> | Array list for modifiers. |
 
-### StaticDialogueTrialModifier
+#### `StaticDialogueTrialModifier` {#staticdialoguetrialmodifier}
 
 <!-- ccb-lua-class:StaticDialogueTrialModifier -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10492</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10492)
@@ -1607,7 +1609,7 @@ Data structure for static dialogue trial modifier.
 | <code>score</code> | <code>string</code> | Native dialogue trial score id. |
 | <code>scale</code> | <code>integer</code> | Integer value for scale. |
 
-### StaticDialogueVariable
+#### `StaticDialogueVariable` {#staticdialoguevariable}
 
 <!-- ccb-lua-class:StaticDialogueVariable -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10144</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10144)
