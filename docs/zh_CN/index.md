@@ -25,20 +25,20 @@ source_paths:
 source_symbols:
 - require("ccb")
 source_queries:
-- Sources of truth
+- 4-Layer Architecture Wall
 - Authority model
 - Platform v1
-source_fingerprint: f6dc4193cc7378a32cc3d0b71c6a663227057ae5adff2509ccd8e824322b195c
+source_fingerprint: 7f1e6b92068944be46c3b750bd0eaf5324012200529a4d8d1431e66d050acc12
 authority: docs-explanation
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c73140757b3f1e985d380ecc0bc89d3809a3b3be74bc77fe496f0cbf1f514216
+translation_source_fingerprint: 837b456b5e2faa6a28dab69db62d176f800959f2506b0e28a98f2f358096c43c
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -59,72 +59,160 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/AGENTS.md
 - path: GOVERNANCE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/GOVERNANCE.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/GOVERNANCE.md
 - path: ai/project-map.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/project-map.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/project-map.yml
 - path: data/lua/LUA_FIRST_PLATFORM.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/LUA_FIRST_PLATFORM.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28home%29%3A+&body=Document+ID%3A+home%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/LUA_FIRST_PLATFORM.md
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28home%29%3A+&body=Document+ID%3A+home%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# CCB 开发者文档
+<section class="ccb-hero" aria-label="文档简介" markdown="1">
 
-欢迎来到 **Cataclysm: Cleanwater Bomb (CCB)** 官方开发者文档、API 参考与引擎架构中心。
+大灾变：净化协议 · 官方文档
+{ .ccb-hero__eyebrow }
 
-在 CCB 当前架构中：**Lua Platform v1**（`require("ccb")`、`*.data.lua` + `main.lua`）是唯一受支持的原生内容与脚本语言；传统 EOC（`effect_on_condition`）、Lua v5 与全局 `game.*` 表已完全移除；JSON 仅保留用于底层引擎配置（UI、字体、配色、键位与原始地理信息）及遗留静态内容兼容；C++ 引擎采用严格的 `L0–L3` 四层单向依赖架构与 `CMake + Ninja + CMakePresets.json` 构建体系。
+# 《大灾变：净化协议》（CCB）文档 { .ccb-hero__title }
 
----
+想玩游戏、做自己的 Mod，或者写代码时查 API？从这里选一条路直接开始。
+{ .ccb-hero__lead }
 
-## 四轨导航（4-Track Navigation）
+<div class="ccb-hero__actions" markdown="1">
+[开始做 Mod](mods/index.md){ .ccb-btn .ccb-btn--primary }
+[查 API 字典](api/lua/v1/index.md){ .ccb-btn .ccb-btn--secondary }
+[新手入门](getting-started/index.md){ .ccb-btn .ccb-btn--secondary }
+</div>
 
-### 🧭 1. 新手 3 赛道分流 (Newcomer 3-Track Router)
+</section>
 
-根据你的贡献方向选择最短路径：
+## 先选一种读法
 
-- **赛道 A：Lua Mod 创作者（零 C++ 编译）** — 使用 `tools/create_lua_mod.py` 或根级 `main.lua` + 可选 `mod.lua` 创建纯 Lua Mod，配合 VS Code / LuaLS `.d.lua` 自动补全和 `--check-mods` / `ccb_headless` 验证。从[第一次贡献指南（3 赛道入口）](getting-started/first-contribution.md)或 [Lua Platform v1：从零到运行](api/lua/v1/overview.md)开始。
-- **赛道 B：C++ 引擎贡献者** — 使用 `CMakePresets.json` + Ninja 构建 `cataclysm-tiles`、`ccb_headless` 与 `tests/standalone/`，遵守 `L0–L3` 四层隔离墙与 `Responsible human` 流程。见[常见贡献任务](getting-started/common-tasks.md)、[老贡献者快速索引](getting-started/experienced-index.md)和[核心开发指南](contributing/core-dev-guide.md)。
-- **赛道 C：美术、音频、着色器与本地化** — 制作 Tileset、Soundpack、字体、Gettext `.po` 翻译与 SDL3/SDL_GPU 着色器。见 [Tileset](resources/tiles.md)、[Sound 与 soundpack](resources/sound.md)、[字体](resources/fonts.md)、[SDL3 shader](resources/shaders.md) 与 [翻译流程](resources/translation.md)。
+<div class="ccb-track-grid" markdown="1">
 
----
+<div class="ccb-track-card ccb-track-card--tutorial" markdown="1">
+<span class="ccb-track-badge">边做边学</span>
 
-### 🌙 2. Lua Platform v1 Modding 与实战 Cookbook
+### 边做边学
 
-- [Lua Platform v1：从零到运行](api/lua/v1/overview.md)：最小 Mod、可选 `mod.lua`（`ccb.ModDefinition`）、SDK 补全与 `--check-mods` / `ccb_headless` 检查。
-- [两阶段生命周期与架构](api/lua/v1/lifecycle-and-architecture.md)：`*.data.lua` 共享有序静态 VM 与每 Mod 隔离运行时 `lua_State`、可信代码标准库、代际安全 `GameHandle`、`ccb.state` 与 `ccb.tasks`。
+从下载启动到走完 5 大分组、20 篇专题 Mod 教程，跟着带注释的短例子一步步做出来。
 
-#### 实战 Cookbook（6 篇专题指南）
+- [新手入门：认识游戏与文档怎么用](getting-started/index.md) · [安装与运行](getting-started/install-and-run.md)
+- [Mod 教程目录：5 大分组 20 章全览与阅读路线](mods/index.md)
+- [10 分钟做出第一个 Mod](mods/quickstart.md) · [修改原版与多语言](mods/editing-vanilla-and-i18n.md)
+- [普通物品与工具](mods/content-data-lua.md) · [武器与枪械](mods/weapons-guns-and-ammo.md) · [护甲与口袋](mods/armor-and-pockets.md) · [配方与建造](mods/recipes-and-construction.md)
+- [角色属性与活动](mods/scripting-and-services.md) · [食物医药与伤口](mods/food-medicine-and-wounds.md) · [状态突变与仿生](mods/effects-mutations-and-bionics.md) · [法术与武术](mods/spells-and-martial-arts.md)
+- [怪物掉落与尸潮](mods/monsters-loot-and-hordes.md) · [局部地图与建筑](mods/local-map-and-mapgen.md) · [大地图与天气](mods/overmap-zones-and-weather.md) · [载具与近地轨道](mods/vehicles-and-space.md)
+- [NPC 与派系营地](mods/npcs-factions-and-camps.md) · [对话树与任务链](mods/dialogue-and-mapgen.md) · [弹窗画布与音效](mods/ui-canvas-and-media.md)
+- [事件钩子与联机](mods/native-hooks-and-events.md) · [调试、热重载与测试](mods/debugging-and-testing.md) · [多语言翻译指南](contributing/localization.md)
 
-- [物品、武器、护甲、多 Pocket 容器、配方与建造](api/lua/v1/cookbook/items-and-recipes.md)
-- [主动物品、Buff、突变、CBM、法术与持久任务](api/lua/v1/cookbook/active-items-buffs-and-tasks.md)
-- [怪物、特殊攻击、物品组、Mapgen 与脚本刷怪](api/lua/v1/cookbook/monsters-and-mapgen.md)
-- [类型化 NPC 对话树、派系、营地与任务](api/lua/v1/cookbook/dialogue-and-missions.md)
-- [事件钩子、行为拦截、状态持久化与多人 Co-op 所有权规则](api/lua/v1/cookbook/hooks-state-and-coop.md)
-- [CDDA JSON + EOC 到 CCB Lua Platform v1 迁移速查表](api/lua/v1/cookbook/cdda-eoc-migration.md)
+</div>
 
----
+<div class="ccb-track-card ccb-track-card--reference" markdown="1">
+<span class="ccb-track-badge">写代码速查</span>
 
-### 📚 3. Lua Platform v1 7 卷 API 参考 (7-Volume API Reference)
+### 写代码速查
 
-直接从主仓库 `ccb_platform_api_v1.json` 与 `ccb_platform_v1.d.lua` 自动生成：
+已经知道自己想做什么，只缺函数名、参数或返回值？直接按玩法功能来查。
 
-1. [入口与核心基础类型 (`require("ccb")`, `ModDefinition`, `GameHandle`)](api/lua/v1/reference/entrypoint-and-core.md)
-2. [原生内容构建与静态定义 (`ccb.content`)](api/lua/v1/reference/content.md)
-3. [运行时回调、生命周期事件与同步钩子 (`ccb.runtime`)](api/lua/v1/reference/runtime-and-events.md)
-4. [领域服务大全 (`ccb.services`)](api/lua/v1/reference/services.md)
-5. [类型化 NPC 对话系统 (`ccb.dialogue`)](api/lua/v1/reference/dialogue.md)
-6. [持久化状态、定时任务与交互界面 (`ccb.state` / `ccb.tasks` / `ccb.presentation`)](api/lua/v1/reference/state-tasks-presentation.md)
-7. [完整类与函数字母索引](api/lua/v1/reference/class-index.md)
+- [API 字典首页：按玩法功能直接找](api/lua/v1/index.md)
+- [常见功能做法：按场景抄短代码](api/lua/v1/cookbook/items-and-recipes.md)
+- [常用写法速查](api/lua/v1/cheatsheet.md)
+- [游戏事件列表](api/lua/v1/hooks-reference.md)
+- [游戏接口总览](api/lua/v1/reference/services.md)
+- [定义游戏内容](api/lua/v1/reference/content.md)
+- [全部类与函数索引](api/lua/v1/reference/class-index.md)
 
----
+</div>
 
-### ⚙️ 4. 四层 C++ 引擎架构、子系统、构建与治理
+</div>
 
-- **四层架构与核心契约**：[CCB 项目架构](architecture/overview.md)、[项目地图](architecture/project-map.md)、[设计原则与扩展契约](architecture/design-principles.md)、[引擎生命周期](architecture/core-engine-lifecycle.md)、[子系统地图](architecture/subsystem-map.md)、[子系统深潜](architecture/subsystems-deep-dive.md)。
-- **游戏核心子系统手册**：[角色与生物](subsystems/character.md)、[物品与容器](subsystems/items.md)、[地图与 Mapgen](subsystems/map.md)、[战斗与伤害](subsystems/combat.md)、[有限水体与气象](subsystems/water.md)、[车辆与部件](subsystems/vehicles.md)。
-- **构建、3 层测试与底层 JSON 兼容**：[快速构建与 CMakePresets](build/overview.md)、[验证快速入口](validation/quickstart.md)、[测试策略](validation/testing.md)、[JSON 契约总览](json/overview.md)（底层配置与遗留兼容）、[JSON 对象类型注册表](reference/json-object-types.md)。
-- **治理与 AI 辅助开发**：[Responsible human 与贡献责任](contributing/responsible-human.md)、[AI 辅助开发与防巨石柱治理](contributing/ai-assisted-development.md)、[文档策略](contributing/documentation-policy.md)。
+## 按身份直接进
+
+<div class="ccb-role-grid" markdown="1">
+
+<div class="ccb-role-card" markdown="1">
+玩家与新手
+{ .ccb-role-card__tag }
+
+### 玩家与新手
+
+第一次玩 CCB？看怎么下载、启动、装 Mod，以及遇到闪退或报错时怎么解决。
+
+[新手入门](getting-started/index.md) · [安装与运行](getting-started/install-and-run.md)
+</div>
+
+<div class="ccb-role-card" markdown="1">
+Mod 作者
+{ .ccb-role-card__tag }
+
+### Mod 作者
+
+不用编译 C++。沿着 20 章 Lua 教程从零做出专属装备、法术、载具、NPC 任务链与自定义画布窗口。
+
+[20 章教程目录](mods/index.md) · [快速上手](mods/quickstart.md) · [调试与热重载](mods/debugging-and-testing.md)
+</div>
+
+<div class="ccb-role-card" markdown="1">
+翻译与代码贡献者
+{ .ccb-role-card__tag }
+
+### 翻译与代码贡献者
+
+不会写代码也能帮忙翻文本；想改游戏本体的话，也能在这里找到开发和提交流程。
+
+[翻译指南](contributing/localization.md) · [参与开发](contributing/core-dev-guide.md)
+</div>
+
+</div>
+
+## 参与开发与更多资源
+
+<div class="ccb-section-grid" markdown="1">
+
+<div class="ccb-mini-card" markdown="1">
+
+### 代码结构与游戏系统
+
+- [项目结构总览](architecture/overview.md)
+- [设计原则与扩展方式](architecture/design-principles.md)
+- [各系统入口](architecture/subsystem-map.md)
+- [角色与生物](subsystems/character.md) · [物品与容器](subsystems/items.md)
+- [地图与生成](subsystems/map.md) · [战斗与伤害](subsystems/combat.md)
+- [有限水体](subsystems/water.md) · [车辆与部件](subsystems/vehicles.md)
+
+</div>
+
+<div class="ccb-mini-card" markdown="1">
+
+### 编译与测试
+
+- [自己编译游戏](build/overview.md)
+- [测试快速上手](validation/quickstart.md)
+- [测试怎么分层](validation/testing.md)
+- [调试排错指南](validation/debugging.md)
+- [支持哪些平台](platforms/matrix.md)
+
+</div>
+
+<div class="ccb-mini-card" markdown="1">
+
+### 翻译、美术与发布
+
+- [翻译同步流程](resources/translation.md)
+- [贴图集](resources/tiles.md) · [音频与音效包](resources/sound.md)
+- [字体](resources/fonts.md) · [着色器](resources/shaders.md)
+- [打包](operations/packaging.md) · [发布流程](operations/releases.md)
+- [安全与许可证](governance/security-license.md)
+
+</div>
+
+</div>
+
+<div class="ccb-home-note" markdown="1">
+**小贴士**：按 `/` 搜索中英文内容，按 `Alt+L` 切换中英文页面，按 `Alt+I` 反馈本页问题。
+</div>

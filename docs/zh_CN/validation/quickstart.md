@@ -28,17 +28,17 @@ source_symbols:
 - ccb_headless
 source_queries:
 - 'kind: test_matrix'
-source_fingerprint: d5b6a7c5cca01a573b3fb9f8345083ab6616ea049108f0ccfb55f25609151ab1
+source_fingerprint: 3252ed11899a73fecefd4e215995391df3010ff1ed9950e6dabdd676286cb105
 authority: build-config
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 3fd79983aadb84aac83efc4b971b1cb74109cf652470f8f1439b265013779720
+translation_source_fingerprint: ddf93a917a0f644b86864fefff3998cf0d32dc4c75c1f68bda786b85076ae284
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -66,70 +66,98 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/quickstart/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/validation/quickstart/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/AGENTS.md
 - path: ai/test-matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/test-matrix.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/test-matrix.yml
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
 - path: tests/standalone/CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/standalone/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/standalone/CMakeLists.txt
 - path: src/session/headless_main.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/headless_main.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/session/headless_main.cpp
 - path: android/gradlew
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/android/gradlew
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28validation.quickstart%29%3A+&body=Document+ID%3A+validation.quickstart%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/android/gradlew
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28validation.quickstart%29%3A+&body=Document+ID%3A+validation.quickstart%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 验证快速入门
+# 验证快速入门：改了哪里，就跑哪条检查
 
-验证命令以 CCB 主仓库的 `CMakeLists.txt`、`CMakePresets.json`、`ai/test-matrix.yml`、`tools/agent/`、`tools/lua_api/` 与 CI workflow 为唯一权威。本页提供**由窄到宽、从快到慢**的选择入口。
+不用每次改一行代码都重编整个游戏。按“**先快后慢、改哪测哪**”的原则，选下面最贴合你改动的那一组命令即可。所有验证入口都以主仓库的 `CMakePresets.json`、`ai/test-matrix.yml`、`tools/agent/` 和 `tools/lua_api/` 为准。
 
-## 先选最小充分检查
+## 1. 一张表选对最小检查
 
-| 修改区域 | 首选检查（Tier / Gate） | 典型耗时与说明 |
+| 你改了什么 | 先跑哪条检查 | 大约耗时与作用 |
 | --- | --- | --- |
-| 架构分层 / 头文件 / 元数据 | `check_arch_boundaries.py`、`check_ui_blocking.py`、`check_project_metadata.py` | `< 3s`；校验 L0–L3 单向依赖、零弹窗、文件行数与元数据 |
-| L0/L1 纯模拟与协议规则 | **Tier 1**：`tests/standalone/`（`ctest --test-dir out/standalone`） | `< 3s`、`< 50 MB` RAM；无需链接 SDL3 或 Lua |
-| Lua Mod / 无头确定性重放 | **Tier 2**：`./ccb_headless --seed 424242 --turns 20` 与 `mod_sdk.py check` | Lua 改动 **`0s` C++ 重编** |
-| Lua Platform v1 公共契约 | `python3 -m unittest discover -s tools/lua_api -p 'test_*.py'` | `< 5s`；校验 LuaLS 声明、原生清单、ABI 与覆盖率 |
-| 底层 JSON 配置 / 静态兼容数据 | `python3 tools/json_api/generate_contracts.py --check` | 验证注册清单与 Schema 奇偶性 |
-| 全引擎核心集成行为 | **Tier 3**：`cata_test-tiles "<focused filter>"` | 仅限跨域/集成回归，配合 `--rng-seed` |
-| CMake Preset / Android | `cmake --preset linux-tiles-sounds-x64` / `cd android && ./gradlew test` | 平台/打包配置改动时运行 |
+| 文档路由、元数据或脚本工具 | `check_project_metadata.py` 与 `tools/agent` 单测 | 几秒内完成，检查元数据是否一致 |
+| 头文件、分层边界或弹窗代码 | `check_arch_boundaries.py`、`check_ui_blocking.py` | 不到 3 秒，防止模拟层误用界面代码 |
+| 纯核心规则与协议（L0/L1） | 第 1 层独立测试 `tests/standalone/` | 不到 3 秒、内存不到 50 MB，不连图形库 |
+| Lua Mod 或无头模拟行为 | `ccb_headless --seed 424242 --turns 20` 与 `mod_sdk.py check` | 改 `.lua` **零秒** C++ 重编 |
+| Lua Platform v1 公共声明 | `tools/lua_api` 自动化测试 | 不到 5 秒，核对声明、清单与构建规则 |
+| 底层 JSON 配置清单 | `tools/json_api/generate_contracts.py --check` | 检查静态定义与 Schema 是否一致 |
+| 跨模块全引擎集成行为 | 第 3 层 `cata_test-tiles "<测试标签>"` | 按需筛选运行，记得传 `--rng-seed` |
 
-## 常用验证命令片段
+## 2. 按改动类型复制命令
+
+### 改了项目元数据或工具脚本
+
+检查项目索引、路由规则和工具自身的单元测试：
 
 ```sh
 # validation: agent-context
 python3 tools/agent/check_project_metadata.py
 python3 -m unittest discover -s tools/agent -p 'test_*.py'
+```
 
+### 改了 C++ 分层边界或界面调用
+
+确保模拟层没有反向引用图形界面，也没有偷偷加入阻塞式弹窗：
+
+```sh
 # validation: cpp-format
 python3 tools/agent/check_arch_boundaries.py --check --strict-target
 python3 tools/agent/check_ui_blocking.py --check
+```
 
+### 改了纯逻辑或协议代码（最快测试层）
+
+只编最小源集并运行 37 个独立测试项，不需要装 SDL3 或等主程序链接：
+
+```sh
 # validation: cpp-tests
 cmake -S tests/standalone -B out/standalone -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build out/standalone --parallel 2
 ctest --test-dir out/standalone --output-on-failure
+```
 
+### 改了底层 JSON 注册清单
+
+确认生成出来的清单文件与 Schema 没有漂移：
+
+```sh
 # validation: json-load
 python3 tools/json_api/generate_contracts.py --check
+```
 
+### 改了 Lua 平台接口或 `.d.lua` 声明
+
+批量跑一遍 Lua 接口声明、原生清单和构建检查脚本：
+
+```sh
 # validation: lua-contract
 python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
 ```
 
-## 记录验证结果
+## 3. 提交 PR 时怎么写验证记录
 
-在 PR 描述中如实分栏记录：
+如实分条写清楚下面 5 件事即可，**没跑过的平台一定要老实注明原因**（不要拿 Linux 通过代替 Windows 或 Android）：
 
-1. 实际执行的完整命令与 CMake preset；
-2. 测试目标（`tests/standalone`、`ccb_headless` 或 `cata_test-tiles` 过滤器）与 RNG seed；
-3. 实际结果（Passed / Failed）；
-4. 未运行的平台检查及客观原因（严禁以 Linux 成功代替 Windows/Android 验收）；
-5. 指定具名 `Responsible human`。
+1. 实际运行过的完整命令和使用的 CMake 预设；
+2. 跑了哪一层测试、用了什么筛选条件和随机种子（`--seed` / `--rng-seed`）；
+3. 真实退出结果（通过或失败）；
+4. 哪些检查没有运行、为什么没跑；
+5. 具名的人类负责人（`Responsible human`）。
 
-详细金字塔策略见[三层测试金字塔与验证策略](testing.md)，定位失败见[调试与故障定位](debugging.md)。
+深入了解三层测试划分请看[三层测试金字塔](testing.md)，遇到崩溃或报错请看[调试与故障定位](debugging.md)。

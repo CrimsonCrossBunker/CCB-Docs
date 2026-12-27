@@ -17,21 +17,20 @@ last_human_reviewer: Pending human review
 source_paths:
 - Makefile
 - CMakePresets.json
-- doc/c++/COMPILING.md
 source_symbols: []
 source_queries:
 - linux-x64
-source_fingerprint: ada6f04a8e248ee800b02e4f94397dd19e49017d25ea40d794355688e032073a
+source_fingerprint: 9a8abffbdef9f25d50bbef9af6ff6d82e4db81bb331dfdd5f13b4ec4c5c4faf7
 authority: build-config
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0a36c080292216c43bf7099099a3ef9650b42506f28e6cc3ead4c14cbaa6e1d9
+translation_source_fingerprint: d3d8a9a666004ccaad0cd25b3fff36587f75e700fc01597b04e315103e4cfca9
 prerequisites:
 - platforms.linux
 - platforms.windows
@@ -56,49 +55,50 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/wsl/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/wsl/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/Makefile
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/Makefile
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/CMakePresets.json
-- path: doc/c++/COMPILING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/c++/COMPILING.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.wsl%29%3A+&body=Document+ID%3A+platforms.wsl%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.wsl%29%3A+&body=Document+ID%3A+platforms.wsl%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# WSL 开发
+# WSL2 编译指南：在 Windows 上跑 Linux 开发流程
 
-WSL 在 Windows host 上运行 Linux toolchain，适合 Linux 构建与测试，但不能证明原生
-MSVC/MinGW packaging、Windows DLL discovery 或原生 Windows console/input 路径。
+WSL2 是在 Windows 里运行 Linux 工具链的便捷方式，特别适合快速编跑 Linux 无界面模拟和测试。不过请记住：**WSL 里编出的是 Linux 程序**，它不能替代原生 Windows 的 MSVC/MSYS2 打包、DLL 查找和控制台输入测试。
 
-## 有意选择文件系统
+## 1. 先选对代码存放位置
 
-Linux 构建放在 WSL Linux filesystem 通常比 `/mnt/c` 更快，权限也更可预测。记录 checkout
-与 build directory 位于 Linux 还是 mounted Windows filesystem；case sensitivity、
-executable bit、file watching 与 path translation 都可能改变故障形态。
+**把代码仓库放在 WSL 自己的 Linux 文件系统里（例如 `~/dev/CCB`），千万别放在 `/mnt/c/...` 下！**
 
-## 构建路径
+挂载的 Windows 盘读写小文件非常慢，还容易出现大小写、文件权限位和换行符（CRLF）带来的怪问题。汇报构建结果时，请注明仓库是在 Linux 目录还是 `/mnt/c` 下。
 
-使用 `Makefile` 或 `CMakePresets.json` 的 Linux 契约，不使用 Windows preset：
+## 2. 三步配置、编译与测试
+
+在 WSL 里统一使用 **Linux 预设**（不要误用 `windows-*` 预设）：
 
 ```sh
+# validation: cmake-configure
 cmake --list-presets
-cmake --preset linux-x64
-cmake --build --preset linux-x64
+cmake --preset dev-headless && cmake --build --preset dev-headless
+cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
-tiles、sound 或实际启动游戏还要分别说明 WSL version、graphics integration、display/audio
-environment、GPU/driver path 与 SDL 版本。headless curses test 通过不能验证这些层。
+只想跑纯逻辑测试时，直接构建并运行独立测试目录：
 
-## 验证边界
+```sh
+# validation: cpp-tests
+cmake -S tests/standalone -B out/standalone -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build out/standalone && ctest --test-dir out/standalone --output-on-failure
+```
 
-报告 Windows version、WSL version/distribution、filesystem location、compiler、preset/
-flag，以及 binary 是否只在 WSL 内测试。用 Git 验证 line ending/executable bit，但不要
-把平台生成文件或本地 mount path 加入仓库。
+## 3. 图形启动与常见问题
 
-## 常见失败
-
-mounted drive 元数据慢、Windows tool 意外位于 `PATH` 前、CRLF shell script、GUI/audio
-socket 不可用和 memory limit 需要不同修复。判断是 CCB 代码还是 WSL 集成前，应在原生
-Linux CI lane 复现。
+- **开画面和声音（WSLg）**：`ccb_headless` 通过不代表画面和声音正常。想验证图形版，需另外说明 Windows 版本、WSL 版本、WSLg 图形/音频集成状态、显卡驱动路径和 SDL3 版本。
+- **汇报时写明**：Windows 与 WSL 版本、Linux 发行版、代码所在目录类型、编译器、预设名，以及“只在 WSL 里测试”。
+- **常见故障**：
+  - 编译奇慢：多半把代码放进了 `/mnt/c`。
+  - 命令找错：Windows 的同名工具混进了 `PATH` 前面。
+  - 脚本报 `\r` 错误：文件被改成了 CRLF 换行符，用 Git 检查换行符和可执行权限位。
+  - 图形/音频打不开或内存不足：怀疑是 WSL 集成问题时，先在原生 Linux 自动化构建里对比复现。

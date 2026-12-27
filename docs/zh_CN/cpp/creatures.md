@@ -23,17 +23,17 @@ source_paths:
 source_symbols:
 - 'class Creature : public creature_hooks'
 source_queries: []
-source_fingerprint: 3463a889d0b47a2990e519c34f511e70f458f4bf939f83d0187c71fc747ecc27
+source_fingerprint: 3ec11406eeed16ae01e334a9288552fe618fbf135075094aec7442f449209bc1
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c7f9195cad647cb4bfc40f93015921c7d56cea9bf3eb080d8447606b6fadeb5c
+translation_source_fingerprint: ac220e29a1b2df02410ed3956a08aa4a19b72dc965a4e5948757c924405e489f
 prerequisites:
 - architecture.overview
 depends_on: []
@@ -56,69 +56,56 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/creatures/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/creatures/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/creatures/creature.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/creature.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/creature.h
 - path: src/domains/creatures/creature.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/creature.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/creature.cpp
 - path: src/domains/creatures/creature_tracker.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/creature_tracker.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/creature_tracker.cpp
 - path: tests/creature_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/creature_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.creatures%29%3A+&body=Document+ID%3A+cpp.creatures%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/creature_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.creatures%29%3A+&body=Document+ID%3A+cpp.creatures%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Creature 子系统
 
-## 职责
+## 它负责什么（3 句话看懂）
 
-`Creature`（`src/domains/creatures/creature.h`）是 `Character` 与 `monster` 的统一多态基类（`class Creature : public creature_hooks`），抽象所有活跃生物共享的三维位置、行动点数（`moves`）、速度、视野与光线判断、护甲/闪避接口、伤害承受、状态效果列表（`effects_map`）与派系态度钩子。重构后已剥离对渲染/视角基类 `viewer` 的强继承依赖。
+`Creature`（生物）是角色（`Character`）和怪物（`monster`）共同的父类：只要是站在地图上、能挨打、能移动、会挂状态效果的活物，共用的三维坐标、行动点数（`moves`）、速度、视野光线、护甲闪避接口、状态效果表（`effects_map`）和派系态度都写在这里。CCB 已经把渲染和视角依赖从它身上拆掉，让模拟核心和独立测试不用开图形界面也能编译运行。
 
-## 入口点
+```text
+Creature（共享：坐标 / 行动点 / 速度 / 视野 / 状态效果）
+├── Character（人形：12 部位 / 属性 / 装备 / 技能）
+└── monster  （怪物：mtype 原型 / 仇恨士气 / 特殊攻击）
+```
 
-- 基类与分片实现：`src/domains/creatures/creature.h`、`src/domains/creatures/creature.cpp`、`src/domains/creatures/creature_body_*.cpp`、`creature_combat_*.cpp`、`creature_effects.cpp`
-- 空间索引：`src/domains/creatures/creature_tracker.h`、`src/domains/creatures/creature_tracker.cpp`
-- AI 可达性与行为树原语：`src/domains/creatures/behavior*.{h,cpp}`、`ai_reachability*.{h,cpp}`
+## 最常用的场景与源码入口
 
-## 数据所有权
+| 你想改什么 | 先看哪个文件 |
+| --- | --- |
+| 基类声明与分片实现（身体、战斗、状态效果） | `src/domains/creatures/creature.{h,cpp}`、`creature_body_*.cpp`、`creature_combat_*.cpp`、`creature_effects.cpp` |
+| 按坐标快速查生物的空间索引 | `src/domains/creatures/creature_tracker.{h,cpp}` |
+| 行为树原语与可达性评估 | `src/domains/creatures/behavior*.{h,cpp}`、`ai_reachability*.{h,cpp}` |
+| 回归测试 | `tests/creature_test.cpp` |
 
-`Creature` 拥有基础状态字段与 `effects_map`，具体语义与专有状态归属子类 `Character` 与 `monster`。`WorldRuntime` 关联的 `creature_tracker` 仅负责按坐标索引活跃生物实例，不拥有它们的长期玩法生命周期。
+## 核心规则与避坑点
 
-## 依赖
+- **位置变化必须同步索引**：`creature_tracker` 按坐标登记活跃生物，但它**不拥有**生物的生命周期；移动、死亡或卸载时必须同步更新或注销，避免坐标不一致或悬空指针。
+- **遍历状态效果时允许中途移除**：在 `effects_map` 上迭代结算效果时，必须用安全的方式处理当场消失的效果，不能让迭代器失效。
+- **别把专属逻辑塞进基类**：只有真正跨 `Character` 和 `monster` 共用的模拟逻辑才放进 `Creature`；脚本拦截或跨生物联动请走 `IScriptHookRegistry` / Lua 事件，不要继续堆类型判断分支。
+- **类型判断要和真实控制权一致**：`is_avatar()`、`is_npc()`、`is_monster()` 等兼容接口必须如实反映当前控制状态。
 
-依赖坐标、视野算法、`field`、`effect`、`damage_instance`、`faction`、`WorldRuntime&` 及子类重写的虚方法，严禁反向依赖 L3 UI。
+## 完整工程细节（持久化 / 性能 / 验证）
 
-## 生命周期
-
-具体行动者被构造并登记至 `creature_tracker`；由 `TurnScheduler` 在 `actor_turns` 阶段推进移动、效果与战斗结算；跨位置移动时同步更新索引；死亡或卸载时由所有者安全注销并触发 Lua 身份句柄失效。
-
-## 不变量
-
-- `creature_tracker` 中的坐标索引必须与 `Creature::pos_bub` / 绝对坐标一致，不得存在重复注册或已销毁悬挂指针。
-- `effects_map` 遍历过程中安全处理中途移除（不使迭代器失效）。
-- 类型判定（`is_avatar()` / `is_npc()` / `is_monster()` 等兼容判断）与真实控制权状态严格一致。
-
-## 扩展点
-
-仅将真正跨 `Character` 与 `monster` 共享的纯模拟契约放入 `Creature`；跨生物协作或脚本拦截优先通过 `IScriptHookRegistry` / Lua Platform v1 事件广播，而非新增虚类型分支链。
-
-## 序列化
-
-基类提供共享序列化 helper，权威存档记录分别由 `Character` 与 `monster` 路径在 `src/domains/savegame/` 保存；`creature_tracker` 空间索引与视线缓存读取后重建。
-
-## 验证
+- **数据所有权**：`Creature` 拥有基础状态和 `effects_map`；专有数据分别属于子类 `Character` 与 `monster`；`WorldRuntime` 关联的 `creature_tracker` 仅作空间索引。
+- **持久化**：基类提供共享读写辅助函数，真正写入存档由 `Character` 与 `monster` 各自负责（`src/domains/savegame/`）；空间索引和视线缓存都在读档后重建。
+- **性能**：视野判断、状态效果步进和邻近生物检索都发生在每回合高频路径上，避免在嵌套循环里反复查地图或广播昂贵虚调用。
+- **验证命令**：
 
 ```sh
 # validation: cpp-tests
 ctest --test-dir out/standalone --output-on-failure -R "sim_creatures|periodic_effect_engine|behavior_primitives"
 ./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[creature]" --rng-seed 20261207
 ```
-
-## 性能
-
-视野判定、效果步进与 `creature_tracker` 邻近检索均为每回合热点。避免在嵌套循环中反复查询地图或对全部实体广播高开销虚调用。
-
-## CCB 差异
-
-CCB 将 `Creature` 迁入 `src/domains/creatures/` 并解除 `viewer` 耦合，使纯粹的生物模拟与 `ccb_sim`、`tests/standalone/` 可以零 UI 独立编译运行。

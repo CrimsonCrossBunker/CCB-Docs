@@ -34,17 +34,17 @@ source_symbols:
 - class IScriptHookRegistry
 - struct PlayerSessionState
 source_queries: []
-source_fingerprint: 2c9297553bef9cbda952442522f3705ba2c35fe05647d9aaede854b90926248b
+source_fingerprint: fcc6218b9627bae41871ad546fdf3fc8ff8793d4e8cf10d94868d16ef517ef5b
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 37baa930dad6b167d10cb185bf94bab61f555c7462e926ec9bbf36315c8a6566
+translation_source_fingerprint: 219319b3a2260cae5f97e160ab6f6a2c4a07b742f1538db094cfe640bec0399a
 prerequisites:
 - architecture.overview
 depends_on: []
@@ -66,80 +66,121 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/design-principles/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/design-principles/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/protocol/command.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/protocol/command.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/protocol/command.h
 - path: src/sim/world/world_runtime.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/world_runtime.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/world_runtime.h
 - path: src/sim/world/content_database.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/content_database.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/content_database.h
 - path: src/sim/world/choice_session.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/choice_session.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/choice_session.h
 - path: src/sim/world/component_codec.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/component_codec.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/component_codec.h
 - path: src/sim/scripting/script_hook_registry.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/scripting/script_hook_registry.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/scripting/script_hook_registry.h
 - path: src/domains/character/player_session_state.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/player_session_state.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/player_session_state.h
 - path: tools/agent/check_arch_boundaries.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_arch_boundaries.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_arch_boundaries.py
 - path: tools/agent/check_sim_link_wall.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_sim_link_wall.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_sim_link_wall.py
 - path: tools/agent/check_ui_blocking.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_ui_blocking.py
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.design-principles%29%3A+&body=Document+ID%3A+architecture.design-principles%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_ui_blocking.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.design-principles%29%3A+&body=Document+ID%3A+architecture.design-principles%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 设计原则与核心扩展契约
+# 设计原则与四组好坏写法对比
 
-CCB 的架构设计以**可测试性、单向依赖隔离、零全局可变状态、以及前后端解耦**为第一原则。任何源码修改或新机制提案，在写代码前都必须先通过下方四张**核心扩展契约卡**检验。
+规矩如果只写成条款，读起来很枯燥。这一页直接用 **4 组“以前踩坑的坏写法 vs CCB 现在的好写法”**，讲清楚 CCB 为什么坚持现在的架构设计。
 
----
+## 原则 1：显式传递世界，别偷拿全局单例
 
-## 核心扩展契约卡（4 Core Extension Contract Cards）
+以前很多函数悄悄去拿全局的 `g->` 或 `get_map()`。一旦想同时跑两个世界做测试或联机，它们就会互相踩数据。
 
-### 契约卡 1：四层单向边界与 `ccb_sim` 链接墙
+```cpp
+// 坏写法：偷偷依赖全局世界，没法隔离测试
+void apply_rain( const tripoint_abs_ms &p ) {
+    map &here = get_map();
+    here.set_field( p, fd_water, 1 );
+}
 
-- **层级顺序**：`L0 (core/, protocol/)` → `L1 (sim/, domains/, activities/)` → `L2 (scripting/, session/)` → `L3 (legacy_frontends/)`。
-- **绝对禁止**：
-  - L0/L1/L2 不得反向 `#include` 更高层级头文件；
-  - `src/core/`、`src/protocol/`、`src/sim/`、`src/session/` 严禁出现任何 `LEGACY_FRONTEND_HEADERS`（`sdltiles.h`、`cata_tiles.h`、`cursesdef.h`、`cursesport.h`、`cata_imgui.h`、`imtui/imtui.h`、`ui_manager.h`、`uilist.h`、`popup.h`、`inventory_ui.h`、`crafting_gui.h`、`render3d.h`）或系统图形头文件（`SDL3/`、`curses.h`、`imgui/` 等）；
-  - `src/sim/` 中严禁出现多线程原语（`std::thread`、`std::mutex` 等）；模拟状态由单一模拟线程持有并推进。
-- **单文件与根目录约束**：`src/` 根目录冻结（`<= 5` 文件）；模块化文件目标 `<= 800` 行、硬上限 `<= 1000` 行。
-- **验证门禁**：
-  - `python3 tools/agent/check_arch_boundaries.py --check --strict-target`
-  - `python3 tools/agent/check_sim_link_wall.py`（保证 `ccb_sim` 对前端/UI 库未解析引用 `B0 = 0`）
+// 好写法：明确把世界传进来，谁的数据就改谁的
+void apply_rain( WorldRuntime &rt, map &here, const tripoint_abs_ms &p ) {
+    rt.mutation_log().record_tile_change( p );
+    here.set_field( p, fd_water, 1 );
+}
+```
 
-### 契约卡 2：显式 `WorldRuntime&` 与只读 `ContentDatabase&`
+- **`WorldRuntime &rt`**（`src/sim/world/world_runtime.h`）：独占一个运行中世界的全部可变状态，比如时钟、随机种子、调度器、命令分发器、选择会话和变更日志。两个世界互不干扰。
+- **`ContentDatabase`**（`src/sim/world/content_database.h`）：存放物品、配方、怪物模板等只读图纸。加载完成后调用 `freeze(generation)` 锁死，供所有世界安全共享。
 
-- **消灭全局可变单例**：L1 模拟与领域代码严禁使用 `g->`、`get_map()`、`get_avatar()`、`get_player_character()`、`overmap_buffer` 或可变静态/线程局部状态（`G1=G2=G3=G4=0`）。
-- **状态归属分离**：
-  - **`ccb::sim::WorldRuntime`**（`src/sim/world/world_runtime.h`）：独占单个世界实例的可变状态，包含 `TurnClock`、`SeededRandomSource`、`CalendarState`、`DistractionSettings`、`TurnScheduler`、`SimulationRegionRegistry`、`WorldMutationLog`、`CommandDispatcher`、`ChoiceSession` 与显式服务表 `WorldRuntimeServices`；支持双世界并发隔离实例（`world_runtime_isolation_test`）。
-  - **`ccb::sim::ContentDatabase`**（`src/sim/world/content_database.h`）：在内容装载完成后调用 `freeze(generation)` 冻结为只读视图，向所有 `WorldRuntime` 共享不可变静态原型（物品、配方、怪物模板等）。
+## 原则 2：需要玩家点选时，发一张请求纸条，别卡住整个模拟
 
-### 契约卡 3：同构 `Character` + `PlayerSessionState` 与非阻塞 `ChoiceSpec`
+以前模拟代码遇到“是否继续”就直接弹出确认框并死等键盘输入。这样做会让无头测试卡死，也让联机和回放彻底没法工作。
 
-- **消灭 `class avatar`**：玩家与 NPC 统一由领域模型 `Character`（`src/domains/character/character.h`）表达；玩家会话独有字段（如日记、`map_memory`、关注点、`movecounter`、`follower_ids`、`local_player_id`）剥离至 `ccb::domains::character::PlayerSessionState`（`src/domains/character/player_session_state.h`）。
-- **控制权与观察者相机**：玩家附身角色、观察者模式（Zeus Observer）与权限校验（`player` / `zeus_gm` / `script_director` / `dev_mcp`）由 `player_control_registry`（`src/domains/character/player_control.h`）与纯 L1 `player_control_modes`（`src/sim/control/player_control_modes.h`）统一裁决。
-- **非阻塞交互协议（`U1=U2=U3=U5=0`）**：
-  - 模拟规则与领域代码**严禁**直接调用 `uilist`、`popup`、`query_yn` 或 `get_input_event()` 阻塞主循环。
-  - 当行为需要用户确认、列表选择、坐标点选或数值/文本输入时，构造 `ccb::protocol::ChoiceSpec`（`src/protocol/command.h`）调用 `ChoiceSession::query_active(rt, spec)` 或 `consume_active(rt, spec)`。
-  - 若尚未提供答案，`ChoiceSession` 记录挂起请求并让规则不修改世界状态提前返回，`CommandDispatcher` 向调用方返回 `CommandResult::need_choice(spec)`；前端/测试/MCP 填充 `ChoiceAnswer` 后重入完成提交。
-  - 门禁：`python3 tools/agent/check_ui_blocking.py --check`。
+```cpp
+// 坏写法：在模拟逻辑里死等弹窗返回值
+if( !query_yn( "确定拆解这件装备吗？" ) ) {
+    return;
+}
 
-### 契约卡 4：版本化声明式组件编解码与 `IScriptHookRegistry` 回调反转
+// 好写法：查不到答案就先退回请求，不改任何世界状态
+ChoiceSpec spec = ChoiceSpec::confirm( "disassemble_ok", "确定拆解？" );
+if( auto ans = ChoiceSession::consume_active( rt, spec ); !ans ) {
+    return CommandResult::need_choice( spec );
+}
+```
 
-- **统一声明式编解码**：存档（`src/domains/savegame/character_component_codec.h`）、蓝图、联机实体快照与 Zeus 检查均基于 L0 `ccb::protocol::component_schema<Record>` 与 L1 `src/sim/world/component_codec.h`（显式 `schema_version_t`、`field_descriptor`、`legacy_alias` 与默认值），避免手工复制易漏字段的分散读写代码。
-- **脚本回调反转（Callback Inversion）**：
-  - L1 仅定义纯虚接口 `ccb::sim::IScriptHookRegistry`（`src/sim/scripting/script_hook_registry.h`）与 `ccb::sim::scripting::IDomainScriptPort`（`src/sim/scripting/domain_script_port.h`），以及零依赖空实现 `NullScriptHookRegistry`。
-  - L2 `src/scripting/lua_platform/lua_script_hook_adapter.{h,cpp}` 实现 `LuaScriptHookAdapter` 与 `LuaDomainScriptPortAdapter`，在运行时通过 `mount_lua_script_hook_registry(&rt)` 挂载到 `WorldRuntime`。因此 `ccb_sim` 和 `tests/standalone/` 可以完全不链接 Lua 而独立编译与测试。
+- **`ChoiceSpec`**（`src/protocol/command.h`）：把“确认、单选、多选、点选坐标、填数字、填文字”六种提问统一包装成纯数据纸条（`confirm`、`select_one`、`select_many`、`target_coord`、`integer_input`、`text_input`）。
+- **`ChoiceSession::consume_active` / `query_active`**（`src/sim/world/choice_session.h`）：有现成答案就继续执行；没有答案就立刻返回 `CommandResult::need_choice(spec)`，等界面或回放队列把 `ChoiceAnswer` 填回来再重新进入。
+- **自动检查**：提交前可运行 `python3 tools/agent/check_ui_blocking.py --check`。
 
----
+## 原则 3：用“组合 + 回调插座”代替大类膨胀和反向依赖
 
-## 提案评估与内容边界
+旧版把所有玩家状态和接口全堆在 `avatar` 和 `character.h` 里，还让模拟代码直接调用脚本引擎，结果头文件越滚越大，想编一个纯模拟测试都要把整套脚本库拖进来。
 
-1. **先定义可观察问题**：明确受影响玩家/开发者路径、成功标准、失败模式与不变量。
-2. **Lua Platform v1 优先，禁止 EOC 回潮**：所有新增游戏玩法、物品用法、任务与事件钩子必须使用 `require("ccb")` 进入 `Lua Platform v1`；**EOC 已完全删除**，被动 JSON 仅保留用于底层引擎配置与静态原型兼容。
-3. **禁止在未拆分子职责前堆叠超大文件**：触碰超标文件前必须先按职责拆分到 `src/domains/<domain>/` 模块内。
-4. **选择性移植上游与 `Responsible human`**：清晰区分共同祖先行为、上游新特性与 CCB 有意分歧；每个 PR 必须由真实人类作为 `Responsible human` 审查完整 diff 与验证证据。
+```cpp
+// 坏写法：规则层直接包含 Lua 和界面头文件
+#include "cata_imgui.h"
+#include "sol/sol.hpp"
+void on_hit( Character &target );
+
+// 好写法：规则层只留空插座，脚本层运行后再插上来
+void on_hit( WorldRuntime &rt, Character &target ) {
+    rt.hooks().dispatch( "on_creature_melee_attacked", target );
+}
+```
+
+- **身体与会话态分开**：玩家和 NPC 共用 `Character`（`src/domains/character/character.h`）；只有玩家才用的地图记忆、兴趣点、随从列表、`local_player_id` 等放进 `PlayerSessionState`（`src/domains/character/player_session_state.h`）。控制权和观察者视角由 `player_control_registry` 与 `player_control_modes` 统一管理。
+- **空插座反转依赖**：L1 只定义抽象接口 `IScriptHookRegistry`（`src/sim/scripting/script_hook_registry.h`）和 `IDomainScriptPort`（`src/sim/scripting/domain_script_port.h`），以及什么也不做的 `NullScriptHookRegistry`。L2 的 `LuaScriptHookAdapter` 在启动时再挂载进去。
+- **别把大头文件越写越胖**：新增业务优先写成独立的领域函数（接收 `WorldRuntime&`），不要往 `character.h`、`item.h`、`map.h` 里硬塞新方法。
+
+## 原则 4：同一份结构定义，同时服务存档、联机和检查工具
+
+过去存档、蓝图、联机同步各自手写一套读写代码，加一个字段漏改一处就会产生隐蔽 Bug。现在统一用声明式结构描述。
+
+```cpp
+// 示意：一份 schema 同时声明版本号、字段名和旧名兼容
+// 存档、联机快照和调试检查工具都按这份定义读写
+```
+
+- **位置**：L0 定义 `ccb::protocol::component_schema<Record>`，L1 提供 `src/sim/world/component_codec.h`，存档侧示例在 `src/domains/savegame/character_component_codec.h`。
+- **好处**：新增或改名字段时，通过 `schema_version_t`、`field_descriptor`、`legacy_alias` 和默认值集中管理，读老存档不容易崩。
+
+## 5. 新提案动工前的 4 个自问
+
+1. **先说清现象**：玩家或开发者具体遇到了什么问题？成功怎么验证？
+2. **新玩法优先走 Lua**：所有新增游戏行为、物品使用、任务和事件钩子都走 `require("ccb")`，不要让已移除的 EOC 死灰复燃。
+3. **先拆分，再加功能**：要改的 `.cpp` 已经很长（超过 650 行）时，先把其中一块职责拆成独立小文件，再往里加新逻辑。
+4. **明确责任人**：参考上游代码时写清哪些是共同行为、哪些是 CCB 有意不同的地方，每个 PR 都要写明真正的 `Responsible human`。
+
+<details>
+<summary>相关自动门禁命令</summary>
+
+- `python3 tools/agent/check_arch_boundaries.py --check --strict-target`：校验单向引用与文件行数上限。
+- `python3 tools/agent/check_sim_link_wall.py`：校验 `ccb_sim` 不含未解析的界面/音频库符号。
+- `python3 tools/agent/check_ui_blocking.py --check`：校验模拟层与领域层没有偷调阻塞弹窗。
+
+</details>

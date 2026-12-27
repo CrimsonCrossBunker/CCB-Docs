@@ -444,13 +444,11 @@ def validate_runtime_example_workflow(
         errors.append(f"{name}: runtime validation must not use the curses backend")
 
     stage_run = str(
-        named_steps.get("Install both maintained examples as user Mods", {}).get("run", "")
+        named_steps.get("Install maintained example as user Mod", {}).get("run", "")
     )
     for token in (
         "examples/complete-lua-mod",
-        "examples/complete-json-eoc-mod",
         "$CCB_RUNTIME_USER_DIR/mods/ccb_docs_lua_example",
-        "$CCB_RUNTIME_USER_DIR/mods/ccb_docs_json_eoc_example",
     ):
         if token not in stage_run:
             errors.append(f"{name}: user Mod staging is missing {token}")
@@ -472,7 +470,7 @@ def validate_runtime_example_workflow(
         'grep -F "validation execution sentinel"',
         'cp "$original_lua_main" "$lua_main"',
         "run_mod_check examples-positive",
-        "ccb_docs_json_eoc_example",
+        "ccb_docs_lua_example",
         "trap - EXIT",
         "set -o pipefail",
     ):

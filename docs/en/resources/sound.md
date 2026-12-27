@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: resources.sound
-title: Sound and soundpacks
+title: Sound & Soundpacks
 language: en
 status: active
 doc_type: reference
@@ -16,26 +16,25 @@ reviewers:
 review_interval_days: 120
 last_human_reviewer: Pending human review
 source_paths:
-- doc/SOUNDPACKS.md
-- src/sound_backend.h
-- src/sdlsound.h
-- src/sounds.h
+- src/legacy_frontends/audio/sound_backend.h
+- src/legacy_frontends/audio/sdlsound.h
+- src/domains/systems/sounds.h
 - tests/sound_backend_test.cpp
 source_symbols:
 - namespace sounds
 source_queries:
-- soundpack
-source_fingerprint: 59e489c2bde0bae0ad6c494826393cec0491a3ab7acc2ac5e2d4b3d8421725ca
+- sound_backend
+source_fingerprint: 65b5cb8de8462b6a979e1070a494c6678b30c37be6492b4ce316686ef7104c37
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f1b6689f32dcd319590a5e03a9128d5be18dcf4ab71b30ebf2f3696c80d23462
+translation_source_fingerprint: 4bfe1579f7a2a6825fce3e2b8867b6d1daba7dafda8499e5492fc0888c92a745
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -59,40 +58,55 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/sound/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/resources/sound/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
-- path: doc/SOUNDPACKS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/SOUNDPACKS.md
-- path: src/sound_backend.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/sound_backend.h
-- path: src/sdlsound.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/sdlsound.h
-- path: src/sounds.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/sounds.h
+- path: src/legacy_frontends/audio/sound_backend.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/audio/sound_backend.h
+- path: src/legacy_frontends/audio/sdlsound.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/audio/sdlsound.h
+- path: src/domains/systems/sounds.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/systems/sounds.h
 - path: tests/sound_backend_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/sound_backend_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28resources.sound%29%3A+&body=Document+ID%3A+resources.sound%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/sound_backend_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28resources.sound%29%3A+&body=Document+ID%3A+resources.sound%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Sound and soundpacks
 
-CCB distinguishes gameplay sound events from audible sample playback. The `sounds` namespace
-records simulation events for hearing, AI, and markers; the `sfx` and backend layers map IDs and
-variants to files, playlists, channels, attenuation, and SDL playback.
+CCB separates gameplay sound events from audible sample playback. The `sounds` namespace handles simulation events for hearing, AI, and markers, while the audio backend maps IDs and variants to files, playlists, channels, attenuation, and SDL3 playback.
+
+## Minimal soundpack layout
+
+Based on the checked-in fixture at `data/sound/Menu_Sound_Test/`, a minimal soundpack directory contains `soundpack.txt` (declaring `NAME:` and `VIEW:`), `musicset.json` (playlists), and `soundset.json` (sound mappings). Here is a minimal `soundset.json` excerpt:
+
+```json
+[
+  {
+    "type": "sound_effect",
+    "id": "menu_move",
+    "volume": 100,
+    "files": [ "menu_move.ogg" ]
+  }
+]
+```
+
+- `type`: fixed string `"sound_effect"`.
+- `id`: sound event ID matching what game code or data emits.
+- `volume`: base volume (`100` in this example).
+- `files`: relative paths to audio files inside the soundpack directory; never hard-code local absolute paths.
 
 ## Authoritative paths
 
-- `src/sounds.*` defines gameplay sound categories and event processing.
-- `src/sound_backend.h` and SDL2/SDL3 backend implementations define device/sample behavior.
-- `src/sdlsound.*` coordinates initialization, soundset loading, music, and shutdown.
-- `doc/SOUNDPACKS.md` describes pack metadata and JSON; `data/sound/Menu_Sound_Test/` is a small
-  checked example/fixture.
+- Gameplay sound events and categories: `src/domains/systems/sounds.h`.
+- Sole audio backend: `src/legacy_frontends/audio/sound_backend.h` and `src/legacy_frontends/audio/sound_backend_sdl3.cpp`, built on `SDL3` and `SDL3_mixer` (`SDL2` has been removed).
+- Initialization and soundset loading: `src/legacy_frontends/audio/sdlsound.h`.
+- Checked-in fixture: `data/sound/Menu_Sound_Test/`. (Note: the legacy `doc/SOUNDPACKS.md` file is no longer present in the CCB source tree.)
 
-## IDs, variants, and ownership
+## Rules and provenance
 
-Code/data emit a stable sound ID plus variant and context. A soundpack maps it to licensed audio
-files. Gameplay events must still work when `SOUND` is disabled or device initialization fails;
-audio playback cannot become simulation authority.
+Game code and data emit stable sound IDs, variants, and contexts. Gameplay events must keep working when `SOUND` is disabled or audio device initialization fails; audio playback is never simulation authority.
+
+For every audio sample, record its original source, creator, license, edits, looping status, format, and attribution. Normalize audio only via documented steps, and keep fallback variants updated.
 
 ### Character voice and gendered variants
 
@@ -119,27 +133,24 @@ Certain character sound events distinguish male and female characters with `_m` 
 ]
 ```
 
-## Contributor workflow
-
-Record original source, creator, license, edits, loop status, format, and attribution for every
-sample. Normalize only through a documented process. Update mappings and fallback variants;
-never hard-code an absolute local audio path.
-
 ## Validation
 
-Validate soundpack JSON and referenced files, exact and fallback variants, playlists, loop/fade,
-channel/group behavior, indoor/night/season choices, angle/volume, missing sample diagnostics,
-device init failure, SDL2/SDL3, and a no-sound build. Use the sound backend tests where applicable.
+Run the JSON contract check first, then run the sound backend tests from a build with `SOUND` enabled (note: `dev-tests` defaults to `SOUND=OFF`; use a sound-enabled preset such as `linux-tiles-sounds-x64`):
 
-## Performance and packaging
+```sh
+# validation: json-load
+python3 tools/json_api/generate_contracts.py --check
+```
 
-Preload policy, decoded sample size, simultaneous channels, and repeated variant resolution
-affect memory and frame time. Package only distributable assets and preserve case-sensitive
-paths. Large third-party soundpacks should remain independently distributed unless policy and
-license explicitly allow bundling.
+```sh
+# validation: cpp-tests
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[sound_backend]" --rng-seed 20261207
+```
 
-## CCB boundary
+Before shipping or merging large updates, also check referenced files, exact and fallback variants, playlists, loop/fade behavior, channel groups, indoor/night/season switching, angle/volume attenuation, missing-sample diagnostics, device init failure, and a no-sound build.
 
-CCB may share historical IDs with upstream, but its emitted contexts and bundled mappings are
-the contract. Validate a port against CCB events rather than assuming an upstream soundpack is
-complete.
+## Performance, packaging, and CCB boundaries
+
+Preload policy, decoded sample size, active channel count, and repeated variant lookup affect memory and frame time. Package only distributable assets and preserve case-sensitive filenames. Keep large third-party soundpacks separate unless policy and licensing explicitly allow bundling.
+
+CCB shares historical sound IDs with upstream, but emitted contexts and bundled mappings are the contract. Validate ported soundpacks against actual CCB events rather than assuming full upstream parity.

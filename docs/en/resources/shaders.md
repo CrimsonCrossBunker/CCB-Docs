@@ -17,23 +17,23 @@ last_human_reviewer: Pending human review
 source_paths:
 - tools/build_shaders.py
 - .github/actions/build-sdl3-shaders/action.yml
-- src/cata_shader.cpp
+- src/legacy_frontends/sdl/cata_shader.cpp
 - data/shaders/nightvision.frag
 source_symbols:
 - shader::load_fragment
 source_queries:
 - spv,dxil,msl
-source_fingerprint: 50e239f54b8be3024a35dbc60dbec52870146f8f4f0e4f7b8dd0734f4e369f90
+source_fingerprint: be86ebbf8d947f8f633a380630e5f40d3e60b9345e7c723c3ce92d60e05b5b79
 authority: build-config
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6616d6bb941cc68640f4b48bfc40e9fbf57fd2aae91e0274f24bbdca417869d7
+translation_source_fingerprint: aa756206d579931b560cf6d91dd0d956fba62ee6f76a1e48a089af5792eb2db9
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -56,61 +56,62 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/shaders/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/resources/shaders/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: tools/build_shaders.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tools/build_shaders.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/build_shaders.py
 - path: .github/actions/build-sdl3-shaders/action.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/actions/build-sdl3-shaders/action.yml
-- path: src/cata_shader.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/cata_shader.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/actions/build-sdl3-shaders/action.yml
+- path: src/legacy_frontends/sdl/cata_shader.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/sdl/cata_shader.cpp
 - path: data/shaders/nightvision.frag
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/data/shaders/nightvision.frag
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28resources.shaders%29%3A+&body=Document+ID%3A+resources.shaders%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/shaders/nightvision.frag
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28resources.shaders%29%3A+&body=Document+ID%3A+resources.shaders%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # SDL3 shaders
 
-SDL3 tiles builds compile GLSL sources to backend-specific artifacts before packaging. At
-runtime CCB selects SPIR-V for Vulkan, DXIL for D3D12, or MSL for Metal according to the GPU
-formats reported by SDL.
+SDL3 is CCB's sole desktop graphics and shader backend (`SDL2` has been removed). Before packaging, GLSL shader sources are compiled into per-backend artifacts; at runtime CCB picks SPIR-V (`.spv`) for Vulkan, DXIL (`.dxil`) for D3D12, or MSL (`.msl`) for Metal according to the formats reported by SDL.
 
-## Authoritative pipeline
+## Edit and rebuild shaders in 3 steps
 
-- Human-maintained sources are `data/shaders/*.frag` and `*.vert`.
-- `tools/build_shaders.py` invokes `glslangValidator` and SDL_shadercross.
-- `.github/actions/build-sdl3-shaders/action.yml` pins/builds the toolchain and uploads artifacts.
-- Make/CMake/MSVC rules consume the artifacts; `src/cata_shader.*` selects and owns them at runtime.
+### Step 1: Edit the source
 
-The explicit generator interface is:
+Change only `data/shaders/*.frag` or `*.vert` (for example `data/shaders/nightvision.frag`). Never hand-edit compiled `.spv`, `.dxil`, or `.msl` binaries.
+
+### Step 2: Compile all target formats
+
+With `glslangValidator` and `SDL_shadercross` (`shadercross`) installed, run from the repo root:
 
 ```sh
 python3 tools/build_shaders.py --shader-dir data/shaders --formats spv,dxil,msl
 ```
 
-It requires external compilers. A command that failed because those tools are absent is not a
-shader validation pass.
+Pass `--shader <path>` for a single file, or override tool locations via `GLSLANG` and `SDL_SHADERCROSS`. Requesting `dxil` or `msl` automatically generates `.spv` first as the intermediate format.
 
-## Generated boundary
+### Step 3: Check the CMake shader graph
 
-`.spv`, `.dxil`, `.msl`, and build-stamp files are generated artifacts. Change GLSL or the
-generator, then regenerate; do not hand-edit binaries. Keep large/generated outputs in CI or
-release artifacts unless the main repository's generated-file policy explicitly tracks them.
+Verify that build-graph wiring stays intact:
 
-## Runtime invariants
+```sh
+# validation: cpp-tests
+python3 tools/agent/test_shader_cmake_graph.py
+```
 
-Artifact basename/stage matches the GLSL source; uniform/sampler counts match runtime creation;
-at least one shipped format matches the active GPU; missing/invalid artifacts fail with useful
-logs; renderer recovery releases and recreates shader/render-state resources safely.
+> A run that fails because `glslangValidator` or `shadercross` is missing (exit code `3`) does not count as shader validation.
 
-## Validation
+## Authoritative pipeline and generated boundary
 
-Compile every requested format, preserve generator logs, run the SDL3 shader CI lane, launch on
-representative Vulkan/D3D12/Metal backends, exercise each visual variant and renderer recovery,
-and compare a controlled screenshot. SDL2 does not validate this pipeline.
+- Human-maintained sources: `data/shaders/*.frag` and `*.vert` (plus shared includes such as `nightvision_presets.glsl`).
+- Generator script: `tools/build_shaders.py`, optionally touching a stamp file via `--stamp`.
+- CI toolchain: `.github/actions/build-sdl3-shaders/action.yml` pins and builds `SDL_shadercross`, compiles all three formats, and uploads the artifact.
+- Runtime owner: `src/legacy_frontends/sdl/cata_shader.cpp` selects and owns shader objects for the active GPU backend.
 
-## Performance and compatibility
+`.spv`, `.dxil`, `.msl`, and `build-*.stamp` files are generated artifacts. Keep them in CI/release artifacts unless the main repository's generated-file policy explicitly tracks them.
 
-Avoid compiling at runtime and avoid rebuilding render state per draw. Changing uniforms,
-bindings, or backend preference is an API-like renderer change and requires all three artifact
-formats plus fallback/error-path evidence.
+## Runtime invariants and verification
+
+- Artifact basenames and stages must match the GLSL source, and uniform/sampler counts must match runtime creation.
+- At least one shipped format must match the active GPU; missing or corrupt artifacts must emit useful logs; renderer recovery must safely release and recreate shaders and render state.
+- Any change to uniforms, bindings, or backend preference requires all three formats, launch checks on representative Vulkan/D3D12/Metal backends, controlled screenshot comparisons, and fallback/error-path evidence.
+- Avoid runtime shader compilation and avoid rebuilding render state per draw.

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: getting-started.common-tasks
-title: Common Development & Mod Tasks
+title: Common Tasks
 language: en
 status: active
 doc_type: reference
@@ -30,17 +30,17 @@ source_symbols:
 source_queries:
 - src/domains/
 - CMakePresets.json
-source_fingerprint: a9462625d449dad881f579d9b6818988679f26052aee81a9167b2687020ec21c
+source_fingerprint: f34e5dec0121562c74e45d5b390c89b3fbfd17d4a4f54c1d15a37faa9794d458
 authority: docs-explanation
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f010bc077827f76be87f3e720196894de858c020ef928a58c873ddc83ec3f445
+translation_source_fingerprint: 4a0c7c0d4abc9577cf7597509d86bc5fa63e763c63807a00c125cc66e4198145
 prerequisites:
 - getting-started.first-contribution
 depends_on:
@@ -64,50 +64,64 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/common-tasks/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/common-tasks/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/AGENTS.md
 - path: ai/project-map.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/project-map.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/project-map.yml
 - path: ai/test-matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/test-matrix.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/test-matrix.yml
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
 - path: src/CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/CMakeLists.txt
 - path: tools/agent/check_arch_boundaries.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_arch_boundaries.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_arch_boundaries.py
 - path: tools/agent/check_ui_blocking.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_ui_blocking.py
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.common-tasks%29%3A+&body=Document+ID%3A+getting-started.common-tasks%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_ui_blocking.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.common-tasks%29%3A+&body=Document+ID%3A+getting-started.common-tasks%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Common Contribution Tasks
+# Common Tasks Cheat Sheet
 
-Read the root `AGENTS.md` and the nearest nested `AGENTS.md` for the subsystem you are changing. Use this table to route by track, then confirm exact paths and symbols at the commit you are editing.
+No need to memorize the repo layout. Pick the card below to see where to edit, which doc to open, and the first command to run.
 
-| Track | Goal | Inspect first | First validation |
-| --- | --- | --- | --- |
-| A | Author/update Lua Mod content & logic | `data/lua/types/ccb_platform_v1.d.lua`, `data/mods/Lua_First_Example/` | `mod_sdk.py check`, `--check-mods`, `ccb_headless` |
-| A | Update core `.data.lua` static data | `data/json/*.data.lua`, `data/mods/dda/mod.lua` | `--check-mods`, `ccb_headless --verify-only` |
-| A | Change Lua Platform v1 bindings/declarations | `src/scripting/lua_platform/`, `data/lua/types/ccb_platform_v1.d.lua` | `python3 -m unittest discover -s tools/lua_api -p 'test_*.py'` |
-| B | Fix or extend domain simulation logic | `src/domains/<domain>/`, `src/sim/`, `tests/standalone/` | `ctest` on `tests/standalone/`, `check_arch_boundaries.py`, `check_ui_blocking.py` |
-| B | Update legacy frontend UI or rendering | `src/legacy_frontends/`, [UI platform matrix](../platforms/ui.md) | `cmake --build ... --target cataclysm-tiles` |
-| B | Diagnose a build failure | `CMakePresets.json`, exact preset, first failing target | Rerun the narrowest `cmake --build` / `ctest` target |
-| B | Port an upstream feature | Source commit/PR, CCB 4-layer divergence, domain file limits | Split into `<800L` domain files first, then run targeted tests |
-| C | Update underlying/legacy static JSON | `data/json/`, [JSON object types registry](../reference/json-object-types.md) | `tools/json_api/generate_contracts.py --check`, `json-check` |
-| C | Tiles, audio, shaders & localization | `data/shaders/`, `lang/`, [Tileset](../resources/tiles.md) | `tools/build_shaders.py`, `extract_translations.py` |
-| Docs | Update CCB-Docs pages | `docs-catalog.yml` and declared `source_paths` | `generate_catalog.py --check`, `build_site.py --strict` |
+> Before editing a subsystem, read the nearest `AGENTS.md` along that path so you don't miss local rules.
 
-> **Note**: EOC (`effect_on_condition`), Lua v5, and `game.*` have been completely removed from the engine. Do not add new EOC or Lua v5 definitions or tests.
+## 1. Add items, events, or Lua API bindings
 
-## Before Opening a Pull Request
+- **Write a Lua Mod**: check `data/lua/types/ccb_platform_v1.d.lua` and [Modding Tutorials](../mods/index.md).
+  - First check: `mod_sdk.py check` → `cataclysm-tiles --check-mods <mod>` → `ccb_headless --verify-only`.
+- **Edit core `*.data.lua` static data**: look in `data/json/*.data.lua` and `data/mods/dda/mod.lua`.
+  - First check: `--check-mods` and `ccb_headless --verify-only`.
+- **Add a new C++ binding for Lua**: edit `src/scripting/lua_platform/` and update `data/lua/types/ccb_platform_v1.d.lua`.
+  - First check: `python3 -m unittest discover -s tools/lua_api -p 'test_*.py'`.
 
-- Check the final diff for unrelated edits, hand-edited generated files, machine paths, credentials, and any `obj-lua/` references.
-- Name a real human account as `Responsible human` and provide a clear Summary.
-- Separate **Passed**, **Failed**, and **Not run**, including platform, CMake preset, and exact commands.
-- Complete `Documentation impact`, `Related CCB-Docs PR`, `Affected documentation IDs`, and `Generated reference impact`.
-- Explicitly call out implications for save compatibility, stable IDs, Mods, Lua Platform v1 public APIs, or desktop/Android parity.
+## 2. Change character, map, or UI code
 
-Continue to the [experienced contributor quick index](experienced-index.md), [project map](../architecture/project-map.md), and [validation quickstart](../validation/quickstart.md).
+- **Gameplay rules / simulation**: lives in `src/domains/<domain>/` and `src/sim/`. Start with `ctest --test-dir out/standalone` and `check_arch_boundaries.py --check`.
+- **Desktop window shell (SDL3 / ImGui)**: lives in `src/legacy_frontends/` (see [UI Platform Matrix](../platforms/ui.md)). Rebuild with `cmake --build --preset dev-fast --target cataclysm-tiles`.
+- **Port a feature from CDDA / CBN**: split multi-thousand-line files into `< 800`-line domain modules first, strip `g->` / `avatar` / blocking popups / EOC, then run boundary checks and tests.
+
+## 3. Fix build errors or add tests
+
+- **Build failed**: check `CMakePresets.json` to make sure you used the right preset, then re-run just the failing target instead of rebuilding everything.
+- **Test a logic change**: put pure logic in `tests/standalone/` (`< 3s`), and test gameplay flows with `ccb_headless` seeded runs or `.lua` tests. See [Testing Strategy](../validation/testing.md).
+
+## 4. Update translations, assets, or docs
+
+- **Tilesets, fonts, sounds, or shaders**: see `data/shaders/`, `data/font/`, and [Tilesets](../resources/tiles.md). Rebuild shaders with `tools/build_shaders.py`.
+- **Translate game text**: follow [Localization & Crowdin Guide](../contributing/localization.md). When changing extractors, run `tools/lua_api/extract_translations.py` and `lang/validate_pot.py`.
+- **Edit this docs site**: update `docs-catalog.yml` and both languages, then run `scripts/generate_catalog.py --check` and `scripts/build_site.py --strict`.
+
+> **Retired paths**: EOC (`effect_on_condition`), Lua v5 / `game.*`, SDL2, and Transifex are gone—do not add new configs or tests for them.
+
+## 30-Second Pre-PR Checklist
+
+1. Clean diff: no unrelated edits, no hand-edited generated files, no credentials, and nothing under `obj-lua/`.
+2. Real human GitHub handle in `Responsible human`, plus a one-line summary.
+3. Testing split honestly into **Passed / Failed / Not run** with the exact commands and presets.
+4. `Documentation impact` fields filled in; if you added translatable strings, follow [PR translation rules](../contributing/localization.md) (do not hand-edit `lang/po/*.po`).
+
+Next: [Experienced Contributor Index](experienced-index.md) · [Project Map](../architecture/project-map.md) · [Validation Quickstart](../validation/quickstart.md).

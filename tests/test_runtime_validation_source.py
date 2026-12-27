@@ -57,15 +57,15 @@ class RuntimeValidationSourceTests(unittest.TestCase):
             ):
                 load_source_config(path)
 
-    def test_both_maintained_examples_are_required(self) -> None:
+    def test_maintained_lua_example_is_required(self) -> None:
         config = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
-        config["examples"] = ["ccb_docs_lua_example", "unexpected_example"]
+        config["examples"] = ["unexpected_example"]
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "runtime-example-validation.yml"
             path.write_text(yaml.safe_dump(config), encoding="utf-8")
             with self.assertRaisesRegex(
                 RuntimeValidationSourceError,
-                "missing maintained examples",
+                "does not contain items matching",
             ):
                 load_source_config(path)
 

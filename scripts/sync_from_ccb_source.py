@@ -3,9 +3,9 @@
 
 Updates the pinned commit in ``config/lua-platform-v1-reference.yml`` and
 generated contract entries in ``docs-catalog.yml``, regenerates the Lua
-Platform v1 and JSON object-type reference pages, rebuilds derived catalog
-outputs via ``scripts/generate_catalog.py``, and runs ``--check``
-verification across all generators.
+Platform v1 API dictionary pages, rebuilds derived catalog outputs via
+``scripts/generate_catalog.py``, and runs ``--check`` verification across all
+generators.
 """
 
 from __future__ import annotations
@@ -32,7 +32,6 @@ from generate_catalog import (
     content_body,
     load_catalog,
 )
-from generate_json_eoc_reference import GENERATOR_ID as JSON_GENERATOR_ID
 from generate_lua_platform_v1_reference import (
     CONFIG_PATH as LUA_CONFIG_PATH,
     LuaReferenceError,
@@ -44,7 +43,7 @@ from generate_lua_platform_v1_reference import (
 
 ROOT = Path(__file__).resolve().parents[1]
 LUA_GENERATOR_ID = "scripts/generate_lua_platform_v1_reference.py"
-SYNCED_GENERATORS = frozenset({LUA_GENERATOR_ID, JSON_GENERATOR_ID})
+SYNCED_GENERATORS = frozenset({LUA_GENERATOR_ID})
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 FIELD_LINE_RE = re.compile(r"^(\s*)([a-z_]+):(.*)$")
 
@@ -341,16 +340,6 @@ def verify_sync_state(
         ],
         cwd=root,
     )
-    run_step(
-        [
-            python,
-            str(root / "scripts/generate_json_eoc_reference.py"),
-            "--source-repo",
-            str(source_repo),
-            "--check",
-        ],
-        cwd=root,
-    )
     run_step([python, str(root / "scripts/generate_catalog.py"), "--check"], cwd=root)
     run_step([python, str(root / "scripts/check_catalog.py")], cwd=root)
     print(f"one-way sync verified against {commit}")
@@ -429,15 +418,6 @@ def sync_from_source(
             str(config_path),
             "--output-root",
             str(root),
-        ],
-        cwd=root,
-    )
-    run_step(
-        [
-            python,
-            str(root / "scripts/generate_json_eoc_reference.py"),
-            "--source-repo",
-            str(source_repo),
         ],
         cwd=root,
     )

@@ -25,17 +25,17 @@ source_paths:
 source_symbols:
 - class vehicle
 source_queries: []
-source_fingerprint: 9e52e4d9e4dc6221844c85481d5ca2302cd0bf4992b77eca6d4ac6ab15d7e5bb
+source_fingerprint: ef42f51b6c3db52cd12352a4bf9d71e3c0a8d5a16216b38bbcb8d1d407fc0345
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8a5bb836426c6753f69d30a9b7b6de9fe5519e52f413feb930a5215f51ffe51c
+translation_source_fingerprint: 813637a350fa3b83e10bfb8e39c30128800801b217a97033002c54925d0abc4e
 prerequisites:
 - cpp.map
 - cpp.items
@@ -59,71 +59,67 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/vehicles/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/vehicles/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/vehicles/vehicle.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/vehicles/vehicle.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/vehicles/vehicle.h
 - path: src/domains/vehicles/vehicle.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/vehicles/vehicle.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/vehicles/vehicle.cpp
 - path: src/domains/savegame/savegame_json.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/savegame/savegame_json.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/savegame/savegame_json.cpp
 - path: src/legacy_frontends/veh_interact.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/veh_interact.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/veh_interact.cpp
 - path: tests/vehicle_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/vehicle_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.vehicles%29%3A+&body=Document+ID%3A+cpp.vehicles%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/vehicle_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.vehicles%29%3A+&body=Document+ID%3A+cpp.vehicles%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Vehicles subsystem
 
-## Responsibilities
+## What it does (in 3 sentences)
 
-`vehicle` (`src/domains/vehicles/vehicle.h`) models a rigid-body assembly of `vehicle_part` slots, covering mount coordinates, cargo/tanks, engines, batteries, controls, faults, zones, power grids, collision, aero/water drag (`vehicle_aero_water`), and `vehicle_autodrive`. Interactive UI lives quarantined in L3 `src/legacy_frontends/veh_interact.cpp`, while simulation prompts route through `ChoiceSpec` / `ChoiceSession`.
+The Vehicles subsystem turns frames, wheels, engines, tanks, batteries, cargo racks, and appliances into a single drivable, crashable, modifiable "building-block machine."
+It handles part installation, fuel burn, aero and water drag, power grids, collisions, splitting, and autodrive, while keeping interactive menus isolated in the UI layer so simulation rules never mix with popups.
+If you only want to spawn a vehicle or read its fuel from Lua, start with the [Vehicles subsystem overview](../subsystems/vehicles.md) and the [Lua API cheatsheet](../api/lua/v1/cheatsheet.md) instead of reading C++ internals.
 
-## Entry points
+## Common tasks and source entry points
 
-- Core class & domain splits: `src/domains/vehicles/vehicle.h`, `src/domains/vehicles/vehicle.cpp`, `src/domains/vehicles/vehicle_construct_parts.cpp`, `vehicle_aero_water.cpp`, `vehicle_cargo_tanks.cpp`, `vehicle_autodrive*.cpp`
-- Prototypes & appliances: `src/domains/vehicles/veh_type.{h,cpp}`, `src/domains/vehicles/veh_appliance.{h,cpp}`
-- L3 frontend: `src/legacy_frontends/veh_interact.cpp`
-- Persistence: `src/domains/savegame/savegame_json.cpp`
+- **Change vehicle physics, part installation, or splitting**: start with `class vehicle` (`src/domains/vehicles/vehicle.h`, `vehicle.cpp`). Part install/removal checks live in `vehicle_construct_parts.cpp`, aero and water drag in `vehicle_aero_water.cpp`, cargo and tanks in `vehicle_cargo_tanks.cpp`, and damage/repair in `vehicle_damage_repair.cpp`.
+- **Change autodrive or vehicle appliances**: routing and control live in `vehicle_autodrive.cpp`, `vehicle_autodrive_nav.cpp`, and `vehicle_autodrive_control.cpp`; appliances and part prototypes live in `veh_appliance.{h,cpp}` and `veh_type.{h,cpp}`.
+- **Inspect the modification menu or material pre-checks**: the UI lives in L3 `src/legacy_frontends/veh_interact.cpp`. Its `installation_requirement_availability` helper (declared in `src/legacy_frontends/menus/veh_interact.h`) snapshots available component types once so missing parts are skipped quickly without rescanning every item on every part.
+- **Read or place vehicles from Lua**: use `ccb.content.VehiclePlacement` / `VehicleSpawn` for static placement and `ccb.services.vehicles` (`definitions`, `definition`, `get`, `parts`, `fuels`) at runtime.
 
-## Data ownership
+## Key rules and pitfalls
 
-A `vehicle` owns its `parts` vector and contained cargo items; its hosting `submap` owns the `vehicle` instance while `map` maintains an occupancy index. `vehicle_part_location` is a checked locator rather than ownership.
+- **Invalidate caches whenever parts change**: mass, center of gravity, power, and map occupancy are cached. Editing `parts` directly without invalidating derived caches causes phantom collisions or stale power figures.
+- **Never duplicate items when splitting**: when a vehicle breaks apart into two vehicles, every cargo item must keep a single owner without copying parts or labels.
+- **Retire old Lua handles on destroy or split**: `retire_vehicle_handle_identity` (`src/scripting/lua_platform/handle/handle_identity.cpp`) invalidates handles immediately so scripts cannot touch a removed vehicle.
+- **Never pop blocking dialogs from L1**: `src/domains/vehicles/` cannot call `uilist` or `popup`. Confirmation prompts (such as autodrive prompts) route through non-blocking `ChoiceSpec` / `ChoiceSession`.
+- **Do not confuse `vehicle_part_location` with a part pointer**: `vpart_location` in `src/domains/vehicles/vehicle_part_location.cpp` is the static registry of mounting slot categories (such as "under" or "roof"), not a per-vehicle runtime handle.
 
-## Dependencies
+## Engineering details (persistence / performance / verification)
 
-Depends on `map` coordinates/vehicle cache, `item_pocket`, part/type registries, fuel/energy units, `Character`, `Creature`, `clzones`, `player_activity`, and `WorldRuntime&`—with zero modal popups or render headers in L1.
+### Ownership, dependencies, and lifecycle
 
-## Lifecycle
+- **Ownership**: each loaded `submap` owns its `vehicle` instances while `map` keeps an occupancy cache. A `vehicle` owns its `parts` vector and contained cargo items.
+- **Dependencies**: `map` coordinates and vehicle cache, `item_pocket`, part/type registries, fuel/energy units, `Character`, `Creature`, `clzones`, `player_activity`, and `WorldRuntime&`.
+- **Lifecycle**: constructed from prototypes or saves -> mutated via part install/removal with cache refreshes -> moved and collided across `map` -> split into independent instances or retired via `retire_vehicle_handle_identity` when destroyed.
 
-Instantiated from prototypes or savegames, mutated via part installation/removal with physics cache refreshes, stepped across map tiles/collisions, split cleanly into separate owners, and retired via `retire_vehicle_handle_identity` when destroyed or split so stale Lua handles fail safely.
+### Persistence and performance
 
-## Invariants
+- **Persistence**: `vehicle::serialize` / `deserialize` and part persistence live in `src/domains/savegame/savegame_json.cpp`. Derived physics and map caches rebuild on load; new persistent fields need safe defaults for older saves.
+- **Performance**: every tile of movement updates occupancy and physics state. Keep dirty flags granular so routine queries do not rescan all `parts`.
 
-- Part mount points stay aligned with `map` vehicle cache entries; part changes invalidate power and mass caches.
-- Cargo items have one authoritative owner; splitting never duplicates parts or labels.
-- Autodrive and service confirmations obey non-blocking `ChoiceSpec` / `player_activity` contracts.
-
-## Extension points
-
-Use **Lua Platform v1** (`ccb.content.VehiclePlacement`, `VehicleSpawn`, `ccb.services.vehicles`) or static part prototypes first; place native physics/part logic in focused `src/domains/vehicles/` modules.
-
-## Serialization
-
-`vehicle::serialize` / `deserialize` and part persistence reside in `src/domains/savegame/savegame_json.cpp`. Derived physics and map caches rebuild on load; new part fields require legacy defaults.
-
-## Validation
+### Verification
 
 ```sh
 # validation: cpp-tests
 ./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[vehicle]" --rng-seed 20261207
 ```
 
-## Performance
+<details>
+<summary>CCB differences from upstream</summary>
 
-Vehicle movement recalculates occupied tiles and physics frequently; preserve dirty flags and avoid scanning all parts per query.
+CCB moved vehicle simulation into `src/domains/vehicles/`, quarantined `veh_interact.cpp` in L3 `src/legacy_frontends/`, added installation requirement pre-snapshots, and enforces Lua `GameHandle` retirement on vehicle destruction or split.
 
-## CCB differences
-
-CCB moved vehicle simulation into `src/domains/vehicles/`, quarantined `veh_interact.cpp` inside L3 `src/legacy_frontends/`, added installation requirement pre-snapshots, and enforces Lua handle retirement on vehicle destruction/split.
+</details>

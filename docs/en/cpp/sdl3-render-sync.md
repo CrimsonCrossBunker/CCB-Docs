@@ -39,7 +39,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a376cdd4479fcfbe8bec83cde870e045bd0e0178d79ff408bc63b358b25d1e89
+translation_source_fingerprint: 1227bd7ca8373ade72dd61a08bddaf81ec409947e45dcd11b94d6ae7e49b26d4
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -90,26 +90,35 @@ search:
 
 # Draft: SDL3 rendering synchronization
 
-This page describes the merged rendering synchronization using CCB #987's SDL3 backend. Original authors and upstream #88716, #88880, #88720, #88318, #88754, #88873 and #88888 are retained.
+> This draft describes the rendering synchronization built on CCB #987's SDL3 backend (not yet part of the main navigation). Attribution is preserved for the original authors and upstream #88716, #88880, #88720, #88318, #88754, #88873, and #88888.
 
 ## Preserved CCB behavior
 
-Simulation remains the map-memory writer; rendering reads it without reinstating per-frame memory sweeps. RenderPrep retains sparse row caches, layer sidecars and one combined dynamic refresh. Atlas reload checks include Lua sprite generations. Android input wakeups and fit-to-screen boundaries remain.
+Simulation remains the map-memory writer while rendering reads it without restoring per-frame memory sweeps. `RenderPrep` keeps sparse row caches, layer sidecars, and one combined dynamic refresh; atlas reloads include Lua sprite generations; Android input wakeups and fit-to-screen boundaries remain intact.
 
-The minimap batches changed chunk pixels and critter beacons while keeping CCB chunk and composed-texture caches. Text uses shared glyph pages, shelf allocation and quad batches, with software bitmap fallback. Tint and smooth lighting use SDL3 shaders while preserving recovery and present-repair boundaries.
+The minimap batches changed chunk pixels and creature beacons while keeping CCB chunk and composed-texture caches. Text rendering uses shared glyph pages, shelf allocation, and quad batches, with a software bitmap fallback. Tint and smooth lighting use SDL3 shaders while preserving device recovery and present-repair boundaries.
 
-Painted or diagonal vehicle sprites currently retain classic geometry to preserve CCB paint. This is a compatibility limitation, not complete new-lighting coverage of every sprite.
+Painted or diagonal vehicle sprites currently keep classic geometry so CCB paint display stays intact. Treat this as a compatibility limitation, not full new-lighting coverage across every sprite.
 
 ## Acceptance limits
 
-The owning generator compiled 10 SPIR-V shaders. Syntax checks passed 39 affected source/test translation units. Avatar and level_cache layouts changed, so linking new files against old engine objects cannot establish matching-build acceptance.
+The generator compiled `10` SPIR-V shaders, and syntax checks passed `39` affected source/test translation units. Because the legacy `avatar` class and `level_cache` layouts changed on that branch, linking new files against old engine objects does not prove a matching build.
 
-Matching game and test binaries built successfully on combined branch #1000 with Clang 23, Release, C++17, SDL3, tiles, sound, zh_CN and the sole Lua Platform v1. The valid scope contains 992 cases: the broad run passed 991 and exposed a sight-cache setup assumption in one visible-NPC fixture. After correcting that fixture, 528 combined Lua and vision cases passed 86,021 assertions. Six integration regressions passed 2,567 assertions. These are results from bounded runs, not a claim that one process passed all 992 cases.
+On combined branch #1000 (Clang 23, Release, C++17, SDL3, tiles, sound, `zh_CN`, and sole Lua Platform v1), matching game and test binaries built successfully. Out of `992` cases in scope, the broad run passed `991` and exposed a sight-cache setup assumption in one visible-NPC fixture. After fixing that fixture, `528` combined Lua and vision cases passed `86,021` assertions, and `6` integration regressions passed `2,567` assertions. Those are bounded runs, not a claim that a single process passed all `992` cases.
 
-The new binary passed independent loading checks for core and all 18 affected non-obsolete Mods (19 identities total), including MoM dimension and Xedra data. Loading does not establish every new gameplay path, old-save compatibility, actual GPUs, all desktop platforms or Android device acceptance.
+The binary passed independent load checks for the core game and all `18` affected non-obsolete mods (`19` identities total), including MoM dimension and Xedra data. Loading alone does not prove every new gameplay path, old-save compatibility, real GPUs, all desktop platforms, or Android devices.
 
-Software paths and simulated GPU recovery tests are part of the combined regression scope. DXIL, MSL, actual GPUs, mobile devices and benchmark scenarios remain unverified. No frame-rate improvement is promised here.
+Software rendering paths and simulated GPU recovery tests entered combined regression coverage. DXIL, MSL, real GPUs, mobile devices, and benchmark scenes remained unverified; no frame-rate gain is promised here.
 
-Windows vcpkg builds use packaged glslangValidator and shadercross tools. Shared GLSL changes trigger recompilation, requested spv/dxil/msl formats are honored, and fragment/vertex sources retain their stages. Four CMake command-graph tests passed, covering tool paths with spaces, SPIR-V prerequisites, format selection and non-vcpkg builds. This does not establish local Windows DXIL/MSL compilation.
+Windows `vcpkg` builds use packaged `glslangValidator` and `shadercross` tools. Shared GLSL changes trigger recompilation, honoring requested `spv`, `dxil`, and `msl` formats while preserving fragment and vertex stages. Four CMake command-graph tests passed (covering tool paths with spaces, SPIR-V prerequisites, format selection, and non-`vcpkg` builds), which does not prove local Windows DXIL/MSL compilation.
+
+## Contract check
+
+Run the following command from the CCB repository root to verify the Lua platform contract checks:
+
+```sh
+# validation: lua-contract
+python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
+```
 
 Responsible human: LYHGLYTX.

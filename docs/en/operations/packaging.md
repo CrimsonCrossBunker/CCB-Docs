@@ -21,17 +21,17 @@ source_paths:
 source_symbols: []
 source_queries:
 - Experimental Release
-source_fingerprint: 9b918f82112a662be47c58bb3000b480f8061242242ffbe820c702729ba5f321
+source_fingerprint: 933c3ed0155a9c157a56a2eb8afee68a6bae92736736b8e0efccf03dcbe611e4
 authority: build-config
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a517c91c633dea4acc9e1d492c333d8f5be8b148ab981b63ac2b46b1d72db68b
+translation_source_fingerprint: 184a4bb443aa91bb98e7fd12180097c85120765c18b46b4fbdf1412f4eca19e4
 prerequisites:
 - platforms.matrix
 - validation.testing
@@ -59,60 +59,54 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/packaging/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/operations/packaging/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: .github/workflows/release.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/workflows/release.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/release.yml
 - path: .github/workflows/release-android-bundle.yaml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/workflows/release-android-bundle.yaml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/release-android-bundle.yaml
 - path: build-scripts/windist.ps1
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/build-scripts/windist.ps1
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/build-scripts/windist.ps1
 - path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/Makefile
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28operations.packaging%29%3A+&body=Document+ID%3A+operations.packaging%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/Makefile
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28operations.packaging%29%3A+&body=Document+ID%3A+operations.packaging%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Packaging
 
-Packaging assembles a built executable with the exact data, graphics, translations, shaders,
-libraries, licenses, launcher/support files, and platform metadata needed to run outside a
-developer checkout. A successful compile is not a successful package.
+Packaging is more than compiling code: it bundles the executable together with the exact data, tilesets, translations, shaders, shared libraries, licenses, launcher files, and platform metadata needed to run outside a developer checkout. **A green compile does not mean the package works.**
 
 ## Authoritative entry points
 
-Use the current release workflows, `Makefile` install/package targets, Gradle Android bundle
-tasks, and platform helpers under `build-scripts/`. `build-scripts/windist.ps1` owns Windows
-distribution staging; Android Gradle owns APK/AAB contents; release jobs own final artifact names
-and uploads.
+- Release workflows: `.github/workflows/release.yml` and `.github/workflows/release-android-bundle.yaml` own final artifact names, dependencies, and uploads.
+- Windows staging: `build-scripts/windist.ps1` assembles `bindist/` and writes `Cataclysm-Cleanwater-Bomb.zip`.
+- Linux/macOS targets: `Makefile` `bindist` and `install` targets; Android APK/AAB packages are built by Gradle under `android/`.
 
 ## Reproducible inputs
 
-Record source commit/tag, toolchain and dependency revisions, feature flags (curses/tiles,
-SDL2/SDL3, sound, localization, Lua), architecture/ABI, build type, translation artifact, shader
-artifact, and asset source. Never package arbitrary files from an unclean development directory.
+Never grab ad-hoc files from a dirty working tree. Record the source commit/tag, compiler and dependency versions, feature flags (tiles or headless; legacy `CURSES` is retired; SDL3, sound, localization, Lua), architecture/ABI, build type, translation artifact, shader artifact, and tileset source.
 
-## Platform checks
+## Per-platform checklist
 
-- Linux: inspect dynamic dependencies or the intended static set, data paths, executable bits,
-  desktop/icon metadata, and archive extraction.
-- Windows: test outside the developer PATH, check DLL/PDB pairing and path case/encoding.
-- Android: check variant/ABI, manifest, assets/native libraries, version code/name, signature,
-  install/upgrade, and launch on a device.
+- **Windows (`build-scripts/windist.ps1`)**:
+  - Verify `cataclysm-tiles.exe`, `zzip.exe`, and `ccb_bevy_ecs_coop.dll` are staged (missing the coop DLL aborts packaging).
+  - Verify the `mpg123` family DLLs (`libmpg123` / `out123` / `syn123`) and `LICENSE-mpg123.txt` are included so MP3 playback works and LGPL notice requirements are met.
+  - Verify `lang/mo`, `data`, `doc`, `gfx`, `LICENSE.txt`, `LICENSE-OFL-Terminus-Font.txt`, `README.md`, and `VERSION.txt` are copied, and prune non-runtime directories (`data/cache`, `data/mods/TEST_DATA`, `data/lua/reference`, `data/lua/types`, `data/reference`, `data/screenshots`).
+  - Test on a machine without developer `PATH` entries; confirm DLL/PDB pairing plus path casing and encoding.
+- **Linux**:
+  - Check shared-library dependencies (or expected static set), data path lookup, executable bits, desktop/icon metadata, and archive layout.
+  - Confirm compiled shaders (`.spv` / `.dxil` / `.msl`) and `.mo` translations are present and non-empty (`release.yml` enforces this before packaging).
+- **macOS**:
+  - Check universal binary (`x64` and `arm64`) slices, bundled data/shader/translation paths, executable permissions, and signing/notarization state.
+- **Android**:
+  - Check build variant and ABI, manifest, assets and native libraries, version code/name, signing state, clean install vs upgrade, and device launch.
 
-## Smoke test
+## Clean-location smoke test
 
-Extract or install into a clean location; launch; create/load a world; verify JSON/Mod loading,
-Lua API availability for the intended build, translation, fonts, tiles, sound, shader variants,
-save/write paths, and a clean shutdown. Report every feature omitted intentionally.
+Extract or install the package into a fresh directory, then verify: launch -> create/load a world -> JSON and mod loading -> expected Lua API availability -> translations, fonts, tiles, sound, and shaders -> save write path -> clean exit. Explicitly note any feature omitted on purpose.
 
-## Security and licensing
+## Security, licensing, and artifact policy
 
-Signing keys, passwords, service tokens, and local certificates remain outside tracked files and
-logs. Include required licenses/attributions and a source/commit reference. Scan the final
-artifact, not only the source checkout, for accidental credentials or local paths.
-
-## Artifact policy
-
-Do not commit packages, build directories, symbols, or generated shader/translation outputs
-unless a checked generated-file policy says otherwise. Upload packages and matching symbols as
-CI/release artifacts with documented retention and restoration.
+- Keep signing keys, passwords, service tokens, and local certificates out of tracked files and logs.
+- Ship required licenses, attribution, and source-commit references. Scan the **final package**—not only the source tree—for accidental credentials or local absolute paths.
+- Unless generated-file policy says otherwise, do not commit packages, build directories, symbols, or generated shader/translation outputs. Upload packages and matching symbols as CI/release artifacts with documented retention and restoration.

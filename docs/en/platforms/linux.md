@@ -19,23 +19,22 @@ source_paths:
 - Makefile
 - CMakePresets.json
 - .github/workflows/matrix.yml
-- doc/c++/COMPILING.md
 - CMakeLists.txt
 - .github/actions/setup-sdl3-stack/action.yml
 source_symbols: []
 source_queries:
 - linux-x64
-source_fingerprint: abe5b45a8d3024027e643dd8b0797a20967055098488185be3475fbcb377962e
+source_fingerprint: c8f86dc64abaf894f32e2bae5b52d35c03ad1a805fa01e4f487e8b0322e4e9dd
 authority: build-config
-verified_commit: 27d8ba1776f0cda979048c562a2379d4393beb80
-verified_at: '2026-11-14'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b35fb53e6d6883e1d78329e7096e78927b197bb182ae3e67c465c9066ce61458
+translation_source_fingerprint: 520a8489587f3f5c53abc96acef4ce1fb422cbbbeae2c19822fac27901b2b397
 prerequisites:
 - platforms.matrix
 - build.overview
@@ -61,67 +60,55 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/linux/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/linux/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/27d8ba1776f0cda979048c562a2379d4393beb80
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/Makefile
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/Makefile
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
 - path: .github/workflows/matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/workflows/matrix.yml
-- path: doc/c++/COMPILING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/doc/c++/COMPILING.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/matrix.yml
 - path: CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakeLists.txt
 - path: .github/actions/setup-sdl3-stack/action.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/actions/setup-sdl3-stack/action.yml
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.linux%29%3A+&body=Document+ID%3A+platforms.linux%0ALanguage%3A+en%0AVerified+commit%3A+27d8ba1776f0cda979048c562a2379d4393beb80%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/actions/setup-sdl3-stack/action.yml
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.linux%29%3A+&body=Document+ID%3A+platforms.linux%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Linux development
+# Linux Build and Test Guide
 
-Linux is the broadest local and CI development lane, but a build result is meaningful only
-with its compiler, frontend, SDL version, localization, sound, tests, sanitizer, and build type.
+**CMake + Ninja** is the recommended way to build CCB on Linux. Legacy terminal frontends (`CURSES` / `ImTui`) are frozen and retired; use the SDL3 tiles or headless presets below.
 
-## Authoritative entry points
+## 1. Pick the Right Preset in One Minute
 
-- `Makefile` defines the native Make feature switches and validation targets.
-- `CMakePresets.json` defines `linux-x64`, `linux-tiles-sounds-x64`, and the vcpkg variant.
-- `.github/workflows/matrix.yml` records the combinations exercised by current CI.
-- `doc/c++/COMPILING.md` is useful background; when it conflicts with the files above, the
-  build files win.
+- **Edit code and play the game**: `dev-fast` (builds `cataclysm-tiles` with SDL3 graphics and sound).
+- **Work on simulation or Lua quickly**: `dev-headless` (builds windowless `ccb_headless` and `tests/standalone` with no graphics deps—fastest).
+- **Run C++ integration tests**: `dev-tests` (builds `cata_test-tiles`).
+- **Match the full CI setup**: `linux-tiles-sounds-x64` (or `linux-tiles-sounds-x64-vcpkg` when using `vcpkg`).
 
-## Supported routes
+## 2. Three Steps to Configure, Build, and Test
 
-The smallest CMake route is the curses, localized, test-enabled `linux-x64` preset. The
-`linux-tiles-sounds-x64` preset adds the graphics and audio dependency surface. Native Make
-builds expose the same concerns through `TILES`, `SOUND`, `SDL3`, `LOCALIZE`, `TESTS`, compiler,
-sanitizer, and release flags.
+From the repository root, list presets and build headless and tiles targets:
 
 ```sh
+# validation: cmake-configure
 cmake --list-presets
-cmake --preset linux-x64
-cmake --build --preset linux-x64
+cmake --preset dev-headless && cmake --build --preset dev-headless
+cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
-For a focused native test route, follow the root AGENTS and test matrix rather than copying a
-large release command:
+If you need the legacy Make compatibility lane for a focused test run:
 
 ```sh
+# validation: cpp-tests
 make -j2 tests
-./tests/cata_test "<focused filter>"
+./tests/cata_test "<your test filter>"
 ```
 
-## Validation and artifacts
+> **Build outputs**: `out/build/`, `compile_commands.json`, profiler captures, and symbol tables are local build outputs—**never** commit them to Git.
 
-Report distribution, architecture, compiler/version, Make or CMake, preset/flags, curses or
-tiles, SDL3 SDK version, sound, localization, sanitizer, and the exact test filter. Build directories,
-`compile_commands.json`, profiler captures, and symbol databases are local or CI artifacts, not
-source files to commit.
+## 3. Common Pitfalls and What to Report
 
-## Boundaries and caveats
-
-Do not infer Windows or Android acceptance from Linux. Every graphical build uses SDL3
-and requires compiled shader artifacts. `TILES=1 SDL3=0` and `TILES=ON USE_SDL3=OFF`
-are rejected; terminal builds and localization-only targets do not query SDL. Package-manager
-commands in legacy prose age quickly, so use configure output and the verified build configuration.
+- **Graphics requirements**: Tiles builds require SDL3 (>= 3.4.0) and compiled shaders. Passing `TILES=1 SDL3=0` or `TILES=ON USE_SDL3=OFF` fails loudly. Headless and translation-only builds do not check SDL3.
+- **Cross-platform limits**: A passing Linux build does not verify Windows, macOS, or Android.
+- **When reporting results, include**: Linux distro and architecture, compiler version, preset or flags, tiles vs headless, SDL3/sound/localization/sanitizer status, and exact test filter (authoritative rules live in `CMakePresets.json`, `CMakeLists.txt`, `Makefile`, and `.github/workflows/matrix.yml`).

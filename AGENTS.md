@@ -31,20 +31,13 @@ This file is sufficient for basic offline work.
 
 - Edit metadata in `docs-catalog.yml`, then run the generator. Do not hand-edit
   generated front matter, `docs/llms*.txt`, or any file under `docs/ai/`.
-- Retired Lua pages are owned by `scripts/generate_retired_lua_pages.py`.
-  Keep their original URLs and historical links, but exclude them from current
-  navigation, search, and AI indexes. No v5 source checkout is required.
-- JSON object-type registry pages under `docs/*/reference/` are additionally owned by
-  `scripts/generate_json_eoc_reference.py`; regenerate them from the exact CCB
-  `verified_commit` instead of editing their bodies.
-- The catalog block between `BEGIN/END GENERATED LEGACY MIGRATION PAGES`, its
-  paired migration/archive bodies, four partial generated references, and
-  `docs/ai/legacy-migration-audit.json` are owned by
-  `scripts/generate_legacy_migration.py`. Regenerate them from the exact CCB
-  inventory commit in `config/legacy-migration-v1.yml`; never publish rejected
-  contributor identities or infer fields absent from the declared sources.
-- New active pages require both languages. Incomplete migration pages are
-  drafts and stay out of production navigation, search, and AI indexes.
+- Before writing or editing documentation prose, navigation titles, or the Lua
+  API reference generator, read `.agents/skills/ccb-docs-writing/SKILL.md`.
+- Lua Platform v1 API dictionary pages under `docs/*/api/lua/v1/` are generated
+  by `scripts/generate_lua_platform_v1_reference.py` from the exact CCB commit
+  pinned in `config/lua-platform-v1-reference.yml`.
+- New active pages require both languages. Incomplete pages remain drafts and
+  stay out of production navigation, search, and AI indexes.
 - Never update every `verified_commit` merely because CCB master advanced.
 - Do not auto-merge drift pull requests.
 - `config/api-contract-baseline.yml` is reviewed evidence. Automation may report
@@ -64,16 +57,14 @@ This file is sufficient for basic offline work.
 
 ```sh
 uv sync --frozen
-uv run python scripts/generate_retired_lua_pages.py --check
+uv run python scripts/generate_lua_platform_v1_reference.py --source-repo /path/to/CCB --check
 uv run python scripts/generate_catalog.py --check
 uv run python scripts/check_catalog.py
-uv run python scripts/generate_json_eoc_reference.py --source-repo /path/to/CCB --check
-uv run python scripts/generate_legacy_migration.py \
-  --source-repo /path/to/CCB --check
+uv run python scripts/check_examples.py
 uv run python -m unittest discover -s tests -p 'test_*.py'
 uv run python scripts/check_maintenance_workflows.py
 uv run flake8 --max-line-length=100 scripts tests
-uv run python scripts/build_site.py --strict --include-drafts \
+uv run python scripts/build_site.py --strict \
   --offline-archive artifacts/ccb-docs-offline.zip
 uv run python scripts/check_links.py --site-dir site --critical
 uv run python scripts/check_site_quality.py --site-dir site

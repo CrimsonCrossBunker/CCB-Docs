@@ -33,7 +33,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 072e461e95c1d2fb3ed904f0b98c2469a8808ee67eab57fa90beeb9ac4b30326
+translation_source_fingerprint: f0135e5de710f78493320734284f16ad90950421871700282e5f547cb848f923
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -70,22 +70,37 @@ search:
   exclude: true
 ---
 
-# Draft: core and bundled Mod content synchronization
+# Draft: Core and Bundled Mod Content Synchronization
 
-This page accompanies CCB #997 and its data portions from 128 upstream PRs. Only explicitly rejected items are excluded from the frozen historical scope. A source PR may span native and data batches, so portion counts are not unique PR totals.
+> This page is a draft record for CCB #997 (not listed in the main navigation). It tracks the data portions of 128 upstream PRs; only explicitly rejected entries are excluded from the historical scope. Because a single PR can touch both native code and data, batch counts must not be added together as unique PR totals.
 
-## Content and compatibility
+## Scope and Compatibility Boundaries
 
-The batch covers items, recipes, monsters, bundled Mods, forest drops, Exodii labyrinth content and a new MoM dimension. Conflicts apply actual object deltas while preserving CCB stable IDs, stacking, skills, materials and existing callbacks. MoM ravine-bottom terrain requires native loading fields from #996; math expressions and conditional Mod loading require #995 and #994. Data cannot merge alone.
+- **Included content**: items, recipes, monsters, bundled Mods, forest drops, the Exodii labyrinth, and a new MoM (MindOverMatter) dimension.
+- **Merge rule**: apply each source PR's actual object changes while keeping CCB's stable IDs, stacking behavior, skills, materials, and existing callbacks.
+- **Native code dependencies (data cannot merge alone)**:
+  - MoM ravine-bottom terrain requires the native loading fields from #996;
+  - math expressions and conditional Mod loading require #995 and #994, respectively.
 
-Forest changes increase generation iterations. Seed 20261014 with 1000 regions per biome changed straight sticks from 235/235 to 273/886 for outer/dense forests. The generation step took about 40/141 ms. This samples groups, probabilities and iterations, not complete placement, frame rates or long-term saves.
+In forest-drop sampling (fixed seed `20261014`, `1000` regions per biome), straight sticks rose from `235/235` to `273/886` in outer/dense forests, taking about `40/141` ms per generation step. This samples item groups, probabilities, and loop counts only — it does not prove full map placement, frame rate, or long-term save behavior.
 
-The upstream weekly changelog is separate historical material. Mention there is not proof that an entry has been synchronized, tested or released in CCB.
+The upstream weekly changelog is kept as separate historical material. Seeing an entry there does not mean it has been synced, tested, or released in CCB.
 
-## Acceptance limits
+## Verification Scope
 
-Matching game and test binaries built successfully on combined branch #1000 with Clang 23, Release, C++17, SDL3, tiles, sound, zh_CN and the sole Lua Platform v1. The valid scope contains 992 cases: the broad run passed 991 and exposed a sight-cache setup assumption in one visible-NPC fixture. After correcting that fixture, 528 combined Lua and vision cases passed 86,021 assertions. Six integration regressions passed 2,567 assertions. These are results from bounded runs, not a claim that one process passed all 992 cases.
+On combined branch #1000 (Clang 23, Release, C++17, SDL3, tiles, sound, `zh_CN`, sole Lua Platform v1), matching game and test binaries built successfully:
 
-The new binary passed independent loading checks for core and all 18 affected non-obsolete Mods (19 identities total), including MoM dimension and Xedra data. Loading does not establish every new gameplay path, old-save compatibility, actual GPUs, all desktop platforms or Android device acceptance.
+- **992 valid test cases**: the broad run passed `991`, while one visible-NPC test exposed a sight-cache setup assumption. After fixing that fixture, `528` combined Lua and vision cases (`86,021` assertions) passed.
+- **Integration regressions**: `6` cases (`2,567` assertions) passed. These are separate bounded runs, not a single process passing all 992 cases at once.
+- **Independent loading checks**: core and all `18` affected non-obsolete Mods (`19` identities total), including MoM dimension and Xedra data, loaded cleanly. Loading alone does not verify every new gameplay path, older saves, real GPUs, all desktop platforms, or Android devices.
+
+## Lua Platform Verification Command
+
+Run this from the CCB source root to verify the Lua platform tooling checks:
+
+```sh
+# validation: lua-contract
+python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
+```
 
 Responsible human: LYHGLYTX.

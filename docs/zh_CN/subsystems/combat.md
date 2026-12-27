@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.combat
-title: 战斗、伤害与护甲结算技术手册
+title: 战斗、伤害与护甲
 language: zh_CN
 status: active
 doc_type: explanation
@@ -29,17 +29,17 @@ source_symbols:
 - on_creature_melee_attacked
 - struct damage_instance
 source_queries: []
-source_fingerprint: bf791e3b2c7263dd85c8b820b61045691e1312115b035452ea7fc447cdda8425
+source_fingerprint: 7f0dea75d9c58022debbc0aea9fad1d2b4cc81722e733e616867c263d8639fe7
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c54cc18e94defcb1f979b0810ffc7a1e36951949b1fb7f645b7e0adcdeb53929
+translation_source_fingerprint: 7b87089f2e735e1f504930b26ae1dfa7a2ccb5fe9d65c36620617acafee234ed
 prerequisites:
 - architecture.overview
 depends_on:
@@ -62,82 +62,79 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/combat/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/combat/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/combat/combat_system.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/combat_system.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/combat/combat_system.h
 - path: src/domains/combat/damage.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/damage.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/combat/damage.h
 - path: src/domains/combat/melee_attack.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/melee_attack.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/combat/melee_attack.cpp
 - path: src/domains/combat/ballistics.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/combat/ballistics.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/combat/ballistics.cpp
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
 - path: data/mods/Lua_First_Example/main.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/Lua_First_Example/main.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.combat%29%3A+&body=Document+ID%3A+subsystems.combat%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/Lua_First_Example/main.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.combat%29%3A+&body=Document+ID%3A+subsystems.combat%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # 战斗、伤害与护甲结算技术手册
 
-本手册介绍 **Cataclysm: Cleanwater Bomb（CCB）** 的四层战斗结算管线（L1 `src/domains/combat/`）、伤害类型、部位覆盖率与护甲吸收机制，以及通过 **Lua Platform v1（`ccb.runtime.hook` / `ccb.services.characters`）** 安全接入战斗事件的方式。
+你可以把一次攻击想成**过四道关卡**：先看打没打中、有没有被格挡；再抽签看打中身体哪个部位的护甲；接着一层一层算防具吸走多少伤害；最后才扣剩下的血并通知 Lua 钩子。
 
----
-
-## 1. L1 战斗架构边界（`src/domains/combat/`）
-
-重构后的战斗子系统位于 `src/domains/combat/`，全部状态修改围绕显式 `WorldRuntime&`、`Creature` / `Character` 与 `WorldMutationLog` 执行：
-
-* **`damage.h` / `damage.cpp`**：定义 `damage_type`、`damage_instance` 与 `dealt_damage_instance`。
-* **`combat_system.h` / `combat_system.cpp` & `melee_attack.cpp`**：执行近战命中、闪避、格挡、招式选择与部位命中；需要交互确认（如误伤提示或目标重选）时通过 `ChoiceSpec` / `ChoiceSession` 返回 `need_choice`，严禁阻塞弹窗。
-* **`ballistics.cpp` / `ranged.cpp` / `dispersion.cpp`**：处理弹道、后坐力、散射角与跨格穿透。
-* **`explosion.cpp` / `turret.cpp`**：处理爆破冲击波、破片与自动炮塔调度。
-
----
-
-## 2. 伤害类型与护甲吸收流程
-
-| 伤害类型 | 常见物理特征 |
-| --- | --- |
-| `"bash"`（钝击） | 动能冲击；即使未穿透刚性护甲也可引发内伤与骨折 |
-| `"cut"`（斩击） | 刃口切割；易被硬质护甲阻挡，穿透后易触发流血 |
-| `"pierce"`（穿刺） | 尖端集中穿透；对织物/护甲缝隙穿透力强 |
-| `"bullet"`（弹道） | 高速动能枪弹；依赖防弹插板与护甲层级吸收 |
-| `"acid"` / `"electric"` / `"heat"` | 腐蚀装备、导电痹伤与高温燃烧伤害 |
+## 1. 四步结算流程
 
 ```mermaid
 flowchart TD
-    Attack["攻击发起: damage_instance"] --> RollCoverage{"判定部位覆盖率 coverage"}
-    RollCoverage -- "命中防具层" --> ArmorAbsorption["逐层护甲吸收与耐久度磨损"]
-    RollCoverage -- "穿透缝隙" --> RawFlesh["直接命中裸露部位"]
-    ArmorAbsorption --> ResidualDamage["计算残余穿透伤害"]
-    ResidualDamage --> BodyDamage["扣减目标部位 HP 并生成 WorldMutationLog 事件"]
-    RawFlesh --> BodyDamage
+    A["1. 发起攻击 (damage_instance)"] --> B{"2. 掷部位护甲覆盖率"}
+    B -- "打中护甲" --> C["3. 逐层减伤并磨损防具"]
+    B -- "打中缝隙" --> D["4. 直接扣血并写变更日志"]
+    C --> D
 ```
 
----
+## 2. 常见伤害类型与 C++ 源码位置
 
-## 3. Lua Platform v1 战斗钩子（`ccb.runtime.hook`）
+| 伤害类型 | 通俗特点 |
+| --- | --- |
+| `"bash"`（钝击） | 砸击冲击力；隔着硬壳也可能震伤内部 |
+| `"cut"`（斩击） | 刃口切割；硬甲很好挡，打穿肉容易流血 |
+| `"pierce"`（穿刺） | 尖端集中穿透；更容易钻过护甲缝隙 |
+| `"bullet"`（弹道） | 高速枪弹；主要靠防弹插板吸收 |
+| `"acid"` / `"electric"` / `"heat"` | 腐蚀装备、电击麻痹与高温灼烧 |
 
-脚本通过 `IScriptHookRegistry` / `LuaScriptHookAdapter` 反转接口接收同步战斗钩子；下面的 Platform v1 示例监听 `on_creature_melee_attacked` 并结合 `ccb.services.effects` 与 `ccb.state.character` 统计反击触发（不使用已移除的 `game.hooks.on`）：
+| 战斗环节 | C++ 权威路径（`src/domains/combat/`） |
+| --- | --- |
+| 伤害结构定义 | `damage.h` / `damage.cpp`（`damage_type`、`damage_instance`） |
+| 近战命中、格挡与部位选择 | `combat_system.{h,cpp}`、`melee_attack.cpp`（确认提示走 `ChoiceSpec`，不直接弹窗） |
+| 枪械弹道、后坐力与散射 | `ballistics.cpp`、`ranged.cpp`、`dispersion.cpp` |
+| 爆炸冲击波与炮塔 | `explosion.cpp`、`turret.cpp` |
+
+## 3. Lua 示例：近战受击时统计护盾触发次数
+
+引擎算完一次近战攻击后，会触发只读观察钩子 `on_creature_melee_attacked`：
 
 ```lua
 local ccb = require("ccb")
-
-ccb.runtime.handler("example_combat_barrier_hook", function(payload)
-    if not payload or payload.target == nil then
-        return
-    end
+-- 注册载荷版本为 1 的近战受击观察回调
+ccb.runtime.handler("count_barrier_blocks", function(payload)
+    -- 先校验载荷与受击者句柄非空，防止空引用报错
+    if not payload or payload.target == nil then return end
     local barrier = ccb.services.types.id("effect", "energy_barrier")
-    local has_res = ccb.services.effects.has(payload.target, barrier)
-    if has_res.ok and has_res.value then
-        local hits = ccb.state.character.get("barrier_melee_blocks", 0) + 1
-        ccb.state.character.set("barrier_melee_blocks", hits)
+    -- 不传身体部位时默认检查全身任意部位是否带有该状态
+    local res = ccb.services.effects.has(payload.target, barrier)
+    -- 先确认句柄有效（res.ok），且目标确实处于护盾状态（res.value）
+    if res.ok and res.value then
+        local n = ccb.state.character.get("barrier_melee_blocks", 0) + 1
+        ccb.state.character.set("barrier_melee_blocks", n)
     end
 end, 1)
-
-ccb.runtime.hook("on_creature_melee_attacked", "example_combat_barrier_hook")
+ccb.runtime.hook("on_creature_melee_attacked", "count_barrier_blocks")
 ```
 
-更多战斗命令与近战/远程服务接口请查阅 [Platform v1 运行时与事件参考](../api/lua/v1/reference/runtime-and-events.md)与[钩子、状态与合作实战](../api/lua/v1/cookbook/hooks-state-and-coop.md)。
+**参数与载荷字段说明：**
+- `payload` 包含 `attacker`（攻击者句柄）、`target`（受击者句柄）与 `weapon`（武器句柄）；调用前先判空。
+- `ccb.services.effects.has(creature, effect)`：检查目标是否带指定状态，可选第 3 参数指定部位、第 4 参数指定最低层数；返回值在 `res.value`（`boolean`）里。
+- `ccb.runtime.hook` 取代了已移除的旧接口 `game.hooks.on`。
+
+延伸阅读：[运行时与事件参考](../api/lua/v1/reference/runtime-and-events.md)、[钩子、状态与合作实战](../api/lua/v1/cookbook/hooks-state-and-coop.md)。

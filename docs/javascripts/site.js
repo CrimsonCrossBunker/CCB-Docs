@@ -7,7 +7,10 @@
         return;
       }
       const target = event.target;
-      if (target instanceof HTMLElement && target.matches("input, textarea, select, [contenteditable]")) {
+      if (
+        target instanceof HTMLElement &&
+        target.matches("input, textarea, select, [contenteditable]")
+      ) {
         return;
       }
       const key = event.key.toLowerCase();
@@ -28,10 +31,14 @@
   };
 
   const migrationCandidates = (relativePath) => {
-    const normalized = `/${relativePath.replace(/^\/+|\/+$/g, "")}`;
+    const cleaned = relativePath.replace(/^\/+|\/+$/g, "").replace(/\.html$/i, "");
+    const normalized = `/${cleaned}`;
     const candidates = [normalized, `${normalized}.md`];
     if (normalized.endsWith("/index")) {
-      candidates.push(`${normalized}.md`);
+      const parent = normalized.slice(0, -"/index".length) || "/";
+      candidates.push(parent, `${parent}.md`);
+    } else {
+      candidates.push(`${normalized}/index.md`);
     }
     return [...new Set(candidates)];
   };
@@ -78,28 +85,14 @@
     }
   };
 
-  const warnLegacyLuaPages = () => {
-    if (!window.location.pathname.includes("/api/lua/v5/")) {
-      return;
-    }
-    const article = document.querySelector("article.md-content__inner");
-    if (!(article instanceof HTMLElement) || article.querySelector("[data-ccb-lua-v5-warning]")) {
-      return;
-    }
-    const english = window.location.pathname.includes("/CCB-Docs/en/");
-    const warning = document.createElement("div");
-    warning.className = "ccb-page-banner ccb-page-banner--archived";
-    warning.dataset.ccbLuaV5Warning = "";
-    const replacement = english
-      ? "/CCB-Docs/en/api/lua/v1/overview/"
-      : "/CCB-Docs/api/lua/v1/overview/";
-    warning.innerHTML = english
-      ? `<strong>Removed API:</strong> Lua API v5 is historical and no longer runs in CCB. Use <a href="${replacement}">Lua Platform v1</a>.`
-      : `<strong>已移除的 API：</strong>Lua API v5 仅作历史保留，当前 CCB 已无法运行。请使用 <a href="${replacement}">Lua Platform v1</a>。`;
-    article.prepend(warning);
+  const init = () => {
+    activateKeyboardShortcuts();
+    lookupMigration();
   };
 
-  activateKeyboardShortcuts();
-  lookupMigration();
-  warnLegacyLuaPages();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();

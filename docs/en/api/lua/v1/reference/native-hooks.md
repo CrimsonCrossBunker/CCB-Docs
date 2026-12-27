@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.native-hooks
-title: Native Hook Engine, Standard Modules & Domain Handlers Reference
+title: Hooks & Std Modules
 language: en
 status: active
 doc_type: reference
@@ -29,19 +29,19 @@ source_symbols:
 - hooks.define
 - hooks.override
 source_queries:
-- MAX_HOOK_DEPTH
+- MAX_DEPTH
 - hooks_frozen
-source_fingerprint: c93ead0263256f43efdb266f3526900d19689fcf99b20e08cd706f8e32e7bf96
+source_fingerprint: 2de7a14b05fbb95a31d15071f83d70e879e481428b19c913ec4bb1c5a820d626
 authority: api-contract
-verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
-verified_at: '2026-12-16'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 90c9a58b46603c8ca9550546833794cb47d8abd482495c9cee652de84d7cd9df
+translation_source_fingerprint: e866e7fcef93beeb8eabd656a8c24393dfe681fb34080b3dba445369af9b22e0
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.runtime-and-events
@@ -64,220 +64,443 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/6fcb4dc9389451a22f23a1322134ce9b4a416300
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: data/lua/ccb_hooks.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/ccb_hooks.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/ccb_hooks.lua
 - path: data/lua/types/ccb_hooks.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_hooks.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua
 - path: data/lua/std/table.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/std/table.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/std/table.lua
 - path: data/lua/std/math.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/std/math.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/std/math.lua
 - path: data/lua/std/variables.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/std/variables.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/std/variables.lua
 - path: data/lua/std/task_migrations.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/std/task_migrations.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/std/task_migrations.lua
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.native-hooks%29%3A+&body=Document+ID%3A+api.lua.v1.reference.native-hooks%0ALanguage%3A+en%0AVerified+commit%3A+6fcb4dc9389451a22f23a1322134ce9b4a416300%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.native-hooks%29%3A+&body=Document+ID%3A+api.lua.v1.reference.native-hooks%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Native Hook Engine & SDK (`require("ccb_hooks")`)
+# Hooks & Std Modules
 
-The Native Hook Engine provides typed, load-time-resolved cross-Mod behavior extension points layered on Lua-first Platform v1 (`require("ccb")`). All Mod authors access the public Hook SDK via:
+To expose typed cross-Mod extension points—or layer behavior onto vanilla world systems without copying core scripts—require CCB's built-in hook SDK (`require("ccb_hooks")`) alongside the four standard Lua utility modules under `data/lua/std/`.
 
 ```lua
 local hooks = require("ccb_hooks")
 ```
 
-For declarative dialogue and widget predicates/actions (zero EOC interpreter / string `math_parser`), see [Declarative Dialogue & Widget Reference](./declarative-dialogue.md).
+For declarative dialogue and HUD widget rules, see [Dialogue Conditions & Actions](declarative-dialogue.md). For the generated catalog of all 62 synchronous C++ engine hooks, see [Native Hooks & Events Dictionary](../hooks-reference.md). For hands-on migration recipes, see [Legacy Mod Migration](../cookbook/native-hooks-migration.md).
 
-## Architecture Overview
+---
 
-Every Mod executes inside its own isolated Lua state (`sol::state`). The Native Hook Engine separates load-time registration from runtime dispatch via three core guarantees:
+## Hook System Mechanics
 
-1. **Load-only mutation & `hooks_frozen` barrier**:
-   All `hooks.define`, `hooks.override`, `hooks.wrap`, and `hooks.on` calls must execute during Mod startup (`main.lua` evaluation). Once all Mod `main.lua` files finish and native runtime bridges start, C++ freezes `HookRegistry` and emits `hooks_frozen` **before** `character_ready` and `world_ready`. Calling `hooks.define`, `hooks.override`, `hooks.wrap`, or `hooks.on` after `hooks_frozen` raises an error.
-2. **Deterministic cross-Mod resolution**:
-   At `hooks_frozen`, `HookRegistry` resolves providers using transitive Mod dependencies (`dependencies` in mod metadata and `mod.lua`), falling back to world Mod load order. Each hook receives an integer `slot_id`, winning `when` and `run` providers, and an outermost-first `wrappers` chain (`Mod Top -> Mod Mid -> Base Mod`). Sibling mods without a dependency edge overriding the same hook log a conflict warning recommending `hooks.wrap`.
-3. **Dual dispatch path (fast local closures vs cross-state slots)**:
-   - **Single-state fast path**: When a hook's winning `when`, `run`, and all `wrappers` (or `event` listeners) originate in the caller's own Lua state, `ccb_hooks.lua` synthesizes direct local Lua closures on `hooks_frozen` with zero C++ dispatch overhead.
-   - **Cross-state path**: When providers span multiple Lua states, dispatch routes by integer `slot_id` through C++ `HookRegistry`, marshalling arguments and return values across states and advancing a C++-managed `wrap` cursor on `next(p)`.
+### Freeze Lifecycle and Priority
 
-Both paths enforce a combined recursion depth cap of `MAX_HOOK_DEPTH = 64` and raise an error containing the full Hook call chain on overflow.
+CCB separates hook ordering into two complementary layers:
 
-## Canonical Hook IDs & Official Prefix Map
+1. **Cross-Mod Hooks (`require("ccb_hooks")`) — Mod dependency topological ordering**:
+    - **Load-phase registration only**: Every `hooks.define`, `hooks.override`, `hooks.wrap`, and `hooks.on` call must run while `main.lua` loads. Right before `character_ready` and `world_ready`, the engine broadcasts `hooks_frozen` and locks the registry; mutating registrations after `hooks_frozen` or dispatching hooks before `hooks_frozen` throws an error immediately.
+    - **Topological winners & onion wrappers**: Active Mods are topologically ranked by their dependency graph. Downstream dependent Mods win `override` resolution over upstream base Mods (within the same rank, `override` beats `define`, then registration order). `hooks.wrap` composes wrappers from outermost downstream Mod to innermost base `run`. `hooks.on` event listeners fire from upstream base Mod to downstream add-on Mod.
+    - **Sibling conflict warnings & recursion cap**: If two unrelated sibling Mods both `override` the same hook, CCB logs a warning naming both Mods and recommending `hooks.wrap`. Maximum nested hook dispatch depth is `64`; exceeding it throws the full hook call chain.
+2. **Engine Synchronous Hooks (`ccb.runtime.hook(name, handler_id, { priority = 0 })`) — numeric priority ordering**:
+    - Subscribes to the 62 C++ engine hooks (`on_avatar_fatal`, `on_creature_melee_attacked`, etc.). `priority` is a signed integer defaulting to `0`; higher numbers run first across Mods, with ties broken by Mod load and subscription order.
 
-Every Hook ID must match:
+### Naming and Schema Validation
 
-```text
-^[a-z0-9_]+:[a-z0-9_]+(\.[a-z0-9_]+)+$
-```
+Every `ccb_hooks` ID must match `^[a-z0-9_]+:[a-z0-9_]+(\.[a-z0-9_]+)+$`, and the prefix before `:` must match the defining Mod's official canonical prefix:
 
-For `hooks.define`, the prefix before `:` must equal the defining Mod's normalized prefix:
+| Runtime `mod_id` | Canonical Prefix | Runtime `mod_id` | Canonical Prefix |
+| --- | --- | --- | --- |
+| `ccb` | `dda` | `desertpack` | `desert_region` |
+| `mindovermatter` | `mom` | `perk_melee_system` | `perk_melee` |
+| `xedra_evolved` | `xedra` | `xedra_evolved_innawoods` | `xedrawood` |
+| `Isolation_Protocol` | `isolation_protocol` | Any other Mod ID | lowercased `mod_id` |
 
-| Runtime Mod ID | Official Hook Prefix |
-| --- | --- |
-| `ccb` | `dda` |
-| `mindovermatter` | `mom` |
-| `xedra_evolved` | `xedra` |
-| `Isolation_Protocol` | `isolation_protocol` |
-| `desertpack` | `desert_region` |
-| `perk_melee_system` | `perk_melee` |
-| `xedra_evolved_innawoods` | `xedrawood` |
-| Any other Mod ID | Lowercased `mod_id` |
+`hooks.define` requires a `params` schema table. When `dev_mode` is active, `hooks_frozen` compiles `params` into a fast runtime validator that rejects missing required keys or mistyped values:
 
-## Hook Kinds & Semantics
+- **Primitives & containers**: `"any"` (non-`nil`), `"nil"`, `"boolean"` (`"bool"`), `"number"`, `"integer"` (`"int"`), `"string"`, `"table"`, `"function"`, `"userdata"`, `"null"` (`NullValue`).
+- **Live `GameHandle` kinds**: `"handle"` (`"game_handle"`), `"creature"`, `"character"` (avatar or NPC), `"avatar"`, `"npc"`, `"monster"`, `"item"`, `"vehicle"`, `"vehicle_part"`, `"camp"`.
+- **Typed platform values**: `"point"`, `"tripoint"`, `"coord"` (2D or 3D), `"duration"` (`"time_duration"`), `"time_point"`, `"game_id"`, `"unit"` (`"unit_value"`), `"zone"` (`ZoneToken`).
+- **Optional & union syntax**: Append `?` for optional parameters (`"integer?"`), join alternatives with `|` (`"character|monster?"`), or pass `{ type = "integer", required = false }`. Pass `{}` when a hook takes no parameters.
 
-| Kind | Primary Call | `when` Predicate | `wrappers` (`wrap`) | Typical Use |
+### Comparing Hook Kinds
+
+| Kind (`kind`) | Dispatch Call | `when` Predicate Semantics | Supports `wrap` | Purity & Typical Use |
 | --- | --- | --- | --- | --- |
-| `"action"` | `hooks.call(id, p?, opts?)` | Optional; queried explicitly via `hooks.query(id, p?, opts?)` | Wraps `run` | Imperative game effects, spells, dialogs, actions |
-| `"query"` | `hooks.query(id, p?, opts?)` | Optional gating predicate before `run` | Wraps `run` | Pure read-only calculations & predicates |
-| `"event"` | `hooks.emit(id, p?)` | Forbidden | Forbidden (`hooks.on` only) | Multi-listener notifications |
+| `"action"` | `hooks.call(id, p?, opts?)` | Optional; **evaluated only by explicit `hooks.query(id, p)`**, never short-circuits `hooks.call` | Yes | State-changing gameplay actions, RNG rolls, messages, task scheduling |
+| `"query"` | `hooks.query(id, p?, opts?)` | Optional; short-circuits and skips `run` when falsy | Yes | **Strictly pure**: blocks RNG, messages, variable/state writes, and task scheduling |
+| `"event"` | `hooks.emit(id, p?)` | Must not define `when` or `run` | No (use `hooks.on`) | Synchronous one-to-many notifications across ordered listeners |
 
-> **Important (`action` vs `when`)**: `hooks.call(id, p)` on an `"action"` hook **never** auto-short-circuits on `when`. An action's `run` executes directly (through any `wrap` chain), preserving internal `if ... else ...` failure branches. Evaluate `when` explicitly via `hooks.query(action_id, p)`.
+---
 
-## Lua SDK API (`require("ccb_hooks")`)
+## Hook SDK Reference
 
-### Registration (Load Time Only)
-
-- `hooks.define { id, kind, params, when?, run? }`
-  - `id`: Canonical `<prefix>:<domain>.<action>` matching the defining Mod's prefix.
-  - `kind`: `"action" | "query" | "event"`.
-  - `params`: **Required** schema table (`{}` for zero-parameter hooks). Supported field specs include `"any"`, `"nil"`, `"boolean"`, `"number"`, `"integer"`, `"string"`, `"table"`, `"character"`, `"avatar"`, `"npc"`, `"monster"`, `"creature"`, `"item"`, `"vehicle"`, `"point"`, `"tripoint"`, `"coord"`, `"duration"`, `"time_point"`, `"game_id"`, `"unit"`, `"zone"`, optional suffix `?`, unions `"a|b"`, or `{ type = "...", required = boolean }`.
-  - `when`: Optional pure predicate `function(p) -> boolean`. Forbidden on `"event"`.
-  - `run`: Required for `"action"` and `"query"`. Forbidden on `"event"`.
-- `hooks.override(id, spec)`
-  - Replaces `when`, `run`, or both (`{ when = fn }`, `{ run = fn }`, `{ when = fn, run = fn }`). Partial overrides preserve the unreplaced function from lower-precedence providers.
-- `hooks.wrap(id, fn)`
-  - Registers `function(next, p) ... return next(p) end` around `"action"` or `"query"` `run`. Outermost wrapper runs first.
-- `hooks.on(id, fn)`
-  - Subscribes `function(p)` to an `"event"` hook.
-
-### Execution, Optional Calls & Purity
-
-- `hooks.call(id, p?, opts?)`:
-  - Invokes an `"action"` hook (or delegates a `"query"` hook to `hooks.query`). Throws on `"event"` hooks.
-  - `opts?: { optional?: boolean }`: When `opts.optional == true` and no provider is registered **after** `hooks_frozen`, `hooks.call` validates `p` (must be table or nil) and returns `nil` instead of throwing an unknown-hook error. Calling before `hooks_frozen` always throws.
-- `hooks.query(id, p?, opts?)`:
-  - On `"query"` hooks: checks `when(p)` if defined (returning falsy without calling `run`), otherwise executes `wrappers -> run(p)`.
-  - On `"action"` hooks: evaluates winning `when(p)` (returning `true` when `when` is nil).
-  - When `opts.optional == true` after `hooks_frozen` and no provider is registered, `hooks.query` returns `false`.
-  - Always executes under C++ `purity_guard`, failing immediately if `services.random.*`, `services.message*`, variable writes (`services.variables.set*`), state writes (`services.state.*.set`), `tasks.*`, or `hooks.schedule` are invoked anywhere in the call tree (across all Lua states).
-- `hooks.emit(id, p?)`: Synchronously invokes all listeners on an `"event"` hook.
-- In dev/test mode (`ccb._hooks_native.is_dev_mode()`), `hooks.call`, `hooks.query`, and `hooks.emit` validate `p` against `params`.
-
-### Scheduling, Handle Lifting & Recurring Loops
-
-- `hooks.schedule(turns, hook_id, args?, opts?)`:
-  - Schedules persistent `"__ccb_hook_task"` with `{ hook_id = hook_id, args = clean_args }` after `math.max(1, math.floor(turns))` turns. Cross-Mod target hooks are supported.
-  - `opts`: `{ scope = "world"|"character", actor = GameHandle?, participants = table?, interval_turns = integer? }`. Defaults `scope` to `"character"` when an actor handle is present, otherwise `"world"`.
-  - **Option A handle lifting (`actor` and `target`)**:
-    - `ccb_hooks.lua` shallow-copies `args` and `opts`, checks `args.actor` and `args.target` with `is_schedule_game_handle(v)` (`userdata` exposing `.is_valid` function and `.identity_generation`), and automatically lifts live `GameHandle` values out of serialized `clean_args` into `resolved_opts.actor` (`actor_handle`) and `resolved_opts.participants.target` (`participant_handles` in C++ `persistent_task`).
-    - Coordinate values (`TripointCoord`) and primitives stay inside `args` untouched.
-    - Non-`actor`/non-`target` `GameHandle` instances inside `args` remain forbidden and are rejected at C++ persistence validation time.
-    - On execution (`task_migration.cpp` / `task_runner.cpp`), C++ rebinds both `actor_handle` into `p.actor` and `participant_handles` entries (e.g., `p.target`) as `HookReboundHandle` without mutating stored `task.payload`.
-- `hooks.every { id, scope, interval, start_key?, deact_key?, legacy_due_key?, stop_when?, avatar_only?, args? }`:
-  - `scope = "world"`: Checks `deact_key` (`services.variables.get_global` and `ccb.state.world`) and `start_key` (`eoc_glob_started:*` in `ccb.state.world`) on `world_ready`, avoiding duplicate startup scheduling when loading existing saves. Action hooks returning `false` continue rescheduling unless `deact_key` or `stop_when` triggers.
-  - `scope = "character"`: Registers per-character recurring timers honoring `eoc_deact:*`, `legacy_due_key` (`__ccb_recurring_<uint64>`), numeric or function `interval`, and `avatar_only` (default `true`).
-
-### Inspection
+### Defining and Extending Hooks
 
 ```lua
-local info = hooks.provider_info(hook_id)
+local hooks = require("ccb_hooks")
+
+-- Declare a Mod-owned action hook while main.lua loads (before hooks_frozen)
+hooks.define {
+    id = "my_mod:camp.heal_tick",
+    kind = "action",
+    params = { actor = "character", amount = "integer?" },
+    -- Pure precondition: verify the live character GameHandle has not expired or died
+    when = function(p) return p.actor:is_valid() end,
+    -- Default healing amount to 5 when omitted (note: hooks.call does not auto-run when)
+    run = function(p) return p.amount or 5 end,
+}
+
+-- Stack an onion middleware bonus (+2) that composes cleanly alongside sibling add-on Mods
+hooks.wrap("my_mod:camp.heal_tick", function(next_fn, p)
+    p.amount = (p.amount or 5) + 2
+    return next_fn(p)
+end)
 ```
 
-Headless CLI inspection of registered hooks, winning providers, wrapper chains, and sibling conflicts:
+#### `hooks.define(spec)`
 
-```bash
-ccb_headless --list-hooks [--json] [mod_id...]
+Declares a new Mod-owned hook during Mod loading (before `hooks_frozen`).
+
+- **Parameters**
+    - `spec.id` (`string`) — Required hook ID prefixed with the defining Mod's canonical prefix.
+    - `spec.kind` (`'action'|'query'|'event'`) — Required hook category.
+    - `spec.params` (`table`) — Required parameter schema map (`{}` if none).
+    - `spec.when` (`fun(p: table): boolean`, optional) — Pure precondition predicate; forbidden on `event` hooks.
+    - `spec.run` (`fun(p: table): ...`) — Required implementation body for `action` and `query`; forbidden on `event` hooks.
+
+#### `hooks.override(id, spec)`
+
+Replaces `when`, `run`, or both on an existing `action` or `query` hook during Mod loading.
+
+- **Parameters**
+    - `id` (`string`) — Target hook ID (startup fails at `hooks_frozen` if no Mod defined `id`).
+    - `spec` (`{ when?: fun(p): boolean, run?: fun(p): ... }`) — Provide `when` and/or `run`; omitted halves retain the lower-priority provider's function.
+
+#### `hooks.wrap(id, fn)`
+
+Wraps an `action` or `query` hook in an onion middleware layer during Mod loading so multiple add-on Mods stack without conflict.
+
+- **Parameters**
+    - `id` (`string`) — Target `action` or `query` hook ID.
+    - `fn` (`fun(next_fn: fun(p: table): ..., p: table): ...`) — Wrapper receiving `next_fn` and parameter table `p`.
+
+#### `hooks.on(id, fn)`
+
+Subscribes a listener callback to an `event` hook during Mod loading.
+
+- **Parameters**
+    - `id` (`string`) — Target `event` hook ID.
+    - `fn` (`fun(p: table)`) — Listener invoked synchronously when `hooks.emit(id, p)` runs.
+
+### Dispatching and Inspecting Hooks
+
+```lua
+local hooks = require("ccb_hooks")
+
+-- After hooks_frozen, verify an optional cross-Mod hook has a resolved provider
+if hooks.provider_info("my_mod:camp.heal_tick") ~= nil then
+    -- Evaluate the action hook's pure `when` precondition first under the read-only purity guard
+    if hooks.query("my_mod:camp.heal_tick", { actor = avatar }, { optional = true }) then
+        -- Precondition passed: dispatch the stateful action chain
+        hooks.call("my_mod:camp.heal_tick", { actor = avatar, amount = 8 })
+    end
+end
 ```
 
-## Pure-Lua Standard Modules (`data/lua/std/*`)
+#### `hooks.call(id, p, opts)`
 
-Core shared helpers live in pure-Lua modules loadable via `require("std.<module>")`:
+Dispatches an `action` hook after `hooks_frozen` (delegates `query` hooks to `hooks.query`; errors on `event` hooks). Never skips `run` based on `when`.
 
-- **`std.table`** (`data/lua/std/table.lua`):
-  - `shallow_copy(tbl)`, `merge_missing(dst, src)`, `merge_into(dst, src)`, `extend(dst, list)`, `contains(list, val)`, `is_empty(tbl)`
-- **`std.math`** (`data/lua/std/math.lua`):
-  - `apply_op(cur, val, op)`: supports `"="` (or `nil`), `"+="`, `"-="`, `"*="`, `"/="`, `"%="`
-  - `round_half_away(v)`, `clamp(v, lo, hi)`, `rl_dist(a, b)` (2D Chebyshev distance between `{x, y, z}` tripoints on the same `z`-level, or `999999`), `time_since(point_turns, unit_div?)`, `time_until_named(kind, is_since?)` (`"midnight"|"noon"|"sunset"|"sunrise"|"night_time"|"daylight_time"`)
-- **`std.variables`** (`data/lua/std/variables.lua`):
-  - `safe_id(kind, name)` (validates via `services.types.id`), `global_num(k, default?)`, `global_str(k, default?)`, `get_num(actor, k, default?)`, `get_num_opt(actor, k)`, `get_str(actor, k, default?)`, `set_var(scope, actor, k, val)` (`"global"` or character handle; `nil` removes, booleans store `1`/`0`), `var_exists(scope, actor, k)`
-  - Coordinate helpers: `get_tripoint(scope, actor, k)`, `parse_tripoint_if_string(v)`, `adjust_tripoint_axis(scope, actor, k, axis, val, op?)`
-- **`std.task_migrations`** (`data/lua/std/task_migrations.lua`):
-  - `migrate_task(old_owner, old_handler, target, opts?)`, `migrate_world_every(old_owner, old_handler, hook_id, extra_args?, target_owner?)`, `retire_task(old_owner, old_handler)`, `retire_tasks(entries)`, `parse_tripoint_if_string`
-  - Built-in silent retirement lists & installers: `RETIRED_SHADOW_RECLAIMER_TASKS` (37 legacy Shadow/Reclaimer tasks / 39 entries), `install_retired_shadow_reclaimer_tasks()`, `install_rc5_task_migrations()`, `install_default_migrations()` (runs automatically on `require("std.task_migrations")`).
-  - Backed directly by `ccb.runtime.migrate_task_handler(old_owner, old_handler, fn_or_nil)`, executed in `task_runner` before invalid-task retirement.
+- **Parameters**
+    - `id` (`string`) — Target hook ID.
+    - `p` (`table`, optional) — Parameter table (`nil` normalizes to `{}`).
+    - `opts` (`{ optional?: boolean }`, optional) — When `optional = true`, returns `nil` if no provider is registered.
+- **Returns**
+    - Forwards all return values produced by the winning `run` chain.
 
-## Native Content Handlers & Hooks (Replacing Legacy Domain EOCs)
+#### `hooks.query(id, p, opts)`
 
-Domain triggers previously bound to legacy `effect_on_condition` IDs now attach directly to native content definitions using named handlers registered via `ccb.runtime.handler(handler_id, fn)` (which may in turn delegate to `hooks.call` / `hooks.query` / `hooks.emit` across Mods):
+Evaluates a `query` hook (`when` followed by `run`) or an `action` hook's `when` predicate (`true` if the `action` has no `when`) inside native purity checks.
 
-| Domain | Content Binding | Payload & Return Contract |
+- **Parameters**
+    - `id` (`string`) — Target `query` or `action` hook ID.
+    - `p` (`table`, optional) — Parameter table.
+    - `opts` (`{ optional?: boolean }`, optional) — When `optional = true`, returns `false` if no provider is registered.
+- **Returns**
+    - Query result; throws immediately if any side-effecting service (`random`, `message`, variable/state writes, `tasks`, `hooks.schedule`) is called.
+
+#### `hooks.emit(id, p)`
+
+Broadcasts an `event` hook synchronously to every registered `hooks.on` listener in topological order.
+
+- **Parameters**
+    - `id` (`string`) — Defined `event` hook ID.
+    - `p` (`table`, optional) — Event payload table (`nil` normalizes to `{}`).
+
+#### `hooks.provider_info(id)`
+
+Checks whether a hook has a resolved provider after `hooks_frozen` and returns its winning metadata.
+
+- **Parameters**
+    - `id` (`string`) — Hook ID to inspect.
+- **Returns**
+    - `nil` when unregistered or before `hooks_frozen`; otherwise `{ owner_mod_id, when_owner_mod_id, run_owner_mod_id, single_state, kind }`. You can also inspect every resolved hook chain and conflict from the CLI via `ccb_headless --list-hooks --json`.
+
+### Delayed and Recurring Hooks
+
+```lua
+local hooks = require("ccb_hooks")
+
+-- Fire once 10 turns later: args.actor (GameHandle) is lifted into native identity storage and rebound on fire
+hooks.schedule(10, "my_mod:camp.heal_tick", { actor = avatar, amount = 6 })
+
+-- Register a persistent character-scoped recurring hook every 60 turns during Mod load
+hooks.every {
+    id = "my_mod:camp.heal_tick",
+    scope = "character",
+    interval = 60, -- Interval in turns (clamped to >= 1)
+    deact_key = "my_mod_stop_heal", -- Stops future cycles when truthy (returning false from run will NOT cancel)
+    avatar_only = true, -- Defaults to true so only the active player runs this schedule
+}
+```
+
+#### `hooks.schedule(turns, hook_id, args, opts)`
+
+Schedules a persistent cross-Mod hook execution via `__ccb_hook_task` (forbidden inside `hooks.query`).
+
+- **Parameters**
+    - `turns` (`number`) — Finite delay in turns, floored and clamped to at least `1`.
+    - `hook_id` (`string`) — Target hook ID (cross-Mod IDs supported).
+    - `args` (`table`, optional) — Saved arguments. **Live `GameHandle` values under `args.actor` and `args.target` are lifted automatically into native identity slots and rebound as fresh handles on fire**; handles under any other key in `args` are rejected.
+    - `opts` (`table`, optional) — Accepts `scope` (defaults to `"character"` when `actor` is present, else `"world"`), `actor`, `participants` (map of extra `GameHandle` roles), and `interval_turns`.
+- **Returns**
+    - Integer persistent `task_id`.
+
+#### `hooks.every(spec)`
+
+Registers a persistent recurring hook schedule during Mod loading (`world` or `character` scope).
+
+- **Parameters (`CcbHookEveryOptions`)**
+    - `spec.id` (`string`) — Required target hook ID.
+    - `spec.scope` (`'world'|'character'`) — Required persistence scope.
+    - `spec.interval` (`integer | fun(p: table): integer`) — Required turn interval or function returning turns (floored and clamped to `>= 1`).
+    - `spec.start_key` (`string`, optional, `world` only) — World guard key preventing duplicate scheduling on reload (defaults to `"__ccb_every_started:" .. spec.id`).
+    - `spec.deact_key` (`string`, optional) — Deactivation flag checked in `ccb.state` and global native variables; returning `false` from `run` **never** cancels future cycles—set `deact_key` or `stop_when` instead.
+    - `spec.stop_when` (`fun(p: table): boolean`, optional, `world` only) — Evaluated after each tick; returning `true` stops subsequent scheduling.
+    - `spec.args` (`table`, optional, `world` only) — Static arguments passed to each world tick.
+    - `spec.legacy_due_key` (`string`, optional, `character` only) — Adopts a legacy `__ccb_recurring_<uint64>` character due key from older saves.
+    - `spec.avatar_only` (`boolean`, optional, `character` only) — **Defaults to `true`**; set `false` to run across all characters.
+
+---
+
+## Standard Utility Modules
+
+Four dependency-free helper modules ship under `data/lua/std/` and can be required from any Mod file.
+
+### Table Utilities
+
+Loaded via `local tutil = require("std.table")` (all 6 exported functions):
+
+```lua
+local tutil = require("std.table")
+
+local copy = tutil.shallow_copy({ a = 1 })                   -- New single-level copy (returns {} safely if nil)
+local cfg = tutil.merge_missing({ a = 1 }, { a = 9, b = 2 }) -- Fills missing b = 2 without overwriting a = 1
+local arr = tutil.extend({ "x" }, { "y", "z" })              -- Appends in place onto dst: { "x", "y", "z" }
+```
+
+- **`shallow_copy(tbl)`**: Returns a new shallow copy of `tbl`, or `{}` when `tbl` is `nil` or not a table.
+- **`merge_missing(dst, src)`**: Copies `src[k]` into `dst[k]` only where `dst[k] == nil`; mutates and returns `dst`.
+- **`merge_into(dst, src)`**: Copies all keys from `src` into `dst`, overwriting existing keys; mutates and returns `dst`.
+- **`extend(dst, list)`**: Appends array items `1..#list` onto `dst`; mutates and returns `dst`.
+- **`contains(list, target)`**: Returns `true` if `target` appears in `1..#list`, else `false` (safe on non-tables).
+- **`is_empty(tbl)`**: Returns `true` when `tbl` is not a table or `next(tbl) == nil`.
+
+### Math and Time Utilities
+
+Loaded via `local mutil = require("std.math")` (all 6 exported functions):
+
+```lua
+local mutil = require("std.math")
+
+local next_val = mutil.apply_op(10, 3, "+=")             -- Evaluates to 13 (nil or "=" assigns val directly)
+local dist = mutil.rl_dist(pos_a, pos_b)                 -- Same-z 2D Chebyshev distance (999999 across z-levels)
+local to_dawn = mutil.time_until_named("sunrise", false) -- Remaining duration in turns until next sunrise
+```
+
+- **`apply_op(cur, val, op?)`**: Evaluates an assignment operator: returns `val` when `op` is `"="` or `nil`, and supports `"+="`, `"-="`, `"*="`, `"%="`, and `"/="` (fallback branch divides `cur / val`).
+- **`round_half_away(v)`**: Rounds `v` to the nearest integer with ties rounded away from zero (`2.5 -> 3`, `-2.5 -> -3`).
+- **`clamp(v, lo, hi)`**: Clamps `v` into `[lo, hi]`.
+- **`rl_dist(a, b)`**: Returns 2D Chebyshev distance `max(|dx|, |dy|)` when both points exist and `a.z == b.z`; returns `999999` otherwise.
+- **`time_since(point_turns, unit_div?)`**: Returns `ccb.services.turn() - point_turns` (divided by `unit_div` when provided and `~= 1`), or `-1` when `point_turns == nil`.
+- **`time_until_named(kind, is_since?)`**: Returns turns until (or turns elapsed since, when `is_since == true`, wrapping negative deltas by `+86400`) one of 6 named daily landmarks: `"midnight"`, `"noon"`, `"sunset"`, `"sunrise"`, `"night_time"`, or `"daylight_time"`.
+
+### Variable and ID Utilities
+
+Loaded via `local vutil = require("std.variables")`, wrapping `services.types.id` and `services.variables` (all 11 exported functions):
+
+```lua
+local vutil = require("std.variables")
+
+-- Resolve an optional Mod's flag ID safely: returns nil instead of throwing if unregistered
+local flag = vutil.safe_id("json_flag", "OPTIONAL_MOD_FLAG")
+-- Unwrap the two-level services.variables envelope, falling back to 0 when unset
+local count = vutil.get_num(avatar, "my_counter", 0)
+-- Persist the incremented counter on the character handle (passing nil deletes the key)
+vutil.set_var("character", avatar, "my_counter", count + 1)
+```
+
+- **`safe_id(kind, name)`**: Calls `services.types.id(kind, name)` inside `pcall` and checks `:is_valid()`; returns `nil` instead of throwing when `name` is empty or unknown.
+- **`global_num(key, default_val?)`**: Reads a global numeric variable, defaulting to `default_val` (`0` if omitted).
+- **`global_str(key, default_val?)`**: Reads a global string variable, defaulting to `default_val` (`""` if omitted).
+- **`get_num(actor, key, default_val?)`**: Reads a numeric variable on `actor`, defaulting to `default_val` (`0` if omitted or `actor == nil`).
+- **`get_num_opt(actor, key)`**: Reads a numeric variable on `actor`, returning `nil` when unset or `actor == nil`.
+- **`get_str(actor, key, default_val?)`**: Reads a string variable on `actor`, defaulting to `default_val` (`""` if omitted or `actor == nil`).
+- **`set_var(scope, actor, key, val)`**: Writes or deletes a variable on `"global"` or `actor`. Passing `val == nil` removes the key; booleans convert to `1` / `0`.
+- **`var_exists(scope, actor, key)`**: Returns `true` when `key` exists on `"global"` or `actor`.
+- **`get_tripoint(scope, actor, key)`**: Reads a stored `TripointCoord` variable from `"global"` or `actor`, or `nil` when absent.
+- **`parse_tripoint_if_string(v)`**: Passes coordinate `userdata` through unchanged, or parses legacy `"x, y, z"` / `"(x, y, z)"` strings into `services.coords.tripoint_abs_ms(x, y, z)`.
+- **`adjust_tripoint_axis(scope, actor, key, axis, val, op?)`**: Reads a stored tripoint (defaulting to `(0, 0, 0)`), updates `"x"`, `"y"`, or `"z"` via `apply_op` + `round_half_away`, and writes back a `tripoint_abs_ms`.
+
+### Task Migration Utilities
+
+Loaded via `local tm = require("std.task_migrations")`. **Requiring this module automatically runs `install_default_migrations()`** to register silent retirements for deleted Shadow/Reclaimer tasks and RC5 save migrations (all 8 exported functions + 1 constant table):
+
+```lua
+local tm = require("std.task_migrations")
+
+-- Rewrite queued tasks from older saves onto a new ccb_hooks target during save validation
+tm.migrate_task("my_mod", "eoc:EOC_OLD_TIMER", "my_mod:timers.on_fire", {
+    owner = "my_mod",
+    map_args = function(args)
+        -- Convert legacy "x, y, z" coordinate strings into typed tripoint_abs_ms values
+        return { target_pos = tm.parse_tripoint_if_string(args.target_pos) }
+    end,
+})
+-- Silently drop obsolete tasks from removed quests so players see no load-time warning popups
+tm.retire_task("my_mod", "eoc:EOC_DELETED_QUEST")
+```
+
+- **`migrate_task(old_owner, old_handler, target, opts?)`**: Registers a load-time task rewrite via `ccb.runtime.migrate_task_handler`. When `target` is a hook ID string, flattens legacy `task.payload.vars`, runs optional `opts.map_args(raw_args, task)`, and redirects execution to `{ hook_id = target, args = final_args, owner = opts.owner }`. Also accepts a custom rewrite function or `nil`.
+- **`migrate_world_every(old_owner, old_handler, hook_id, extra_args?, target_owner?)`**: Rewrites a legacy global recurring task (`"eoc_glob:..."`) onto a `hooks.every` world hook, merging `extra_args` and setting `__ccb_every_tick = true`.
+- **`retire_task(old_owner, old_handler)`**: Silently drops an obsolete queued task on save load without warning popups.
+- **`retire_tasks(entries)`**: Silently retires an array of `{ old_owner, old_handler }` pairs.
+- **`parse_tripoint_if_string(v)`**: Re-exported from `std.variables` for convenience in `map_args`.
+- **`install_retired_shadow_reclaimer_tasks()`** / **`install_rc5_task_migrations()`** / **`install_default_migrations()`**: Install built-in `RETIRED_SHADOW_RECLAIMER_TASKS` (39 `{ owner, handler }` pairs) and core RC5 task rescues (already invoked automatically on module load).
+
+---
+
+## Domain Formulas and Phases
+
+High-frequency numeric formulas and content lifecycle phases bind directly to `ccb.runtime.handler(id, fn)`. Forward to `hooks.call` or `hooks.query` inside your handler whenever you want downstream Mods to wrap or override that behavior.
+
+### Magic and Spell Formulas
+
+Bind handler IDs on `define_magic_type` / `MagicType` or override per spell on `define_spell` / `Spell`. Lookup precedence is **spell handler → `magic_type` handler → built-in default**:
+
+```lua
+local ccb = require("ccb")
+
+-- Casting XP formula handler: must return a finite non-negative integer clamped to [0, 2147483647]
+ccb.runtime.handler("my_cast_xp", function(ctx)
+    return math.min(2147483647, math.max(0, math.floor((ctx.input or 0) * 1.5)))
+end)
+
+-- Bind shared magic-system formulas and failed-cast fractions in *.data.lua
+ccb.content.define_magic_type {
+    id = "my_sorcery",
+    casting_xp_formula = "my_cast_xp",
+    failure_cost_fraction = 0, -- Lose 0% energy on a failed cast (defaults to 0)
+    failure_experience_fraction = 0.2, -- Award 20% casting XP on failure (defaults to 0.2)
+}
+```
+
+- **Payloads & numeric bounds**:
+    - `get_level_formula` (`phase = "level_for_experience"`, `ctx.experience`), `exp_for_level_formula` (`phase = "experience_for_level"`, `ctx.level`), and `casting_xp_formula` (`phase = "casting_experience"`): receive `{ magic_type_id, spell_id, phase, input, caster, ... }` and must return a finite non-negative value in `[0, 2147483647]`.
+    - `failure_chance_formula` (`phase = "failure_chance"`): must return a finite number clamped to `[0.0, 1.0]`.
+    - Failure costs & backlash: `define_magic_type` supports `failure_cost_fraction` (default `0`) and `failure_experience_fraction` (default `0.2`), while `MagicType` also exposes dynamic `:failure_cost(id)`, `:failure_experience(id)`, and `on_failure` (`{ magic_type_id, spell_id, caster }`).
+
+### Enchantment Modifiers and Vision
+
+Because `ccb.content.Enchantment` evaluates modifiers during save reconstruction before `world_ready`, declare detached inputs explicitly:
+
+```lua
+local ccb = require("ccb")
+
+-- Enchantment modifiers run during save-load character reconstruction (before world_ready)
+ccb.runtime.handler("my_ench_speed_mult", function(ctx)
+    -- Grant +0.02 speed per dodge level (defaults to 0 when the skill is untrained)
+    return (ctx.skills["dodge"] or 0) * 0.02
+end)
+
+-- Declare load_skills = { "dodge" } explicitly so ctx.skills["dodge"] is populated during save reconstruction
+ccb.content.add(ccb.content.Enchantment { id = "ENCH_AGILE_STEP", native_modifier_order = true }
+    :value("SPEED", { add_handler = "my_ench_speed_mult", load_skills = { "dodge" } }))
+```
+
+- **Modifier slots**: `:value(slot, opts)`, `:incoming_damage(type, opts)`, `:melee_damage(type, opts)`, and `:post_armor_damage(type, opts)` accept `add_handler` and `multiply_handler`; set `load_skills` (`{}` for `ctx.stats` alone) or `load_spell_levels` to enable save-reconstruction evaluation.
+- **Activation & vision**: Top-level `condition_handler` pairs with `load_character_inputs` (`ctx.character_inputs`); `:vision(opts)` accepts `distance_handler`, `condition_handler`, and `target_inputs` (`ctx.target_inputs`). Per-item constant relics (`item_instance = true`) reject dynamic numeric and distance handlers.
+
+### Martial Arts and Techniques
+
+Styles and techniques bind synchronous post-phase callbacks and tactical planners:
+
+```lua
+local ccb = require("ccb")
+
+-- Post-block phase callback invoked synchronously after native martial-art block buffs apply
+ccb.runtime.handler("my_style_on_block", function(ctx)
+    -- Verify ctx.character (GameHandle) is still valid/alive after the hit before applying side effects
+    if not ctx.character:is_valid() then return end
+end)
+
+-- In *.data.lua (or chain :on("block", id) on the MartialArt builder in main.lua)
+ccb.content.set_martial_art_handler("style_my_guard", "block", "my_style_on_block")
+```
+
+- **11 `CcbMartialArtPhase` phases**: `"static"`, `"move"`, `"pause"`, `"hit"`, `"attack"`, `"dodge"`, `"block"`, `"gethit"`, `"miss"`, `"crit"`, and `"kill"` (invoked after native phase buffs).
+- **Technique handlers**: `define_technique` accepts `when` (`CcbTechniqueCombatContext -> boolean`) and `on_apply` (`CcbTechniqueApplicationContext`); `Technique` builders support `active_when` (`CcbTechniqueConditionPayload -> boolean`), `cooldown_duration`, `charge_damage` (`1..max_multiplier`), `grapple_plan` (`CcbTechniqueGrapplePlan`), and `position_plan` (`CcbTechniquePositionPlan`).
+
+### Content Interaction Callbacks
+
+| Domain | Field or Builder Method | Payload & Return Contract |
 | --- | --- | --- |
-| **Spells** | `define_spell` / `Spell`: `impact_handler` / `:lua_impact(id)`, `caster_when`, `target_when` (and `:caster_when(id, msg)`, `:target_when(id, msg)`) | `impact_handler` / `lua_impact` runs per impacted tile: `{ caster, target_creature?, spell, target (bubble coord), level }`. `caster_when` / `target_when` receive `{ speaker, interlocutor, has_speaker, has_interlocutor, spell, phase }` and return `boolean`. |
-| **Examine (Terrain / Furniture)** | `Terrain:on_examine(id)`, `Furniture:on_examine(id)`, ordered `examine_handler` | Receives `CcbTileExamineContext`: `{ target_kind ("terrain"|"furniture"), target_id, terrain_id, furniture_id, character, position (abs_ms) }`. |
-| **Items** | `Item:on_use(id, label?, desc?, opts?)`, `Item:on_tick(id)`, `Item:on_consume(id, label?)`, static `on_consume` | `on_use` / `on_tick` receive `{ item, character?, position }` (`character` is `nil` when uncarried; `on_tick` positive integer return retains engine charge/destruction policy; `on_use` returns move cost). |
-| **Addictions** | `AddictionType:tick_policy(id)` | Receives `{ addiction_type_id, intensity, sated_turns, character }`; must return `boolean` (whether the tick produced an observable effect). |
-| **Vehicle Parts** | `VehiclePart { on_activate = id }` | Receives `{ part_id, part_index, character, vehicle (GameHandle), mount (vehicle_mount_ms) }`. |
-| **Overmap Terrain & Specials** | `OvermapTerrain { on_entry = id, on_exit = id }`, `OvermapSpecial { condition_handler = id, on_place = id }` | Terrain entry/exit receives `{ terrain_id, phase ("entry"|"exit"), character, old_position (abs_omt), new_position (abs_omt) }`. Special condition/placement receives `{ special_id, phase ("condition"|"placement"), position (abs_omt), rotation, city_name, city_size, city_population }` (`condition_handler` returns `boolean`). |
-| **Snippets** | `SnippetCategory` entry field `on_examine = id` | Receives `SnippetExaminePayload`: `{ snippet_id, category_id, item_type_id, character }`. |
+| **Spells** | `impact_handler` / `:lua_impact(id)`, `caster_when`, `target_when` | Per-tile impact `{ caster, target_creature?, spell, target, level }`; predicates return `boolean` |
+| **Terrain & furniture** | `examine_handler` / `:on_examine(id)` | `{ target_kind, target_id, terrain_id, furniture_id, character, position }` |
+| **Traps** | `TrapDefinition:on_trigger(id)` | `{ trap_id, position, creature?, trigger_kind }`; return `true` to continue native action, `false`/`nil` when handled |
+| **Items** | `:on_use`, `:on_tick`, `:on_consume` | `{ item, character?, position }` (`on_use` returns charges/cost; `on_tick` returns positive int retention policy) |
+| **Addictions** | `AddictionType:tick_policy(id)` | `{ addiction_type_id, intensity, sated_turns, character }`; must return `boolean` |
+| **Missions** | `MissionDefinition:start_with` / `finish_with` / `fail_with`, `complete_when` | Phase payload `{ mission = MissionToken, mission_type, phase, character, giver? }`; `complete_when` is read-only |
+| **Vehicle parts** | `VehiclePart { on_activate = id }` | `{ part_id, part_index, character, vehicle, mount }` |
+| **Overmap tiles & specials** | `on_entry`, `on_exit`, `condition_handler`, `on_place` | Uses `abs_omt` coordinates; `condition_handler` must return `boolean` |
+| **Snippets** | `SnippetCategory` entry `on_examine = id` | `{ snippet_id, category_id, item_type_id, character }` |
 
-## Native Lua Spell & Magic-Type Formula Handlers (Replacing `jmath`)
+---
 
-All legacy `jmath` / `MathFunction` JSON & Lua registrations have been removed. `define_magic_type` / `MagicType` and per-spell overrides on `define_spell` / `Spell` bind named `ccb.runtime.handler` callbacks directly:
+## Built-In World Event Hooks
 
-- **`define_magic_type` fields**: `get_level_formula`, `exp_for_level_formula`, `casting_xp_formula`, `failure_chance_formula`, `on_failure`.
-- **`MagicType` builder methods**: `:progression(level_for_experience_id, experience_for_level_id)`, `:casting_experience(id)`, `:failure_chance(id)`, `:failure_cost(id)`, `:failure_experience(id)`, `:on_failure(id)`.
-- **`define_spell` / `Spell` per-spell overrides**: `get_level_formula`, `exp_for_level_formula` (also valid when a spell has no `magic_type` / `energy_source = "NONE"`). Resolution precedence: per-spell handler -> `magic_type` handler -> engine built-in log/exp fallback.
-- **Handler payload**:
-  ```lua
-  -- ctx passed to formula handlers
-  {
-      magic_type_id = string, -- "" when spell has no magic_type
-      spell_id = string,
-      phase = "level_for_experience"
-          | "experience_for_level"
-          | "casting_experience"
-          | "failure_chance"
-          | "failure_cost"
-          | "failure_experience",
-      input = number,
-      experience = number?, -- set when phase == "level_for_experience"
-      level = number?,      -- set when phase == "experience_for_level"
-      caster = GameHandle?,
-  }
-  ```
-- **Native numeric bounds (`invoke_magic_type_number_handler`)**:
-  - Handlers must return **exactly one** finite number `>= 0.0`.
-  - `"level_for_experience"`, `"experience_for_level"`, and `"casting_experience"` must not exceed `INT_MAX` (`2147483647`). Native callers floor `level_for_experience` to `>= 0`, return `0` directly when `exp_for_level(0)` is queried, and ceil `experience_for_level`.
-  - `"failure_chance"` must lie in `[0.0, 1.0]`; clamp computed chances inside `[0.0, 1.0]` in Lua before returning.
+Core `dda` scripts expose portal storms, delayed LIXA hallway unfolding, and camp construction completions as public `ccb_hooks` so add-ons can customize them via `hooks.wrap` or `hooks.override`:
 
-## Standalone Procedural Event & Timer Hooks (L5)
-
-Beyond content-bound callbacks and dialogue logic, standalone procedural event listeners (`ccb.runtime.on`, `ccb.runtime.hook`) and delayed/recurring timers (`hooks.schedule`) across `dda` and bundled Mods expose typed `ccb_hooks` extension points so downstream Mods can inspect, `wrap`, or `override` world-simulation steps without copying core scripts.
-
-### Key Core Procedural Hook Families (`dda`)
-
-| Hook ID | Kind | `params` Schema | Role |
+| Built-In Hook ID | Kind | Parameters | Purpose |
 | --- | --- | --- | --- |
-| `dda:portal_storm.start` | `"action"` | `{ actor = "creature?" }` | Activates a portal storm and schedules `dda:portal_storm.end_due`. |
-| `dda:portal_storm.stop` | `"action"` | `{ actor = "character?" }` | Ends an active portal storm and invokes `dda:portal_storm.worsen`. |
-| `dda:portal_storm.begin_early` | `"action"` | `{ actor = "character?" }` | Picks storm center and delegates to `dda:portal_storm.finish_early`. |
-| `dda:portal_storm.finish_early` | `"action"` | `{ actor = "character?" }` | Sets early portal storm warning state and schedules `dda:portal_storm.start_due`. |
-| `dda:portal_storm.worsen` | `"action"` | `{ actor = "character?" }` | Scales post-storm strength, duration, or distance thresholds. |
-| `dda:portal_storm.cycle` | `"action"` | `{ actor = "character?" }` | Periodic portal storm cycle step (dispatches `begin_early` or `worsen`). |
-| `dda:portal_storm.cycle_interval` | `"action"` | `{}` | Returns integer turn delay until the next cycle (`action`, not `query`, because it uses `services.random`). |
-| `dda:portal_storm.end_due` | `"action"` | `{ actor = "character?" }` | Scheduled timer target that ends the active portal storm via `dda:portal_storm.stop`. |
-| `dda:lixa_hallway.unfold_hallway` | `"action"` | `{ actor = "character", stage = "integer" }` | Delayed map-unfold step for the LIXA infinite corridor. |
-| `dda:mission_construction.finish_isherwood_wall` | `"action"` | `{ actor = "character?" }` | Delayed completion callback for Isherwood wall construction. |
+| `dda:portal_storm.start` / `stop` | `"action"` | `{ actor = "creature?" / "character?" }` | Start or end a portal storm |
+| `dda:portal_storm.begin_early` / `finish_early` | `"action"` | `{ actor = "character?" }` | Early warning and storm center placement |
+| `dda:portal_storm.worsen` / `cycle` | `"action"` | `{ actor = "character?" }` | Escalate storm intensity or run periodic checks |
+| `dda:portal_storm.cycle_interval` | `"action"` | `{}` | Compute next storm delay (uses RNG, so `action`) |
+| `dda:portal_storm.end_due` | `"action"` | `{ actor = "character?" }` | Scheduled storm termination entry point |
+| `dda:lixa_hallway.unfold_hallway` | `"action"` | `{ actor = "character", stage = "integer" }` | Staged delayed LIXA hallway expansion |
+| `dda:mission_construction.finish_isherwood_wall` | `"action"` | `{ actor = "character?" }` | Delayed Isherwood wall construction callback |
 
-### L5 Design & Compatibility Rules
+<details>
+<summary>For engine contributors: dual-path fast dispatch and handle rebinding internals</summary>
 
-- **Thin runtime adapters**: Engine lifecycle subscriptions (`ccb.runtime.on`, `ccb.runtime.hook`) and content-referenced handlers (`on_start`, `on_examine`, `lua_impact`) stay thin 1–3 line adapters delegating to `hooks.call` / `hooks.query`.
-- **Prefer `hooks.wrap` across sibling Mods**: Total-conversion and expansion Mods customizing shared `dda:portal_storm.*` hooks (for example, `innawood:portal_storm.worsen` wrapping `dda:portal_storm.worsen`) use `hooks.wrap` rather than `hooks.override` so independent sibling Mods compose with zero conflict warnings.
-- **RNG-bearing interval calculators use `kind = "action"`**: Because `hooks.query` enforces `purity_guard` (forbidding `services.random`), hooks that roll randomized delays (such as `dda:portal_storm.cycle_interval`) must declare `kind = "action"`.
-- **Per-object pure data callbacks remain outside `HookRegistry`**: High-frequency enchantment evaluators, spell-math formulas, technique predicates, and monster-attack predicates remain direct `ccb.runtime.handler` callbacks rather than global hooks.
-- **Savegame task migration**: Every standalone timer converted from `ccb.tasks.after*` to `hooks.schedule` registers a `task_migrations.migrate_task(old_owner, old_handler, new_hook_id)` rule in `<Mod>/migrations/task_handlers.lua` (required from `main.lua`, using the Mod's exact runtime `id` as `old_owner`, e.g., `"ccb"` for `dda` and `"innawood"` for `innawood`).
+- **Same-state zero-boundary fast path**: When winning `when`, `run`, and all `wrappers` (or `event` `listeners`) live inside the caller's `sol::state` (`single_state == true`), `ccb_hooks.lua` compiles a pure Lua closure chain at `hooks_frozen` with zero C++ boundary overhead.
+- **Cross-state slot dispatch**: When providers span multiple Mod `sol::state` instances, C++ `HookRegistry` marshals parameters by integer `slot_id` and advances `next(p)`. Both paths share `max_hook_depth = 64`.
+- **Lossless task handle rebinding**: `hooks.schedule` detects `userdata` exposing `.is_valid` and `.identity_generation`, lifts `actor` and `target` into native `actor_handle` and `participant_handles`, and injects `HookReboundHandle` at fire time without mutating saved `task.payload`.
+- **Purity guard**: `native.with_purity` blocks `services.random.*`, `services.message*`, `services.variables.set*`, `ccb.state.*.set`, `ccb.tasks.*`, and `hooks.schedule` during `hooks.query`.
+
+</details>

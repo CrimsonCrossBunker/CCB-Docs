@@ -1,14 +1,20 @@
 {% extends "main.html" %}
 {% block content %}
-  <h1>{{ "页面未找到" if config.extra.site_language == "zh_CN" else "Page not found" }}</h1>
-  <p>{{ "这个地址可能属于已迁移的旧文档。站点会在迁移目录中查找替代页面。" if config.extra.site_language == "zh_CN" else "This URL may belong to migrated documentation. The site will check the migration catalog for a replacement." }}</p>
+  {% set is_zh = config.extra.site_language == "zh_CN" %}
+  {% set lang_root = config.extra.catalog_root_url if is_zh else config.extra.catalog_root_url ~ "en/" %}
+  <h1>{{ "页面未找到" if is_zh else "Page not found" }}</h1>
+  <p>{{ "这个地址可能属于已迁移或已退役的旧文档。站点会在重定向目录中查找替代页面。" if is_zh else "This URL may belong to migrated or retired documentation. The site will check the redirect catalog for a replacement." }}</p>
   <div
     data-ccb-migration-map="{{ config.extra.catalog_root_url }}ai/redirects.json"
     data-ccb-base-path="{{ config.extra.catalog_base_path }}"
     data-ccb-language="{{ config.extra.site_language }}">
   </div>
   <p class="ccb-migration-result" data-ccb-migration-result hidden>
-    <a href="#">{{ "打开替代页面" if config.extra.site_language == "zh_CN" else "Open the replacement page" }}</a>
+    <a href="#">{{ "打开替代页面" if is_zh else "Open the replacement page" }}</a>
   </p>
-  <p><a href="{{ config.extra.catalog_root_url }}">{{ "返回文档首页" if config.extra.site_language == "zh_CN" else "Return to documentation home" }}</a></p>
+  <ul>
+    <li><a href="{{ lang_root }}">{{ "返回文档首页" if is_zh else "Return to documentation home" }}</a></li>
+    <li><a href="{{ lang_root }}mods/">{{ "前往 Mod 实战教程" if is_zh else "Go to Modding Tutorials" }}</a></li>
+    <li><a href="{{ lang_root }}api/lua/v1/">{{ "前往 Mod API 字典" if is_zh else "Go to Mod API Dictionary" }}</a></li>
+  </ul>
 {% endblock %}

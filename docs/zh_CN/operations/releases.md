@@ -16,22 +16,21 @@ last_human_reviewer: Pending human review
 source_paths:
 - .github/workflows/release.yml
 - .github/workflows/release-android-bundle.yaml
-- doc/RELEASE_PROCESS.md
 - build-scripts/generate-release-notes.js
 source_symbols: []
 source_queries:
 - workflow_dispatch
-source_fingerprint: 32d32af9aa071d1e00b72fc6ee29147b1b8b86e358a627fd841fe6d5e8d5f877
+source_fingerprint: f6493023d5b9b72bc226f1eba8dd2b8000a74bef09091168a4622f596702c993
 authority: build-config
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 968e8122bf55cc278a9f3c5c45d8fbeedfea0f436185c719787a5f53e02533fc
+translation_source_fingerprint: 3a455b87acbc8bdcd81934278963c069a3202ee55f7b5f151e15222db858d599
 prerequisites:
 - operations.packaging
 depends_on:
@@ -54,56 +53,46 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/releases/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/operations/releases/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: .github/workflows/release.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/workflows/release.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/release.yml
 - path: .github/workflows/release-android-bundle.yaml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/workflows/release-android-bundle.yaml
-- path: doc/RELEASE_PROCESS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/RELEASE_PROCESS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/release-android-bundle.yaml
 - path: build-scripts/generate-release-notes.js
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/build-scripts/generate-release-notes.js
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28operations.releases%29%3A+&body=Document+ID%3A+operations.releases%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/build-scripts/generate-release-notes.js
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28operations.releases%29%3A+&body=Document+ID%3A+operations.releases%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 发布操作
+# 发版当天执行清单
 
-CCB experimental release workflow 由 `master` 相关 push 触发，也支持手工 dispatch。它创建
-带时间戳 prerelease metadata、根据 Git history 生成 release note、创建 GitHub release，
-再协调 translation、tileset、shader、desktop package 与 Android bundle 等 artifact。
+本页是**实际动手发版时**按顺序执行的检查清单。如果你想了解版本制度、谁有资格审批、什么时候冻结分支以及稳定版和实验版的划分规则，请先看 [发布维护政策](../maintenance/releases.md)。
 
-## 权威与顺序
+## 权威工作流
 
-`.github/workflows/release.yml` 与 `.github/workflows/release-android-bundle.yaml` 定义实际
-job、permission、dependency、artifact name 与 trigger；`doc/RELEASE_PROCESS.md` 提供背景。
-操作前始终检查 release commit 上的 workflow。
+CCB 的发布由 `.github/workflows/release.yml`（推送到 `master` 的相关路径会自动触发实验版，也支持手动选择 `experimental`、`candidate` 或 `stable` 渠道）以及 `.github/workflows/release-android-bundle.yaml`（手动触发生成 Android AAB 预发布包）定义。旧文档 `doc/RELEASE_PROCESS.md` 已不在当前 CCB 源码树中，操作前请直接核对目标提交上的工作流文件。
 
-1. 确认 target commit 与默认分支 CI；
-2. 确认 translation、shader/tile generation、version metadata 与平台 build input；
-3. 只触发预期 workflow/event，不重跑无关旧 commit；
-4. 监视每个 dependent job，保留 run URL/log；
-5. 公告前比较 release target SHA、notes range、tag、checksum、artifact set、signature 与
-   smoke test。
+## 发版执行顺序
 
-## 失败处理
+1. **确认目标提交与主干状态**：核对本次发版的准确提交哈希和默认分支 CI 结果，确认没有未解决的构建红灯。
+2. **确认前置资源作业**：检查 `compile-shaders`、`compose-tilesets` 与 `build-translations` 三个前置作业配置无误；其中 `build-translations` 产物为空或着色器文件缺失时，构建作业必须中止。
+3. **只触发需要的渠道与事件**：通过 `workflow_dispatch` 手动发版时核对 `channel` 与 `version` 参数（`candidate` 和 `stable` 必填 `version`）；不要顺手重跑无关的旧提交。
+4. **盯紧所有下游作业与发布说明**：
+   - `release` 作业会调用 `node build-scripts/generate-release-notes.js` 根据上一标签与目标提交自动生成发布说明，并创建 GitHub Release（`stable` 标为最新，`experimental` / `candidate` 标为预发布版本）。
+   - `publish-translations` 会把 `translations` 产物打包成 `ccb-translations-<timestamp>.tar.gz` 上传到对应标签。
+   - 监视 `builds` 矩阵里的全部平台任务（Windows、Linux、macOS、Android），并保存运行链接与日志。
+5. **发布公告前做最终核对**：逐项比对目标提交哈希、发布说明区间、标签名、校验和、完整产物列表、签名状态以及各平台冒烟测试结果。
 
-GitHub release 已创建不能证明所有 artifact 成功。下游失败时准确说明缺失/被替代 artifact；
-通过 PR 修 workflow/input 后有意重跑。不能在可信 release name 下上传临时本地替代品。
+## 作业失败或回滚怎么处理
 
-## 安全与权限
+- **创建了发布页面不等于全部安装包成功**：只要有任意下游平台失败，就在说明里明确写出缺失或受影响的包名；通过 PR 修好工作流或输入后重新触发，**不要**在正式版本名下手动上传本机临时打的替代包。
+- **需要撤回或修复时优先发新版本**：不要在同一标签下静默替换已发布文件。保留出问题的运行记录、校验和、决策说明与人类责任人（`Responsible human`），再发布一个修正或替代版本。
 
-release token/signing material 只留 GitHub secret/protected environment。workflow、permission、
-signing 与 destination 变化需人类审查。当前宽 permission 是安全审查目标；在 setting 与
-workflow scope 证明前，文档不能声称已实现 least privilege。
+## 权限与安全红线
 
-## 记录与回退
+- 发布令牌与 Android 签名材料只存放在 GitHub 密钥或受保护环境中，绝不写入仓库或日志。
+- 修改工作流、权限范围、签名配置或上传目标前必须经过人工审查。目前部分作业仍带有较宽的 `contents: write` 权限，在仓库设置和实际权限范围核实收紧前，文档不得宣称已实现最小权限原则。
 
-保留 release commit、tag、run ID、artifact checksum、toolchain/dependency revision、signing
-identity、Responsible human、known issue 与 supersession/rollback 决定。优先发布修正/替代
-release，不静默替换 artifact。
+## 发布后核对与归档
 
-## 验证
-
-从 published artifact 对每个平台 smoke-test，验证 data、Mod、Lua、translation、graphics/
-audio、save/load 与 upgrade。归档匹配 symbol 及诊断该准确 release 所需 docs/API snapshot。
+从已公开的下载页面拉取最终安装包，分平台做一次冒烟测试（数据、Mod、Lua、翻译、画面与声音、存档读写与升级），并归档配套调试符号表以及与该提交对应的文档和接口快照。

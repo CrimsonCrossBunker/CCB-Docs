@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: resources.translation
-title: 翻译流程
+title: 翻译构建与流水线参考
 language: zh_CN
 status: active
 doc_type: how-to
@@ -17,25 +17,28 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: Pending human review
 source_paths:
-- doc/TRANSLATING.md
 - .github/workflows/build-translations.yml
+- .github/workflows/detect-translation-file-changes.yml
 - lang/Makefile
-- src/translations.h
+- lang/split_pot.py
+- lang/validate_pot.py
+- src/domains/systems/translations.h
 source_symbols:
 - void set_language( const std::string &lang );
 source_queries:
-- Build translations
-source_fingerprint: e65370a18ee8854c2a3abf3f9b573f592a8412883f9e1822e17ca6c5eb589aa6
+- CCB-Translations
+- Translation file changes are intended
+source_fingerprint: a1e04d0b6c38fc81d07e9014f2bdc2d417eb7501c12908703d58bfcfafe5c349
 authority: build-config
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0dcd4aa5a5b6b21e0a16bb655b6b37c976bb11b76c00a5b867d211cc459ee31b
+translation_source_fingerprint: 7f23affd2dcaedbe2f2060ac29e9b147bc10584953a37bbb8178383506e9a9ee
 prerequisites:
 - cpp.localization
 depends_on: []
@@ -43,8 +46,7 @@ redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
 attribution: CCB contributors; see source paths and Git history.
-example_validation_ids:
-- cpp-tests
+example_validation_ids: []
 api_version: null
 deprecated: false
 deprecation_replacement: null
@@ -58,57 +60,55 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/translation/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/resources/translation/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
-- path: doc/TRANSLATING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/TRANSLATING.md
 - path: .github/workflows/build-translations.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/workflows/build-translations.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/build-translations.yml
+- path: .github/workflows/detect-translation-file-changes.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/detect-translation-file-changes.yml
 - path: lang/Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/lang/Makefile
-- path: src/translations.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/translations.h
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28resources.translation%29%3A+&body=Document+ID%3A+resources.translation%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/lang/Makefile
+- path: lang/split_pot.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/lang/split_pot.py
+- path: lang/validate_pot.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/lang/validate_pot.py
+- path: src/domains/systems/translations.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/systems/translations.h
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28resources.translation%29%3A+&body=Document+ID%3A+resources.translation%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 翻译流程
+# 翻译构建与流水线参考
 
-本页描述生产 translation asset；运行时 localization 语义另有页面，这里以构建文件与
-translation workflow 为权威。
+本页面向维护者和构建脚本开发者，说明 CCB 翻译文件从源码提取、拆分、合并到编译成 `.mo` 的自动化流水线。如果你只是想直接帮忙翻译游戏文本（查看 Crowdin 入口、21 个拆分模板明细或提交 PR 时的翻译规则），请前往 [本地化与 Crowdin 指南](../contributing/localization.md)。
+
+> **重要**：CCB 已彻底停用旧平台 Transifex（`.tx/config`），唯一翻译平台为 [Crowdin](https://crowdin.com/project/cataclysm-cleanwater-bomb)，同步仓库为 [CrimsonCrossBunker/CCB-Translations](https://github.com/CrimsonCrossBunker/CCB-Translations)。
 
 ## 从源码到运行时
 
-1. C++ 字符串使用 translation helper，受支持 JSON type 使用 `translation` field；
-2. `lang/update_pot.sh` 与 JSON extractor 生成源模板；
-3. 译者在已配置 CCB Transifex project 工作；
-4. `.github/workflows/build-translations.yml` 拉取 PO、拒绝无效条目、更新统计、编译 MO，
-   并发布 translation artifact；
-5. 各平台 build 消费 artifact，`src/translations.*` 选择并缓存语言。
+1. **标记可翻译文本**：C++ 代码使用标准 `gettext` 助手（`_()`、`pgettext()`、`n_gettext()`、`to_translation()` 等）；Lua 脚本使用 `ccb.content.text(...)` / `plural_text(...)` 或 `ccb.services.translate(...)` / `translate_plural(...)`，由 `tools/lua_api/extract_translations.py` 静态提取。
+2. **上传源模板**：`CCB-Translations` 仓的 `sync-sources-to-crowdin.yml` 每天运行 2 次，在主仓上依次执行 `./lang/update_pot.sh`、`lang/validate_pot.py` 和 `lang/split_pot.py split --strip-line-numbers`，将拆分后的 21 个 `.pot` 模板增量上传至 Crowdin。
+3. **拉回译文**：`CCB-Translations` 仓的 `sync-translations-from-crowdin.yml` 每 6 小时拉取 25 个语种的 `.po` 文件，逐个用 `msgfmt -c` 校验语法后写入 `translations/`，并刷新 `PROGRESS.md`。
+4. **合成与编译**：主仓的 `.github/workflows/build-translations.yml` **无需任何密钥**，浅克隆 `CCB-Translations` 后依次执行：
+   - `python3 lang/split_pot.py merge ccb-translations --output-po-dir lang/po --min-locales 20`
+   - `./lang/discard_invalid_po.sh`
+   - `./lang/update_stats.sh`
+   - `./lang/compile_mo.sh all`
+   最后把 `lang/po`、`lang/mo` 和 `src/lang_stats.inc` 打包为名为 `translations` 的构建产物上传。
+5. **打包与运行时加载**：各平台构建下载并使用该产物，游戏启动时由 `src/domains/systems/translations.h` 对应的实现负责切换并缓存当前语言。
 
-## 贡献规则
-
-有歧义英文使用 context，计数消息使用 plural helper。保持 placeholder、markup token、
-换行与语义 context 稳定。不要手改明确标为 generated 的文件，也不要用上游 resource
-名称替换 CCB 项目身份。
-
-## 本地检查
-
-仓库聚焦编译入口为：
+## 本地验证命令
 
 ```sh
+# 校验拆分与检查脚本，并检查完整模板
+python3 -m unittest lang/test_split_pot.py lang/test_validate_pot.py
+python3 lang/validate_pot.py lang/po/cataclysm-dda.pot
+
+# 编译本地翻译产物（需先准备好 lang/po）
 make -C lang -j2
 ```
 
-提取与完整 catalog refresh 可能触碰大量文件和外部 translation state；按修改运行准确
-workflow，审查 PO/POT diff；没有 credential 与 log 时不能声称完成 Transifex pull。
+> 主仓 `.github/workflows/detect-translation-file-changes.yml` 会拦截未经声明的 `lang/po/*.po` 或 `*.pot` 改动；处理方法见 [本地化与 Crowdin 指南](../contributing/localization.md)。
 
-## 验证
+## 署名与安全边界
 
-检查 extraction、invalid PO handling、MO compilation、placeholder parity、plural/context、
-localized build 与窄宽度代表性 UI。Android resource string 与 Lua i18n 是额外 pipeline，
-修改时单独验证。
-
-## 归属与维护
-
-保留译者 credit 与来源。translation service credential 只放 repository secret。外部拉取
-失败不能靠发布空/旧 artifact 隐藏；复用可信默认分支 artifact 必须在 CI log 明示。
+请保留译者署名与来源记录。所有 Crowdin 凭据只保存在 `CCB-Translations` 仓库密钥中，主仓不需要任何翻译密钥或部署密钥；上游同步失败时，绝不能用空文件或过期文件悄悄顶替。

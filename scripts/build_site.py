@@ -61,14 +61,25 @@ def navigation_for(pages: list[dict]) -> list[dict]:
     """Create deterministic MkDocs navigation from catalog entries."""
     navigation: list[dict] = []
     sections: OrderedDict[str, list[dict]] = OrderedDict()
+    section_groups: dict[str, dict[str, list[dict]]] = {}
     for page in pages:
         if page["status"] not in {"active", "stale"}:
             continue
         item = {page["title"]: page["path"]}
+        section = page["nav"]["section"]
         if page["path"] == "index.md":
-            navigation.append(item)
+            navigation.append({section: page["path"]})
             continue
-        sections.setdefault(page["nav"]["section"], []).append(item)
+        items = sections.setdefault(section, [])
+        group = page["nav"].get("group")
+        if not group:
+            items.append(item)
+            continue
+        groups = section_groups.setdefault(section, {})
+        if group not in groups:
+            groups[group] = []
+            items.append({group: groups[group]})
+        groups[group].append(item)
     navigation.extend({section: items} for section, items in sections.items())
     return navigation
 
@@ -347,18 +358,6 @@ def build_site(
         language: included_pages(catalog, language, include_drafts)
         for language in catalog["site"]["languages"]
     }
-    referenced_drafts: dict[str, list[dict]] = {}
-    if not include_drafts:
-        referenced_drafts = {
-            language: [
-                page
-                for page in catalog["pages"]
-                if page["language"] == language
-                and page["status"] == "draft"
-                and page["id"] == "migration.filtered-history-experiment"
-            ]
-            for language in catalog["site"]["languages"]
-        }
     published = [
         page
         for pages in pages_by_language.values()
@@ -391,7 +390,6 @@ def build_site(
             pages_by_language[language],
             output,
             strict,
-            referenced_drafts.get(language),
         )
         print(f"built {language} site at {built}")
     sitemap = write_sitemap(catalog, output)

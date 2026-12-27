@@ -24,17 +24,17 @@ source_paths:
 source_symbols:
 - 'class inventory : public visitable'
 source_queries: []
-source_fingerprint: 2378c805995b807953bb8bd3dd141e23609eb4f28e9b06f615c0ff13d1894564
+source_fingerprint: 140faab470e5f029fa1230f378e0c729f63ccbbd10beafab8ec20ef2ff2752cc
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 341a71a792805ba9ca1efa3003d0b1fbb30703d8656ba2c49ab3693ed508f32e
+translation_source_fingerprint: 9a6269113cd0dc68acddb7c9bc2d38d5ade05732a1cf2633b46fe21176bacb25
 prerequisites:
 - cpp.items
 depends_on: []
@@ -57,72 +57,54 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/inventory/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/inventory/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/items/inventory.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/items/inventory.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/items/inventory.h
 - path: src/domains/items/inventory.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/items/inventory.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/items/inventory.cpp
 - path: src/domains/character/character_inventory.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/character_inventory.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/character_inventory.cpp
 - path: src/domains/crafting/temp_crafting_inventory.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/crafting/temp_crafting_inventory.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/crafting/temp_crafting_inventory.h
 - path: tests/advanced_inventory_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/advanced_inventory_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.inventory%29%3A+&body=Document+ID%3A+cpp.inventory%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/advanced_inventory_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.inventory%29%3A+&body=Document+ID%3A+cpp.inventory%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Inventory 子系统
 
-## 职责
+## 它负责什么（3 句话看懂）
 
-`inventory`（`src/domains/items/inventory.h`）为角色与临时制作视图组织物品堆叠（stack），负责插入、移除、合并、invlet 分配、伪工具合成、搜索以及带脏标记的查询缓存；它与单口袋容器（`item_pocket`）及 L3 展示菜单（`src/legacy_frontends/inventory_ui.cpp`）严格分层。
+`inventory`（库存集合）就是帮角色整理物品堆叠的“总台账”：它负责合并同类物品、分配物品快捷键字母（`invlet`）、维护带脏标记的数量和品质查询缓存，以及在做手工时把周围地上的材料临时凑成一个视图。单个背包隔层能装多大的东西由 [Item pocket 子系统](pockets.md) 负责，而在屏幕上画出背包窗口则隔离在 `src/legacy_frontends/inventory_ui.cpp` 里。
 
-## 入口点
+## 最常用的场景与源码入口
 
-- 核心结构：`src/domains/items/inventory.h`、`src/domains/items/inventory.cpp`
-- 角色集成：`src/domains/character/character_inventory.cpp`、`src/domains/character/char_inv_*.cpp`
-- 临时制作库存：`src/domains/crafting/temp_crafting_inventory.h`、`src/domains/crafting/temp_crafting_inventory.cpp`
-- 展示层（L3 隔离）：`src/legacy_frontends/inventory_ui.cpp`、`src/legacy_frontends/advanced_inv.cpp`
+| 你想改什么 | 先看哪个文件 |
+| --- | --- |
+| 物品堆叠容器、合并与快捷键字母规则 | `src/domains/items/inventory.h`、`src/domains/items/inventory.cpp` |
+| 角色持有背包与日常操作封装 | `src/domains/character/character_inventory.cpp`、`src/domains/character/char_inv_*.cpp` |
+| 制作时汇总周围材料与工具的临时视图 | `src/domains/crafting/temp_crafting_inventory.h`、`temp_crafting_inventory.cpp` |
+| 界面显示过滤（表现层隔离） | `src/legacy_frontends/inventory_ui.cpp`、`src/legacy_frontends/advanced_inv.cpp` |
 
-## 数据所有权
+- `inventory` 与 `item` 一样实现了 `visitable`（可遍历接口），让搜寻材料时不用关心物品到底装在身上哪个口袋里。
 
-`inventory` 拥有内部 `std::list<item>` 物品堆。`Character` 拥有持久库存；临时制作库存仅保存来源映射或临时伪物品引用，不是地图或载具物品的权威所有者。
+## 核心规则与避坑点
 
-## 依赖
+- **每件物品只属于一个权威容器**：`inventory` 内部用 `std::list<std::list<item>>`（`invstack`）存真实物品堆，但**临时制作库存**只存来源引用或临时凑出来的工具快照，不能当成地图或载具物品的真正所有者。
+- **改了内容就必须把缓存标脏**：任何插入、扣除或合并操作都要失效排序、数量、充能与工具品质缓存，否则制作界面会误判材料够不够。
+- **快捷键字母（`invlet`）要避让冲突**：批量插入时也要遵守保留字母与碰撞检查规则；同一堆里的物品必须满足严格等价性。
+- **转移失败必须完整回滚**：成组扣除或移动物品时使用带回滚保障的路径，避免凭空复制或吞掉物品（参考 `inventory_transaction` 测试）。
 
-依赖 `item` 堆叠、`visitable` 遍历、`clzones`、`crafting` 需求、角色 invlet 规则与 `item_location`。
+## 完整工程细节（持久化 / 性能 / 验证）
 
-## 生命周期
-
-物品经历插入、重堆叠、查询、扣除与移除；任何变更函数必须把排序与数量/品质缓存标脏；临时制作库存按当前作用域重建。
-
-## 不变量
-
-- 每个物品实例仅归属一个权威容器；同一 stack 内的物品必须满足严格堆叠等价性。
-- invlet 分配遵守碰撞与保留规则；mutator 必须失效 amount、charge、quality 与排序缓存。
-- 事务性物品转移失败时完整回滚（参见 `inventory_transaction_test`）。
-
-## 扩展点
-
-仅当 `visitable` 与 `item_location` 接口无法表达时才扩展聚焦查询；显示过滤留在 L3 `inventory_ui.cpp`，容器容纳规则留在 `item_pocket`。
-
-## 序列化
-
-`inventory` 随宿主 `Character` 持久化，而非全局单例；临时制作库存与查询缓存读取后重建，严禁持久化临时引用。
-
-## 验证
+- **持久化**：持久库存随所属 `Character`（角色）保存，不是全局单例；临时制作库存与查询缓存都在读档后按需重建，绝不写入存档。
+- **扩展边界**：只有当 `visitable` 和 `item_location` 表达不了时才扩展新查询；展示过滤留在界面层 `inventory_ui.cpp`，容器容纳规则留在 `item_pocket`。
+- **性能**：`form_from_map`（从周围地图搜集材料）、重新堆叠（restack）以及递归遍历是制作和开背包时最耗时的操作，尽量使用批量路径并避免重复扫图。
+- **验证命令**：
 
 ```sh
 # validation: cpp-tests
 ctest --test-dir out/standalone --output-on-failure -R "inventory_transaction"
 ./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[inventory]" --rng-seed 20261207
 ```
-
-## 性能
-
-`form_from_map`、restack 与递归 `visit` 常主导制作及背包界面的延迟。使用批量插入路径时须遵守 invlet 顺序与失效约束。
-
-## CCB 差异
-
-CCB 已将 `inventory` 与 `character_inventory` 分别划归 `src/domains/items/` 与 `src/domains/character/`，并将展示菜单隔离在 L3 `src/legacy_frontends/`，同时补充了材料预留与事务回滚测试保障。

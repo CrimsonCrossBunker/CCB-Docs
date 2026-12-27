@@ -11,9 +11,13 @@ theme:
   language: zh
   font: false
   features:
-    - navigation.indexes
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
+    - navigation.indexes
     - navigation.top
+    - toc.follow
+    - search.suggest
     - search.highlight
     - search.share
     - content.code.copy
@@ -44,6 +48,7 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      toc_depth: 3
   - pymdownx.details
   - pymdownx.highlight:
       anchor_linenums: true

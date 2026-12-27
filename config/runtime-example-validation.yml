@@ -1,6 +1,6 @@
 schema_version: 1
 source_repository: CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
+source_commit: 190733344837853438b0954ab27d54926f060802
 pending_source_pr: null
 build_backend: cmake_headless
 command_timeout_seconds: 300
@@ -26,4 +26,3 @@ validator_paths:
   - tools/lua_api/test_check_cmake_contract.py
 examples:
   - ccb_docs_lua_example
-  - ccb_docs_json_eoc_example

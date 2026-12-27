@@ -21,10 +21,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from generate_catalog import content_body  # noqa: E402
 from generate_lua_platform_v1_reference import (  # noqa: E402
     CONFIG_PATH,
+    GLOSSARY_PATH,
     LANGUAGES,
     LuaReferenceError,
+    SERVICE_DESCRIPTIONS,
+    SNIPPETS_PATH,
     load_and_validate_contract,
     load_config,
+    load_glossary,
+    load_hooks_contract,
+    load_snippets,
     main as generator_main,
     parse_declarations,
     partition_contract,
@@ -62,6 +68,16 @@ CLASS_INDEX_MARKER_RE = re.compile(r"<!-- ccb-lua-class-index:([A-Za-z0-9_]+) --
 FUNC_INDEX_MARKER_RE = re.compile(
     r"<!-- ccb-lua-func-index:([A-Za-z0-9_]+\.[A-Za-z0-9_]+) -->"
 )
+HOOKS_SUMMARY_RE = re.compile(
+    r"<!-- ccb-hooks-summary: classes=(\d+) functions=(\d+) engine_hooks=(\d+) -->"
+)
+HOOK_CLASS_MARKER_RE = re.compile(r"<!-- ccb-hook-class:([A-Za-z0-9_]+) -->")
+HOOK_FUNC_MARKER_RE = re.compile(r"<!-- ccb-hook-function:([A-Za-z0-9_]+\.[A-Za-z0-9_]+) -->")
+HOOK_CLASS_INDEX_RE = re.compile(r"<!-- ccb-hook-class-index:([A-Za-z0-9_]+) -->")
+HOOK_FUNC_INDEX_RE = re.compile(
+    r"<!-- ccb-hook-func-index:([A-Za-z0-9_]+\.[A-Za-z0-9_]+) -->"
+)
+NATIVE_HOOK_MARKER_RE = re.compile(r"<!-- ccb-native-hook:([a-z0-9_]+) -->")
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#([^)]+))?\)")
 
 
@@ -231,6 +247,41 @@ def write_fixture_contract(
     (repo / "data/lua/types").mkdir(parents=True, exist_ok=True)
     (repo / "data/lua/reference").mkdir(parents=True, exist_ok=True)
     (repo / "data/lua/types/ccb_platform_v1.d.lua").write_text(dlua_text, encoding="utf-8")
+    (repo / "data/lua/types/ccb_hooks.d.lua").write_text(
+        "\n".join(
+            [
+                "---@meta",
+                "---@class CcbHookCallOptions",
+                "---@field optional? boolean Optional flag.",
+                "---@class CcbHooksSdk",
+                "local ccb_hooks = {}",
+                "---Call hook.",
+                "---@param id string",
+                "function ccb_hooks.call(id) end",
+                "return ccb_hooks",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (repo / "data/lua/ccb_hooks.lua").write_text(
+        'local TYPE_CHECKS = {\n    any = function(v) return v ~= nil end,\n}\n',
+        encoding="utf-8",
+    )
+    (repo / "src/scripting/lua_platform/rt_hooks").mkdir(parents=True, exist_ok=True)
+    (repo / "src/scripting/lua_platform/hook_registry.cpp").write_text(
+        'std::string HookRegistry::normalize_prefix( std::string_view mod_id )\n{\n'
+        '    if( lower == "ccb" ) {\n        return "dda";\n    }\n    return lower;\n}\n',
+        encoding="utf-8",
+    )
+    (repo / "src/scripting/lua_platform/hook_registry.h").write_text(
+        "inline constexpr std::size_t max_hook_depth = 64;\n",
+        encoding="utf-8",
+    )
+    (repo / "src/scripting/lua_platform/rt_hooks/hook_specs.cpp").write_text(
+        '{ "on_game_started", script_hook_mode::observe, {} },\n',
+        encoding="utf-8",
+    )
     (repo / "data/lua/reference/ccb_platform_api_v1.json").write_text(
         json.dumps(contract, indent=2) + "\n", encoding="utf-8"
     )
@@ -246,7 +297,12 @@ class LuaPlatformV1ReferenceTests(unittest.TestCase):
         for token in FORBIDDEN_RETIRED_TOKENS:
             self.assertNotIn(token, raw_cfg)
         orders = [vol["order"] for vol in config["volumes"]]
-        self.assertEqual(orders, list(range(20, 27)))
+        self.assertEqual(orders, [*range(112, 123), 124, 129])
+        self.assertEqual(config["hooks_page"]["order"], 123)
+        self.assertEqual(
+            config["nav_sections"],
+            {"zh_CN": "Mod API 字典", "en": "Mod API Dictionary"},
+        )
 
         catalog = yaml.safe_load((ROOT / "docs-catalog.yml").read_text(encoding="utf-8"))
         entries = [
@@ -254,7 +310,7 @@ class LuaPlatformV1ReferenceTests(unittest.TestCase):
             for page in catalog["pages"]
             if page.get("generated_by") == config["generator"]
         ]
-        self.assertEqual(len(entries), 14)
+        self.assertEqual(len(entries), 28)
 
         page_schema = json.loads(
             (ROOT / "schemas/page-metadata.schema.json").read_text(encoding="utf-8")
@@ -375,6 +431,35 @@ function SampleClass:check(target) end
             idx_funcs = set(FUNC_INDEX_MARKER_RE.findall(index_body))
             self.assertEqual(idx_classes, seen_classes)
             self.assertEqual(idx_funcs, seen_funcs)
+            self.assertIn('<a id="class-az-C"></a>', index_body)
+            self.assertIn('<a id="func-az-C"></a>', index_body)
+            services_body = (ref_dir / "services.md").read_text(encoding="utf-8")
+            self.assertNotIn("](#ccbhandlesapi)", services_body)
+            self.assertNotIn("](#ccbplatformnativeeventsapi)", services_body)
+            self.assertIn("](entrypoint-and-core.md#ccbhandlesapi)", services_body)
+            self.assertIn("](runtime-and-events.md#ccbplatformnativeeventsapi)", services_body)
+            self.assertIn("](services-combat.md#ccbeffectsapi)", services_body)
+            self.assertIn("](services-items.md#ccbitemsapi)", services_body)
+
+            hooks_page = ROOT / "docs" / language / config["hooks_page"]["path"]
+            self.assertTrue(hooks_page.is_file(), f"missing {hooks_page}")
+            _, hooks_body = split_front_matter(hooks_page.read_text(encoding="utf-8"))
+            hsum = HOOKS_SUMMARY_RE.search(hooks_body)
+            self.assertIsNotNone(hsum, hooks_page)
+            h_cls, h_fn, h_eng = (int(g) for g in hsum.groups())
+            hook_cls_set = set(HOOK_CLASS_MARKER_RE.findall(hooks_body))
+            hook_fn_set = set(HOOK_FUNC_MARKER_RE.findall(hooks_body))
+            native_hook_set = set(NATIVE_HOOK_MARKER_RE.findall(hooks_body))
+            self.assertEqual(len(hook_cls_set), h_cls)
+            self.assertEqual(len(hook_fn_set), h_fn)
+            self.assertEqual(len(native_hook_set), h_eng)
+            self.assertEqual(set(HOOK_CLASS_INDEX_RE.findall(index_body)), hook_cls_set)
+            self.assertEqual(set(HOOK_FUNC_INDEX_RE.findall(index_body)), hook_fn_set)
+            for target_file, _ in MD_LINK_RE.findall(hooks_body):
+                if target_file.startswith(("http://", "https://")):
+                    continue
+                target_path = (hooks_page.parent / target_file).resolve()
+                self.assertTrue(target_path.exists(), f"{hooks_page}: broken {target_file}")
             counts[language] = (vol_classes_sum, vol_funcs_sum, seen_classes, seen_funcs)
 
         self.assertEqual(counts["zh_CN"][0], counts["en"][0])
@@ -668,10 +753,8 @@ function SampleClass:check(target) end
                 executed,
                 [
                     "generate_lua_platform_v1_reference.py",
-                    "generate_json_eoc_reference.py",
                     "generate_catalog.py",
                     "generate_lua_platform_v1_reference.py",
-                    "generate_json_eoc_reference.py",
                     "generate_catalog.py",
                     "check_catalog.py",
                 ],
@@ -719,6 +802,94 @@ function SampleClass:check(target) end
 
         self.assertEqual(
             generator_main(["--source-repo", str(source_repo), "--check"]),
+            0,
+        )
+
+        # Confirm every ccb.services.* submodule has a bilingual plain-language description
+        svc_fields = {fld.name for fld in parsed.classes["CcbPlatformServices"].fields}
+        self.assertEqual(set(SERVICE_DESCRIPTIONS), svc_fields)
+        for name, (zh_desc, en_desc) in SERVICE_DESCRIPTIONS.items():
+            self.assertTrue(zh_desc.strip(), f"empty zh_CN summary for {name}")
+            self.assertTrue(en_desc.strip(), f"empty en summary for {name}")
+
+        # Confirm hooks-reference.md matches ccb_hooks.d.lua 100%
+        hooks_dlua = (source_repo / config["hooks_declarations_path"]).read_text(encoding="utf-8")
+        hooks_parsed = parse_declarations(hooks_dlua)
+        expected_hook_classes = set(hooks_parsed.classes)
+        expected_hook_funcs = {f"{fn.owner}.{fn.name}" for fn in hooks_parsed.functions}
+        for language in LANGUAGES:
+            hooks_body = (ROOT / "docs" / language / config["hooks_page"]["path"]).read_text(
+                encoding="utf-8"
+            )
+            self.assertEqual(set(HOOK_CLASS_MARKER_RE.findall(hooks_body)), expected_hook_classes)
+            self.assertEqual(set(HOOK_FUNC_MARKER_RE.findall(hooks_body)), expected_hook_funcs)
+
+        # Verify Plan A Ren'Py overhaul invariants across all 16 regenerated pages
+        hooks_contract = load_hooks_contract(source_repo, commit, config)
+        self.assertIsNotNone(hooks_contract)
+        glossary = load_glossary(GLOSSARY_PATH)
+        root_names = {f["name"] for f in contract["public_root"]["fields"]}
+        self.assertEqual(set(glossary.get("root_fields", {})), root_names)
+        self.assertEqual(
+            {s.name for s in hooks_contract.engine_hooks},
+            set(glossary.get("engine_hooks", {})),
+        )
+        self.assertEqual(
+            set(hooks_contract.parsed.classes),
+            set(glossary.get("hook_classes", {})),
+        )
+        self.assertEqual(
+            {f"{fn.owner}.{fn.name}" for fn in hooks_contract.parsed.functions},
+            set(glossary.get("hook_functions", {})),
+        )
+        self.assertEqual(
+            {m.module_name for m in hooks_contract.std_modules},
+            set(glossary.get("std_modules", {})),
+        )
+
+        # Dynamic root field count (10, not hardcoded 7) and collapsed native exports
+        ep_zh = (
+            ROOT / "docs/zh_CN/api/lua/v1/reference/entrypoint-and-core.md"
+        ).read_text(encoding="utf-8")
+        ep_en = (
+            ROOT / "docs/en/api/lua/v1/reference/entrypoint-and-core.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn(f"共 {len(root_names)} 项", ep_zh)
+        self.assertIn(f"{len(root_names)} fields", ep_en)
+        self.assertIn('<details markdown="1">', ep_zh)
+        self.assertIn('<details markdown="1">', ep_en)
+
+        # Large (>15-field) option tables in class-index.md are collapsed
+        ci_zh = (
+            ROOT / "docs/zh_CN/api/lua/v1/reference/class-index.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn('<details markdown="1">', ci_zh)
+        self.assertIn("### StaticItemOptions\n\n<!-- ccb-lua-class:StaticItemOptions -->", ci_zh)
+
+        # Zero bare "无" cells and zero duplicate HTML IDs on generated pages
+        id_attr_re = re.compile(r'\{#([a-z0-9_-]+)\}|<a id="([^"]+)"></a>')
+        for language in LANGUAGES:
+            pages = [ROOT / "docs" / language / config["hooks_page"]["path"]]
+            pages.extend(ROOT / "docs" / language / vol["path"] for vol in config["volumes"])
+            for page in pages:
+                _, body = split_front_matter(page.read_text(encoding="utf-8"))
+                if language == "zh_CN":
+                    self.assertIsNone(
+                        re.search(r"\|\s*无\s*\|", body),
+                        f"bare '无' cell found in {page}",
+                    )
+                ids = [a or b for a, b in id_attr_re.findall(body)]
+                self.assertEqual(len(ids), len(set(ids)), f"duplicate HTML id in {page}")
+
+        # Snippets stay <= 20 lines and pass syntax check when luac5.4 is installed
+        snippets = load_snippets(SNIPPETS_PATH)
+        self.assertGreaterEqual(len(snippets), 40)
+        for key, item in snippets.items():
+            code_text = str(item["code"]).rstrip("\n")
+            self.assertLessEqual(len(code_text.splitlines()), 20, key)
+
+        self.assertEqual(
+            generator_main(["--source-repo", str(source_repo), "--report-missing-glossary"]),
             0,
         )
 

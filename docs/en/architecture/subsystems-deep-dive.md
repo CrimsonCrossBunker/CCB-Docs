@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.subsystems-deep-dive
-title: Core Engine Subsystems Deep Dive
+title: Subsystems Deep Dive
 language: en
 status: active
 doc_type: explanation
@@ -32,17 +32,17 @@ source_symbols:
 - water_source_kind
 - class game_handle
 source_queries: []
-source_fingerprint: 5e36809fb5c602d9e62f304d627b8f8a2dfa1970aab9bafa3ea1937d1d7a9410
+source_fingerprint: 553ec144e5c542f5db6dc171f20e775d50dfc2dd4afe1b28298ea5b176da34d8
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 68d371102a7958f39e6ef0da5fe4b246512af4da13b6a854a3f7f4d2b91a6d83
+translation_source_fingerprint: 372ff11cadaf39a06813d76a248c2b8d9e44a380a31ca134e57613aa33d97b3a
 prerequisites:
 - architecture.overview
 depends_on:
@@ -66,153 +66,99 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/subsystems-deep-dive/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystems-deep-dive/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/sim/world/world_runtime.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/world_runtime.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/world_runtime.h
 - path: src/sim/world/content_database.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/content_database.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/content_database.h
 - path: src/sim/world/turn_scheduler.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/turn_scheduler.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/turn_scheduler.h
 - path: src/sim/control/player_control_modes.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/control/player_control_modes.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/control/player_control_modes.h
 - path: src/domains/character/character.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/character.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/character.h
 - path: src/domains/character/player_session_state.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/player_session_state.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/player_session_state.h
 - path: src/domains/map/finite_water.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/map/finite_water.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/map/finite_water.h
 - path: src/scripting/lua_platform/lua_platform_handle.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_handle.h
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.subsystems-deep-dive%29%3A+&body=Document+ID%3A+architecture.subsystems-deep-dive%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_handle.h
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.subsystems-deep-dive%29%3A+&body=Document+ID%3A+architecture.subsystems-deep-dive%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Core Engine Subsystems Deep Dive
+# How Subsystems Work Together
 
-This guide is written for C++ engine contributors and advanced mod authors. It explains the post-refactor 4-layer module boundaries of **Cataclysm: Cleanwater Bomb (CCB)**, the unified entity composition model, non-blocking command dispatch, and the Lua Platform v1 inversion bridge.
+Detailed internals for each domain live in the [subsystem manuals](../subsystems/character.md). Instead of repeating class diagrams here, this page walks through **three everyday gameplay actions** to show how CCB's subsystems hand work off to one another.
 
----
+## Walkthrough 1: Filling a Canteen at a Puddle
 
-## 1. 4-Layer Module Dependency Overview
+One simple player action passes through **character, pockets, finite water, and the mutation log**:
 
-```mermaid
-graph TD
-    subgraph L3["L3 Legacy Frontends (src/legacy_frontends/)"]
-        UI["ui_adaptor / ui_prompt_hook"]
-        Input["input_manager / input_context"]
-        SDL["SDL3 Rendering & Shaders / Audio"]
-    end
-
-    subgraph L2["L2 Scripting & Session (src/scripting/, src/session/)"]
-        Lua["Lua Platform v1 (ordered_data_session / LuaScriptHookAdapter)"]
-        Session["live_sim_session / dev_bridge / mp_world_session"]
-    end
-
-    subgraph L1["L1 Pure Sim & Domains (ccb_sim: src/sim/, src/domains/, src/activities/)"]
-        Kernel["WorldRuntime / ContentDatabase / CommandDispatcher / TurnScheduler"]
-        Domains["Character + PlayerSessionState / item / map / finite_water / vehicle"]
-        Activities["player_activity / activity_actor"]
-        ScriptPort["IScriptHookRegistry / IDomainScriptPort"]
-    end
-
-    subgraph L0["L0 Core & Protocol (src/core/, src/protocol/)"]
-        Proto["ChoiceSpec / WorldCommand / component_schema / actor_handle"]
-    end
-
-    L3 --> L2
-    L3 --> L1
-    L2 --> L1
-    L1 --> L0
-    Lua -.implements.-> ScriptPort
+```text
+1. Character            issues a "fill container" command
+2. item / item_pocket   checks watertight flag and remaining capacity (ml)
+3. finite_water         identifies water source kind and deducts real volume
+4. WorldMutationLog     records tile & item updates so the UI refreshes
 ```
 
----
+- **Why this chain matters**: Keeping volume accounting inside `finite_water` prevents infinite free water, and keeping `watertight` on `item_pocket` ensures cloth bags leak naturally.
+- **Read next**: [Items & Pockets](../subsystems/items.md), [Finite Water & Environment](../subsystems/water.md).
 
-## 2. Isomorphic Entities: `Creature`, `Character` & `PlayerSessionState`
+## Walkthrough 2: A Monster Strikes the Player and Triggers a Lua Hook
 
-CCB **retired the `class avatar` inheritance branch**, replacing it with an isomorphic `Character` entity, composed `PlayerSessionState`, and `player_control_registry`:
+Combat finishes all math inside pure L1 rules first, then taps the abstract callback socket to notify Lua:
 
-```mermaid
-classDiagram
-    class Creature {
-        +tripoint pos()
-        +int get_moves()
-        +int get_hp()
-        +deal_damage(damage_instance)
-        +process_turn()
-    }
-    class Character {
-        +inventory inv
-        +bodypart_map body
-        +wield(item)
-        +wear_item(item)
-        +WorldRuntime* world()
-    }
-    class PlayerSessionState {
-        +player_id local_player_id
-        +unique_ptr~map_memory~ player_map_memory
-        +vector~point_of_interest~ points_of_interest
-        +set~character_id~ follower_ids
-        +int movecounter
-    }
-    class player_control_registry {
-        +bind_world(WorldRuntime*)
-        +effective_view_center(sim_world_iface)
-        +prompts()
-    }
-    class npc {
-        +npc_attitude attitude
-        +npc_autonomy
-    }
-    class monster {
-        +mtype* type
-        +plan_path()
-        +special_attacks
-    }
-
-    Creature <|-- Character
-    Character <|-- npc
-    Creature <|-- monster
-    Character o-- PlayerSessionState : "player session state"
-    player_control_registry --> Character : "possession & observer control"
+```cpp
+// L1 rules: after hit & armor math finish, notify the abstract socket
+void notify_melee_hit( WorldRuntime &rt, Creature &attacker,
+                       Creature &target, item &weapon ) {
+    rt.hooks().observe_melee_attack( attacker, target, weapon );
+}
 ```
 
-- **Isomorphic `Character` (`src/domains/character/character.h`)**: Models attributes, the 12-part body anatomy, worn apparel, wielded items, recipes, and skills identically for player-controlled characters and NPCs.
-- **`PlayerSessionState` (`src/domains/character/player_session_state.h`)**: Holds player-only session state—`map_memory`, points of interest, follower IDs, daily calories, and `local_player_id`.
-- **`player_control_modes` & `player_control_registry`**: Governs actor attachment, Zeus observer camera, and authority validation across single-player and co-op sessions.
+- **Collaboration chain**:
+  1. `combat_system` / `melee_attack` rolls hit location, armor absorption, and residual damage.
+  2. `Character` (`src/domains/character/character.h`) updates body-part HP while player-only extras stay cleanly inside `PlayerSessionState`.
+  3. L1 fires `IScriptHookRegistry`; when L2's `LuaScriptHookAdapter` is mounted, mods subscribed to `on_creature_melee_attacked` receive safe `GameHandle` arguments.
+- **Read next**: [Combat & Damage](../subsystems/combat.md), [Characters & Creatures](../subsystems/character.md).
 
----
+## Walkthrough 3: A Mod Uses a Handle After a Vehicle Splits or an Item Transforms
 
-## 3. Runtime Isolation: `WorldRuntime`, `ContentDatabase` & `TurnScheduler`
+If a vehicle breaks apart in a crash or an item transforms in place, dereferencing a raw pointer from Lua would crash the game. The L2 bridge checks generation counters on every access:
 
-- **`ContentDatabase` (`src/sim/world/content_database.h`)**: Holds immutable pointers (`Item_factory`, `recipe_dictionary`, `MonsterGenerator`) frozen via `freeze(generation)` after startup loading.
-- **`WorldRuntime` (`src/sim/world/world_runtime.h`)**: Owns one world's mutable state (`TurnClock`, `SeededRandomSource`, `CalendarState`, `SimulationRegionRegistry`, `WorldMutationLog`, `CommandDispatcher`, `ChoiceSession`, and `WorldRuntimeServices`). Multiple `WorldRuntime` instances step concurrently with full isolation (`dual_world_runtime_isolation_test`).
-- **`TurnScheduler` (`src/sim/world/turn_scheduler.h`)**: Executes five explicit phases per logical turn: `advance_clock`, `pre_turn_systems`, `actor_turns`, `world_systems`, and `post_turn_commit`.
+```cpp
+// L2 bridge sketch: verify generation stamps before touching the object
+if( handle.runtime_generation() != cur_runtime_gen
+    || handle.world_generation() != cur_world_gen ) {
+    return error_result( "stale handle" );
+}
+```
 
----
+- **Three safety stamps**: `runtime_generation` (did the script runtime reload?), `world_generation` (did the world switch or reload?), and per-entity counters (such as `item_identity_generation_`, or `retire_vehicle_handle_identity` when a vehicle splits).
+- **Result**: Old handles never crash the process; they cleanly return `ok = false`.
+- **Read next**: [Vehicles & Parts](../subsystems/vehicles.md), [C++ Lua Bridge](../cpp/lua-bridge.md).
 
-## 4. Non-Blocking Decisions & Activities: `ChoiceSpec` & `activity_actor`
+## 4. Jump to a Single Subsystem Manual
 
-1. **Non-blocking choice exchange**: `src/protocol/command.h` defines `ChoiceSpec` (`confirm`, `select_one`, `select_many`, `target_coord`, `integer_input`, `text_input`) and `ChoiceAnswer`. L1 domain and activity code queries `ChoiceSession::query_active(rt, spec)` and yields `CommandResult::need_choice(spec)` when unanswered—eliminating blocking `uilist`/`popup` calls from simulation code.
-2. **Multi-turn activities (`src/activities/`)**: `player_activity` and polymorphic `activity_actor` implementations coordinate crafting, vehicle repair, zone sorting, and sleeping with interrupt detection and pause/resume continuity (`p1_craft`, `p1_reload`, etc.).
+| Subsystem to explore | Go here |
+| --- | --- |
+| Body parts, `Character`, and `PlayerSessionState` | [Characters & Creatures Manual](../subsystems/character.md) |
+| Prototypes vs instances and nested pockets | [Items & Pockets Manual](../subsystems/items.md) |
+| Sliding map bubble, `overmap`, and `define_mapgen` | [Map & Mapgen Manual](../subsystems/map.md) |
+| Coverage, armor layers, and combat hooks | [Combat & Damage Manual](../subsystems/combat.md) |
+| Finite water, weather, and field diffusion | [Finite Water & Environment Manual](../subsystems/water.md) |
+| Vehicle frames, powertrains, tires, and appliances | [Vehicles & Parts Manual](../subsystems/vehicles.md) |
 
----
+<details>
+<summary>Core cross-system headers (for C++ contributors)</summary>
 
-## 5. Maps, Finite Water & 3D World (`src/domains/map/`, `src/domains/worldgen/`)
+- `src/sim/world/world_runtime.h`: per-world runtime owner.
+- `src/sim/world/content_database.h`: frozen read-only definition store.
+- `src/sim/world/turn_scheduler.h`: 5-phase turn scheduler.
+- `src/sim/control/player_control_modes.h`: actor control & observer modes.
+- `src/domains/character/character.h` & `player_session_state.h`: isomorphic actor & player session state.
+- `src/domains/map/finite_water.h`: conserving water flow & source classification.
+- `src/scripting/lua_platform/lua_platform_handle.h`: generation-checked handles & vehicle retirement.
 
-- **3D grid & sliding bubble**: Terrain and furniture live in `12 x 12 x 1` `submap` units; each active local bubble or multiplayer `resident_region` maintains an `11 x 11` `submap` sliding window (`map`), indexed globally by `overmap` (`180 x 180` OMTs) and `overmapbuffer`.
-- **Finite water (`finite_water.{h,cpp}`)**: Models mass-conserving water volumes across z-levels, distinguishing `water_source_kind` (fresh/salt, finite/infinite) and balancing flow during `world_systems`.
-
----
-
-## 6. Items, Recursive Pockets & Declarative Component Codecs
-
-- **Recursive pocket trees (`src/item.h`, `src/domains/items/`)**: Every `item` owns `item_contents` and nested `item_pocket` compartments enforcing mass (g), volume (ml), length (mm), `watertight`, `rigid`, and draw move costs.
-- **Versioned component codecs (`src/protocol/component_schema.h`, `src/sim/world/component_codec.h`, `src/domains/savegame/character_component_codec.h`)**: Unified schemas drive savegame serialization, multiplayer entity snapshots, blueprints, and Zeus inspection with `legacy_alias` fallback.
-
----
-
-## 7. Lua Platform v1 Callback Inversion & Generation-Safe Handles
-
-- **Callback inversion (`IScriptHookRegistry` / `IDomainScriptPort`)**: L1 contains zero `sol2` or `lua.h` includes; L2 `src/scripting/lua_platform/lua_script_hook_adapter.{h,cpp}` implements and mounts Lua dispatch onto `WorldRuntime`.
-- **Generation-checked `game_handle` (`src/scripting/lua_platform/lua_platform_handle.{h,cpp}`)**: Wraps `Character`, `npc`, `item`, `vehicle`, and `basecamp` identity alongside `runtime_generation`, `world_generation`, and entity-specific generation counters so stale references after unload, death, or in-place item transforms fail safely rather than crashing.
+</details>

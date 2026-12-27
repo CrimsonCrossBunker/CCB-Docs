@@ -23,17 +23,17 @@ source_paths:
 source_symbols: []
 source_queries:
 - windows-x64
-source_fingerprint: e32aff789fb32745f4430b0bf4cb82ac16c27b1498001f9fb4b77fc0122349f9
+source_fingerprint: aacb65f09e54e3b2e2d23fbd8f3ad0f5f95a661f3305e24dc4fed1d26e7daf36
 authority: build-config
-verified_commit: 67f0d0e240aef6c127012a5ea945b70bdf473072
-verified_at: '2026-11-14'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 438403074a5c48398e9616f9de1eb24d61926e32f53d1b27425896490302d2dd
+translation_source_fingerprint: 06c4bb8111f3d5614c9f91dc4e220d6b1872bd0589246e73f2a14a682cf37197
 prerequisites:
 - platforms.windows
 depends_on: []
@@ -57,65 +57,58 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/msys2/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/msys2/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/67f0d0e240aef6c127012a5ea945b70bdf473072
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/67f0d0e240aef6c127012a5ea945b70bdf473072/CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
 - path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/67f0d0e240aef6c127012a5ea945b70bdf473072/Makefile
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/Makefile
 - path: msvc-full-features/vcpkg.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/67f0d0e240aef6c127012a5ea945b70bdf473072/msvc-full-features/vcpkg.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/msvc-full-features/vcpkg.json
 - path: tools/build_shaders.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/67f0d0e240aef6c127012a5ea945b70bdf473072/tools/build_shaders.py
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.msys2%29%3A+&body=Document+ID%3A+platforms.msys2%0ALanguage%3A+zh_CN%0AVerified+commit%3A+67f0d0e240aef6c127012a5ea945b70bdf473072%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/build_shaders.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.msys2%29%3A+&body=Document+ID%3A+platforms.msys2%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# MSYS2 与 MinGW
+# MSYS2 与 MinGW 编译指南
 
-MSYS2 提供 `windows-x64` preset 背后的 MinGW Windows lane。所选 MSYS2 subsystem、
-compiler architecture、package set 与 shell 必须一致；混用 MSYS/MinGW library 会制造
-误导性的 configure 或 runtime failure。
+在 Windows 上如果你习惯 Unix 风格的命令行，可以用 **MSYS2 UCRT64** 环境配合 Ninja 编译 CCB。关键铁律只有一条：**整个过程必须用同一套 UCRT64 工具和依赖包**，千万别把 MSYS、MINGW64 和 UCRT64 的头文件或 DLL 混在一起。
 
-## 契约路径
+## 1. 打开 UCRT64，先装齐工具与依赖
 
-打开 **MSYS2 UCRT64** 环境并检查仓库 preset。依赖包使用 `mingw-w64-ucrt-x86_64-` 前缀，
-不要把其他 subsystem 的头文件、库或 DLL 混入此配置：
+1. 从开始菜单打开 **MSYS2 UCRT64** 终端（注意标题栏必须写着 `UCRT64`）。
+2. 所有依赖包都使用 `mingw-w64-ucrt-x86_64-` 前缀；开启 SDL3 图形构建时，别忘了安装编译着色器用的 `mingw-w64-ucrt-x86_64-glslang`。
+3. 先确认命令行里确实找得到编译器和着色器工具：
 
 ```sh
+command -v gcc g++ ninja glslangValidator
+```
+
+> 实际依赖包名和构建开关以 `CMakePresets.json` 与报错提示为准；总览见[构建 CCB](../build/overview.md)。
+
+## 2. 三步配置、编译与跑测试
+
+使用图形+音效完整预设 `windows-tiles-sounds-x64`（日常快速开发也可以换成 `windows-dev-fast`；旧终端 `windows-x64` 对应的 `CURSES` 界面已冻结退役）：
+
+```sh
+# validation: cmake-configure
 cmake --list-presets
-cmake --preset windows-x64
-cmake --build --preset windows-x64
+cmake --preset windows-tiles-sounds-x64
+cmake --build --preset windows-tiles-sounds-x64
 ```
 
-tiles+sound 使用 `windows-tiles-sounds-x64`。两者都是带 `RelWithDebInfo` build preset
-的 multi-configuration Ninja 配置；不要另造会静默偏离 preset 的 build directory 或
-configuration。
-
-## 依赖与 shell 边界
-
-`doc/c++/COMPILING-MSYS.md` 解释生态，实际契约由 `CMakePresets.json`、CMake configure
-error 和当前 CI 决定。为选定 MinGW architecture 安装依赖，在匹配 shell 运行 MinGW
-binary，并在不依赖开发 `PATH` 的环境检查打包 DLL 集合。
-
-启用 SDL3 图形构建时，shader 编译还需要 `glslangValidator`。安装
-`mingw-w64-ucrt-x86_64-glslang`，并确认 UCRT64 shell 的 `PATH` 能找到该工具。
-SDL3 图片、字体和声音依赖同样来自 UCRT64 包；curses 配置不需要 shader 工具。
+编译完在同一终端里跑测试：
 
 ```sh
-command -v gcc g++ glslangValidator
-cmake --preset windows-tiles-sounds-x64 -DUSE_SDL3=ON
+# validation: cpp-tests
+ctest --test-dir out/build/windows-tiles-sounds-x64 -C RelWithDebInfo --output-on-failure
 ```
 
-## 验证
+## 3. 打包验证与常见坑位
 
-- configure/build 准确 preset；
-- 对相同 configuration 运行生成测试；
-- tiles/sound 从干净 shell 启动，验证 renderer、font、sound、translation，以及启用
-  SDL3 时的 shader artifact；
-- PR 记录 shell（`UCRT64`）、compiler/version、preset 与 configuration。
-
-## 常见失败
-
-错误 architecture package、`PATH` 中 MSYS compiler 位于 MinGW 前、旧 CMake cache、
-缺失 runtime DLL、混用 slash/drive path 是不同故障。保留首个 configure/link error，
-不要靠向源码树复制任意 DLL“修复”。
+- **干净环境试跑**：退出开发终端，在没有开发 `PATH` 的普通环境里双击启动打包目录，确认字体、音效、中文翻译和 SDL3 着色器都能正常加载。
+- **汇报时写清**：终端类型（`UCRT64`）、编译器版本、预设名和构建配置（如 `RelWithDebInfo`）。
+- **常见报错怎么分**：
+  - 装错子系统的包或 `PATH` 里 MSYS 的 `gcc` 排在前面：重新核对终端是不是 `UCRT64` 并检查 `which g++`。
+  - 改过依赖后仍报错：删掉对应 `out/build/<预设名>` 重配，别留旧缓存。
+  - 提示缺运行时 DLL：检查打包步骤，**不要**随手把 DLL 拷进源码目录“强行修好”。

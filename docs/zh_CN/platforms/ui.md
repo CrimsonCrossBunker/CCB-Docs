@@ -16,27 +16,27 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: Pending human review
 source_paths:
-- src/ui_manager.h
-- src/input_context.cpp
-- src/sdltiles.h
+- src/legacy_frontends/menus/ui_manager.h
+- src/legacy_frontends/input/input_context.cpp
+- src/legacy_frontends/sdl/sdltiles.h
 - android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java
-- src/sdltiles.cpp
+- src/legacy_frontends/sdltiles.cpp
 - data/lua/LUA_FIRST_PLATFORM.md
 source_symbols:
 - class ui_adaptor
 - android_ui_mode::is_new_ui_build()
 source_queries: []
-source_fingerprint: 8ff82f8da6559a83a43ed66a2f15903cfbda4407649fc32625f4c92975cbd4da
+source_fingerprint: 5715d814da90f8e8e0d5af2a27a42679cad3ce0ab0d260f9bea7e22a457c01ed
 authority: source-and-tests
-verified_commit: 27d8ba1776f0cda979048c562a2379d4393beb80
-verified_at: '2026-11-14'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 349a7f7b769231e70b9b2b7275982033c51fd515d3c2817558a56ceed1a2594f
+translation_source_fingerprint: ddbc2524aeaeb1be461b63456e158a5f83a49d997beab2557fde3ed3dcdfce12
 prerequisites:
 - cpp.ui
 - cpp.input
@@ -62,58 +62,70 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/ui/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/ui/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/27d8ba1776f0cda979048c562a2379d4393beb80
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
-- path: src/ui_manager.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/src/ui_manager.h
-- path: src/input_context.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/src/input_context.cpp
-- path: src/sdltiles.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/src/sdltiles.h
+- path: src/legacy_frontends/menus/ui_manager.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/menus/ui_manager.h
+- path: src/legacy_frontends/input/input_context.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/input/input_context.cpp
+- path: src/legacy_frontends/sdl/sdltiles.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/sdl/sdltiles.h
 - path: android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java
-- path: src/sdltiles.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/src/sdltiles.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java
+- path: src/legacy_frontends/sdltiles.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/sdltiles.cpp
 - path: data/lua/LUA_FIRST_PLATFORM.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/data/lua/LUA_FIRST_PLATFORM.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.ui%29%3A+&body=Document+ID%3A+platforms.ui%0ALanguage%3A+zh_CN%0AVerified+commit%3A+27d8ba1776f0cda979048c562a2379d4393beb80%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/LUA_FIRST_PLATFORM.md
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.ui%29%3A+&body=Document+ID%3A+platforms.ui%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# UI 平台矩阵
+# 多端界面说明：桌面、Android 和 Lua 怎么共用一套逻辑
 
-CCB 的 UI 由同一语义 action/view-model 层通过多条 renderer/input 路径呈现。每个 UI 修改
-都必须说明实际覆盖了哪些路径。
+CCB 的做法是：**让游戏规则只说出“想问玩家什么、要展示哪些动作”，再由不同平台的界面各自把它画出来。** 每次改界面时，必须说明自己实际测试过哪几条路径。
 
-## 路径
+## 1. 目前有哪些界面路径
 
-| 路径 | 构建/运行边界 | 应收集证据 |
+| 路径 | 负责什么 | 改完要验证什么 |
 | --- | --- | --- |
-| Curses | terminal cell、颜色与 keyboard | terminal 类型/尺寸、locale、key path |
-| SDL3 tiles | SDL3 renderer/GPU shader 与 recovery | GPU/backend、artifact format、recovery |
-| Native UI | `ui_adaptor`、`input_context`、curses-compatible window | resize/redraw 与 input action |
-| Lua UI/ImGui | 唯一 Lua Platform v1 与 native ImGui 集成 | Platform v1 合同、action、native fallback |
-| Android | Java HUD/touch/text input 与 SDL3 native runtime | device/API、UI mode、orientation、touch |
+| SDL3 图形界面 | 桌面主渲染、着色器与设备丢失后的恢复 | 显卡后端（`SDL_GPU_DRIVER`）、着色器文件、窗口恢复 |
+| 桌面原生界面 | `ui_adaptor`、`input_context`（承载在 SDL3 上） | 窗口缩放重排、重绘与按键动作 |
+| Lua 界面 / ImGui | Lua Platform v1 窗口与原生 ImGui 集成 | 接口检查、交互动作、禁用时的回退行为 |
+| Android | Java 触控 HUD、文本输入与 SDL3 原生核心 | 机型/API 版本、界面模式、横竖屏切换、触控坐标 |
+| 终端界面（已冻结/退役） | 旧 `CURSES` / `ImTui` 接口，仅作历史参考 | 不再作为活跃构建目标 |
 
-## 共同不变量
+## 2. 所有界面都要守住的 5 条规矩
 
-语义 action ID 稳定；cell/pixel coordinate 只在显式边界转换；resize 先建立 layout 再
-redraw；renderer recreation 失效 GPU resource；翻译文本/font fallback 不能假设固定
-byte/glyph width；新 UI 在窄尺寸仍可操作。
+1. **动作编号稳定**：不要为了改界面文案随便改语义动作 ID。
+2. **坐标换算写在边界上**：格子坐标和像素坐标只在明确的函数里互转，不要到处乱乘。
+3. **先算布局再重画**：窗口尺寸变化时，先重新计算布局，再执行绘制。
+4. **渲染器重建要作废旧 GPU 资源**：切换分辨率、切后台或设备丢失后，别继续拿旧纹理画图。
+5. **不假定文字等宽**：翻译文本和回退字体长度差异很大，窄窗口里也要能正常操作、看得见按钮。
 
-## 验证矩阵
+## 3. 按改动范围跑对应的验证
 
-至少覆盖 keyboard navigation、cancel/confirm、resize、窄 viewport、translation 与直接
-修改路径。renderer/coordinate 修改覆盖 SDL3 software、OpenGL、GPU，以及输入不同的
-Android 路径。记录 SDK、renderer、整数缩放与 viewport；链接 SDK 身份不能证明设备
-输入或可听音频已验收。Lua UI 仍需验证 disabled/native fallback build。
+桌面原生与界面测试：
 
-## 可访问性与失败证据
+```sh
+# validation: cpp-tests
+ctest --test-dir out/build/dev-tests --output-on-failure -R "ui_profile"
+```
 
-保持可见 focus、可理解 action name、非纯颜色状态、可读 contrast 和 keyboard 操作。
-收集 route、mode、resolution/scale、locale、input device、截图/录屏，以及 stale frame、
-错误坐标或 input 丢失附近首段 debug log。
+Android HUD 逻辑单元测试（改动触控界面或布局模型时跑）：
 
-## 生成与本地数据
+```sh
+# validation: android-unit
+cd android && ./gradlew test
+```
 
-screenshot、recording、renderer capture 与 local UI profile 默认是证据 artifact，除非任务
-明确新增 checked fixture。没有政策审查，不要把用户 keybinding 或设备布局作为项目默认。
+Lua 界面与平台接口声明检查（改动 Lua UI 桥接时跑）：
+
+```sh
+# validation: lua-contract
+python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
+```
+
+## 4. 易用性与排障要留哪些证据
+
+- **基础易用性**：保证键盘焦点看得见、动作名称通俗易懂、不能只靠颜色区分状态、对比度清楚、纯键盘也能完整操作。
+- **验证要测到位**：至少覆盖键盘导航、取消/确认、窗口缩放、窄视口和中文翻译；改渲染或坐标时，分别记下软件/OpenGL/GPU 后端、缩放比例和分辨率（仅链接到 SDK 不代表真机触控或音频已验收）。
+- **报错带什么**：界面路径、模式、分辨率/缩放、语言、输入设备、截图或录屏，以及出问题前后的第一段 `debug.log`。截图和录屏默认只当排查附件，不要未经审查提交个人按键配置或设备布局。

@@ -17,21 +17,20 @@ last_human_reviewer: Pending human review
 source_paths:
 - Makefile
 - CMakePresets.json
-- doc/c++/COMPILING.md
 source_symbols: []
 source_queries:
 - linux-x64
-source_fingerprint: ada6f04a8e248ee800b02e4f94397dd19e49017d25ea40d794355688e032073a
+source_fingerprint: 9a8abffbdef9f25d50bbef9af6ff6d82e4db81bb331dfdd5f13b4ec4c5c4faf7
 authority: build-config
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0a36c080292216c43bf7099099a3ef9650b42506f28e6cc3ead4c14cbaa6e1d9
+translation_source_fingerprint: d3d8a9a666004ccaad0cd25b3fff36587f75e700fc01597b04e315103e4cfca9
 prerequisites:
 - platforms.linux
 - platforms.windows
@@ -56,52 +55,46 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/wsl/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/wsl/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/Makefile
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/Makefile
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/CMakePresets.json
-- path: doc/c++/COMPILING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/c++/COMPILING.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.wsl%29%3A+&body=Document+ID%3A+platforms.wsl%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.wsl%29%3A+&body=Document+ID%3A+platforms.wsl%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# WSL development
+# WSL2 Build Guide: Run Linux Workflows on Windows
 
-WSL runs the Linux toolchain on a Windows host. It is useful for Linux builds and tests, but it
-does not produce evidence for native MSVC/MinGW packaging, Windows DLL discovery, or the native
-Windows console/input path.
+WSL2 lets you run a Linux toolchain inside Windows, which is great for fast headless builds and tests. Keep one limit in mind: **WSL produces Linux binaries**, so it cannot verify native Windows MSVC/MSYS2 packaging, DLL loading, or console input.
 
-## Choose the filesystem deliberately
+## 1. Put the Repo on the Linux Filesystem
 
-Linux builds are usually faster and have more predictable permissions inside the WSL Linux
-filesystem than under `/mnt/c`. Record whether the checkout and build directory live on the
-Linux or mounted Windows filesystem; case sensitivity, executable bits, file watching, and path
-translation can change the failure mode.
+**Clone into WSL's native Linux filesystem (e.g., `~/dev/CCB`), not `/mnt/c/...`.**
 
-## Build route
+Mounted Windows drives are much slower for compiling and can trigger case-sensitivity, executable-bit, and CRLF line-ending issues. Always note whether your checkout lives on the Linux filesystem or a mounted drive.
 
-Use the Linux contracts from `Makefile` or `CMakePresets.json`, not a Windows preset:
+## 2. Configure, Build, and Test
+
+Use **Linux presets** inside WSL (never `windows-*` presets):
 
 ```sh
+# validation: cmake-configure
 cmake --list-presets
-cmake --preset linux-x64
-cmake --build --preset linux-x64
+cmake --preset dev-headless && cmake --build --preset dev-headless
+cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
-For tiles, sound, or a launched game, separately document WSL version, graphics integration,
-display/audio environment, GPU/driver path, and SDL version. A successful headless curses test
-does not validate those layers.
+Run the fast Tier 1 logic suite directly:
 
-## Validation boundary
+```sh
+# validation: cpp-tests
+cmake -S tests/standalone -B out/standalone -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build out/standalone && ctest --test-dir out/standalone --output-on-failure
+```
 
-Report Windows version, WSL version/distribution, filesystem location, compiler, preset/flags,
-and whether the binary was only tested inside WSL. Validate line endings and executable bits in
-Git, but do not add platform-generated files or local mount paths to the repository.
+## 3. Graphics, Limits, and Common Failures
 
-## Common failures
-
-Slow metadata access on mounted drives, Windows tools accidentally first on `PATH`, CRLF shell
-scripts, unavailable GUI/audio sockets, and memory limits need different fixes. Reproduce in a
-native Linux CI lane when determining whether a failure is CCB code or WSL integration.
+- **Graphics and audio (WSLg)**: Passing `ccb_headless` does not validate rendering or audio. Report Windows version, WSL version, WSLg display/audio setup, GPU driver path, and SDL3 version when testing tiles.
+- **What to report**: Windows/WSL version, distro, filesystem location, compiler, preset, and that tests ran only under WSL.
+- **Common failures**: Slow metadata from `/mnt/c`, Windows tools shadowing Linux tools on `PATH`, CRLF shell scripts, missing GUI/audio sockets, and WSL memory caps. Reproduce on native Linux CI before blaming CCB code.

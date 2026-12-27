@@ -1,16 +1,4 @@
 {
-  "api.lua.cookbook.items": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/cookbook/items/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/cookbook/items/"
-  },
-  "api.lua.cookbook.mapgen": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/cookbook/mapgen/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/cookbook/mapgen/"
-  },
-  "api.lua.cookbook.monsters": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/cookbook/monsters/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/cookbook/monsters/"
-  },
   "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/active-items-buffs-and-tasks/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/active-items-buffs-and-tasks/"
@@ -47,6 +35,18 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/"
   },
+  "api.lua.v1.cheatsheet": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cheatsheet/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cheatsheet/"
+  },
+  "api.lua.v1.hooks-reference": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/hooks-reference/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/hooks-reference/"
+  },
+  "api.lua.v1.index": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/"
+  },
   "api.lua.v1.reference.class-index": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/class-index/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/class-index/"
@@ -79,113 +79,37 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/"
   },
+  "api.lua.v1.reference.services-characters": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/"
+  },
+  "api.lua.v1.reference.services-combat": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/"
+  },
   "api.lua.v1.reference.services-contracts": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
   },
+  "api.lua.v1.reference.services-items": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/"
+  },
+  "api.lua.v1.reference.services-npcs": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/"
+  },
+  "api.lua.v1.reference.services-utility": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/"
+  },
+  "api.lua.v1.reference.services-world": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/"
+  },
   "api.lua.v1.reference.state-tasks-presentation": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/"
-  },
-  "api.lua.v5.capabilities": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/capabilities/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/capabilities/"
-  },
-  "api.lua.v5.changelog": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/changelog/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/changelog/"
-  },
-  "api.lua.v5.debugging": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/debugging/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/debugging/"
-  },
-  "api.lua.v5.events": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/events/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/events/"
-  },
-  "api.lua.v5.example-mod": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/example-mod/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/example-mod/"
-  },
-  "api.lua.v5.lifecycle": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/lifecycle/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/lifecycle/"
-  },
-  "api.lua.v5.migration": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/migration/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/migration/"
-  },
-  "api.lua.v5.overview": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/overview/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/overview/"
-  },
-  "api.lua.v5.performance": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/performance/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/performance/"
-  },
-  "api.lua.v5.permissions": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/permissions/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/permissions/"
-  },
-  "api.lua.v5.reference.callbacks": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/callbacks/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/callbacks/"
-  },
-  "api.lua.v5.reference.capabilities": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/capabilities/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/capabilities/"
-  },
-  "api.lua.v5.reference.classes": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/classes/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/classes/"
-  },
-  "api.lua.v5.reference.enums": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/enums/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/enums/"
-  },
-  "api.lua.v5.reference.events": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/events/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/events/"
-  },
-  "api.lua.v5.reference.functions": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/functions/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/functions/"
-  },
-  "api.lua.v5.reference.hooks": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/hooks/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/hooks/"
-  },
-  "api.lua.v5.reference.manifest-fields": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/manifest-fields/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/manifest-fields/"
-  },
-  "api.lua.v5.reference.methods": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/methods/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/methods/"
-  },
-  "api.lua.v5.reference.modules": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/modules/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/modules/"
-  },
-  "api.lua.v5.reference.namespaces": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/namespaces/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/namespaces/"
-  },
-  "api.lua.v5.reference.operators": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/operators/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/operators/"
-  },
-  "api.lua.v5.reference.permissions": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/permissions/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/permissions/"
-  },
-  "api.lua.v5.reference.properties": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/reference/properties/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/reference/properties/"
-  },
-  "api.lua.v5.ui": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v5/ui/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v5/ui/"
   },
   "architecture.core-engine-lifecycle": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
@@ -215,14 +139,6 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/build/overview/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/build/overview/"
   },
-  "compatibility.mods": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/compatibility/mods/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/compatibility/mods/"
-  },
-  "compatibility.save": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/compatibility/save/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/compatibility/save/"
-  },
   "contributing.ai-assisted-development": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/ai-assisted-development/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/ai-assisted-development/"
@@ -234,6 +150,10 @@
   "contributing.documentation-policy": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/documentation-policy/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/documentation-policy/"
+  },
+  "contributing.localization": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/localization/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/localization/"
   },
   "contributing.responsible-human": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/contributing/responsible-human/",
@@ -339,26 +259,6 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/vehicles/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/vehicles/"
   },
-  "eoc.nesting": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/nesting/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/nesting/"
-  },
-  "eoc.overview": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/overview/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/overview/"
-  },
-  "eoc.talkers": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/talkers/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/talkers/"
-  },
-  "eoc.upstream-math-compatibility": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/upstream-math-compatibility/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/upstream-math-compatibility/"
-  },
-  "eoc.variables-context": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/eoc/variables-context/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/eoc/variables-context/"
-  },
   "getting-started.common-tasks": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/common-tasks/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/common-tasks/"
@@ -371,6 +271,14 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/first-contribution/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/first-contribution/"
   },
+  "getting-started.install-and-run": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/install-and-run/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/install-and-run/"
+  },
+  "getting-started.overview": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/"
+  },
   "governance.security-license": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/governance/security-license/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/governance/security-license/"
@@ -378,22 +286,6 @@
   "home": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/"
-  },
-  "json.inheritance-copy-from": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/json/inheritance-copy-from/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/json/inheritance-copy-from/"
-  },
-  "json.overview": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/json/overview/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/json/overview/"
-  },
-  "json.upstream-authoring-notes": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/json/upstream-authoring-notes/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/json/upstream-authoring-notes/"
-  },
-  "json.validation": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/json/validation/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/json/validation/"
   },
   "maintenance.releases": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/releases/",
@@ -403,13 +295,93 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/"
   },
-  "mods.complete-json-eoc-mod": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/complete-json-eoc-mod/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/complete-json-eoc-mod/"
+  "mods.armor-and-pockets": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/armor-and-pockets/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/armor-and-pockets/"
+  },
+  "mods.content-data-lua": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/content-data-lua/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/content-data-lua/"
+  },
+  "mods.debugging-and-testing": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/debugging-and-testing/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/debugging-and-testing/"
+  },
+  "mods.dialogue-and-mapgen": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/dialogue-and-mapgen/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/dialogue-and-mapgen/"
+  },
+  "mods.editing-vanilla-and-i18n": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/editing-vanilla-and-i18n/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/editing-vanilla-and-i18n/"
+  },
+  "mods.effects-mutations-and-bionics": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/effects-mutations-and-bionics/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/effects-mutations-and-bionics/"
+  },
+  "mods.food-medicine-and-wounds": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/food-medicine-and-wounds/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/food-medicine-and-wounds/"
+  },
+  "mods.index": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/"
+  },
+  "mods.layout-and-loading": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/layout-and-loading/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/layout-and-loading/"
+  },
+  "mods.local-map-and-mapgen": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/local-map-and-mapgen/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/local-map-and-mapgen/"
+  },
+  "mods.monsters-loot-and-hordes": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/monsters-loot-and-hordes/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/monsters-loot-and-hordes/"
+  },
+  "mods.native-hooks-and-events": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/native-hooks-and-events/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/native-hooks-and-events/"
+  },
+  "mods.npcs-factions-and-camps": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/npcs-factions-and-camps/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/npcs-factions-and-camps/"
+  },
+  "mods.overmap-zones-and-weather": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/overmap-zones-and-weather/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/overmap-zones-and-weather/"
+  },
+  "mods.quickstart": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/quickstart/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/quickstart/"
+  },
+  "mods.recipes-and-construction": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/recipes-and-construction/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/recipes-and-construction/"
+  },
+  "mods.scripting-and-services": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/scripting-and-services/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/scripting-and-services/"
+  },
+  "mods.spells-and-martial-arts": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/spells-and-martial-arts/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/spells-and-martial-arts/"
+  },
+  "mods.ui-canvas-and-media": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/ui-canvas-and-media/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/ui-canvas-and-media/"
   },
   "mods.upstream-content-sync": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/upstream-content-sync/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/upstream-content-sync/"
+  },
+  "mods.vehicles-and-space": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/vehicles-and-space/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/vehicles-and-space/"
+  },
+  "mods.weapons-guns-and-ammo": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/weapons-guns-and-ammo/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/weapons-guns-and-ammo/"
   },
   "operations.crash-reports": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/crash-reports/",
@@ -462,18 +434,6 @@
   "platforms.wsl": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/wsl/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/wsl/"
-  },
-  "reference.eoc-conditions": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-conditions/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-conditions/"
-  },
-  "reference.eoc-effects": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/eoc-effects/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/eoc-effects/"
-  },
-  "reference.json-object-types": {
-    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/reference/json-object-types/",
-    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/reference/json-object-types/"
   },
   "resources.fonts": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/fonts/",

@@ -34,7 +34,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b
+translation_source_fingerprint: b23538d1c7d06c293d0f51542594b253e001ca9ea5b8e45a65f89df67ca9c48d
 prerequisites:
 - cpp.character
 depends_on: []
@@ -73,8 +73,10 @@ search:
   exclude: true
 ---
 
-# Avatar 子系统已停用
+# Avatar 子系统（已归档）
 
-此网址仅用于保留旧链接，避免历史引用出现 404。`class avatar` 已从 CCB 源码移除，玩家状态与行为已统一并拆分为组件化的 `Character` 与 `PlayerSessionState`。
+> 本页仅用于保留历史链接，避免旧文档或外部引用出现 404。
 
-请查阅 [Character 子系统](character.md) 了解当前角色与玩家会话实现（`src/domains/character/character.h` 与 `src/domains/character/player_session_state.h`）。
+以前的 `class avatar`（玩家专用角色类）已经从 CCB 源码中移除。现在玩家和 NPC 共用同一个 `Character` 类；只属于当前玩家会话的数据（如已探索的地图记忆、兴趣点和随从列表）则拆到了 `PlayerSessionState` 中。
+
+想了解当前的角色与玩家会话实现，请直接前往 [Character 子系统](character.md)（对应源码 `src/domains/character/character.h` 与 `src/domains/character/player_session_state.h`）。

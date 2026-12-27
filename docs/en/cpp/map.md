@@ -23,21 +23,22 @@ source_paths:
 - src/domains/map/finite_water.h
 - tests/map_test.cpp
 - tests/finite_water_test.cpp
+- src/domains/map/map_scale_constants.h
 source_symbols:
 - class map
 - water_source_kind
 source_queries: []
-source_fingerprint: 03bf8a6ded1e5d855929034a340a3f399754b4444c425090139d0b7f2103f68f
+source_fingerprint: 39a20699e83c7ecffadf9c4085f46e068b6c78d61eed3d30f4250d66acab2cb7
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: eacaafb718c77c5f8febae62176b7436095abc5cfd678d6db4f227a546670b9a
+translation_source_fingerprint: 527110cf881ca1c60a05c84ac4f7062ac6a4ad2240a9f24df56803f0cd9bedcf
 prerequisites:
 - architecture.overview
 depends_on: []
@@ -60,74 +61,57 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/map/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/map/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/map/map.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/map/map.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/map/map.h
 - path: src/domains/map/map.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/map/map.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/map/map.cpp
 - path: src/domains/map/map_iterator.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/map/map_iterator.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/map/map_iterator.h
 - path: src/domains/map/finite_water.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/map/finite_water.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/map/finite_water.h
 - path: tests/map_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/map_test.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/map_test.cpp
 - path: tests/finite_water_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/finite_water_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.map%29%3A+&body=Document+ID%3A+cpp.map%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/finite_water_test.cpp
+- path: src/domains/map/map_scale_constants.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/map/map_scale_constants.h
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.map%29%3A+&body=Document+ID%3A+cpp.map%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Map subsystem
+# Map Subsystem
 
-## Responsibilities
+## What it does (in 3 sentences)
 
-`map` (`src/domains/map/map.h`) coordinates the loaded `11 x 11` `submap` simulation bubble—managing terrain, furniture, fields, traps, ground items, vehicle occupancy indices, pathfinding, lighting/sightlines, cache invalidation, and load/save boundaries, alongside CCB's **finite water hydrodynamics (`finite_water`)**.
+`map` is the local 3D simulation window centered around active gameplay: using the default constants (`MAPSIZE = 11`, `SEEX = SEEY = 12`), it keeps **`11 × 11` submaps** loaded at once (`12 × 12` tiles each, giving roughly a 60-tile radius). It coordinates terrain, furniture, fields, traps, ground items, vehicle occupancy, vision/lighting, and `finite_water` fluid behavior. For a gameplay and Lua overview, see the [Map Subsystem Guide](../subsystems/map.md); this page covers the C++ classes, coordinates, and tests.
 
-## Entry points
+## Common tasks and source entry points
 
-- Core class & iterators: `src/domains/map/map.h`, `src/domains/map/map.cpp`, `src/domains/map/current_map.h`, `src/domains/map/current_map.cpp`, `src/domains/map/map_iterator.h`
-- Focused map ops: `src/domains/map/map_items_*.{h,cpp}`, `map_fields_scent_ops.h`, `map_vision_ops.h`, `map_destruction_ops.h`, `map_vehicle_ops.h`
-- Finite water & submaps: `src/domains/map/finite_water.{h,cpp}`, `src/domains/map/submap.h`, `src/domains/map/mapbuffer.h`, `src/domains/savegame/savegame_submap.cpp`
+| What you want to change | First file to open |
+| --- | --- |
+| Window class, scale constants, and iterators | `src/domains/map/map.{h,cpp}`, `src/domains/map/map_scale_constants.h`, `map_iterator.h` |
+| Split operations (items, fields/scent, vision, vehicles) | `src/domains/map/map_items_*.{h,cpp}`, `map_fields_scent_ops.h`, `map_vision_ops.h`, `map_destruction_ops.h`, `map_vehicle_ops.h` |
+| Finite water bodies and transfer conservation | `src/domains/map/finite_water.{h,cpp}` |
+| Submap ownership and persistence | `src/domains/map/submap.h`, `src/domains/map/mapbuffer.h`, `src/domains/savegame/savegame_submap.cpp` |
 
-## Data ownership
+## Core rules and pitfalls
 
-Loaded `submap`s (managed by `mapbuffer`) own tile contents and `vehicle` instances; `map` and multiplayer `SimulationRegion` / `resident_region` hold sliding bubble views and derived caches. Retired global `get_map()` is forbidden in L1.
+- **Match coordinate spaces**: strong types separate absolute world coordinates (`tripoint_abs_ms`) from window-local coordinates (`tripoint_bub_ms`).
+- **Always mutate through `map` methods**: direct edits skip cache invalidation for transparency, outdoors checks, pathfinding, and vehicle occupancy.
+- **No implicit `get_map()` in simulation code**: `mapbuffer` owns loaded `submap` data; `map` (and co-op `SimulationRegion` / `resident_region`) are views that take explicit `map&` / `WorldRuntime&`.
+- **Keep finite water conserved**: `water_source_kind` distinguishes `none`, `fresh_infinite`, `salt_infinite`, `fresh_finite`, `salt_finite`, and `conflict`. Querying a finite liquid returns a temporary item without draining the map until withdrawal succeeds.
+- **One owning `submap` per item or vehicle**: shifting the window preserves overlapping submaps and saves dirty ones back to `mapbuffer`.
 
-## Dependencies
+## Full engineering details (persistence / performance / verification)
 
-Depends on `submap`, typed coordinates (`tripoint_abs_ms`, `tripoint_bub_ms`), terrain/furniture registries, `field`, `trap`, `item`, `vehicle`, `creature_tracker`, `overmap`, lighting, and `WorldRuntime&`—with zero L3 renderer headers (`cata_tiles.h`, etc.).
-
-## Lifecycle
-
-Loads `submap`s around an explicit coordinate or active `SimulationRegion`, lazily computes transparency/reachability caches, dirties caches on mutation, shifts windows incrementally, and flushes dirty `submap`s on unload/save.
-
-## Invariants
-
-- Coordinate types match API space (absolute vs bubble-relative).
-- Every ground item and vehicle belongs to exactly one `submap`.
-- Tile and vehicle mutations go through `map` mutators so transparency, floor, pathfinding, and vehicle caches invalidate cleanly.
-- `finite_water` preserves volume conservation and `water_source_kind` rules.
-
-## Extension points
-
-Express tile edits via static terrain/furniture definitions or `ccb.services.map`; keep native C++ logic in focused `src/domains/map/` helpers taking explicit `map&` / `WorldRuntime&`.
-
-## Serialization
-
-`map::load` / `save` delegate persistence to `submap` and `src/domains/savegame/savegame_submap.cpp`. Bubble-relative coordinates and derived caches are rebuilt on load.
-
-## Validation
+- **Persistence**: persistent tile state saves through `submap` and `src/domains/savegame/savegame_submap.cpp`; local coordinates, lightmaps, and pathing caches are never saved.
+- **Boundaries**: keep tile rules in static data or Lua `ccb.services.map`; never include L3 rendering headers (such as `cata_tiles.h`) inside `src/domains/map/`.
+- **Performance**: lightmaps, vision, and `finite_water` dominate cost; keep dirty flags local rather than rebuilding the whole window on single-tile edits.
+- **Verification**:
 
 ```sh
 # validation: cpp-tests
 ctest --test-dir out/standalone --output-on-failure -R "sim_world_act|world_runtime"
 ./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[map],[finite_water]" --rng-seed 20261207
 ```
-
-## Performance
-
-`lightmap`, line-of-sight, and `finite_water` updates dominate map frame time; prefer narrow dirty regions over full-bubble rebuilds.
-
-## CCB differences
-
-CCB removed global `get_map()` from L1, introduced `SimulationRegion` for isolated co-op windows, integrated `finite_water`, and quarantined renderer-side caches in L3 `src/legacy_frontends/sdl/`.

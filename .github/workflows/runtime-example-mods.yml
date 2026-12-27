@@ -138,16 +138,13 @@ jobs:
           path: ${{ env.CCACHE_DIR }}
           key: ${{ steps.compiler-cache.outputs.cache-primary-key }}
 
-      - name: Install both maintained examples as user Mods
+      - name: Install maintained example as user Mod
         shell: bash
         run: |
           mkdir -p "$CCB_RUNTIME_USER_DIR/mods" "$CCB_RUNTIME_USER_DIR/config"
           cp -a \
             examples/complete-lua-mod \
             "$CCB_RUNTIME_USER_DIR/mods/ccb_docs_lua_example"
-          cp -a \
-            examples/complete-json-eoc-mod \
-            "$CCB_RUNTIME_USER_DIR/mods/ccb_docs_json_eoc_example"
 
       - name: Execute positive and negative runtime examples
         shell: bash
@@ -189,8 +186,7 @@ jobs:
           cp "$original_lua_main" "$lua_main"
           trap - EXIT
           run_mod_check examples-positive \
-            ccb_docs_lua_example \
-            ccb_docs_json_eoc_example
+            ccb_docs_lua_example
 
       - name: Collect minimal failure logs
         if: failure()

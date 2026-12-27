@@ -41,7 +41,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e8b0038844e89009ee18be20605c85e55b3a7694f20777597de133e4318495c8
+translation_source_fingerprint: 8462610813bca704840dbdf667819e27b7dc35e84fc946b59e4ef58268a0a6ca
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -96,26 +96,35 @@ search:
 
 # Draft: native behavior synchronization
 
-This page records the native changes from CCB #996. Combined acceptance has completed the bounded checks below.
+> This draft records native behavior changes from CCB #996 (not yet part of the main navigation). It documents the bounded checks completed on that branch; refer to active pages for current paths and rules.
 
 ## CCB adaptation
 
-Door operations use saveable activities, including the contextual menu. Network prediction and server acknowledgement can execute the same checked activity synchronously. Costs belong to the actual actor; this path does not replace their existing activity or debit the local avatar for a remote actor. Opening location and vehicle ownership checks also use that actor.
+Door operations use saveable activities, including entries from the contextual menu. When multiplayer prediction or server confirmation needs an immediate result, the same checked activity logic runs synchronously and charges time to the actual actor—without replacing their current activity or charging the local player for a remote actor. Opening location and vehicle ownership checks also use that actual actor.
 
-Marloss/Mycus retains four established item callbacks and stable EOC IDs. Regional NPC multipliers scale CCB's existing frequency setting. New events append to the existing enum rather than renumbering it. Startup decomposition retains multiplayer, replay, Android and conditional Mod loading.
+Marloss/Mycus changes retained four established item callbacks and stable IDs (later moved completely onto Lua Platform v1 with EOC retired). Regional NPC multipliers scale CCB's existing frequency option, new events append to the existing enum without renumbering earlier values, and startup decomposition preserved multiplayer, replay, Android, and conditional mod loading.
 
-Source and generated inventories define weather, ravine terrain, equipment capacity and effect-condition contracts. Platform v1 remains the only Lua authoring entry point. Native primitive availability is not a claim that its full Lua selector or gameplay migration is complete.
+New weather, ravine-floor terrain, equipment capacity, and effect-condition entries follow that branch's source and generated inventories. Lua Platform v1 remains the sole scripting entry point; no compatibility runtime was added, and native primitive availability is not claimed as complete Lua gameplay migration.
 
 ## Acceptance limits
 
-Shared dependency ordering failed before the fix and passed afterward. The math prerequisite passed two cases and 20 assertions; morale coverage is reading, not assignment. Ledger checks distinguish primitive evidence from full selector migration evidence.
+Shared dependency ordering failed before the fix and passed afterward. The math prerequisite passed `2` cases and `20` assertions; morale checks covered reading rather than assignment. Ledger checks separate native primitive availability from complete selector migration.
 
-Matching game and test binaries built successfully on combined branch #1000 with Clang 23, Release, C++17, SDL3, tiles, sound, zh_CN and the sole Lua Platform v1. The valid scope contains 992 cases: the broad run passed 991 and exposed a sight-cache setup assumption in one visible-NPC fixture. After correcting that fixture, 528 combined Lua and vision cases passed 86,021 assertions. Six integration regressions passed 2,567 assertions. These are results from bounded runs, not a claim that one process passed all 992 cases.
+On combined branch #1000 (Clang 23, Release, C++17, SDL3, tiles, sound, `zh_CN`, and sole Lua Platform v1), matching game and test binaries built successfully. Out of `992` cases in scope, the broad run passed `991` and exposed a sight-cache setup assumption in one visible-NPC fixture. After fixing that fixture, `528` combined Lua and vision cases passed `86,021` assertions, and `6` integration regressions passed `2,567` assertions. Those are bounded runs, not a claim that a single process passed all `992` cases.
 
-The new binary passed independent loading checks for core and all 18 affected non-obsolete Mods (19 identities total), including MoM dimension and Xedra data. Loading does not establish every new gameplay path, old-save compatibility, actual GPUs, all desktop platforms or Android device acceptance.
+The binary passed independent load checks for the core game and all `18` affected non-obsolete mods (`19` identities total), including MoM dimension and Xedra data. Loading alone does not prove every new gameplay path, old-save compatibility, real GPUs, all desktop platforms, or Android devices.
 
-Integration aligns negative trap radii in Lua and native iteration: both return an empty result. Vehicle fuel inference excludes liquid-fuel magazine wells while allowing auxiliary battery wells with integral liquid storage; existing pressurized-tank reload rules remain intact.
+Integration also aligned negative trap radii in Lua and native iteration so both return an empty result. Vehicle fuel inference excludes liquid-fuel magazine wells without blocking auxiliary battery wells that contain integral liquid storage, while existing pressurized-tank reload rules remain intact.
 
-Only 20 explicitly rejected entries were excluded. Of the remaining 248, 233 were adapted or confirmed equivalent to existing CCB behavior. Fifteen seasoning, ownership, legacy-inventory, portrait-dialogue and help changes remain retained for review, rather than rejected.
+Only `20` explicitly rejected entries were excluded. Of the remaining `248`, `233` were adapted or confirmed equivalent to existing CCB behavior, and `15` (seasoning, ownership, legacy inventory, portrait dialogue, and help UI) stayed open for review rather than rejected.
+
+## Contract check
+
+Run the following command from the CCB repository root to verify the Lua platform contract checks:
+
+```sh
+# validation: lua-contract
+python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
+```
 
 Responsible human: LYHGLYTX.

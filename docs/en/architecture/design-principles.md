@@ -34,17 +34,17 @@ source_symbols:
 - class IScriptHookRegistry
 - struct PlayerSessionState
 source_queries: []
-source_fingerprint: 2c9297553bef9cbda952442522f3705ba2c35fe05647d9aaede854b90926248b
+source_fingerprint: fcc6218b9627bae41871ad546fdf3fc8ff8793d4e8cf10d94868d16ef517ef5b
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 37baa930dad6b167d10cb185bf94bab61f555c7462e926ec9bbf36315c8a6566
+translation_source_fingerprint: 219319b3a2260cae5f97e160ab6f6a2c4a07b742f1538db094cfe640bec0399a
 prerequisites:
 - architecture.overview
 depends_on: []
@@ -66,80 +66,121 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/design-principles/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/design-principles/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/protocol/command.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/protocol/command.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/protocol/command.h
 - path: src/sim/world/world_runtime.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/world_runtime.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/world_runtime.h
 - path: src/sim/world/content_database.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/content_database.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/content_database.h
 - path: src/sim/world/choice_session.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/choice_session.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/choice_session.h
 - path: src/sim/world/component_codec.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/component_codec.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/component_codec.h
 - path: src/sim/scripting/script_hook_registry.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/scripting/script_hook_registry.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/scripting/script_hook_registry.h
 - path: src/domains/character/player_session_state.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/player_session_state.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/player_session_state.h
 - path: tools/agent/check_arch_boundaries.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_arch_boundaries.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_arch_boundaries.py
 - path: tools/agent/check_sim_link_wall.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_sim_link_wall.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_sim_link_wall.py
 - path: tools/agent/check_ui_blocking.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_ui_blocking.py
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.design-principles%29%3A+&body=Document+ID%3A+architecture.design-principles%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_ui_blocking.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.design-principles%29%3A+&body=Document+ID%3A+architecture.design-principles%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Design Principles and Core Extension Contracts
 
-CCB's architecture prioritizes **testability, unidirectional dependency isolation, zero global mutable state, and strict frontend/simulation decoupling**. Every engine proposal or domain modification must satisfy the four **Core Extension Contract Cards** below before implementation begins.
+Rules are easier to grasp when you see the bug they prevent. Below are **four side-by-side bad-vs-good comparisons** showing why CCB enforces its current architecture.
 
----
+## Principle 1: Pass the World Explicitly—Never Grab Globals
 
-## Core Extension Contract Cards
+Older code reached silently for global `g->` or `get_map()`. Running two worlds side by side for tests or multiplayer immediately caused them to stomp on each other's state.
 
-### Card 1: 4-Layer Unidirectional Boundary & `ccb_sim` Link Wall
+```cpp
+// Bad: depends on an implicit global world, impossible to isolate
+void apply_rain( const tripoint_abs_ms &p ) {
+    map &here = get_map();
+    here.set_field( p, fd_water, 1 );
+}
 
-- **Layer hierarchy**: `L0 (core/, protocol/)` -> `L1 (sim/, domains/, activities/)` -> `L2 (scripting/, session/)` -> `L3 (legacy_frontends/)`.
-- **Hard bans**:
-  - Lower layers (L0/L1/L2) must never `#include` upward-layer headers.
-  - `src/core/`, `src/protocol/`, `src/sim/`, and `src/session/` must have zero inclusions of `LEGACY_FRONTEND_HEADERS` (`sdltiles.h`, `cata_tiles.h`, `cursesdef.h`, `cursesport.h`, `cata_imgui.h`, `imtui/imtui.h`, `ui_manager.h`, `uilist.h`, `popup.h`, `inventory_ui.h`, `crafting_gui.h`, `render3d.h`) or system graphics headers (`SDL3/`, `curses.h`, `imgui/`, etc.).
-  - `src/sim/` must not use threading primitives (`std::thread`, `std::mutex`, etc.); world state is owned and stepped on the single simulation thread.
-- **File & root budgets**: Root `src/` is frozen (`<= 5` files); modular source files target `<= 800` lines soft / `<= 1000` lines hard.
-- **Automated gates**:
-  - `python3 tools/agent/check_arch_boundaries.py --check --strict-target`
-  - `python3 tools/agent/check_sim_link_wall.py` (verifies `B0 = 0` unresolved frontend/SDL/ImGui/curses references in `ccb_sim`)
+// Good: pass the owning world explicitly
+void apply_rain( WorldRuntime &rt, map &here, const tripoint_abs_ms &p ) {
+    rt.mutation_log().record_tile_change( p );
+    here.set_field( p, fd_water, 1 );
+}
+```
 
-### Card 2: Explicit `WorldRuntime&` vs Read-Only `ContentDatabase&`
+- **`WorldRuntime &rt`** (`src/sim/world/world_runtime.h`): Owns one world's mutable state—clock, random seed, scheduler, command dispatcher, choice session, and mutation log. Two instances stay completely isolated.
+- **`ContentDatabase`** (`src/sim/world/content_database.h`): Holds read-only prototypes (items, recipes, monsters). After loading, `freeze(generation)` locks it so every world can share it safely.
 
-- **Eliminate mutable globals**: L1 simulation and domain code must not touch `g->`, `get_map()`, `get_avatar()`, `get_player_character()`, `overmap_buffer`, or mutable static/thread-local caches (`G1=G2=G3=G4=0`).
-- **Ownership split**:
-  - **`ccb::sim::WorldRuntime`** (`src/sim/world/world_runtime.h`): Owns one world instance's mutable runtime state—`TurnClock`, `SeededRandomSource`, `CalendarState`, `DistractionSettings`, `TurnScheduler`, `SimulationRegionRegistry`, `WorldMutationLog`, `CommandDispatcher`, `ChoiceSession`, and explicit `WorldRuntimeServices`. Multiple isolated `WorldRuntime` instances can step concurrently (`world_runtime_isolation_test`).
-  - **`ccb::sim::ContentDatabase`** (`src/sim/world/content_database.h`): Frozen via `freeze(generation)` after content loading, providing a shared read-only view of static prototypes (items, recipes, monster types) without per-world duplication.
+## Principle 2: Ask with a Choice Ticket—Never Block the Simulation
 
-### Card 3: Isomorphic `Character` + `PlayerSessionState` & Non-Blocking `ChoiceSpec`
+Calling a popup dialog directly inside simulation logic freezes headless tests and breaks replay and multiplayer.
 
-- **Retire `class avatar`**: Player and NPC actors share the unified `Character` model (`src/domains/character/character.h`). Player-specific session state (diary, `map_memory`, points of interest, `movecounter`, `follower_ids`, `local_player_id`) is factored into `ccb::domains::character::PlayerSessionState` (`src/domains/character/player_session_state.h`).
-- **Control & observer modes**: Actor attachment, Zeus observer mode, and authority validation (`player`, `zeus_gm`, `script_director`, `dev_mcp`) live in `player_control_registry` (`src/domains/character/player_control.h`) and pure L1 `player_control_modes` (`src/sim/control/player_control_modes.h`).
-- **Non-blocking choice exchange (`U1=U2=U3=U5=0`)**:
-  - Simulation rules and domain functions must never block by calling `uilist`, `popup`, `query_yn`, or `get_input_event()`.
-  - When user input is required, construct a `ccb::protocol::ChoiceSpec` (`src/protocol/command.h`) and call `ChoiceSession::query_active(rt, spec)` or `consume_active(rt, spec)`.
-  - If no `ChoiceAnswer` is present yet, the rule returns early without mutating state and `CommandDispatcher` emits `CommandResult::need_choice(spec)`. Frontends, replay scripts, or tests supply `ChoiceAnswer` and re-dispatch cleanly.
-  - Gate: `python3 tools/agent/check_ui_blocking.py --check`.
+```cpp
+// Bad: blocks the simulation thread waiting for a dialog button
+if( !query_yn( "Disassemble this item?" ) ) {
+    return;
+}
 
-### Card 4: Versioned Declarative Component Codec & `IScriptHookRegistry` Callback Inversion
+// Good: return a choice request without mutating state
+ChoiceSpec spec = ChoiceSpec::confirm( "disassemble_ok", "Disassemble?" );
+if( auto ans = ChoiceSession::consume_active( rt, spec ); !ans ) {
+    return CommandResult::need_choice( spec );
+}
+```
 
-- **Unified declarative serialization**: Savegames (`src/domains/savegame/character_component_codec.h`), blueprints, multiplayer snapshots, and Zeus property inspection share L0 `ccb::protocol::component_schema<Record>` and L1 `src/sim/world/component_codec.h` with explicit `schema_version_t`, `field_descriptor`, `legacy_alias`, and safe defaults.
-- **Script callback inversion**:
-  - L1 defines only abstract ports `ccb::sim::IScriptHookRegistry` (`src/sim/scripting/script_hook_registry.h`) and `ccb::sim::scripting::IDomainScriptPort` (`src/sim/scripting/domain_script_port.h`), plus the no-op `NullScriptHookRegistry`.
-  - L2 `src/scripting/lua_platform/lua_script_hook_adapter.{h,cpp}` implements `LuaScriptHookAdapter` and `LuaDomainScriptPortAdapter`, mounting them onto `WorldRuntime` via `mount_lua_script_hook_registry(&rt)`. This allows `ccb_sim` and `tests/standalone/` to compile and pass without linking Lua.
+- **`ChoiceSpec`** (`src/protocol/command.h`): Encodes six prompt shapes as plain data (`confirm`, `select_one`, `select_many`, `target_coord`, `integer_input`, `text_input`).
+- **`ChoiceSession::consume_active` / `query_active`** (`src/sim/world/choice_session.h`): Continues immediately when an answer is present; otherwise returns `CommandResult::need_choice(spec)` so a frontend or replay queue supplies `ChoiceAnswer` and re-dispatches cleanly.
+- **Automated check**: Run `python3 tools/agent/check_ui_blocking.py --check`.
 
----
+## Principle 3: Use Composition & Callback Sockets Instead of Bloated Headers
 
-## Proposal Evaluation & Content Boundaries
+Piling player-only fields into `avatar` and calling Lua directly from simulation code created huge headers and dragged scripting libraries into every unit test.
 
-1. **Define the observable problem first**: Specify affected user/contributor flows, success criteria, failure modes, and invariants.
-2. **Lua Platform v1 first—no EOC revival**: Express all new gameplay behavior, item actions, missions, and event hooks via `require("ccb")` on `Lua Platform v1`. **EOC is permanently removed**; passive JSON remains solely for engine configs and static data compatibility.
-3. **Split before growing**: Never expand oversized C++ files; extract focused domain helpers into `src/domains/<domain>/` before adding new branches.
-4. **Selective upstream porting & `Responsible human`**: Explicitly document common ancestor behavior, upstream changes, and intentional CCB divergences. A named `Responsible human` owns review sign-off on every PR.
+```cpp
+// Bad: rules layer pulls in UI and Lua headers directly
+#include "cata_imgui.h"
+#include "sol/sol.hpp"
+void on_hit( Character &target );
+
+// Good: rules emit through an abstract socket mounted later by L2
+void on_hit( WorldRuntime &rt, Character &target ) {
+    rt.hooks().dispatch( "on_creature_melee_attacked", target );
+}
+```
+
+- **Shared body, separate session state**: Players and NPCs share `Character` (`src/domains/character/character.h`). Player-only extras (`map_memory`, points of interest, follower IDs, `local_player_id`) live in `PlayerSessionState` (`src/domains/character/player_session_state.h`), while `player_control_registry` and `player_control_modes` handle possession and observer camera modes.
+- **Callback inversion**: L1 defines abstract sockets `IScriptHookRegistry` (`src/sim/scripting/script_hook_registry.h`) and `IDomainScriptPort` (`src/sim/scripting/domain_script_port.h`), plus the no-op `NullScriptHookRegistry`. L2 mounts `LuaScriptHookAdapter` at runtime.
+- **Keep core headers lean**: Add new logic as domain functions taking `WorldRuntime&` rather than bloating `character.h`, `item.h`, or `map.h`.
+
+## Principle 4: One Declarative Schema for Saves, Sync, and Inspection
+
+Maintaining separate hand-written serializers for saves, blueprints, and multiplayer invites silent drift bugs whenever a field is added.
+
+```cpp
+// Illustrative: one schema declares version, field names, and legacy aliases
+// Saves, multiplayer snapshots, and inspectors all read/write from it
+```
+
+- **Locations**: L0 defines `ccb::protocol::component_schema<Record>`, L1 implements `src/sim/world/component_codec.h`, and savegames apply it in `src/domains/savegame/character_component_codec.h`.
+- **Why it helps**: `schema_version_t`, `field_descriptor`, `legacy_alias`, and safe defaults keep old saves loading cleanly when fields evolve.
+
+## 5. Four Quick Checks Before Writing Code
+
+1. **State the observable problem**: What breaks for players or developers, and how will you verify the fix?
+2. **Use Lua Platform v1 for new gameplay**: Express actions, missions, and hooks via `require("ccb")`; never reintroduce removed EOC logic.
+3. **Split before growing**: If a `.cpp` file is already over 650 lines, extract one cohesive helper file before adding new branches.
+4. **Keep ownership explicit**: When porting from upstream, document shared behavior vs intentional CCB differences and name a real `Responsible human` on every PR.
+
+<details>
+<summary>Automated gate commands</summary>
+
+- `python3 tools/agent/check_arch_boundaries.py --check --strict-target`: enforces one-way includes and file line limits.
+- `python3 tools/agent/check_sim_link_wall.py`: verifies `ccb_sim` carries zero unresolved frontend/audio library symbols.
+- `python3 tools/agent/check_ui_blocking.py --check`: blocks modal UI calls inside simulation and domain code.
+
+</details>

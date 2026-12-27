@@ -34,7 +34,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b
+translation_source_fingerprint: b23538d1c7d06c293d0f51542594b253e001ca9ea5b8e45a65f89df67ca9c48d
 prerequisites:
 - cpp.character
 depends_on: []
@@ -73,8 +73,10 @@ search:
   exclude: true
 ---
 
-# Avatar subsystem has been retired
+# Avatar Subsystem (Archived)
 
-This URL is preserved only to prevent 404 errors on historical links. `class avatar` has been removed from CCB source; player state and behaviour are now unified and split into componentized `Character` and `PlayerSessionState`.
+> This page is kept solely as a redirect stub so older links and bookmarks do not return 404.
 
-See the [Character subsystem](character.md) for the current character and player-session implementation (`src/domains/character/character.h` and `src/domains/character/player_session_state.h`).
+The legacy `class avatar` (player-only character class) has been removed from CCB. Players and NPCs now share a single `Character` class, while player-session-only data (such as map memory, points of interest, and follower IDs) lives in `PlayerSessionState`.
+
+See the [Character Subsystem](character.md) page for the current implementation (`src/domains/character/character.h` and `src/domains/character/player_session_state.h`).

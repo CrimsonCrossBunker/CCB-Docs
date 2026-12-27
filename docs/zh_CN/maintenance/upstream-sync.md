@@ -22,22 +22,20 @@ source_paths:
 - ai/project-map.yml
 source_symbols: []
 source_queries: []
-source_fingerprint: 2e1ae46f7aabfd7e1c782a78e9bc409c0cd8037cbe40c57a12119790b4800179
+source_fingerprint: 96512f0a6aa435da8283f78229c63cac9b8d12f72b5622331e8ca95a9a2bc427
 authority: governance
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4cfe5388fb159aa80d7f1ff9b0147cf47288766e60ba85f88cacc1fbafd60b83
+translation_source_fingerprint: 5020453daaafbbaacea38c18351967f23e2cbc5c06aa7338069d1e2db8a419bf
 prerequisites:
 - getting-started.experienced-index
-depends_on:
-- compatibility.save
-- compatibility.mods
+depends_on: []
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
@@ -58,49 +56,62 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: CONTRIBUTING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CONTRIBUTING.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CONTRIBUTING.md
 - path: GOVERNANCE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/GOVERNANCE.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/GOVERNANCE.md
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/AGENTS.md
 - path: SYNC_EXCLUDED_PRS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/SYNC_EXCLUDED_PRS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/SYNC_EXCLUDED_PRS.md
 - path: ai/project-map.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/project-map.yml
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28maintenance.upstream-sync%29%3A+&body=Document+ID%3A+maintenance.upstream-sync%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/project-map.yml
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28maintenance.upstream-sync%29%3A+&body=Document+ID%3A+maintenance.upstream-sync%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 上游同步
+# 上游同步 5 步检查表
 
-CCB 与其他 Cataclysm 系仓库共享历史，但不是镜像。上游 commit 是证据和素材，不能
-覆盖 CCB 的运行时权威。
+CCB 与其他大灾变系仓库共享历史，但**不是**镜像仓库。上游提交只能当成参考素材和证据，不能直接覆盖 CCB 自己的架构规则和运行行为。
 
-## 修改前记录来源
+## 1. 先查排除清单，避免重复踩坑
 
-- 来源仓库、PR/Issue 与精确 commit 范围（同时核对 `SYNC_EXCLUDED_PRS.md`）；
-- 原作者和适用许可证；
-- 移植理由以及它要解决的 CCB 问题；
-- 有意省略或重写的文件与行为（例如上游 EOC 触发器必须改写为 `Lua Platform v1` 钩子或移除）；
-- 已知 CCB 分歧与可能冲突区域。
+动手搬运前，先打开 `SYNC_EXCLUDED_PRS.md`，确认目标 PR 没有被列为“设计冲突已剔除”或“已回退”（例如与 CCB 充能与容器模型冲突的去 `charges` 系列，以及涉及已移除 `SDL2` 切换或冲突 `Limb_WIP` 结构的 PR）。
 
-在 commit message 和 PR 中保留署名，不要把多个上游变化压成无法追溯的补丁。
+## 2. 提前记清来源与原作者
 
-## 检查 CCB 边界
+开改前在 PR 说明和提交信息里记齐：
 
-比较静态 JSON 注册、数据 ID、序列化、Mod 加载、`Lua Platform v1`（`require("ccb")`）
-公共契约、组件化 `Character` 与平台层划分、UI/input、桌面/Android 配置与测试。
-CCB 已移除 EOC 与 Lua v5 API，且源码目录按 `src/domains/`、`src/scripting/lua_platform/`
-等子系统重构；切勿直接照搬上游 `avatar` 或 `effect_on_condition` 路径与符号。
-查找来源修改之后的上游修复并逐项评估；上游测试通过不能证明 CCB 兼容。
+- 来源仓库、PR 或 Issue 编号，以及准确的提交范围。
+- 原作者姓名、适用许可证以及搬运理由（解决 CCB 的什么问题）。
+- 哪些文件或行为被有意跳过或改写，以及已知的 CCB 差异与潜在冲突区。
 
-## 验证与记录
+不要把好几个不相关的上游改动压成一个查不到来源的大补丁。
 
-先运行能证明目标行为的最小 CCB 测试；涉及共享核心、存档、数据、API 或平台风险时
-再扩大。只有为防止未来错误重复移植所必需时才写源码注释；完整分歧解释放在
-CCB-Docs 并链接精确来源。
+## 3. 按 CCB 规范拆分文件并剥离禁用写法
 
-只有来源可审计、最终 CCB diff 已理解、兼容影响明确且 Responsible human 负责时，
-移植才达到 ready 状态。
+- **控制单文件体积**：遇到上游几千行的单体大文件，先按职责拆进 `src/domains/`、`src/scripting/lua_platform/` 等对应子目录，保持每个文件低于 `800` 行，切勿整块原样搬进来。
+- **剥离禁用依赖**：去掉模拟层里的 `g->`、`get_map()`、`get_avatar()` 和阻塞弹窗（如 `uilist`/`popup`）；把上游的 EOC 触发器（`effect_on_condition`）和退役的旧 Lua 接口全部去掉或改写成 `require("ccb")`（Lua Platform v1）钩子；涉及联机或回放的路径必须改用可回放的 `ChoiceSpec`。
+- **检查共享边界**：逐项核对静态 JSON 注册、数据编号、存档序列化、Mod 加载、界面/输入层以及桌面和 Android 构建配置；同时顺手查一下来源提交之后上游有没有补过后续修复。
+
+## 4. 跑 CCB 验证，别只看上游绿灯
+
+上游测试通过不代表在 CCB 上能正常工作。先跑 JSON 契约检查和与改动直接相关的最小测试；涉及共享核心、存档、公共接口或跨平台风险时再扩大范围：
+
+```sh
+# validation: json-load
+python3 tools/json_api/generate_contracts.py --check
+```
+
+```sh
+# validation: cpp-tests
+ctest --test-dir out/build/dev-headless --output-on-failure
+./out/build/dev-tests/cata_test-tiles "<受影响的标签>" --rng-seed 20261207
+```
+
+## 5. 保留署名、说明分歧并由责任人确认
+
+- 在提交历史与 PR 说明里保留原作者署名与来源链接。
+- 源码注释只写“防止以后误重复移植”所必需的提示；完整的差异说明放在 CCB-Docs 并附上精确来源。
+- 只有当来源可追溯、最终差异已看懂、兼容性影响讲清，并且有人类责任人（`Responsible human`）签字担责时，这次移植才算准备好合并。

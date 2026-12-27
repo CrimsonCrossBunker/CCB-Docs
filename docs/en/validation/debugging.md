@@ -24,17 +24,17 @@ source_paths:
 source_symbols:
 - execute_headless_simulation
 source_queries: []
-source_fingerprint: 21fd3cb6c989092329140ff24cf9dc6bfa71be08c8224a681bd4590d0adffe3b
+source_fingerprint: e7ff7621bf71b3272d319032ceb50219bd3b7a644fa13f2c00237f250873107b
 authority: docs-explanation
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a12834366f9abebcbe8dcc42c403bbf17231f907af94714051fd22f9de021742
+translation_source_fingerprint: 7f416420a494e1fa4ed9091c7a72984cf4c972ee5925f9235f94c2dd8e86b6bc
 prerequisites:
 - validation.testing
 depends_on: []
@@ -56,60 +56,88 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/debugging/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/validation/debugging/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: CONTRIBUTING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CONTRIBUTING.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CONTRIBUTING.md
 - path: tests/standalone/README.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/standalone/README.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/standalone/README.md
 - path: src/session/headless_main.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/headless_main.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/session/headless_main.cpp
 - path: tools/lua_api/inspect_state.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/lua_api/inspect_state.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/lua_api/inspect_state.py
 - path: tools/agent/check_arch_boundaries.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_arch_boundaries.py
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28validation.debugging%29%3A+&body=Document+ID%3A+validation.debugging%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_arch_boundaries.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28validation.debugging%29%3A+&body=Document+ID%3A+validation.debugging%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Debugging and failure isolation
+# Debugging and Fault Isolation: Shrink the Problem First
 
-Effective debugging starts by locking down a minimal reproduction and identifying which architectural layer owns the failure—never guess from the final error line alone.
+When a build fails, a test crashes, or the game behaves strangely, classify the failure layer first (dependencies/config, simulation, Lua scripts, save data, or graphics), then use the three techniques below to shrink reproduction to the smallest possible command.
 
-## 1. Capture a Minimal Reproduction
+## 1. Three Fast Fault-Isolation Techniques
 
-Record the following context before editing code:
+### A: Reproduce Deterministically Without a Window
 
-- CCB commit, `CMakePresets.json` preset, compiler, and build options;
-- Minimal world/save copy, enabled mod set, and whether `./ccb_headless --seed <seed> --turns <n>` reproduces the behavior;
-- First error in `debug.log`, pending `ChoiceSpec` payload, or `WorldMutationLog` event trace;
-- Test filter, RNG seed, and failure rate across runs.
+Skip clicking through menus by running `ccb_headless` with a fixed seed and turn count (flags defined in `src/session/headless_main.cpp`):
 
-Always reproduce on a clean baseline first before layering mods or resource packs, and test migrations against a copy of any user save.
+```sh
+./out/build/dev-headless/ccb_headless   --seed 424242   --turns 20   --datadir data   --user-dir /tmp/ccb_debug
+```
 
-## 2. Triage by Stage and Layer
+- `--seed`: Fixes the RNG so the world and events match across runs.
+- `--turns`: Number of turns to advance. Swap in `--verify-only` or `--check-mods <mod>` for boot and Mod validation only.
+- `--user-dir`: Keeps temporary test data away from your real saves.
 
-| Failure Stage | Primary Tool / Entry Point | Required Evidence |
+### B: Inspect Saved Lua State Without Running Lua
+
+Use `inspect_state.py` to examine saved Platform state read-only—it **never executes Lua or modifies the file**:
+
+```sh
+python3 tools/lua_api/inspect_state.py /tmp/ccb_debug/save/world/state.json --limit 20
+python3 tools/lua_api/inspect_state.py /tmp/ccb_debug/save/world/state.json --mod my_mod --values
+```
+
+- `--mod`: Filters output to one Mod's saved record.
+- `--values`: Prints stored values (and enforces the 16 MiB file limit check).
+
+### C: Filter One Test Case or Add ASan/UBSan
+
+Run a single Catch2 tag with a fixed seed:
+
+```sh
+./out/build/dev-tests/cata_test-tiles "[playable_mvp]" --rng-seed 424242
+```
+
+For suspected memory errors in Tier 1 standalone tests, build with AddressSanitizer and UndefinedBehaviorSanitizer (see `tests/standalone/README.md`):
+
+```sh
+cmake -S tests/standalone -B out/standalone-asan -G Ninja   -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+cmake --build out/standalone-asan && ctest --test-dir out/standalone-asan --output-on-failure
+```
+
+## 2. Where to Look by Symptom
+
+| Symptom | Likely Layer | Check First |
 | --- | --- | --- |
-| **CMake Configure** | `cmake --preset <name>`, verify `CATA_ENABLE_LUA_PLATFORM=ON` and toolchain/vcpkg deps | Full configure command and first CMake diagnostic |
-| **Architecture & Link Wall** | `python3 tools/agent/check_arch_boundaries.py --check --strict-target`, `check_sim_link_wall.py` | Offending `#include`, line-limit overrun, or `B0` frontend symbol |
-| **Compile / ABI Link** | Verify `src/lua/*.c` uses `LANGUAGE C` and `SOL_USE_CXX_LUA` is absent | First failing translation unit and linker error |
-| **Mod / Data Load** | `cataclysm-tiles --check-mods`, `./ccb_headless --verify-only`, `tools/lua_api/inspect_state.py` | First failing mod/phase, LuaLS diagnostics, and state inspection |
-| **Pure Sim / Turn Loop** | **Tier 1** `tests/standalone/` (with ASan/UBSan) and **Tier 2** `ccb_headless` | `WorldMutationLog` trace, `ChoiceSession` replay, and backtrace |
-| **UI & Frontend Render** | `ui_prompt_hook`, `live_sim_session`, `SDL3` backend logs; Android `logcat` | `check_ui_blocking.py` output and frontend stack trace |
-| **Save / Component Codec** | `component_codec_test`, `refactor_save_roundtrip_test`, `schema_version` | Save version, missing-field defaults, and round-trip diff |
+| Configure cannot find packages or flags | Wrong preset, missing SDL3, stale cache | `CMakePresets.json` and the first CMake error |
+| `sim_link_probe` or boundary check fails | Simulation pulling in UI headers | `python3 tools/agent/check_arch_boundaries.py --check` |
+| Lua error popup or log spam | Bad argument, stale `GameHandle`, wrong type | In-game Debug Console **Lua Errors** tab & `config/debug.log` |
+| Save/load crash or mismatched state | Schema change or oversized state | `inspect_state.py` & `config/debug.log` |
+| Black screen or shader failure | GPU driver mismatch or missing shaders | Retry with `SDL_GPU_DRIVER=vulkan` and check shaders |
 
-## 3. Practical Isolation Tools
+## 3. What to Attach When Asking for Help
 
-- **Fast symbol lookup & state inspection**:
-  - Use `rg` from log strings, command types, or assertions directly into `src/domains/<domain>/`, `src/sim/`, and `src/scripting/lua_platform/` (never scan `obj-lua/`).
-  - Use `python3 tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]` to inspect saved Lua state and scheduled tasks read-only.
-- **Fast sanitizers**: Run `-fsanitize=address,undefined -fno-omit-frame-pointer` on `tests/standalone/` targets to catch memory bugs in seconds without relinking the full client.
-- **Profiling**: Follow [Performance Profiling](../operations/performance-profiling.md) with reproducible Release workloads; never commit large profiles or compile databases.
+1. Git commit, OS, and exact preset/compiler;
+2. The **first** meaningful error message (not just the final build summary);
+3. Minimal reproduction command, test filter, and RNG seed;
+4. Whether tiles, sound, localization, or sanitizers were enabled;
+5. For Mod bugs: minimal `mod.lua`/Lua snippet plus relevant lines from `config/debug.log`;
+6. For crashes: follow [Crash Reports](../operations/crash-reports.md) to remove personal paths first.
 
-## 4. Common Pitfalls
+## 4. Two Good Habits
 
-- Cascade errors after the first loader failure are usually noise—fix the first error first.
-- Never mask deadlocks or zero-move loops by increasing timeouts or inserting sleep loops.
-- Upstream fixes cannot be blind cherry-picked; audit every port against 4-layer isolation, isomorphic `Character`, `ChoiceSpec`, and Lua Platform v1 boundaries.
+- **Change one variable at a time**: disable extra Mods and use a fresh `--user-dir` before editing code.
+- **Keep scratch files out of Git**: leave logs, dumps, profiler traces, and temp saves outside the repo, and **never** scan or edit `obj-lua/`.
 
-Turn every isolated root cause into a deterministic regression test in the appropriate tier of the [3-Tier Testing Pyramid](testing.md).
+See also: [Validation Quickstart](quickstart.md), [3-Tier Testing Pyramid](testing.md), and [Lua Debugging and Testing](../mods/debugging-and-testing.md).

@@ -23,23 +23,23 @@ source_paths:
 - src/legacy_frontends/worldfactory.cpp
 - src/scripting/lua_platform/lua_platform_loader.h
 - tests/worldfactory_test.cpp
+- src/domains/systems/mod_manager_lua_io.cpp
 source_symbols:
 - class mod_manager
 - class ordered_data_session
 source_queries: []
-source_fingerprint: 3a9e10f2b411dcaba416d08339b29b132983564548386946e3409c452c59bc43
+source_fingerprint: 62ed416cd008da95ae87c9fc699ef7fb74fb62afc77b1d0bc1b0c97beec886bc
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: bd90ffb606f8c500310ff8f4a9e4fc72798eacc3cdc645e334dea3201ec9d1cf
-prerequisites:
-- compatibility.mods
+translation_source_fingerprint: 2b30d0698807c09ed0945e778c03409bab3453979faf2b09b9e05b27fc013ff5
+prerequisites: []
 depends_on:
 - cpp.save
 redirect_from: []
@@ -63,62 +63,61 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/mod-loading/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mod-loading/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/systems/mod_manager.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/mod_manager.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/systems/mod_manager.h
 - path: src/domains/systems/mod_manager.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/mod_manager.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/systems/mod_manager.cpp
 - path: src/domains/systems/mod_id_compat.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/systems/mod_id_compat.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/systems/mod_id_compat.h
 - path: src/legacy_frontends/worldfactory.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/legacy_frontends/worldfactory.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/worldfactory.cpp
 - path: src/scripting/lua_platform/lua_platform_loader.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_loader.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_loader.h
 - path: tests/worldfactory_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/worldfactory_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.mod-loading%29%3A+&body=Document+ID%3A+cpp.mod-loading%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/worldfactory_test.cpp
+- path: src/domains/systems/mod_manager_lua_io.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/systems/mod_manager_lua_io.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.mod-loading%29%3A+&body=Document+ID%3A+cpp.mod-loading%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Mod 加载子系统
 
-## 职责
+## 它负责什么（3 句话看懂）
 
-`mod_manager`（`src/domains/systems/mod_manager.h`）负责发现核心包与外部 Mod（`modinfo.json` 与可选 `mod.lua` `ccb.ModDefinition`）、解析依赖拓扑图、兼容规范核心 ID `ccb` 与遗留别名 `dda`、处理 Mod 迁移/废弃策略，并向静态数据与 **Lua Platform v1** 加载器提供有序 source set。
+`mod_manager` 是 CCB 的“Mod 发现与排班管家”：游戏启动时，它扫描 `data/mods/` 和用户 Mod 目录，搞清楚有哪些 Mod、谁依赖谁、加载顺序怎么排。对外部新建的 Lua Mod，只要子目录里放着 `main.lua` 或 `mod.lua` 就能自动被找到，**不需要写 `modinfo.json`**。排查“为什么我的 Mod 没出现在列表里”或“为什么依赖顺序报错”，从这里查起。
 
-## 入口点
+## 最常用的场景与源码入口
 
-- 核心管理与兼容别名：`src/domains/systems/mod_manager.{h,cpp}`、`src/domains/systems/mod_id_compat.h`
-- 发现期 Lua 风险告知与世界绑定：`src/legacy_frontends/worldfactory.cpp`、`src/domains/game/game_io.cpp`
-- Lua Platform v1 加载器：`src/scripting/lua_platform/lua_platform_loader.{h,cpp}`（`ordered_data_session`、`read_mod_definition`、`prepare_mods`）
+| 你想做什么 / 排查什么 | 先看哪个文件 |
+| --- | --- |
+| 核对目录扫描深度、跳过目录和发现条件 | `src/domains/systems/mod_manager.cpp`（`collect_mod_dirs`） |
+| 核对 `mod.lua` 字段校验、入口解析与无 `main.lua` 纯数据 Mod 规则 | `src/domains/systems/mod_manager_lua_io.cpp`（`resolve_lua_mod_entry`、`load_lua_platform_mod`） |
+| 查看核心包 ID `ccb` 与旧别名 `dda` 怎么兼容 | `src/domains/systems/mod_id_compat.h` |
+| 查看启动期的 Lua 执行风险提示与世界绑定 | `src/legacy_frontends/worldfactory.cpp` |
+| 查看两阶段加载与 `ordered_data_session` | `src/scripting/lua_platform/lua_platform_loader.{h,cpp}` |
 
-## 数据所有权
+### 真实的 Mod 发现规则（以源码为准）
 
-`mod_manager` 拥有已发现的 `MOD_INFORMATION`、依赖树与迁移表；`WORLD` 拥有当前世界的有序活跃 Mod ID 列表（`mods.json`）；静态 `ContentDatabase` 与各 Mod 独立 `lua_State` 各自拥有装载后的定义与脚本状态。
+1. **新 Lua Mod 无需 `modinfo.json`**：`collect_mod_dirs()` 会递归扫描深度 **`1..6`** 的子目录；只要目录内存在 **`main.lua` 或 `mod.lua`**，就会作为 Lua Mod 被自动收集（遇到以下 13 个目录名会跳过：`.git`、`.hg`、`.svn`、`gfx`、`sound`、`sounds`、`fonts`、`lang`、`locale`、`locales`、`node_modules`、`__pycache__`、`obj-lua`）。
+2. **纯数据 Lua Mod 甚至可以省略 `main.lua`**：根据 `mod_manager_lua_io.cpp` 的 `resolve_lua_mod_entry()`，如果在 `mod.lua` 中开启了 `ordered_data_files = true`（或声明了 `world_options` / `interaction_world_options`），并且**没有**显式指定 `entry` 且目录里没有 `main.lua`，加载器会直接放行（仅加载 `*.data.lua` 等静态定义）。
+3. **`modinfo.json` 的定位**：只用于内置数据包和旧式兼容路径（也支持混合目录下的过渡校验）。新建 Mod 请统一使用 `mod.lua` 返回 `ccb.ModDefinition`。
 
-## 依赖
+## 核心规则与避坑点
 
-依赖文件系统路径、`modinfo.json` / `mod.lua`、依赖拓扑树、本地化、受信任代码执行风险告知回调与 `lua_platform_loader`；**EOC 已完全移除**，所有脚本 Mod 均经由 `Lua Platform v1`（`require("ccb")`）加载。
+- **执行风险提示必须先弹**：在读取可能执行任意代码的 `mod.lua` 之前，必须先触发 `lua_execution_notice()`（每个加载流程触发一次）。
+- **入口路径不能越界**：`mod.lua` 中的 `entry` 必须是非空相对路径（≤ 4096 字节、不含空字符），解析后的真实文件必须位于 Mod 根目录内部。
+- **核心包 ID 统一为 `ccb`**：历史存档或依赖里写的 `dda` 会在加载时通过 `mod_id_compat.h` 规范化为 `ccb` 并自动去重，保存 `mods.json` 时输出 `ccb`。
+- **ID 唯一且依赖无环**：`mod_id` 长度限 `1..256` 字节，禁止自依赖；同一目录若存在多个旧 `MOD_INFO` 会被直接拒绝并记录诊断条目。
+- **两阶段加载与失败回滚**：先用共享有序虚拟机执行 `*.data.lua`（`ordered_data_session`）与被动 JSON，再为每个启用 Mod 创建独立 `lua_State`；准备阶段一旦出错，整批候选状态原子丢弃。EOC 加载路径已全部移除。
 
-## 生命周期
+## 完整工程细节（持久化 / 性能 / 验证）
 
-构造 `mod_manager` 时注册风险告知回调 → 扫描 `data/mods/` 与用户 Mod 目录，读取 `MOD_INFO` 与可选 `mod.lua`（`read_mod_definition`） → 校验依赖无环并排序 → 静态阶段依次执行有序 `*.data.lua`（`ordered_data_session`）与被动 JSON → 事务性准备与提交各 Mod 独立 `lua_State`（失败时原子回滚）。
-
-## 不变量
-
-- 核心包规范 ID 为 `ccb`；历史 `dda` 依赖与世界记录在加载时规范化并去重，不重复注册第二个核心。
-- Mod ID 唯一、禁止自依赖，且所有依赖项严格排在依赖方之前。
-- 发现或读取可能执行任意 Lua 的 `mod.lua` 前，必须先触发执行风险告知。
-
-## 扩展点
-
-新 Mod 元数据、依赖、冲突与迁移使用 `mod.lua`（`ccb.ModDefinition`）或 `modinfo.json` 表达；新内容加载阶段必须保持确定性排序、来源归属与 `--check-mods` / `ccb_headless --verify-only` 验证。
-
-## 序列化
-
-`mods.json` 保存世界选定的有序 Mod ID 列表（保存时输出规范 ID `ccb`）；发现状态与依赖图在启动期重建。
-
-## 验证
+- **持久化**：世界目录的 `mods.json` 按依赖顺序记录当前世界启用的规范 Mod ID 列表；发现结果与依赖图在每次启动时重建。
+- **所有权**：`mod_manager` 拥有 `MOD_INFORMATION` 元数据与依赖图；静态 `ContentDatabase` 和各 Mod 的独立 `lua_State` 各自拥有装载后的定义与脚本状态。
+- **性能**：大合集加载主要耗在启动和 `--check-mods`；`ordered_data_session` 复用同一个 Lua 虚拟机，并通过 `flush_bytecode_cache` / `flush_static_fb_cache` 落盘字节码与静态 FlexBuffer 缓存以缩短二次启动时间。
+- **验证命令**：
 
 ```sh
 # validation: cpp-tests
@@ -130,11 +129,3 @@ python3 tools/json_api/generate_contracts.py --check
 # validation: lua-contract
 python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
 ```
-
-## 性能
-
-大型 Mod 组合的数据加载直接影响启动与 `--check-mods` 耗时；`ordered_data_session` 复用共享 Lua VM 与 FlexBuffer 静态缓存（`flush_static_fb_cache` / `flush_bytecode_cache`）以减少重复解析开销。
-
-## CCB 差异
-
-CCB 将核心包规范 ID 统一为 `ccb`（兼容 `dda` 别名），采用两阶段 `Lua Platform v1` 加载与事务回滚机制，并移除了所有 EOC Mod 加载路径。

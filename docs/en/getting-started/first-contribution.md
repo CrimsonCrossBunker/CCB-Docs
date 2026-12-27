@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: getting-started.first-contribution
-title: Your First Contribution (3-Track Onboarding)
+title: First Contribution
 language: en
 status: active
 doc_type: tutorial
@@ -27,19 +27,20 @@ source_symbols:
 - cataclysm-tiles
 - ccb_headless
 source_queries:
-- linux-tiles-sounds-x64
+- dev-fast
+- dev-headless
 - ccb_platform_v1.d.lua
-source_fingerprint: 5a5bede6d0e2a97b694107fd8a7885817fd76b86f174157950a8762732e139c8
+source_fingerprint: 4e1259b7690ee6846a12809e85f6cfe4481f708ef217affded1a941f2458e2ed
 authority: governance
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 15273f5f98f3c0a9d67de6180b8f491813fb806ea8a0fac5d220bd758e6dba29
+translation_source_fingerprint: 8ab12cb4e183b996cfbdcc35aeecaceed0189d0227f22c1faabbab2ca18f09fc
 prerequisites: []
 depends_on:
 - contributing.responsible-human
@@ -49,6 +50,7 @@ supersedes:
 license: CC-BY-SA-3.0
 attribution: CCB contributors; see source paths and Git history.
 example_validation_ids:
+- cmake-configure
 - agent-context
 api_version: null
 deprecated: false
@@ -63,57 +65,49 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/first-contribution/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/first-contribution/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/AGENTS.md
 - path: CONTRIBUTING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CONTRIBUTING.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CONTRIBUTING.md
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
 - path: src/CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/CMakeLists.txt
 - path: tools/create_lua_mod.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/create_lua_mod.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/create_lua_mod.py
 - path: tools/lua_api/mod_sdk.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/lua_api/mod_sdk.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/lua_api/mod_sdk.py
 - path: ai/test-matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/test-matrix.yml
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.first-contribution%29%3A+&body=Document+ID%3A+getting-started.first-contribution%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/test-matrix.yml
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.first-contribution%29%3A+&body=Document+ID%3A+getting-started.first-contribution%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# First Contribution (3-Track Onboarding)
+# First Contribution (Pick Your Track)
 
-CCB splits newcomer onboarding into three clear tracks. You do not need to learn the entire C++ codebase first, and you do not need to compile the C++ engine to write a Lua Mod. Pick your track and run only its matching minimal validation.
+You do **not** need to read the entire C++ codebase before contributing to CCB. Pick the track that matches your goal and run its 2–3 starter commands.
 
 ---
 
-## Track A: Lua Mod Author (Zero C++ Build Required)
+## Track A: Lua Modding (No C++ Build Needed)
 
-**For**: Adding items, recipes, monsters, spells, mutations, missions, NPC dialogue, event logic, or worldgen.
+Want to add items, recipes, monsters, spells, dialogue, or mapgen? Use **Lua Platform v1** (`require("ccb")`). Legacy EOC, `game.*`, and Lua v5 are retired.
 
-CCB uses **Lua Platform v1** (`require("ccb")`) as its sole native content and scripting language. `modinfo.json`, Lua v5, `game.*`, and `effect_on_condition` (EOC) are gone.
-
-### 1. Scaffold a Mod & Configure Editor Autocomplete
-
-A minimal Mod needs only a root `main.lua`. Using the repository scaffolder also creates `.luarc.json` and `.ccb-sdk/ccb.lua` (a read-only snapshot of `data/lua/types/ccb_platform_v1.d.lua`) for VS Code / LuaLS completion:
+1. **Scaffold a new Mod** (automatically sets up editor autocomplete `.luarc.json` and `.ccb-sdk/`):
 
 ```sh
 python3 tools/create_lua_mod.py /path/to/my_mod --template complete
 ```
 
-To add the SDK snapshot to an existing Mod folder:
+2. **Or initialize autocomplete inside an existing Mod folder**:
 
 ```sh
 python3 tools/lua_api/mod_sdk.py init /path/to/my_mod \
   --declarations /path/to/ccb/data/lua/types/ccb_platform_v1.d.lua
 ```
 
-An optional `mod.lua` returns `ccb.ModDefinition { id = "my_mod", name = ..., version = "0.1.0", dependencies = { "dda" } }`; if omitted, the directory name becomes the Mod ID and `main.lua` is the default entry point.
-
-### 2. Static Diagnostics & Runtime Verification
-
-Run static LuaLS diagnostics (if `lua-language-server` is installed) and verify loading with the real game or headless executable:
+3. **Run static diagnostics, then test-load in the game**:
 
 ```sh
 python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
@@ -121,54 +115,72 @@ python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
 ./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-Continue to [Lua Platform v1: zero to running](../api/lua/v1/overview.md) and [Two-Stage Lifecycle & Architecture](../api/lua/v1/lifecycle-and-architecture.md).
+Continue with [Modding Tutorials](../mods/index.md) → [Quickstart](../mods/quickstart.md), and look up parameters in [Mod API Dictionary](../api/lua/v1/index.md).
 
 ---
 
-## Track B: C++ Engine Contributor
+## Track B: C++ Engine Development
 
-**For**: Simulation rules, engine architecture, native Lua bindings, frontend UI, or C++ bug fixes.
+Fixing a bug, changing simulation rules, adding a Lua binding, or tweaking the UI?
 
-### 1. Authoritative Build: CMake + Ninja + CMakePresets.json
+### Step 1: Build with a CMake preset
 
-`CMakePresets.json` is the sole authoritative build system. Key targets include the graphical binary `cataclysm-tiles`, the pure-simulation headless runner `ccb_headless`, and the fast standalone suite `tests/standalone/`:
+CCB uses **CMake + Ninja** and `CMakePresets.json` (terminal-only `CURSES`/`ImTui` frontends are frozen/retired). Pick the preset that fits your task:
+
+| Goal | Preset | Output |
+| --- | --- | --- |
+| Linux daily graphical dev | `dev-fast` | `cataclysm-tiles` (SDL3 graphics & sound) |
+| Logic or Lua changes (fastest build) | `dev-headless` | `ccb_headless` + standalone tests (no GUI deps) |
+| Full C++ integration tests | `dev-tests` | `cata_test-tiles` |
+| macOS / Windows daily dev | `macos-dev-fast` / `windows-dev-fast` | `cataclysm-tiles` |
+| Full Linux CI parity | `linux-tiles-sounds-x64` | Full build with sound, localization, and tests |
 
 ```sh
+# validation: cmake-configure
 cmake --list-presets
-cmake --preset linux-tiles-sounds-x64
-cmake --build out/build/linux-tiles-sounds-x64 --target cataclysm-tiles
-cmake --build out/build/linux-tiles-sounds-x64 --target ccb_headless
-cmake -S tests/standalone -B out/standalone -G Ninja
-cmake --build out/standalone && ctest --test-dir out/standalone --output-on-failure
+cmake --preset dev-headless && cmake --build --preset dev-headless
+cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
-### 2. 4-Layer Architecture & Hard Rules
+### Step 2: Test from fastest to slowest
 
-Before editing source files, read the root `AGENTS.md` and the nearest nested `AGENTS.md` (routed via `ai/project-map.yml` and `ai/test-matrix.yml`):
+You do not need to wait on the full test binary every edit—start at Tier 1:
 
-- **4-Layer Unidirectional Wall**: `L0` (`src/core/`, `src/protocol/`) -> `L1` (`src/sim/`, `src/domains/`, `src/activities/`, zero UI, links into `ccb_sim`) -> `L2` (`src/scripting/`, `src/session/`) -> `L3` (`src/legacy_frontends/`).
-- **Hard Bans**: Never use `g->` or blocking modals (`uilist`/`popup`) in `L1`; never add new files to root `src/`; **never scan, edit, or commit `obj-lua/`**.
-- **Metadata & Architecture Gates**:
+| Tier | Tool | Speed | What it checks |
+| --- | --- | --- | --- |
+| **Tier 1** | `tests/standalone/` | `< 3s`, no game data | Pure protocol types, codecs, and sim boundary |
+| **Tier 2** | `ccb_headless` + `.lua` tests | `0s` C++ rebuild for Lua | Seeded runs, replay checks, and Lua tests |
+| **Tier 3** | `cata_test` / `cata_test-tiles` | Full engine link | Cross-domain integration and save/load round-trips |
+
+```sh
+# Tier 1: standalone pure-logic unit tests
+cmake -S tests/standalone -B out/standalone -G Ninja
+cmake --build out/standalone && ctest --test-dir out/standalone --output-on-failure
+
+# Tier 2: headless 10-turn smoke check
+./out/build/dev-headless/ccb_headless --seed 20261207 --turns 10 --verify-only
+```
+
+### Step 3: Follow two guardrails and run fast checks
+
+- **Dependencies flow strictly downward, and simulation never pops up UI**: `src/legacy_frontends/` may call into scripting and simulation, never the other way around. Inside `src/sim/`, `src/domains/`, and `src/activities/`, avoid `g->`, `get_map()`, `get_avatar()`, blocking `uilist`/`popup`, and `std::thread`.
+- **Stay out of forbidden paths**: never scan, edit, or commit `obj-lua/` or `tests/obj-lua/`.
 
 ```sh
 # validation: agent-context
-python3 tools/agent/check_project_metadata.py
 python3 tools/agent/check_arch_boundaries.py --check
 python3 tools/agent/check_ui_blocking.py --check
+python3 tools/agent/check_refactor_completion.py --wp
+python3 tools/agent/check_project_metadata.py
 ```
 
-### 3. PR Contract & Responsible Human
+### Step 4: Name a real `Responsible human` on your PR
 
-Every PR must name a real human GitHub account as `Responsible human` (AI tools carry no responsibility) and fill in `Documentation impact`, `Related CCB-Docs PR` (`None` if none), `Affected documentation IDs`, and `Generated reference impact`. See [Responsible human](../contributing/responsible-human.md) and [Core development guide](../contributing/core-dev-guide.md).
+Every PR must name a real human GitHub handle as `Responsible human` (AI tools bear zero responsibility) and fill out the documentation impact fields. See [Responsible Human](../contributing/responsible-human.md) and [Core Dev Guide](../contributing/core-dev-guide.md).
 
 ---
 
-## Track C: Assets, Audio, Shaders & Localization
+## Track C: Translations & Assets (No Code Needed)
 
-**For**: Tilesets, soundpacks, fonts, SDL_GPU shaders, and Gettext translations.
-
-- **Tilesets & Fallbacks**: [Tileset guide](../resources/tiles.md) (`looks_like`, `mod_tileset`, atlas structure).
-- **Sound & Music**: [Sound & soundpack guide](../resources/sound.md) (plus Mod-relative paths for `ccb.presentation.play_sound`).
-- **Fonts**: [Fonts guide](../resources/fonts.md).
-- **SDL3 / SDL_GPU Shaders**: [SDL3 shaders guide](../resources/shaders.md) (compiling `data/shaders/*.frag` to `spv,dxil,msl` via `tools/build_shaders.py`).
-- **Localization & Gettext `.po`**: [Translation workflow](../resources/translation.md); mark translatable Lua text with `ccb.content.text(...)` / `ccb.content.plural_text(...)` or `ccb.services.translate(...)` for extraction via `tools/lua_api/extract_translations.py`.
+- **Translate game text**: use Crowdin in your browser (`CCB-Translations` splits templates into 21 small files across 25 locales; Transifex is retired). See [Localization & Crowdin Guide](../contributing/localization.md).
+- **Tilesets, audio, fonts, and shaders**: [Tilesets](../resources/tiles.md) · [Soundpacks](../resources/sound.md) · [Fonts](../resources/fonts.md) · [SDL3 Shaders](../resources/shaders.md).

@@ -25,17 +25,17 @@ source_symbols:
 - class activity_actor
 - class ChoiceSession
 source_queries: []
-source_fingerprint: 229219f0ad1880522a601385b42cfb5676edf4e05d47fa59b07a1908557d7b7d
+source_fingerprint: abb27eeae3407ded61ffc27a43e0b0d7e89a34d94fad492821aedc2900dd61ce
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 429a313eb019409f9461a26528c9f51fea3d0d9b044faf346084c75127896d26
+translation_source_fingerprint: 061d6fa4a799cd7df4d7f7d893f94b89ce2945b363a1e326d61d47c00a5b2df6
 prerequisites:
 - cpp.character
 depends_on: []
@@ -59,62 +59,59 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/activities/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/activities/player_activity.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/activities/player_activity.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/activities/player_activity.h
 - path: src/activities/activity_actor.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/activities/activity_actor.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/activities/activity_actor.h
 - path: src/activities/activity_actor.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/activities/activity_actor.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/activities/activity_actor.cpp
 - path: src/activities/activity_host_context.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/activities/activity_host_context.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/activities/activity_host_context.h
 - path: src/sim/world/choice_session.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/choice_session.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/choice_session.h
 - path: tests/activity_tracker_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/activity_tracker_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.activities%29%3A+&body=Document+ID%3A+cpp.activities%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/activity_tracker_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.activities%29%3A+&body=Document+ID%3A+cpp.activities%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Activities subsystem
 
-## Responsibilities
+## What it does (in 3 sentences)
 
-Activities (`src/activities/`) model multi-move and multi-turn actions. `player_activity` owns scheduling progress, targets, resume payloads, and a polymorphic `activity_actor`; sharded actor implementations own `start`, `do_turn`, pause/resume, `finish`, `cancel`, and serialization. **All interactive prompts inside activities route through non-blocking `ChoiceSpec` / `ChoiceSession`**.
+Reading, crafting, chopping trees, hauling loot, and repairing cars cannot finish in a single instant—the Activities subsystem acts as their "progress bar and pause button."
+It breaks every long task into four clear steps: **start working -> deduct progress each turn -> pause and ask the player when interrupted or needing input -> resume or cancel**.
+Crucially, "asking the player" never blocks the simulation thread inside a modal popup; prompts queue through non-blocking `ChoiceSpec` / `ChoiceSession` so singleplayer UI, multiplayer, and headless replay share one path.
 
-## Entry points
+## Common tasks and source entry points
 
-- Core kernel & tracker: `src/activities/player_activity.{h,cpp}`, `src/activities/activity_actor.{h,cpp}`, `src/activities/activity_tracker.{h,cpp}`, `src/activities/activity_host_context.h`
-- Actor definitions & shards: `src/activities/actor_defs_*.h`, `src/activities/p1_*.cpp`, `src/activities/p2_*.cpp`, `src/activities/repair_*.cpp`, `chopping_activity.*`, `travel_activity.*`
-- Non-blocking prompt queue: `src/sim/world/choice_session.h` (`WorldRuntime::activity_choices()`)
+- **Inspect the activity skeleton and queue**: `src/activities/player_activity.{h,cpp}` (tracks remaining moves, targets, and the polymorphic `activity_actor`), `activity_actor.{h,cpp}` (`start`, `do_turn`, `finish`, `canceled`), `activity_tracker.{h,cpp}` (current and queued activities on a character), and `activity_host_context.h`.
+- **Edit a specific long action**: concrete actors live in focused files under `src/activities/`, such as `p1_craft.cpp` (crafting), `p1_reload.cpp` (reloading), `repair_activity*.cpp`, `chopping_activity.*`, and `travel_activity.*`, with structs grouped in `actor_defs_*.h`.
+- **Wire up "pause and ask the player"**: the non-blocking queue lives in `src/sim/world/choice_session.h`, accessed via `WorldRuntime::activity_choices()` and `ChoiceSession::consume_active`.
 
-## Data ownership
+## Key rules and pitfalls
 
-Isomorphic `Character` owns current and backlogged `player_activity` entries via `activity_tracker`. `player_activity` owns its cloneable `activity_actor` and stable `item_location` / target coordinates, without owning the target items or map tiles.
+- **Never call blocking dialogs in `src/activities/`**: this is L1 simulation code. Calling `uilist` or `popup` directly breaks multiplayer and replay; emit a `ChoiceSpec` and wait for the next `ChoiceAnswer`.
+- **Re-validate targets on every step**: the player might have dropped or moved an item while paused. Validate `item_location` and coordinates before touching them in `do_turn`.
+- **Prevent zero-move infinite loops**: zero-move dispatches must be bounded (for example, `zero_move_dispatches` in `actor_defs_zone_multi.h`) so an activity cannot spin forever inside one turn.
+- **Keep type IDs, `clone()`, and resource ledgers consistent**: `activity_actor::get_type()` must match the enclosing `player_activity` ID, `clone()` must copy full state, and pause/cancel must keep inventory accounting intact (`p1_craft` rolls back `old_step`, `p1_reload` keeps resume state).
+- **Pending prompts are not save fields**: unanswered items in `ChoiceSession` are transient and never replace persisted `activity_actor` fields.
 
-## Dependencies
+## Engineering details (persistence / performance / verification)
 
-Depends on `Character`, `activity_host_context`, `WorldRuntime&`, `ChoiceSession`, `item_location`, coordinates, `activity_type`, `WorldRuntime::DistractionSettings`, and savegame serialization. **Blocking `uilist`/`popup` calls are forbidden in `src/activities/`**.
+### Ownership, dependencies, and adding new activities
 
-## Lifecycle
+- **Ownership**: isomorphic `Character` owns current and queued `player_activity` entries through `activity_tracker`. `player_activity` owns its cloneable `activity_actor` and target references (`item_location` / coordinates), not the underlying items or map tiles.
+- **Dependencies**: `Character`, `activity_host_context`, `WorldRuntime&`, `ChoiceSession`, `item_location`, coordinates, `activity_type`, and `WorldRuntime::DistractionSettings`.
+- **Adding a new long action**: subclass `activity_actor` in a focused file under `src/activities/` (`<= 800` lines), talk only through `activity_host_context` and `ChoiceSession`, and register its deserializer.
 
-Constructed and assigned to `Character`; `start` initializes once; `TurnScheduler` drives `do_turn`; distractions or unanswered choices pause cleanly or emit `ChoiceSpec` via `ChoiceSession::consume_active`; completion or cancellation runs `finish`/`cancel` and advances `activity_tracker`.
+### Persistence and performance
 
-## Invariants
+- **Persistence**: `player_activity` and registered `activity_actor` classes serialize in `src/activities/activity_actor_deserialize.cpp` and `src/domains/savegame/`.
+- **Performance**: distraction checks run every tick of an active task; reuse `WorldRuntime`-owned interrupt poll timestamps instead of scanning all nearby monsters and fields per micro-step.
 
-- `activity_actor::get_type()` matches its enclosing `player_activity` ID, and `clone()` preserves concrete state.
-- Targets and `item_location` handles validate before every step; zero-move finish/replay paths avoid infinite loops.
-- Pause, resume, and cancel keep item/resource accounting consistent (`p1_craft` rollback, `p1_reload` resume).
-
-## Extension points
-
-Implement new long-running tasks as focused `activity_actor` subclasses in `src/activities/` (`<= 800` lines), interacting strictly via `activity_host_context` and `ChoiceSession`, and register their deserializer.
-
-## Serialization
-
-`player_activity` and registered `activity_actor` classes serialize in `src/activities/activity_actor_split_deserialize.cpp` and `src/domains/savegame/`. Transient prompt queues never replace persisted actor fields.
-
-## Validation
+### Verification
 
 ```sh
 # validation: cpp-tests
@@ -122,10 +119,9 @@ ctest --test-dir out/standalone --output-on-failure -R "sim_prompts|world_runtim
 ./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[activity]" --rng-seed 20261207
 ```
 
-## Performance
+<details>
+<summary>CCB differences from upstream</summary>
 
-Active activities evaluate turn steps and distraction checks every tick; leverage `WorldRuntime`-owned interrupt timestamps instead of full surrounding scans per micro-step.
+CCB isolated activities into L1 `src/activities/`, moved `activity_interrupt_poll_time_` onto `WorldRuntime`, added pause/resume and crafting rollback guards, and routed all activity prompts through non-blocking `ChoiceSpec` (`U1=U2=U3=U5=0`).
 
-## CCB differences
-
-CCB isolated activities into L1 `src/activities/`, moved `activity_interrupt_poll_time_` onto `WorldRuntime`, added pause/resume and craft rollback across sharded actors, and enforces `ChoiceSpec` compliance (`U1=U2=U3=U5=0`).
+</details>

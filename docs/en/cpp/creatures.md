@@ -23,17 +23,17 @@ source_paths:
 source_symbols:
 - 'class Creature : public creature_hooks'
 source_queries: []
-source_fingerprint: 3463a889d0b47a2990e519c34f511e70f458f4bf939f83d0187c71fc747ecc27
+source_fingerprint: 3ec11406eeed16ae01e334a9288552fe618fbf135075094aec7442f449209bc1
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c7f9195cad647cb4bfc40f93015921c7d56cea9bf3eb080d8447606b6fadeb5c
+translation_source_fingerprint: ac220e29a1b2df02410ed3956a08aa4a19b72dc965a4e5948757c924405e489f
 prerequisites:
 - architecture.overview
 depends_on: []
@@ -56,69 +56,56 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/creatures/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/creatures/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/creatures/creature.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/creature.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/creature.h
 - path: src/domains/creatures/creature.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/creature.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/creature.cpp
 - path: src/domains/creatures/creature_tracker.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/creature_tracker.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/creature_tracker.cpp
 - path: tests/creature_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/creature_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.creatures%29%3A+&body=Document+ID%3A+cpp.creatures%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/creature_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.creatures%29%3A+&body=Document+ID%3A+cpp.creatures%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Creatures subsystem
+# Creature Subsystem
 
-## Responsibilities
+## What it does (in 3 sentences)
 
-`Creature` (`src/domains/creatures/creature.h`) is the shared polymorphic base (`class Creature : public creature_hooks`) for `Character` and `monster`. It models position, move budgets, speed, line-of-sight queries, defense/dodge hooks, damage handling, `effects_map`, and faction attitude checks—decoupled from the old UI `viewer` base class.
+`Creature` is the shared base class of both `Character` and `monster`: anything standing on the map that moves, takes hits, and carries status effects gets its 3D position, action points (`moves`), speed, vision/lighting checks, armor/dodge hooks, effect map (`effects_map`), and faction attitude here. CCB decoupled rendering/viewer inheritance from `Creature`, so simulation libraries and standalone tests compile with zero UI dependencies.
 
-## Entry points
+```text
+Creature (shared: position / moves / speed / vision / effects)
+├── Character (humanoids: 12 body parts / stats / gear / skills)
+└── monster   (creatures: mtype blueprint / aggro / special attacks)
+```
 
-- Base class & domain splits: `src/domains/creatures/creature.h`, `src/domains/creatures/creature.cpp`, `src/domains/creatures/creature_body_*.cpp`, `creature_combat_*.cpp`, `creature_effects.cpp`
-- Spatial index: `src/domains/creatures/creature_tracker.h`, `src/domains/creatures/creature_tracker.cpp`
-- Behavior & reachability primitives: `src/domains/creatures/behavior*.{h,cpp}`, `ai_reachability*.{h,cpp}`
+## Common tasks and source entry points
 
-## Data ownership
+| What you want to change | First file to open |
+| --- | --- |
+| Base class and split body/combat/effect files | `src/domains/creatures/creature.{h,cpp}`, `creature_body_*.cpp`, `creature_combat_*.cpp`, `creature_effects.cpp` |
+| Spatial lookup index for active creatures | `src/domains/creatures/creature_tracker.{h,cpp}` |
+| Behavior primitives and AI reachability | `src/domains/creatures/behavior*.{h,cpp}`, `ai_reachability*.{h,cpp}` |
+| Regression tests | `tests/creature_test.cpp` |
 
-`Creature` owns base actor state and `effects_map`; subclasses (`Character`, `monster`) own specialized state. `creature_tracker` attached to `WorldRuntime` indexes active creatures by coordinate without owning their gameplay lifetimes.
+## Core rules and pitfalls
 
-## Dependencies
+- **Keep `creature_tracker` in sync**: the tracker indexes active creatures by coordinate without owning their lifetime. Always update on move and unregister on death/unload to prevent stale pointers.
+- **Handle mid-iteration effect removal safely**: iterating `effects_map` must tolerate effects expiring mid-loop without invalidating iterators.
+- **Keep subclass specifics out of `Creature`**: add only truly shared simulation logic here; use `IScriptHookRegistry` / Lua events for cross-creature scripting rather than growing type-branch chains.
+- **Keep identity helpers truthful**: compatibility checks such as `is_avatar()`, `is_npc()`, and `is_monster()` must match actual control state.
 
-Depends on coordinates, sightline math, `field`, `effect`, `damage_instance`, `faction`, `WorldRuntime&`, and virtual subclass hooks, with zero L3 UI dependencies.
+## Full engineering details (persistence / performance / verification)
 
-## Lifecycle
-
-Concrete actors register in `creature_tracker`, step during `TurnScheduler`'s `actor_turns` phase, update indices on movement, and unregister cleanly on death or unload (retiring Lua identity handles).
-
-## Invariants
-
-- `creature_tracker` spatial entries match live actor positions with no duplicate entries or dangling pointers.
-- Removing effects during iteration never invalidates `effects_map` traversal.
-- Type/control predicates stay consistent with `player_control_registry`.
-
-## Extension points
-
-Place truly shared actor contracts in `Creature`; emit cross-actor behavior changes via `IScriptHookRegistry` / Lua Platform v1 events rather than adding type-switch chains.
-
-## Serialization
-
-Shared read/write helpers live on `Creature`, while authoritative records persist via `Character` and `monster` paths in `src/domains/savegame/`. `creature_tracker` and vision caches rebuild on load.
-
-## Validation
+- **Ownership**: `Creature` owns common state and `effects_map`; subclasses own specialized fields; `WorldRuntime`'s `creature_tracker` is strictly a spatial index.
+- **Persistence**: `Creature` provides shared serialization helpers while `Character` and `monster` own their save records under `src/domains/savegame/`. Spatial and vision caches rebuild on load.
+- **Performance**: vision checks, effect ticks, and neighbor lookups run on hot per-turn paths; avoid repeated map lookups inside nested loops.
+- **Verification**:
 
 ```sh
 # validation: cpp-tests
 ctest --test-dir out/standalone --output-on-failure -R "sim_creatures|periodic_effect_engine|behavior_primitives"
 ./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[creature]" --rng-seed 20261207
 ```
-
-## Performance
-
-Vision checks, effect ticks, and `creature_tracker` lookups execute every turn. Avoid redundant map queries inside nested loops or fan-out virtual calls across inactive actors.
-
-## CCB differences
-
-CCB moved `Creature` into `src/domains/creatures/` and severed `viewer` inheritance so pure simulation targets (`ccb_sim`, `tests/standalone/`) compile with zero UI dependencies.

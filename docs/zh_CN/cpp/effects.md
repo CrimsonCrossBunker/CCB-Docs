@@ -24,17 +24,17 @@ source_paths:
 source_symbols:
 - class effect_type
 source_queries: []
-source_fingerprint: 8b7f5a62ec7fd51e2771e017bd164975e1de97f74dd39b7a883b10d00289e71a
+source_fingerprint: d28c75aa510b963ca041583bd2d8939d424592aaf6e75cec7d9c87fb5765f84d
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cad899d09e63f516cbb1afb80a6ab05a2dc709c2ec8ef396ce4c6477a8e8e8a8
+translation_source_fingerprint: e1bf8e02e93d641c6946706971e6710c80159cdb917b780bbb4aad9560e8b2c3
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -58,57 +58,55 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/effects/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/effects/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/character/effect.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/effect.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/effect.h
 - path: src/domains/character/effect.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/effect.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/effect.cpp
 - path: src/domains/character/effect_source.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/effect_source.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/effect_source.cpp
 - path: tests/effect_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/effect_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.effects%29%3A+&body=Document+ID%3A+cpp.effects%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/effect_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.effects%29%3A+&body=Document+ID%3A+cpp.effects%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Effect 子系统
 
-## 职责
+## 它负责什么（3 句话看懂）
 
-effect 子系统（`src/domains/character/effect*`）定义定时状态类型（`effect_type`）及每个 `Creature` 持有的状态实例：持续时间、有符号强度、身体部位作用域、来源追踪（`effect_source`）、属性修饰符、免疫判定、周期触发、消息输出与 `effect_migration`。
+Effect（状态效果）子系统就像贴在生物身上的“定时状态卡片”：不管是流血、中毒、止痛还是自定义增益，都会写清它贴在哪个身体部位、强度几层、还能持续多久、以及是谁贴上的（`effect_source`）。
+每一回合游戏都会把这些卡片过一遍：该衰减的衰减、该触发效果的触发、该免疫或到期的撕掉。
+如果你只想用 Lua 加一个增益或定时触发效果，先看 [主动道具、增益与任务实战](../api/lua/v1/cookbook/active-items-buffs-and-tasks.md)；需要改强度叠加、免疫判定或来源追溯再看本页。
 
-## 入口点
+## 最常用的场景与源码入口
 
-- 核心与分片实现：`src/domains/character/effect.h`、`src/domains/character/effect.cpp`、`src/domains/character/effect_split_modifiers.cpp`、`effect_split_query.cpp`
-- 来源与周期引擎：`src/domains/character/effect_source.{h,cpp}`、`src/domains/character/char_effects.cpp`、`src/domains/creatures/creature_effects.cpp`、`src/domains/systems/player_hardcoded_effects*.cpp`
+- **我想查状态定义和属性修正**：核心在 `src/domains/character/effect.h`、`effect.cpp`、`effect_modifiers.cpp` 和 `effect_query.cpp`（类型原型为 `effect_type`，实例为 `effect`）。
+- **我想查“是谁造成这个效果的”或每回合推进逻辑**：来源追踪在 `src/domains/character/effect_source.{h,cpp}`；角色和生物的每回合处理在 `src/domains/character/char_effects.cpp` 与 `src/domains/creatures/creature_effects.cpp`；内置硬编码效果拆在 `src/domains/systems/player_hardcoded_effects.cpp`、`player_hardcoded_effects_environmental.cpp` 与 `player_hardcoded_effects_systemic.cpp`。
+- **我想通过 Lua 操作状态**：定义类型用 `ccb.content.EffectType`，运行期读写用 `ccb.services.effects`（`add`、`get`、`has`、`update`、`adjust_intensity`、`remove`），定时脉冲配合 `ccb.tasks` 和 `ccb.runtime.on` 监听 `"game:character_gains_effect"`。
 
-## 数据所有权
+## 核心规则与避坑点
 
-只读注册表拥有 `effect_type` 定义。每个 `Creature`（`Character` 或 `monster`）拥有自身的 `effects_map`；单个 `effect` 实例引用 `effect_type`，并拥有各自持续时间、强度、部位 key 与 `effect_source`。
+- **保留零时长和有符号强度语义**：原生逻辑允许零时长或带正负号的强度值，别随意在中间层把强度截断成“最小为 1”，否则部分边界效果与 Lua 快照会和原版不一致。
+- **强度和时长不能越界**：叠层和续时长必须遵守 `effect_type` 的 `maximum_intensity` 与 `maximum_duration` 上限。
+- **遍历期间删除不能让迭代器失效**：在 `effects_map` 上边走边清理到期或免疫效果时，务必按安全删除方式更新迭代位置。
+- **改名要登记 `effect_migration`**：重命名状态 ID 时在 `effect_migration`（`src/domains/character/effect.h`）添加无环迁移条目，老存档读入时才会自动切换（`find_migration`）。
+- **不再使用旧式 EOC**：脚本化响应已全部改走 `"game:character_gains_effect"` 事件与 `ccb.tasks`。
 
-## 依赖
+## 完整工程细节（持久化 / 性能 / 验证）
 
-依赖静态 ID、身体部位、`damage`/属性修饰器、事件总线（`event_bus`）、`WorldMutationLog`、免疫规则与每回合步进；**EOC 已完全删除**，周期性脚本响应通过 Lua Platform v1 的 `game:character_gains_effect` 与 `ccb.tasks` 实现。
+### 所有权、依赖与生命周期
 
-## 生命周期
+- **所有权**：只读注册表拥有 `effect_type` 原型；每个 `Creature`（`Character` 或 `monster`）拥有自己的 `effects_map`，其中每条 `effect` 实例引用原型并持有自身的时长、强度、部位键和 `effect_source`。
+- **依赖边界**：依赖静态 ID、身体部位、伤害与属性修正器、事件总线、`WorldMutationLog`、免疫规则与每回合步进。
+- **生命周期**：启动加载并定稿原型 → 运行期由原生逻辑或 `ccb.services.effects.add` 添加/刷新（并发送 `character_gains_effect` 事件） → `Creature::process_effects` 每回合递减与触发 → 到期、免疫或显式移除时清理。
 
-类型在数据阶段加载并 `finalize`；运行期通过原生逻辑或 `ccb.services.effects.add` 添加/刷新实例，每回合在 `Creature::process_effects` 中递减/触发，并在到期、免疫或显式移除时安全清理（支持零时长与有符号强度的原生语义）。
+### 持久化与性能
 
-## 不变量
+- **持久化**：`effect` 实例和 `effect_source` 随所属生物在 `src/domains/savegame/` 序列化；新字段须提供旧存档默认值，重命名 ID 必配 `effect_migration`。
+- **性能**：每个活跃生物每回合都会处理状态效果，开销应只和当前生效的状态数量成正比，避免在每次查询里重复查注册表或引发整张地图刷新。
 
-- 类型 ID 与部位 ID 可解析；强度与持续时间遵守类型上限（如 `maximum_intensity`、`maximum_duration`）。
-- 遍历 `effects_map` 期间移除元素不得使迭代器失效。
-- `effect_migration` 保持无环并正确升级旧存档 ID。
-
-## 扩展点
-
-新效果类型与周期脉冲优先通过 **Lua Platform v1**（`ccb.content.EffectType`、`ccb.services.effects`、`ccb.tasks` 与 `ccb.runtime.on`）实现；原生效果逻辑应按领域拆入 `src/domains/character/` 或 `src/domains/systems/` 聚焦文件。
-
-## 序列化
-
-`effect` 实例与 `effect_source` 在存档层随 `Creature` / `Character` 序列化；新字段须提供默认值，重命名 ID 必须配置 `effect_migration`。
-
-## 验证
+### 验证命令
 
 ```sh
 # validation: cpp-tests
@@ -119,10 +117,9 @@ ctest --test-dir out/standalone --output-on-failure -R "periodic_effect_engine"
 python3 tools/json_api/generate_contracts.py --check
 ```
 
-## 性能
+<details>
+<summary>CCB 相对上游的架构变化</summary>
 
-每个活跃 `Creature` 每回合都会步进效果。保持开销与活跃实例数成正比，避免每次查询重复查找注册表或触发整图更新。
+CCB 移除了旧式 EOC 效果耦合，将状态效果拆入 `src/domains/character/`、`src/domains/creatures/` 与 `src/domains/systems/` 的短文件，并在 Lua Platform v1 中完整保留了零时长、有符号强度与分部位快照语义。
 
-## CCB 差异
-
-CCB 移除了 EOC 效果耦合，将效果引擎迁入 `src/domains/character/` 与 `src/domains/creatures/`，并在 Lua Platform v1 中完整保留零时长、有符号强度与独立部位快照语义。
+</details>

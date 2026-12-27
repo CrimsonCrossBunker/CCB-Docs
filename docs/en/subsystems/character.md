@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.character
-title: Characters and Creatures Manual
+title: Characters & Creatures
 language: en
 status: active
 doc_type: explanation
@@ -30,17 +30,17 @@ source_symbols:
 - CcbCharactersApi.hp
 - CcbEffectsApi.add
 source_queries: []
-source_fingerprint: 448b82f1a425f6d5445e2d466b5b1ab60b7c59ba88a5ac7f1f98c76afc09da79
+source_fingerprint: 29a0f95db9bf98ccbab0a33256ef6f11fcbd6d26008cb4f2dd1f87d75aaf44f1
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2d2dfdabab3e6a69c35ec8b374bd05f7d9958b1a5b1d98e302f9c7a96d8cf24b
+translation_source_fingerprint: 84cb23b5c658ca0b191480aabfc2f48085d9417f9310eb2f1c76d31c3c54ef56
 prerequisites:
 - architecture.overview
 depends_on:
@@ -64,96 +64,98 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/character/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/character/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/character/character.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/character.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/character.h
 - path: src/domains/character/player_session_state.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/player_session_state.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/player_session_state.h
 - path: src/domains/creatures/creature.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/creature.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/creature.h
 - path: src/domains/creatures/monster.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/monster.h
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.character%29%3A+&body=Document+ID%3A+subsystems.character%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.character%29%3A+&body=Document+ID%3A+subsystems.character%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Characters and Creatures Manual
 
-This manual explains the post-refactor **Cataclysm: Cleanwater Bomb (CCB)** architecture for `Character`, `PlayerSessionState`, and `Creature` / `monster` / `npc`, along with the **Lua Platform v1 (`require("ccb")`)** contracts for mutating characters and effects.
+Think of a character in CCB as two parts: **one shared body, plus a player-only notebook.** Players and NPCs use the exact same body class (`Character`), while player-specific state such as map memory, followers, and diary lives separately in `PlayerSessionState`.
 
-> **Architectural update**: Legacy `class avatar` and `game.*` / `events.on` APIs have been retired. Player-controlled characters and NPCs share the isomorphic `Character` class, and scripts interact exclusively via generation-checked `GameHandle` values.
+Because everyone shares one body model, players, NPCs, and monsters follow the same injury, armor, and status-effect rules instead of drifting apart.
 
----
+> **Important change**: Legacy `class avatar` and `game.*` / `events.on` APIs have been removed. Scripts use `require("ccb")` and generation-checked `GameHandle` values.
 
-## 1. Entity Hierarchy and Layer Boundaries (L1 `src/domains/character/` & `src/domains/creatures/`)
+## 1. Core Concepts and C++ Locations
 
-* **`Creature` (`src/domains/creatures/creature.h`)**: Base biological entity storing grid position, move points (`moves`), speed, attributes, active `effects_map`, and damage resolution (decoupled from UI `viewer`).
-* **`Character` (`src/domains/character/character.h`)**: Isomorphic humanoid actor shared by players and NPCs; manages 12 body parts, worn gear, wielded items, skills, proficiencies, mutations, and activities.
-* **`PlayerSessionState` (`src/domains/character/player_session_state.h`)**: Composed player-session state holding `local_player_id`, `map_memory`, points of interest, `follower_ids`, `movecounter`, and `daily_calories`, coordinated via `player_control_registry` / `player_control_modes`.
-* **`monster` (`src/domains/creatures/monster.h`)**: Wraps `mtype` definitions, pathfinding, and special attacks.
-
----
-
-## 2. Body Anatomy Model
-
-`Character` tracks hit points, coverage, and effects per registered `body_part` ID:
-
-| `body_part` ID | Region | Gameplay Impact |
+| Concept | Plain meaning | C++ class & file |
 | --- | --- | --- |
-| `"head"` / `"torso"` | Head / Torso | Vital parts; dropping to 0 HP is fatal; torso anchors core armor and encumbrance |
-| `"eyes"` / `"mouth"` | Eyes / Mouth | Affects vision clarity, glare resistance, and gas-mask filtration |
-| `"arm_l"` / `"arm_r"` | Left / Right Arm | Affects melee swing cost, aiming steadiness, and blocking |
-| `"hand_l"` / `"hand_r"` | Left / Right Hand | Affects fine crafting speed, wielding capacity, and dexterity checks |
-| `"leg_l"` / `"leg_r"` / `"foot_l"` / `"foot_r"` | Legs / Feet | Governs movement cost, climbing, and sprinting stamina |
+| Creature base | Shared traits for all moving beings: position, move points, speed, HP, active effects | `Creature` (`src/domains/creatures/creature.h`) |
+| Humanoid body | Shared by players and NPCs: 12 body parts, worn gear, wielded item, skills, mutations | `Character` (`src/domains/character/character.h`) |
+| Player session notebook | Player-only extras: `map_memory`, points of interest, follower IDs, move counter, calories | `PlayerSessionState` (`src/domains/character/player_session_state.h`) |
+| Control ownership | Decides which body the player possesses and where the camera follows | `player_control_registry` / `player_control_modes` |
+| Monster actor | Wraps a monster template (`mtype`), pathfinding AI, and special attacks | `monster` (`src/domains/creatures/monster.h`) |
 
----
+## 2. The 12 Body Parts
 
-## 3. Core Character & Effect APIs in Lua Platform v1
+| `body_part` ID | Region | Gameplay impact |
+| --- | --- | --- |
+| `"head"` / `"torso"` | Head / Torso | Vital parts (0 HP is fatal); torso anchors core load and armor |
+| `"eyes"` / `"mouth"` | Eyes / Mouth | Vision clarity, flash resistance, and gas-mask protection |
+| `"arm_l"` / `"arm_r"` | Left / Right Arm | Melee swing cost, aiming steadiness, and blocking |
+| `"hand_l"` / `"hand_r"` | Left / Right Hand | Fine crafting speed, holding capacity, and dexterity checks |
+| `"leg_l"` / `"leg_r"` / `"foot_l"` / `"foot_r"` | Legs / Feet | Movement speed, climbing, and sprinting stamina |
 
-Obtain a generation-safe `GameHandle` from a callback or event context and pass typed `GameId` values built with `ccb.services.types.id(...)`:
+## 3. Lua Example: Check HP, Ease Pain, and Add an Effect
+
+Convert string IDs into typed `GameId` values with `ccb.services.types.id`, then call `characters` and `effects`:
 
 ```lua
 local ccb = require("ccb")
-
-ccb.runtime.handler("example_adrenaline_check", function(context)
-    local actor = context.character
-    local torso_res = ccb.services.characters.hp(
-        actor, ccb.services.types.id("body_part", "torso")
-    )
-    if torso_res.ok and torso_res.value < 20 then
+local function calm_if_hurt(actor)
+    -- Build a typed body_part GameId so category typos fail early
+    local torso = ccb.services.types.id("body_part", "torso")
+    local hp_res = ccb.services.characters.hp(actor, torso)
+    -- Check hp_res.ok first in case actor is stale, then test for < 20 HP
+    if hp_res.ok and hp_res.value < 20 then
+        -- Reduce pain by 10; omitted stats (stamina, hunger, moves) stay unchanged
         ccb.services.characters.adjust(actor, { pain = -10 })
-        ccb.services.effects.add(
-            actor,
-            ccb.services.types.id("effect", "adrenaline"),
-            ccb.services.time.duration(60, "turn")
-        )
-        context:message("Emergency adrenaline surge reduces pain.")
+        local eff = ccb.services.types.id("effect", "adrenaline")
+        -- Apply adrenaline for 60 turns ("turn" unit)
+        local dur = ccb.services.time.duration(60, "turn")
+        ccb.services.effects.add(actor, eff, dur)
     end
-    return 0
-end, 1)
+end
 ```
 
----
+**Parameters and return values:**
+- `actor` (`GameHandle`, required): Target character handle from a callback context or event payload.
+- `ccb.services.types.id(kind, name)` (required): Builds a typed `GameId` (e.g. `"body_part"` or `"effect"`) so mismatched categories fail early.
+- `ccb.services.characters.hp(actor, body_part)`: Returns a result table with `ok` and `value`; always check `hp_res.ok` before reading `hp_res.value`.
+- `ccb.services.characters.adjust(actor, adjustments)`: Applies integer deltas such as `pain`, `moves`, `stamina`, `hunger`, or `thirst` (omitted fields stay unchanged).
+- `ccb.services.effects.add(actor, effect, duration)`: Adds a timed effect using a duration created via `ccb.services.time.duration(amount, "turn")`.
 
-## 4. Event Subscription & Co-op Ownership (`ccb.runtime.on`)
+## 4. Lua Example: Subscribe to Effect Gains Safely
 
-When handling character events, always read `event.actors.character` rather than assuming `ccb.services.characters.avatar()`, keeping multiplayer co-op and NPC handling isolated:
+Always read `event.actors.character` instead of assuming the local player so multiplayer co-op and NPCs stay isolated:
 
 ```lua
 local ccb = require("ccb")
-
-ccb.runtime.handler("on_gain_effect_log", function(event)
+-- Register a named callback with payload version 1
+ccb.runtime.handler("log_effect_gain", function(event)
+    -- Read the exact triggering character handle instead of assuming the local avatar
     local actor = event.actors and event.actors.character
-    if actor == nil then
-        return
-    end
-    local count = ccb.state.character.get("effect_triggers", 0) + 1
-    ccb.state.character.set("effect_triggers", count)
+    if actor == nil then return end
+    -- Increment persistent character-scoped state (defaults to 0 when unset)
+    local n = ccb.state.character.get("effect_triggers", 0) + 1
+    ccb.state.character.set("effect_triggers", n)
 end, 1)
-
-ccb.runtime.on("game:character_gains_effect", "on_gain_effect_log")
+ccb.runtime.on("game:character_gains_effect", "log_effect_gain")
 ```
 
-See [C++ Character Subsystem](../cpp/character.md), [Platform v1 Services Reference](../api/lua/v1/reference/services.md), and [Hooks, State & Co-op Cookbook](../api/lua/v1/cookbook/hooks-state-and-coop.md).
+- `ccb.runtime.handler(name, fn, version)`: Registers a versioned callback handler (`1` is the handler version).
+- `event.actors.character`: The exact character that gained the effect; guard against `nil` before using it.
+- `ccb.state.character.get(key, default)`: Reads persistent character-scoped data, returning `default` (`0`) when unset.
+
+Further reading: [C++ Character Subsystem](../cpp/character.md), [Services Reference](../api/lua/v1/reference/services.md), and [Hooks, State & Co-op Cookbook](../api/lua/v1/cookbook/hooks-state-and-coop.md).

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: operations.release-assets-sync
-title: 'Draft: Android sound and translation release archive'
+title: Release Assets Draft
 language: en
 status: draft
 doc_type: how-to
@@ -32,7 +32,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8e73ee7a18624c5587638586e4f16ac31f8765fced8cfb51293ca51ea1ceb6ef
+translation_source_fingerprint: 622e271468071ce1e6e6efd8312f46f0eac40b8ab5530edf0241e3a714626f87
 prerequisites:
 - operations.releases
 - platforms.android
@@ -69,16 +69,27 @@ search:
 
 # Draft: Android sound and translation release archive
 
-CCB #993 introduced the translation archive and Android sound entries. Local tool checks cover the matrix and archive commands. Android builds, device playback and actual Release uploads still require release acceptance.
+CCB #993 added a standalone translation archive upload step and updated Android soundpack settings. Local checks currently cover matrix parsing and archive commands; Android builds, on-device playback, and live Release uploads still require release acceptance.
 
-The later Android packaging change removed the bundled soundpack entries from Android x64, Android x64 New UI and Android x32 in Experimental Release. Device playback and signing are separate release checks.
+## How the translation archive is published
 
-After translations finish, a separate step packages the `translations` artifact as `ccb-translations-<timestamp>.tar.gz` and uploads to the actual `tag_name` returned by release creation. Experimental uses timestamp tags; Candidate and Stable retain their version tags. This extra archive does not replace platform installers.
+After translations finish building, a separate job packages the `translations` artifact as `ccb-translations-<timestamp>.tar.gz` and uploads it to the actual `tag_name` emitted by release creation:
 
-Reruns do not overwrite an existing archive. Inspect precise provenance, logs and asset state if upload fails or the asset already exists; do not silently substitute another translation build.
+- **Experimental**: uses a timestamp tag.
+- **Candidate and Stable**: retain their version tags.
 
-Five regression tests cover newly extracted strings, cumulative macOS alias columns, a real tar archive and mocked uploads for three release channels. Mocked uploads only record commands. Final acceptance must check the source SHA, workflow run, all installers and actual Release assets.
+This archive is an extra download and does not replace platform installers. Reruns do not overwrite an existing archive of the same name. If an asset already exists or upload fails, inspect the exact provenance, logs, and Release page state rather than silently substituting another translation build.
 
-Adapted from CDDA #88516, #88789, #88791 and #88836. Source commits retain original authors and provenance. Responsible human: LYHGLYTX.
+## Android soundpack changes
 
-The CI matrix uses Clang 14 and checks Clang 22 and GCC 16 on Ubuntu 26.04. It retains Lua, railroad and advanced-inventory checks and the single-job GCC memory limit, with explicit compiler packages. The recorded matrix check verified parsing.
+A follow-up Android packaging change removed bundled soundpack entries from `Android x64`, `Android x64 New UI`, and `Android x32` in Experimental Release. On-device audio playback and signing require separate acceptance checks.
+
+## Regression tests and provenance
+
+Five local regression tests cover newly extracted strings, cumulative macOS alias columns, real `tar` archive creation, and mocked uploads across all three release channels. Because mocked uploads only log commands, final acceptance must still verify the source SHA, workflow run, all installers, and actual Release assets.
+
+These changes were adapted from CDDA #88516, #88789, #88791, and #88836; source commits preserve original authors and provenance. Responsible human: `LYHGLYTX`.
+
+## CI matrix notes
+
+The CI matrix uses Clang 14 as the baseline compiler and additionally checks Clang 22 and GCC 16 on Ubuntu 26.04, with explicit compiler packages. It preserves Lua, railroad, and advanced-inventory checks along with the single-job GCC memory limit. The recorded matrix verification covers configuration parsing.
