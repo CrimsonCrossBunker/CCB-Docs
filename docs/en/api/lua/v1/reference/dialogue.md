@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9409a0aac4f3cf7c98523917912ecc88e25e469b93e73c4cac999c22079e6bdb
+translation_source_fingerprint: 710b8fc46b43907cc7b2b8d65a035bd157f818c2237c5a9484d3108e14996a0f
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Register or extend NPC dialogue topics in `main.lua`, plus built-in checks and actions for static dialogue files.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [NPC Dialogue & Mapgen](../../../../mods/dialogue-and-mapgen.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Dialogue Trees, Lore & Missions](../../../../mods/dialogue-and-mapgen.md) · [NPCs, Followers, Factions & Camps](../../../../mods/npcs-factions-and-camps.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=41 volume_functions=85 -->
 
@@ -107,9 +107,10 @@ Perform the extend topic operation on `CcbPlatformDialogueApi`.
 
   ```lua
   local ccb = require("ccb")
+  -- Append a reply option to an existing NPC topic without overwriting vanilla lines
   ccb.dialogue.extend_topic {
       id = "TALK_REFUGEE_CENTER_GUARD",
-      responses = { { text = "关于净水设施……", topic = "TALK_MY_GUIDE" } },
+      responses = { { text = "About the water facility...", topic = "TALK_MY_GUIDE" } },
   }
   ```
 
@@ -136,12 +137,13 @@ Perform the register topic operation on `CcbPlatformDialogueApi`.
 
   ```lua
   local ccb = require("ccb")
+  -- Register a dynamic dialogue topic whose NPC line computes the current turn
   ccb.dialogue.register_topic {
       id = "TALK_MY_DYNAMIC",
       dynamic_line = function(ctx)
-          return "现在是第 " .. tostring(ccb.services.turn()) .. " 回合。"
+          return "Current turn: " .. tostring(ccb.services.turn())
       end,
-      responses = { { text = "知道了", topic = "TALK_DONE" } },
+      responses = { { text = "Got it", topic = "TALK_DONE" } },
   }
   ```
 

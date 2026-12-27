@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c13a9cd00589f284bd6e53de9911e2c76a6dac9a18c67d5801969fca22ec7977
+translation_source_fingerprint: 456a9644cc3777c0fcf3899af5593237354a73bed3f32002f898529495ce2ead
 prerequisites:
 - architecture.overview
 depends_on:
@@ -104,11 +104,14 @@ During `*.data.lua` loading, it is clearest to **sketch the layout first, then r
 
 ```lua
 local cabin_layout = {
+    -- Nested chunk dimensions in map squares (6 x 6 tiles)
     size = { width = 6, height = 6 },
+    -- Six north-to-south ASCII rows, each exactly 6 glyphs wide
     rows = {
         "######", "#..B.#", "#....#",
         "#..r.#", "#....#", "##+###",
     },
+    -- Map every glyph to base terrain, including floor tiles under furniture ("B" and "r")
     terrain = { ["#"] = "t_concrete_wall", ["."] = "t_concrete",
         ["+"] = "t_door_c", ["B"] = "t_concrete", ["r"] = "t_concrete" },
     furniture = { ["B"] = "f_bed", ["r"] = "f_rack" },
@@ -121,6 +124,7 @@ local cabin_layout = {
 
 ```lua
 local ccb = require("ccb")
+-- Register a nested mapgen chunk during data load; selection weight is 100 (defaults to 1000)
 ccb.content.define_mapgen({
     kind = "nested",
     id = "ccb_mini_shelter",
@@ -137,8 +141,11 @@ ccb.content.define_mapgen({
 ```lua
 local ccb = require("ccb")
 local function inspect_tile(pos)
+    -- Resolve an absolute map-square TripointCoord into a loaded MapTileToken
     local tile_res = ccb.services.map.tile(pos)
+    -- Check tile_res.ok first; unloaded tiles or non-absolute coords fail cleanly
     if not tile_res.ok then return nil end
+    -- Read a detached tile snapshot (includes terrain, furniture, and CAS revision)
     local snap_res = ccb.services.map.snapshot(tile_res.value)
     if not snap_res.ok then return nil end
     return snap_res.value

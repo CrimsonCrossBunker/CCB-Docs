@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9e5ea1eaf8c7f5f99e652817bec5bb9c85c4e436bca018ad9ea38578130a935a
+translation_source_fingerprint: 4855f88379eec9e23d529e2d5905e71baaec3a93d5d99ad37d17723bb4a62df3
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 本页收录 `ccb.content` 下的全部接口：新建物品/怪物、修改原版内容、编写地图补丁。规律一致的构建器与 `define_*` / `edit_*` / `upsert_*` 已按组打包成紧凑表格，常用辅助函数附完整说明和例子。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [添加物品、配方与怪物](../../../../mods/content-data-lua.md) · [NPC 对话与地图生成](../../../../mods/dialogue-and-mapgen.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [普通物品、工具与批量配置](../../../../mods/content-data-lua.md) · [武器、枪械与弹药弹匣](../../../../mods/weapons-guns-and-ammo.md) · [修改原版与多语言](../../../../mods/editing-vanilla-and-i18n.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=340 volume_functions=1010 -->
 
@@ -105,11 +105,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 ```lua
 local ccb = require("ccb")
+-- 创建物品构建器，使用 content.text 标记可翻译名称
 local charm = ccb.content.Item {
     id = "my_charm",
-    name = "净水铭牌",
+    name = ccb.content.text("purification tag"),
     symbol = "*",
 }
+-- 重量单位为克（50 克），最后调用 content.add 提交到当前 Mod 事务
 charm:mass_grams(50)
 ccb.content.add(charm)
 ```
@@ -282,6 +284,7 @@ ccb.content.add(charm)
 
 ```lua
 local ccb = require("ccb")
+-- define_* 会直接把静态配置表登记进内容库，适合批量写在 .data.lua 中
 ccb.content.define_ascii_art {
     id = "my_badge",
     lines = { "<color_c_light_blue>[CCB]</color>" },
@@ -367,6 +370,7 @@ ccb.content.define_ascii_art {
 
 ```lua
 local ccb = require("ccb")
+-- 打开原版净水（water_clean），仅把价格改为 250 美分（2.50 美元），其余属性保留
 local patch = ccb.content.edit_item("water_clean")
 patch:price_cents(250)
 ccb.content.edit(patch)
@@ -502,7 +506,9 @@ ccb.content.edit(patch)
 
 ```lua
 local ccb = require("ccb")
+-- 若 my_group 已由前置 Mod 定义则原地更新，否则自动新建该建造分组
 local cg = ccb.content.upsert_construction_group("my_group")
+cg:name(ccb.content.text("Purifier Assembly"))
 ccb.content.upsert(cg)
 ```
 
@@ -692,6 +698,7 @@ ccb.content.upsert(cg)
 
   ```lua
   local ccb = require("ccb")
+  -- 分别指定单数和复数原文（注意：description 说明字段不接受复数文本）
   local name = ccb.content.plural_text("water filter", "water filters")
   ```
 
@@ -742,6 +749,7 @@ ccb.content.upsert(cg)
 
   ```lua
   local ccb = require("ccb")
+  -- 第二个参数 context 用于区分英文同词不同义的场景
   local label = ccb.content.text("Cleanwater Charm", "item name")
   ```
 
@@ -856,6 +864,7 @@ ccb.content.upsert(cg)
 - **常见用法**（开启护甲并设置保暖）
 
   ```lua
+  -- 启用穿戴护甲属性：保暖值 10，最多同时穿戴 1 件
   vest:armor { warmth = 10, max_worn = 1 }
   ```
 
@@ -871,6 +880,7 @@ ccb.content.upsert(cg)
 - **常见用法**（配置躯干部位防护参数）
 
   ```lua
+  -- 保护躯干部位：累赘度 8，覆盖率 85%，材料厚度 2.0 毫米
   vest:armor_portion {
       covers = { "torso" },
       encumbrance = 8,
@@ -1011,6 +1021,7 @@ ccb.content.upsert(cg)
 - **常见用法**（给物品缝上密封水囊口袋）
 
   ```lua
+  -- 添加 500 ml / 1 kg 的防水口袋；密封后腐败速度降至 0.25 倍
   pack:container_pocket {
       description = "密封水囊",
       max_volume_ml = 500,
@@ -1084,6 +1095,7 @@ ccb.content.upsert(cg)
 - **常见用法**（添加电子存储空间）
 
   ```lua
+  -- 为电子设备配置 4096 KB 的内置文件存储芯片口袋
   device:file_storage_pocket {
       description = "内置固态芯片",
       max_volume_ml = 50,
@@ -1165,6 +1177,7 @@ ccb.content.upsert(cg)
 - **常见用法**（添加手枪弹匣槽）
 
   ```lua
+  -- 添加硬壳弹匣口袋，最多容纳 15 发 9mm 弹药
   rig:magazine_pocket {
       description = "备用弹匣槽",
       ammo_capacities = { ["9mm"] = 15 },
@@ -1330,6 +1343,7 @@ ccb.content.upsert(cg)
 - **常见用法**（给物品绑定点击使用回调）
 
   ```lua
+  -- 绑定通过 ccb.runtime.handler 注册的回调 ID 与使用菜单按钮文字
   charm:on_use("use_cleanwater_charm", "听听护身符的声音")
   ```
 
@@ -1397,8 +1411,8 @@ ccb.content.upsert(cg)
 - **常见用法**（赋予物品 3 级切割工具品质）
 
   ```lua
-  tool:quality("CUT", 3)      -- speed 默认 1.0
-  tool:quality("SAW_M", 1, 1.2)
+  tool:quality("CUT", 3)        -- 3 级切割品质，速度倍率默认 1.0
+  tool:quality("SAW_M", 1, 1.2) -- 1 级锯金属品质，作业速度提升至 1.2 倍
   ```
 
 <!-- ccb-lua-function:ItemDefinition.replace_material -->
@@ -1638,6 +1652,7 @@ ccb.content.upsert(cg)
 - **常见用法**（任选一种金属材料）
 
   ```lua
+  -- 列表内为“或”关系：1 块废金属 或 1 块钢块均可制作
   recipe:component_any {
       { id = "scrap", count = 1 },
       { id = "steel_chunk", count = 1 },
@@ -1806,6 +1821,7 @@ ccb.content.upsert(cg)
 - **常见用法**（任选一种敲击工具）
 
   ```lua
+  -- 拥有锤子或石头其一即可作为工具（count 表示不消耗耐久电量）
   recipe:tool_any {
       { id = "hammer", count = 1 },
       { id = "rock", count = 1 },

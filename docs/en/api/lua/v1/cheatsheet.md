@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: fab9c7e72fd2211adb0fdae5b547634f19cf2287c7d7cb6bc8a93ba1a8503140
+translation_source_fingerprint: ac6e744b2aacb30e87b60ec6b53cf34b55a5d2a68653b117e2b138ddf1cdd830
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -83,16 +83,16 @@ CCB discovers Mods without JSON manifest files: drop a folder containing `main.l
 `mod.lua` runs in a lightweight discovery state before world loading and must return **exactly one** `ccb.ModDefinition` value:
 
 ```lua
--- mod.lua
+-- mod.lua: discovery metadata file; must return exactly one ModDefinition object
 local ccb = require("ccb")
 
 return ccb.ModDefinition {
-    id = "my_mod",
-    name = ccb.content.text("Cleanwater Sensor Pack"),
+    id = "my_mod", -- unique Mod ID (defaults to folder name if omitted)
+    name = ccb.content.text("Cleanwater Sensor Pack"), -- singular deferred translation only
     description = ccb.content.text("Adds a pocket water sensor and patrol alerts."),
     version = "0.1.0",
-    dependencies = { "ccb" },
-    ordered_data_files = true,
+    dependencies = { "ccb" }, -- load after core CCB data
+    ordered_data_files = true, -- scan *.data.lua files in order (defaults to false)
 }
 ```
 
@@ -108,8 +108,9 @@ return ccb.ModDefinition {
 `main.lua` runs inside an isolated per-Mod Lua 5.4 VM. Every Platform capability is accessed through `require("ccb")`—there is no global `game` table:
 
 ```lua
--- main.lua
+-- main.lua: access every Platform API through require("ccb") (no global game table)
 local ccb = require("ccb")
+-- Guard against major platform version mismatches at bootstrap
 assert(ccb.platform_version == 1, "Requires CCB Lua Platform v1")
 ```
 
@@ -130,30 +131,31 @@ You can author game content through two complementary paths: call `ccb.content.d
 Inside `*.data.lua`, call `define_*` directly—no `add(...)` call is needed:
 
 ```lua
--- content/items.data.lua
+-- content/items.data.lua: define_* registers immediately during static load (no add() call)
 local ccb = require("ccb")
 
 ccb.content.define_item {
     id = "my_sensor",
     category = "tools",
+    -- Counted item names accept plural_text; descriptions require singular text()
     name = ccb.content.plural_text("pocket water sensor", "pocket water sensors"),
     description = ccb.content.text("Reads heavy-metal and radiation levels at a glance."),
     symbol = "?",
     color = "light_cyan",
-    mass = "120 g",
+    mass = "120 g", -- .data.lua tables use unit strings (grams "g", milliliters "ml")
     volume = "100 ml",
 }
 ```
 
 ```lua
--- content/monsters.data.lua
+-- content/monsters.data.lua: register a static monster prototype
 local ccb = require("ccb")
 
 ccb.content.define_monster {
     id = "my_scout_bot",
     name = ccb.content.text("camp scout bot"),
     description = ccb.content.text("A four-wheeled sensor box circling the purifier."),
-    symbol = "r",
+    symbol = "r", -- fallback ASCII glyph when no tileset sprite is mapped
     color = "light_blue",
 }
 ```
@@ -166,7 +168,7 @@ ccb.content.define_monster {
 Builders staged in `main.lua` enter your Mod's candidate transaction and commit atomically once validation succeeds; any error rolls back the entire batch in reverse order:
 
 ```lua
--- main.lua
+-- main.lua: stage a crafting recipe builder and commit it atomically via add()
 local ccb = require("ccb")
 
 local recipe = ccb.content.Recipe {
@@ -176,10 +178,12 @@ local recipe = ccb.content.Recipe {
     subcategory = "CSC_OTHER_OTHER",
     skill = "fabrication",
     difficulty = 1,
-    duration_moves = 500,
-    autolearn = true,
+    duration_moves = 500, -- 500 moves (~5 turns / 5 seconds at base speed 100)
+    autolearn = true, -- defaults to true; set false explicitly for book-only recipes
 }
+-- Either 2 scrap metal OR 1 steel chunk satisfies this ingredient group
 recipe:component_any { { id = "scrap", count = 2 }, { id = "steel_chunk", count = 1 } }
+-- count = -1 requires a screwdriver nearby without consuming charges or the tool
 recipe:tool_any { { id = "screwdriver", count = -1 } }
 ccb.content.add(recipe)
 ```
@@ -197,14 +201,17 @@ ccb.content.add(recipe)
 ```lua
 local ccb = require("ccb")
 
+-- Fetch the player character handle; always check :is_valid() on generation-checked handles
 local avatar = ccb.services.handles.avatar()
 if not avatar:is_valid() then return end
 
+-- turn() returns the elapsed turn integer directly (1 turn = 1 second)
 local turn = ccb.services.turn()
 local msg = ccb.services.format(
     ccb.services.translate("Patrol active on turn %1$s."),
     { tostring(turn) }
 )
+-- message() posts to the in-game log; diagnostic() writes only to debug.log
 ccb.services.message(msg)
 ccb.services.diagnostic("my_mod: patrol check ran at turn " .. tostring(turn))
 ```
@@ -244,11 +251,14 @@ Calls under `ccb.services` use three distinct return shapes—knowing which one 
 -- Read a character snapshot and heal every body part by 10 HP
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
+-- Guard against expired or unloaded entity handles before calling services
 if not avatar:is_valid() then return end
 
+-- Single-entity calls return a CcbResult envelope: verify .ok before reading .value
 local snap = ccb.services.characters.snapshot(avatar)
 if not snap.ok then return end
 
+-- Restore 10 HP across all body parts (valid amount range: 1..10000)
 local healed = ccb.services.characters.heal_all(avatar, 10)
 if healed.ok then
     ccb.services.message(snap.value.name .. " recovered 10 HP across all limbs.")
@@ -256,24 +266,26 @@ end
 ```
 
 ```lua
--- Build a typed GameId and TimeDuration, then apply a 30-turn status effect
+-- Build a typed GameId (kind is "effect", never "effect_type") and a 30-turn TimeDuration
 local eff_id = ccb.services.types.id("effect", "adrenaline")
 local dur = ccb.services.time.duration(30, "turn")
+-- intensity defaults to 0 (native stacking rules); set 1 explicitly for 1 stack
 ccb.services.effects.add(avatar, eff_id, dur, { intensity = 1 })
 ```
 
 ```lua
--- Query hostile monsters within 12 tiles (check page.ok == false for errors)
+-- Query visible hostile monsters within 12 map tiles
 local page = ccb.services.creatures.nearby(avatar, {
-    radius = 12,
+    radius = 12, -- search radius in map squares
     kind = "monster",
     attitude = "hostile",
     visible_only = true,
     limit = 32,
 })
+-- Bare-page queries leave page.ok as nil on success and only set ok = false on error
 if page.ok == false then return end
 for _, entry in ipairs(page.items) do
-    -- entry.handle is a generation-safe GameHandle for that monster
+    -- entry.handle is a live GameHandle for this callback; never cache handles across turns
 end
 ```
 
@@ -292,15 +304,15 @@ Choose the item API that matches where the item lives or should land:
 -- 1) Deliver an item to a character (drops at feet if pockets are full) and consume fuel
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
-if not avatar:is_valid() then return end
+if not avatar:is_valid() then return end -- verify handle validity before inventory calls
 
 local sensor_id = ccb.services.types.id("item", "my_sensor")
 local got = ccb.services.inventory.receive_item(avatar, sensor_id, 1)
-if got.ok then
+if got.ok then -- check CcbResult.ok before reading the delivered item snapshot
     ccb.services.message("Received: " .. got.value.name)
 end
 
--- Consume 1 matching item quietly (returns ok = false without a missing-item popup)
+-- Consume 1 matching item quietly (returns ok = false without partial removal or popups)
 local cell_id = ccb.services.types.id("item", "battery")
 local used = ccb.services.inventory.consume(avatar, cell_id, 1)
 ```
@@ -313,6 +325,7 @@ if snap.ok then
     ccb.services.world.spawn_item(snap.value.position, sensor_id, 1, true)
 end
 
+-- wielded.value is nil when unarmed; is_wearing checks exact worn gear (not pocket contents)
 local wielded = ccb.services.inventory.wielded(avatar)
 local pack_id = ccb.services.types.id("item", "backpack")
 local has_pack = ccb.services.inventory.is_wearing(avatar, pack_id)
@@ -349,12 +362,13 @@ local keys_page = ccb.state.character.keys(nil, 50) -- default limit 20, range 1
 ```lua
 -- Register the named handler during main.lua bootstrap (3rd arg 1 is payload_version)
 ccb.runtime.handler("my_pulse_tick", function(task)
+    -- Re-check task.actor:is_valid() when the timer fires turns or reloads later
     if task.actor and task.actor:is_valid() then
         ccb.services.needs.modify(task.actor, { stamina = 100 })
     end
 end, 1)
 
--- Inside any live runtime callback after world_ready, schedule a 10-turn timer
+-- Inside any live callback after world_ready, schedule a 10-turn character-scoped timer
 local avatar = ccb.services.handles.avatar()
 if avatar:is_valid() then
     local task_id = ccb.tasks.after(10, "my_pulse_tick", { step = 1 }, 1, "character", avatar)
@@ -377,10 +391,12 @@ end
 ```lua
 local ccb = require("ccb")
 
+-- Modal single-choice menu: enabled defaults to true; returns nil if the player cancels
 local choice = ccb.presentation.choose("Found a sealed water valve. Action?", {
     { id = "open", label = "Open valve", description = "Releases stored clean water" },
     { id = "leave", label = "Leave sealed", enabled = true },
 })
+-- Chain a yes/no confirm prompt and a 32-character text input box
 if choice == "open" and ccb.presentation.confirm("Open the valve right now?") then
     local tag = ccb.presentation.input_text("Inspection note", { initial = "OK", max_length = 32 })
     ccb.presentation.notice("Saved note: " .. tostring(tag or ""))
@@ -388,11 +404,12 @@ end
 ```
 
 ```lua
--- Open a 320x200 logical-pixel window (RGBA color channels MUST be 0..1 floats!)
+-- Open a 320x200 logical-pixel window (RGBA color channels MUST be 0.0..1.0 floats, never 255!)
 ccb.presentation.canvas({ title = "Water Scope", width = 320, height = 200, fps = 60 }, function(ctx)
+    -- ctx is borrowed per frame only; close the canvas loop when Escape is pressed
     if ctx:key_pressed("escape") then ctx:close() return end
     local m = ctx:mouse()
-    ctx:rect(0, 0, 320, 200, 0.06, 0.08, 0.11, 1.0)
+    ctx:rect(0, 0, 320, 200, 0.06, 0.08, 0.11, 1.0) -- dark slate backdrop
     ctx:text(12, 14, string.format("mouse: %d, %d (%d ms)", m.x, m.y, ctx.elapsed_ms), 1.0, 1.0, 1.0, 1.0)
     if ctx:button("btn_close", "Close", 12, 48, 96, 28, false) then
         ctx:close()
@@ -416,7 +433,7 @@ CCB separates engine notifications from cross-Mod extension points: subscribe to
 ```lua
 local ccb = require("ccb")
 
--- 1) Subscribe to lifecycle events (such as world_ready) and native game:* events
+-- 1) Subscribe to lifecycle events (payload.new_game is true only on initial world creation)
 ccb.runtime.handler("on_ready_greet", function(payload)
     if payload and payload.new_game then
         ccb.services.message("New world initialized!")
@@ -464,7 +481,7 @@ end)
 Author fixed conversation trees with declarative conditions in `*.data.lua` via `ccb.content.define_dialogue_topic`. Switch to `ccb.dialogue` in `main.lua` whenever lines or replies compute arbitrary Lua expressions, run custom callbacks, or inject replies into existing base-game NPC topics:
 
 ```lua
--- content/dialogue.data.lua (declarative static dialogue)
+-- content/dialogue.data.lua: declarative static dialogue using deferred text() translations
 local ccb = require("ccb")
 
 ccb.content.define_dialogue_topic {
@@ -472,24 +489,27 @@ ccb.content.define_dialogue_topic {
     line = ccb.content.text("Purifier pressure looks steady today. Need a briefing?"),
     replies = {
         { text = ccb.content.text("Check local water sources"), success = { topic = "TALK_MY_GUIDE_WATER" } },
+        -- TALK_DONE is the built-in topic ID that ends the conversation
         { text = ccb.content.text("See you later"), success = { topic = "TALK_DONE" } },
     },
 }
 ```
 
 ```lua
--- main.lua (dynamic Lua lines and action callbacks)
+-- main.lua: register dynamic Lua lines and replies at bootstrap (replace_built_in_responses defaults to true)
 local ccb = require("ccb")
 
 ccb.dialogue.register_topic {
     id = "TALK_MY_GUIDE_WATER",
     dynamic_line = function(ctx)
+        -- Translate template fragments dynamically inside callbacks
         return ccb.services.format(
             ccb.services.translate("It is turn %1$s and the filter core is clean."),
             { tostring(ccb.services.turn()) }
         )
     end,
     responses = {
+        -- Attach text_translation = {} so static reply text uses gettext; on_action is writable
         { text = "Take spare sensor", text_translation = {}, topic = "TALK_DONE",
           on_action = function(ctx)
               ctx:grant_item_to_speaker(ccb.services.types.id("item", "my_sensor"))

@@ -143,20 +143,48 @@
 - [zh_CN] 发布维护: https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/releases/
 - [en] Upstream synchronization: https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/
 - [zh_CN] 上游同步: https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/
-- [en] Items, Recipes & Monsters: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/content-data-lua/
-- [zh_CN] 添加物品、配方与怪物: https://crimsoncrossbunker.github.io/CCB-Docs/mods/content-data-lua/
-- [en] Debug, Reload & Testing: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/debugging-and-testing/
-- [zh_CN] 调试、热重载与补全: https://crimsoncrossbunker.github.io/CCB-Docs/mods/debugging-and-testing/
-- [en] NPC Dialogue & Mapgen: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/dialogue-and-mapgen/
-- [zh_CN] NPC 对话与地图生成: https://crimsoncrossbunker.github.io/CCB-Docs/mods/dialogue-and-mapgen/
+- [en] Armor & Multi-Pocket Gear: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/armor-and-pockets/
+- [zh_CN] 护甲穿戴与多口袋容器: https://crimsoncrossbunker.github.io/CCB-Docs/mods/armor-and-pockets/
+- [en] Items, Tools & Static Data: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/content-data-lua/
+- [zh_CN] 普通物品、工具与批量配置: https://crimsoncrossbunker.github.io/CCB-Docs/mods/content-data-lua/
+- [en] Debug, Hot-Reload & Testing: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/debugging-and-testing/
+- [zh_CN] 调试、热重载、补全与测试: https://crimsoncrossbunker.github.io/CCB-Docs/mods/debugging-and-testing/
+- [en] Dialogue Trees, Lore & Missions: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/dialogue-and-mapgen/
+- [zh_CN] 对话树、动态台词与任务链: https://crimsoncrossbunker.github.io/CCB-Docs/mods/dialogue-and-mapgen/
+- [en] Editing Vanilla & Localization: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/editing-vanilla-and-i18n/
+- [zh_CN] 修改原版与多语言: https://crimsoncrossbunker.github.io/CCB-Docs/mods/editing-vanilla-and-i18n/
+- [en] Effects, Mutations & Bionics: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/effects-mutations-and-bionics/
+- [zh_CN] 状态效果、突变与仿生插件: https://crimsoncrossbunker.github.io/CCB-Docs/mods/effects-mutations-and-bionics/
+- [en] Food, Medicine, Needs & Wounds: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/food-medicine-and-wounds/
+- [zh_CN] 食物医药、生理与伤口医疗: https://crimsoncrossbunker.github.io/CCB-Docs/mods/food-medicine-and-wounds/
 - [en] Mod Tutorials: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/
 - [zh_CN] Mod 教程目录: https://crimsoncrossbunker.github.io/CCB-Docs/mods/
-- [en] Events & Hooks: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/native-hooks-and-events/
-- [zh_CN] 监听游戏事件: https://crimsoncrossbunker.github.io/CCB-Docs/mods/native-hooks-and-events/
+- [en] Mod Layout & Load Rules: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/layout-and-loading/
+- [zh_CN] Mod 目录与加载规则: https://crimsoncrossbunker.github.io/CCB-Docs/mods/layout-and-loading/
+- [en] Local Map, Coords & Mapgen: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/local-map-and-mapgen/
+- [zh_CN] 局部地图、坐标与建筑生成: https://crimsoncrossbunker.github.io/CCB-Docs/mods/local-map-and-mapgen/
+- [en] Monsters, Loot Tables & Hordes: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/monsters-loot-and-hordes/
+- [zh_CN] 怪物、掉落表与大地图尸潮: https://crimsoncrossbunker.github.io/CCB-Docs/mods/monsters-loot-and-hordes/
+- [en] Hooks, Save State & Co-op: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/native-hooks-and-events/
+- [zh_CN] 事件钩子、存档迁移与联机: https://crimsoncrossbunker.github.io/CCB-Docs/mods/native-hooks-and-events/
+- [en] NPCs, Followers, Factions & Camps: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/npcs-factions-and-camps/
+- [zh_CN] NPC、队友、派系与营地: https://crimsoncrossbunker.github.io/CCB-Docs/mods/npcs-factions-and-camps/
+- [en] Overmap, Zones & Weather: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/overmap-zones-and-weather/
+- [zh_CN] 大地图、功能区与天气气候: https://crimsoncrossbunker.github.io/CCB-Docs/mods/overmap-zones-and-weather/
 - [en] 10-Minute Quickstart: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/quickstart/
 - [zh_CN] 10 分钟做出第一个 Mod: https://crimsoncrossbunker.github.io/CCB-Docs/mods/quickstart/
-- [en] Scripting Gameplay Logic: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/scripting-and-services/
-- [zh_CN] 给游戏写逻辑: https://crimsoncrossbunker.github.io/CCB-Docs/mods/scripting-and-services/
+- [en] Recipes, Disassembly & Building: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/recipes-and-construction/
+- [zh_CN] 合成配方、拆解与建造: https://crimsoncrossbunker.github.io/CCB-Docs/mods/recipes-and-construction/
+- [en] Character Stats, Skills & Actions: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/scripting-and-services/
+- [zh_CN] 角色属性、技能与日常活动: https://crimsoncrossbunker.github.io/CCB-Docs/mods/scripting-and-services/
+- [en] Spells, Enchantments & Martial Arts: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/spells-and-martial-arts/
+- [zh_CN] 法术系统、附魔与武术流派: https://crimsoncrossbunker.github.io/CCB-Docs/mods/spells-and-martial-arts/
+- [en] Menus, Canvas UI & Sound: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/ui-canvas-and-media/
+- [zh_CN] 弹窗菜单、画布与音效贴图: https://crimsoncrossbunker.github.io/CCB-Docs/mods/ui-canvas-and-media/
+- [en] Vehicles & Orbital Space: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/vehicles-and-space/
+- [zh_CN] 载具改装与近地轨道太空: https://crimsoncrossbunker.github.io/CCB-Docs/mods/vehicles-and-space/
+- [en] Weapons, Guns & Ammo: https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/weapons-guns-and-ammo/
+- [zh_CN] 武器、枪械与弹药弹匣: https://crimsoncrossbunker.github.io/CCB-Docs/mods/weapons-guns-and-ammo/
 - [en] Crash Reports & Symbols: https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/crash-reports/
 - [zh_CN] 崩溃报告与符号表: https://crimsoncrossbunker.github.io/CCB-Docs/operations/crash-reports/
 - [en] Packaging: https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/packaging/

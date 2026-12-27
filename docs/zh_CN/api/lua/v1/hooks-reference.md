@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d027c10e548ba335646c20a7caca4ba8d815e1a45699c4d71aca3489a954d71d
+translation_source_fingerprint: 2e5ee9443550d3482829f33b250d816e9d36c2528c59bacb83ebf9edc6b1d293
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -90,7 +90,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 查所有可监听的游戏事件名（`ccb.runtime.hook`）、跨 Mod 扩展钩子 (`require("ccb_hooks")`) 以及内置 `std.*` 工具函数，都在这一页。
 
-[Mod API 首页](index.md) · [常用写法速查](cheatsheet.md) · [全部类与函数索引](reference/class-index.md) · 配套教程: [监听游戏事件](../../../mods/native-hooks-and-events.md) · [调试、热重载与补全](../../../mods/debugging-and-testing.md)
+[Mod API 首页](index.md) · [常用写法速查](cheatsheet.md) · [全部类与函数索引](reference/class-index.md) · 配套教程: [事件钩子、存档迁移与联机](../../../mods/native-hooks-and-events.md) · [调试、热重载、补全与测试](../../../mods/debugging-and-testing.md)
 
 <!-- ccb-hooks-summary: classes=7 functions=10 engine_hooks=62 -->
 <a id="hook-sdk-overview"></a>
@@ -240,6 +240,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
   ```lua
   local ccb = require("ccb")
   local hooks = require("ccb_hooks")
+  -- 定义带参数类型校验的跨 Mod 钩子，允许其他 Mod 覆盖或包裹默认逻辑
   hooks.define {
       id = "my_mod:sample.greet",
       kind = "action",
@@ -273,6 +274,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local hooks = require("ccb_hooks")
+  -- 包裹已有钩子：可在调用 next_fn(p) 前后修改参数或追加额外处理
   hooks.wrap("my_mod:sample.greet", function(next_fn, p)
       return next_fn(p)
   end)
@@ -293,7 +295,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
   ```lua
   local hooks = require("ccb_hooks")
   hooks.on("my_mod:sample.changed", function(p)
-      -- 在这里响应变化
+      -- 在这里响应事件广播通知
   end)
   ```
 
@@ -312,6 +314,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local hooks = require("ccb_hooks")
+  -- optional = true 表示目标 Mod 未安装或钩子未定义时静默跳过
   hooks.call("my_mod:sample.greet", {}, { optional = true })
   ```
 
@@ -354,6 +357,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local hooks = require("ccb_hooks")
+  -- 预约 5 回合后自动调用指定钩子（跨存档持久生效）
   local task_id = hooks.schedule(5, "my_mod:sample.greet", {})
   ```
 

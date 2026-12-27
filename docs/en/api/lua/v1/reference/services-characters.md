@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 853153326e82cff17e773abb4ffebfaf0e47eb41155573f2eae2d8741ddd2d81
+translation_source_fingerprint: 74853ed187c7984e862c330cc839909b413c3f3ea9deaf860c0dfe7abc7dc383
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Character HP, needs, wounds, vitamins, skills, mutations, bionics, and activities.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Scripting Gameplay Logic](../../../../mods/scripting-and-services.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Character Stats, Skills & Actions](../../../../mods/scripting-and-services.md) · [Food, Medicine, Needs & Wounds](../../../../mods/food-medicine-and-wounds.md) · [Effects, Mutations & Bionics](../../../../mods/effects-mutations-and-bionics.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=106 volume_functions=225 -->
 
@@ -78,10 +78,12 @@ Character HP, needs, wounds, vitamins, skills, mutations, bionics, and activitie
 
 ```lua
 local ccb = require("ccb")
+-- Fetch and validate the active avatar handle
 local avatar = ccb.services.handles.avatar()
-if avatar then
+if avatar and avatar:is_valid() then
+    -- Grant 120 practice points to survival and check res.ok
     local res = ccb.services.skills.practice(avatar, "survival", 120)
-    if res.ok then ccb.services.message("练习了生存技能。") end
+    if res.ok then ccb.services.message("Practiced survival.") end
 end
 ```
 
@@ -448,10 +450,11 @@ Perform the heal all operation on `CcbCharactersApi`.
 
   ```lua
   local ccb = require("ccb")
+  -- Restore 10 HP across every body part on the player character
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
   local res = ccb.services.characters.heal_all(avatar, 10)
-  if res.ok then ccb.services.message("感觉精神多了！") end
+  if res.ok then ccb.services.message("Feeling much better!") end
   ```
 
 <!-- ccb-lua-function:CcbCharactersApi.hp -->
@@ -785,11 +788,12 @@ Perform the snapshot operation on `CcbCharactersApi`.
 
   ```lua
   local ccb = require("ccb")
+  -- Validate the handle first, then inspect snap.value when snap.ok is true
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
   local snap = ccb.services.characters.snapshot(avatar)
   if snap.ok then
-      ccb.services.message("角色：" .. tostring(snap.value.name))
+      ccb.services.message("Character: " .. tostring(snap.value.name))
   end
   ```
 

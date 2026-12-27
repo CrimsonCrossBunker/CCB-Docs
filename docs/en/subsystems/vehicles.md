@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5b44a07b217ca7d225afbbc1a61cc2057dcafc998abca453898d2badcd95e9f6
+translation_source_fingerprint: 69b3caddbb44e0b4a505a95b54a9c3a5df676490ea96866e66a14673d1c899eb
 prerequisites:
 - architecture.overview
 depends_on:
@@ -98,8 +98,10 @@ Think of every vehicle in CCB as a **modular grid chassis**: engines, fuel tanks
 ```lua
 local ccb = require("ccb")
 local function check_vehicle_status(veh_handle)
+    -- Query a detached vehicle snapshot (power, mass, driveline watts) and bounded fuel page
     local snap_res = ccb.services.vehicles.get(veh_handle)
     local fuel_res = ccb.services.vehicles.fuels(veh_handle)
+    -- Split or destroyed vehicles immediately retire veh_handle (ok = false), so check both first
     if snap_res.ok and fuel_res.ok then
         return snap_res.value, fuel_res.value
     end

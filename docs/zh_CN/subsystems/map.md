@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c13a9cd00589f284bd6e53de9911e2c76a6dac9a18c67d5801969fca22ec7977
+translation_source_fingerprint: 456a9644cc3777c0fcf3899af5593237354a73bed3f32002f898529495ce2ead
 prerequisites:
 - architecture.overview
 depends_on:
@@ -104,11 +104,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 ```lua
 local cabin_layout = {
+    -- 嵌套子块的宽高尺寸（单位：地图格）
     size = { width = 6, height = 6 },
+    -- 从北到南 6 行字符画，每行必须恰好 6 个字符
     rows = {
         "######", "#..B.#", "#....#",
         "#..r.#", "#....#", "##+###",
     },
+    -- 为每个字符绑定底层地形；摆家具的 B 和 r 也必须铺好水泥地面
     terrain = { ["#"] = "t_concrete_wall", ["."] = "t_concrete",
         ["+"] = "t_door_c", ["B"] = "t_concrete", ["r"] = "t_concrete" },
     furniture = { ["B"] = "f_bed", ["r"] = "f_rack" },
@@ -121,6 +124,7 @@ local cabin_layout = {
 
 ```lua
 local ccb = require("ccb")
+-- 在数据加载阶段注册嵌套地图块；抽取权重设为 100（省略时默认为 1000）
 ccb.content.define_mapgen({
     kind = "nested",
     id = "ccb_mini_shelter",
@@ -137,8 +141,11 @@ ccb.content.define_mapgen({
 ```lua
 local ccb = require("ccb")
 local function inspect_tile(pos)
+    -- 传入绝对地图格坐标（TripointCoord），换取当前加载区内的地块令牌
     local tile_res = ccb.services.map.tile(pos)
+    -- 若目标不在活跃模拟区内或坐标类型非法，ok 为 false，直接安全退出
     if not tile_res.ok then return nil end
+    -- 读取只读地块快照（内含地形、家具及防冲突修改用的 revision 版本号）
     local snap_res = ccb.services.map.snapshot(tile_res.value)
     if not snap_res.ok then return nil end
     return snap_res.value

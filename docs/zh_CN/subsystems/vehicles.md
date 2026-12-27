@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5b44a07b217ca7d225afbbc1a61cc2057dcafc998abca453898d2badcd95e9f6
+translation_source_fingerprint: 69b3caddbb44e0b4a505a95b54a9c3a5df676490ea96866e66a14673d1c899eb
 prerequisites:
 - architecture.overview
 depends_on:
@@ -98,8 +98,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ```lua
 local ccb = require("ccb")
 local function check_vehicle_status(veh_handle)
+    -- 读取整车只读快照（电量、整备质量、功率等，功率单位为瓦 watts）与有界燃料列表
     local snap_res = ccb.services.vehicles.get(veh_handle)
     local fuel_res = ccb.services.vehicles.fuels(veh_handle)
+    -- 载具被拆毁或撞裂成多段后旧句柄会立即作废（ok = false），必须先校验再读 value
     if snap_res.ok and fuel_res.ok then
         return snap_res.value, fuel_res.value
     end

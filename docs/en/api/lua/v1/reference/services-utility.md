@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: aa95d1c8021401f43ede060bcae8ea368a82c0aa186062de24c4dcd6016fe03a
+translation_source_fingerprint: 89fd222be63d50115b88543aa615aa19d1c3fbe0c6cc55b460e9822761e7ba96
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Time, units, randomness, constants, enums, variables, serde, messages, sound, tilesets, and queries.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Scripting Gameplay Logic](../../../../mods/scripting-and-services.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Mod Layout & Load Rules](../../../../mods/layout-and-loading.md) · [Menus, Canvas UI & Sound](../../../../mods/ui-canvas-and-media.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=42 volume_functions=113 -->
 
@@ -78,9 +78,10 @@ Time, units, randomness, constants, enums, variables, serde, messages, sound, ti
 
 ```lua
 local ccb = require("ccb")
+-- Roll 1..6 via deterministic RNG (avoid math.random so replays stay in sync)
 local res = ccb.services.random.int(1, 6)
 if res.ok then
-    ccb.services.message("掷出了：" .. tostring(res.value))
+    ccb.services.message("Rolled: " .. tostring(res.value))
 end
 ```
 
@@ -172,6 +173,7 @@ Convert fractional turns using native truncation toward zero; zero and negative 
 
   ```lua
   local ccb = require("ccb")
+  -- Convert 30 turns into a TimeDuration value for effects or clock APIs
   local dur = ccb.services.time.duration_from_turns(30)
   ```
 
@@ -781,6 +783,7 @@ Construct a typed ID; use is_valid() to inspect whether its definition exists.
 
   ```lua
   local ccb = require("ccb")
+  -- Build typed GameIds for an item type and an effect type
   local item_id = ccb.services.types.id("itype", "scrap")
   local eff_id = ccb.services.types.id("effect_type", "poison")
   ```

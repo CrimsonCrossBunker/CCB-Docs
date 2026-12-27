@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d0b9e92c1d33e9621d0fa72bff41f0932c6f5b2ce4d18e618b7cdc31ae3a1382
+translation_source_fingerprint: e866e7fcef93beeb8eabd656a8c24393dfe681fb34080b3dba445369af9b22e0
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.runtime-and-events
@@ -143,14 +143,18 @@ CCB 中存在两套分工明确的钩子排序机制：
 ```lua
 local hooks = require("ccb_hooks")
 
+-- 在 main.lua 加载期（hooks_frozen 之前）声明归属当前 Mod 规范前缀的动作钩子
 hooks.define {
     id = "my_mod:camp.heal_tick",
     kind = "action",
     params = { actor = "character", amount = "integer?" },
+    -- when 为纯只读前置条件：校验活体角色句柄尚未因死亡或卸载失效
     when = function(p) return p.actor:is_valid() end,
+    -- amount 省略时默认恢复 5 点（注意 hooks.call 不会自动执行 when，调用前需显式 query 或在内部核验）
     run = function(p) return p.amount or 5 end,
 }
 
+-- 用洋葱中间件在原有恢复量上叠加 +2，可与其他兄弟扩展 Mod 无冲突共存
 hooks.wrap("my_mod:camp.heal_tick", function(next_fn, p)
     p.amount = (p.amount or 5) + 2
     return next_fn(p)
@@ -197,8 +201,11 @@ end)
 ```lua
 local hooks = require("ccb_hooks")
 
+-- 在 hooks_frozen 之后先确认目标钩子已有提供方注册，适合做可选联动 Mod 兼容
 if hooks.provider_info("my_mod:camp.heal_tick") ~= nil then
+    -- 对 action 钩子显式调用 hooks.query，可在只读纯度守卫下先行评估其 when 前置条件
     if hooks.query("my_mod:camp.heal_tick", { actor = avatar }, { optional = true }) then
+        -- 条件通过后再触发可写 hooks.call 执行完整洋葱包装链
         hooks.call("my_mod:camp.heal_tick", { actor = avatar, amount = 8 })
     end
 end
@@ -248,14 +255,16 @@ end
 ```lua
 local hooks = require("ccb_hooks")
 
+-- 排程 10 回合后执行一次：args.actor 中的活体 GameHandle 会自动抽离持久化并在到期时重绑还原
 hooks.schedule(10, "my_mod:camp.heal_tick", { actor = avatar, amount = 6 })
 
+-- 在加载期注册每 60 回合触发一次的角色级持久化周期任务
 hooks.every {
     id = "my_mod:camp.heal_tick",
     scope = "character",
-    interval = 60,
-    deact_key = "my_mod_stop_heal",
-    avatar_only = true,
+    interval = 60, -- 触发间隔（单位：回合，最小钳位为 1）
+    deact_key = "my_mod_stop_heal", -- 该状态键为真值时停止后续周期（run 返回 false 不会取消排程）
+    avatar_only = true, -- 默认 true，仅在主控角色身上运行
 }
 ```
 
@@ -299,9 +308,9 @@ hooks.every {
 ```lua
 local tutil = require("std.table")
 
-local copy = tutil.shallow_copy({ a = 1 })
-local cfg = tutil.merge_missing({ a = 1 }, { a = 9, b = 2 }) -- { a = 1, b = 2 }
-local arr = tutil.extend({ "x" }, { "y", "z" })              -- { "x", "y", "z" }
+local copy = tutil.shallow_copy({ a = 1 })                   -- 创建单层浅拷贝新表（传 nil 时安全返回 {}）
+local cfg = tutil.merge_missing({ a = 1 }, { a = 9, b = 2 }) -- 仅补齐缺失键 b = 2，保留已有键 a = 1 不被覆盖
+local arr = tutil.extend({ "x" }, { "y", "z" })              -- 按顺序原位追加到末尾：{ "x", "y", "z" }
 ```
 
 - **`shallow_copy(tbl)`**：返回 `tbl` 的单层浅拷贝新表；若 `tbl` 为 `nil` 或非 `table`，安全返回空表 `{}`。
@@ -318,9 +327,9 @@ local arr = tutil.extend({ "x" }, { "y", "z" })              -- { "x", "y", "z" 
 ```lua
 local mutil = require("std.math")
 
-local next_val = mutil.apply_op(10, 3, "+=")            -- 13
-local dist = mutil.rl_dist(pos_a, pos_b)                -- 同层切比雪夫距离
-local to_dawn = mutil.time_until_named("sunrise", false) -- 距下次日出的回合数
+local next_val = mutil.apply_op(10, 3, "+=")             -- 按运算符累加：13（op 为 nil 或 "=" 时直接赋新值）
+local dist = mutil.rl_dist(pos_a, pos_b)                 -- 同 z 层二维切比雪夫距离（跨层或空值返回哨兵 999999）
+local to_dawn = mutil.time_until_named("sunrise", false) -- 距离下次日出还剩多少回合（单位：turns）
 ```
 
 - **`apply_op(cur, val, op?)`**：执行算术赋值运算。`op` 为 `"="` 或 `nil` 时返回 `val`；支持 `"+="`、`"-="`、`"*="`、`"%="` 与 `"/="`（其余运算符走除法 `cur / val`）。
@@ -337,8 +346,11 @@ local to_dawn = mutil.time_until_named("sunrise", false) -- 距下次日出的�
 ```lua
 local vutil = require("std.variables")
 
+-- 安全构造可选联动 Mod 的标志 ID：若该 Mod 未启用则返回 nil 而非抛错中断
 local flag = vutil.safe_id("json_flag", "OPTIONAL_MOD_FLAG")
+-- 自动解包 services.variables 的二层结果信封，键未设置时回退为默认值 0
 local count = vutil.get_num(avatar, "my_counter", 0)
+-- 将递增后的计数写回角色实体持久化变量（传 nil 则删除该键）
 vutil.set_var("character", avatar, "my_counter", count + 1)
 ```
 
@@ -361,12 +373,15 @@ vutil.set_var("character", avatar, "my_counter", count + 1)
 ```lua
 local tm = require("std.task_migrations")
 
+-- 读档校验时将旧存档中遗留的定时处理器平滑改写到新的 ccb_hooks 钩子目标
 tm.migrate_task("my_mod", "eoc:EOC_OLD_TIMER", "my_mod:timers.on_fire", {
     owner = "my_mod",
     map_args = function(args)
+        -- 将旧档中的 "x, y, z" 坐标字符串无损转换为全局绝对地图格 tripoint_abs_ms
         return { target_pos = tm.parse_tripoint_if_string(args.target_pos) }
     end,
 })
+-- 静默丢弃已彻底删除支线的旧排队任务，避免读档时向玩家弹出失效任务警告
 tm.retire_task("my_mod", "eoc:EOC_DELETED_QUEST")
 ```
 
@@ -390,15 +405,17 @@ tm.retire_task("my_mod", "eoc:EOC_DELETED_QUEST")
 ```lua
 local ccb = require("ccb")
 
+-- 注册施法经验公式：必须返回 [0, 2147483647] 闭区间内的有限非负整数
 ccb.runtime.handler("my_cast_xp", function(ctx)
     return math.min(2147483647, math.max(0, math.floor((ctx.input or 0) * 1.5)))
 end)
 
+-- 在 *.data.lua 中绑定魔法体系统一公式与施法失败折算比例
 ccb.content.define_magic_type {
     id = "my_sorcery",
     casting_xp_formula = "my_cast_xp",
-    failure_cost_fraction = 0,
-    failure_experience_fraction = 0.2,
+    failure_cost_fraction = 0, -- 施法失败时不扣除能量消耗（默认 0）
+    failure_experience_fraction = 0.2, -- 施法失败仍获得 20% 施法经验（默认 0.2）
 }
 ```
 
@@ -414,10 +431,13 @@ ccb.content.define_magic_type {
 ```lua
 local ccb = require("ccb")
 
+-- 附魔数值处理器会在读档角色重建期（world_ready 之前）求值，仅可读取已声明的脱离态输入
 ccb.runtime.handler("my_ench_speed_mult", function(ctx)
+    -- 每级闪避技能提供 +0.02 速度加成（未学该技能时回退为 0）
     return (ctx.skills["dodge"] or 0) * 0.02
 end)
 
+-- 通过 load_skills 显式声明依赖 "dodge"，确保读档重建阶段 ctx.skills["dodge"] 已提前注入
 ccb.content.add(ccb.content.Enchantment { id = "ENCH_AGILE_STEP", native_modifier_order = true }
     :value("SPEED", { add_handler = "my_ench_speed_mult", load_skills = { "dodge" } }))
 ```
@@ -432,8 +452,10 @@ ccb.content.add(ccb.content.Enchantment { id = "ENCH_AGILE_STEP", native_modifie
 ```lua
 local ccb = require("ccb")
 
+-- 格挡阶段后置回调：在原生流派格挡 Buff 结算完毕后同步触发
 ccb.runtime.handler("my_style_on_block", function(ctx)
-    -- ctx: { martial_art_id, phase = "block", character = GameHandle }
+    -- 操作 ctx.character（GameHandle）前先用 :is_valid() 确认角色在本次受击结算后依然存活有效
+    if not ctx.character:is_valid() then return end
 end)
 
 -- 在 *.data.lua 中绑定（或在 main.lua 用 MartialArt 构建器的 :on("block", id)）

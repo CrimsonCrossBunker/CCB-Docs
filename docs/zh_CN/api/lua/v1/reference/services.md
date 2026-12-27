@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d4f29ca3e72164ee031c873977c0195b5bd89a135f36e27f93af35b17ef870f4
+translation_source_fingerprint: 9e164494c4bde342b4fa797bd105e87f9857d6c1afddec3a850dcc287a32cfeb
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 写日常玩法逻辑时，主要用 `ccb.services` 下的 68 个子模块（改血量、查背包、加 Buff、刷物品、看天气、算轨道等等），外加 22 个快捷函数。下面按玩法分好 6 个主题页，点进去就是对应的说明、例子和函数列表。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [给游戏写逻辑](../../../../mods/scripting-and-services.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [角色属性、技能与日常活动](../../../../mods/scripting-and-services.md) · [Mod 教程目录](../../../../mods/index.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=1 volume_functions=22 -->
 
@@ -78,8 +78,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 ```lua
 local ccb = require("ccb")
+-- 获取当前控制主角的临时句柄，未进入存档时返回无效句柄
 local avatar = ccb.services.handles.avatar()
-if avatar then
+if avatar and avatar:is_valid() then
+    -- 向左下角日志输出当前回合数提示
     ccb.services.message("Mod 已就绪！当前回合：" .. ccb.services.turn())
 end
 ```
@@ -230,6 +232,7 @@ end
 
   ```lua
   local ccb = require("ccb")
+  -- 往画面侧边消息栏输出一行提示日志
   ccb.services.message("欢迎回来！现在是第 " .. tostring(ccb.services.turn()) .. " 回合。")
   ```
 
@@ -308,10 +311,11 @@ end
     - `context`（<code>string</code>，可选）— 可选的翻译语境提示。
 - **返回值**
     - 返回翻译后的字符串（没有译文时返回原文）。
-- **常见用法**（翻译并带占位符格式化文本）
+- **常见用法**（按当前游戏语言翻译文本）
 
   ```lua
   local ccb = require("ccb")
+  -- 在世界就绪后按玩家当前所选语言查找翻译文本
   local text = ccb.services.translate("Charge complete")
   ```
 
@@ -341,6 +345,7 @@ end
 
   ```lua
   local ccb = require("ccb")
+  -- 获取自纪元起经过的当前游戏回合整数
   local now = ccb.services.turn()
   ```
 

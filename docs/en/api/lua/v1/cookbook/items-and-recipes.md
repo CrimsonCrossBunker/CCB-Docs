@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e560a01947619a858370e5bcc2c106ba873ab018d2a11dd296e1dc38b5f326da
+translation_source_fingerprint: e77a05dd195f673ae2735b1674e3f4ad26774000b851c5421677e1620ed91476
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -108,6 +108,7 @@ When building variants or patching existing items, combine `abstract` templates 
 local ccb = require("ccb")
 local content = ccb.content
 
+-- Register an inheritance-only template (abstract = true never spawns as a physical item)
 local base_pouch = content.Item {
     id = "my_abstract_pouch",
     abstract = true,
@@ -116,13 +117,15 @@ local base_pouch = content.Item {
     color = "c_dark_gray",
 }
 base_pouch:material("canvas", 2)
+-- Attach a 1000 mL (1 L), 2,000,000 mg (2 kg) base storage pocket
 base_pouch:container_pocket { max_volume_ml = 1000, max_weight_milligrams = 2000000 }
-content.add(base_pouch)
+content.add(base_pouch) -- stage into this Mod's atomic content transaction
 ```
 
 By default, calling pocket builders on a child item **appends** new pockets after inherited ones. Pass `replace_pockets = true` whenever you want to discard inherited pockets first:
 
 ```lua
+-- Inherit from the template while wiping parent pockets and qualities (replace_pockets defaults to false)
 local med_pouch = content.Item {
     id = "my_med_pouch",
     copy_from = "my_abstract_pouch",
@@ -130,7 +133,9 @@ local med_pouch = content.Item {
     replace_pockets = true,
     replace_qualities = true,
 }
+-- Scale inherited mass by 1.2x (truncated to integer milligrams)
 med_pouch:adjust_measurements { mass_milligrams = { factor = 1.2 } }
+-- Mount a 1200 mL, 2.5 kg rigid pocket (rigid = true keeps outer volume fixed when full)
 med_pouch:container_pocket {
     max_volume_ml = 1200, max_weight_milligrams = 2500000, rigid = true,
 }
@@ -168,15 +173,16 @@ A minimal item requires only a unique `id`; all presentation fields fall back to
 local ccb = require("ccb")
 local content = ccb.content
 
+-- Minimal item draft: counted names accept plural_text; descriptions require singular text()
 local charm = content.Item {
     id = "my_cleanwater_charm",
     name = content.plural_text("cleanwater charm", "cleanwater charms"),
     description = content.text("A stamped metal tag carrying a filtration serial code."),
-    symbol = "*",
-    color = "c_light_cyan",
+    symbol = "*", -- defaults to "?" if omitted
+    color = "c_light_cyan", -- defaults to "white" if omitted
     category = "spare_parts",
 }
-content.add(charm)
+content.add(charm) -- nothing enters the registry until add() is called
 ```
 
 Core identity and display options on `content.Item(options)`:
@@ -201,16 +207,18 @@ local knife = content.Item {
     description = content.text("A locking stainless-steel blade built for cutting and prying."),
     symbol = "/",
     color = "c_light_gray",
-    longest_side_mm = 210,
+    longest_side_mm = 210, -- 210 millimeters (governs pocket length checks)
 }
+-- Builders use explicit integer units: grams (g), milliliters (ml), and cents (3500 = $35.00)
 knife:mass_grams(320)
 knife:volume_ml(250)
 knife:price_cents(3500)
-knife:price_postapoc_cents(1200)
+knife:price_postapoc_cents(1200) -- $12.00 post-apocalypse barter value
+-- 3 parts steel to 1 part plastic sets resistance weights and repair materials
 knife:material("steel", 3)
 knife:material("plastic", 1)
 knife:flag("DURABLE_MELEE")
-knife:flag("BELT_CLIP")
+knife:flag("BELT_CLIP") -- allows clipping onto belt-loop holsters
 content.add(knife)
 ```
 
@@ -232,18 +240,20 @@ local welder = content.Item {
     name = content.plural_text("micro-arc welding pen", "micro-arc welding pens"),
     symbol = ";",
     color = "c_yellow",
+    -- charged_qualities apply only while the tool holds sufficient battery charges
     charged_qualities = {
         { id = "WELD", level = 2, speed = 1.0 },
     },
 }
-welder:mass_grams(480):volume_ml(400)
-welder:quality("SCREW", 1, 1.0)
+welder:mass_grams(480):volume_ml(400) -- 480 g, 400 mL
+welder:quality("SCREW", 1, 1.0) -- passive always-on quality (no power drain; speed defaults to 1.0)
 welder:tool {
     ammo_types = { "battery" },
     max_charges = 200,
-    initial_charges = 100,
-    charges_per_use = 10,
+    initial_charges = 100, -- newly spawned pens start half-charged
+    charges_per_use = 10, -- pre-activation gate requiring at least 10 charges
 }
+-- Pair :tool with a :magazine_pocket (or :magazine_well) so it can physically store battery charges
 welder:magazine_pocket { ammo_capacities = { battery = 200 }, rigid = true }
 content.add(welder)
 ```
@@ -270,13 +280,14 @@ local baton = content.Item {
     name = content.plural_text("tactical baton", "tactical batons"),
     symbol = "/",
     color = "c_blue",
+    -- Derive to-hit bonus from weapon geometry (mutually exclusive with integer melee_to_hit)
     melee_accuracy = { grip = "weapon", length = "short", surface = "line", balance = "good" },
     techniques = { "WBLOCK_1", "RAPID" },
     weapon_categories = { "BATONS" },
-    throwing_recovery_chance = 90,
+    throwing_recovery_chance = 90, -- 90% chance (0..100) to survive intact after being thrown
 }
-baton:mass_grams(620):volume_ml(380):material("steel", 1)
-baton:melee_damage("bash", 22)
+baton:mass_grams(620):volume_ml(380):material("steel", 1) -- 620 g, 380 mL
+baton:melee_damage("bash", 22) -- 22 base bash melee damage
 baton:throwing_damage {
     { type = "bash", amount = 14, armor_penetration = 2 },
 }
@@ -303,10 +314,10 @@ local ammo = content.Item {
     symbol = "=",
     color = "c_cyan",
 }
-ammo:mass_grams(12):volume_ml(5):material("brass", 1):material("powder", 1)
+ammo:mass_grams(12):volume_ml(5):material("brass", 1):material("powder", 1) -- per-unit mass/volume
 ammo:ammunition {
     type = "9mm",
-    count = 50,
+    count = 50, -- 50 rounds per spawned box (defaults to 1; stack_size derives from count)
     damage = { { type = "bullet", amount = 26, armor_penetration = 6 } },
     dispersion = 95,
     loudness = 135,
@@ -324,16 +335,18 @@ ccb.content.define_item {
     name = ccb.content.plural_text("service pistol", "service pistols"),
     description = ccb.content.text("A compact semi-automatic 9mm sidearm."),
     symbol = "(", color = "c_dark_gray",
+    -- Static .data.lua definitions use unit strings (grams, milliliters, USD)
     mass = "780 g", volume = "520 ml", price = "650 USD",
     materials = { "steel", "plastic" },
     gun = {
         skill = "pistol", ammunition = { "9mm" },
-        range = 2, dispersion = 420, durability = 8, reload_time = 100,
-        bolt_hold_open = true, chamber_capacity = 1,
+        range = 2, dispersion = 420, durability = 8, reload_time = 100, -- 100 moves base reload
+        bolt_hold_open = true, chamber_capacity = 1, -- 1-round chamber + slide lock on empty
         damage = { type = "bullet", amount = 2 },
         modes = { { id = "DEFAULT", label = "semi-auto", quantity = 1 } },
         mod_locations = { { id = "sights", count = 1 }, { id = "muzzle", count = 1 } },
     },
+    -- Entry 1 of allowed_items ("glockmag") automatically becomes default_magazine
     pockets = { { kind = "MAGAZINE_WELL", allowed_items = { "glockmag" } } },
 }
 ```
@@ -355,18 +368,19 @@ local ration = content.Item {
     name = content.plural_text("electrolyte gel pack", "electrolyte gel packs"),
     symbol = "%",
     color = "c_light_green",
-    default_container = "wrapper",
+    default_container = "wrapper", -- newly spawned gel packs come sealed in a wrapper
 }
-ration:mass_grams(90):volume_ml(80)
+ration:mass_grams(90):volume_ml(80) -- 90 g, 80 mL
 ration:comestible {
     type = "FOOD",
-    calories = 320,
+    calories = 320, -- kcal per serving (required on FOOD and DRINK; defaults to 0 on MED)
     quench = 15,
     fun = 4,
     healthy = 1,
-    spoils_in_turns = 864000,
-    charges = 2,
+    spoils_in_turns = 864000, -- 864,000 turns (10 days; 0 means never spoils)
+    charges = 2, -- 2 servings per pack (stack_size defaults to charges)
 }
+-- :vitamin must be chained after :comestible
 ration:vitamin("calcium", 10):vitamin("iron", 8)
 content.add(ration)
 ```
@@ -375,12 +389,13 @@ For bandages, trauma patches, or disinfectants, attach `:heal`:
 
 ```lua
 local patch = content.Item { id = "my_trauma_patch", name = "hemostatic patch", symbol = "!" }
-patch:mass_grams(30):volume_ml(40)
+patch:mass_grams(30):volume_ml(40) -- 30 g, 40 mL
+-- Install native body-part targeting and first-aid scaling (25% bonus per skill level by default)
 patch:heal {
-    move_cost = 150,
+    move_cost = 150, -- 150 moves to apply (required)
     bandages_power = 4,
     disinfectant_power = 2,
-    bleed = 15,
+    bleed = 15, -- reduces bleeding intensity by 15
 }
 content.add(patch)
 ```
@@ -410,13 +425,15 @@ Every container, rig, magazine, or digital device in CCB stores contents inside 
 
 ```lua
 local pack = content.Item { id = "my_hydration_pack", name = "hydration field pack", symbol = "[" }
-pack:mass_grams(650):volume_ml(1200)
+pack:mass_grams(650):volume_ml(1200) -- 650 g empty mass, 1200 mL base volume
+-- Pocket 1: 8000 mL (8 L), 15 kg (15,000,000 mg) soft main cargo compartment
 pack:container_pocket {
     description = content.text("Main cargo compartment"),
     max_volume_ml = 8000,
     max_weight_milligrams = 15000000,
-    volume_encumber_modifier = 0.8,
+    volume_encumber_modifier = 0.8, -- filled volume adds only 80% normal encumbrance (default 1.0)
 }
+-- Pocket 2: 2000 mL (2 L) rigid liquid bladder (watertight + sealable at 25% spoilage rate)
 pack:container_pocket {
     description = content.text("Integrated sealed bladder"),
     max_volume_ml = 2000,
@@ -462,21 +479,23 @@ Complete options and exact defaults for `:container_pocket` and all sized pocket
 CCB separates **direct round/charge storage** (`:magazine_pocket` and `:ammo_pocket`) from **detachable magazine wells** (`:magazine_well`—note the method name has no `_pocket` suffix):
 
 ```lua
+-- 1) Detachable magazine holding 30 rounds of 9mm directly via :magazine_pocket
 local mag = content.Item { id = "my_smg_mag", name = "9mm polymer magazine", symbol = "#" }
 mag:mass_grams(110):volume_ml(180):material("plastic", 1)
 mag:magazine_pocket {
     description = content.text("Ammunition feed"),
-    ammo_capacities = { ["9mm"] = 30 },
+    ammo_capacities = { ["9mm"] = 30 }, -- capacities must be strictly positive integers
     rigid = true,
 }
 content.add(mag)
 
+-- 2) Magazine slot: note the method is :magazine_well (no _pocket suffix); item 1 becomes default_magazine
 local adapter = content.Item { id = "my_mag_adapter", name = "spare mag carrier", symbol = "(" }
 adapter:mass_grams(220):volume_ml(160)
 adapter:magazine_well {
     allowed_items = { "my_smg_mag", "glockbigmag" },
     rigid = true,
-    moves = 80,
+    moves = 80, -- 80 moves to draw/insert (defaults to 100)
 }
 content.add(adapter)
 ```
@@ -490,15 +509,15 @@ content.add(adapter)
 Electronic devices use `:file_storage_pocket` to store e-books, photos, and digital recipes, while power/data cable compartments (`CABLE`) and embedded corpse bionics (`CORPSE`) are declared via `pockets = { { kind = "..." } }` in `define_item` alongside `:link_cable` and `source_monster`:
 
 ```lua
--- main.lua: electronic file storage pocket
+-- main.lua: electronic file storage pocket (memory_kb in KB; file items consume electronic_size_kb)
 local tablet = content.Item {
     id = "my_field_tablet", name = "rugged field tablet", symbol = ",", electronic_size_kb = 0,
 }
 tablet:mass_grams(360):volume_ml(240)
 tablet:file_storage_pocket {
     description = content.text("Onboard flash storage"),
-    memory_kb = 65536,
-    max_volume_ml = 10,
+    memory_kb = 65536, -- 64 MB flash storage (65,536 KB, required)
+    max_volume_ml = 10, -- small physical bounds (10 mL / 10 g) for virtual software entries
     max_weight_milligrams = 10000,
     rigid = true,
 }
@@ -508,13 +527,14 @@ content.add(tablet)
 Declare specialized static pockets such as `CABLE` or `CORPSE` in `*.data.lua`:
 
 ```lua
--- data/cables.data.lua: static CABLE pocket
+-- data/cables.data.lua: static CABLE pocket (note static tables use capacity / mass_limit strings)
 local ccb = require("ccb")
 ccb.content.define_item {
     id = "my_jumper_unit",
     name = ccb.content.text("portable jumper reel"),
     symbol = "&", color = "c_yellow",
     mass = "500 g", volume = "400 ml",
+    -- rigid = true prevents stored cable length from expanding the reel casing
     pockets = { { kind = "CABLE", capacity = "250 ml", mass_limit = "1 kg", rigid = true } },
 }
 ```
@@ -537,15 +557,18 @@ local jacket = content.Item {
     name = content.plural_text("light hazmat jacket", "light hazmat jackets"),
     symbol = "[", color = "c_green", category = "armor",
 }
-jacket:mass_grams(1450):volume_ml(3200)
+jacket:mass_grams(1450):volume_ml(3200) -- 1450 g, 3200 mL
 jacket:material("kevlar", 2):material("neoprene", 2)
+-- VARSIZE supports tailoring fit; OUTER places the garment on the outer armor layer
 jacket:flag("VARSIZE"):flag("WATERPROOF"):flag("OUTER")
-jacket:armor { warmth = 15, max_worn = 1 }
+jacket:armor { warmth = 15, max_worn = 1 } -- warmth defaults to 0; at most 1 worn at once
+-- Torso portion: 95% coverage, 2.2 mm composite thickness, 6 environmental hazard protection
 jacket:armor_portion {
     covers = { "torso" }, encumbrance = 10, coverage = 95,
     materials = { "kevlar", "neoprene" },
     material_thickness = 2.2, environmental_protection = 6,
 }
+-- Arm portion: 1.5 mm neoprene sleeves
 jacket:armor_portion {
     covers = { "arm_l", "arm_r" }, encumbrance = 8, coverage = 90,
     materials = { "neoprene" },
@@ -569,15 +592,17 @@ Armor builder rules and exact defaults:
 To run custom Lua code when a character activates an item, register a named handler via `ccb.runtime.handler` and bind it with `:on_use`:
 
 ```lua
+-- Register use callback (version 1); return integer charges to deduct (0 consumes nothing)
 ccb.runtime.handler("my_fold_baton", function(ctx)
-    if not ctx:require_wielded() then return 0 end
+    if not ctx:require_wielded() then return 0 end -- shows native prompt and aborts if not wielded
     ctx:message("You snap the tactical baton shut.", "info")
+    -- Transform in place without active drain (active = false); invalidates ctx.item immediately
     ctx:transform(ccb.services.types.id("item", "my_shock_baton_folded"), false)
     return 0
 end, 1)
 
 local active_baton = content.Item { id = "my_shock_baton_open", copy_from = "my_shock_baton" }
-active_baton:clear_use_actions()
+active_baton:clear_use_actions() -- wipe inherited actions before binding the collapse handler
 active_baton:on_use("my_fold_baton", content.text("Collapse baton"), content.text("Fold for storage"))
 content.add(active_baton)
 ```
@@ -604,19 +629,22 @@ content.add(active_baton)
 Factor common material, tool, and tool-quality alternatives into a `ccb.content.Requirement` so multiple crafting recipes and constructions can share one definition:
 
 ```lua
+-- Reusable requirement package shared across recipes and constructions (singular text() only)
 local req_wiring = content.Requirement {
     id = "my_req_wiring",
     name = content.text("basic wiring kit"),
 }
+-- Either 4 wires OR 6 cables satisfies this component group
 req_wiring:component_any {
     { id = "wire", count = 4 },
     { id = "cable", count = 6 },
 }
+-- Drain 10 charges from either tool (charges and count are mutually exclusive per entry)
 req_wiring:tool_any {
     { id = "soldering_iron", charges = 10 },
     { id = "integrated_welder", charges = 10 },
 }
-req_wiring:quality("SCREW", 1, 1)
+req_wiring:quality("SCREW", 1, 1) -- plus 1 tool providing level 1 SCREW quality
 content.add(req_wiring)
 ```
 
@@ -636,15 +664,18 @@ CCB has **no** `define_recipe` function; author all crafting recipes in `main.lu
 local craft_jacket = content.Recipe {
     id = "my_hazmat_jacket", result = "my_hazmat_jacket",
     category = "CC_ARMOR", subcategory = "CSC_ARMOR_TORSO",
-    skill = "tailor", difficulty = 5, duration_moves = 18000,
+    skill = "tailor", difficulty = 5,
+    duration_moves = 18000, -- 18,000 moves (3 minutes at base speed 100)
+    -- autolearn defaults to true! Set false explicitly for book- or disassembly-learned recipes
     autolearn = false, reversible = true, disassembly_moves = 6000,
 }
-craft_jacket:requires_skill("fabrication", 3)
-craft_jacket:requirement("my_req_wiring", 1)
+craft_jacket:requires_skill("fabrication", 3) -- secondary skill gate: fabrication 3
+craft_jacket:requirement("my_req_wiring", 1) -- include 1x shared wiring requirement
 craft_jacket:quality("SEW", 2, 1)
 craft_jacket:component_any { { id = "kevlar_plate", count = 2 } }
 craft_jacket:component_any {
     { id = "neoprene", count = 4 },
+    -- recoverable = false destroys plastic_sheet on disassembly (defaults to true)
     { id = "plastic_sheet", count = 6, recoverable = false },
 }
 content.add(craft_jacket)
@@ -653,16 +684,17 @@ content.add(craft_jacket)
 Chain proficiencies, recipe books, disassembly learning, byproducts, batch savings, and completion callbacks cleanly:
 
 ```lua
+-- Clone the recipe staged earlier in this Mod's transaction, attach rules, and commit via edit()
 local edit_jacket = content.edit_recipe("my_hazmat_jacket")
 edit_jacket:proficiency("prof_polymer_working", {
-    required = false,
+    required = false, -- false allows crafting without it at 1.5x time and 0.5 skill penalty
     time_multiplier = 1.5,
     skill_penalty = 0.5,
 })
-edit_jacket:book("textbook_tailor", 4, { hidden = false })
+edit_jacket:book("textbook_tailor", 4, { hidden = false }) -- unlocked from book at tailor 4
 edit_jacket:learn_by_disassembly("tailor", 4)
-edit_jacket:byproduct("rag", 2)
-edit_jacket:batch_discount(30, 5)
+edit_jacket:byproduct("rag", 2) -- yields 2 extra rags per craft
+edit_jacket:batch_discount(30, 5) -- up to 30% time savings at batch size 5
 edit_jacket:on_complete("my_on_jacket_crafted")
 content.edit(edit_jacket)
 ```
@@ -691,17 +723,19 @@ content.edit(edit_jacket)
 For scavenged-only items that cannot be crafted—or items whose salvage differs from crafting inputs—register a separate recipe with `uncraft = true`:
 
 ```lua
+-- uncraft = true writes only to the disassembly dictionary (keyed by result; no category needed)
 local uncraft_baton = content.Recipe {
     id = "my_shock_baton_uncraft",
     result = "my_shock_baton",
     uncraft = true,
     skill = "fabrication",
     difficulty = 2,
-    duration_moves = 900,
+    duration_moves = 900, -- 900 moves (9 seconds at speed 100)
 }
 uncraft_baton:quality("SCREW", 1, 1)
-uncraft_baton:component("steel_chunk", 1)
+uncraft_baton:component("steel_chunk", 1) -- salvages 1 steel chunk and 2 scrap metal
 uncraft_baton:component("scrap", 2)
+-- upsert_uncraft safely adds or replaces any earlier disassembly rule for this result item
 content.upsert_uncraft(uncraft_baton)
 ```
 
@@ -713,6 +747,7 @@ content.upsert_uncraft(uncraft_baton)
 Terrain and furniture building entries (`*` construction menu) pair a player-facing `ConstructionGroup` label with one or more `Construction` stage definitions:
 
 ```lua
+-- Register or share the '*' construction menu group label (singular text() only)
 local group = content.ConstructionGroup {
     id = "my_build_purifier_pad",
     name = content.text("Pour Cleanwater Beacon Concrete Pad"),
@@ -723,14 +758,14 @@ local build = content.Construction {
     id = "my_constr_purifier_pad",
     group = "my_build_purifier_pad",
     category = "CONSTRUCT",
-    post_terrain = "t_concrete",
-    byproducts = "trash_forest",
-    duration_moves = 12000,
-    activity_level = 1.5,
+    post_terrain = "t_concrete", -- places t_concrete on completion (f_* IDs place furniture)
+    byproducts = "trash_forest", -- spawns items from this ItemGroup when finished
+    duration_moves = 12000, -- 12,000 moves (2 minutes at base speed 100)
+    activity_level = 1.5, -- exertion multiplier (defaults to 1.0)
 }
 build:requires_skill("fabrication", 2)
-build:pre_terrain("t_dirt")
-build:precheck("check_empty")
+build:pre_terrain("t_dirt") -- tile must start as dirt
+build:precheck("check_empty") -- tile must be clear of creatures and blocking items
 build:using_requirement("my_req_wiring", 1)
 content.add(build)
 ```

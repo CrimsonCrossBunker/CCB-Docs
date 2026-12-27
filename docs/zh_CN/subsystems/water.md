@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: bd5a1886815264cbe0911a60d1af6edc59500de80b95f132972cce769d2ca418
+translation_source_fingerprint: 614e5e51bcd56d6c13d56b241a9e4d18b67941a601c2c7c19def4ec604b02ebd
 prerequisites:
 - architecture.overview
 depends_on:
@@ -103,8 +103,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ```lua
 local ccb = require("ccb")
 local function check_storm_alert()
+    -- 读取当前天气快照（温度单位 °C，风速单位 mph）
     local cur = ccb.services.weather.current()
+    -- 拉取未来 6 条天气预报分页（limit 允许范围 0..168）
     local page = ccb.services.weather.forecast({ limit = 6 })
+    -- 出现闪电或风速达到 35 mph 时向玩家消息栏发送预警
     if cur.lightning_active or cur.wind_speed_mph >= 35 then
         ccb.services.message("气象警报：检测到雷暴或强风。")
     end

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: aa95d1c8021401f43ede060bcae8ea368a82c0aa186062de24c4dcd6016fe03a
+translation_source_fingerprint: 89fd222be63d50115b88543aa615aa19d1c3fbe0c6cc55b460e9822761e7ba96
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 时间与单位、随机数、常量与枚举、读写变量、序列化、提示消息、音效、贴图和设置查询。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [给游戏写逻辑](../../../../mods/scripting-and-services.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [Mod 目录与加载规则](../../../../mods/layout-and-loading.md) · [弹窗菜单、画布与音效贴图](../../../../mods/ui-canvas-and-media.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=42 volume_functions=113 -->
 
@@ -78,6 +78,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 ```lua
 local ccb = require("ccb")
+-- 使用引擎确定性随机数掷 1~6（切勿用 math.random，以免破坏回放一致性）
 local res = ccb.services.random.int(1, 6)
 if res.ok then
     ccb.services.message("掷出了：" .. tostring(res.value))
@@ -172,6 +173,7 @@ end
 
   ```lua
   local ccb = require("ccb")
+  -- 将 30 回合转换为 TimeDuration 对象，供状态效果或时间推进接口使用
   local dur = ccb.services.time.duration_from_turns(30)
   ```
 
@@ -781,6 +783,7 @@ end
 
   ```lua
   local ccb = require("ccb")
+  -- 分别构造物品类型 ID 与状态效果类型 ID，防止传错类别
   local item_id = ccb.services.types.id("itype", "scrap")
   local eff_id = ccb.services.types.id("effect_type", "poison")
   ```

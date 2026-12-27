@@ -57,38 +57,136 @@
       "path": "mods/quickstart.md"
     },
     {
-      "id": "mods.content-data-lua",
-      "title": "添加物品、配方与怪物",
+      "id": "mods.layout-and-loading",
+      "title": "Mod 目录与加载规则",
       "section": "Mod 教程",
       "order": 32,
+      "path": "mods/layout-and-loading.md"
+    },
+    {
+      "id": "mods.editing-vanilla-and-i18n",
+      "title": "修改原版与多语言",
+      "section": "Mod 教程",
+      "order": 33,
+      "path": "mods/editing-vanilla-and-i18n.md"
+    },
+    {
+      "id": "mods.content-data-lua",
+      "title": "普通物品、工具与批量配置",
+      "section": "Mod 教程",
+      "order": 34,
       "path": "mods/content-data-lua.md"
     },
     {
-      "id": "mods.scripting-and-services",
-      "title": "给游戏写逻辑",
+      "id": "mods.weapons-guns-and-ammo",
+      "title": "武器、枪械与弹药弹匣",
       "section": "Mod 教程",
-      "order": 33,
+      "order": 35,
+      "path": "mods/weapons-guns-and-ammo.md"
+    },
+    {
+      "id": "mods.armor-and-pockets",
+      "title": "护甲穿戴与多口袋容器",
+      "section": "Mod 教程",
+      "order": 36,
+      "path": "mods/armor-and-pockets.md"
+    },
+    {
+      "id": "mods.recipes-and-construction",
+      "title": "合成配方、拆解与建造",
+      "section": "Mod 教程",
+      "order": 37,
+      "path": "mods/recipes-and-construction.md"
+    },
+    {
+      "id": "mods.scripting-and-services",
+      "title": "角色属性、技能与日常活动",
+      "section": "Mod 教程",
+      "order": 38,
       "path": "mods/scripting-and-services.md"
     },
     {
-      "id": "mods.native-hooks-and-events",
-      "title": "监听游戏事件",
+      "id": "mods.food-medicine-and-wounds",
+      "title": "食物医药、生理与伤口医疗",
       "section": "Mod 教程",
-      "order": 34,
-      "path": "mods/native-hooks-and-events.md"
+      "order": 39,
+      "path": "mods/food-medicine-and-wounds.md"
+    },
+    {
+      "id": "mods.effects-mutations-and-bionics",
+      "title": "状态效果、突变与仿生插件",
+      "section": "Mod 教程",
+      "order": 40,
+      "path": "mods/effects-mutations-and-bionics.md"
+    },
+    {
+      "id": "mods.spells-and-martial-arts",
+      "title": "法术系统、附魔与武术流派",
+      "section": "Mod 教程",
+      "order": 41,
+      "path": "mods/spells-and-martial-arts.md"
+    },
+    {
+      "id": "mods.monsters-loot-and-hordes",
+      "title": "怪物、掉落表与大地图尸潮",
+      "section": "Mod 教程",
+      "order": 42,
+      "path": "mods/monsters-loot-and-hordes.md"
+    },
+    {
+      "id": "mods.local-map-and-mapgen",
+      "title": "局部地图、坐标与建筑生成",
+      "section": "Mod 教程",
+      "order": 43,
+      "path": "mods/local-map-and-mapgen.md"
+    },
+    {
+      "id": "mods.overmap-zones-and-weather",
+      "title": "大地图、功能区与天气气候",
+      "section": "Mod 教程",
+      "order": 44,
+      "path": "mods/overmap-zones-and-weather.md"
+    },
+    {
+      "id": "mods.vehicles-and-space",
+      "title": "载具改装与近地轨道太空",
+      "section": "Mod 教程",
+      "order": 45,
+      "path": "mods/vehicles-and-space.md"
+    },
+    {
+      "id": "mods.npcs-factions-and-camps",
+      "title": "NPC、队友、派系与营地",
+      "section": "Mod 教程",
+      "order": 46,
+      "path": "mods/npcs-factions-and-camps.md"
     },
     {
       "id": "mods.dialogue-and-mapgen",
-      "title": "NPC 对话与地图生成",
+      "title": "对话树、动态台词与任务链",
       "section": "Mod 教程",
-      "order": 35,
+      "order": 47,
       "path": "mods/dialogue-and-mapgen.md"
     },
     {
-      "id": "mods.debugging-and-testing",
-      "title": "调试、热重载与补全",
+      "id": "mods.ui-canvas-and-media",
+      "title": "弹窗菜单、画布与音效贴图",
       "section": "Mod 教程",
-      "order": 36,
+      "order": 48,
+      "path": "mods/ui-canvas-and-media.md"
+    },
+    {
+      "id": "mods.native-hooks-and-events",
+      "title": "事件钩子、存档迁移与联机",
+      "section": "Mod 教程",
+      "order": 49,
+      "path": "mods/native-hooks-and-events.md"
+    },
+    {
+      "id": "mods.debugging-and-testing",
+      "title": "调试、热重载、补全与测试",
+      "section": "Mod 教程",
+      "order": 50,
       "path": "mods/debugging-and-testing.md"
     },
     {
@@ -780,38 +878,136 @@
       "path": "mods/quickstart.md"
     },
     {
-      "id": "mods.content-data-lua",
-      "title": "Items, Recipes & Monsters",
+      "id": "mods.layout-and-loading",
+      "title": "Mod Layout & Load Rules",
       "section": "Modding Tutorials",
       "order": 32,
+      "path": "mods/layout-and-loading.md"
+    },
+    {
+      "id": "mods.editing-vanilla-and-i18n",
+      "title": "Editing Vanilla & Localization",
+      "section": "Modding Tutorials",
+      "order": 33,
+      "path": "mods/editing-vanilla-and-i18n.md"
+    },
+    {
+      "id": "mods.content-data-lua",
+      "title": "Items, Tools & Static Data",
+      "section": "Modding Tutorials",
+      "order": 34,
       "path": "mods/content-data-lua.md"
     },
     {
-      "id": "mods.scripting-and-services",
-      "title": "Scripting Gameplay Logic",
+      "id": "mods.weapons-guns-and-ammo",
+      "title": "Weapons, Guns & Ammo",
       "section": "Modding Tutorials",
-      "order": 33,
+      "order": 35,
+      "path": "mods/weapons-guns-and-ammo.md"
+    },
+    {
+      "id": "mods.armor-and-pockets",
+      "title": "Armor & Multi-Pocket Gear",
+      "section": "Modding Tutorials",
+      "order": 36,
+      "path": "mods/armor-and-pockets.md"
+    },
+    {
+      "id": "mods.recipes-and-construction",
+      "title": "Recipes, Disassembly & Building",
+      "section": "Modding Tutorials",
+      "order": 37,
+      "path": "mods/recipes-and-construction.md"
+    },
+    {
+      "id": "mods.scripting-and-services",
+      "title": "Character Stats, Skills & Actions",
+      "section": "Modding Tutorials",
+      "order": 38,
       "path": "mods/scripting-and-services.md"
     },
     {
-      "id": "mods.native-hooks-and-events",
-      "title": "Events & Hooks",
+      "id": "mods.food-medicine-and-wounds",
+      "title": "Food, Medicine, Needs & Wounds",
       "section": "Modding Tutorials",
-      "order": 34,
-      "path": "mods/native-hooks-and-events.md"
+      "order": 39,
+      "path": "mods/food-medicine-and-wounds.md"
+    },
+    {
+      "id": "mods.effects-mutations-and-bionics",
+      "title": "Effects, Mutations & Bionics",
+      "section": "Modding Tutorials",
+      "order": 40,
+      "path": "mods/effects-mutations-and-bionics.md"
+    },
+    {
+      "id": "mods.spells-and-martial-arts",
+      "title": "Spells, Enchantments & Martial Arts",
+      "section": "Modding Tutorials",
+      "order": 41,
+      "path": "mods/spells-and-martial-arts.md"
+    },
+    {
+      "id": "mods.monsters-loot-and-hordes",
+      "title": "Monsters, Loot Tables & Hordes",
+      "section": "Modding Tutorials",
+      "order": 42,
+      "path": "mods/monsters-loot-and-hordes.md"
+    },
+    {
+      "id": "mods.local-map-and-mapgen",
+      "title": "Local Map, Coords & Mapgen",
+      "section": "Modding Tutorials",
+      "order": 43,
+      "path": "mods/local-map-and-mapgen.md"
+    },
+    {
+      "id": "mods.overmap-zones-and-weather",
+      "title": "Overmap, Zones & Weather",
+      "section": "Modding Tutorials",
+      "order": 44,
+      "path": "mods/overmap-zones-and-weather.md"
+    },
+    {
+      "id": "mods.vehicles-and-space",
+      "title": "Vehicles & Orbital Space",
+      "section": "Modding Tutorials",
+      "order": 45,
+      "path": "mods/vehicles-and-space.md"
+    },
+    {
+      "id": "mods.npcs-factions-and-camps",
+      "title": "NPCs, Followers, Factions & Camps",
+      "section": "Modding Tutorials",
+      "order": 46,
+      "path": "mods/npcs-factions-and-camps.md"
     },
     {
       "id": "mods.dialogue-and-mapgen",
-      "title": "NPC Dialogue & Mapgen",
+      "title": "Dialogue Trees, Lore & Missions",
       "section": "Modding Tutorials",
-      "order": 35,
+      "order": 47,
       "path": "mods/dialogue-and-mapgen.md"
     },
     {
-      "id": "mods.debugging-and-testing",
-      "title": "Debug, Reload & Testing",
+      "id": "mods.ui-canvas-and-media",
+      "title": "Menus, Canvas UI & Sound",
       "section": "Modding Tutorials",
-      "order": 36,
+      "order": 48,
+      "path": "mods/ui-canvas-and-media.md"
+    },
+    {
+      "id": "mods.native-hooks-and-events",
+      "title": "Hooks, Save State & Co-op",
+      "section": "Modding Tutorials",
+      "order": 49,
+      "path": "mods/native-hooks-and-events.md"
+    },
+    {
+      "id": "mods.debugging-and-testing",
+      "title": "Debug, Hot-Reload & Testing",
+      "section": "Modding Tutorials",
+      "order": 50,
       "path": "mods/debugging-and-testing.md"
     },
     {

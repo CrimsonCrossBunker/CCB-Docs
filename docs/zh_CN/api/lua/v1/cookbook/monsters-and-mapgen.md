@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 63e660991639af2a7ced46c3f0c73100b169d8c70f40f72ffddfebd6d6f2e1fb
+translation_source_fingerprint: ebdad47725df25e4107403853757d22603f87e132f54c0d2d995c2e981bc1141
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -106,10 +106,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 local ccb = require("ccb")
 local content = ccb.content
 
+-- 定义机械守卫物种：默认不流血（bleeds = "fd_null"），受击激怒、遇火畏惧
 local sp = content.Species { id = "MY_SYNTH_GUARD", footsteps = "轻微的伺服电机嗡鸣声。", bleeds = "fd_null" }
 sp:flag("ELECTRONIC"):anger("HURT"):fear("FIRE")
 content.add(sp)
 
+-- 定义怪物阵营：继承 passive_machine 默认关系，对同类与机器人友好、对人类保持中立
 local fac = content.MonsterFaction { id = "my_fac_sentry", base = "passive_machine" }
 fac:attitude("friendly", "my_fac_sentry"):attitude("friendly", "bot"):attitude("neutral", "human")
 content.add(fac)
@@ -126,16 +128,20 @@ content.add(fac)
 建好物种与阵营后，用 `content.Monster { ... }` 配置怪物的生命、移速、近战命中、昼夜视野与感知标签：
 
 ```lua
+-- 构建怪物躯体属性：体积单位为 ml（30 L），重量单位为 g（40 kg）
 local mon = content.Monster {
     id = "my_mon_sentry", name = "净水巡逻哨兵", plural_name = "净水巡逻哨兵",
     description = "一台悬浮巡逻的球形自动哨兵，持续扫描周边水源管线。",
-    symbol = "d", color = "c_cyan", default_faction = "my_fac_sentry",
+    symbol = "d", color = "c_cyan", default_faction = "my_fac_sentry", harvest = "my_harvest_sentry",
     volume_ml = 30000, weight_grams = 40000, phase = "solid",
+    -- speed = 100 为标准人类基准；attack_cost = 100 为每次普攻消耗的行动点
     hp = 65, speed = 110, aggression = 0, morale = 100,
     tracking_distance = 8, attack_cost = 100,
     melee_skill = 4, melee_dice = 2, melee_sides = 4, dodge = 3,
+    -- 昼夜视野单位为地图格，必须配合下方 SEES 标签才会启用视觉
     vision_day = 35, vision_night = 25, luminance = 2.0,
 }
+-- 绑定物种并显式开启视觉、听觉与无头部要害标签
 mon:species("MY_SYNTH_GUARD"):flag("SEES"):flag("HEARS"):flag("NOHEAD")
 ```
 
@@ -151,13 +157,16 @@ mon:species("MY_SYNTH_GUARD"):flag("SEES"):flag("HEARS"):flag("NOHEAD")
 怪物的防御减伤、附加元素近战伤害、气体释放与尸体解剖产物通过链式方法挂载，最后再统一 `content.add`：
 
 ```lua
+-- 自定义机械拆解表（注意 Monster 的 harvest 默认为 "human"，机械怪务必显式替换）
 local harvest = content.Harvest {
     id = "my_harvest_sentry", message = "你拆解了哨兵的外壳与电芯。", leftovers = "ruined_chunks",
 }
+-- mass_ratio 为占尸体总重比例（0..1，默认 0）；base_minimum 默认 1
 harvest:drop { output = "scrap", category = "flesh", base_minimum = 2, base_maximum = 4, mass_ratio = 0.3 }
 harvest:drop { output = "battery", category = "flesh", base_minimum = 1, base_maximum = 2, mass_ratio = 0.1 }
 content.add(harvest)
 
+-- 配置材质与各伤害类型的固定护甲减伤，再叠加 6 点带 2 点穿甲的电击近战伤害
 mon:material("steel", 3):armor("bash", 8):armor("cut", 14):armor("bullet", 12):armor("electric", 25)
 mon:melee_damage("electric", 6, 2):weakpoint_set("wps_robot")
 content.add(mon)
@@ -175,11 +184,12 @@ content.add(mon)
 想基于原版怪物或抽象模板微调变种时，使用 `copy_from` 继承父原型：
 
 ```lua
--- 1) 在 main.lua 中复制已有怪物并覆写局部字段
+-- 1) 在 main.lua 中通过 copy_from 复制父原型：未填写的阵营、体积与感知会自动沿用父级数值
 local elite = ccb.content.Monster {
     id = "my_mon_sentry_elite", copy_from = "my_mon_sentry",
     name = "重装净水哨兵", color = "c_light_red", hp = 130, speed = 120,
 }
+-- 单独上调防弹护甲后提交变种
 elite:armor("bullet", 20)
 ccb.content.add(elite)
 ```
@@ -187,13 +197,15 @@ ccb.content.add(elite)
 如果需要在 `*.data.lua` 有序数据阶段使用完整的按比例缩放（`scale`）、数值增减（`offset`）以及标签/攻击增删（`add` / `remove`），请使用 `content.define_monster` 的 `inheritance` 字段：
 
 ```lua
--- 2) 在 *.data.lua 中按比例缩放并增删特性
+-- 2) 在 *.data.lua 中按比例缩放继承属性并增删标签
 ccb.content.define_monster {
     id = "my_mon_sentry_mk3",
     copy_from = "my_mon_sentry",
     name = "三型净水哨兵",
     inheritance = {
+        -- scale 按倍率放大父级血量、速度与指定护甲
         scale = { hp = 1.5, speed = 1.1, armor = { cut = 1.25, bullet = 1.25 } },
+        -- offset 在父级近战技能与夜视距离（格）基础上累加固定偏移
         offset = { melee_skill = 2, vision_night = 10 },
         add = { flags = { "HARDTOSHOOT" } },
         remove = { flags = { "HEARS" } },
@@ -218,11 +230,14 @@ ccb.content.define_monster {
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_sentry_pulse", function(payload)
+    -- 校验目标句柄仍然存活有效；返回 false 表示放弃施放且不进入技能冷却
     if not payload.target or not payload.target:is_valid() then return false end
     ccb.services.message("巡逻哨兵释放出一道高压震荡脉冲！")
+    -- 返回 true 告知引擎本次特殊攻击已执行，立即开始计算冷却回合
     return true
 end, 1)
 
+-- 注册纯策略特殊攻击：cooldown 单位为回合（默认 1 回合）
 local pulse = ccb.content.MonsterAttack { id = "my_atk_sentry_pulse", cooldown = 5 }
 pulse:policy("my_sentry_pulse")
 ccb.content.add(pulse)
@@ -232,12 +247,15 @@ ccb.content.add(pulse)
 
 ```lua
 ccb.runtime.handler("my_shock_hit", function(payload)
+    -- on_hit 在护甲减免至 0 伤时也会触发，因此先确认造成实际伤害且目标句柄有效
     if payload.total_damage > 0 and payload.target and payload.target:is_valid() then
         local dazed = ccb.services.types.id("effect", "dazed")
+        -- 施加持续 3 回合（turn）的眩晕状态
         ccb.services.effects.add(payload.target, dazed, ccb.services.time.duration(3, "turn"))
     end
 end, 1)
 
+-- 冷却 4 回合的原生近战特技；move_cost 默认 100，dodgeable/blockable 默认均为 true
 local slam = ccb.content.MonsterAttack { id = "my_atk_shock_slam", cooldown = 4 }
 slam:melee {
     move_cost = 120, dodgeable = true, blockable = true,
@@ -246,7 +264,7 @@ slam:melee {
 }
 slam:on_hit("my_shock_hit")
 ccb.content.add(slam)
--- 挂到怪物上（第二个参数可覆写该怪物专属冷却）：mon:attack("my_atk_shock_slam", 6)
+-- 挂到怪物上（第二个参数可按回合覆写该怪物专属冷却）：mon:attack("my_atk_shock_slam", 6)
 ```
 
 `MonsterAttack` 关键参数与契约：
@@ -264,17 +282,19 @@ ccb.content.add(slam)
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_should_patrol", function(payload)
+    -- 确认行为树主体句柄有效后再允许进入巡逻目标
     return payload.subject ~= nil and payload.subject:is_valid()
 end, 1)
 
+-- 叶子节点只设 goal（不可混用 :child）；第三个参数 false 表示不对谓词结果取反
 local patrol = ccb.content.Behavior { id = "my_bhv_patrol", goal = "patrol" }
 patrol:when("my_should_patrol", "perimeter", false)
 ccb.content.add(patrol)
 
+-- 分支根节点设置 strategy 并挂载子节点，最后通过 mon:goal("my_bhv_root") 绑定到怪物
 local root = ccb.content.Behavior { id = "my_bhv_root", strategy = "fallback" }
 root:child("my_bhv_patrol")
 ccb.content.add(root)
--- 挂到怪物上：mon:goal("my_bhv_root")
 ```
 
 - **叶子与分支严格互斥**：一个 `Behavior` 节点要么设置 `goal` 作为叶子节点，要么设置 `strategy`（如 `"sequential"`、`"fallback"`、`"utility"`）并调用 `:child(id)` 挂载子节点，**严禁在同一节点上同时混用 `goal` 与 `:child`**。
@@ -288,6 +308,7 @@ ccb.content.add(root)
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_sentry_self_destruct", function(payload)
+    -- 亡语阶段 payload.monster 已处于垂死状态，不能调存活生物服务，改用 get_number 读取生前变量
     local count = payload.get_number("charge_stacks") or 1
     local pos = ccb.services.coords.tripoint_abs_ms(
         payload.position.x, payload.position.y, payload.position.z
@@ -297,7 +318,7 @@ ccb.runtime.handler("my_sentry_self_destruct", function(payload)
     end
 end, 1)
 
--- 方式 A：绑定到自己构建的怪物（设置破碎尸体或无尸体）
+-- 方式 A：绑定到自己构建的怪物（death_corpse_type 默认 "NORMAL"，可改为 "BROKEN" 或 "NO_CORPSE"）
 -- local mon = ccb.content.Monster { id = "...", death_corpse_type = "BROKEN", death_drops = "..." }
 -- mon:on_death("my_sentry_self_destruct")
 
@@ -320,10 +341,13 @@ ccb.content.bind_monster_death("mon_secubot", "my_sentry_self_destruct")
 local ccb = require("ccb")
 local content = ccb.content
 
+-- load_mode = "append" 向既有刷新组安全追加条目；未命中任何权重条目时回退到 default_monster
 local grp = content.MonsterGroup {
     id = "GROUP_CLEANWATER_PATROL", default_monster = "my_mon_sentry", load_mode = "append",
 }
+-- 参数依次为：怪物 ID、相对权重 70、预算消耗倍率 10、成群数量区间 1..2 只
 grp:monster("my_mon_sentry", 70, 10, 1, 2, { conditions = { "DAY", "NIGHT" } })
+-- 精英怪调高消耗倍率（25）防止刷屏，并限制在灾变 14 天后才随演化出现
 grp:monster("my_mon_sentry_elite", 20, 25, 1, 1, {
     starts = ccb.services.time.duration(14, "day"),
     ammo = { { id = "battery", minimum = 20, maximum = 50 } },
@@ -374,11 +398,14 @@ content.add(salvage)
 当简写的 `:item(id, prob)` 不够用时，使用 `:entry(options)` 可以在一条记录里内联嵌套 `collection` / `distribution` 子池，并精确控制堆叠数量、充能电量、战损等级、容器覆盖和污垢度：
 
 ```lua
+-- 外层为 collection（每项按 1..100 独立百分比判定）
 local cache = ccb.content.ItemGroup { id = "my_ig_relay_cache", kind = "collection" }
+-- 100% 必掉 1~2 瓶密封塑料瓶装净水（每瓶 1~4 份充能，sealed 默认 true）
 cache:entry {
     item = "water_clean", probability = 100, count = { 1, 2 },
     charges = { 1, 4 }, container = "bottle_plastic", sealed = true,
 }
+-- 60% 概率进入内联 distribution 权重池，从两件工具中按 30:70 权重二选一
 cache:entry {
     probability = 60,
     distribution = {
@@ -404,12 +431,14 @@ ccb.content.add(cache)
 ```lua
 local ccb = require("ccb")
 
+-- kind 必须与原版目标组 "electronics"（distribution 权重池）保持一致
 local patch = ccb.content.ItemGroup { id = "electronics", kind = "distribution" }
 patch:entry {
     item = "battery",
-    probability = 15,
-    charges = { 50, 100 },
+    probability = 15,      -- 相对抽取权重 15
+    charges = { 50, 100 }, -- 生成时附带 50~100 点电量充能
 }
+-- 使用 extend_item_group 无损追加条目，保留原版与其他 Mod 的既有掉落
 ccb.content.extend_item_group(patch)
 ```
 
@@ -428,6 +457,7 @@ CCB 的大地图格（Overmap Tile，简称 **OMT**）每格固定覆盖 **`24 �
 ```lua
 local ccb = require("ccb")
 
+-- 在 *.data.lua 中定义单字符地图调色板：把 ASCII 符号映射为地形、家具与 80% 概率刷新的物资组
 ccb.content.define_mapgen_palette {
     id = "my_pal_relay",
     layout = {
@@ -441,6 +471,7 @@ ccb.content.define_mapgen_palette {
 定义好可复用的符号调色板后，在 `define_mapgen` 中引用 `palettes`，画好 `rows` 并按坐标补充精确怪物与放置物（下面以 `6 × 6` 的 `nested` 嵌套房间为例；`kind = "overmap"` 则使用 24 行 × 24 列字符）：
 
 ```lua
+-- 注册 6x6 局部嵌套房间（weight 默认为 1000），套用上方调色板并在 {2..3, 2..3} 区域内刷出敌对哨兵
 ccb.content.define_mapgen {
     kind = "nested", id = "my_nest_relay_room", weight = 1000,
     layout = {
@@ -466,11 +497,14 @@ ccb.content.define_mapgen {
 ```lua
 local ccb = require("ccb")
 
+-- 在 main.lua 中注册 4x4 正方形嵌套块（size 范围 1..24，weight 默认 1000）
 ccb.content.add_nested_mapgen {
     id = "my_nest_relay_pad", size = 4, weight = 1000,
     build = function(layout)
+        -- 铺设新地板前先清空原格上的旧家具、陷阱与杂物
         layout:erase_before_terrain()
         layout:terrain({ 0, 3 }, { 0, 3 }, "t_metal_floor")
+        -- 完好终端默认权重 1，损坏终端显式权重 2（即 2/3 概率为损坏）
         layout:furniture(1, 1, { "f_console", { "f_console_broken", 2 } })
         layout:place_item_group("my_ig_relay_cache", { 2, 3 }, 2, { chance = 80, repetitions = 1 })
         layout:spawn_monster("my_mon_sentry", 2, 1, { chance = 100 })
@@ -481,11 +515,14 @@ ccb.content.add_nested_mapgen {
 同理，用 `content.add_update_mapgen` 可以预注册一块作用于单个 OMT 的局部地图改造补丁，留待对话或任务中途激活：
 
 ```lua
+-- 预注册单格 OMT（局部坐标 0..23）地图改造补丁，供任务或对话运行时调用
 ccb.content.add_update_mapgen {
     id = "my_upd_unlock_relay",
     build = function(layout)
+        -- 修改地形时保留格内原有物品与家具，把 (11, 12) 的金属门改为开启状态
         layout:preserve_tile_contents()
         layout:terrain(11, 12, "t_door_metal_o")
+        -- 指定 unique_id 防止同一唯一剧情 NPC 在世界上重复刷出
         layout:spawn_npc("npc_hacker", 12, 12, { unique_id = "MY_RELAY_TECH" })
     end,
 }
@@ -511,9 +548,11 @@ local ccb = require("ccb")
 
 ccb.runtime.handler("my_postprocess_field_relay", function(payload)
     local ctx = payload.context
+    -- 每次回调开头必须检查 ctx:valid()，且使用 ctx:random_chance 保证同世界种子生成一致（1/5 概率）
     if not ctx or not ctx:valid() then return end
     if not ctx:random_chance(1, 5) then return end
 
+    -- 在单格 OMT 局部坐标 0..23 范围内铺设 5x5 金属地板与终端
     for x = 10, 14 do
         for y = 10, 14 do
             ctx:set_terrain_id(x, y, "t_metal_floor")
@@ -522,10 +561,12 @@ ccb.runtime.handler("my_postprocess_field_relay", function(payload)
     ctx:set_furniture_id(12, 11, "f_console")
     ctx:place_item_group(11, 12, 13, 12, "my_ig_relay_cache", 85, "your_followers")
     ctx:place_monster(12, 13, "my_mon_sentry", 1, false, "", false)
+    -- 区域与静态 NPC 必须走延迟提交队列（每个上下文上限 128 条），在区块落盘后统一发布
     ctx:queue_zone(10, 10, 14, 14, "LOOT_UNSORTED", "your_followers", "中继站物资区", "")
     ctx:queue_npc(11, 11, "survivor_cop", "MY_OUTPOST_WARDEN")
 end, 1)
 
+-- 仅对地面层（z = 0）的 "field" 原野大地图格挂载后处理钩子
 ccb.services.mapgen.on_postprocess("my_postprocess_field_relay", {
     terrain_ids = { "field" }, z_min = 0, z_max = 0,
 })
@@ -557,11 +598,13 @@ local ccb = require("ccb")
 local services = ccb.services
 
 local function unlock_relay_at(omt_coord)
+    -- 先解析目标大地图格令牌与更新蓝图令牌，任一步 ok 为 false 则提前终止
     local omt_tok = services.overmap.tile_token(omt_coord)
     local upd_id = services.types.id("update_mapgen", "my_upd_unlock_relay")
     local upd_tok = services.mapgen.update_token(upd_id)
     if not (omt_tok.ok and upd_tok.ok) then return false end
 
+    -- mapgen.apply 默认开启碰撞预检（cancel_on_collision = true），冲突时自动回滚并置 tx.ok = false
     local tx = services.mapgen.apply(omt_tok.value, upd_tok.value)
     if not tx.ok then
         services.message("中继站通道被障碍物阻挡：" .. tostring(tx.error and tx.error.code))
@@ -587,15 +630,18 @@ local services = ccb.services
 
 ccb.runtime.handler("my_deploy_escort", function(payload)
     local actor = payload.character or services.handles.avatar()
+    -- 检查 snap.ok 确保施放者仍在加载气泡内，从而读取有效的绝对方格坐标 position
     local snap = services.creatures.snapshot(actor)
     if not snap.ok or not snap.value then return end
 
     local mon_id = services.types.id("monster", "my_mon_sentry")
+    -- 在半径 2..6 格（默认 1..10 格）的室外空地召唤 2 台持续 150 回合的友好哨兵，消失时不留掉落（默认 false）
     local res = services.spawns.population(mon_id, snap.value.position, {
         count = 2, min_radius = 2, max_radius = 6,
         outdoor_only = true, friendly = true, temporary_drop_items = false,
         lifespan = services.time.duration(150, "turn"),
     })
+    -- 地形拥挤不会报错，通过 res.ok 与 res.value.spawned 读取实际成功落地的数量
     if res.ok and res.value then
         services.message("已部署护卫哨兵：" .. tostring(res.value.spawned) .. " 台")
     end

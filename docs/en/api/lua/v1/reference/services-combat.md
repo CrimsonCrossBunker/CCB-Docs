@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: ce5fb9b228194fb0c61c216a5bf7d19d292b77946f43341bae4058f1597f232b
+translation_source_fingerprint: f9ec28c4d9e7fbff7be5f53e7db454a6dc7e4f0e3bfc12378c8f4674e2c1b8ed
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Nearby creatures, monsters, damage, status effects, spells, martial arts, spawns, and hordes.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Scripting Gameplay Logic](../../../../mods/scripting-and-services.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Spells, Enchantments & Martial Arts](../../../../mods/spells-and-martial-arts.md) · [Monsters, Loot Tables & Hordes](../../../../mods/monsters-loot-and-hordes.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=75 volume_functions=122 -->
 
@@ -79,7 +79,8 @@ Nearby creatures, monsters, damage, status effects, spells, martial arts, spawns
 ```lua
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
-if avatar then
+if avatar and avatar:is_valid() then
+    -- Build a 30-turn duration and apply the 'stim' status effect
     ccb.services.effects.add(avatar, "stim", ccb.services.time.turns(30))
 end
 ```
@@ -246,10 +247,11 @@ Perform the nearby operation on `CcbCreaturesApi`.
   local ccb = require("ccb")
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
+  -- nearby returns a page table directly on success (page.ok == false on error)
   local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
   if page.ok == false then return end
   for _, entry in ipairs(page.items) do
-      -- entry.handle 是该生物的临时引用编号
+      -- entry.handle holds the monster's live GameHandle
   end
   ```
 
@@ -491,6 +493,7 @@ Apply an effect through native Creature rules. Nonpositive duration is preserved
   local ccb = require("ccb")
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
+  -- Build a typed effect ID and a 30-turn duration, then apply at intensity 1
   local eff = ccb.services.types.id("effect_type", "my_boost")
   local dur = ccb.services.time.duration_from_turns(30)
   ccb.services.effects.add(avatar, eff, dur, { intensity = 1 })

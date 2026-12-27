@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from check_site_quality import (  # noqa: E402
     check_contrast,
+    check_lua_code_comments,
     check_markdown_alt_text,
     check_toc_headings,
     check_writing_quality,
@@ -53,6 +54,11 @@ class SiteQualityTests(unittest.TestCase):
             "zh_CN",
         )
         self.assertEqual(len(toc_errs), 3)
+
+        uncommented = "```lua\nlocal ccb = require(\"ccb\")\nlocal a = 1\nlocal b = 2\n```\n"
+        commented = "```lua\n-- Load platform\nlocal ccb = require(\"ccb\")\nlocal a = 1\n```\n"
+        self.assertEqual(len(check_lua_code_comments("sample.md", uncommented)), 1)
+        self.assertEqual(check_lua_code_comments("sample.md", commented), [])
 
 
 if __name__ == "__main__":

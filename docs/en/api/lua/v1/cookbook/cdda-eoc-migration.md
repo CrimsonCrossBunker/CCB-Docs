@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5fa2526ad317ed801ca210fec0fb1ba1d35c87da08a8317c9da5f4c4de131b4f
+translation_source_fingerprint: b7fc4b9f16cdb83f2b57f6438a4c4567d6813a7d067f6d2107d61db93371d584
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -135,18 +135,23 @@ CCB Lua equivalent in `main.lua`:
 ```lua
 local ccb = require("ccb")
 
+-- Register named handlers during Mod load; argument 3 is the saved task payload_version (defaults to 1)
 ccb.runtime.handler("my_welcome", function()
     ccb.services.message("Welcome to Cleanwater Protocol!")
 end, 1)
 
 ccb.runtime.handler("my_on_gain_effect", function(event)
+    -- event.data holds copied scalar event fields; filter out unrelated effect IDs early
     if event.data.effect ~= "nano_recovery" then return end
     local actor = event.actors.character
+    -- Always verify :is_valid() before calling live services in case the actor died or unloaded
     if actor and actor:is_valid() then
+        -- Prints only when actor is the player avatar; NPCs silently no-op
         ccb.services.characters.add_msg_if_player(actor, "%s", "Nano-recovery pulse online!")
     end
 end, 1)
 
+-- Subscribe to lifecycle milestones and C++ event_bus notifications in main.lua
 ccb.runtime.on("world_ready", "my_welcome")
 ccb.runtime.on("game:character_gains_effect", "my_on_gain_effect")
 ```
@@ -176,16 +181,22 @@ CCB Lua synchronous hook:
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_prevent_death", function(payload)
+    -- Read Mod-isolated per-character state (returns fallback false when unset)
     if ccb.state.character.get("totem_used", false) then
-        return true
+        return true -- Allow normal fatal processing to continue
     end
     ccb.state.character.set("totem_used", true)
-    ccb.services.characters.add_msg_if_player(
-        payload.character, "%s", "Totem shattered—death prevented!"
-    )
+    -- Confirm the character handle at the fatal-damage boundary is still valid before messaging
+    if payload.character and payload.character:is_valid() then
+        ccb.services.characters.add_msg_if_player(
+            payload.character, "%s", "Totem shattered—death prevented!"
+        )
+    end
+    -- Returning { allow = false } vetoes death and restores all vital body parts to >= 1 HP
     return { allow = false }
 end, 1)
 
+-- priority defaults to 0; 100 runs this rescue hook ahead of default-priority observers
 ccb.runtime.hook("on_avatar_fatal", "my_prevent_death", { priority = 100 })
 ```
 
@@ -217,9 +228,12 @@ local ccb = require("ccb")
 local cstate = ccb.state.character
 local wstate = ccb.state.world
 
+-- Read per-player counter (returns fallback 0 when unset; isolated per player in co-op)
 local charges = cstate.get("tonic_charges", 0)
+-- Store typed integers directly without stringified math formulas; pass nil to delete a key
 cstate.set("tonic_charges", charges + 1)
 
+-- Persist world-wide progress automatically namespaced to this Mod ID
 wstate.set("purifier_stage", 2)
 ```
 
@@ -237,11 +251,15 @@ local ccb = require("ccb")
 local vars = ccb.services.variables
 
 local function bump_npc_trust_flag(npc_handle)
+    -- Verify the NPC handle is still live and generation-valid before touching native storage
+    if not npc_handle or not npc_handle:is_valid() then return end
     local cur = 0
     local r = vars.get_number(npc_handle, "quest_stage")
+    -- Check both r.ok (valid entity call) and r.value.exists (key is actually present on this NPC)
     if r.ok and r.value.exists then
         cur = r.value.value
     end
+    -- Write entity and global variables readable by static dialogue predicates and HUD widgets
     vars.set(npc_handle, "quest_stage", cur + 1)
     vars.set_global("cleanwater_beacon_online", "1")
 end
@@ -276,9 +294,14 @@ CCB `ccb.tasks.after` equivalent (modeled after `Lua_First_Example/runtime/nano_
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_tonic_tick", function(task)
+    -- Always check :is_valid() on rebound task.actor after delayed or reloaded execution
     if not task.actor or not task.actor:is_valid() then return end
-    ccb.services.needs.modify(task.actor, { stamina = 100 })
+    -- Restore 100 stamina points and verify CcbResult.ok before chaining the next pulse
+    local mod = ccb.services.needs.modify(task.actor, { stamina = 100 })
+    if not mod.ok then return end
     if task.payload.remaining > 1 then
+        -- Delay 10 turns (1 turn = 1 second); pass task.actor via the actor slot (arg 6),
+        -- never inside payload, with payload_version = 1 and scope = "character"
         ccb.tasks.after(
             10, "my_tonic_tick",
             { remaining = task.payload.remaining - 1 },
@@ -287,7 +310,7 @@ ccb.runtime.handler("my_tonic_tick", function(task)
     end
 end, 1)
 
--- Start the initial 10-turn countdown from an item or event callback:
+-- Start the initial 10-turn (10-second) countdown from an item or event callback:
 -- local id = ccb.tasks.after(10, "my_tonic_tick", { remaining = 3 }, 1, "character", actor)
 ```
 
@@ -310,16 +333,19 @@ Choose among three recurring mechanisms depending on how the timer is owned:
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_aura_effect", function(p)
+    -- Verify the Character handle is still valid when due, then reduce sleepiness by 2
     if p.character and p.character:is_valid() then
         ccb.services.characters.adjust(p.character, { sleepiness = -2 })
     end
 end, 1)
 
 ccb.runtime.handler("my_aura_interval", function(p)
-    -- Called on initial enrollment and after each firing; must return 1..31536000 turns
+    -- Wait 60 turns (1 min) on initial enrollment, then 120 turns (2 min) after each tick;
+    -- must return an integer turn count in 1..31536000
     return p.first_schedule and 60 or 120
 end, 1)
 
+-- Pair the effect and interval handlers into a save-persistent per-Character recurring loop
 ccb.runtime.character_recurring("my_aura_effect", "my_aura_interval")
 ```
 
@@ -340,12 +366,16 @@ local ccb = require("ccb")
 local services = ccb.services
 
 local function can_receive_blessing(actor)
+    -- Guard against nil or stale handles before querying character state
     if not actor or not actor:is_valid() then return false end
     local snap = services.characters.snapshot(actor)
+    -- Check snap.ok on CcbResult before reading focus (requires at least 40 focus)
     if not snap.ok or snap.value.focus < 40 then return false end
 
+    -- Wrap raw IDs into typed GameId values required by mutation and effect services
     local mut = services.mutations.has(actor, services.types.id("mutation", "SPIRITUAL"))
     local poisoned = services.effects.has(actor, services.types.id("effect", "poison"))
+    -- Check both .ok and boolean .value: must have SPIRITUAL and must not be poisoned
     return (mut.ok and mut.value == true) and not (poisoned.ok and poisoned.value == true)
 end
 ```
@@ -363,29 +393,40 @@ local services = ccb.services
 
 ccb.runtime.handler("my_use_purifier_badge", function(ctx)
     local actor = ctx.character
+    -- Return 0 charges consumed if invoked without a valid live Character handle
     if not actor or not actor:is_valid() then return 0 end
     local cell = services.types.id("item", "battery")
     local used = services.inventory.consume(actor, cell, 1)
+    -- Check used.ok to confirm 1 battery was consumed; otherwise notify and abort cleanly
     if not used.ok then
         ctx:message("Low power: requires 1 battery.")
         return 0
     end
     local eff = services.types.id("effect", "purified_aura")
-    services.effects.add(actor, eff, services.time.duration(60, "turn"))
+    -- Build a typed 60-turn (60-second) TimeDuration and verify effects.add succeeded
+    local added = services.effects.add(actor, eff, services.time.duration(60, "turn"))
+    if not added.ok then return 0 end
     ctx:message("Purification shield active for 60 turns.")
-    return 1
+    return 1 -- Positive return reports 1 charge consumed to the native item-use flow
 end, 1)
 ```
 
 Attach the handler during content registration:
 
 ```lua
-local item = ccb.content.Item("my_purifier_badge", "tool")
-    :name("Purifier Shield Badge")
-    :description("Consumes a battery to project a brief purification field.")
-    :weight("120 g")
-    :volume("100 ml")
-    :on_use("my_use_purifier_badge")
+-- Construct the item in main.lua; pass display fields in options and explicit units via methods
+local item = ccb.content.Item {
+    id = "my_purifier_badge",
+    name = "Purifier Shield Badge",
+    description = "Consumes a battery to project a brief purification field.",
+    symbol = "!", -- Defaults to "?" when omitted
+}
+item:mass_grams(120)     -- Mass in grams (g); use :mass_milligrams(mg) for sub-gram items
+item:volume_ml(100)      -- Volume in milliliters (ml)
+item:price_cents(1500)   -- Pre-Cataclysm value in cents (1500 = $15.00)
+item:material("steel", 1)
+-- Bind the handler ID; arg 2 sets the use-menu label (defaults to handler_id if omitted)
+item:on_use("my_use_purifier_badge", "Activate purification shield")
 
 ccb.content.add(item)
 ```
@@ -406,17 +447,21 @@ To append conditional replies and standard outcomes onto an existing topic in Mo
 
 ```lua
 local ccb = require("ccb")
+-- dialogue_predicates and dialogue_actions are available while loading ordered *.data.lua files
 local p = ccb.content.dialogue_predicates
 local a = ccb.content.dialogue_actions
 
 ccb.content.define_dialogue_topic {
     id = "TALK_STRANGER_FRIENDLY",
+    -- true (defaults to false) places added replies above built-in goodbye/exit lines
     insert_before_standard_exits = true,
     replies = {
         {
             text = ccb.content.text("Take this water purification tablet."),
+            -- "speaker" always refers to the player initiating dialogue (legacy u)
             when = p.has_item("speaker", "water_purifier"),
             actions = {
+                -- Hand over 1 tablet (count defaults to 1 if omitted) and add +2 faction trust
                 a.transfer_items("water_purifier", 1),
                 a.adjust_faction_trust(2),
             },
@@ -433,6 +478,7 @@ When lines or responses inspect complex Mod state, scan nearby creatures, or run
 ```lua
 local ccb = require("ccb")
 
+-- Append dynamic responses to an existing topic in main.lua without clobbering vanilla replies
 ccb.dialogue.extend_topic {
     id = "TALK_REFUGEE_GUARD_1",
     insert_before_standard_exits = true,
@@ -440,13 +486,15 @@ ccb.dialogue.extend_topic {
         {
             text = "I cleared the outer patrol route.",
             condition = function(ctx)
+                -- Check Mod world state (fallback false) and verify a live interlocutor (legacy npc) exists
                 return ccb.state.world.get("patrol_cleared", false) == true
                     and ctx:has_interlocutor()
             end,
             on_action = function(ctx)
+                -- Write native interlocutor variable during the writable on_action stage
                 ctx:set_interlocutor_variable_string("patrol_ack", "yes")
             end,
-            topic = "TALK_DONE",
+            topic = "TALK_DONE", -- Defaults to "TALK_NONE" when omitted
         },
     },
 }

@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e560a01947619a858370e5bcc2c106ba873ab018d2a11dd296e1dc38b5f326da
+translation_source_fingerprint: e77a05dd195f673ae2735b1674e3f4ad26774000b851c5421677e1620ed91476
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -108,6 +108,7 @@ CCB 启动 Mod 时分两阶段加载内容（完整原理见 [加载顺序与存
 local ccb = require("ccb")
 local content = ccb.content
 
+-- 定义仅供 copy_from 继承的抽象模板（abstract = true 不会在世界中刷出实体物品）
 local base_pouch = content.Item {
     id = "my_abstract_pouch",
     abstract = true,
@@ -116,13 +117,15 @@ local base_pouch = content.Item {
     color = "c_dark_gray",
 }
 base_pouch:material("canvas", 2)
+-- 挂载 1000 毫升（1 升）、承重 2,000,000 毫克（2 千克）的基础储物袋
 base_pouch:container_pocket { max_volume_ml = 1000, max_weight_milligrams = 2000000 }
-content.add(base_pouch)
+content.add(base_pouch) -- 提交进当前 Mod 的原子内容事务
 ```
 
 子物品继承该模板时，如果不想保留父级自带的口袋，必须显式打开 `replace_pockets = true`：
 
 ```lua
+-- 继承父模板并清空父级口袋与工具品质（replace_pockets 默认 false 会继续追加口袋）
 local med_pouch = content.Item {
     id = "my_med_pouch",
     copy_from = "my_abstract_pouch",
@@ -130,7 +133,9 @@ local med_pouch = content.Item {
     replace_pockets = true,
     replace_qualities = true,
 }
+-- 将继承来的质量按 1.2 倍比例放大（自动截断为毫克整数）
 med_pouch:adjust_measurements { mass_milligrams = { factor = 1.2 } }
+-- 换装 1200 ml、承重 2.5 kg 的硬壳口袋（rigid = true 装满后不撑大外部体积）
 med_pouch:container_pocket {
     max_volume_ml = 1200, max_weight_milligrams = 2500000, rigid = true,
 }
@@ -168,15 +173,16 @@ content.add(med_pouch)
 local ccb = require("ccb")
 local content = ccb.content
 
+-- 创建最小物品草稿：可计数名称支持 plural_text，description 必须用单数 text
 local charm = content.Item {
     id = "my_cleanwater_charm",
     name = content.plural_text("净水护身符", "净水护身符"),
     description = content.text("一块刻着过滤编号的金属铭牌。"),
-    symbol = "*",
-    color = "c_light_cyan",
+    symbol = "*", -- 省略时默认 "?"
+    color = "c_light_cyan", -- 省略时默认 "white"
     category = "spare_parts",
 }
-content.add(charm)
+content.add(charm) -- 必须调用 add() 才会正式注册进游戏
 ```
 
 `content.Item(options)` 常用基础标识与外观字段如下：
@@ -201,16 +207,18 @@ local knife = content.Item {
     description = content.text("兼具切割与撬动能力的不锈钢折刀。"),
     symbol = "/",
     color = "c_light_gray",
-    longest_side_mm = 210,
+    longest_side_mm = 210, -- 最长边 210 毫米（决定能否塞进短口袋）
 }
+-- 构建器数值统一采用明确整数单位：克（g）、毫升（ml）与美分（cents，3500 = 35 美元）
 knife:mass_grams(320)
 knife:volume_ml(250)
 knife:price_cents(3500)
-knife:price_postapoc_cents(1200)
+knife:price_postapoc_cents(1200) -- 灾后以物易物估值 12 美元
+-- 3 份钢 + 1 份塑料构成材质权重，决定抗性比例与维修耗材
 knife:material("steel", 3)
 knife:material("plastic", 1)
 knife:flag("DURABLE_MELEE")
-knife:flag("BELT_CLIP")
+knife:flag("BELT_CLIP") -- 允许挂在腰带类快挂槽位上
 content.add(knife)
 ```
 
@@ -232,18 +240,20 @@ local welder = content.Item {
     name = content.text("便携微弧焊笔"),
     symbol = ";",
     color = "c_yellow",
+    -- charged_qualities 仅在工具剩余电量充足时才生效
     charged_qualities = {
         { id = "WELD", level = 2, speed = 1.0 },
     },
 }
-welder:mass_grams(480):volume_ml(400)
-welder:quality("SCREW", 1, 1.0)
+welder:mass_grams(480):volume_ml(400) -- 480 克、400 毫升
+welder:quality("SCREW", 1, 1.0) -- 常驻工具品质（无需耗电，speed 默认 1.0）
 welder:tool {
     ammo_types = { "battery" },
     max_charges = 200,
-    initial_charges = 100,
-    charges_per_use = 10,
+    initial_charges = 100, -- 新刷出时默认带 100 点电量
+    charges_per_use = 10, -- 每次激活前至少要求剩余 10 点电量
 }
+-- 必须同时挂载弹匣袋或弹匣井，工具才能实际装入电池充能
 welder:magazine_pocket { ammo_capacities = { battery = 200 }, rigid = true }
 content.add(welder)
 ```
@@ -270,13 +280,14 @@ local baton = content.Item {
     name = content.text("战术甩棍"),
     symbol = "/",
     color = "c_blue",
+    -- 按几何属性自动推导近战命中修正（与整数 melee_to_hit 互斥，不可同时填写）
     melee_accuracy = { grip = "weapon", length = "short", surface = "line", balance = "good" },
     techniques = { "WBLOCK_1", "RAPID" },
     weapon_categories = { "BATONS" },
-    throwing_recovery_chance = 90,
+    throwing_recovery_chance = 90, -- 投掷命中后 90% 概率完好回收（0..100）
 }
-baton:mass_grams(620):volume_ml(380):material("steel", 1)
-baton:melee_damage("bash", 22)
+baton:mass_grams(620):volume_ml(380):material("steel", 1) -- 620 g, 380 ml
+baton:melee_damage("bash", 22) -- 22 点钝击面板伤害
 baton:throwing_damage {
     { type = "bash", amount = 14, armor_penetration = 2 },
 }
@@ -303,10 +314,10 @@ local ammo = content.Item {
     symbol = "=",
     color = "c_cyan",
 }
-ammo:mass_grams(12):volume_ml(5):material("brass", 1):material("powder", 1)
+ammo:mass_grams(12):volume_ml(5):material("brass", 1):material("powder", 1) -- 单发基准质量与体积
 ammo:ammunition {
     type = "9mm",
-    count = 50,
+    count = 50, -- 默认一盒生成 50 发（省略时默认 1，stack_size 默认跟随 count）
     damage = { { type = "bullet", amount = 26, armor_penetration = 6 } },
     dispersion = 95,
     loudness = 135,
@@ -317,23 +328,25 @@ content.add(ammo)
 在 `*.data.lua` 中定义一把支持弹匣供弹的半自动手枪（之后仍可在 `main.lua` 用 `copy_from` 为它挂载 Lua 动作）：
 
 ```lua
--- data/guns.data.lua：完整枪械与弹匣井定义
+-- data/guns.data.lua：完整枪械与弹匣井静态定义
 local ccb = require("ccb")
 ccb.content.define_item {
     id = "my_service_pistol",
     name = ccb.content.plural_text("制式手枪", "制式手枪"),
     description = ccb.content.text("使用 9mm 弹匣的紧凑型半自动手枪。"),
     symbol = "(", color = "c_dark_gray",
+    -- .data.lua 静态定义使用带单位字符串（克、毫升、美元）
     mass = "780 g", volume = "520 ml", price = "650 USD",
     materials = { "steel", "plastic" },
     gun = {
         skill = "pistol", ammunition = { "9mm" },
-        range = 2, dispersion = 420, durability = 8, reload_time = 100,
-        bolt_hold_open = true, chamber_capacity = 1,
+        range = 2, dispersion = 420, durability = 8, reload_time = 100, -- 换弹基础耗时 100 行动点
+        bolt_hold_open = true, chamber_capacity = 1, -- 支持空仓挂机与 1 发膛内携弹
         damage = { type = "bullet", amount = 2 },
         modes = { { id = "DEFAULT", label = "半自动", quantity = 1 } },
         mod_locations = { { id = "sights", count = 1 }, { id = "muzzle", count = 1 } },
     },
+    -- allowed_items 第 1 项（"glockmag"）会自动成为新刷出枪械预装的默认弹匣
     pockets = { { kind = "MAGAZINE_WELL", allowed_items = { "glockmag" } } },
 }
 ```
@@ -355,18 +368,19 @@ local ration = content.Item {
     name = content.text("高能电解质凝胶"),
     symbol = "%",
     color = "c_light_green",
-    default_container = "wrapper",
+    default_container = "wrapper", -- 新生成时默认封装在包装袋内
 }
-ration:mass_grams(90):volume_ml(80)
+ration:mass_grams(90):volume_ml(80) -- 90 克、80 毫升
 ration:comestible {
     type = "FOOD",
-    calories = 320,
+    calories = 320, -- FOOD 与 DRINK 必填每份千卡热量（MED 默认 0）
     quench = 15,
     fun = 4,
     healthy = 1,
-    spoils_in_turns = 864000,
-    charges = 2,
+    spoils_in_turns = 864000, -- 保质期 864,000 回合（10 天；填 0 表示永不腐烂）
+    charges = 2, -- 默认一包 2 份（stack_size 默认等于 charges）
 }
+-- :vitamin 必须在 :comestible 之后链式调用
 ration:vitamin("calcium", 10):vitamin("iron", 8)
 content.add(ration)
 ```
@@ -375,12 +389,13 @@ content.add(ration)
 
 ```lua
 local patch = content.Item { id = "my_trauma_patch", name = "速效止血贴", symbol = "!" }
-patch:mass_grams(30):volume_ml(40)
+patch:mass_grams(30):volume_ml(40) -- 30 克、40 毫升
+-- 启用原生急救部位选择界面（每级急救技能加成默认按基础值的 25% 递增）
 patch:heal {
-    move_cost = 150,
+    move_cost = 150, -- 敷贴消耗 150 行动点（必填）
     bandages_power = 4,
     disinfectant_power = 2,
-    bleed = 15,
+    bleed = 15, -- 降低 15 点出血强度
 }
 content.add(patch)
 ```
@@ -410,13 +425,15 @@ CCB 中容器能装进什么东西，完全由挂载在物品上的一个个口�
 
 ```lua
 local pack = content.Item { id = "my_hydration_pack", name = "水袋战术背囊", symbol = "[" }
-pack:mass_grams(650):volume_ml(1200)
+pack:mass_grams(650):volume_ml(1200) -- 空包重 650 g、收纳体积 1200 ml
+-- 口袋 1：8000 ml（8 升）、承重 15 kg（15,000,000 mg）的软质主装备仓
 pack:container_pocket {
     description = content.text("主装备仓"),
     max_volume_ml = 8000,
     max_weight_milligrams = 15000000,
-    volume_encumber_modifier = 0.8,
+    volume_encumber_modifier = 0.8, -- 装满时仅按 80% 系数折算穿戴累赘度（默认 1.0）
 }
+-- 口袋 2：2000 ml（2 升）硬壳密封水囊（watertight 允许装液体，密封后腐烂速度降至 25%）
 pack:container_pocket {
     description = content.text("内置密封水囊"),
     max_volume_ml = 2000,
@@ -462,21 +479,23 @@ content.add(pack)
 弹药存储分两层：**直接装子弹或电量的口袋**用 `:magazine_pocket`（或简化版 `:ammo_pocket`），而**装可拆卸弹匣或电池盒的插槽**用 `:magazine_well`（注意方法名是 `:magazine_well`，没有 `_pocket` 后缀）：
 
 ```lua
+-- 1) 可拆卸弹匣本体：使用 :magazine_pocket 直接容纳 30 发 9mm 子弹
 local mag = content.Item { id = "my_smg_mag", name = "9mm 聚合物弹匣", symbol = "#" }
 mag:mass_grams(110):volume_ml(180):material("plastic", 1)
 mag:magazine_pocket {
     description = content.text("弹匣供弹仓"),
-    ammo_capacities = { ["9mm"] = 30 },
+    ammo_capacities = { ["9mm"] = 30 }, -- 容量必须为正整数
     rigid = true,
 }
 content.add(mag)
 
+-- 2) 弹匣插槽：注意方法名为 :magazine_well（无 _pocket 后缀），allowed_items 首项为默认预装弹匣
 local carbine_kit = content.Item { id = "my_mag_adapter", name = "备用弹匣转换座", symbol = "(" }
 carbine_kit:mass_grams(220):volume_ml(160)
 carbine_kit:magazine_well {
     allowed_items = { "my_smg_mag", "glockbigmag" },
     rigid = true,
-    moves = 80,
+    moves = 80, -- 插拔消耗 80 行动点（默认 100）
 }
 content.add(carbine_kit)
 ```
@@ -492,15 +511,15 @@ content.add(carbine_kit)
 电子设备（手机、U 盘、战术终端）使用 `:file_storage_pocket` 存储电子书、照片与配方文件；而动力线缆袋（`CABLE`）和生物尸体内置仿生仓（`CORPSE`）则在 `*.data.lua` 的 `define_item` 中通过 `pockets = { { kind = "..." } }` 声明，并在 `main.lua` 中配合 `:link_cable` 与 `source_monster` 使用：
 
 ```lua
--- main.lua：电子存储口袋与电源连接线动作
+-- main.lua：电子存储口袋（memory_kb 单位为 KB；软件物品自身占用空间由 electronic_size_kb 决定）
 local tablet = content.Item {
     id = "my_field_tablet", name = "三防电子手账", symbol = ",", electronic_size_kb = 0,
 }
 tablet:mass_grams(360):volume_ml(240)
 tablet:file_storage_pocket {
     description = content.text("内置闪存芯片"),
-    memory_kb = 65536,
-    max_volume_ml = 10,
+    memory_kb = 65536, -- 64 MB 闪存容量（65,536 KB，必填）
+    max_volume_ml = 10, -- 允许拷入微小虚拟数据条目的体积与质量上限（10 ml / 10 g）
     max_weight_milligrams = 10000,
     rigid = true,
 }
@@ -510,13 +529,14 @@ content.add(tablet)
 对于跨载具/设备供电的电缆和特殊静态口袋，在 `*.data.lua` 与 `main.lua` 中分别按如下方式配置：
 
 ```lua
--- data/cables.data.lua：静态声明 CABLE 或 CORPSE 口袋
+-- data/cables.data.lua：静态声明 CABLE 线缆袋（注意静态口袋用 capacity / mass_limit 字符串键）
 local ccb = require("ccb")
 ccb.content.define_item {
     id = "my_jumper_unit",
     name = ccb.content.text("便携跨接电缆盒"),
     symbol = "&", color = "c_yellow",
     mass = "500 g", volume = "400 ml",
+    -- rigid = true 保持线缆盘盒外形体积固定
     pockets = { { kind = "CABLE", capacity = "250 ml", mass_limit = "1 kg", rigid = true } },
 }
 ```
@@ -538,15 +558,18 @@ local jacket = content.Item {
     id = "my_hazmat_jacket", name = content.text("轻型防化夹克"),
     symbol = "[", color = "c_green", category = "armor",
 }
-jacket:mass_grams(1450):volume_ml(3200)
+jacket:mass_grams(1450):volume_ml(3200) -- 1450 克、3200 毫升
 jacket:material("kevlar", 2):material("neoprene", 2)
+-- VARSIZE 支持合身裁剪，OUTER 声明穿在外套层
 jacket:flag("VARSIZE"):flag("WATERPROOF"):flag("OUTER")
-jacket:armor { warmth = 15, max_worn = 1 }
+jacket:armor { warmth = 15, max_worn = 1 } -- 保暖值 15（默认 0），最多同时穿 1 件
+-- 躯干防护片：95% 覆盖率，2.2 毫米（mm）复合厚度，6 点环境防毒/防酸保护
 jacket:armor_portion {
     covers = { "torso" }, encumbrance = 10, coverage = 95,
     materials = { "kevlar", "neoprene" },
     material_thickness = 2.2, environmental_protection = 6,
 }
+-- 双臂防护片：1.5 毫米氯丁橡胶袖套
 jacket:armor_portion {
     covers = { "arm_l", "arm_r" }, encumbrance = 8, coverage = 90,
     materials = { "neoprene" },
@@ -570,15 +593,17 @@ content.add(jacket)
 想在玩家（或 NPC）按下 `a` 激活物品时执行自定义 Lua 逻辑，先用 `ccb.runtime.handler` 注册命名回调，再在物品上调用 `:on_use` 绑定：
 
 ```lua
+-- 先注册命名回调（版本 1）：返回值代表实际扣除的充能数（0 表示不耗电）
 ccb.runtime.handler("my_fold_baton", function(ctx)
-    if not ctx:require_wielded() then return 0 end
+    if not ctx:require_wielded() then return 0 end -- 未手持时自动弹出原生提示并中止
     ctx:message("你甩手收起了战术甩棍。", "info")
+    -- 原地变形为折叠态物品（active = false 不启动持续耗电；变形后旧 ctx.item 立即失效）
     ctx:transform(ccb.services.types.id("item", "my_shock_baton_folded"), false)
     return 0
 end, 1)
 
 local active_baton = content.Item { id = "my_shock_baton_open", copy_from = "my_shock_baton" }
-active_baton:clear_use_actions()
+active_baton:clear_use_actions() -- 先清空从父物品继承来的旧激活菜单项
 active_baton:on_use("my_fold_baton", content.text("收起甩棍"), content.text("折叠回便携状态"))
 content.add(active_baton)
 ```
@@ -605,19 +630,22 @@ content.add(active_baton)
 多个合成配方或地形建造共用的耗材、工具和工具品质，可以先抽成一份独立的 `ccb.content.Requirement`，避免在每处重复抄写替代品列表：
 
 ```lua
+-- 定义可被多个配方与地形建造共享的材料/工具需求包（name 禁用 plural_text）
 local req_wiring = content.Requirement {
     id = "my_req_wiring",
     name = content.text("基础布线工具组"),
 }
+-- 耗材二选一：4 根金属线 或 6 根导线
 req_wiring:component_any {
     { id = "wire", count = 4 },
     { id = "cable", count = 6 },
 }
+-- 耗电工具二选一：扣除 10 点电烙铁或内置焊机充能（注意 charges 与 count 不可写在同一项内）
 req_wiring:tool_any {
     { id = "soldering_iron", charges = 10 },
     { id = "integrated_welder", charges = 10 },
 }
-req_wiring:quality("SCREW", 1, 1)
+req_wiring:quality("SCREW", 1, 1) -- 另需 1 件至少 1 级拧螺丝品质的工具
 content.add(req_wiring)
 ```
 
@@ -637,15 +665,18 @@ CCB **没有** `define_recipe` 静态函数，所有合成配方统一在 `main.
 local craft_jacket = content.Recipe {
     id = "my_hazmat_jacket", result = "my_hazmat_jacket",
     category = "CC_ARMOR", subcategory = "CSC_ARMOR_TORSO",
-    skill = "tailor", difficulty = 5, duration_moves = 18000,
+    skill = "tailor", difficulty = 5,
+    duration_moves = 18000, -- 制作耗时 18,000 行动点（标准速度下 180 秒 / 3 分钟）
+    -- 注意 autolearn 默认为 true！仅限看书或拆解学习的配方务必显式设为 false
     autolearn = false, reversible = true, disassembly_moves = 6000,
 }
-craft_jacket:requires_skill("fabrication", 3)
-craft_jacket:requirement("my_req_wiring", 1)
+craft_jacket:requires_skill("fabrication", 3) -- 附加副技能门槛：制造 3 级
+craft_jacket:requirement("my_req_wiring", 1) -- 复用 1 份布线需求包
 craft_jacket:quality("SEW", 2, 1)
 craft_jacket:component_any { { id = "kevlar_plate", count = 2 } }
 craft_jacket:component_any {
     { id = "neoprene", count = 4 },
+    -- recoverable = false 表示若用塑料布替代制作，日后拆解时无法回收该材料（默认 true）
     { id = "plastic_sheet", count = 6, recoverable = false },
 }
 content.add(craft_jacket)
@@ -654,16 +685,17 @@ content.add(craft_jacket)
 还可以在提交前继续链式配置专长惩罚、配方书收录、副产物、批量折扣与完工回调：
 
 ```lua
+-- 克隆本 Mod 当前事务中早先暂存的配方，补充进阶制造规则后再用 edit() 写回
 local edit_jacket = content.edit_recipe("my_hazmat_jacket")
 edit_jacket:proficiency("prof_polymer_working", {
-    required = false,
+    required = false, -- false 允许未掌握专长时强行开工，但耗时乘 1.5 倍且承受 0.5 技能惩罚
     time_multiplier = 1.5,
     skill_penalty = 0.5,
 })
-edit_jacket:book("textbook_tailor", 4, { hidden = false })
+edit_jacket:book("textbook_tailor", 4, { hidden = false }) -- 裁缝 4 级时可从裁缝教科书习得
 edit_jacket:learn_by_disassembly("tailor", 4)
-edit_jacket:byproduct("rag", 2)
-edit_jacket:batch_discount(30, 5)
+edit_jacket:byproduct("rag", 2) -- 每次完工额外产出 2 块碎布副产物
+edit_jacket:batch_discount(30, 5) -- 批量制作达 5 件时最多节省 30% 时间
 edit_jacket:on_complete("my_on_jacket_crafted")
 content.edit(edit_jacket)
 ```
@@ -692,17 +724,19 @@ content.edit(edit_jacket)
 对于无法合成、只能在世界里捡到并拆解的物品，或者拆解回收物与合成耗材不对称的装备，单独创建一个 `uncraft = true` 的 `Recipe`：
 
 ```lua
+-- uncraft = true 表示仅写入拆解表（按 result 物品作为拆解目标，无需填 category）
 local uncraft_baton = content.Recipe {
     id = "my_shock_baton_uncraft",
     result = "my_shock_baton",
     uncraft = true,
     skill = "fabrication",
     difficulty = 2,
-    duration_moves = 900,
+    duration_moves = 900, -- 拆解耗时 900 行动点（9 秒）
 }
 uncraft_baton:quality("SCREW", 1, 1)
-uncraft_baton:component("steel_chunk", 1)
+uncraft_baton:component("steel_chunk", 1) -- 拆解固定回收 1 块钢块与 2 块废金属
 uncraft_baton:component("scrap", 2)
+-- upsert_uncraft 可安全新增或按加载顺位覆盖原版/前序 Mod 同物品的既有拆解方案
 content.upsert_uncraft(uncraft_baton)
 ```
 
@@ -714,9 +748,10 @@ content.upsert_uncraft(uncraft_baton)
 世界地图上的地形与家具施工菜单（`*` 键）由两层构成：`ConstructionGroup` 定义菜单里显示的施工名称，`Construction` 定义每一条具体的前置地形、技能、工具品质、耗材与完工地形：
 
 ```lua
+-- 用 upsert_construction_group 注册施工菜单分组，方便多工序或多 Mod 共享同一分组名
 local group = content.ConstructionGroup {
     id = "my_build_purifier_pad",
-    name = content.text("浇筑净水信标混凝土基座"),
+    name = content.text("浇筑净水信标混凝土基座"), -- 仅接受单数 text
 }
 content.upsert_construction_group(group)
 
@@ -724,14 +759,14 @@ local build = content.Construction {
     id = "my_constr_purifier_pad",
     group = "my_build_purifier_pad",
     category = "CONSTRUCT",
-    post_terrain = "t_concrete",
-    byproducts = "trash_forest",
-    duration_moves = 12000,
-    activity_level = 1.5,
+    post_terrain = "t_concrete", -- 完工后将目标格替换为混凝土地面（f_* 前缀则生成家具）
+    byproducts = "trash_forest", -- 完工后按物品组刷出清理杂物
+    duration_moves = 12000, -- 施工耗时 12,000 行动点（2 分钟）
+    activity_level = 1.5, -- 体力消耗强度倍率（默认 1.0）
 }
 build:requires_skill("fabrication", 2)
-build:pre_terrain("t_dirt")
-build:precheck("check_empty")
+build:pre_terrain("t_dirt") -- 仅允许在泥土地格上动工
+build:precheck("check_empty") -- 要求目标格无障碍物与生物占据
 build:using_requirement("my_req_wiring", 1)
 content.add(build)
 ```

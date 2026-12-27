@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: ce5fb9b228194fb0c61c216a5bf7d19d292b77946f43341bae4058f1597f232b
+translation_source_fingerprint: f9ec28c4d9e7fbff7be5f53e7db454a6dc7e4f0e3bfc12378c8f4674e2c1b8ed
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 查询周围生物和怪物、处理伤害与状态效果、施放法术、切换武术流派、刷怪与尸潮。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [给游戏写逻辑](../../../../mods/scripting-and-services.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [法术系统、附魔与武术流派](../../../../mods/spells-and-martial-arts.md) · [怪物、掉落表与大地图尸潮](../../../../mods/monsters-loot-and-hordes.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=75 volume_functions=122 -->
 
@@ -79,7 +79,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ```lua
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
-if avatar then
+if avatar and avatar:is_valid() then
+    -- 用 time.turns(30) 构造 30 回合时长，挂上兴奋剂（stim）增益效果
     ccb.services.effects.add(avatar, "stim", ccb.services.time.turns(30))
 end
 ```
@@ -246,10 +247,11 @@ end
   local ccb = require("ccb")
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
+  -- nearby 成功时直接返回分页表（出错时 page.ok == false）
   local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
   if page.ok == false then return end
   for _, entry in ipairs(page.items) do
-      -- entry.handle 是该生物的临时引用编号
+      -- entry.handle 是该怪物的临时句柄
   end
   ```
 
@@ -491,6 +493,7 @@ end
   local ccb = require("ccb")
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
+  -- 构造强类型效果 ID 与 30 回合时长，施加 1 级强度效果
   local eff = ccb.services.types.id("effect_type", "my_boost")
   local dur = ccb.services.time.duration_from_turns(30)
   ccb.services.effects.add(avatar, eff, dur, { intensity = 1 })

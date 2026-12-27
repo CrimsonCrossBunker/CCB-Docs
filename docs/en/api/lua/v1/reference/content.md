@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9e5ea1eaf8c7f5f99e652817bec5bb9c85c4e436bca018ad9ea38578130a935a
+translation_source_fingerprint: 4855f88379eec9e23d529e2d5905e71baaec3a93d5d99ad37d17723bb4a62df3
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Everything under `ccb.content` for adding items and monsters, editing vanilla content, and writing mapgen patches. Uniform builders, `define_*`, `edit_*`, and `upsert_*` families are grouped into compact tables; helper functions keep full cards.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Items, Recipes & Monsters](../../../../mods/content-data-lua.md) · [NPC Dialogue & Mapgen](../../../../mods/dialogue-and-mapgen.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Items, Tools & Static Data](../../../../mods/content-data-lua.md) · [Weapons, Guns & Ammo](../../../../mods/weapons-guns-and-ammo.md) · [Editing Vanilla & Localization](../../../../mods/editing-vanilla-and-i18n.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=340 volume_functions=1010 -->
 
@@ -105,11 +105,13 @@ Call a capitalized builder in `main.lua`, chain methods, then pass it to `ccb.co
 
 ```lua
 local ccb = require("ccb")
+-- Create an item builder and wrap its display name for localization
 local charm = ccb.content.Item {
     id = "my_charm",
-    name = "净水铭牌",
+    name = ccb.content.text("purification tag"),
     symbol = "*",
 }
+-- Set mass in grams (50 g), then stage it into the current mod transaction
 charm:mass_grams(50)
 ccb.content.add(charm)
 ```
@@ -282,6 +284,7 @@ Call `define_*` directly inside `*.data.lua` static data files (no `add(...)` ne
 
 ```lua
 local ccb = require("ccb")
+-- define_* registers a static table directly in .data.lua without add(...)
 ccb.content.define_ascii_art {
     id = "my_badge",
     lines = { "<color_c_light_blue>[CCB]</color>" },
@@ -367,6 +370,7 @@ Use `edit_*` to tweak specific fields of an existing definition:
 
 ```lua
 local ccb = require("ccb")
+-- Patch vanilla water_clean: change price to 250 cents ($2.50), keep other fields
 local patch = ccb.content.edit_item("water_clean")
 patch:price_cents(250)
 ccb.content.edit(patch)
@@ -502,7 +506,9 @@ Use `upsert_*` to update an entry if its ID exists, or create a new one:
 
 ```lua
 local ccb = require("ccb")
+-- Update 'my_group' if another mod defined it, or create it fresh
 local cg = ccb.content.upsert_construction_group("my_group")
+cg:name(ccb.content.text("Purifier Assembly"))
 ccb.content.upsert(cg)
 ```
 
@@ -692,6 +698,7 @@ Mark singular/plural static content text. Translation is deferred until native d
 
   ```lua
   local ccb = require("ccb")
+  -- Provide singular and plural source forms (note: description fields reject plurals)
   local name = ccb.content.plural_text("water filter", "water filters")
   ```
 
@@ -742,6 +749,7 @@ Mark static content text for deferred translation, including after language chan
 
   ```lua
   local ccb = require("ccb")
+  -- Optional second argument disambiguates identical English strings for translators
   local label = ccb.content.text("Cleanwater Charm", "item name")
   ```
 
@@ -856,6 +864,7 @@ Ensure the item has a native armor slot. Missing armor receives native defaults 
 - **Example** (Enable armor properties on an item)
 
   ```lua
+  -- Enable wearable armor properties: warmth 10, at most 1 worn at once
   vest:armor { warmth = 10, max_worn = 1 }
   ```
 
@@ -871,6 +880,7 @@ Append one native armor portion, ensuring an armor slot exists. Native finalizat
 - **Example** (Configure torso armor protection)
 
   ```lua
+  -- Protect the torso: 8 encumbrance, 85% coverage, 2.0 mm thickness
   vest:armor_portion {
       covers = { "torso" },
       encumbrance = 8,
@@ -1011,8 +1021,9 @@ Append an ordinary native storage pocket. Existing pockets keep their order.
 - **Example** (Add a watertight container pocket)
 
   ```lua
+  -- Add a 500 ml / 1 kg watertight pocket; sealing slows spoilage to 0.25x
   pack:container_pocket {
-      description = "密封水囊",
+      description = "Sealed bladder",
       max_volume_ml = 500,
       max_weight_milligrams = 1000000,
       watertight = true,
@@ -1084,8 +1095,9 @@ Append a native electronic file storage pocket in call order.
 - **Example** (Add an electronic storage pocket)
 
   ```lua
+  -- Add a 4096 KB internal electronic file-storage pocket
   device:file_storage_pocket {
-      description = "内置固态芯片",
+      description = "Internal SSD",
       max_volume_ml = 50,
       max_weight_milligrams = 100000,
       memory_kb = 4096,
@@ -1165,8 +1177,9 @@ Append a native ammunition magazine pocket in call order.
 - **Example** (Add a magazine pocket)
 
   ```lua
+  -- Add a rigid magazine pocket holding up to fifteen 9mm rounds
   rig:magazine_pocket {
-      description = "备用弹匣槽",
+      description = "Spare mag pouch",
       ammo_capacities = { ["9mm"] = 15 },
       rigid = true,
   }
@@ -1330,7 +1343,8 @@ Perform the on use operation on `ItemDefinition`.
 - **Example** (Bind an on-use handler to an item)
 
   ```lua
-  charm:on_use("use_cleanwater_charm", "听听护身符的声音")
+  -- Bind a handler registered via ccb.runtime.handler plus its action-menu label
+  charm:on_use("use_cleanwater_charm", "Listen to the charm")
   ```
 
 <!-- ccb-lua-function:ItemDefinition.passive_enchantment -->
@@ -1397,8 +1411,8 @@ Perform the quality operation on `ItemDefinition`.
 - **Example** (Give an item CUT level 3 tool quality)
 
   ```lua
-  tool:quality("CUT", 3)      -- speed 默认 1.0
-  tool:quality("SAW_M", 1, 1.2)
+  tool:quality("CUT", 3)        -- Level 3 cutting quality (default speed 1.0)
+  tool:quality("SAW_M", 1, 1.2) -- Level 1 metal sawing at 1.2x work speed
   ```
 
 <!-- ccb-lua-function:ItemDefinition.replace_material -->
@@ -1638,6 +1652,7 @@ Perform the component any operation on `RecipeDefinition`.
 - **Example** (Allow any alternative component)
 
   ```lua
+  -- Entries in one list are OR alternatives: 1 scrap OR 1 steel chunk
   recipe:component_any {
       { id = "scrap", count = 1 },
       { id = "steel_chunk", count = 1 },
@@ -1806,6 +1821,7 @@ Perform the tool any operation on `RecipeDefinition`.
 - **Example** (Allow any alternative tool)
 
   ```lua
+  -- Require either a hammer or a rock (count means the tool is not consumed)
   recipe:tool_any {
       { id = "hammer", count = 1 },
       { id = "rock", count = 1 },

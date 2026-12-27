@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 66e51e142e7baee65aa1baa31dbd85331c1545b83d1de6a0726981ac2a7113bd
+translation_source_fingerprint: f02e676f8293e72298579933250d3dca0f0e5b143dcbfbf42689e04d43f7fd8c
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -69,33 +69,38 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Mod API Overview
 
-Already know what you want to build with CCB **Lua Platform v1** and just need the right function name, arguments, or return value? Look it up right here. If you are making your very first Mod, start with the [Mod Tutorials](../../../mods/index.md) instead.
+Already know what you want to build with CCB **Lua Platform v1** and just need the right function name, arguments, or return value? Look it up right here. If you are making your first Mod or want structured lessons, start with the 5-group, 20-chapter [Mod Tutorials](../../../mods/index.md) curriculum.
 
 > **Pick the fastest starting point:**
-> 1. Building your first Mod: follow the [Mod Tutorials](../../../mods/index.md).
+> 1. Learning step by step or building your first Mod: follow the 20-chapter [Mod Tutorials](../../../mods/index.md) hub and its recommended reading tracks.
 > 2. Want a short working recipe: jump to the [How-To Guides](#companion-guides) below (5–15 lines per example).
 > 3. Checking exact parameters or return values: browse the [API Reference by Topic](#dictionary-volumes) or [Game Events & Hooks](hooks-reference.md).
 >
-> Every Mod starts with `local ccb = require("ccb")` (**10** top-level fields: 7 core functional entries + 3 base/bridge fields). Skip old guides mentioning `game.*`, `modinfo.json`, or EOC (`effect_on_condition`) — those are no longer used.
+> Every Mod starts with `local ccb = require("ccb")` (**10** top-level fields: 7 core functional entries + 3 base/bridge fields). Skip old guides mentioning `game.*`, `modinfo.json`, or EOC (`effect_on_condition`) — those are retired and no longer used.
 
 <a id="task-lookup-matrix"></a>
 
 ## What do you want to do? Jump right to it
 
-| Goal | Main module / function | Reference (exact signatures) | Tutorial (walkthrough) |
+| Goal | Main module / function | Reference | Dedicated tutorial chapter |
 | --- | --- | --- | --- |
-| Create a new Mod (`mod.lua` + `main.lua`) | `ccb.ModDefinition`, `require("ccb")` | [Entrypoint & Core Types](reference/entrypoint-and-core.md) · [Quick Cheatsheet](cheatsheet.md#entrypoint-and-mod-lua) | [10-Minute Quickstart](../../../mods/quickstart.md) |
-| Add items, recipes, monsters, spells, or vehicles | `ccb.content.define_*`, `ccb.content.Recipe`, `edit_*` | [Content Builders](reference/content.md) · [Quick Cheatsheet](cheatsheet.md#content-builders-and-data-lua) | [Items, Recipes & Monsters](../../../mods/content-data-lua.md) |
-| Find the player, show a message, check the turn | `ccb.services.handles.avatar()`, `message()`, `turn()` | [Gameplay Services Overview](reference/services.md) · [Quick Cheatsheet](cheatsheet.md#services-quick-reference) | [Scripting Gameplay Logic](../../../mods/scripting-and-services.md) |
-| Change HP, heal, hurt, add buffs, or handle wounds | `services.characters`, `effects`, `needs`, `wounds` | [Combat, Monsters & Spells](reference/services-combat.md#ccbeffectsapi) · [Characters & Stats](reference/services-characters.md) · [Return Values & Pitfalls](reference/services-contracts.md) | [Scripting Gameplay Logic](../../../mods/scripting-and-services.md) |
-| Spawn items, check inventory, equip or move gear | `services.world.spawn_item`, `inventory`, `items`, `equipment` | [Items, Inventory & Trade](reference/services-items.md#ccbitemsapi) · [Quick Cheatsheet](cheatsheet.md#give-items-and-inventory) | [Scripting Gameplay Logic](../../../mods/scripting-and-services.md) |
-| Save data across saves and schedule turn timers | `ccb.state.world/character`, `ccb.tasks.after/every` | [State, Tasks & UI](reference/state-tasks-presentation.md) · [Quick Cheatsheet](cheatsheet.md#state-and-tasks) | [Scripting Gameplay Logic](../../../mods/scripting-and-services.md) |
-| Pop up a choice menu, text prompt, or mini window | `ccb.presentation.choose`, `input_text`, `canvas` | [State, Tasks & UI](reference/state-tasks-presentation.md#platformcanvascontext) · [Quick Cheatsheet](cheatsheet.md#presentation-and-canvas) | [Scripting Gameplay Logic](../../../mods/scripting-and-services.md) |
-| Listen to game events or let Mods extend each other | `ccb.runtime.on/hook`, `require("ccb_hooks")` | [Game Events & Hooks](hooks-reference.md) · [Runtime & Event Data](reference/runtime-and-events.md) | [Events & Hooks](../../../mods/native-hooks-and-events.md) |
-| Write NPC dialogue trees, replies, and rewards | `ccb.content.define_dialogue_topic`, `ccb.dialogue` | [NPC Dialogue API](reference/dialogue.md) · [Quick Cheatsheet](cheatsheet.md#dialogue) | [NPC Dialogue & Mapgen](../../../mods/dialogue-and-mapgen.md) |
-| Edit or generate maps, buildings, and areas | `ScriptMapgenContext`, `MapgenPatch`, `services.mapgen` | [Content Builders](reference/content.md#scriptmapgencontext) · [World, Maps & Vehicles](reference/services-world.md) | [NPC Dialogue & Mapgen](../../../mods/dialogue-and-mapgen.md) |
-| Compute orbits, Moon position, radiation, or atmosphere | `services.space`, `services.environment_models` | [World, Maps & Vehicles](reference/services-world.md#ccbspaceapi) | [Scripting Gameplay Logic](../../../mods/scripting-and-services.md) |
-| Debug errors, hot reload, editor autocomplete, and tests | `create_lua_mod.py`, `mod_sdk.py`, `ccb_headless` | [Quick Cheatsheet](cheatsheet.md#cli-and-tooling) | [Debug, Reload & Testing](../../../mods/debugging-and-testing.md) |
+| Create a Mod, structure folders, patch vanilla & localize text | `ccb.ModDefinition`, `copy_from`, `services.translate` | [Entrypoint & Core Types](reference/entrypoint-and-core.md) · [Quick Cheatsheet](cheatsheet.md#entrypoint-and-mod-lua) | [10-Minute Quickstart](../../../mods/quickstart.md) · [Mod Layout & Load Rules](../../../mods/layout-and-loading.md) · [Editing Vanilla & Localization](../../../mods/editing-vanilla-and-i18n.md) |
+| Add items, powered tools, category spawn rates & convert units | `ccb.content.define_item`, `services.item_categories`, `services.units` | [Content Builders](reference/content.md) · [Items, Inventory & Trade](reference/services-items.md) | [Items, Tools & Static Data](../../../mods/content-data-lua.md) |
+| Build melee weapons, guns, ammo, layered armor & multi-pocket gear | `define_item`, `services.items`, `inventory`, `equipment` | [Content Builders](reference/content.md) · [Items, Inventory & Trade](reference/services-items.md#ccbitemsapi) | [Weapons, Guns & Ammo](../../../mods/weapons-guns-and-ammo.md) · [Armor & Multi-Pocket Gear](../../../mods/armor-and-pockets.md) |
+| Author crafting recipes, disassembly tables & tile constructions | `ccb.content.Recipe`, `define_construction`, `services.crafting` | [Content Builders](reference/content.md) · [Items, Inventory & Trade](reference/services-items.md) | [Recipes, Disassembly & Building](../../../mods/recipes-and-construction.md) |
+| Find the player, edit stats & skills, run timers & activities | `services.handles.avatar()`, `characters`, `skills`, `activities`, `ccb.tasks` | [Characters & Stats](reference/services-characters.md) · [Return Values & Pitfalls](reference/services-contracts.md) | [Character Stats, Skills & Actions](../../../mods/scripting-and-services.md) |
+| Make rations & medicine, adjust needs, treat bleeding & wounds | `services.needs`, `vitamins`, `addictions`, `wounds` | [Characters & Stats](reference/services-characters.md) · [Items, Inventory & Trade](reference/services-items.md) | [Food, Medicine, Needs & Wounds](../../../mods/food-medicine-and-wounds.md) |
+| Apply status effects, build mutation trees & install bionics | `services.effects`, `mutations`, `bionics` | [Characters & Stats](reference/services-characters.md) · [Combat, Monsters & Spells](reference/services-combat.md#ccbeffectsapi) | [Effects, Mutations & Bionics](../../../mods/effects-mutations-and-bionics.md) |
+| Design scaling spells, impact callbacks, enchantments & martial arts | `define_spell`, `services.spells`, `martial_arts` | [Combat, Monsters & Spells](reference/services-combat.md) · [Content Builders](reference/content.md) | [Spells, Enchantments & Martial Arts](../../../mods/spells-and-martial-arts.md) |
+| Define custom monsters, extend loot pools & steer overmap hordes | `define_monster`, `extend_item_group`, `services.monsters`, `hordes` | [Combat, Monsters & Spells](reference/services-combat.md) · [World, Maps & Vehicles](reference/services-world.md) | [Monsters, Loot Tables & Hordes](../../../mods/monsters-loot-and-hordes.md) |
+| Convert coordinates, edit local map tiles & generate custom rooms | `services.coords`, `services.map`, `ScriptMapgenContext`, `MapgenPatch` | [World, Maps & Vehicles](reference/services-world.md) · [Content Builders](reference/content.md#scriptmapgencontext) | [Local Map, Coords & Mapgen](../../../mods/local-map-and-mapgen.md) |
+| Place overmap specials, manage player zones & control live weather | `services.overmap`, `zones`, `weather` | [World, Maps & Vehicles](reference/services-world.md) · [Time, UI & Utilities](reference/services-utility.md) | [Overmap, Zones & Weather](../../../mods/overmap-zones-and-weather.md) |
+| Build vehicles, compute orbital mechanics, radiation & atmosphere | `define_vehicle`, `services.vehicles`, `space`, `environment_models` | [World, Maps & Vehicles](reference/services-world.md#ccbspaceapi) | [Vehicles & Orbital Space](../../../mods/vehicles-and-space.md) |
+| Spawn NPCs & merchants, command followers, manage factions & camps | `services.npcs`, `followers`, `factions`, `camps`, `trade` | [NPCs, Factions & Missions](reference/services-npcs.md) | [NPCs, Followers, Factions & Camps](../../../mods/npcs-factions-and-camps.md) |
+| Write NPC dialogue trees, lore snippets & multi-stage missions | `define_dialogue_topic`, `ccb.dialogue`, `services.lore`, `missions` | [NPC Dialogue API](reference/dialogue.md) · [Dialogue Conditions & Actions](reference/declarative-dialogue.md) | [Dialogue Trees, Lore & Missions](../../../mods/dialogue-and-mapgen.md) |
+| Open choice menus, draw Canvas UI panels, play sounds & tint sprites | `ccb.presentation.choose/canvas`, `services.sound`, `tileset` | [State, Tasks & UI](reference/state-tasks-presentation.md#platformcanvascontext) · [Time, UI & Utilities](reference/services-utility.md) | [Menus, Canvas UI & Sound](../../../mods/ui-canvas-and-media.md) |
+| Subscribe to native events, share hooks, migrate saves & stay co-op safe | `ccb.runtime.on/hook`, `require("ccb_hooks")`, `ccb.state` | [Game Events & Hooks](hooks-reference.md) · [Runtime & Event Data](reference/runtime-and-events.md) | [Hooks, Save State & Co-op](../../../mods/native-hooks-and-events.md) |
+| Debug console, live hot reload, editor autocomplete & headless tests | `create_lua_mod.py`, `mod_sdk.py`, `ccb_headless` | [Quick Cheatsheet](cheatsheet.md#cli-and-tooling) | [Debug, Hot-Reload & Testing](../../../mods/debugging-and-testing.md) |
 | Search any class, function, or alias by letter | Full A–Z list | [A–Z Class & Function Index](reference/class-index.md) | [Mod Tutorials](../../../mods/index.md) |
 
 <a id="dictionary-volumes"></a>

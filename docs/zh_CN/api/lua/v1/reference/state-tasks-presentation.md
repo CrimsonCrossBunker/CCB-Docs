@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1606cf5d76862098fca3f6ba8c826a352bbff8e5c2c2b712d93ba4db8b7d75e1
+translation_source_fingerprint: f69de6c3bf5e5ea3f569ea2a115147f7c6b893cc0c6a4ee66ba1747df168c129
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 跨存档保存数据（`ccb.state`）、过几回合自动执行任务（`ccb.tasks`）、以及弹出选项框、输入框和画布窗口（`ccb.presentation`）。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [给游戏写逻辑](../../../../mods/scripting-and-services.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [弹窗菜单、画布与音效贴图](../../../../mods/ui-canvas-and-media.md) · [事件钩子、存档迁移与联机](../../../../mods/native-hooks-and-events.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=17 volume_functions=32 -->
 
@@ -106,6 +106,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 从角色存档中读取计数值；键尚不存在时返回默认值 0
   local count = ccb.state.character.get("my_mod.crafts", 0)
   ```
 
@@ -123,6 +124,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 从头读取前 50 个已保存的角色键名并逐条输出
   local page = ccb.state.character.keys(nil, 50)
   for _, key in ipairs(page.items) do
       ccb.services.message(key)
@@ -143,8 +145,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 写入世界级持久数据（切勿把临时 GameHandle 或函数存进来）
   ccb.state.world.set("my_mod.counter", 1)
-  ccb.state.world.set("my_mod.obsolete", nil) -- 传 nil 会删除该键
+  ccb.state.world.set("my_mod.obsolete", nil) -- 传入 nil 会彻底删除该键
   ```
 
 ### 持久定时任务 · `ccb.tasks` {#ccbplatformtasks}
@@ -175,6 +178,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 绑定在主角身上：10 回合后触发一次 my_timer_done（存档读档后依然保留计时）
   local avatar = ccb.services.handles.avatar()
   if avatar:is_valid() then
       local task_id = ccb.tasks.after(10, "my_timer_done", { step = 1 }, 1, "character", avatar)
@@ -218,6 +222,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 传入创建任务时返回的 task_id 取消尚未结束的定时器
   local removed = ccb.tasks.cancel(task_id)
   ```
 
@@ -251,6 +256,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 注册世界级循环定时任务：每 30 回合自动调用一次 my_periodic_tick
   local task_id = ccb.tasks.every(30, "my_periodic_tick", {}, 1, "world")
   ```
 
@@ -331,6 +337,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 打开 260x140 自定义画布窗口，每帧绘制底色、文字与关闭按钮
   ccb.presentation.canvas({ title = "Demo", width = 260, height = 140 }, function(ctx)
       if ctx:key_pressed("escape") then ctx:close() return end
       ctx:rect(0, 0, 260, 140, 20, 24, 32, 255)
@@ -353,6 +360,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 弹出回放与联机安全的选项菜单，返回玩家所选条目的 id（取消则为 nil）
   local choice = ccb.presentation.choose("要怎么处理？", {
       { id = "yes", label = "继续" },
       { id = "no", label = "算了" },
@@ -373,6 +381,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 弹出确认弹窗，玩家确认时返回 true
   if ccb.presentation.confirm("确定要这么做吗？") then
       ccb.services.message("已确认！")
   end
@@ -392,6 +401,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 弹出输入框并限制最长 24 个字符；玩家按 Esc 取消时返回 nil
   local name = ccb.presentation.input_text("起个名字", { max_length = 24 })
   if name then ccb.services.message("新名字：" .. name) end
   ```

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 853153326e82cff17e773abb4ffebfaf0e47eb41155573f2eae2d8741ddd2d81
+translation_source_fingerprint: 74853ed187c7984e862c330cc839909b413c3f3ea9deaf860c0dfe7abc7dc383
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 管理角色血量、饥渴、伤口、技能、专长、突变、仿生插件、成就与活动。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [给游戏写逻辑](../../../../mods/scripting-and-services.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [角色属性、技能与日常活动](../../../../mods/scripting-and-services.md) · [食物医药、生理与伤口医疗](../../../../mods/food-medicine-and-wounds.md) · [状态效果、突变与仿生插件](../../../../mods/effects-mutations-and-bionics.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=106 volume_functions=225 -->
 
@@ -78,8 +78,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 ```lua
 local ccb = require("ccb")
+-- 先取主角句柄并校验有效性
 local avatar = ccb.services.handles.avatar()
-if avatar then
+if avatar and avatar:is_valid() then
+    -- 为生存（survival）技能增加 120 点练习经验，并检查 res.ok
     local res = ccb.services.skills.practice(avatar, "survival", 120)
     if res.ok then ccb.services.message("练习了生存技能。") end
 end
@@ -448,6 +450,7 @@ end
 
   ```lua
   local ccb = require("ccb")
+  -- 为主角所有身体部位各回复 10 点生命值
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
   local res = ccb.services.characters.heal_all(avatar, 10)
@@ -785,6 +788,7 @@ end
 
   ```lua
   local ccb = require("ccb")
+  -- 先校验角色句柄有效，再读取快照并检查 snap.ok
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
   local snap = ccb.services.characters.snapshot(avatar)

@@ -1540,6 +1540,28 @@
     }
   },
   {
+    "id": "mods.armor-and-pockets",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/armor-and-pockets/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/armor-and-pockets/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/armor-and-pockets/"
+    }
+  },
+  {
+    "id": "mods.armor-and-pockets",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/armor-and-pockets/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/armor-and-pockets/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/armor-and-pockets/"
+    }
+  },
+  {
     "id": "mods.content-data-lua",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/content-data-lua/",
@@ -1606,6 +1628,72 @@
     }
   },
   {
+    "id": "mods.editing-vanilla-and-i18n",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/editing-vanilla-and-i18n/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/editing-vanilla-and-i18n/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/editing-vanilla-and-i18n/"
+    }
+  },
+  {
+    "id": "mods.editing-vanilla-and-i18n",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/editing-vanilla-and-i18n/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/editing-vanilla-and-i18n/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/editing-vanilla-and-i18n/"
+    }
+  },
+  {
+    "id": "mods.effects-mutations-and-bionics",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/effects-mutations-and-bionics/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/effects-mutations-and-bionics/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/effects-mutations-and-bionics/"
+    }
+  },
+  {
+    "id": "mods.effects-mutations-and-bionics",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/effects-mutations-and-bionics/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/effects-mutations-and-bionics/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/effects-mutations-and-bionics/"
+    }
+  },
+  {
+    "id": "mods.food-medicine-and-wounds",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/food-medicine-and-wounds/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/food-medicine-and-wounds/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/food-medicine-and-wounds/"
+    }
+  },
+  {
+    "id": "mods.food-medicine-and-wounds",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/food-medicine-and-wounds/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/food-medicine-and-wounds/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/food-medicine-and-wounds/"
+    }
+  },
+  {
     "id": "mods.index",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/",
@@ -1625,6 +1713,72 @@
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/"
+    }
+  },
+  {
+    "id": "mods.layout-and-loading",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/layout-and-loading/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/layout-and-loading/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/layout-and-loading/"
+    }
+  },
+  {
+    "id": "mods.layout-and-loading",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/layout-and-loading/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/layout-and-loading/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/layout-and-loading/"
+    }
+  },
+  {
+    "id": "mods.local-map-and-mapgen",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/local-map-and-mapgen/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/local-map-and-mapgen/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/local-map-and-mapgen/"
+    }
+  },
+  {
+    "id": "mods.local-map-and-mapgen",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/local-map-and-mapgen/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/local-map-and-mapgen/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/local-map-and-mapgen/"
+    }
+  },
+  {
+    "id": "mods.monsters-loot-and-hordes",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/monsters-loot-and-hordes/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/monsters-loot-and-hordes/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/monsters-loot-and-hordes/"
+    }
+  },
+  {
+    "id": "mods.monsters-loot-and-hordes",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/monsters-loot-and-hordes/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/monsters-loot-and-hordes/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/monsters-loot-and-hordes/"
     }
   },
   {
@@ -1650,6 +1804,50 @@
     }
   },
   {
+    "id": "mods.npcs-factions-and-camps",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/npcs-factions-and-camps/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/npcs-factions-and-camps/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/npcs-factions-and-camps/"
+    }
+  },
+  {
+    "id": "mods.npcs-factions-and-camps",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/npcs-factions-and-camps/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/npcs-factions-and-camps/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/npcs-factions-and-camps/"
+    }
+  },
+  {
+    "id": "mods.overmap-zones-and-weather",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/overmap-zones-and-weather/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/overmap-zones-and-weather/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/overmap-zones-and-weather/"
+    }
+  },
+  {
+    "id": "mods.overmap-zones-and-weather",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/overmap-zones-and-weather/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/overmap-zones-and-weather/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/overmap-zones-and-weather/"
+    }
+  },
+  {
     "id": "mods.quickstart",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/quickstart/",
@@ -1672,6 +1870,28 @@
     }
   },
   {
+    "id": "mods.recipes-and-construction",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/recipes-and-construction/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/recipes-and-construction/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/recipes-and-construction/"
+    }
+  },
+  {
+    "id": "mods.recipes-and-construction",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/recipes-and-construction/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/recipes-and-construction/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/recipes-and-construction/"
+    }
+  },
+  {
     "id": "mods.scripting-and-services",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/scripting-and-services/",
@@ -1691,6 +1911,94 @@
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/scripting-and-services/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/scripting-and-services/"
+    }
+  },
+  {
+    "id": "mods.spells-and-martial-arts",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/spells-and-martial-arts/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/spells-and-martial-arts/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/spells-and-martial-arts/"
+    }
+  },
+  {
+    "id": "mods.spells-and-martial-arts",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/spells-and-martial-arts/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/spells-and-martial-arts/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/spells-and-martial-arts/"
+    }
+  },
+  {
+    "id": "mods.ui-canvas-and-media",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/ui-canvas-and-media/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/ui-canvas-and-media/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/ui-canvas-and-media/"
+    }
+  },
+  {
+    "id": "mods.ui-canvas-and-media",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/ui-canvas-and-media/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/ui-canvas-and-media/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/ui-canvas-and-media/"
+    }
+  },
+  {
+    "id": "mods.vehicles-and-space",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/vehicles-and-space/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/vehicles-and-space/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/vehicles-and-space/"
+    }
+  },
+  {
+    "id": "mods.vehicles-and-space",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/vehicles-and-space/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/vehicles-and-space/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/vehicles-and-space/"
+    }
+  },
+  {
+    "id": "mods.weapons-guns-and-ammo",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/weapons-guns-and-ammo/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/weapons-guns-and-ammo/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/weapons-guns-and-ammo/"
+    }
+  },
+  {
+    "id": "mods.weapons-guns-and-ammo",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/weapons-guns-and-ammo/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/mods/weapons-guns-and-ammo/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/mods/weapons-guns-and-ammo/"
     }
   },
   {

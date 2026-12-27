@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2e81d92abae03aa75cf15ceedb68d9acb28d39a5a894232f2bc28ef6ed717553
+translation_source_fingerprint: d80df7ec9e988b1752583ac75498869ebd954e2835a1cebc8605eeb8a3a8c47c
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 查看和转移背包物品、穿脱装备、学会配方、开始制作、查询材料与交易结算。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [添加物品、配方与怪物](../../../../mods/content-data-lua.md) · [给游戏写逻辑](../../../../mods/scripting-and-services.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [护甲穿戴与多口袋容器](../../../../mods/armor-and-pockets.md) · [合成配方、拆解与建造](../../../../mods/recipes-and-construction.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=63 volume_functions=95 -->
 
@@ -79,7 +79,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ```lua
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
-if avatar then
+if avatar and avatar:is_valid() then
+    -- 查询当前手持物品句柄；空手时 res.value 为 nil
     local res = ccb.services.inventory.wielded(avatar)
     if res.ok and res.value then ccb.services.message("正在手持物品。") end
 end

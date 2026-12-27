@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a31ae151018e888b880c4a33c1b0a54991e01f2dcea9f7292886de19baed0540
+translation_source_fingerprint: d4d4d7e61fceb12cc8eddcdb29014b9c734ca3eeb4ef89f2ed1b0f37789cd533
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Local maps, mapgen, overmap search, teleportation, vehicles, weather, zones, orbits, and coordinates.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [NPC Dialogue & Mapgen](../../../../mods/dialogue-and-mapgen.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Local Map, Coords & Mapgen](../../../../mods/local-map-and-mapgen.md) · [Overmap, Zones & Weather](../../../../mods/overmap-zones-and-weather.md) · [Vehicles & Orbital Space](../../../../mods/vehicles-and-space.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=120 volume_functions=183 -->
 
@@ -79,7 +79,8 @@ Local maps, mapgen, overmap search, teleportation, vehicles, weather, zones, orb
 ```lua
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
-if avatar then
+if avatar and avatar:is_valid() then
+    -- Read the avatar's local tripoint, then spawn 1 clean water on that tile
     local pos = ccb.services.characters.position(avatar)
     if pos.ok then ccb.services.world.spawn_item(pos.value, "water_clean", 1) end
 end
@@ -311,6 +312,7 @@ Non-charge items receive native default ammo, and items with PRESERVE_SPAWN_LOC 
   local ccb = require("ccb")
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
+  -- Read the player's tile coordinate and spawn 1 item (allowing overflow)
   local snap = ccb.services.creatures.snapshot(avatar)
   if snap.ok then
       local id = ccb.services.types.id("itype", "my_mod_charm")
@@ -1284,7 +1286,7 @@ Perform the current operation on `CcbWeatherApi`.
   local ccb = require("ccb")
   local weather = ccb.services.weather.current()
   if weather.ok then
-      -- 读取 weather.value 里的天气详情
+      -- weather.value exposes active weather ID, temperature, wind, and humidity
   end
   ```
 

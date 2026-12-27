@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1386a3d8e8f70c010f2621228cf8e112bd2d1b07910809ddf2e88ede77299e42
+translation_source_fingerprint: 9aaa4ca8b67cc29ed50e72af949fc67977b462ad5640a27fa7f6fb770d29175b
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -67,47 +67,82 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Mod 开发学习路线图
 
-想给《大灾变：净化协议》（CCB）加一件自己设计的小玩意、一种新食物、一段 NPC 对话，甚至一座荒野小屋？你不需要懂 C++，也不用背一堆复杂的 JSON 格式——会一点点 Lua 就能马上开工。
+想给《大灾变：净化协议》加一件自己设计的小玩意、一套多层战术护甲、一段有分支奖励的 NPC 对话，甚至一座荒野中继站或近地轨道舱？你不需要编译 C++，也不用写 `modinfo.json` 或旧式 JSON 事件链——只要一点点 Lua 5.4，就能用游戏内置的 `require("ccb")` 直接开工。
 
-这套教程借鉴了 Ren'Py 官方文档的写法：**先用一两句话说清它能干嘛，再看一段 5 到 15 行的短代码，最后用大白话逐行拆开**。每章只学此刻用得到的知识，读完就能做出一个小成果。
+本栏目按仿照 Ren'Py 官方文档的节奏组织：**先讲清系统在引擎里的工作规则与边界，再给一段带中文注释的可运行短代码，紧接着列出完整参数、精确默认值与排错要点**。全套教程共分 **5 大分组、20 篇专题章节**，把静态内容构建器与全部 68 个运行时玩法服务模块完整串成体系。
 
-## 这一套教程带你做出来什么
+## 三条推荐阅读路线
 
-| 章节 | 读完你能做出来 | 写代码时查哪一卷字典 |
+不必一次性从头读到尾，按你此刻最想做的目标挑一条路线就能最快看到成果：
+
+- **零基础 30 分钟上手**：[10 分钟做出第一个 Mod](quickstart.md) → [Mod 目录与加载规则](layout-and-loading.md) → [调试、热重载、补全与测试](debugging-and-testing.md)。半小时内跑通建目录、写欢迎语、做自定义物品与免重启热重载。
+- **纯内容/装备/地图作者**：[10 分钟做出第一个 Mod](quickstart.md) → [修改原版与多语言](editing-vanilla-and-i18n.md) → [普通物品、工具与批量配置](content-data-lua.md) → [武器、枪械与弹药弹匣](weapons-guns-and-ammo.md) · [护甲穿戴与多口袋容器](armor-and-pockets.md) · [合成配方、拆解与建造](recipes-and-construction.md) → [怪物、掉落表与大地图尸潮](monsters-loot-and-hordes.md) → [局部地图、坐标与建筑生成](local-map-and-mapgen.md) · [大地图、功能区与天气气候](overmap-zones-and-weather.md)。专注用 `.data.lua` 批量扩展装备、配方、怪物和地图建筑。
+- **深度玩法脚本与 UI 作者**：[10 分钟做出第一个 Mod](quickstart.md) → [Mod 目录与加载规则](layout-and-loading.md) → [角色属性、技能与日常活动](scripting-and-services.md) → [状态效果、突变与仿生插件](effects-mutations-and-bionics.md) · [法术系统、附魔与武术流派](spells-and-martial-arts.md) → [NPC、队友、派系与营地](npcs-factions-and-camps.md) · [对话树、动态台词与任务链](dialogue-and-mapgen.md) → [弹窗菜单、画布与音效贴图](ui-canvas-and-media.md) → [事件钩子、存档迁移与联机](native-hooks-and-events.md) → [调试、热重载、补全与测试](debugging-and-testing.md)。深入掌握动态逻辑、自定义画布窗口、跨 Mod 钩子与确定性自动化测试。
+
+## 全套二十章教程总览
+
+### 起步与基础
+
+| 教程章节 | 读完本章你将亲手做出 | 配套速查字典 |
 | --- | --- | --- |
-| **本页：学习路线图** | 分清教程、实战食谱和 API 字典怎么配合 | [API 字典总入口](../api/lua/v1/index.md) · [常用速查表](../api/lua/v1/cheatsheet.md) |
-| [第 1 章：10 分钟做出第一个 Mod](./quickstart.md) | 分三步做出欢迎语、自定义吊坠和点击计数，还能合成出来 | [入口与核心类型](../api/lua/v1/reference/entrypoint-and-core.md) · [生命周期与原理](../api/lua/v1/lifecycle-and-architecture.md) |
-| [第 2 章：用 `.data.lua` 批量加内容](./content-data-lua.md) | 逐类添加物品、食物、武器、配方、怪物、法术、特质、地形与载具 | [内容定义字典](../api/lua/v1/reference/content.md) |
-| [第 3 章：写使用效果、回血与选项弹窗](./scripting-and-services.md) | 检查返回值、发物品、回血加状态、跨存档记数、定时任务、弹选项框 | [领域服务字典](../api/lua/v1/reference/services.md) · [状态、任务与弹窗](../api/lua/v1/reference/state-tasks-presentation.md) |
-| [第 4 章：在游戏事件里插代码](./native-hooks-and-events.md) | 监听开局、制作与怪物升级，安全扩展其他 Mod 的钩子 | [Hooks 与事件字典](../api/lua/v1/hooks-reference.md) · [运行时与事件](../api/lua/v1/reference/runtime-and-events.md) |
-| [第 5 章：写 NPC 对话与自定义房间](./dialogue-and-mapgen.md) | 搭一棵会送奖励的 NPC 对话树，再砌一间金属中继小屋 | [对话字典](../api/lua/v1/reference/dialogue.md) · [声明式对话指南](../api/lua/v1/reference/declarative-dialogue.md) |
-| [第 6 章：进游戏调试与热重载](./debugging-and-testing.md) | 读懂常见报错、不重启刷新脚本、配好编辑器补全和自动检查 | [速查表：命令行工具](../api/lua/v1/cheatsheet.md#cli-and-tooling) · [验证快速上手](../validation/quickstart.md) |
+| [10 分钟做出第一个 Mod](quickstart.md) | 做出开新档欢迎语、带跨存档祈愿计数的幸运净水吊坠，以及开局就能搓出来的合成配方。 | [入口与基础类型](../api/lua/v1/reference/entrypoint-and-core.md) · [常用写法速查](../api/lua/v1/cheatsheet.md) |
+| [Mod 目录与加载规则](layout-and-loading.md) | 搭好模块化多文件 Mod 目录，配置 `mod.lua` 依赖与互斥关系，分清加载期注册与运行期回调的边界。 | [入口与基础类型](../api/lua/v1/reference/entrypoint-and-core.md) · [事件回调与数据](../api/lua/v1/reference/runtime-and-events.md) |
+| [修改原版与多语言](editing-vanilla-and-i18n.md) | 用 `copy_from` 与增量继承无损微调原版设定，提取多语言翻译词条并在运行时动态拼接本地化文本。 | [定义游戏内容](../api/lua/v1/reference/content.md) · [时间、弹窗与工具](../api/lua/v1/reference/services-utility.md) |
 
-## 开始前只要记住 4 件小事
+### 物品、装备与制造
 
-1. **开头写一句 `local ccb = require("ccb")`**：这是你跟游戏打交道的总入口。每个 Mod 都在自己独立的空间里运行，变量名不会跟别的 Mod 撞车。想和其他 Mod 协作扩展接口时，再多加一句 `require("ccb_hooks")`。
-2. **一个 `main.lua` 就能启动**：CCB 的 Lua Mod 不需要 `modinfo.json`，也不用死守某个 `lua/` 子目录。最简单的 Mod 就是一个文件夹加一个 `main.lua`。想写显示名称、版本号或依赖顺序时，再补一个可选的 `mod.lua`。
-3. **静态设定放 `.data.lua`，动态效果放 `main.lua`**：物品、食物、武器、怪物、地形这些“摆在那里的设定”推荐放进 `.data.lua`；欢迎语、物品使用效果、定时任务和选项框这些“会动起来的逻辑”放进 `main.lua`。哪条写错了，游戏会直接提示原因，不会悄悄留下一半坏数据。
-4. **先看对象还在不在、操作成没成功**：角色、怪物和物品都用临时引用编号（`GameHandle`）表示，用前先调用 `is_valid()`，也不要把它存进存档。多数会修改游戏的函数都会返回一个带 `ok` 的结果表，先写 `if not res.ok then return end` 就稳妥得多。
+| 教程章节 | 读完本章你将亲手做出 | 配套速查字典 |
+| --- | --- | --- |
+| [普通物品、工具与批量配置](content-data-lua.md) | 用有序 `.data.lua` 批量注册零件、电池充能工具与物品分类，并在脚本中精确换算质量、体积与能量单位。 | [定义游戏内容](../api/lua/v1/reference/content.md) · [物品、背包与交易](../api/lua/v1/reference/services-items.md) |
+| [武器、枪械与弹药弹匣](weapons-guns-and-ammo.md) | 设计带隔格长柄与战技的近战利刃，打造支持可拆卸弹匣、多射击模式、改装配件槽与定制弹药的远程枪械。 | [定义游戏内容](../api/lua/v1/reference/content.md) · [战斗、怪物与法术](../api/lua/v1/reference/services-combat.md) |
+| [护甲穿戴与多口袋容器](armor-and-pockets.md) | 制作分部位多层材质防弹背心、硬壳防水密封水壶、快拔刀鞘枪套与随装填量平滑计算累赘的战术背包。 | [定义游戏内容](../api/lua/v1/reference/content.md) · [物品、背包与交易](../api/lua/v1/reference/services-items.md) |
+| [合成配方、拆解与建造](recipes-and-construction.md) | 编写带工具品质、制造专长与配方书解锁的合成与专属拆解表，并注册可实地分步施工的墙体与家具建造工程。 | [定义游戏内容](../api/lua/v1/reference/content.md) · [物品、背包与交易](../api/lua/v1/reference/services-items.md) |
 
-## 学完主线之后：常见功能做法 vs API 字典
+### 角色、生存与超凡能力
 
-这三栏分工很清楚，写代码时按手头的需要翻就行：
+| 教程章节 | 读完本章你将亲手做出 | 配套速查字典 |
+| --- | --- | --- |
+| [角色属性、技能与日常活动](scripting-and-services.md) | 读写角色四维属性、技能等级经验与心情士气，安全发放背包装备、安排回合定时任务并调度角色持续活动。 | [角色与属性](../api/lua/v1/reference/services-characters.md) · [接口返回值与常见坑](../api/lua/v1/reference/services-contracts.md) |
+| [食物医药、生理与伤口医疗](food-medicine-and-wounds.md) | 制作含热量、维生素、保质期与成瘾机制的口粮药剂，调节饥渴疲劳状态并处理肢体流血、感染与伤口包扎。 | [角色与属性](../api/lua/v1/reference/services-characters.md) · [物品、背包与交易](../api/lua/v1/reference/services-items.md) |
+| [状态效果、突变与仿生插件](effects-mutations-and-bionics.md) | 给生物挂载限时增益与减益状态，编写进化突变树与主动开关异能，并安装消耗千焦电量的仿生插件系统。 | [角色与属性](../api/lua/v1/reference/services-characters.md) · [战斗、怪物与法术](../api/lua/v1/reference/services-combat.md) |
+| [法术系统、附魔与武术流派](spells-and-martial-arts.md) | 设计随等级成长的范围法术与逐格命中回调，配置常驻属性加成的装备附魔，以及带连招招式的自定义武术流派。 | [战斗、怪物与法术](../api/lua/v1/reference/services-combat.md) · [定义游戏内容](../api/lua/v1/reference/content.md) |
 
-- **Mod 教程（本栏目）**：按从零到一的顺序串起完整主线，适合第一次写 CCB Mod。
-- **常见功能做法（按玩法抄短代码）**：学完第 6 章想做更具体的功能，直接挑一篇看 10 行微示例：
-  - [物品、护甲、容器、配方与建造](../api/lua/v1/cookbook/items-and-recipes.md)
-  - [主动物品、Buff、突变、义体与定时任务](../api/lua/v1/cookbook/active-items-buffs-and-tasks.md)
-  - [怪物、AI 与地图生成](../api/lua/v1/cookbook/monsters-and-mapgen.md)
-  - [对话树与任务系统](../api/lua/v1/cookbook/dialogue-and-missions.md)
-  - [事件监听、存档状态与联机安全](../api/lua/v1/cookbook/hooks-state-and-coop.md)
-  - [把旧思路迁移到 Lua 写法](../api/lua/v1/cookbook/cdda-eoc-migration.md) · [旧事件迁移到原生钩子](../api/lua/v1/cookbook/native-hooks-migration.md)
-- **Mod API 字典（[api/lua/v1/](../api/lua/v1/index.md)）**：根据游戏源码类型声明自动整理，列出所有函数、参数、默认值和返回值。忘掉某个参数怎么拼，直接来这里搜。
+### 世界、怪物、载具与特殊环境
 
-## 可以照着抄的完整例子
+| 教程章节 | 读完本章你将亲手做出 | 配套速查字典 |
+| --- | --- | --- |
+| [怪物、掉落表与大地图尸潮](monsters-loot-and-hordes.md) | 创建带脚本化特殊攻击与效用行为树的新怪物，无损扩展原版战利品掉落池，并在大地图上生成与引导移动尸潮。 | [战斗、怪物与法术](../api/lua/v1/reference/services-combat.md) · [世界、地图与载具](../api/lua/v1/reference/services-world.md) |
+| [局部地图、坐标与建筑生成](local-map-and-mapgen.md) | 在现实气泡与全局地图坐标之间安全转换，实时读写地形、家具与场地气体，并用脚本绘制自定义建筑与房间补丁。 | [世界、地图与载具](../api/lua/v1/reference/services-world.md) · [定义游戏内容](../api/lua/v1/reference/content.md) |
+| [大地图、功能区与天气气候](overmap-zones-and-weather.md) | 注册野外特殊地点与大地图揭雾检索逻辑，管理玩家物资分拣功能区，并实时读取或覆写天气、温湿度与风力。 | [世界、地图与载具](../api/lua/v1/reference/services-world.md) · [时间、弹窗与工具](../api/lua/v1/reference/services-utility.md) |
+| [载具改装与近地轨道太空](vehicles-and-space.md) | 拼装自定义载具零件与整车原型，在脚本中检查油电动力与货舱物资，并计算近地轨道、地月位置、辐射与大气环境。 | [世界、地图与载具](../api/lua/v1/reference/services-world.md) · [定义游戏内容](../api/lua/v1/reference/content.md) |
 
-- 最简示例：`examples/complete-lua-mod/`（只有 `mod.lua` + `main.lua`）。
-- 本教程配套示例：`examples/lua-tutorial-mod/`（含 `mod.lua`、`.data.lua`、自定义物品与配方、存档记数、延迟任务和选项弹窗）。
-- 游戏本体自带范例：CCB 源码目录 `data/mods/Lua_First_Example/`。
+### NPC、界面与工程进阶
 
-准备好了吗？打开编辑器，直接去 **[第 1 章：10 分钟做出第一个 Mod](./quickstart.md)**！
+| 教程章节 | 读完本章你将亲手做出 | 配套速查字典 |
+| --- | --- | --- |
+| [NPC、队友、派系与营地](npcs-factions-and-camps.md) | 生成带专属职业、出生装备与商店货架的 NPC，招募并指挥随行队友，管理派系外交关系与幸存者营地运作。 | [NPC、派系与任务](../api/lua/v1/reference/services-npcs.md) · [物品、背包与交易](../api/lua/v1/reference/services-items.md) |
+| [对话树、动态台词与任务链](dialogue-and-mapgen.md) | 搭建带口才检定与分支奖励的 NPC 对话树，注入随机背景传闻片段，并串联带地图目标指引的多阶段任务链。 | [NPC 对话接口](../api/lua/v1/reference/dialogue.md) · [对话条件与动作列表](../api/lua/v1/reference/declarative-dialogue.md) |
+| [弹窗菜单、画布与音效贴图](ui-canvas-and-media.md) | 弹出录像与联机安全的选择菜单和文本输入框，用自定义画布绘制状态面板，并播放方位音效、设置物品染色与查询贴图。 | [存档、定时与弹窗](../api/lua/v1/reference/state-tasks-presentation.md) · [时间、弹窗与工具](../api/lua/v1/reference/services-utility.md) |
+| [事件钩子、存档迁移与联机](native-hooks-and-events.md) | 监听引擎原生事件、用 `ccb_hooks` 开放多 Mod 协作钩子链，安全升级旧版存档数据并编写联机确定性脚本。 | [游戏事件列表](../api/lua/v1/hooks-reference.md) · [钩子进阶与工具库](../api/lua/v1/reference/native-hooks.md) |
+| [调试、热重载、补全与测试](debugging-and-testing.md) | 配好编辑器类型补全、游戏内 Lua 控制台与免重启热重载，并用 `ccb_headless` 编写无人值守回归检查与录像验证。 | [常用写法速查](../api/lua/v1/cheatsheet.md) · [游戏接口总览](../api/lua/v1/reference/services.md) |
+
+## 开工前先记住四条铁律
+
+1. **顶部写一句 `local ccb = require("ccb")`**：这是访问全部静态构建器与运行时服务的唯一总入口。每个 Mod 都运行在各自隔离的 Lua 5.4 沙盒中，变量与模块名不会与其他 Mod 冲突；需要跨 Mod 暴露或挂载钩子链时，再加一句 `require("ccb_hooks")`。
+2. **一个 `main.lua` 即可成包**：CCB 原生识别文件夹下的 `main.lua` 与可选的 `mod.lua`，不再使用 `modinfo.json`、`game.*` 全局表或 EOC 事件链。
+3. **静态设定放 `.data.lua`，动态交互放 `main.lua`**：数量庞大的材料、枪械、护甲、怪物与地形推荐开启 `ordered_data_files = true` 写进 `.data.lua`，直接享受引擎二进制缓存加速；事件回调、物品主动使用逻辑、定时任务与弹窗菜单则注册在 `main.lua` 中。任何字段拼错都会在加载时清晰报错并完整回滚。
+4. **先验句柄有效性，再看返回结果 `res.ok`**：活体角色、怪物与具体物品实例都用带代数校验的 `GameHandle` 表示，操作前先判断 `handle:is_valid()`，且绝不把句柄写进存档表。绝大多数修改游戏状态的服务调用都会返回 `CcbResult`，养成 `if not res.ok then return end` 的习惯最省心。
+
+## 教程、常见做法与 API 字典如何配合
+
+- **Mod 教程**：本栏目的 20 章系统课程，适合边学原理边把完整功能亲手搭出来。
+- **常见功能做法**：已经熟悉基础规则、想按具体玩法场景直接找 10 行短代码参考时，可查阅 [Mod API 首页](../api/lua/v1/index.md#companion-guides) 下的专题示例与旧版迁移说明。
+- **Mod API 字典**：由 CCB 源码类型声明自动生成并校对，涵盖[游戏接口总览](../api/lua/v1/reference/services.md)、[定义游戏内容](../api/lua/v1/reference/content.md)、[游戏事件列表](../api/lua/v1/hooks-reference.md)与[全部类与函数索引](../api/lua/v1/reference/class-index.md)。写代码忘掉某个字段名或单位时随时按 `/` 搜索。
+
+## 可直接对照的完整示例工程
+
+- **极简双文件示例**：文档仓库 `examples/complete-lua-mod/`（仅含 `mod.lua` 与 `main.lua`）。
+- **教程配套分层工程**：文档仓库 `examples/lua-tutorial-mod/`（包含 `mod.lua`、`*.data.lua`、自定义物品与配方、存档计数、定时任务和选项弹窗）。
+- **游戏源码全功能范例**：CCB 仓库 `data/mods/Lua_First_Example/`。
+
+准备好了吗？打开你的编辑器，直接进入第一站：**[10 分钟做出第一个 Mod](quickstart.md)**！

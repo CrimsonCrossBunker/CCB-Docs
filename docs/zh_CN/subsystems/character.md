@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1ee3796b1b6231a3d335e37e8ae557415e1d06dbd8964c4edae1ff750c562ba9
+translation_source_fingerprint: 84cb23b5c658ca0b191480aabfc2f48085d9417f9310eb2f1c76d31c3c54ef56
 prerequisites:
 - architecture.overview
 depends_on:
@@ -114,11 +114,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ```lua
 local ccb = require("ccb")
 local function calm_if_hurt(actor)
+    -- 将部位名转为强类型 GameId，避免拼错类别
     local torso = ccb.services.types.id("body_part", "torso")
     local hp_res = ccb.services.characters.hp(actor, torso)
+    -- 先检查 ok（防止句柄失效），躯干血量低于 20 点时再处理
     if hp_res.ok and hp_res.value < 20 then
+        -- 减轻 10 点疼痛；未填写的饥饿、耐力等属性保持不变
         ccb.services.characters.adjust(actor, { pain = -10 })
         local eff = ccb.services.types.id("effect", "adrenaline")
+        -- 构造 60 回合（turn）的持续时间并施加肾上腺素状态
         local dur = ccb.services.time.duration(60, "turn")
         ccb.services.effects.add(actor, eff, dur)
     end
@@ -138,9 +142,12 @@ end
 
 ```lua
 local ccb = require("ccb")
+-- 注册载荷版本为 1 的事件回调，确保读档后仍能稳定分发
 ccb.runtime.handler("log_effect_gain", function(event)
+    -- 从事件载荷取实际触发角色句柄，避免在联机或 NPC 场景误当成本地玩家
     local actor = event.actors and event.actors.character
     if actor == nil then return end
+    -- 读取角色持久计数（未设置时默认回退为 0），累加后写回存档状态
     local n = ccb.state.character.get("effect_triggers", 0) + 1
     ccb.state.character.set("effect_triggers", n)
 end, 1)

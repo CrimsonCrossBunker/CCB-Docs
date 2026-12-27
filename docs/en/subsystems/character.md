@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1ee3796b1b6231a3d335e37e8ae557415e1d06dbd8964c4edae1ff750c562ba9
+translation_source_fingerprint: 84cb23b5c658ca0b191480aabfc2f48085d9417f9310eb2f1c76d31c3c54ef56
 prerequisites:
 - architecture.overview
 depends_on:
@@ -114,11 +114,15 @@ Convert string IDs into typed `GameId` values with `ccb.services.types.id`, then
 ```lua
 local ccb = require("ccb")
 local function calm_if_hurt(actor)
+    -- Build a typed body_part GameId so category typos fail early
     local torso = ccb.services.types.id("body_part", "torso")
     local hp_res = ccb.services.characters.hp(actor, torso)
+    -- Check hp_res.ok first in case actor is stale, then test for < 20 HP
     if hp_res.ok and hp_res.value < 20 then
+        -- Reduce pain by 10; omitted stats (stamina, hunger, moves) stay unchanged
         ccb.services.characters.adjust(actor, { pain = -10 })
         local eff = ccb.services.types.id("effect", "adrenaline")
+        -- Apply adrenaline for 60 turns ("turn" unit)
         local dur = ccb.services.time.duration(60, "turn")
         ccb.services.effects.add(actor, eff, dur)
     end
@@ -138,9 +142,12 @@ Always read `event.actors.character` instead of assuming the local player so mul
 
 ```lua
 local ccb = require("ccb")
+-- Register a named callback with payload version 1
 ccb.runtime.handler("log_effect_gain", function(event)
+    -- Read the exact triggering character handle instead of assuming the local avatar
     local actor = event.actors and event.actors.character
     if actor == nil then return end
+    -- Increment persistent character-scoped state (defaults to 0 when unset)
     local n = ccb.state.character.get("effect_triggers", 0) + 1
     ccb.state.character.set("effect_triggers", n)
 end, 1)

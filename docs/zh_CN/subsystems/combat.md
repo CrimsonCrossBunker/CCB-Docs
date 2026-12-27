@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 084d35423bb92a05bdd57ed73848e046555ca8c84e252df1c05af3b38646e8f1
+translation_source_fingerprint: 7b87089f2e735e1f504930b26ae1dfa7a2ccb5fe9d65c36620617acafee234ed
 prerequisites:
 - architecture.overview
 depends_on:
@@ -116,10 +116,14 @@ flowchart TD
 
 ```lua
 local ccb = require("ccb")
+-- 注册载荷版本为 1 的近战受击观察回调
 ccb.runtime.handler("count_barrier_blocks", function(payload)
+    -- 先校验载荷与受击者句柄非空，防止空引用报错
     if not payload or payload.target == nil then return end
     local barrier = ccb.services.types.id("effect", "energy_barrier")
+    -- 不传身体部位时默认检查全身任意部位是否带有该状态
     local res = ccb.services.effects.has(payload.target, barrier)
+    -- 先确认句柄有效（res.ok），且目标确实处于护盾状态（res.value）
     if res.ok and res.value then
         local n = ccb.state.character.get("barrier_melee_blocks", 0) + 1
         ccb.state.character.set("barrier_melee_blocks", n)

@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 7aebaa4dd90224bf03421b77b214b28a9dcf5049b071a85a1eb8cb96bc1e9c7d
+translation_source_fingerprint: 837b456b5e2faa6a28dab69db62d176f800959f2506b0e28a98f2f358096c43c
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -97,34 +97,34 @@ Want to play the game, build your own Mod, or look up an API while coding? Pick 
 <div class="ccb-track-card ccb-track-card--tutorial" markdown="1">
 <span class="ccb-track-badge">Learn by doing</span>
 
-### Learn by Doing (Tutorials)
+### Learn by Doing
 
-Follow short, runnable examples from downloading the game to making your first item, adding effects, writing dialogue, and translating text.
+Follow commented, runnable examples from downloading the game through all 5 groups and 20 chapters of the Mod Tutorials curriculum.
 
-- [Getting Started: meet the game and how these docs work](getting-started/index.md)
-- [Download, run the game & install Mods](getting-started/install-and-run.md)
-- [Modding roadmap: what you build in each chapter](mods/index.md)
-- [Quickstart: make your first item in ~20 lines of Lua](mods/quickstart.md)
-- [Add food, weapons, recipes & monsters with `.data.lua`](mods/content-data-lua.md)
-- [Write item effects, saved data & choice menus in `main.lua`](mods/scripting-and-services.md)
-- [Run your code on game events (Hooks)](mods/native-hooks-and-events.md)
-- [Help translate the game (Crowdin)](contributing/localization.md)
+- [Getting Started: meet the game and docs](getting-started/index.md) · [Install & Troubleshoot](getting-started/install-and-run.md)
+- [Mod Tutorials Hub: all 5 groups, 20 chapters & reading tracks](mods/index.md)
+- [10-Minute Quickstart](mods/quickstart.md) · [Editing Vanilla & Localization](mods/editing-vanilla-and-i18n.md)
+- [Items & Tools](mods/content-data-lua.md) · [Weapons & Guns](mods/weapons-guns-and-ammo.md) · [Armor & Pockets](mods/armor-and-pockets.md) · [Recipes & Building](mods/recipes-and-construction.md)
+- [Stats, Skills & Actions](mods/scripting-and-services.md) · [Food, Medicine & Wounds](mods/food-medicine-and-wounds.md) · [Effects, Mutations & Bionics](mods/effects-mutations-and-bionics.md) · [Spells & Martial Arts](mods/spells-and-martial-arts.md)
+- [Monsters, Loot & Hordes](mods/monsters-loot-and-hordes.md) · [Local Map & Mapgen](mods/local-map-and-mapgen.md) · [Overmap, Zones & Weather](mods/overmap-zones-and-weather.md) · [Vehicles & Orbital Space](mods/vehicles-and-space.md)
+- [NPCs, Factions & Camps](mods/npcs-factions-and-camps.md) · [Dialogue Trees & Missions](mods/dialogue-and-mapgen.md) · [Menus, Canvas UI & Sound](mods/ui-canvas-and-media.md)
+- [Hooks, Save State & Co-op](mods/native-hooks-and-events.md) · [Debug, Hot-Reload & Testing](mods/debugging-and-testing.md) · [Translation Guide](contributing/localization.md)
 
 </div>
 
 <div class="ccb-track-card ccb-track-card--reference" markdown="1">
 <span class="ccb-track-badge">Quick lookup</span>
 
-### Look Up While Coding (API Dictionary)
+### Look Up While Coding
 
 Already know what you want to do and just need the function name, arguments, or return value? Jump straight to it by feature.
 
 - [API Dictionary home: browse by gameplay task](api/lua/v1/index.md)
 - [How-To Guides: short copy-and-adapt recipes](api/lua/v1/cookbook/items-and-recipes.md)
-- [Quick Cheatsheet (copy & tweak)](api/lua/v1/cheatsheet.md)
+- [Quick Cheatsheet](api/lua/v1/cheatsheet.md)
 - [Game Events & Hooks](api/lua/v1/hooks-reference.md)
-- [Gameplay Services Overview (characters, items, maps)](api/lua/v1/reference/services.md)
-- [Content Builders (items, recipes, monsters)](api/lua/v1/reference/content.md)
+- [Gameplay Services Overview](api/lua/v1/reference/services.md)
+- [Content Builders](api/lua/v1/reference/content.md)
 - [A–Z Class & Function Index](api/lua/v1/reference/class-index.md)
 
 </div>
@@ -152,9 +152,9 @@ Mod Authors
 
 ### Mod Authors
 
-No C++ compiler needed. Write static configs and live effects in Lua to add your own items, quests, dialogue, and rooms.
+No C++ compiler needed. Follow the 20-chapter Lua curriculum to build custom gear, spells, vehicles, NPC questlines, and Canvas UI panels.
 
-[Quickstart](mods/quickstart.md) · [Debugging & Hot Reload](mods/debugging-and-testing.md)
+[20-Chapter Tutorials](mods/index.md) · [Quickstart](mods/quickstart.md) · [Debugging & Hot Reload](mods/debugging-and-testing.md)
 </div>
 
 <div class="ccb-role-card" markdown="1">

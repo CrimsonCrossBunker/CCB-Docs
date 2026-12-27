@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b9caf32a07016656721caf9a81c515e7b8ca916ff1f8f3ee2d1c999ec1f16441
+translation_source_fingerprint: 166add9fbe0d360c9697a7b288381c9f857cc0a4d6119befd27bd93ad58b028a
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -122,12 +122,14 @@ local ccb = require("ccb")
 local content = ccb.content
 local pred = content.dialogue_predicates
 
+-- 在 *.data.lua 中声明话题台词：根据是否处于无线电通话实时切换显示文本
 content.define_dialogue_topic {
     id = "MY_TALK_WATER_TECH",
     line = {
         when = pred.conversation_state("radio"),
         yes = "【无线电杂音】中继站信号稳定，请讲。",
         no = {
+            -- 非无线电面谈时，从两条候选台词中等权随机抽一句（分别演示按说话者性别翻译与多段拼接）
             choices = {
                 content.gendered_line("欢迎来到水站，朋友。", { "speaker" }),
                 { joined = { "主滤芯运转正常。", "当前气压良好。" } },
@@ -154,10 +156,12 @@ local pred = ccb.content.dialogue_predicates
 
 ccb.content.define_dialogue_topic {
     id = "MY_TALK_WATER_TECH",
+    -- 将扩展选项插在“再见”等标准退出项上方，防止被多 Mod 挤到底部
     insert_before_standard_exits = true,
     replies = {
         {
             text = "我带够了替换滤芯和维修扳手。",
+            -- pred.all 遇假短路：要求面谈（非无线电）、玩家（speaker）携带至少 2 个净水器且智力 >= 9
             when = pred.all({
                 pred.negate(pred.conversation_state("radio")),
                 pred.has_inventory("speaker", "water_purifier", 2),
@@ -202,10 +206,12 @@ ccb.content.define_dialogue_topic {
     replies = {
         {
             text = "[说服] 先赊给我一套工具，外加开放水站仓库。",
+            -- 发起难度系数 45 的说服检定，按成败分别跳转并修正 NPC 个人好感
             trial = { kind = "persuade", difficulty = 45 },
             success = {
                 next_topic = "TALK_DONE", opinion = { trust = 2, value = 1 },
                 actions = {
+                    -- 从玩家移交 2 个净水器给 NPC，执行已注册的地图开门补丁并弹出绿色提示
                     act.transfer_items("water_purifier", 2),
                     act.update_map("my_upd_unlock_relay"),
                     act.notify_player("工程师打开了中继站铁门！", "good"),
@@ -231,7 +237,7 @@ ccb.content.define_dialogue_topic {
 
 ## 运行时动态对话
 
-当你的对话台词需要实时读取 `ccb.state` 存档表、查询复杂的领域服务快照，或在点击选项后执行任意 Lua 逻辑时，请在 `main.lua` 中使用 `ccb.dialogue`。
+当你的对话台词需要实时读取 `ccb.state` 存档表、查询复杂的游戏服务快照，或在点击选项后执行任意 Lua 逻辑时，请在 `main.lua` 中使用 `ccb.dialogue`。
 
 ### 注册全新动态话题
 
@@ -242,7 +248,9 @@ local ccb = require("ccb")
 local services = ccb.services
 
 local function bargain_for_water(ctx)
+    -- 在可写 on_action 阶段推进共享 RNG 投说服骰（难度 45，使用演讲技能 "speech"）
     if ctx:roll_trial("PERSUADE", 45, "speech") then
+        -- 发给正在说话的玩家（speaker，装不下会自动掉在脚下），并在该玩家名下记录已领取标记
         ctx:grant_item_to_speaker(services.types.id("item", "water_clean"))
         ctx:set_speaker_variable_string("relay_water_claimed", "yes")
     else
@@ -257,6 +265,7 @@ end
 ccb.dialogue.register_topic {
     id = "MY_TALK_RELAY_HUB",
     dynamic_line = function(ctx)
+        -- trial_chance 仅只读预览百分比成功率，不消耗随机数；每段固定文案单独走 translate
         local chance = ctx:trial_chance("PERSUADE", 45, "speech")
         return services.translate("滤芯运转正常。当前任务数：")
             .. tostring(ctx:assigned_mission_count())
@@ -264,6 +273,7 @@ ccb.dialogue.register_topic {
     end,
     responses = {
         {
+            -- text_translation = {} 显式登记静态按钮文本进入 gettext 翻译表；TALK_NONE 留在当前话题刷新
             text = "[说服] 申请一瓶应急净水。", text_translation = {},
             topic = "TALK_NONE", on_action = bargain_for_water,
             success_opinion = { trust = 2, value = 1 },
@@ -295,6 +305,7 @@ ccb.dialogue.register_topic {
 ```lua
 local ccb = require("ccb")
 
+-- 使用 extend_topic 向原版中立陌生人话题无损追加入口，绝不覆盖原版分支
 ccb.dialogue.extend_topic {
     id = "TALK_STRANGER_NEUTRAL",
     insert_before_standard_exits = true,
@@ -304,6 +315,7 @@ ccb.dialogue.extend_topic {
             text_translation = {},
             topic = "MY_TALK_RELAY_HUB",
             condition = function(ctx)
+                -- 先守卫说话者与受访者均在场且非无线电会话，避免空终端异常
                 return ctx:has_speaker() and ctx:has_interlocutor() and not ctx:by_radio()
             end,
         },
@@ -344,10 +356,12 @@ local ccb = require("ccb")
 local services = ccb.services
 
 ccb.runtime.handler("my_cell_mission_start", function(payload)
+    -- 仅向接任务的那名玩家发送提示，联机下不会干扰其他玩家日志
     services.characters.add_msg_if_player(payload.character, "%s", "已记录中继站坐标，请带好电容前往。")
 end, 1)
 
 ccb.runtime.handler("my_cell_mission_finish", function(payload)
+    -- 校验任务归属角色句柄仍然存活有效后再实际发放 3 份净水奖励
     if payload.character and payload.character:is_valid() then
         services.inventory.give(payload.character, services.types.id("item", "water_clean"), 3)
     end
@@ -361,9 +375,11 @@ local m = ccb.content.Mission {
     id = "my_deliver_cell",
     name = "运送净水电容",
     description = "携带一块蓄电电容前往外围净水中继站。",
+    -- value 单位为美分（1500 cents = $15.00）；MGOAL_FIND_ITEM 的 item_count 默认为 1
     goal = "MGOAL_FIND_ITEM", difficulty = 2, value = 1500,
     origins = { "ORIGIN_SECONDARY" }, item = "battery", item_count = 1,
 }
+-- :reward 仅声明任务面板的预期奖励元数据，真正发物品由下方 :finish_with 完成
 m:reward(3, "water_clean")
 m:start_with("my_cell_mission_start")
 m:finish_with("my_cell_mission_finish")
@@ -386,18 +402,22 @@ local ccb = require("ccb")
 local services = ccb.services
 
 local function assign_relay_mission(speaker, target_omt, npc_giver_id)
+    -- 任务归属按玩家隔离，必须先校验显式传入的 speaker 句柄有效且未重复接取
     if not speaker or not speaker:is_valid() then return false end
     local m_id = services.types.id("mission", "my_deliver_cell")
     if services.missions.has_active(speaker, m_id).value == true then return false end
 
+    -- 第一步：预留任务实例并检查 res.ok 再读取 MissionToken
     local res = services.missions.reserve(m_id, npc_giver_id)
     if not res.ok or not res.value then return false end
     local token = res.value.token
 
+    -- 第二步：绑定给该玩家；若失败务必 cancel 回收悬空预留令牌
     if not services.missions.assign(speaker, token).ok then
         services.missions.cancel(token)
         return false
     end
+    -- 第三步：写入目标大地图坐标并设为玩家当前追踪任务
     services.missions.set_target(speaker, token, target_omt)
     services.missions.select(speaker, token)
     return true
@@ -424,6 +444,7 @@ end
 local ccb = require("ccb")
 local services = ccb.services
 
+-- 注册阵营：wealth 为初始财富值，food_calories 单位为千卡（kcal），monster_faction 默认为 "human"
 ccb.content.add(ccb.content.Faction {
     id = "my_cleanwater_guild",
     name = "净水行会",
@@ -439,6 +460,7 @@ ccb.content.add(ccb.content.Faction {
 
 ccb.runtime.handler("my_boost_guild_rep", function()
     local fac = services.types.id("faction", "my_cleanwater_guild")
+    -- 按有符号增量上调阵营声望，并向阵营共享食物池注入 3500 千卡（kcal）口粮
     services.factions.modify_reputation(fac, { likes = 5, respects = 5, trusts = 8 })
     services.factions.modify_food(fac, 3500)
 end, 1)
@@ -457,6 +479,7 @@ end, 1)
 local ccb = require("ccb")
 local services = ccb.services
 
+-- 注册营地公告板派遣卡片：positions 岗位数范围 0..65535，所有文本字段只接受单数文本（禁传 plural_text）
 local job = ccb.content.FactionMission {
     id = "my_camp_filter_run",
     name = "巡检外围滤水站",
@@ -474,10 +497,12 @@ ccb.content.add(job)
 
 ```lua
 local function supply_nearest_camp(manager, omt_pos)
+    -- 营地接口不假设隐式主角，先校验操作者句柄存活，再在半径 4 个 OMT 格内检索营地
     if not manager or not manager:is_valid() then return false end
     local page = services.camps.list(omt_pos, { radius_omt = 4, limit = 10 })
     if not page.ok or not page.value or #page.value.items == 0 then return false end
 
+    -- 向首座匹配营地注入 4000 千卡（kcal）口粮，并通过 res.ok 确认权限核验与写入成功
     local camp_handle = page.value.items[1].handle
     local res = services.camps.food.add(camp_handle, manager, 4000)
     return res.ok

@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f9b3bc6cd7b57f3a1d257275770ed98c14aa7eb2dc8f7e9d6dcdd07bc9675db1
+translation_source_fingerprint: 7995ebb8724ea9c06ea082d3b0999abfc355d062d5b983b83750686c79f9ee82
 prerequisites:
 - api.lua.v1.reference.native-hooks
 - api.lua.v1.reference.declarative-dialogue
@@ -115,11 +115,13 @@ Instead of invoking raw `"EOC_..."` strings across Mods, declare a typed hook du
 local ccb = require("ccb")
 local hooks = require("ccb_hooks")
 
+-- Declare a cross-Mod action hook during main.lua load (before hooks_frozen); prefix must match this Mod
 hooks.define {
     id = "my_mod:needs.reset_dream_counter",
     kind = "action",
-    params = { actor = "creature?" },
+    params = { actor = "creature?" }, -- Trailing "?" marks an optional live Creature handle
     run = function(p)
+        -- Check :is_valid() before mutating entity storage in case the optional actor handle expired
         if p.actor and p.actor:is_valid() then
             ccb.services.variables.set(p.actor, "dream_counter", 0)
         end
@@ -134,8 +136,10 @@ When calling a hook owned by an optional companion Mod at runtime, pass `{ optio
 ```lua
 local hooks = require("ccb_hooks")
 
+-- Schedule after 1 turn (1 second); actor is persisted by stable ID and rebound when due
 hooks.schedule(1, "my_mod:needs.reset_dream_counter", { actor = actor })
 
+-- optional = true (defaults to false): returns nil from call and false from query when uninstalled
 hooks.call("other_mod:compat.on_tick", { actor = actor }, { optional = true })
 if hooks.query("other_mod:compat.can_activate", { actor = actor }, { optional = true }) then
     -- Runs only when the companion Mod is active and its query returns true
@@ -155,12 +159,16 @@ local ccb = require("ccb")
 local hooks = require("ccb_hooks")
 local std_var = require("std.variables")
 
+-- Compose an onion wrapper in Mod dependency order so sibling add-ons never overwrite each other
 hooks.wrap("dda:portal_storm.condition_flag_portal_proof", function(next_fn, p)
+    -- Delegate to the inner chain first; short-circuit if already false
     if next_fn(p) ~= true then
         return false
     end
+    -- safe_id returns nil instead of throwing when an optional cross-Mod flag is absent
     local flag = std_var.safe_id("json_flag", "MAGICAL_MIND_PROTECTION")
-    if p and p.actor and flag then
+    if p and p.actor and p.actor:is_valid() and flag then
+        -- Check both r.ok and r.value == true to exempt protected characters cleanly
         local r = ccb.services.characters.has_flag(p.actor, flag)
         if r.ok and r.value == true then return false end
     end
@@ -180,14 +188,17 @@ local ccb = require("ccb")
 local hooks = require("ccb_hooks")
 local std_var = require("std.variables")
 
+-- kind = "query" runs under purity_guard: RNG, messages, state writes, and task scheduling are blocked
 hooks.define {
     id = "my_mod:mind.has_mind",
     kind = "query",
     params = { actor = "creature?", target = "creature?" },
     run = function(p)
+        -- Inspect explicit target first, falling back to actor, and verify :is_valid()
         local who = p.target or p.actor
         if not who or not who:is_valid() then return false end
         local flag = std_var.safe_id("json_flag", "HAS_MIND")
+        -- Require r.ok and boolean r.value == true so stale handles or absent flags return false
         local r = flag and ccb.services.characters.has_flag(who, flag)
         return r ~= nil and r.ok and r.value == true
     end,
@@ -201,6 +212,7 @@ hooks.define {
 When scheduling a delayed hook with `hooks.schedule(turns, hook_id, args?, opts?)`, **pass live `actor` and `target` handles and `TripointCoord` values directly inside `args`**:
 
 ```lua
+local ccb = require("ccb")
 local hooks = require("ccb_hooks")
 
 hooks.define {
@@ -208,13 +220,17 @@ hooks.define {
     kind = "action",
     params = { actor = "character?", target = "creature?", destination = "tripoint?" },
     run = function(p)
-        if not p.actor or not p.actor:is_valid() then return false end
-        ccb.services.relocation.teleport(p.actor, p.destination)
-        return true
+        -- Verify the rebound Character handle is still live and an abs_ms destination was supplied
+        if not p.actor or not p.actor:is_valid() or not p.destination then
+            return false
+        end
+        -- Check both res.ok (valid call) and res.value.accepted (native teleport_to_point succeeded)
+        local res = ccb.services.relocation.teleport_character(p.actor, p.destination)
+        return res.ok and res.value.accepted == true
     end,
 }
 
--- At runtime: actor and target are persisted by stable identity and rebound on fire
+-- Delay 30 turns (30 seconds): actor and target are persisted by stable identity and rebound on fire
 -- hooks.schedule(30, "my_mod:travel.arrive", { actor = player, target = guide, destination = pos })
 ```
 
@@ -237,18 +253,21 @@ Adapted from `aftershock_exoplanet/shared_enchantment_values.lua`, this enchantm
 local ccb = require("ccb")
 local content = ccb.content
 
+-- Runs during save reconstruction before world_ready; read only detached ctx fields, never live services
 ccb.runtime.handler("my_precog_range_add", function(ctx)
+    -- Unknown spells report -1 in ctx.spell_levels; clamp at 0 before scaling
     local lvl = math.max(0, ctx.spell_levels["my_precog_aim"] or 0)
-    local int_stat = (ctx.stats and ctx.stats.intelligence) or 8
-    return 1 + (lvl * 0.25) * (int_stat / 8.0)
+    local int_stat = (ctx.stats and ctx.stats.intelligence) or 8 -- Default baseline Intelligence = 8
+    return 1 + (lvl * 0.25) * (int_stat / 8.0) -- Additive ranged bonus in map tiles
 end)
 
 content.add(content.Enchantment {
     id = "ENCH_MY_PRECOG_AIM",
-    native_modifier_order = true,
+    native_modifier_order = true, -- Evaluate handlers in native stat and damage slot order
 }
     :value("RANGE", {
         add_handler = "my_precog_range_add",
+        -- Passing load_skills = {} and load_spell_levels enables save-load detached evaluation
         load_skills = {},
         load_spell_levels = { "my_precog_aim" },
     })
@@ -271,6 +290,7 @@ To gate an enchantment on worn flags, worn items, traits, or weather/daylight st
 local ccb = require("ccb")
 local content = ccb.content
 
+-- Evaluate worn flags and outdoor state purely from detached ctx.character_inputs snapshots
 ccb.runtime.handler("my_wears_active_cryosuit", function(ctx)
     local inp = ctx.character_inputs
     return inp ~= nil
@@ -281,14 +301,15 @@ end)
 content.add(content.Enchantment {
     id = "ENCH_MY_CRYOSUIT_CLIMATE",
     name = content.text("Cryosuit Climate Shield"),
-    has = "WORN",
+    has = "WORN", -- Active only while the host item is worn
     condition_handler = "my_wears_active_cryosuit",
+    -- Explicitly request every character/environment fact read by condition_handler
     load_character_inputs = {
         worn_flags = { "ACTIVE_CRYOSUIT" },
         environment = { outside = true },
     },
 }
-    :value("CLIMATE_CONTROL_HEAT", { add = 75 }))
+    :value("CLIMATE_CONTROL_HEAT", { add = 75 })) -- Grants +75 warmth compensation units outdoors
 ```
 
 - **Common `load_character_inputs` keys**: Opt into `stats`, `base_stats`, `physiology` (hunger, thirst, sleepiness, focus, perceived pain, body size), `mana`, `pain`, `morale`, `radiation`, `move_mode`, `armed`, `traits`, `active_traits`, `effects`, `effect_intensities`, `worn_items`, `worn_flags`, `wielded_flags`, `character_flags`, `character_variables`, `global_variables`, `nearby_monsters`, and `environment` (`daylight`, `outside`, `weather`, `season`, `moon_phase`, `terrain_flags`, `fields`, etc.).
@@ -302,7 +323,7 @@ Legacy JSON formula objects on `magic_type` and `spell` are replaced by named `c
 
 ```lua
 local ccb = require("ccb")
-local MAX_INT32 = 2147483647
+local MAX_INT32 = 2147483647 -- Progression formulas must return finite values in [0, 2147483647]
 
 ccb.runtime.handler("my_realm_exp_for_level", function(ctx)
     local l = math.max(0, tonumber(ctx.level or ctx.input) or 0)
@@ -310,14 +331,18 @@ ccb.runtime.handler("my_realm_exp_for_level", function(ctx)
 end)
 
 ccb.runtime.handler("my_realm_level_for_exp", function(ctx)
+    -- Inverse curve mapping accumulated XP back to a non-negative integer spell level
     local xp = math.max(0, tonumber(ctx.experience or ctx.input) or 0)
     local lvl = math.floor((math.sqrt(1 + (4 * xp) / 86) - 1) / 2)
     return math.min(MAX_INT32, math.max(0, lvl))
 end)
 
 ccb.runtime.handler("my_realm_fail_chance", function(ctx)
-    local snap = ctx.caster and ccb.services.characters.snapshot(ctx.caster)
+    -- Verify ctx.caster:is_valid() and snap.ok before reading pain (defaults to 0 when absent)
+    local snap = (ctx.caster and ctx.caster:is_valid())
+        and ccb.services.characters.snapshot(ctx.caster) or nil
     local pain = (snap and snap.ok and snap.value.pain) or 0
+    -- Failure chance must be clamped strictly to [0.0, 1.0]
     return math.min(1.0, math.max(0.0, pain * 0.01))
 end)
 ```
@@ -327,14 +352,15 @@ Bind the handlers onto your magic system in `*.data.lua`:
 ```lua
 local ccb = require("ccb")
 
+-- Register the magic system in ordered *.data.lua; level and XP formulas must be paired
 ccb.content.define_magic_type {
     id = "my_qi_realm",
     energy_source = "MANA",
     get_level_formula = "my_realm_level_for_exp",
     exp_for_level_formula = "my_realm_exp_for_level",
     failure_chance_formula = "my_realm_fail_chance",
-    failure_cost_fraction = 0.25,
-    failure_experience_fraction = 0.2,
+    failure_cost_fraction = 0.25,      -- Pay 25% of mana cost on a failed cast (defaults to 0)
+    failure_experience_fraction = 0.2, -- Award 20% of casting XP on failure (engine default is 0.2)
 }
 ```
 
@@ -357,8 +383,9 @@ Immediately after applying native buffs for a phase, the engine invokes your pha
 ```lua
 local ccb = require("ccb")
 
--- Register the phase handler in main.lua:
+-- Register the phase handler in main.lua; runs synchronously after native dodge buffs apply
 ccb.runtime.handler("my_style_on_dodge", function(ctx)
+    -- Confirm ctx.character is still valid, then grant a 2-turn (2-second) riposte poise effect
     if not ctx.character or not ctx.character:is_valid() then return end
     local eff = ccb.services.types.id("effect", "my_riposte_poise")
     ccb.services.effects.add(ctx.character, eff, ccb.services.time.duration(2, "turn"))
@@ -380,15 +407,19 @@ Techniques defined via `ccb.content.define_technique` in `*.data.lua` (or `ccb.c
 ```lua
 local ccb = require("ccb")
 
+-- Eligibility check: reject targets >1 size tier larger or targets already stunned
 ccb.runtime.handler("my_allow_stagger_strike", function(combat)
     if combat.attacker_size + 1 < combat.target_size then return false end
+    if not combat.target or not combat.target:is_valid() then return false end
     local stunned = ccb.services.types.id("effect", "stunned")
+    -- Check r.ok and r.value so we do not waste stagger strikes on already-stunned foes
     local r = ccb.services.effects.has(combat.target, stunned)
     return not (r.ok and r.value == true)
 end)
 
+-- Post-hit hook: knock back 1 tile and stun for 1 turn on the final hit if target is still alive
 ccb.runtime.handler("my_apply_stagger_strike", function(app)
-    if app.repeat_index == app.repeat_count and app.target:is_valid() then
+    if app.repeat_index == app.repeat_count and app.target and app.target:is_valid() then
         ccb.services.characters.knockback(app.target, { force = 1, stun = 1 })
     end
 end)
@@ -399,11 +430,12 @@ Reference those handlers from your ordered technique definition:
 ```lua
 local ccb = require("ccb")
 
+-- Define the melee technique in *.data.lua and wire both named runtime handler IDs
 ccb.content.define_technique {
     id = "tec_my_stagger_strike",
     name = ccb.content.text("Stagger Strike"),
     melee_allowed = true,
-    weighting = 2,
+    weighting = 2, -- Selection weight = 2 (defaults to 1 when omitted)
     when = "my_allow_stagger_strike",
     on_apply = "my_apply_stagger_strike",
 }
@@ -425,6 +457,7 @@ Inside `*.data.lua`, replace JSON `talk_topic` EOC predicates and effects with `
 
 ```lua
 local ccb = require("ccb")
+-- Evaluated directly by C++ during ordered *.data.lua dialogue without Lua callback overhead
 local p = ccb.content.dialogue_predicates
 local a = ccb.content.dialogue_actions
 
@@ -434,8 +467,10 @@ ccb.content.define_dialogue_topic {
     replies = {
         {
             text = ccb.content.text("Here is the supply crate."),
+            -- p.all short-circuits in order: player ("speaker") must own the mission and carry the crate
             when = p.all { p.has_mission("MY_SUPPLY"), p.has_item("speaker", "my_crate") },
             actions = {
+                -- Remove matching crates, conclude the mission as succeeded, and log a "good" notice
                 a.remove_items("speaker", "my_crate"),
                 a.finish_mission("MY_SUPPLY", { success = true }),
                 a.notify_player(ccb.content.text("Supplies logged."), "good"),
@@ -454,16 +489,19 @@ Sidebar HUD widgets (`define_widget`) combine `ccb.content.widget_conditions` (`
 local ccb = require("ccb")
 local p, wc = ccb.content.dialogue_predicates, ccb.content.widget_conditions
 
+-- Define a text sidebar widget in *.data.lua; C++ renders the first clause whose when rule matches
 ccb.content.define_widget {
     id = "my_hydration_widget", style = "text", separator = ": ",
     label = ccb.content.text("HYDRATION"),
     clauses = {
         {
             id = "parched", text = ccb.content.text("Dehydrated"), color = "light_red",
+            -- Warn when native thirst reading falls within (240, 520]
             when = p.all { wc.compare("thirst", ">", 240), wc.compare("thirst", "<=", 520) },
         },
         {
             id = "clear_day", text = ccb.content.text("Clear Sight"), color = "yellow",
+            -- Combine actor sight state on the avatar ("speaker") with daylight state
             when = p.all { p.actor_state("speaker", "can_see"), p.conversation_state("daylight") },
         },
     },
@@ -483,6 +521,8 @@ When replacing legacy recurring EOCs with `hooks.every`, preserve `start_key`, `
 ```lua
 local hooks = require("ccb_hooks")
 
+-- World recurring loop every 1800 turns (30 minutes);
+-- preserving start_key and deact_key prevents duplicate timers and honors saved deactivation flags
 hooks.every {
     id = "my_mod:ambient.omen_tick",
     scope = "world",
@@ -491,6 +531,8 @@ hooks.every {
     deact_key = "eoc_deact:EOC_MY_OMEN",
 }
 
+-- Character recurring loop every 60 turns (1 minute);
+-- avatar_only defaults to true (skips NPCs), and legacy_due_key adopts saved due-turn progress
 hooks.every {
     id = "my_mod:aura.character_pulse",
     scope = "character",
@@ -511,18 +553,21 @@ Existing saves may still contain pending `"eoc:..."` or `"eoc_glob:..."` tasks. 
 ```lua
 local tm = require("std.task_migrations")
 
+-- Rewrite pending one-shot EOC tasks during save load before validation, normalizing string coords
 tm.migrate_task("my_mod", "eoc:EOC_OLD_HACK_UNLOCK", "my_mod:hacking.unlock_door", {
     owner = "my_mod",
     map_args = function(args)
         return {
-            furn_pos = tm.parse_tripoint_if_string(args.furn_pos),
-            difficulty = tonumber(args.difficulty) or 1,
+            furn_pos = tm.parse_tripoint_if_string(args.furn_pos), -- "(x, y, z)" -> tripoint_abs_ms
+            difficulty = tonumber(args.difficulty) or 1,           -- Default difficulty fallback = 1
         }
     end,
 })
 
+-- Redirect queued legacy world-recurring EOC timers onto the new hooks.every target
 tm.migrate_world_every("my_mod", "eoc_glob:EOC_MY_OMEN", "my_mod:ambient.omen_tick", nil, "my_mod")
 
+-- Silently drop deleted legacy task IDs on load without showing missing-handler warnings
 tm.retire_tasks({
     { "my_mod", "eoc:EOC_REMOVED_LEGACY_EVENT" },
 })
@@ -539,12 +584,15 @@ Before calling `hooks.schedule` inside events that fire on every reload (such as
 local ccb = require("ccb")
 
 local function has_pending_hook_task(character, hook_id)
-    local page = ccb.tasks.list("__ccb_hook_task", "character", 1024)
+    -- Verify character:is_valid() before extracting its save-stable character ID via :locator()
+    if not character or not character:is_valid() then return false end
+    local page = ccb.tasks.list("__ccb_hook_task", "character", 1024) -- Inspect up to 1024 queued hook tasks
     local items = type(page) == "table" and page.items or {}
     local loc = character:locator()
     local want_id = type(loc) == "table" and loc.stable_id or nil
     for i = 1, #items do
         local e = items[i]
+        -- Match both hook_id and actor_character_id so co-op players never collide
         if type(e.payload) == "table" and e.payload.hook_id == hook_id
             and (want_id == nil or e.actor_character_id == want_id) then
             return true

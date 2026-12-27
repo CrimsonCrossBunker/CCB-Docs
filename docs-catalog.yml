@@ -49,7 +49,7 @@ pages:
   translation_group: home
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7aebaa4dd90224bf03421b77b214b28a9dcf5049b071a85a1eb8cb96bc1e9c7d
+  translation_source_fingerprint: 837b456b5e2faa6a28dab69db62d176f800959f2506b0e28a98f2f358096c43c
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -107,7 +107,7 @@ pages:
   translation_group: home
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7aebaa4dd90224bf03421b77b214b28a9dcf5049b071a85a1eb8cb96bc1e9c7d
+  translation_source_fingerprint: 837b456b5e2faa6a28dab69db62d176f800959f2506b0e28a98f2f358096c43c
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -768,7 +768,7 @@ pages:
   translation_group: mods.index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1386a3d8e8f70c010f2621228cf8e112bd2d1b07910809ddf2e88ede77299e42
+  translation_source_fingerprint: 9aaa4ca8b67cc29ed50e72af949fc67977b462ad5640a27fa7f6fb770d29175b
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -821,7 +821,7 @@ pages:
   translation_group: mods.index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1386a3d8e8f70c010f2621228cf8e112bd2d1b07910809ddf2e88ede77299e42
+  translation_source_fingerprint: 9aaa4ca8b67cc29ed50e72af949fc67977b462ad5640a27fa7f6fb770d29175b
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -877,7 +877,7 @@ pages:
   translation_group: mods.quickstart
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 996c43b10e784af05be08ef013acfaee12474d7a4778f121b17877d062782c96
+  translation_source_fingerprint: 813713bdf6b4bc17afcf0f5dc722d522d64fb7c6507f94220a17492e944afa77
   prerequisites:
   - mods.index
   depends_on: []
@@ -898,7 +898,7 @@ pages:
   nav:
     section: Mod 教程
     order: 31
-    group: 从零起步
+    group: 起步与基础
 - id: mods.quickstart
   title: 10-Minute Quickstart
   language: en
@@ -937,7 +937,7 @@ pages:
   translation_group: mods.quickstart
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 996c43b10e784af05be08ef013acfaee12474d7a4778f121b17877d062782c96
+  translation_source_fingerprint: 813713bdf6b4bc17afcf0f5dc722d522d64fb7c6507f94220a17492e944afa77
   prerequisites:
   - mods.index
   depends_on: []
@@ -958,9 +958,243 @@ pages:
   nav:
     section: Modding Tutorials
     order: 31
-    group: Start Building
+    group: Basics
+- id: mods.layout-and-loading
+  title: Mod 目录与加载规则
+  language: zh_CN
+  path: mods/layout-and-loading.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/LUA_FIRST_PLATFORM.md
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/mod.lua
+  - data/mods/Lua_First_Example/main.lua
+  source_symbols:
+  - ModDefinition
+  - CcbModsApi
+  - CcbOptionsApi
+  - CcbRegistryApi
+  - CcbSafetyApi
+  source_queries: []
+  source_fingerprint: c0ee6b05cb96d0b81d8f0e863c8345d7b3264dd33890b8aa3f55211d58ebe6c7
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.layout-and-loading
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 4dd5701afd0fbfc101482094304f58a59a9bc16e62fe4be83899ade6310aa7e6
+  prerequisites:
+  - mods.quickstart
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 32
+    group: 起步与基础
+- id: mods.layout-and-loading
+  title: Mod Layout & Load Rules
+  language: en
+  path: mods/layout-and-loading.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/LUA_FIRST_PLATFORM.md
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/mod.lua
+  - data/mods/Lua_First_Example/main.lua
+  source_symbols:
+  - ModDefinition
+  - CcbModsApi
+  - CcbOptionsApi
+  - CcbRegistryApi
+  - CcbSafetyApi
+  source_queries: []
+  source_fingerprint: c0ee6b05cb96d0b81d8f0e863c8345d7b3264dd33890b8aa3f55211d58ebe6c7
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.layout-and-loading
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 4dd5701afd0fbfc101482094304f58a59a9bc16e62fe4be83899ade6310aa7e6
+  prerequisites:
+  - mods.quickstart
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 32
+    group: Basics
+- id: mods.editing-vanilla-and-i18n
+  title: 修改原版与多语言
+  language: zh_CN
+  path: mods/editing-vanilla-and-i18n.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/lua/reference/ccb_platform_api_v1.json
+  - src/scripting/lua_platform/runtime/transaction_lifecycle.cpp
+  source_symbols:
+  - edit_item
+  - upsert_item
+  - retire_recipe
+  - plural_text
+  - CcbPlatformTextApi
+  source_queries: []
+  source_fingerprint: 2ca636ca97b2aa3fe3e8cfdf7f78d52b9dbe73745d39febbcf0cf25447783e45
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.editing-vanilla-and-i18n
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: e3841846c3df17672835eb39d6d956768fbed0610aa05e2c0e7a7f0362f432c9
+  prerequisites:
+  - mods.layout-and-loading
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 33
+    group: 起步与基础
+- id: mods.editing-vanilla-and-i18n
+  title: Editing Vanilla & Localization
+  language: en
+  path: mods/editing-vanilla-and-i18n.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/lua/reference/ccb_platform_api_v1.json
+  - src/scripting/lua_platform/runtime/transaction_lifecycle.cpp
+  source_symbols:
+  - edit_item
+  - upsert_item
+  - retire_recipe
+  - plural_text
+  - CcbPlatformTextApi
+  source_queries: []
+  source_fingerprint: 2ca636ca97b2aa3fe3e8cfdf7f78d52b9dbe73745d39febbcf0cf25447783e45
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.editing-vanilla-and-i18n
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: e3841846c3df17672835eb39d6d956768fbed0610aa05e2c0e7a7f0362f432c9
+  prerequisites:
+  - mods.layout-and-loading
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 33
+    group: Basics
 - id: mods.content-data-lua
-  title: 添加物品、配方与怪物
+  title: 普通物品、工具与批量配置
   language: zh_CN
   path: mods/content-data-lua.md
   status: active
@@ -1004,7 +1238,7 @@ pages:
   translation_group: mods.content-data-lua
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 52849bc764ebf383f41815fab155a4d894fdaf0c7c1383e828d10ef6543bf726
+  translation_source_fingerprint: f4b41b960bf25f45e0923317b654681fdb94dc39ca1f016496b0e4cab5537c91
   prerequisites:
   - mods.quickstart
   depends_on: []
@@ -1022,10 +1256,10 @@ pages:
   stale_reason: null
   nav:
     section: Mod 教程
-    order: 32
-    group: 从零起步
+    order: 34
+    group: 物品、装备与制造
 - id: mods.content-data-lua
-  title: Items, Recipes & Monsters
+  title: Items, Tools & Static Data
   language: en
   path: mods/content-data-lua.md
   status: active
@@ -1069,7 +1303,7 @@ pages:
   translation_group: mods.content-data-lua
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 52849bc764ebf383f41815fab155a4d894fdaf0c7c1383e828d10ef6543bf726
+  translation_source_fingerprint: f4b41b960bf25f45e0923317b654681fdb94dc39ca1f016496b0e4cab5537c91
   prerequisites:
   - mods.quickstart
   depends_on: []
@@ -1087,10 +1321,352 @@ pages:
   stale_reason: null
   nav:
     section: Modding Tutorials
-    order: 32
-    group: Start Building
+    order: 34
+    group: Items, Gear & Crafting
+- id: mods.weapons-guns-and-ammo
+  title: 武器、枪械与弹药弹匣
+  language: zh_CN
+  path: mods/weapons-guns-and-ammo.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/items_and_tools.lua
+  source_symbols:
+  - AmmunitionType
+  - AmmoEffect
+  - GunMod
+  - magazine_well
+  - melee_damage
+  source_queries: []
+  source_fingerprint: 86575adc32842c3b5ecd05bc0a322dd6ec99c0c11a446f65a80afe525cde39f6
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.weapons-guns-and-ammo
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: db53bf201221136eb2a3b43b4ed4c49540c745bde8660431497cff1f29f367d3
+  prerequisites:
+  - mods.content-data-lua
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 35
+    group: 物品、装备与制造
+- id: mods.weapons-guns-and-ammo
+  title: Weapons, Guns & Ammo
+  language: en
+  path: mods/weapons-guns-and-ammo.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/items_and_tools.lua
+  source_symbols:
+  - AmmunitionType
+  - AmmoEffect
+  - GunMod
+  - magazine_well
+  - melee_damage
+  source_queries: []
+  source_fingerprint: 86575adc32842c3b5ecd05bc0a322dd6ec99c0c11a446f65a80afe525cde39f6
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.weapons-guns-and-ammo
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: db53bf201221136eb2a3b43b4ed4c49540c745bde8660431497cff1f29f367d3
+  prerequisites:
+  - mods.content-data-lua
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 35
+    group: Items, Gear & Crafting
+- id: mods.armor-and-pockets
+  title: 护甲穿戴与多口袋容器
+  language: zh_CN
+  path: mods/armor-and-pockets.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/items_and_tools.lua
+  source_symbols:
+  - armor_portion
+  - container_pocket
+  - CcbInventoryApi
+  - CcbEquipmentApi
+  - CcbItemsApi
+  source_queries: []
+  source_fingerprint: 86575adc32842c3b5ecd05bc0a322dd6ec99c0c11a446f65a80afe525cde39f6
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.armor-and-pockets
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 305e8e04a4a4017820221d39d890b2dc58dee2ec7b4094fb1987677aaf3b6f3c
+  prerequisites:
+  - mods.content-data-lua
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 36
+    group: 物品、装备与制造
+- id: mods.armor-and-pockets
+  title: Armor & Multi-Pocket Gear
+  language: en
+  path: mods/armor-and-pockets.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/items_and_tools.lua
+  source_symbols:
+  - armor_portion
+  - container_pocket
+  - CcbInventoryApi
+  - CcbEquipmentApi
+  - CcbItemsApi
+  source_queries: []
+  source_fingerprint: 86575adc32842c3b5ecd05bc0a322dd6ec99c0c11a446f65a80afe525cde39f6
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.armor-and-pockets
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 305e8e04a4a4017820221d39d890b2dc58dee2ec7b4094fb1987677aaf3b6f3c
+  prerequisites:
+  - mods.content-data-lua
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 36
+    group: Items, Gear & Crafting
+- id: mods.recipes-and-construction
+  title: 合成配方、拆解与建造
+  language: zh_CN
+  path: mods/recipes-and-construction.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/recipes_and_crafting.lua
+  source_symbols:
+  - Requirement
+  - Recipe
+  - Construction
+  - CcbRecipesApi
+  - CcbCraftingApi
+  source_queries: []
+  source_fingerprint: b4342c5c7ac26c6c557c7ceb4d3886a895008b835afe54ed7a26d2feda27a662
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.recipes-and-construction
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: ab3ac81813f9521d2239c68ad4918ae3d9aa8c6d029eb324d8eae6a70b4f4967
+  prerequisites:
+  - mods.content-data-lua
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 37
+    group: 物品、装备与制造
+- id: mods.recipes-and-construction
+  title: Recipes, Disassembly & Building
+  language: en
+  path: mods/recipes-and-construction.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/recipes_and_crafting.lua
+  source_symbols:
+  - Requirement
+  - Recipe
+  - Construction
+  - CcbRecipesApi
+  - CcbCraftingApi
+  source_queries: []
+  source_fingerprint: b4342c5c7ac26c6c557c7ceb4d3886a895008b835afe54ed7a26d2feda27a662
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.recipes-and-construction
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: ab3ac81813f9521d2239c68ad4918ae3d9aa8c6d029eb324d8eae6a70b4f4967
+  prerequisites:
+  - mods.content-data-lua
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 37
+    group: Items, Gear & Crafting
 - id: mods.scripting-and-services
-  title: 给游戏写逻辑
+  title: 角色属性、技能与日常活动
   language: zh_CN
   path: mods/scripting-and-services.md
   status: active
@@ -1129,7 +1705,7 @@ pages:
   translation_group: mods.scripting-and-services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7b98ab45f8a9a2ee621822c4807163d62e8a348df7b8d1bff9cacd717b736214
+  translation_source_fingerprint: 70e654bd6c8cebbd4f68ba243b458fd6de87d9add3f5ae745bce11f578ee32ff
   prerequisites:
   - mods.content-data-lua
   depends_on: []
@@ -1147,10 +1723,10 @@ pages:
   stale_reason: null
   nav:
     section: Mod 教程
-    order: 33
-    group: 从零起步
+    order: 38
+    group: 角色、生存与超凡能力
 - id: mods.scripting-and-services
-  title: Scripting Gameplay Logic
+  title: Character Stats, Skills & Actions
   language: en
   path: mods/scripting-and-services.md
   status: active
@@ -1189,7 +1765,7 @@ pages:
   translation_group: mods.scripting-and-services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 7b98ab45f8a9a2ee621822c4807163d62e8a348df7b8d1bff9cacd717b736214
+  translation_source_fingerprint: 70e654bd6c8cebbd4f68ba243b458fd6de87d9add3f5ae745bce11f578ee32ff
   prerequisites:
   - mods.content-data-lua
   depends_on: []
@@ -1207,10 +1783,1162 @@ pages:
   stale_reason: null
   nav:
     section: Modding Tutorials
-    order: 33
-    group: Start Building
+    order: 38
+    group: Characters, Survival & Powers
+- id: mods.food-medicine-and-wounds
+  title: 食物医药、生理与伤口医疗
+  language: zh_CN
+  path: mods/food-medicine-and-wounds.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/runtime/nano_tonic.lua
+  source_symbols:
+  - CcbNeedsApi
+  - CcbMoraleApi
+  - CcbVitaminsApi
+  - CcbAddictionsApi
+  - CcbPlatformWoundsApi
+  source_queries: []
+  source_fingerprint: 448640614834e1e256a9388ea36ec79f7d89f8d2c679b47a7a8950ca562c3f9e
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.food-medicine-and-wounds
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 4f9a63107967b748afa3a7837c0f3cfd2639b7679d51803cddc1deb18d7464a4
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 39
+    group: 角色、生存与超凡能力
+- id: mods.food-medicine-and-wounds
+  title: Food, Medicine, Needs & Wounds
+  language: en
+  path: mods/food-medicine-and-wounds.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/runtime/nano_tonic.lua
+  source_symbols:
+  - CcbNeedsApi
+  - CcbMoraleApi
+  - CcbVitaminsApi
+  - CcbAddictionsApi
+  - CcbPlatformWoundsApi
+  source_queries: []
+  source_fingerprint: 448640614834e1e256a9388ea36ec79f7d89f8d2c679b47a7a8950ca562c3f9e
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.food-medicine-and-wounds
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 4f9a63107967b748afa3a7837c0f3cfd2639b7679d51803cddc1deb18d7464a4
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 39
+    group: Characters, Survival & Powers
+- id: mods.effects-mutations-and-bionics
+  title: 状态效果、突变与仿生插件
+  language: zh_CN
+  path: mods/effects-mutations-and-bionics.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/mutations_and_traits.lua
+  source_symbols:
+  - EffectType
+  - CcbEffectsApi
+  - Mutation
+  - CcbMutationsApi
+  - CcbBionicsApi
+  source_queries: []
+  source_fingerprint: 66f3dc35413a03e48bfd8cfb9d251d79d0ababff9774d8604f26cb4ad8af1c05
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.effects-mutations-and-bionics
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: b0e4c227e2c7812c7c725d2d016555b02d357200c44532eadc75be2300e0e4cb
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 40
+    group: 角色、生存与超凡能力
+- id: mods.effects-mutations-and-bionics
+  title: Effects, Mutations & Bionics
+  language: en
+  path: mods/effects-mutations-and-bionics.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/mutations_and_traits.lua
+  source_symbols:
+  - EffectType
+  - CcbEffectsApi
+  - Mutation
+  - CcbMutationsApi
+  - CcbBionicsApi
+  source_queries: []
+  source_fingerprint: 66f3dc35413a03e48bfd8cfb9d251d79d0ababff9774d8604f26cb4ad8af1c05
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.effects-mutations-and-bionics
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: b0e4c227e2c7812c7c725d2d016555b02d357200c44532eadc75be2300e0e4cb
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 40
+    group: Characters, Survival & Powers
+- id: mods.spells-and-martial-arts
+  title: 法术系统、附魔与武术流派
+  language: zh_CN
+  path: mods/spells-and-martial-arts.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/magic_and_spells.lua
+  source_symbols:
+  - Spell
+  - Enchantment
+  - CcbSpellsApi
+  - MartialArt
+  - CcbMartialArtsApi
+  source_queries: []
+  source_fingerprint: 9d782c68ee17ab8c90fb119460c1277077788a5f8845bbc533553d603126b7c9
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.spells-and-martial-arts
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 6db77035902c1c4c9937c7b98570ac7b768dff01b088bd02c09c7f5496c81826
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 41
+    group: 角色、生存与超凡能力
+- id: mods.spells-and-martial-arts
+  title: Spells, Enchantments & Martial Arts
+  language: en
+  path: mods/spells-and-martial-arts.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/magic_and_spells.lua
+  source_symbols:
+  - Spell
+  - Enchantment
+  - CcbSpellsApi
+  - MartialArt
+  - CcbMartialArtsApi
+  source_queries: []
+  source_fingerprint: 9d782c68ee17ab8c90fb119460c1277077788a5f8845bbc533553d603126b7c9
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.spells-and-martial-arts
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 6db77035902c1c4c9937c7b98570ac7b768dff01b088bd02c09c7f5496c81826
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 41
+    group: Characters, Survival & Powers
+- id: mods.monsters-loot-and-hordes
+  title: 怪物、掉落表与大地图尸潮
+  language: zh_CN
+  path: mods/monsters-loot-and-hordes.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/monsters_and_ai.lua
+  source_symbols:
+  - Monster
+  - ItemGroup
+  - CcbMonstersApi
+  - CcbSpawnsApi
+  - CcbHordesApi
+  source_queries: []
+  source_fingerprint: 482d54c92db8a6c874a76c35a166c0d66944c5722c57e5384200320c03436f9b
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.monsters-loot-and-hordes
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 54e369df4f6491ae3ac140e99bc71522aaf14bb6530f6cea1c9d0233bf2e75a7
+  prerequisites:
+  - mods.content-data-lua
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 42
+    group: 世界、怪物、载具与特殊环境
+- id: mods.monsters-loot-and-hordes
+  title: Monsters, Loot Tables & Hordes
+  language: en
+  path: mods/monsters-loot-and-hordes.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/content/monsters_and_ai.lua
+  source_symbols:
+  - Monster
+  - ItemGroup
+  - CcbMonstersApi
+  - CcbSpawnsApi
+  - CcbHordesApi
+  source_queries: []
+  source_fingerprint: 482d54c92db8a6c874a76c35a166c0d66944c5722c57e5384200320c03436f9b
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.monsters-loot-and-hordes
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 54e369df4f6491ae3ac140e99bc71522aaf14bb6530f6cea1c9d0233bf2e75a7
+  prerequisites:
+  - mods.content-data-lua
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 42
+    group: World, Monsters, Vehicles & Space
+- id: mods.local-map-and-mapgen
+  title: 局部地图、坐标与建筑生成
+  language: zh_CN
+  path: mods/local-map-and-mapgen.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - src/scripting/lua_platform/world/world_coords_queries.cpp
+  - src/scripting/lua_platform/world/world_map_mutate.cpp
+  source_symbols:
+  - CcbCoordsApi
+  - CcbMapApi
+  - CcbWorldApi
+  - CcbRelocationApi
+  - ScriptMapgenContext
+  source_queries: []
+  source_fingerprint: 245ab68e55fb5c9afc3c7ee7ba45076ba31971502d23577d26ef8431ff3a7ec0
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.local-map-and-mapgen
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: b402da892e5dc7d35923cd0149ba3c92fd4e0228320780e90113387a1aa8763e
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 43
+    group: 世界、怪物、载具与特殊环境
+- id: mods.local-map-and-mapgen
+  title: Local Map, Coords & Mapgen
+  language: en
+  path: mods/local-map-and-mapgen.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - src/scripting/lua_platform/world/world_coords_queries.cpp
+  - src/scripting/lua_platform/world/world_map_mutate.cpp
+  source_symbols:
+  - CcbCoordsApi
+  - CcbMapApi
+  - CcbWorldApi
+  - CcbRelocationApi
+  - ScriptMapgenContext
+  source_queries: []
+  source_fingerprint: 245ab68e55fb5c9afc3c7ee7ba45076ba31971502d23577d26ef8431ff3a7ec0
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.local-map-and-mapgen
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: b402da892e5dc7d35923cd0149ba3c92fd4e0228320780e90113387a1aa8763e
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 43
+    group: World, Monsters, Vehicles & Space
+- id: mods.overmap-zones-and-weather
+  title: 大地图、功能区与天气气候
+  language: zh_CN
+  path: mods/overmap-zones-and-weather.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - src/scripting/lua_platform/weather/weather_forecast.cpp
+  - src/scripting/lua_platform/zones/zone_create.cpp
+  source_symbols:
+  - CcbOvermapApi
+  - CcbZonesApi
+  - CcbWeatherApi
+  - WeatherType
+  source_queries: []
+  source_fingerprint: fc692aec661a51c758e5d6b4d6c4f48cf2eafa68f83262788336a00a4639066e
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.overmap-zones-and-weather
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 33a4a5f8bf7f098331a31b4a7e7d3d4c6a56729fba18e74da9430e90c80944d5
+  prerequisites:
+  - mods.local-map-and-mapgen
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 44
+    group: 世界、怪物、载具与特殊环境
+- id: mods.overmap-zones-and-weather
+  title: Overmap, Zones & Weather
+  language: en
+  path: mods/overmap-zones-and-weather.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - src/scripting/lua_platform/weather/weather_forecast.cpp
+  - src/scripting/lua_platform/zones/zone_create.cpp
+  source_symbols:
+  - CcbOvermapApi
+  - CcbZonesApi
+  - CcbWeatherApi
+  - WeatherType
+  source_queries: []
+  source_fingerprint: fc692aec661a51c758e5d6b4d6c4f48cf2eafa68f83262788336a00a4639066e
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.overmap-zones-and-weather
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 33a4a5f8bf7f098331a31b4a7e7d3d4c6a56729fba18e74da9430e90c80944d5
+  prerequisites:
+  - mods.local-map-and-mapgen
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 44
+    group: World, Monsters, Vehicles & Space
+- id: mods.vehicles-and-space
+  title: 载具改装与近地轨道太空
+  language: zh_CN
+  path: mods/vehicles-and-space.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - src/scripting/lua_platform/vehicles/vehicle_live.cpp
+  source_symbols:
+  - Vehicle
+  - VehiclePart
+  - CcbVehiclesApi
+  - CcbSpaceApi
+  - CcbEnvironmentModelsApi
+  source_queries: []
+  source_fingerprint: ec209aa034e0cdb482fb1702fa6b8cb5d7304777e3b062c45791cb1488dcb4fb
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.vehicles-and-space
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 4438ae5de6954408a3b5eb8dd877f82c0d64b95b3684ebc6a7f27b23e8b0bbef
+  prerequisites:
+  - mods.local-map-and-mapgen
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 45
+    group: 世界、怪物、载具与特殊环境
+- id: mods.vehicles-and-space
+  title: Vehicles & Orbital Space
+  language: en
+  path: mods/vehicles-and-space.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - src/scripting/lua_platform/vehicles/vehicle_live.cpp
+  source_symbols:
+  - Vehicle
+  - VehiclePart
+  - CcbVehiclesApi
+  - CcbSpaceApi
+  - CcbEnvironmentModelsApi
+  source_queries: []
+  source_fingerprint: ec209aa034e0cdb482fb1702fa6b8cb5d7304777e3b062c45791cb1488dcb4fb
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.vehicles-and-space
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 4438ae5de6954408a3b5eb8dd877f82c0d64b95b3684ebc6a7f27b23e8b0bbef
+  prerequisites:
+  - mods.local-map-and-mapgen
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 45
+    group: World, Monsters, Vehicles & Space
+- id: mods.npcs-factions-and-camps
+  title: NPC、队友、派系与营地
+  language: zh_CN
+  path: mods/npcs-factions-and-camps.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - src/scripting/lua_platform/camps/camps_core.cpp
+  - src/scripting/lua_platform/trade/trade_service.cpp
+  source_symbols:
+  - CcbNpcsApi
+  - CcbFollowersApi
+  - CcbFactionsApi
+  - CcbTradeApi
+  - CcbCampsApi
+  source_queries: []
+  source_fingerprint: 16c298cac245aa117cf95125e530ae53b3d7e7f8d17cc618a59c1b5c68869333
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.npcs-factions-and-camps
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: be7b37a1e8fac9c1761d7b5377884800f17bf9856b802e380912c5736909285c
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 46
+    group: NPC、界面与工程进阶
+- id: mods.npcs-factions-and-camps
+  title: NPCs, Followers, Factions & Camps
+  language: en
+  path: mods/npcs-factions-and-camps.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - src/scripting/lua_platform/camps/camps_core.cpp
+  - src/scripting/lua_platform/trade/trade_service.cpp
+  source_symbols:
+  - CcbNpcsApi
+  - CcbFollowersApi
+  - CcbFactionsApi
+  - CcbTradeApi
+  - CcbCampsApi
+  source_queries: []
+  source_fingerprint: 16c298cac245aa117cf95125e530ae53b3d7e7f8d17cc618a59c1b5c68869333
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.npcs-factions-and-camps
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: be7b37a1e8fac9c1761d7b5377884800f17bf9856b802e380912c5736909285c
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 46
+    group: NPCs, UI & Engineering
+- id: mods.dialogue-and-mapgen
+  title: 对话树、动态台词与任务链
+  language: zh_CN
+  path: mods/dialogue-and-mapgen.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Sky_Island/raid_information.lua
+  source_symbols:
+  - CcbPlatformDialogueApi.register_topic
+  - CcbPlatformDialogueApi.extend_topic
+  - CcbPlatformDialogueApi.limits
+  - PlatformDialogueContext
+  - ScriptMapgenContext
+  - MapgenPatch
+  - CcbMapgenApi.apply
+  - CcbMapgenApi.run_update
+  - CcbMapgenApi.on_postprocess
+  source_queries: []
+  source_fingerprint: e2c29ed5170d2bbf7f5c541fe9924d2a83045e20eb1ad1a6da6fb2eb66ce9867
+  authority: api-contract
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.dialogue-and-mapgen
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 5695fb51603f7d9947b7a4c5e4bbf160ebe5145ca586b02d5cff7a08e8150f9a
+  prerequisites:
+  - mods.native-hooks-and-events
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: high
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 47
+    group: NPC、界面与工程进阶
+- id: mods.dialogue-and-mapgen
+  title: Dialogue Trees, Lore & Missions
+  language: en
+  path: mods/dialogue-and-mapgen.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Sky_Island/raid_information.lua
+  source_symbols:
+  - CcbPlatformDialogueApi.register_topic
+  - CcbPlatformDialogueApi.extend_topic
+  - CcbPlatformDialogueApi.limits
+  - PlatformDialogueContext
+  - ScriptMapgenContext
+  - MapgenPatch
+  - CcbMapgenApi.apply
+  - CcbMapgenApi.run_update
+  - CcbMapgenApi.on_postprocess
+  source_queries: []
+  source_fingerprint: e2c29ed5170d2bbf7f5c541fe9924d2a83045e20eb1ad1a6da6fb2eb66ce9867
+  authority: api-contract
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.dialogue-and-mapgen
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 5695fb51603f7d9947b7a4c5e4bbf160ebe5145ca586b02d5cff7a08e8150f9a
+  prerequisites:
+  - mods.native-hooks-and-events
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: high
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 47
+    group: NPCs, UI & Engineering
+- id: mods.ui-canvas-and-media
+  title: 弹窗菜单、画布与音效贴图
+  language: zh_CN
+  path: mods/ui-canvas-and-media.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/runtime/tutorial_ui.lua
+  source_symbols:
+  - CcbPlatformPresentation
+  - PlatformCanvasContext
+  - CcbPlatformInteractionApi
+  - CcbPlatformSoundApi
+  - CcbPlatformTilesetApi
+  source_queries: []
+  source_fingerprint: 0c8a8de5c06e981a6e148fda467d5ff6e3f3fcf7d6dfe3143cc8a66e298aa992
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.ui-canvas-and-media
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 93f8b3463ceed1350d233b8f18f5bb5d8bc7290ea686d09cd2be26cf6478cdcf
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Mod 教程
+    order: 48
+    group: NPC、界面与工程进阶
+- id: mods.ui-canvas-and-media
+  title: Menus, Canvas UI & Sound
+  language: en
+  path: mods/ui-canvas-and-media.md
+  status: active
+  doc_type: tutorial
+  audiences:
+  - mod-author
+  - api-user
+  - new-contributor
+  owners:
+  - CCB maintainers
+  reviewers:
+  - Documentation reviewers
+  review_interval_days: 90
+  last_human_reviewer: Pending human review
+  source_paths:
+  - data/lua/types/ccb_platform_v1.d.lua
+  - data/mods/Lua_First_Example/runtime/tutorial_ui.lua
+  source_symbols:
+  - CcbPlatformPresentation
+  - PlatformCanvasContext
+  - CcbPlatformInteractionApi
+  - CcbPlatformSoundApi
+  - CcbPlatformTilesetApi
+  source_queries: []
+  source_fingerprint: 0c8a8de5c06e981a6e148fda467d5ff6e3f3fcf7d6dfe3143cc8a66e298aa992
+  authority: source-and-tests
+  verified_commit: 190733344837853438b0954ab27d54926f060802
+  verified_at: '2026-12-27'
+  generated: false
+  generated_by: null
+  include_in_search: true
+  include_in_ai_index: true
+  translation_group: mods.ui-canvas-and-media
+  translation_status: current
+  translation_stale_since: null
+  translation_source_fingerprint: 93f8b3463ceed1350d233b8f18f5bb5d8bc7290ea686d09cd2be26cf6478cdcf
+  prerequisites:
+  - mods.scripting-and-services
+  depends_on: []
+  redirect_from: []
+  supersedes: []
+  license: CC-BY-SA-3.0
+  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
+  example_validation_ids: []
+  api_version: '1'
+  deprecated: false
+  deprecation_replacement: null
+  risk_group: mods
+  risk_level: normal
+  pending_source_pr: null
+  stale_reason: null
+  nav:
+    section: Modding Tutorials
+    order: 48
+    group: NPCs, UI & Engineering
 - id: mods.native-hooks-and-events
-  title: 监听游戏事件
+  title: 事件钩子、存档迁移与联机
   language: zh_CN
   path: mods/native-hooks-and-events.md
   status: active
@@ -1251,7 +2979,7 @@ pages:
   translation_group: mods.native-hooks-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9cd5089d13843e0cc58abd48b4f6ef4c03bba61a0a5486f4fa92d1243f3c63dd
+  translation_source_fingerprint: 780fb55d1a42cd05ecc847109ffb8ffe0f42c01453caac59567b7e4fca70d049
   prerequisites:
   - mods.scripting-and-services
   depends_on: []
@@ -1269,10 +2997,10 @@ pages:
   stale_reason: null
   nav:
     section: Mod 教程
-    order: 34
-    group: 进阶玩法
+    order: 49
+    group: NPC、界面与工程进阶
 - id: mods.native-hooks-and-events
-  title: Events & Hooks
+  title: Hooks, Save State & Co-op
   language: en
   path: mods/native-hooks-and-events.md
   status: active
@@ -1313,7 +3041,7 @@ pages:
   translation_group: mods.native-hooks-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9cd5089d13843e0cc58abd48b4f6ef4c03bba61a0a5486f4fa92d1243f3c63dd
+  translation_source_fingerprint: 780fb55d1a42cd05ecc847109ffb8ffe0f42c01453caac59567b7e4fca70d049
   prerequisites:
   - mods.scripting-and-services
   depends_on: []
@@ -1331,132 +3059,10 @@ pages:
   stale_reason: null
   nav:
     section: Modding Tutorials
-    order: 34
-    group: Going Further
-- id: mods.dialogue-and-mapgen
-  title: NPC 对话与地图生成
-  language: zh_CN
-  path: mods/dialogue-and-mapgen.md
-  status: active
-  doc_type: tutorial
-  audiences:
-  - mod-author
-  - api-user
-  - new-contributor
-  owners:
-  - CCB maintainers
-  reviewers:
-  - Documentation reviewers
-  review_interval_days: 90
-  last_human_reviewer: Pending human review
-  source_paths:
-  - data/lua/types/ccb_platform_v1.d.lua
-  - data/mods/Sky_Island/raid_information.lua
-  source_symbols:
-  - CcbPlatformDialogueApi.register_topic
-  - CcbPlatformDialogueApi.extend_topic
-  - CcbPlatformDialogueApi.limits
-  - PlatformDialogueContext
-  - ScriptMapgenContext
-  - MapgenPatch
-  - CcbMapgenApi.apply
-  - CcbMapgenApi.run_update
-  - CcbMapgenApi.on_postprocess
-  source_queries: []
-  source_fingerprint: e2c29ed5170d2bbf7f5c541fe9924d2a83045e20eb1ad1a6da6fb2eb66ce9867
-  authority: api-contract
-  verified_commit: 190733344837853438b0954ab27d54926f060802
-  verified_at: '2026-12-27'
-  generated: false
-  generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
-  translation_group: mods.dialogue-and-mapgen
-  translation_status: current
-  translation_stale_since: null
-  translation_source_fingerprint: 96f44ac6cf2d4938e6d621d4d067d2d7a834e55d74ba6de3e2e7801bcc5e0e2a
-  prerequisites:
-  - mods.native-hooks-and-events
-  depends_on: []
-  redirect_from: []
-  supersedes: []
-  license: CC-BY-SA-3.0
-  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
-  example_validation_ids: []
-  api_version: '1'
-  deprecated: false
-  deprecation_replacement: null
-  risk_group: mods
-  risk_level: high
-  pending_source_pr: null
-  stale_reason: null
-  nav:
-    section: Mod 教程
-    order: 35
-    group: 进阶玩法
-- id: mods.dialogue-and-mapgen
-  title: NPC Dialogue & Mapgen
-  language: en
-  path: mods/dialogue-and-mapgen.md
-  status: active
-  doc_type: tutorial
-  audiences:
-  - mod-author
-  - api-user
-  - new-contributor
-  owners:
-  - CCB maintainers
-  reviewers:
-  - Documentation reviewers
-  review_interval_days: 90
-  last_human_reviewer: Pending human review
-  source_paths:
-  - data/lua/types/ccb_platform_v1.d.lua
-  - data/mods/Sky_Island/raid_information.lua
-  source_symbols:
-  - CcbPlatformDialogueApi.register_topic
-  - CcbPlatformDialogueApi.extend_topic
-  - CcbPlatformDialogueApi.limits
-  - PlatformDialogueContext
-  - ScriptMapgenContext
-  - MapgenPatch
-  - CcbMapgenApi.apply
-  - CcbMapgenApi.run_update
-  - CcbMapgenApi.on_postprocess
-  source_queries: []
-  source_fingerprint: e2c29ed5170d2bbf7f5c541fe9924d2a83045e20eb1ad1a6da6fb2eb66ce9867
-  authority: api-contract
-  verified_commit: 190733344837853438b0954ab27d54926f060802
-  verified_at: '2026-12-27'
-  generated: false
-  generated_by: null
-  include_in_search: true
-  include_in_ai_index: true
-  translation_group: mods.dialogue-and-mapgen
-  translation_status: current
-  translation_stale_since: null
-  translation_source_fingerprint: 96f44ac6cf2d4938e6d621d4d067d2d7a834e55d74ba6de3e2e7801bcc5e0e2a
-  prerequisites:
-  - mods.native-hooks-and-events
-  depends_on: []
-  redirect_from: []
-  supersedes: []
-  license: CC-BY-SA-3.0
-  attribution: CCB contributors; verified against Cataclysm-Cleanwater-Bomb source.
-  example_validation_ids: []
-  api_version: '1'
-  deprecated: false
-  deprecation_replacement: null
-  risk_group: mods
-  risk_level: high
-  pending_source_pr: null
-  stale_reason: null
-  nav:
-    section: Modding Tutorials
-    order: 35
-    group: Going Further
+    order: 49
+    group: NPCs, UI & Engineering
 - id: mods.debugging-and-testing
-  title: 调试、热重载与补全
+  title: 调试、热重载、补全与测试
   language: zh_CN
   path: mods/debugging-and-testing.md
   status: active
@@ -1500,7 +3106,7 @@ pages:
   translation_group: mods.debugging-and-testing
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4268d46cf94c37340bd5c4f8bb84f19945741149b0e3657c013d6a1c49f21b84
+  translation_source_fingerprint: 196c375f7fcf2428b27cb355554220371b78c83ea3d4dc6908c40e72e67ac882
   prerequisites:
   - mods.dialogue-and-mapgen
   depends_on: []
@@ -1520,10 +3126,10 @@ pages:
   stale_reason: null
   nav:
     section: Mod 教程
-    order: 36
-    group: 进阶玩法
+    order: 50
+    group: NPC、界面与工程进阶
 - id: mods.debugging-and-testing
-  title: Debug, Reload & Testing
+  title: Debug, Hot-Reload & Testing
   language: en
   path: mods/debugging-and-testing.md
   status: active
@@ -1567,7 +3173,7 @@ pages:
   translation_group: mods.debugging-and-testing
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4268d46cf94c37340bd5c4f8bb84f19945741149b0e3657c013d6a1c49f21b84
+  translation_source_fingerprint: 196c375f7fcf2428b27cb355554220371b78c83ea3d4dc6908c40e72e67ac882
   prerequisites:
   - mods.dialogue-and-mapgen
   depends_on: []
@@ -1587,8 +3193,8 @@ pages:
   stale_reason: null
   nav:
     section: Modding Tutorials
-    order: 36
-    group: Going Further
+    order: 50
+    group: NPCs, UI & Engineering
 - id: mods.upstream-content-sync
   title: 核心与随附 Mod 数据同步草稿
   language: zh_CN
@@ -1642,8 +3248,8 @@ pages:
   stale_reason: null
   nav:
     section: Mod 教程
-    order: 49
-    group: 进阶玩法
+    order: 59
+    group: NPC、界面与工程进阶
 - id: mods.upstream-content-sync
   title: 'Draft: core and bundled Mod content synchronization'
   language: en
@@ -1697,8 +3303,8 @@ pages:
   stale_reason: null
   nav:
     section: Modding Tutorials
-    order: 49
-    group: Going Further
+    order: 59
+    group: NPCs, UI & Engineering
 - id: api.lua.v1.index
   title: Mod API 首页
   language: zh_CN
@@ -1736,7 +3342,7 @@ pages:
   translation_group: api.lua.v1.index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 66e51e142e7baee65aa1baa31dbd85331c1545b83d1de6a0726981ac2a7113bd
+  translation_source_fingerprint: f02e676f8293e72298579933250d3dca0f0e5b143dcbfbf42689e04d43f7fd8c
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -1791,7 +3397,7 @@ pages:
   translation_group: api.lua.v1.index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 66e51e142e7baee65aa1baa31dbd85331c1545b83d1de6a0726981ac2a7113bd
+  translation_source_fingerprint: f02e676f8293e72298579933250d3dca0f0e5b143dcbfbf42689e04d43f7fd8c
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -1846,7 +3452,7 @@ pages:
   translation_group: api.lua.v1.cheatsheet
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: fab9c7e72fd2211adb0fdae5b547634f19cf2287c7d7cb6bc8a93ba1a8503140
+  translation_source_fingerprint: ac6e744b2aacb30e87b60ec6b53cf34b55a5d2a68653b117e2b138ddf1cdd830
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -1903,7 +3509,7 @@ pages:
   translation_group: api.lua.v1.cheatsheet
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: fab9c7e72fd2211adb0fdae5b547634f19cf2287c7d7cb6bc8a93ba1a8503140
+  translation_source_fingerprint: ac6e744b2aacb30e87b60ec6b53cf34b55a5d2a68653b117e2b138ddf1cdd830
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -2213,7 +3819,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.items-and-recipes
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e560a01947619a858370e5bcc2c106ba873ab018d2a11dd296e1dc38b5f326da
+  translation_source_fingerprint: e77a05dd195f673ae2735b1674e3f4ad26774000b851c5421677e1620ed91476
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2273,7 +3879,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.items-and-recipes
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e560a01947619a858370e5bcc2c106ba873ab018d2a11dd296e1dc38b5f326da
+  translation_source_fingerprint: e77a05dd195f673ae2735b1674e3f4ad26774000b851c5421677e1620ed91476
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2336,7 +3942,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.active-items-buffs-and-tasks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4372526e91b1233f73f48bd1960c1771ceb8001655f37cff83af5cd3dd7c2432
+  translation_source_fingerprint: 8648ca2a1e9ea5a75a929ee9641d087b068254481004eedf8c242c578bc4b674
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2399,7 +4005,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.active-items-buffs-and-tasks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4372526e91b1233f73f48bd1960c1771ceb8001655f37cff83af5cd3dd7c2432
+  translation_source_fingerprint: 8648ca2a1e9ea5a75a929ee9641d087b068254481004eedf8c242c578bc4b674
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2460,7 +4066,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.monsters-and-mapgen
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 63e660991639af2a7ced46c3f0c73100b169d8c70f40f72ffddfebd6d6f2e1fb
+  translation_source_fingerprint: ebdad47725df25e4107403853757d22603f87e132f54c0d2d995c2e981bc1141
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2521,7 +4127,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.monsters-and-mapgen
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 63e660991639af2a7ced46c3f0c73100b169d8c70f40f72ffddfebd6d6f2e1fb
+  translation_source_fingerprint: ebdad47725df25e4107403853757d22603f87e132f54c0d2d995c2e981bc1141
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2581,7 +4187,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.dialogue-and-missions
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b9caf32a07016656721caf9a81c515e7b8ca916ff1f8f3ee2d1c999ec1f16441
+  translation_source_fingerprint: 166add9fbe0d360c9697a7b288381c9f857cc0a4d6119befd27bd93ad58b028a
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2641,7 +4247,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.dialogue-and-missions
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b9caf32a07016656721caf9a81c515e7b8ca916ff1f8f3ee2d1c999ec1f16441
+  translation_source_fingerprint: 166add9fbe0d360c9697a7b288381c9f857cc0a4d6119befd27bd93ad58b028a
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -2705,7 +4311,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.hooks-state-and-coop
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b22e0376ff96649c163492adb1a5f29e7cc0b20178769a091c01b70c556269c2
+  translation_source_fingerprint: e62804451f2f6b994fe0cd817b2000167992884766e63646702cc99de66d7887
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   depends_on: []
@@ -2769,7 +4375,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.hooks-state-and-coop
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b22e0376ff96649c163492adb1a5f29e7cc0b20178769a091c01b70c556269c2
+  translation_source_fingerprint: e62804451f2f6b994fe0cd817b2000167992884766e63646702cc99de66d7887
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   depends_on: []
@@ -2835,7 +4441,7 @@ pages:
   translation_group: api.lua.v1.reference.services-contracts
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5ced26066165cfb66efaea9692cdea6419304f96a5e24a498b58add33265fb6e
+  translation_source_fingerprint: b430da18e2db4c7f93170c0d49f1c1cae03e1e4ade9ee85d4cf5dfc1a6d140f0
   prerequisites:
   - api.lua.platform-v1.overview
   - api.lua.v1.reference.services
@@ -2902,7 +4508,7 @@ pages:
   translation_group: api.lua.v1.reference.services-contracts
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5ced26066165cfb66efaea9692cdea6419304f96a5e24a498b58add33265fb6e
+  translation_source_fingerprint: b430da18e2db4c7f93170c0d49f1c1cae03e1e4ade9ee85d4cf5dfc1a6d140f0
   prerequisites:
   - api.lua.platform-v1.overview
   - api.lua.v1.reference.services
@@ -2958,15 +4564,14 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: c08621ce66360c3da2475a7774e8c680ac52d248b0e92df4f3e063e06419fa95
+  translation_source_fingerprint: 1aa80152aed89cce9d19aa3d7475398346b4d3cb9e62278f69803d20a9a29074
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3014,15 +4619,14 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: c08621ce66360c3da2475a7774e8c680ac52d248b0e92df4f3e063e06419fa95
+  translation_source_fingerprint: 1aa80152aed89cce9d19aa3d7475398346b4d3cb9e62278f69803d20a9a29074
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3070,15 +4674,14 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d4f29ca3e72164ee031c873977c0195b5bd89a135f36e27f93af35b17ef870f4
+  translation_source_fingerprint: 9e164494c4bde342b4fa797bd105e87f9857d6c1afddec3a850dcc287a32cfeb
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3126,15 +4729,14 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d4f29ca3e72164ee031c873977c0195b5bd89a135f36e27f93af35b17ef870f4
+  translation_source_fingerprint: 9e164494c4bde342b4fa797bd105e87f9857d6c1afddec3a850dcc287a32cfeb
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3182,15 +4784,14 @@ pages:
   translation_group: api.lua.v1.reference.services-characters
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 853153326e82cff17e773abb4ffebfaf0e47eb41155573f2eae2d8741ddd2d81
+  translation_source_fingerprint: 74853ed187c7984e862c330cc839909b413c3f3ea9deaf860c0dfe7abc7dc383
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3238,15 +4839,14 @@ pages:
   translation_group: api.lua.v1.reference.services-characters
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 853153326e82cff17e773abb4ffebfaf0e47eb41155573f2eae2d8741ddd2d81
+  translation_source_fingerprint: 74853ed187c7984e862c330cc839909b413c3f3ea9deaf860c0dfe7abc7dc383
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3294,15 +4894,14 @@ pages:
   translation_group: api.lua.v1.reference.services-combat
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ce5fb9b228194fb0c61c216a5bf7d19d292b77946f43341bae4058f1597f232b
+  translation_source_fingerprint: f9ec28c4d9e7fbff7be5f53e7db454a6dc7e4f0e3bfc12378c8f4674e2c1b8ed
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3350,15 +4949,14 @@ pages:
   translation_group: api.lua.v1.reference.services-combat
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ce5fb9b228194fb0c61c216a5bf7d19d292b77946f43341bae4058f1597f232b
+  translation_source_fingerprint: f9ec28c4d9e7fbff7be5f53e7db454a6dc7e4f0e3bfc12378c8f4674e2c1b8ed
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3406,15 +5004,14 @@ pages:
   translation_group: api.lua.v1.reference.services-items
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 2e81d92abae03aa75cf15ceedb68d9acb28d39a5a894232f2bc28ef6ed717553
+  translation_source_fingerprint: d80df7ec9e988b1752583ac75498869ebd954e2835a1cebc8605eeb8a3a8c47c
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3462,15 +5059,14 @@ pages:
   translation_group: api.lua.v1.reference.services-items
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 2e81d92abae03aa75cf15ceedb68d9acb28d39a5a894232f2bc28ef6ed717553
+  translation_source_fingerprint: d80df7ec9e988b1752583ac75498869ebd954e2835a1cebc8605eeb8a3a8c47c
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3518,15 +5114,14 @@ pages:
   translation_group: api.lua.v1.reference.services-world
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a31ae151018e888b880c4a33c1b0a54991e01f2dcea9f7292886de19baed0540
+  translation_source_fingerprint: d4d4d7e61fceb12cc8eddcdb29014b9c734ca3eeb4ef89f2ed1b0f37789cd533
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3574,15 +5169,14 @@ pages:
   translation_group: api.lua.v1.reference.services-world
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a31ae151018e888b880c4a33c1b0a54991e01f2dcea9f7292886de19baed0540
+  translation_source_fingerprint: d4d4d7e61fceb12cc8eddcdb29014b9c734ca3eeb4ef89f2ed1b0f37789cd533
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3630,15 +5224,14 @@ pages:
   translation_group: api.lua.v1.reference.services-npcs
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ffde3823917dd24bc873b068d09bebbd9b09f46fa92269b389264dc6047b5968
+  translation_source_fingerprint: 2aa85deef236b0e064222d742611b46409974988276cea7dfa4e271a707ba39a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3686,15 +5279,14 @@ pages:
   translation_group: api.lua.v1.reference.services-npcs
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ffde3823917dd24bc873b068d09bebbd9b09f46fa92269b389264dc6047b5968
+  translation_source_fingerprint: 2aa85deef236b0e064222d742611b46409974988276cea7dfa4e271a707ba39a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3742,15 +5334,14 @@ pages:
   translation_group: api.lua.v1.reference.services-utility
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: aa95d1c8021401f43ede060bcae8ea368a82c0aa186062de24c4dcd6016fe03a
+  translation_source_fingerprint: 89fd222be63d50115b88543aa615aa19d1c3fbe0c6cc55b460e9822761e7ba96
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3798,15 +5389,14 @@ pages:
   translation_group: api.lua.v1.reference.services-utility
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: aa95d1c8021401f43ede060bcae8ea368a82c0aa186062de24c4dcd6016fe03a
+  translation_source_fingerprint: 89fd222be63d50115b88543aa615aa19d1c3fbe0c6cc55b460e9822761e7ba96
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3854,15 +5444,14 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1606cf5d76862098fca3f6ba8c826a352bbff8e5c2c2b712d93ba4db8b7d75e1
+  translation_source_fingerprint: f69de6c3bf5e5ea3f569ea2a115147f7c6b893cc0c6a4ee66ba1747df168c129
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3910,15 +5499,14 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1606cf5d76862098fca3f6ba8c826a352bbff8e5c2c2b712d93ba4db8b7d75e1
+  translation_source_fingerprint: f69de6c3bf5e5ea3f569ea2a115147f7c6b893cc0c6a4ee66ba1747df168c129
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -3966,15 +5554,14 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9409a0aac4f3cf7c98523917912ecc88e25e469b93e73c4cac999c22079e6bdb
+  translation_source_fingerprint: 710b8fc46b43907cc7b2b8d65a035bd157f818c2237c5a9484d3108e14996a0f
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -4022,15 +5609,14 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9409a0aac4f3cf7c98523917912ecc88e25e469b93e73c4cac999c22079e6bdb
+  translation_source_fingerprint: 710b8fc46b43907cc7b2b8d65a035bd157f818c2237c5a9484d3108e14996a0f
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -4078,15 +5664,14 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9e5ea1eaf8c7f5f99e652817bec5bb9c85c4e436bca018ad9ea38578130a935a
+  translation_source_fingerprint: 4855f88379eec9e23d529e2d5905e71baaec3a93d5d99ad37d17723bb4a62df3
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -4134,15 +5719,14 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9e5ea1eaf8c7f5f99e652817bec5bb9c85c4e436bca018ad9ea38578130a935a
+  translation_source_fingerprint: 4855f88379eec9e23d529e2d5905e71baaec3a93d5d99ad37d17723bb4a62df3
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -4198,15 +5782,14 @@ pages:
   translation_group: api.lua.v1.hooks-reference
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d027c10e548ba335646c20a7caca4ba8d815e1a45699c4d71aca3489a954d71d
+  translation_source_fingerprint: 2e5ee9443550d3482829f33b250d816e9d36c2528c59bacb83ebf9edc6b1d293
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -4262,15 +5845,14 @@ pages:
   translation_group: api.lua.v1.hooks-reference
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d027c10e548ba335646c20a7caca4ba8d815e1a45699c4d71aca3489a954d71d
+  translation_source_fingerprint: 2e5ee9443550d3482829f33b250d816e9d36c2528c59bacb83ebf9edc6b1d293
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -4318,15 +5900,14 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1505fe9e1dfed9b966d9e34f197d9dd7c3d325b662436d30cc1ce084fb63f649
+  translation_source_fingerprint: 4396e02d9aa943d330df65e753130aa52950d252fd685919b368203881f1f265
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -4374,15 +5955,14 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1505fe9e1dfed9b966d9e34f197d9dd7c3d325b662436d30cc1ce084fb63f649
+  translation_source_fingerprint: 4396e02d9aa943d330df65e753130aa52950d252fd685919b368203881f1f265
   prerequisites:
   - api.lua.v1.index
   depends_on: []
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -4438,7 +6018,7 @@ pages:
   translation_group: api.lua.v1.reference.native-hooks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d0b9e92c1d33e9621d0fa72bff41f0932c6f5b2ce4d18e618b7cdc31ae3a1382
+  translation_source_fingerprint: e866e7fcef93beeb8eabd656a8c24393dfe681fb34080b3dba445369af9b22e0
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.runtime-and-events
@@ -4502,7 +6082,7 @@ pages:
   translation_group: api.lua.v1.reference.native-hooks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d0b9e92c1d33e9621d0fa72bff41f0932c6f5b2ce4d18e618b7cdc31ae3a1382
+  translation_source_fingerprint: e866e7fcef93beeb8eabd656a8c24393dfe681fb34080b3dba445369af9b22e0
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.runtime-and-events
@@ -4565,7 +6145,7 @@ pages:
   translation_group: api.lua.v1.reference.declarative-dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 56cdf9cfff2c462a869aa8292e28804112734dfa57315fa649a8950782c4cfba
+  translation_source_fingerprint: 654ae0c1b044c615f476165909310bdd6cda37c04885f08f932f245d8ec715fd
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.native-hooks
@@ -4628,7 +6208,7 @@ pages:
   translation_group: api.lua.v1.reference.declarative-dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 56cdf9cfff2c462a869aa8292e28804112734dfa57315fa649a8950782c4cfba
+  translation_source_fingerprint: 654ae0c1b044c615f476165909310bdd6cda37c04885f08f932f245d8ec715fd
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.native-hooks
@@ -4689,7 +6269,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.cdda-eoc-migration
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5fa2526ad317ed801ca210fec0fb1ba1d35c87da08a8317c9da5f4c4de131b4f
+  translation_source_fingerprint: b7fc4b9f16cdb83f2b57f6438a4c4567d6813a7d067f6d2107d61db93371d584
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -4749,7 +6329,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.cdda-eoc-migration
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5fa2526ad317ed801ca210fec0fb1ba1d35c87da08a8317c9da5f4c4de131b4f
+  translation_source_fingerprint: b7fc4b9f16cdb83f2b57f6438a4c4567d6813a7d067f6d2107d61db93371d584
   prerequisites:
   - api.lua.platform-v1.overview
   depends_on: []
@@ -4811,7 +6391,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.native-hooks-migration
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: f9b3bc6cd7b57f3a1d257275770ed98c14aa7eb2dc8f7e9d6dcdd07bc9675db1
+  translation_source_fingerprint: 7995ebb8724ea9c06ea082d3b0999abfc355d062d5b983b83750686c79f9ee82
   prerequisites:
   - api.lua.v1.reference.native-hooks
   - api.lua.v1.reference.declarative-dialogue
@@ -4875,7 +6455,7 @@ pages:
   translation_group: api.lua.platform-v1.cookbook.native-hooks-migration
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: f9b3bc6cd7b57f3a1d257275770ed98c14aa7eb2dc8f7e9d6dcdd07bc9675db1
+  translation_source_fingerprint: 7995ebb8724ea9c06ea082d3b0999abfc355d062d5b983b83750686c79f9ee82
   prerequisites:
   - api.lua.v1.reference.native-hooks
   - api.lua.v1.reference.declarative-dialogue
@@ -4940,8 +6520,7 @@ pages:
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -4997,8 +6576,7 @@ pages:
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain
-    source attribution.
+  attribution: Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.
   example_validation_ids: []
   api_version: '1'
   deprecated: false
@@ -6561,7 +8139,7 @@ pages:
   translation_group: subsystems.character
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1ee3796b1b6231a3d335e37e8ae557415e1d06dbd8964c4edae1ff750c562ba9
+  translation_source_fingerprint: 84cb23b5c658ca0b191480aabfc2f48085d9417f9310eb2f1c76d31c3c54ef56
   prerequisites:
   - architecture.overview
   depends_on:
@@ -6625,7 +8203,7 @@ pages:
   translation_group: subsystems.character
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1ee3796b1b6231a3d335e37e8ae557415e1d06dbd8964c4edae1ff750c562ba9
+  translation_source_fingerprint: 84cb23b5c658ca0b191480aabfc2f48085d9417f9310eb2f1c76d31c3c54ef56
   prerequisites:
   - architecture.overview
   depends_on:
@@ -6688,7 +8266,7 @@ pages:
   translation_group: subsystems.items
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a42ddc7826205974d4f834d9851c2df31210db243e8bf9a4c55eeede93ee20be
+  translation_source_fingerprint: 0618d19ddfa7b758a8f39e920525f4a1e90575482c03235e99124a7811f71854
   prerequisites:
   - architecture.overview
   depends_on:
@@ -6752,7 +8330,7 @@ pages:
   translation_group: subsystems.items
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a42ddc7826205974d4f834d9851c2df31210db243e8bf9a4c55eeede93ee20be
+  translation_source_fingerprint: 0618d19ddfa7b758a8f39e920525f4a1e90575482c03235e99124a7811f71854
   prerequisites:
   - architecture.overview
   depends_on:
@@ -6815,7 +8393,7 @@ pages:
   translation_group: subsystems.map
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: c13a9cd00589f284bd6e53de9911e2c76a6dac9a18c67d5801969fca22ec7977
+  translation_source_fingerprint: 456a9644cc3777c0fcf3899af5593237354a73bed3f32002f898529495ce2ead
   prerequisites:
   - architecture.overview
   depends_on:
@@ -6878,7 +8456,7 @@ pages:
   translation_group: subsystems.map
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: c13a9cd00589f284bd6e53de9911e2c76a6dac9a18c67d5801969fca22ec7977
+  translation_source_fingerprint: 456a9644cc3777c0fcf3899af5593237354a73bed3f32002f898529495ce2ead
   prerequisites:
   - architecture.overview
   depends_on:
@@ -6942,7 +8520,7 @@ pages:
   translation_group: subsystems.combat
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 084d35423bb92a05bdd57ed73848e046555ca8c84e252df1c05af3b38646e8f1
+  translation_source_fingerprint: 7b87089f2e735e1f504930b26ae1dfa7a2ccb5fe9d65c36620617acafee234ed
   prerequisites:
   - architecture.overview
   depends_on:
@@ -7004,7 +8582,7 @@ pages:
   translation_group: subsystems.combat
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 084d35423bb92a05bdd57ed73848e046555ca8c84e252df1c05af3b38646e8f1
+  translation_source_fingerprint: 7b87089f2e735e1f504930b26ae1dfa7a2ccb5fe9d65c36620617acafee234ed
   prerequisites:
   - architecture.overview
   depends_on:
@@ -7066,7 +8644,7 @@ pages:
   translation_group: subsystems.water
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: bd5a1886815264cbe0911a60d1af6edc59500de80b95f132972cce769d2ca418
+  translation_source_fingerprint: 614e5e51bcd56d6c13d56b241a9e4d18b67941a601c2c7c19def4ec604b02ebd
   prerequisites:
   - architecture.overview
   depends_on:
@@ -7129,7 +8707,7 @@ pages:
   translation_group: subsystems.water
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: bd5a1886815264cbe0911a60d1af6edc59500de80b95f132972cce769d2ca418
+  translation_source_fingerprint: 614e5e51bcd56d6c13d56b241a9e4d18b67941a601c2c7c19def4ec604b02ebd
   prerequisites:
   - architecture.overview
   depends_on:
@@ -7193,7 +8771,7 @@ pages:
   translation_group: subsystems.vehicles
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5b44a07b217ca7d225afbbc1a61cc2057dcafc998abca453898d2badcd95e9f6
+  translation_source_fingerprint: 69b3caddbb44e0b4a505a95b54a9c3a5df676490ea96866e66a14673d1c899eb
   prerequisites:
   - architecture.overview
   depends_on:
@@ -7257,7 +8835,7 @@ pages:
   translation_group: subsystems.vehicles
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5b44a07b217ca7d225afbbc1a61cc2057dcafc998abca453898d2badcd95e9f6
+  translation_source_fingerprint: 69b3caddbb44e0b4a505a95b54a9c3a5df676490ea96866e66a14673d1c899eb
   prerequisites:
   - architecture.overview
   depends_on:
@@ -7440,8 +9018,7 @@ pages:
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; archived after avatar retirement at the verified
-    commit.
+  attribution: CCB contributors; archived after avatar retirement at the verified commit.
   example_validation_ids: []
   api_version: null
   deprecated: true
@@ -7497,8 +9074,7 @@ pages:
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; archived after avatar retirement at the verified
-    commit.
+  attribution: CCB contributors; archived after avatar retirement at the verified commit.
   example_validation_ids: []
   api_version: null
   deprecated: true
@@ -11213,8 +12789,8 @@ pages:
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; MSYS notes adapted from CDDA PR 88588 (Matthew Richmond)
-    and PR 88664 (mqrause).
+  attribution: CCB contributors; MSYS notes adapted from CDDA PR 88588 (Matthew Richmond) and PR 88664
+    (mqrause).
   example_validation_ids:
   - cmake-configure
   - cpp-tests
@@ -11271,8 +12847,8 @@ pages:
   redirect_from: []
   supersedes: []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; MSYS notes adapted from CDDA PR 88588 (Matthew Richmond)
-    and PR 88664 (mqrause).
+  attribution: CCB contributors; MSYS notes adapted from CDDA PR 88588 (Matthew Richmond) and PR 88664
+    (mqrause).
   example_validation_ids:
   - cmake-configure
   - cpp-tests

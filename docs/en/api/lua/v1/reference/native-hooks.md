@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d0b9e92c1d33e9621d0fa72bff41f0932c6f5b2ce4d18e618b7cdc31ae3a1382
+translation_source_fingerprint: e866e7fcef93beeb8eabd656a8c24393dfe681fb34080b3dba445369af9b22e0
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.runtime-and-events
@@ -143,14 +143,18 @@ Every `ccb_hooks` ID must match `^[a-z0-9_]+:[a-z0-9_]+(\.[a-z0-9_]+)+$`, and th
 ```lua
 local hooks = require("ccb_hooks")
 
+-- Declare a Mod-owned action hook while main.lua loads (before hooks_frozen)
 hooks.define {
     id = "my_mod:camp.heal_tick",
     kind = "action",
     params = { actor = "character", amount = "integer?" },
+    -- Pure precondition: verify the live character GameHandle has not expired or died
     when = function(p) return p.actor:is_valid() end,
+    -- Default healing amount to 5 when omitted (note: hooks.call does not auto-run when)
     run = function(p) return p.amount or 5 end,
 }
 
+-- Stack an onion middleware bonus (+2) that composes cleanly alongside sibling add-on Mods
 hooks.wrap("my_mod:camp.heal_tick", function(next_fn, p)
     p.amount = (p.amount or 5) + 2
     return next_fn(p)
@@ -197,8 +201,11 @@ Subscribes a listener callback to an `event` hook during Mod loading.
 ```lua
 local hooks = require("ccb_hooks")
 
+-- After hooks_frozen, verify an optional cross-Mod hook has a resolved provider
 if hooks.provider_info("my_mod:camp.heal_tick") ~= nil then
+    -- Evaluate the action hook's pure `when` precondition first under the read-only purity guard
     if hooks.query("my_mod:camp.heal_tick", { actor = avatar }, { optional = true }) then
+        -- Precondition passed: dispatch the stateful action chain
         hooks.call("my_mod:camp.heal_tick", { actor = avatar, amount = 8 })
     end
 end
@@ -248,14 +255,16 @@ Checks whether a hook has a resolved provider after `hooks_frozen` and returns i
 ```lua
 local hooks = require("ccb_hooks")
 
+-- Fire once 10 turns later: args.actor (GameHandle) is lifted into native identity storage and rebound on fire
 hooks.schedule(10, "my_mod:camp.heal_tick", { actor = avatar, amount = 6 })
 
+-- Register a persistent character-scoped recurring hook every 60 turns during Mod load
 hooks.every {
     id = "my_mod:camp.heal_tick",
     scope = "character",
-    interval = 60,
-    deact_key = "my_mod_stop_heal",
-    avatar_only = true,
+    interval = 60, -- Interval in turns (clamped to >= 1)
+    deact_key = "my_mod_stop_heal", -- Stops future cycles when truthy (returning false from run will NOT cancel)
+    avatar_only = true, -- Defaults to true so only the active player runs this schedule
 }
 ```
 
@@ -299,9 +308,9 @@ Loaded via `local tutil = require("std.table")` (all 6 exported functions):
 ```lua
 local tutil = require("std.table")
 
-local copy = tutil.shallow_copy({ a = 1 })
-local cfg = tutil.merge_missing({ a = 1 }, { a = 9, b = 2 }) -- { a = 1, b = 2 }
-local arr = tutil.extend({ "x" }, { "y", "z" })              -- { "x", "y", "z" }
+local copy = tutil.shallow_copy({ a = 1 })                   -- New single-level copy (returns {} safely if nil)
+local cfg = tutil.merge_missing({ a = 1 }, { a = 9, b = 2 }) -- Fills missing b = 2 without overwriting a = 1
+local arr = tutil.extend({ "x" }, { "y", "z" })              -- Appends in place onto dst: { "x", "y", "z" }
 ```
 
 - **`shallow_copy(tbl)`**: Returns a new shallow copy of `tbl`, or `{}` when `tbl` is `nil` or not a table.
@@ -318,9 +327,9 @@ Loaded via `local mutil = require("std.math")` (all 6 exported functions):
 ```lua
 local mutil = require("std.math")
 
-local next_val = mutil.apply_op(10, 3, "+=")            -- 13
-local dist = mutil.rl_dist(pos_a, pos_b)                -- 2D Chebyshev distance
-local to_dawn = mutil.time_until_named("sunrise", false) -- Turns until next sunrise
+local next_val = mutil.apply_op(10, 3, "+=")             -- Evaluates to 13 (nil or "=" assigns val directly)
+local dist = mutil.rl_dist(pos_a, pos_b)                 -- Same-z 2D Chebyshev distance (999999 across z-levels)
+local to_dawn = mutil.time_until_named("sunrise", false) -- Remaining duration in turns until next sunrise
 ```
 
 - **`apply_op(cur, val, op?)`**: Evaluates an assignment operator: returns `val` when `op` is `"="` or `nil`, and supports `"+="`, `"-="`, `"*="`, `"%="`, and `"/="` (fallback branch divides `cur / val`).
@@ -337,8 +346,11 @@ Loaded via `local vutil = require("std.variables")`, wrapping `services.types.id
 ```lua
 local vutil = require("std.variables")
 
+-- Resolve an optional Mod's flag ID safely: returns nil instead of throwing if unregistered
 local flag = vutil.safe_id("json_flag", "OPTIONAL_MOD_FLAG")
+-- Unwrap the two-level services.variables envelope, falling back to 0 when unset
 local count = vutil.get_num(avatar, "my_counter", 0)
+-- Persist the incremented counter on the character handle (passing nil deletes the key)
 vutil.set_var("character", avatar, "my_counter", count + 1)
 ```
 
@@ -361,12 +373,15 @@ Loaded via `local tm = require("std.task_migrations")`. **Requiring this module 
 ```lua
 local tm = require("std.task_migrations")
 
+-- Rewrite queued tasks from older saves onto a new ccb_hooks target during save validation
 tm.migrate_task("my_mod", "eoc:EOC_OLD_TIMER", "my_mod:timers.on_fire", {
     owner = "my_mod",
     map_args = function(args)
+        -- Convert legacy "x, y, z" coordinate strings into typed tripoint_abs_ms values
         return { target_pos = tm.parse_tripoint_if_string(args.target_pos) }
     end,
 })
+-- Silently drop obsolete tasks from removed quests so players see no load-time warning popups
 tm.retire_task("my_mod", "eoc:EOC_DELETED_QUEST")
 ```
 
@@ -390,15 +405,17 @@ Bind handler IDs on `define_magic_type` / `MagicType` or override per spell on `
 ```lua
 local ccb = require("ccb")
 
+-- Casting XP formula handler: must return a finite non-negative integer clamped to [0, 2147483647]
 ccb.runtime.handler("my_cast_xp", function(ctx)
     return math.min(2147483647, math.max(0, math.floor((ctx.input or 0) * 1.5)))
 end)
 
+-- Bind shared magic-system formulas and failed-cast fractions in *.data.lua
 ccb.content.define_magic_type {
     id = "my_sorcery",
     casting_xp_formula = "my_cast_xp",
-    failure_cost_fraction = 0,
-    failure_experience_fraction = 0.2,
+    failure_cost_fraction = 0, -- Lose 0% energy on a failed cast (defaults to 0)
+    failure_experience_fraction = 0.2, -- Award 20% casting XP on failure (defaults to 0.2)
 }
 ```
 
@@ -414,10 +431,13 @@ Because `ccb.content.Enchantment` evaluates modifiers during save reconstruction
 ```lua
 local ccb = require("ccb")
 
+-- Enchantment modifiers run during save-load character reconstruction (before world_ready)
 ccb.runtime.handler("my_ench_speed_mult", function(ctx)
+    -- Grant +0.02 speed per dodge level (defaults to 0 when the skill is untrained)
     return (ctx.skills["dodge"] or 0) * 0.02
 end)
 
+-- Declare load_skills = { "dodge" } explicitly so ctx.skills["dodge"] is populated during save reconstruction
 ccb.content.add(ccb.content.Enchantment { id = "ENCH_AGILE_STEP", native_modifier_order = true }
     :value("SPEED", { add_handler = "my_ench_speed_mult", load_skills = { "dodge" } }))
 ```
@@ -432,8 +452,10 @@ Styles and techniques bind synchronous post-phase callbacks and tactical planner
 ```lua
 local ccb = require("ccb")
 
+-- Post-block phase callback invoked synchronously after native martial-art block buffs apply
 ccb.runtime.handler("my_style_on_block", function(ctx)
-    -- ctx: { martial_art_id, phase = "block", character = GameHandle }
+    -- Verify ctx.character (GameHandle) is still valid/alive after the hit before applying side effects
+    if not ctx.character:is_valid() then return end
 end)
 
 -- In *.data.lua (or chain :on("block", id) on the MartialArt builder in main.lua)

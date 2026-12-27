@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a42ddc7826205974d4f834d9851c2df31210db243e8bf9a4c55eeede93ee20be
+translation_source_fingerprint: 0618d19ddfa7b758a8f39e920525f4a1e90575482c03235e99124a7811f71854
 prerequisites:
 - architecture.overview
 depends_on:
@@ -111,13 +111,16 @@ graph TD
 
 ```lua
 local ccb = require("ccb")
+-- 创建物品原型草稿；text 附带翻译上下文，未填 symbol 时默认是 "?"
 local canteen = ccb.content.Item {
     id = "ccb_canteen_sealed",
     name = ccb.content.text("sealed canteen", "manual item"),
     description = ccb.content.text("Holds water safely.", "manual item"),
     symbol = ")",
 }
+-- 空壶自重 250 克（g），外部总体积 1200 毫升（ml）
 canteen:mass_grams(250):volume_ml(1200)
+-- 在 add 前追加储水口袋：容量 1000 ml、承重上限 1200000 毫克（mg，即 1.2 kg），开启防水；取放耗时默认 100
 canteen:container_pocket({ max_volume_ml = 1000,
     max_weight_milligrams = 1200000, watertight = true })
 ccb.content.add(canteen)
@@ -135,9 +138,12 @@ ccb.content.add(canteen)
 ```lua
 local ccb = require("ccb")
 local function inspect_item(item_handle)
+    -- 构造强类型 json_flag ID，检查物品是否带有 FIRE 标签
     local fire = ccb.services.types.id("json_flag", "FIRE")
     local flag_res = ccb.services.items.has_flag(item_handle, fire)
+    -- 获取独立只读快照，最多展开 16 条关联内容，避免大容器拖慢脚本
     local snap_res = ccb.services.items.snapshot(item_handle, 16)
+    -- 先检查 ok：若物品已销毁或变形导致句柄失效，安全回退为 false 和 nil
     return flag_res.ok and flag_res.value or false,
         snap_res.ok and snap_res.value or nil
 end

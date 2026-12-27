@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.dialogue-and-mapgen
-title: NPC Dialogue & Mapgen
+title: Dialogue Trees, Lore & Missions
 language: en
 status: active
 doc_type: tutorial
@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 96f44ac6cf2d4938e6d621d4d067d2d7a834e55d74ba6de3e2e7801bcc5e0e2a
+translation_source_fingerprint: 5695fb51603f7d9947b7a4c5e4bbf160ebe5145ca586b02d5cff7a08e8150f9a
 prerequisites:
 - mods.native-hooks-and-events
 depends_on: []
@@ -70,11 +70,11 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28mods.dialogue-and-mapgen%29%3A+&body=Document+ID%3A+mods.dialogue-and-mapgen%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# NPC Dialogue and Scripted Mapgen
+# Dialogue Trees, Lore & Missions
 
-Want to spawn a custom relay outpost out in the wilderness and staff it with a scout NPC who chats over radio, runs persuasion checks, hands out rewards, and upgrades the map around you? This chapter covers both storytelling pillars in depth: NPC dialogue trees first, then custom rooms and live map patches.
+Want to station a scout NPC out in the wasteland who talks over radio, runs persuasion checks, expands randomized lore snippets, records discovered clues into the player's journal, assigns multi-stage mission chains, and upgrades a relay outpost on completion? This chapter ties together **NPC dialogue trees**, **dynamic text snippets and lore journals**, **mission definitions and runtime lifecycle control**, and **quest-linked mapgen patches**.
 
-Full dictionaries: [Dialogue Dictionary](../api/lua/v1/reference/dialogue.md) · [Declarative Dialogue Guide](../api/lua/v1/reference/declarative-dialogue.md) · [World, Map & Vehicles Services](../api/lua/v1/reference/services-world.md#ccbmapgenapi) · [NPCs, Factions & Missions Services](../api/lua/v1/reference/services-npcs.md).
+For spawning NPCs, AI combat orders, faction reputation, and base camps, pair this chapter with **[NPCs, Factions & Camps](npcs-factions-and-camps.md)**; for deep local map-square editing, traps, fields, and full building generation, see **[Local Map Editing & Mapgen](local-map-and-mapgen.md)**. Companion dictionaries: [Dialogue Dictionary](../api/lua/v1/reference/dialogue.md) · [Declarative Dialogue Guide](../api/lua/v1/reference/declarative-dialogue.md) · [NPCs, Factions & Missions Services](../api/lua/v1/reference/services-npcs.md) · [World, Map & Vehicles Services](../api/lua/v1/reference/services-world.md#ccbmapgenapi).
 
 ---
 
@@ -104,6 +104,7 @@ local ccb = require("ccb")
 local pred = ccb.content.dialogue_predicates
 local act = ccb.content.dialogue_actions
 
+-- Define or extend a static topic; insert_before_standard_exits places replies above goodbye
 ccb.content.define_dialogue_topic {
     id = "TALK_SAMPLE_TRADER",
     line = ccb.content.text("Clean water is worth more than brass out here. Trading?"),
@@ -111,10 +112,12 @@ ccb.content.define_dialogue_topic {
     replies = {
         {
             text = ccb.content.text("Trade purification tablets for a ration bar."),
+            -- "speaker" is the player initiating dialogue; gate reply on carrying tablets
             when = pred.has_item("speaker", "water_purifier"),
             next_topic = "TALK_SAMPLE_TRADER",
             actions = {
                 act.remove_items("speaker", "water_purifier"),
+                -- transfer_items defaults to count = 1 and debt = 0 cents
                 act.transfer_items("protein_bar_evac", 1),
                 act.notify_player("Deal closed!", "good"),
             },
@@ -141,6 +144,7 @@ Even in static `*.data.lua` topics, `line` supports six expressive forms without
 local ccb = require("ccb")
 local pred = ccb.content.dialogue_predicates
 
+-- Show radio static over walkie-talkies; otherwise pick uniformly from choices in person
 local dynamic_greeting = {
     when = pred.conversation_state("radio"),
     yes = ccb.content.text("Static hisses... signal is weak, make it quick."),
@@ -169,12 +173,14 @@ local ccb = require("ccb")
 local pred = ccb.content.dialogue_predicates
 local act = ccb.content.dialogue_actions
 
+-- Hide button when hostile or INT < 9; trial replies route outcomes through success and failure
 local persuade_reply = {
     text = ccb.content.text("Trust me — lend me your spare filter core."),
     show_when = pred.all({
         pred.negate(pred.actor_state("interlocutor", "hostile")),
         pred.minimum_attribute("speaker", "intelligence", 9),
     }),
+    -- difficulty = 30 sets the persuasion check parameter
     trial = { kind = "persuade", difficulty = 30 },
     success = {
         next_topic = "TALK_DONE",
@@ -212,12 +218,15 @@ When a topic needs to read `ccb.state`, compute dynamic lists of choices, or run
 ```lua
 local ccb = require("ccb")
 
+-- Supplying text_translation = {} marks the button label for gettext extraction
 local filter_response = {
     text = "Can you spare a purification filter?",
     text_translation = {},
+    -- condition runs in a read-only phase: inspect flags here without mutating world state
     condition = function(ctx)
         return not ctx:evaluate_conditional("sample_gave_filter")
     end,
+    -- on_action runs in a writable phase once selected; grant typed GameId on trial success
     on_action = function(ctx, trial_success)
         if trial_success then
             ctx:set_conditional("sample_gave_filter", true)
@@ -232,6 +241,7 @@ local filter_response = {
 Then register `SAMPLE_SCOUT_GREETING` with a radio-aware `dynamic_line` and attach `filter_response` inside `responses`:
 
 ```lua
+-- Register dynamic topic; wrap each source string in ccb.services.translate inside functions
 ccb.dialogue.register_topic {
     id = "SAMPLE_SCOUT_GREETING",
     dynamic_line = function(ctx)
@@ -242,6 +252,7 @@ ccb.dialogue.register_topic {
     end,
     responses = {
         filter_response,
+        -- Jumping to TALK_DONE closes the dialogue UI immediately
         { text = "I have to go.", text_translation = {}, topic = "TALK_DONE" },
     },
 }
@@ -272,6 +283,7 @@ To add an entry point into a built-in topic like `TALK_FRIEND` without replacing
 ```lua
 local ccb = require("ccb")
 
+-- Append a jump into our custom topic onto vanilla friendly NPC conversations
 ccb.dialogue.extend_topic {
     id = "TALK_FRIEND",
     insert_before_standard_exits = true,
@@ -301,27 +313,230 @@ The `ctx` (`PlatformDialogueContext`) passed to callbacks is **strictly callback
 
 ---
 
-## How Mapgen Works
+## Text Snippets and Lore Journal
 
-CCB divides the overmap into **Overmap Terrain tiles (`OMT`)**, where every single OMT expands to a **`24×24` local square grid** (`x = 0..23`, `y = 0..23`).
+Worldbuilding comes alive through scattered terminal logs, flyers, and rumors. CCB separates **tag expansion and snippet lookup** (`ccb.services.snippets`) from **tracking which lore entries the player has discovered** (`ccb.services.lore`).
 
-Depending on what you are building, CCB gives you three mapgen tools:
+### Looking Up and Expanding Snippets
 
-1. **Palettes and `24×24` ASCII rows**: paint walls, doors, furniture, loot groups, and terminals visually with single-character glyphs.
-2. **Procedural `ScriptMapgenContext`**: run deterministic Lua loops during initial generation (`on_generate`) or right after base mapgen (`on_postprocess`).
-3. **Reusable updates & `MapgenPatch`**: package targeted tile/spawn edits with `add_update_mapgen` or live `mapgen.patch()` and apply them to already-generated locations when quests or dialogues fire.
-
----
-
-## Palettes and ASCII Rows
-
-To paint structured rooms cleanly, register a **palette** mapping glyphs to terrain, furniture, loot, and fixtures, then reference that palette from an ASCII `rows` layout.
-
-During `main.lua` bootstrap, use `ccb.services.mapgen.register_palette` and `ccb.services.mapgen.define` (in static `*.data.lua` files, the ordered-data equivalents are `ccb.content.define_mapgen_palette` and `ccb.content.define_mapgen`):
+During `main.lua` bootstrap, register a custom snippet category with `ccb.content.SnippetCategory` — mixing identified entries (trackable as lore) with anonymous weighted flavor lines:
 
 ```lua
 local ccb = require("ccb")
 
+-- Register "<relay_log>" so any expanded string containing "<relay_log>" substitutes an entry
+local logs = ccb.content.SnippetCategory { id = "<relay_log>" }
+logs:entry({
+    id = "relay_log_01",
+    name = ccb.content.text("East Relay Log #01"),
+    text = ccb.content.text("Valve 3 sealed before the storm; spare filter cores locked in North Rack."),
+    -- weight defaults to 1; setting 2 doubles selection probability
+    weight = 2,
+    on_examine = "sample_on_examine_relay_log",
+})
+logs:text(ccb.content.text("Acid rain smeared the ink, leaving only half a radio frequency."), 1)
+ccb.content.add(logs)
+```
+
+At runtime, call `ccb.services.snippets` to inspect entries by ID, pick random category entries, or recursively expand `<tag>` placeholders:
+
+```lua
+local ccb = require("ccb")
+local snippets = ccb.services.snippets
+
+-- Confirm the category exists, then expand tags using this Mod's isolated RNG stream
+if snippets.has_category("<relay_log>") then
+    local line = snippets.expand("The terminal flickers with an archived note: <relay_log>")
+    ccb.services.message(line)
+
+    -- random_named picks only from entries carrying a stable id, returning { id, text, name? }
+    local entry = snippets.random_named("<relay_log>")
+    if entry then
+        ccb.services.messages.add("Recovered [" .. entry.id .. "]: " .. entry.text, "info")
+    end
+end
+```
+
+Key `ccb.services.snippets` and `text.expand_for` methods:
+
+- **Presence & exact lookup**: `snippets.has_category(category)` and `snippets.has(id)` return booleans; `snippets.get(id)` returns `{ id = string, text = string, name? = string }` (or `nil` if unknown).
+- **Mod-isolated RNG expansion (recommended for UI & flavor)**: `snippets.expand(text)`, `snippets.random(category)`, and `snippets.random_named(category)` draw from your Mod's private RNG seed so flavor rolls never perturb combat or loot spawns.
+- **Shared native RNG expansion**: `snippets.native_expand(text)`, `snippets.native_random(category)`, and `snippets.native_random_id(category)` (returns `"null"` when empty) advance the shared game RNG inside live runtime callbacks.
+- **Expanding snippet tags and talker tags together**: call `ccb.services.text.expand_for(text, speaker_handle, interlocutor_handle, item_id?, context?, fallback_to_avatar?)` when a string mixes `<snippet_tag>` with `<u_name>` or `<npc_name>`.
+
+### Recording and Checking Known Lore
+
+Identified snippets double as collectible lore entries in the player's journal. Use `ccb.services.lore` to record discoveries when a player reads a terminal or hears a secret — and gate follow-up dialogue branches on whether the player already knows that clue:
+
+```lua
+local ccb = require("ccb")
+local lore = ccb.services.lore
+
+-- Record an identified snippet into the avatar's lore journal inside a writable callback
+local function unlock_relay_clue()
+    local clue_id = "relay_log_01"
+    if not ccb.services.snippets.has(clue_id) then
+        return
+    end
+    if not lore.knows_snippet(clue_id) then
+        -- remember_snippet returns true only the first time the player learns this ID
+        local newly_added = lore.remember_snippet(clue_id)
+        if newly_added then
+            local all_known = lore.known_snippets()
+            ccb.services.messages.add(
+                string.format("New lore recorded! Total entries known: %d.", #all_known),
+                "good"
+            )
+        end
+    end
+end
+```
+
+`ccb.services.lore` API summary:
+
+- `lore.knows_snippet(id)`: read-only safe; returns `true` if the player has recorded `id`.
+- `lore.remember_snippet(id)`: **requires a writable callback** and an existing identified snippet ID (or `"null"` sentinel; unknown IDs throw an argument error). Records the entry and returns `true` if newly learned, or `false` if already known.
+- `lore.known_snippets()`: read-only safe; returns a `1..N` array of all snippet ID strings currently known by the player.
+
+---
+
+## Mission Chains and Lifecycle
+
+To give players tracked objectives in the Missions UI (`M`), overmap target markers, deadlines, reward previews, and automatic follow-up chains, pair load-time `MissionDefinition` builders (or `define_mission`) with runtime `ccb.services.missions`.
+
+### Defining Missions and Phase Handlers
+
+In `main.lua`, construct a `MissionDefinition` with `ccb.content.Mission`, attach `ccb.runtime.handler` callbacks for start/finish/fail phases, and register it via `ccb.content.add`:
+
+```lua
+local ccb = require("ccb")
+
+-- Completion callback receives MissionPhasePayload and grants the actual item rewards
+ccb.runtime.handler("sample_relay_mission_finish", function(payload)
+    if not payload.character or not payload.character:is_valid() then
+        return
+    end
+    -- Deliver 2 filter cores via receive_item so full pockets safely spill at the player's feet
+    ccb.services.inventory.receive_item(
+        payload.character,
+        ccb.services.types.id("item", "sample_filter_core"),
+        2
+    )
+    ccb.services.messages.add("Relay filter mission completed!", "good")
+end, 1)
+
+-- Build mission type: value is denominated in cents (250000 cents = $2,500 reward valuation)
+local relay_mission = ccb.content.Mission {
+    id = "MISSION_SAMPLE_RELAY_FILTERS",
+    name = ccb.content.text("Recover Relay Filter Cores"),
+    description = ccb.content.text("Bring 2 purification filter cores back to the relay scout."),
+    goal = "MGOAL_FIND_ITEM",
+    item = "sample_filter_core",
+    item_count = 2,
+    difficulty = 2,
+    value = 250000,
+    followup = "MISSION_SAMPLE_RELAY_BOOT",
+}
+
+-- Configure origins, random deadline range in turns (43200..86400 = 12..24 hours), UI reward preview, and finish handler
+relay_mission:origin("ORIGIN_SECONDARY")
+    :deadline(43200, 86400)
+    :dialogue("offer", "The purifier pump needs two filter cores. Can you track some down?")
+    :dialogue("inquire", "Any luck finding those two filter cores?")
+    :dialogue("success", "Right on time — the clean-water pump is back online!")
+    :reward(2, "sample_filter_core")
+    :finish_with("sample_relay_mission_finish")
+
+ccb.content.add(relay_mission)
+```
+
+`MissionDefinition` methods and declarative `ccb.content.define_mission`:
+
+- **Builder methods on `MissionDefinition`**:
+  - `:origin(origin_enum)`: adds an origin enum (`"ORIGIN_OPENER_NPC"`, `"ORIGIN_SECONDARY"`, etc.).
+  - `:dialogue(phase, text)`: sets mission dialogue lines for `'describe'`, `'offer'`, `'accepted'`, `'rejected'`, `'advice'`, `'inquire'`, `'success'`, `'success_lie'`, and `'failure'`.
+  - `:reward(count, item_id, quantity_variable?)`: declares reward preview metadata for the Missions UI (grant the actual items inside `:finish_with` or declarative `finish.item_rewards`).
+  - `:deadline(min_turns, max_turns?)` or `:dynamic_deadline(handler_id)`: sets a fixed/ranged turn deadline or computes one dynamically.
+  - `:start_with(handler_id)`, `:finish_with(handler_id)`, `:fail_with(handler_id)`: phase callbacks receive `MissionPhasePayload` (`mission` `MissionToken`, `mission_type` `GameId`, `phase` `'start'|'success'|'failure'`, `character` `GameHandle`, and optional `giver` `GameHandle`).
+  - `:complete_when(handler_id)` and `:place_when(handler_id)`: `complete_when` switches `goal` to `"MGOAL_CONDITION"` and evaluates your boolean predicate callback.
+  - **Chained quests**: setting `followup = "NEXT_MISSION_ID"` automatically chains into the next mission when the current one succeeds!
+- **Declarative `*.data.lua` alternative**: call `ccb.content.define_mission(options)` to declare `item_rewards`, overmap `target` reveal rules, and `map_updates` directly inside `start`, `finish`, and `failure` tables.
+
+### Assigning Advancing and Completing Missions
+
+Beyond dialogue's `act.assign_mission`, any terminal, item, or event callback can reserve, assign, retarget, advance, and complete missions programmatically through `ccb.services.missions`:
+
+```lua
+local ccb = require("ccb")
+local missions = ccb.services.missions
+local types = ccb.services.types
+
+local function assign_or_advance_relay_mission(avatar, target_omt_pos)
+    if not avatar or not avatar:is_valid() then return end
+    local m_id = types.id("mission", "MISSION_SAMPLE_RELAY_FILTERS")
+
+    -- Check whether the player already holds an active instance of this mission
+    local active_check = missions.has_active(avatar, m_id)
+    if not active_check.ok then return end
+
+    if not active_check.value then
+        -- Step 1: reserve an instance to obtain a generation-checked MissionToken (nil = no NPC giver)
+        local reserved = missions.reserve(m_id, nil)
+        if not reserved.ok then return end
+        local token = reserved.value.token
+
+        -- Step 2: assign to the player, select as active HUD target, and pin an abs_omt map marker
+        if token:is_valid() and missions.assign(avatar, token).ok then
+            missions.select(avatar, token)
+            missions.set_target(avatar, token, target_omt_pos)
+        end
+        return
+    end
+
+    -- Otherwise inspect active missions, advance step progress, and complete once goal is met
+    local page = missions.active(avatar, { limit = 32 })
+    for _, snap in ipairs(page.items) do
+        if snap.id == m_id and snap.token:is_valid() then
+            missions.step_complete(avatar, snap.token, 1)
+            local done = missions.is_complete(avatar, snap.token)
+            if done.ok and done.value then
+                -- complete honors goal checks unless the optional force boolean is true
+                missions.complete(avatar, snap.token, false)
+            end
+        end
+    end
+end
+```
+
+`ccb.services.missions` lifecycle overview (for NPC mission offer pools see `ccb.services.npcs.missions.*` and **[NPCs, Factions & Camps](npcs-factions-and-camps.md)**):
+
+- **Reserving & assigning**:
+  - `missions.reserve(mission_id, npc_id?)` (or `missions.reserve_random(enums.value("MissionOrigin", "ORIGIN_SECONDARY"), abs_omt_pos, npc_id?)`): creates a `'reserved'` instance returning `CcbMissionSnapshot` (`value.token` is a `MissionToken`); call `missions.cancel(token)` if you decide not to assign a reserved token.
+  - `missions.assign(owner, token)` and `missions.select(owner, token)`: assign to a character and highlight it as the selected mission.
+  - `missions.set_target(owner, token, abs_omt_pos)` and `missions.set_deadline(token, time_point?)`: update overmap marker coordinates or deadline timestamps.
+- **Querying state**:
+  - `missions.has_active(owner, mission_id)`, `missions.selected(owner)`, and `missions.get(token)` return `CcbResult`.
+  - `missions.active(owner, { offset?, limit? })` and `missions.list(owner, { offset?, limit?, status? })` return bounded page tables (`page.items`, `page.has_more`); `missions.definitions(options?)` and `missions.definition(mission_id)` inspect definitions.
+- **Advancing & wrapping up**:
+  - `missions.step_complete(owner, token, step)` and `missions.is_complete(owner, token, npc_id?)`: advance step counters and test native goal completion.
+  - `missions.complete(owner, token, force?)` vs `missions.finish(owner, token)`: `complete` checks goal satisfaction (unless `force = true`), while `finish` wraps up immediately as succeeded without re-querying goal checks; use `missions.fail(owner, token)` or `missions.abandon(owner, token)` for failure or abandonment.
+
+---
+
+## Quest-Linked Mapgen and Live Patches
+
+Missions and NPCs shine brightest when anchored to custom locations that evolve as quests progress — such as spawning a wilderness relay cabin with a scout NPC, then upgrading its broken machinery once the filter mission completes.
+
+Every **Overmap Terrain tile (`OMT`)** expands to **`24×24` local squares** (`x = 0..23`, `y = 0..23`). Below are the three mapgen integration patterns most commonly paired with quests and dialogue; for a full dedicated guide to tile-level terrain/furniture/field editing and architectural mapgen, see **[Local Map Editing & Mapgen](local-map-and-mapgen.md)**.
+
+### Palettes and ASCII Cabins
+
+During `main.lua` bootstrap (before `world_ready`), map single-character glyphs via `ccb.services.mapgen.register_palette` and overlay an `8×6` cabin onto open `field` tiles with `ccb.services.mapgen.define`:
+
+```lua
+local ccb = require("ccb")
+
+-- Register a bootstrap palette mapping ASCII glyphs to walls, console furniture, and an 80% tool rack
 ccb.services.mapgen.register_palette {
     id = "sample_relay_palette",
     symbols = {
@@ -332,11 +547,8 @@ ccb.services.mapgen.register_palette {
         ["L"] = { terrain = "t_metal_floor", furniture = "f_rack", item_group = "tools_common", item_group_chance = 80 },
     },
 }
-```
 
-Now place an `8×6` metal relay cabin onto open `field` tiles using `offset_x` and `offset_y` so you do not even need to pad all 24 rows:
-
-```lua
+-- primary = false overlays the cabin onto generated vanilla "field" tiles at offset (8, 9)
 ccb.services.mapgen.define {
     id = "sample_field_relay_cabin",
     terrain_ids = { "field" },
@@ -357,32 +569,17 @@ ccb.services.mapgen.define {
 }
 ```
 
-Key options, defaults, and symbol capabilities:
+### Procedural Rooms and Staged NPCs
 
-- **Bootstrap-only registration**: `register_palette` and `define` must run before `world_ready`. Query quotas via `ccb.services.mapgen.limits()` (`4096` palettes, `4096` definitions, `24×24` dimensions).
-- **Three value forms in `symbols` (or alias `mapping`)**:
-  - **Plain string**: `["#"] = "t_wall_metal"` sets the square's terrain ID directly.
-  - **Callback `function(ctx, x, y, glyph)`**: runs custom `ScriptMapgenContext` code at each matching square.
-  - **Descriptor table**: supports `chance` (`0..100`, default `100`), `repeat` (`1..64`, default `1`), `one_of` (uniform choice array), `sequence` (ordered step array), `terrain`, `furniture`, `trap`, `field` (`field_intensity`, `field_age_turns`), `item` (`item_quantity`, `item_charges`, `item_faction`), `item_group` (`item_group_chance`), `monster` (`monster_chance`, `monster_count`, `monster_friendly`), `monster_group`, `computer` (`name`, `security`, `options`, `failures`, `access_handler`, `chat_topics`), `sealed_item`, `vending`, `gas_pump`, `sign`, `graffiti`, `rubble`, `corpse`, and `callback`. Tile/spawn IDs also accept weighted choice arrays like `{ "t_metal_floor", { "t_grate", 2 } }`.
-- **`define` layout fields**:
-  - `primary` (`boolean`, defaults to `true`): `true` acts as the primary OMT generator; `false` overlays your layout onto the finished vanilla terrain (ideal for adding structures to `"field"`).
-  - `z_min` / `z_max` (`integer`, optional): inclusive z-level filter (`0` is ground level).
-  - `offset_x` / `offset_y` (`0..23`, defaults to `0`) and `rows` (up to `24` equal-width UTF-8 display strings where `offset_x + width <= 24` and `offset_y + height <= 24`).
-  - `fill_terrain` (`string`, optional): base terrain painted before `rows`.
-  - `palettes` (`string[]`, optional): parent palette IDs merged in order before local `symbols`.
-  - `before_generate` / `after_generate` (`fun(ctx)`, optional): procedural hooks run right before or after painting `rows`.
-
----
-
-## Procedural Script Mapgen
-
-When room geometry, doors, or encounters depend on procedural math or neighboring road/building orientations, register a `ccb.runtime.handler` and attach it with `ccb.services.mapgen.on_generate` (primary generator) or `ccb.services.mapgen.on_postprocess` (post-generation pass):
+When layout or NPC placement depends on procedural rules, attach a `ccb.runtime.handler` via `ccb.services.mapgen.on_postprocess` (or `on_generate`):
 
 ```lua
 local ccb = require("ccb")
 
+-- Mapgen callbacks run in a transactional sandbox: errors roll back all tiles and ordinary services writes are locked
 ccb.runtime.handler("sample_build_relay_omt", function(payload)
     local ctx = payload and payload.context
+    -- Always roll deterministic context RNG; build a 12x12 metal outpost on 1 in 5 field tiles
     if not ctx or not ctx:valid() or not ctx:random_chance(1, 5) then
         return
     end
@@ -393,6 +590,12 @@ ccb.runtime.handler("sample_build_relay_omt", function(payload)
         end
     end
     ctx:set_terrain_id(11, 17, "t_door_metal_c")
+    ctx:set_furniture_id(11, 11, "f_console")
+    ctx:place_item(12, 11, "sample_filter_core", 1, 0, "your_followers")
+
+    -- Stage zones and unique NPCs via queue_* (max 128 each); unique_id prevents duplicate scouts
+    ctx:queue_zone(7, 7, 16, 16, "LOOT_UNSORTED", "your_followers", "Relay Depot", "")
+    ctx:queue_npc(10, 12, "sample_scout_npc", "sample_relay_scout_01")
 end, 1)
 
 ccb.services.mapgen.on_postprocess("sample_build_relay_omt", {
@@ -402,53 +605,18 @@ ccb.services.mapgen.on_postprocess("sample_build_relay_omt", {
 })
 ```
 
-**Transactional sandbox rules**:
+### Live Map Updates from Quests and Dialogue
 
-- Ordinary `ccb.services.*` write calls are **locked out** while a mapgen callback runs; perform every mutation through `payload.context` (`ScriptMapgenContext`).
-- Every callback runs inside a submap transaction: if Lua raises an error partway through, all walls, items, and queued requests **roll back automatically**.
-- Contexts enforce an operation budget (`ctx:operations_remaining()` and `ctx:operations_used()`); always roll randomness through deterministic `ctx:random_int(min, max)` and `ctx:random_chance(num, den)`.
-
-### Placing Loot and Actors
-
-Inside `sample_build_relay_omt`, use `ctx` to place furniture, faction-owned items, monsters, and staged zones or NPCs:
-
-```lua
--- Place a console, drop a filter core, and mark floor loot as friendly-owned
-ctx:set_furniture_id(11, 11, "f_console")
-ctx:place_item(12, 11, "sample_filter_core", 1, 0, "your_followers")
-ctx:set_item_faction(7, 7, 16, 16, "your_followers")
-
-if ctx:random_chance(1, 2) then
-    ctx:place_monster(13, 13, "mon_zombie_scientist", 1, false, "", false)
-end
-
--- Zones and static NPCs must be staged via queue_* (max 128 each)
-ctx:queue_zone(7, 7, 16, 16, "LOOT_UNSORTED", "your_followers", "Relay Depot", "")
-ctx:queue_npc(10, 12, "sample_scout_npc", "sample_relay_scout_01")
-```
-
-Core `ScriptMapgenContext` methods at a glance:
-
-- **Inspect current tile & neighbors**: `ctx:id()`, `ctx:zlevel()`, `ctx:north()` / `east()` / `south()` / `west()` / `above()` / `below()` (neighboring OMT `GameId`s), `ctx:get_rotation()`, `ctx:terrain_at(x, y)`, `ctx:furniture_at(x, y)`, `ctx:trap_at(x, y)`.
-- **Mutate terrain, furniture, traps & fields**: `ctx:reset(terrain_id)`, `ctx:set_terrain_id(x, y, id)`, `ctx:set_furniture_id(x, y, id)`, `ctx:set_trap_id(x, y, id)` (typed `set_terrain` / `set_furniture` / `set_trap` also accept `nil` to clear furniture/traps), `ctx:add_field(x, y, field_id, intensity, age_turns)`, `ctx:remove_field(x, y, field_id)`, `ctx:make_rubble(...)`, `ctx:fill_groundcover()`.
-- **Place items, fixtures & computers**: `ctx:place_item(x, y, item_id, qty, charges, faction_id)`, `ctx:place_item_group(x1, y1, x2, y2, group_id, chance, faction_id)`, `ctx:set_item_faction(x1, y1, x2, y2, faction)`, `ctx:place_sealed_item(...)`, `ctx:place_liquid(x, y, item_id, charges)`, `ctx:place_vending_machine(...)`, `ctx:place_gas_pump(...)`, `ctx:place_sign(x, y, text, furn_id)`, `ctx:set_graffiti(x, y, text)`, `ctx:place_computer(x, y, name, security, denied_msg, mission_target)` (with `add_computer_option`, `add_computer_failure`, `set_computer_access_handler`, `add_computer_chat_topic`).
-- **Spawn monsters & corpses**: `ctx:place_monster(x, y, mon_id, count, friendly, name, mission_target)`, `ctx:place_monster_group(x1, y1, x2, y2, group_id, chance, density, individual, friendly, name, mission_target)`, `ctx:place_corpse(x, y, mon_id, age_days)`.
-- **Queue zones & NPCs**: immediate `place_npc` / `place_zone` calls do not exist inside mapgen callbacks. Stage up to **128** requests each via `ctx:queue_zone(x1, y1, x2, y2, zone_type, faction, name, filter)` and `ctx:queue_npc(x, y, template_id, unique_id)`. After the submap transaction commits, **zones publish first, followed by NPCs**; existing `unique_id` values (≤ 256 bytes) are skipped so unique NPCs never duplicate.
-
----
-
-## Map Updates and Patches
-
-Need to remodel an already-generated overmap tile after a dialogue choice, lever pull, or camp upgrade? Author a `MapgenPatch`.
-
-Register named, reusable one-OMT updates during content loading via `ccb.content.add_update_mapgen` (callable from both Lua and declarative dialogue's `act.update_map("id")`!) or `1..24`-square sub-chunks via `ccb.content.add_nested_mapgen`:
+Register reusable named updates at load time with `ccb.content.add_update_mapgen` — callable from dialogue's `act.update_map("sample_relay_activate_update")`, declarative mission `map_updates`, and live Lua callbacks alike:
 
 ```lua
 local ccb = require("ccb")
 
+-- Register a reusable 1-OMT update that powers up machinery and spawns a relay technician
 ccb.content.add_update_mapgen {
     id = "sample_relay_activate_update",
     build = function(layout)
+        -- Preserve OMT rotation and keep existing items/furniture when updating floor terrain
         layout:keep_orientation()
         layout:preserve_tile_contents()
         layout:terrain({ 8, 15 }, { 8, 15 }, "t_metal_floor")
@@ -459,21 +627,12 @@ ccb.content.add_update_mapgen {
 }
 ```
 
-Methods available on `MapgenPatch` (`layout` inside `build`, or a live object from `ccb.services.mapgen.patch()`):
-
-- **Orientation & pre-clearing**: `keep_orientation()`, `preserve_tile_contents()` (keeps existing furniture, traps, and items when changing terrain), `erase_before_terrain()` (wipes furniture, traps, and items on squares receiving terrain), `clear_items(x1, y1, x2, y2)`.
-- **Terrain & furniture** (`x` and `y` accept an integer `0..23` or inclusive `{ min, max }` pair; IDs accept a string or weighted `{ "t_a", { "t_b", weight } }` list): `terrain(x, y, id_or_choices)`, `furniture(x, y, id_or_choices)`.
-- **Items & ownership**: `place_item_group(group, x, y, { chance? = 100, repetitions? = 1 })`, `set_faction_owner(faction, x, y)`.
-- **Monsters & NPCs**: `spawn_monster(mon_id, x, y, { chance?, repetitions? })`, `spawn_group(group_id, x, y, { repetitions?, pack_size?, mission_target?, name? })`, `spawn_npc(template_id, x, y, { repetitions?, mission_target?, unique_id? })`, `remove_npc(template_id, unique_id)`.
-- **Nested stamps**: `stamp_named(nested_id_or_choices, x, y, z?)`, `stamp(other_patch, x, y, { z? = 0, chance? = 100 })`.
-
-### Applying Live Patches
-
-At runtime after `world_ready`, resolve the target tile's `OvermapTileToken` (for example with `ccb.services.overmap.tile_at(abs_omt_coord)`) and choose one of the three `ccb.services.mapgen` runners:
+At runtime after `world_ready`, resolve an `OvermapTileToken` (via `ccb.services.overmap.tile_at(abs_omt_coord)`) and run the update transactionally with `mapgen.apply`, dynamically with `mapgen.run_update`, or on a timer with `mapgen.schedule_update`:
 
 ```lua
 local ccb = require("ccb")
 
+-- Strict transactional runner: preflights collisions and rolls back cleanly on failure
 local function upgrade_outpost_safely(omt_token)
     local tok_res = ccb.services.mapgen.update_token(
         ccb.services.types.id("update_mapgen", "sample_relay_activate_update")
@@ -484,6 +643,7 @@ local function upgrade_outpost_safely(omt_token)
     return ccb.services.mapgen.apply(omt_token, tok_res.value)
 end
 
+-- Ad-hoc runtime patch: build a live MapgenPatch clearing fixtures before laying grate flooring
 local function patch_grating_now(omt_token)
     local patch = ccb.services.mapgen.patch()
     patch:erase_before_terrain()
@@ -500,4 +660,4 @@ How the three live runners compare:
 | `mapgen.run_update(target, update, opts?)` | `MapgenUpdateToken` or ad-hoc `MapgenPatch` | **No** (external NPC/vehicle/zone side effects persist) | `opts` accepts `{ mission?, mission_source?, cancel_on_collision? = true }`; `value` is the runner boolean. Best for ad-hoc `patch()` edits or binding mission targets. |
 | `mapgen.schedule_update(target, token, delay, key?)` | Registered `MapgenUpdateToken` only | Runs later via native `UPDATE_MAPGEN` timed event | Requires a positive `TimeDuration` `delay` (processed 1 second after `delay`); `value` returns the scheduled `TimePoint`. Best for delayed construction timers. |
 
-Final chapter — supercharge your workflow with VS Code autocomplete, the in-game Debug Console, live hot-reload, offline save inspection, and automated tests: **[Debug, Reload & Testing](./debugging-and-testing.md)**.
+Next chapter — supercharge your workflow with VS Code autocomplete, the in-game Debug Console, live hot-reload, offline save inspection, and automated tests: **[Debug, Hot-Reload & Testing](debugging-and-testing.md)**.

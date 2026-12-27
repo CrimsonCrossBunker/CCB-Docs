@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.debugging-and-testing
-title: 调试、热重载与补全
+title: 调试、热重载、补全与测试
 language: zh_CN
 status: active
 doc_type: tutorial
@@ -43,7 +43,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4268d46cf94c37340bd5c4f8bb84f19945741149b0e3657c013d6a1c49f21b84
+translation_source_fingerprint: 196c375f7fcf2428b27cb355554220371b78c83ea3d4dc6908c40e72e67ac882
 prerequisites:
 - mods.dialogue-and-mapgen
 depends_on: []
@@ -88,7 +88,7 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28mods.debugging-and-testing%29%3A+&body=Document+ID%3A+mods.debugging-and-testing%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 调试控制台、热重载与自动化测试
+# 调试、热重载、补全与测试
 
 写 Mod 最怕两件事：一是拼错一个字段名要重启整款游戏才能发现；二是玩家反馈某个存档坏了，自己却无从复现。CCB 为 Mod 作者准备了一整套从**写代码前**到**发布上线前**的效率工具链：
 
@@ -203,6 +203,7 @@ item description does not accept plural text
 ```lua
 local ccb = require("ccb")
 
+-- 物品名称支持单复数 plural_text，但说明文本 description 只接受单数 text(...)
 ccb.content.define_item {
     id = "my_first_charm",
     name = ccb.content.plural_text("lucky charm", "lucky charms"),
@@ -224,10 +225,12 @@ stale_world: GameHandle belongs to a different world generation
 local ccb = require("ccb")
 
 local function heal_player_safely()
+    -- 每次回调执行时现场取回当前世界世代的主角句柄，切勿缓存在模块顶层变量里
     local avatar = ccb.services.handles.avatar()
     if not avatar or not avatar:is_valid() then
         return
     end
+    -- 全身各部位恢复 5 点生命值
     ccb.services.characters.heal_all(avatar, 5)
 end
 ```
@@ -347,9 +350,11 @@ python3 tools/lua_api/extract_translations.py /path/to/my_mod
 ```lua
 local M = {}
 
+-- 纯算法模块不依赖全局 ccb：按净化升数与水质硬度（默认 1）计算剩余滤芯耐久
 function M.remaining_durability(current, liters, hardness)
     assert(current >= 0 and liters >= 0, "inputs must be non-negative")
     local cost = liters * math.max(1, hardness or 1)
+    -- 耐久度下限钳制在 0，防止出现负数
     return math.max(0, current - cost)
 end
 
@@ -359,9 +364,11 @@ return M
 在仓库外或测试目录写一份 `my_mod_test.lua`，用原生 `assert` 覆盖正常值与边界值：
 
 ```lua
+-- 将待测 Mod 根目录加入 Lua 搜索路径，无需启动游戏即可用 lua5.4 直接运行
 package.path = "/path/to/my_mod/?.lua;" .. package.path
 local wear = require("logic.filter_wear")
 
+-- 依次校验常规磨损、归零下限钳制与 hardness = nil 时的默认硬度 1
 assert(wear.remaining_durability(100, 12, 2) == 76, "standard wear mismatch")
 assert(wear.remaining_durability(10, 20, 3) == 0, "durability must clamp at zero")
 assert(wear.remaining_durability(50, 5, nil) == 45, "default hardness should be 1")

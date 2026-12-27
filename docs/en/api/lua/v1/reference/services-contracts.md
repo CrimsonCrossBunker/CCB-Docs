@@ -44,7 +44,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5ced26066165cfb66efaea9692cdea6419304f96a5e24a498b58add33265fb6e
+translation_source_fingerprint: b430da18e2db4c7f93170c0d49f1c1cae03e1e4ade9ee85d4cf5dfc1a6d140f0
 prerequisites:
 - api.lua.platform-v1.overview
 - api.lua.v1.reference.services
@@ -112,13 +112,17 @@ Functions that **mutate game state** or **inspect live entities via handles or t
 
 ```lua
 local ccb = require("ccb")
+-- Grab a generation-bound GameHandle for the active player avatar
 local avatar = ccb.services.handles.avatar()
 
+-- Live entity inspections return a CcbResult envelope: always check res.ok before touching res.value
 local res = ccb.services.characters.snapshot(avatar)
 if not res.ok then
-    ccb.log.warn("Snapshot failed [" .. res.error.code .. "]: " .. res.error.message)
+    -- res.value is nil on stale/invalid handles; inspect res.error.code for machine-readable diagnostics
+    ccb.services.messages.add("Snapshot failed [" .. res.error.code .. "]: " .. res.error.message, "warning")
     return
 end
+-- Safe to read detached copy fields once res.ok is true
 local actor_name = res.value.name
 ```
 
@@ -134,15 +138,16 @@ local actor_name = res.value.name
     - `services.overmap`: `closest(origin, options?)`, `closest_city(origin, known?)`, `random(origin, options?)` (when nothing matches, `res.ok == true` and `res.value == nil`).
     - `services.gameplay.environment.clear_saved_dimension(dimension)`.
 
-### Direct Spatial Query Tables
+### Direct Spatial and Mission Pages
 
-Exactly **three high-frequency nearby creature queries** return their data table directly on success (`page.ok` is `nil`!) and return `{ ok = false, error = ... }` **only** when the observer handle or map is invalid.
+Exactly **five handle-taking query calls** return their data table directly on success (`page.ok` is `nil`!) and return `{ ok = false, error = ... }` **only** when the observer/owner handle or map is invalid.
 
-**Never write `if page.ok then` on these three calls—always test `if page.ok == false then`:**
+**Never write `if page.ok then` or `if not page.ok then` on these five calls—always test `if page.ok == false then`:**
 
 ```lua
 local ccb = require("ccb")
 
+-- Scan visible hostile monsters within 12 map squares, capped at 32 results (max limit is 256)
 local page = ccb.services.creatures.nearby(avatar, {
     radius = 12,
     kind = "monster",
@@ -150,11 +155,12 @@ local page = ccb.services.creatures.nearby(avatar, {
     visible_only = true,
     limit = 32,
 })
+-- page.ok is nil on success, so check page.ok == false explicitly to catch stale observer handles
 if page.ok == false then
     return
 end
 for _, entry in ipairs(page.items) do
-    -- entry.handle is a live GameHandle; entry.snapshot is CcbCreatureSnapshot
+    -- entry.handle is a live GameHandle; entry.snapshot is a detached CcbCreatureSnapshot
 end
 ```
 
@@ -163,6 +169,8 @@ end
 | `services.creatures.nearby(observer, options?)` | `CcbCreatureNearbyPage` (`items`, `total`, `returned`, `offset`, `radius`, `limit`, `kind`, `attitude`, `origin`, `visible_only`, `include_avatar`, `include_hallucinations`, `has_more`, `truncated`) | `{ ok = false, error }` |
 | `services.characters.nearby(observer, options?)` | `CcbCharacterNearbyPage` (same pagination and filter fields, restricted to characters/NPCs/avatars) | `{ ok = false, error }` |
 | `services.creatures.visible_monsters(observer, direction)` | `CcbVisibleMonsterSummary` (`direction`, `count`, `type_count`, `present`, `dangerous`) | `{ ok = false, error }` |
+| `services.missions.active(owner, options?)` | `CcbMissionActivePage` (`items`, `total`, `offset`, `limit`, `returned`, `has_more`, `owner`) | `{ ok = false, error }` |
+| `services.missions.list(owner, options?)` | `CcbMissionPage` (same pagination fields plus echoed `status` filter) | `{ ok = false, error }` |
 
 ### Read-Only Catalogs and Helpers
 
@@ -171,8 +179,11 @@ Definition catalogs, engine limits, active Mod checks, and pure value/coordinate
 ```lua
 local ccb = require("ccb")
 
+-- Read-only catalogs, engine limits, and active-Mod checks return plain tables or booleans with no .ok field
 local limits = ccb.services.recipes.limits()
-local def = ccb.services.spells.definition("my_spell")
+-- Definition lookups require a typed GameId<spell> rather than a raw string
+local spell_id = ccb.services.types.id("spell", "my_spell")
+local def = ccb.services.spells.definition(spell_id)
 local active = ccb.services.mods.is_active("dda")
 ```
 
@@ -197,14 +208,16 @@ Most flat list queries (`creatures.nearby`, `missions.active`, `zones.list`, `fa
 local ccb = require("ccb")
 
 local offset = 0
-local limit = 50
+local limit = 50 -- Page limit typically ranges from 1..256; offset defaults to 0
 while true do
-    local res = ccb.services.missions.active(avatar, { offset = offset, limit = limit })
+    -- zones.list wraps its page in CcbResult (for bare-page calls like missions.active, test page.ok == false)
+    local res = ccb.services.zones.list({ offset = offset, limit = limit })
     if not res.ok then break end
     local page = res.value
-    for _, m in ipairs(page.items) do
-        -- Inspect m.token, m.id, m.status
+    for _, z in ipairs(page.items) do
+        -- Inspect z.token (ZoneToken), z.name, and z.kind on each detached zone snapshot
     end
+    -- Stop once has_more is false on the final page
     if not page.has_more then break end
     offset = offset + page.returned
 end
@@ -220,12 +233,15 @@ When enumerating saved keys in `ccb.state.world.keys` or `ccb.state.character.ke
 ```lua
 local ccb = require("ccb")
 
+-- Pass nil to start from the first lexicographic key; reset cursor to nil if keys are added/deleted mid-scan
 local cursor = nil
 repeat
+    -- Request up to 50 keys per page (valid range 1..200; defaults to 20 when omitted)
     local page = ccb.state.world.keys(cursor, 50)
     for _, key in ipairs(page.items) do
         local val = ccb.state.world.get(key)
     end
+    -- next_after is an exclusive bytewise cursor and becomes nil on the final page
     cursor = page.next_after
 until cursor == nil
 ```
@@ -239,17 +255,20 @@ Because pockets and nested containers form trees of arbitrary depth, `ccb.servic
 ```lua
 local ccb = require("ccb")
 
+-- Root CcbItemHolder scanning the player's inventory recursively up to depth 8 (max_depth cap 64, page_size cap 256)
 local holder = { kind = "character", character = avatar, slot = "inventory" }
 local opts = { page_size = 64, max_depth = 8, recursive = true }
 local cursor = nil
 
 repeat
+    -- Keep holder and opts identical across pages and do not mutate items inside holder mid-traversal
     local res = ccb.services.items.page(holder, opts, cursor)
     if not res.ok then break end
     local page = res.value
     for _, entry in ipairs(page.items) do
-        -- entry.handle (live Item GameHandle), entry.depth, entry.holder
+        -- entry.handle is a live Item GameHandle; entry.depth and entry.holder describe its exact pocket location
     end
+    -- continuation is a single-use opaque cursor; becomes nil on completion or stale_cursor stop
     cursor = page.continuation
 until cursor == nil
 ```
@@ -268,10 +287,13 @@ A `GameHandle` is a generation-bound capability reference to a live world object
 
 ```lua
 local function inspect_handle(h)
+    -- Verify runtime, world, and entity identity generations first via :is_valid()
     if not h or not h:is_valid() then
+        -- Call :status() on an invalid handle to read the machine-readable error.code reason
         local st = h and h:status()
         return false, st and st.error and st.error.code or "nil_handle"
     end
+    -- Read detached locator metadata (never cache live GameHandle userdata across turns or inside ccb.state)
     local loc = h:locator()
     return true, h.kind .. ":" .. h.subtype .. "#" .. tostring(loc.stable_id)
 end
@@ -326,12 +348,14 @@ Coordinates in the **same frame** support `+`, `-`, `*`, and `:game_distance`; u
 ```lua
 local coords = require("ccb").services.coords
 
+-- Build a global absolute map-square coordinate (1 tile = 1 square; never shifts with the reality bubble)
 local pos_ms = coords.tripoint_abs_ms(125, -40, 0)
-local pos_omt = pos_ms:project_to("omt")           -- Coarse abs_omt coordinate
-local rem_ms = coords.project_remain(pos_ms, "omt") -- Fine remainder inside that OMT
-local rebuilt = coords.project_combine(pos_omt, rem_ms)
+local pos_omt = pos_ms:project_to("omt")           -- Coarse abs_omt coordinate (1 omt = 24 × 24 ms)
+local rem_ms = coords.project_remain(pos_ms, "omt") -- Local map-square remainder inside that OMT
+local rebuilt = coords.project_combine(pos_omt, rem_ms) -- Recombine coarse OMT + remainder back into abs_ms
 
-local flat_2d = pos_ms:xy()                        -- :xy() exists only on 3D TripointCoord
+local flat_2d = pos_ms:xy()                        -- Drop z into a 2D PointCoord (:xy() exists only on 3D TripointCoord)
+-- Trace a bounded line in the same coordinate frame (32 caps the maximum returned points)
 local line_pts = coords.line(pos_ms, pos_ms + coords.tripoint_abs_ms(4, 0, 0), 32)
 ```
 

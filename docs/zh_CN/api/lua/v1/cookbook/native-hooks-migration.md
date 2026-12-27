@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f9b3bc6cd7b57f3a1d257275770ed98c14aa7eb2dc8f7e9d6dcdd07bc9675db1
+translation_source_fingerprint: 7995ebb8724ea9c06ea082d3b0999abfc355d062d5b983b83750686c79f9ee82
 prerequisites:
 - api.lua.v1.reference.native-hooks
 - api.lua.v1.reference.declarative-dialogue
@@ -115,11 +115,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 local ccb = require("ccb")
 local hooks = require("ccb_hooks")
 
+-- 在 main.lua 加载期（hooks_frozen 之前）声明跨 Mod 动作钩子，前缀须与当前 Mod 规范前缀一致
 hooks.define {
     id = "my_mod:needs.reset_dream_counter",
     kind = "action",
-    params = { actor = "creature?" },
+    params = { actor = "creature?" }, -- 末尾 "?" 表示该参数可省略（可选活体生物句柄）
     run = function(p)
+        -- 传入了实体句柄时先用 :is_valid() 校验代数有效性，再清零角色与全局计数器
         if p.actor and p.actor:is_valid() then
             ccb.services.variables.set(p.actor, "dream_counter", 0)
         end
@@ -134,8 +136,10 @@ hooks.define {
 ```lua
 local hooks = require("ccb_hooks")
 
+-- 延迟 1 回合（1 秒）持久化调度钩子；actor 会自动提取为稳定身份并在触发时还原
 hooks.schedule(1, "my_mod:needs.reset_dream_counter", { actor = actor })
 
+-- optional = true（默认 false）：若对方 Mod 未启用，call 安全返回 nil，query 安全返回 false
 hooks.call("other_mod:compat.on_tick", { actor = actor }, { optional = true })
 if hooks.query("other_mod:compat.can_activate", { actor = actor }, { optional = true }) then
     -- 仅当对方 Mod 已安装且条件返回 true 时进入
@@ -155,12 +159,16 @@ local ccb = require("ccb")
 local hooks = require("ccb_hooks")
 local std_var = require("std.variables")
 
+-- 按 Mod 依赖拓扑顺序包裹原版钩子，避免多个附属包直接 override 互相覆盖
 hooks.wrap("dda:portal_storm.condition_flag_portal_proof", function(next_fn, p)
+    -- 先执行内层钩子链，若原版或其他前置 Mod 已判定不满足则直接短路返回 false
     if next_fn(p) ~= true then
         return false
     end
+    -- 用 safe_id 安全解析可选标志（目标标志未注册时返回 nil 而不抛错）
     local flag = std_var.safe_id("json_flag", "MAGICAL_MIND_PROTECTION")
-    if p and p.actor and flag then
+    if p and p.actor and p.actor:is_valid() and flag then
+        -- 检查 CcbResult.ok 与布尔结果 value，拥有精神防护标志时豁免该负面检定
         local r = ccb.services.characters.has_flag(p.actor, flag)
         if r.ok and r.value == true then return false end
     end
@@ -180,14 +188,17 @@ local ccb = require("ccb")
 local hooks = require("ccb_hooks")
 local std_var = require("std.variables")
 
+-- kind = "query" 全程受原生纯度守卫保护，严禁在内部掷随机数、发消息或写存档状态
 hooks.define {
     id = "my_mod:mind.has_mind",
     kind = "query",
     params = { actor = "creature?", target = "creature?" },
     run = function(p)
+        -- 优先检查显式传入的 target，未传时回退检查 actor，并用 :is_valid() 验证句柄有效
         local who = p.target or p.actor
         if not who or not who:is_valid() then return false end
         local flag = std_var.safe_id("json_flag", "HAS_MIND")
+        -- 校验返回结果 r.ok 为真且 r.value 为 true，确保失效句柄或缺失标志安全返回 false
         local r = flag and ccb.services.characters.has_flag(who, flag)
         return r ~= nil and r.ok and r.value == true
     end,
@@ -201,6 +212,7 @@ hooks.define {
 使用 `hooks.schedule(turns, hook_id, args?, opts?)` 跨回合调度钩子时，**直接把活体 `actor`、`target` 句柄和 `TripointCoord` 坐标放进 `args` 表即可**：
 
 ```lua
+local ccb = require("ccb")
 local hooks = require("ccb_hooks")
 
 hooks.define {
@@ -208,13 +220,17 @@ hooks.define {
     kind = "action",
     params = { actor = "character?", target = "creature?", destination = "tripoint?" },
     run = function(p)
-        if not p.actor or not p.actor:is_valid() then return false end
-        ccb.services.relocation.teleport(p.actor, p.destination)
-        return true
+        -- 跨回合读档触发后先用 :is_valid() 确认还原出的角色句柄与绝对地图方格坐标有效
+        if not p.actor or not p.actor:is_valid() or not p.destination then
+            return false
+        end
+        -- 调用角色安全传送服务，并同时检查 res.ok（调用合法）与 res.value.accepted（落点被接受）
+        local res = ccb.services.relocation.teleport_character(p.actor, p.destination)
+        return res.ok and res.value.accepted == true
     end,
 }
 
--- 运行时排程：actor 与 target 会自动抽离为稳定身份持久化，触发时还原回 p
+-- 运行时排程 30 回合（30 秒）：actor 与 target 会自动抽离为稳定身份持久化，到期后还原回 p
 -- hooks.schedule(30, "my_mod:travel.arrive", { actor = player, target = guide, destination = pos })
 ```
 
@@ -237,18 +253,21 @@ hooks.define {
 local ccb = require("ccb")
 local content = ccb.content
 
+-- 附魔数值回调会在 world_ready 之前的读档重建期运行，只读取脱离态快照 ctx，不依赖活体句柄
 ccb.runtime.handler("my_precog_range_add", function(ctx)
+    -- 未知法术在 ctx.spell_levels 中默认记为 -1，用 math.max 钳位到 0 起算
     local lvl = math.max(0, ctx.spell_levels["my_precog_aim"] or 0)
-    local int_stat = (ctx.stats and ctx.stats.intelligence) or 8
-    return 1 + (lvl * 0.25) * (int_stat / 8.0)
+    local int_stat = (ctx.stats and ctx.stats.intelligence) or 8 -- 无属性快照时按标准智力 8 保底
+    return 1 + (lvl * 0.25) * (int_stat / 8.0) -- 返回射程加成格数（tiles）
 end)
 
 content.add(content.Enchantment {
     id = "ENCH_MY_PRECOG_AIM",
-    native_modifier_order = true,
+    native_modifier_order = true, -- 按引擎原生属性与伤害槽位顺序求值
 }
     :value("RANGE", {
         add_handler = "my_precog_range_add",
+        -- 传入空表 load_skills = {} 与 load_spell_levels 即可启用读档重建期数值计算
         load_skills = {},
         load_spell_levels = { "my_precog_aim" },
     })
@@ -271,6 +290,7 @@ content.add(content.Enchantment {
 local ccb = require("ccb")
 local content = ccb.content
 
+-- 从预先声明的脱离态快照 ctx.character_inputs 判断穿戴标志与室外环境，读档期同样安全可用
 ccb.runtime.handler("my_wears_active_cryosuit", function(ctx)
     local inp = ctx.character_inputs
     return inp ~= nil
@@ -281,14 +301,15 @@ end)
 content.add(content.Enchantment {
     id = "ENCH_MY_CRYOSUIT_CLIMATE",
     name = content.text("低温防护力场"),
-    has = "WORN",
+    has = "WORN", -- 仅当附魔载体处于穿戴状态时参与判定
     condition_handler = "my_wears_active_cryosuit",
+    -- 显式勾选回调需要读取的穿戴标志与环境字段，未勾选字段不会填入快照
     load_character_inputs = {
         worn_flags = { "ACTIVE_CRYOSUIT" },
         environment = { outside = true },
     },
 }
-    :value("CLIMATE_CONTROL_HEAT", { add = 75 }))
+    :value("CLIMATE_CONTROL_HEAT", { add = 75 })) -- 激活时提供 75 点恒温供暖补偿
 ```
 
 - **`load_character_inputs` 常用字段**：支持按需勾选 `stats`、`base_stats`、`physiology`（饥渴/疲劳/专注/感知疼痛/体型）、`mana`、`pain`、`morale`、`radiation`、`move_mode`、`armed`、`traits`、`active_traits`、`effects`、`effect_intensities`、`worn_items`、`worn_flags`、`wielded_flags`、`character_flags`、`character_variables`、`global_variables`、`nearby_monsters`、`environment`（`daylight`、`outside`、`weather`、`season`、`moon_phase`、`terrain_flags`、`fields` 等）。
@@ -302,7 +323,7 @@ content.add(content.Enchantment {
 
 ```lua
 local ccb = require("ccb")
-local MAX_INT32 = 2147483647
+local MAX_INT32 = 2147483647 -- 等级与经验公式返回值必须钳位在 [0, 2147483647] 有限非负范围内
 
 ccb.runtime.handler("my_realm_exp_for_level", function(ctx)
     local l = math.max(0, tonumber(ctx.level or ctx.input) or 0)
@@ -310,14 +331,18 @@ ccb.runtime.handler("my_realm_exp_for_level", function(ctx)
 end)
 
 ccb.runtime.handler("my_realm_level_for_exp", function(ctx)
+    -- 与上面的经验阈值严格互逆，把累计经验反推为非负整数法术等级
     local xp = math.max(0, tonumber(ctx.experience or ctx.input) or 0)
     local lvl = math.floor((math.sqrt(1 + (4 * xp) / 86) - 1) / 2)
     return math.min(MAX_INT32, math.max(0, lvl))
 end)
 
 ccb.runtime.handler("my_realm_fail_chance", function(ctx)
-    local snap = ctx.caster and ccb.services.characters.snapshot(ctx.caster)
+    -- 先校验施法者句柄有效且 snapshot 返回 snap.ok，缺省疼痛按 0 处理
+    local snap = (ctx.caster and ctx.caster:is_valid())
+        and ccb.services.characters.snapshot(ctx.caster) or nil
     local pain = (snap and snap.ok and snap.value.pain) or 0
+    -- 失败率必须严格钳位在 [0.0, 1.0] 概率区间内，越界会触发校验报错
     return math.min(1.0, math.max(0.0, pain * 0.01))
 end)
 ```
@@ -327,14 +352,15 @@ end)
 ```lua
 local ccb = require("ccb")
 
+-- 在有序 *.data.lua 中定义魔法体系；等级与经验公式必须成对提供
 ccb.content.define_magic_type {
     id = "my_qi_realm",
     energy_source = "MANA",
     get_level_formula = "my_realm_level_for_exp",
     exp_for_level_formula = "my_realm_exp_for_level",
     failure_chance_formula = "my_realm_fail_chance",
-    failure_cost_fraction = 0.25,
-    failure_experience_fraction = 0.2,
+    failure_cost_fraction = 0.25,      -- 施法失败时扣除 25% 法力消耗（省略时默认为 0）
+    failure_experience_fraction = 0.2, -- 施法失败时仍获得 20% 施法经验（引擎默认值即 0.2）
 }
 ```
 
@@ -357,8 +383,9 @@ ccb.content.define_magic_type {
 ```lua
 local ccb = require("ccb")
 
--- 在 main.lua 注册阶段处理器：
+-- 在 main.lua 注册闪避阶段处理器；引擎结算完流派原生闪避 Buff 后同步调用
 ccb.runtime.handler("my_style_on_dodge", function(ctx)
+    -- 确认战斗角色句柄仍有效，再赋予持续 2 回合（turns，即 2 秒）的反击架势状态
     if not ctx.character or not ctx.character:is_valid() then return end
     local eff = ccb.services.types.id("effect", "my_riposte_poise")
     ccb.services.effects.add(ctx.character, eff, ccb.services.time.duration(2, "turn"))
@@ -380,15 +407,19 @@ end)
 ```lua
 local ccb = require("ccb")
 
+-- 选招前置判定：目标体型超过攻击者 1 级以上或目标已处于眩晕状态时不再触发该招式
 ccb.runtime.handler("my_allow_stagger_strike", function(combat)
     if combat.attacker_size + 1 < combat.target_size then return false end
+    if not combat.target or not combat.target:is_valid() then return false end
     local stunned = ccb.services.types.id("effect", "stunned")
+    -- 检查 r.ok 与 r.value，避免对已眩晕目标重复浪费重击权重
     local r = ccb.services.effects.has(combat.target, stunned)
     return not (r.ok and r.value == true)
 end)
 
+-- 招式命中结算后回调：仅在连击最后一击（repeat_index == repeat_count）且目标仍存活时击退 1 格并眩晕 1 回合
 ccb.runtime.handler("my_apply_stagger_strike", function(app)
-    if app.repeat_index == app.repeat_count and app.target:is_valid() then
+    if app.repeat_index == app.repeat_count and app.target and app.target:is_valid() then
         ccb.services.characters.knockback(app.target, { force = 1, stun = 1 })
     end
 end)
@@ -399,11 +430,12 @@ end)
 ```lua
 local ccb = require("ccb")
 
+-- 在 *.data.lua 中按数据加载顺序注册近战招式并关联上面的运行时处理器 ID
 ccb.content.define_technique {
     id = "tec_my_stagger_strike",
     name = ccb.content.text("破势重击"),
     melee_allowed = true,
-    weighting = 2,
+    weighting = 2, -- 选招权重设为 2（省略时默认为 1）
     when = "my_allow_stagger_strike",
     on_apply = "my_apply_stagger_strike",
 }
@@ -425,6 +457,7 @@ ccb.content.define_technique {
 
 ```lua
 local ccb = require("ccb")
+-- 在 *.data.lua 中使用原生 C++ 求值的对话条件与动作，零跨界脚本开销
 local p = ccb.content.dialogue_predicates
 local a = ccb.content.dialogue_actions
 
@@ -434,8 +467,10 @@ ccb.content.define_dialogue_topic {
     replies = {
         {
             text = ccb.content.text("补给箱在这，请签收。"),
+            -- p.all 按顺序短路求值：要求玩家（"speaker"）持有指定任务且背包中有补给箱
             when = p.all { p.has_mission("MY_SUPPLY"), p.has_item("speaker", "my_crate") },
             actions = {
+                -- 扣除玩家身上匹配的补给箱、标记任务成功完结，并以 "good" 绿色等级提示玩家
                 a.remove_items("speaker", "my_crate"),
                 a.finish_mission("MY_SUPPLY", { success = true }),
                 a.notify_player(ccb.content.text("补给已入库。"), "good"),
@@ -454,16 +489,19 @@ ccb.content.define_dialogue_topic {
 local ccb = require("ccb")
 local p, wc = ccb.content.dialogue_predicates, ccb.content.widget_conditions
 
+-- 在 *.data.lua 中定义侧边栏文本控件，引擎按 clauses 顺序匹配首个满足 when 的子句显示
 ccb.content.define_widget {
     id = "my_hydration_widget", style = "text", separator = ": ",
     label = ccb.content.text("水分状态"),
     clauses = {
         {
             id = "parched", text = ccb.content.text("急需补水"), color = "light_red",
+            -- 口渴读数处于 (240, 520] 区间时高亮预警
             when = p.all { wc.compare("thirst", ">", 240), wc.compare("thirst", "<=", 520) },
         },
         {
             id = "clear_day", text = ccb.content.text("视野清晰"), color = "yellow",
+            -- 复用对话条件：主角未失明且当前处于白昼时段
             when = p.all { p.actor_state("speaker", "can_see"), p.conversation_state("daylight") },
         },
     },
@@ -483,6 +521,8 @@ ccb.content.define_widget {
 ```lua
 local hooks = require("ccb_hooks")
 
+-- 世界级周期钩子：每 1800 回合（turns，即 30 分钟）触发一次；
+-- 沿用旧版 start_key 与 deact_key 可防止老存档读档时重复排程并继承停用状态
 hooks.every {
     id = "my_mod:ambient.omen_tick",
     scope = "world",
@@ -491,6 +531,8 @@ hooks.every {
     deact_key = "eoc_deact:EOC_MY_OMEN",
 }
 
+-- 角色级周期钩子：每 60 回合（1 分钟）触发一次；
+-- avatar_only 默认为 true（仅主角运行），legacy_due_key 用于无缝接管老存档剩余到期回合
 hooks.every {
     id = "my_mod:aura.character_pulse",
     scope = "character",
@@ -511,18 +553,21 @@ hooks.every {
 ```lua
 local tm = require("std.task_migrations")
 
+-- 读档校验前自动将旧存档中的单次 EOC 任务改写到新钩子，并转换旧版字符串坐标与数值参数
 tm.migrate_task("my_mod", "eoc:EOC_OLD_HACK_UNLOCK", "my_mod:hacking.unlock_door", {
     owner = "my_mod",
     map_args = function(args)
         return {
-            furn_pos = tm.parse_tripoint_if_string(args.furn_pos),
-            difficulty = tonumber(args.difficulty) or 1,
+            furn_pos = tm.parse_tripoint_if_string(args.furn_pos), -- "(x, y, z)" 转 tripoint_abs_ms
+            difficulty = tonumber(args.difficulty) or 1,           -- 缺省难度保底为 1
         }
     end,
 })
 
+-- 将老存档中排队的世界周期 EOC 任务无缝重定向到上面注册的 hooks.every 周期钩子
 tm.migrate_world_every("my_mod", "eoc_glob:EOC_MY_OMEN", "my_mod:ambient.omen_tick", nil, "my_mod")
 
+-- 静默清理已彻底删除的遗留定时任务，避免老玩家读档时弹出缺失处理器警告
 tm.retire_tasks({
     { "my_mod", "eoc:EOC_REMOVED_LEGACY_EVENT" },
 })
@@ -539,12 +584,15 @@ tm.retire_tasks({
 local ccb = require("ccb")
 
 local function has_pending_hook_task(character, hook_id)
-    local page = ccb.tasks.list("__ccb_hook_task", "character", 1024)
+    -- 先用 :is_valid() 确认角色句柄有效，再通过 :locator() 提取跨读档稳定的角色 ID
+    if not character or not character:is_valid() then return false end
+    local page = ccb.tasks.list("__ccb_hook_task", "character", 1024) -- 最多枚举 1024 条待执行钩子任务
     local items = type(page) == "table" and page.items or {}
     local loc = character:locator()
     local want_id = type(loc) == "table" and loc.stable_id or nil
     for i = 1, #items do
         local e = items[i]
+        -- 同时核对目标 hook_id 与归属角色 stable_id，防止联机多角色之间误判重
         if type(e.payload) == "table" and e.payload.hook_id == hook_id
             and (want_id == nil or e.actor_character_id == want_id) then
             return true

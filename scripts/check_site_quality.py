@@ -49,6 +49,31 @@ BANNED_PROSE_PHRASES_ZH = (
 MAX_ZH_NAV_TITLE_LEN = 16
 HEADING_RE = re.compile(r"^(#{2,3})\s+(.+?)\s*$", re.MULTILINE)
 NUMBERED_HEADING_RE = re.compile(r"^\d+(?:\.\d+)*\s*[.、）)]")
+LUA_FENCE_RE = re.compile(r"^[ \t]*```lua[^\n]*\n(.*?)^[ \t]*```\s*$", re.MULTILINE | re.DOTALL)
+
+
+def strip_front_matter(text: str) -> str:
+    """Remove leading YAML front matter while keeping code blocks intact."""
+    if text.startswith("---\n"):
+        end = text.find("\n---\n", 4)
+        if end >= 0:
+            return text[end + len("\n---\n"):]
+    return text
+
+
+def check_lua_code_comments(rel_path: str, raw_text: str) -> list[str]:
+    """Require explanatory '--' comments in every >=3-line Lua code example."""
+    errors: list[str] = []
+    body = strip_front_matter(raw_text)
+    for idx, match in enumerate(LUA_FENCE_RE.finditer(body), 1):
+        block = match.group(1)
+        non_empty = [ln for ln in block.splitlines() if ln.strip()]
+        if len(non_empty) >= 3 and "--" not in block:
+            errors.append(
+                f"{rel_path}: Lua code block #{idx} ({len(non_empty)} lines) must include "
+                "explanatory '--' comments"
+            )
+    return errors
 
 
 def check_toc_headings(rel_path: str, prose: str, language: str) -> list[str]:
@@ -98,11 +123,10 @@ def check_writing_quality(catalog: dict) -> list[str]:
         if any(ch in title for ch in ("(", ")", "（", "）")):
             errors.append(f"{pid} ({lang}): nav title must not contain parentheses: {title}")
         source = ROOT / "docs" / lang / page["path"]
-        prose = (
-            strip_front_matter_and_fences(source.read_text(encoding="utf-8"))
-            if source.is_file()
-            else ""
-        )
+        raw_text = source.read_text(encoding="utf-8") if source.is_file() else ""
+        prose = strip_front_matter_and_fences(raw_text) if raw_text else ""
+        if raw_text:
+            errors.extend(check_lua_code_comments(str(source.relative_to(ROOT)), raw_text))
         if not page.get("generated") and page["id"].startswith(("mods.", "api.lua.")):
             if prose:
                 errors.extend(

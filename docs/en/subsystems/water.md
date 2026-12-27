@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: bd5a1886815264cbe0911a60d1af6edc59500de80b95f132972cce769d2ca418
+translation_source_fingerprint: 614e5e51bcd56d6c13d56b241a9e4d18b67941a601c2c7c19def4ec604b02ebd
 prerequisites:
 - architecture.overview
 depends_on:
@@ -103,8 +103,11 @@ All flow updates step inside `TurnScheduler`'s `world_systems` phase without tou
 ```lua
 local ccb = require("ccb")
 local function check_storm_alert()
+    -- Read the detached current weather snapshot (temperature in °C, wind speed in mph)
     local cur = ccb.services.weather.current()
+    -- Fetch a bounded forecast page capped at 6 entries (limit accepts 0..168)
     local page = ccb.services.weather.forecast({ limit = 6 })
+    -- Post a player log warning when lightning is active or wind reaches 35 mph
     if cur.lightning_active or cur.wind_speed_mph >= 35 then
         ccb.services.message("Weather alert: lightning or high winds.")
     end

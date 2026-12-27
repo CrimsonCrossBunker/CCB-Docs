@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9409a0aac4f3cf7c98523917912ecc88e25e469b93e73c4cac999c22079e6bdb
+translation_source_fingerprint: 710b8fc46b43907cc7b2b8d65a035bd157f818c2237c5a9484d3108e14996a0f
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 在 `main.lua` 中动态注册或扩展 NPC 对话主题，并查询静态对话自带的检查条件与动作。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [NPC 对话与地图生成](../../../../mods/dialogue-and-mapgen.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [对话树、动态台词与任务链](../../../../mods/dialogue-and-mapgen.md) · [NPC、队友、派系与营地](../../../../mods/npcs-factions-and-camps.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=41 volume_functions=85 -->
 
@@ -107,6 +107,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 无冲突地向难民中心警卫对话追加一条新回复，不覆盖原版或其他 Mod 的选项
   ccb.dialogue.extend_topic {
       id = "TALK_REFUGEE_CENTER_GUARD",
       responses = { { text = "关于净水设施……", topic = "TALK_MY_GUIDE" } },
@@ -136,6 +137,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 注册动态对话节点：每次打开时实时拼接当前游戏回合数作为 NPC 台词
   ccb.dialogue.register_topic {
       id = "TALK_MY_DYNAMIC",
       dynamic_line = function(ctx)

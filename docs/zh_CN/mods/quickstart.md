@@ -36,7 +36,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 996c43b10e784af05be08ef013acfaee12474d7a4778f121b17877d062782c96
+translation_source_fingerprint: 813713bdf6b4bc17afcf0f5dc722d522d64fb7c6507f94220a17492e944afa77
 prerequisites:
 - mods.index
 depends_on: []
@@ -128,15 +128,19 @@ python3 tools/create_lua_mod.py /tmp/ccb-mod-check/mods/my_first_mod --template 
 我们先打开 `mod.lua`，给这个 Mod 起一个在新建世界列表里清晰易读的名字。游戏在扫描 Mod 列表时会在独立沙盒里执行 `mod.lua`，它必须返回**且仅返回一个** `ccb.ModDefinition` 对象：
 
 ```lua
+-- 引入 CCB Lua 平台总入口表
 local ccb = require("ccb")
 
+-- 返回单个 Mod 元数据清单；省略 id 时会默认采用文件夹名
 return ccb.ModDefinition {
     id = "my_first_mod",
+    -- 使用 ccb.content.text 包裹单数显示文本，便于后续提取多语言翻译
     name = ccb.content.text("我的第一个净水 Mod"),
     description = ccb.content.text("跟随快速入门亲手做出的吊坠与祈愿示例。"),
     version = "0.1.0",
     authors = { "YourName" },
     category = "content",
+    -- 声明依赖原版核心包 "ccb"，确保原版材质与工具先于本 Mod 加载
     dependencies = { "ccb" },
 }
 ```
@@ -154,7 +158,7 @@ return ccb.ModDefinition {
 | `authors` / `maintainers` | `string[]` | 作者与维护者名单，必须是无空洞的 `1..N` 字符串数组 |
 | `category` | `string` | Mod 列表分类代号，如 `"content"`、`"rebalance"`、`"misc_additions"` |
 | `entry` | `string` | 相对于 Mod 根目录的入口脚本路径（上限 4096 字节），默认 `"main.lua"` |
-| `ordered_data_files` | `boolean` | 默认 `false`；设为 `true` 时按文件名顺序自动加载 `*.data.lua`（详见[下一章](./content-data-lua.md)） |
+| `ordered_data_files` | `boolean` | 默认 `false`；设为 `true` 时按文件名顺序自动加载 `*.data.lua`（详见[普通物品、工具与批量配置](content-data-lua.md)） |
 | `data_path` | `string` | 限制静态数据扫描的子目录（相对于 Mod 根目录）；`main.lua` 与 `require` 仍从根目录解析 |
 | `world_options` | `table` | 覆盖世界外部选项的键值表（值可为布尔、数值或字符串），按 Mod 加载顺序生效 |
 
@@ -162,7 +166,7 @@ return ccb.ModDefinition {
 
 ## 入口脚本与欢迎语
 
-理解 `main.lua` 只需要抓住一条核心规律——**加载期与运行期两阶段分离**：
+理解 `main.lua` 只需要抓住一条核心规律——**加载注册期与世界运行期严格分离**：
 
 1. **加载注册期**：进入世界前，引擎从上到下执行一遍 `main.lua`。此时地图和主角还不存在，脚本的任务是**登记回调函数、订阅事件、提交新物品与配方**。
 2. **世界运行期**：世界生成或读档完毕后，引擎才会按时机调用你刚才登记好的回调函数。只有在这时，发消息、查背包、改血量等运行时服务才真正可用。
@@ -171,14 +175,18 @@ return ccb.ModDefinition {
 
 ```lua
 local ccb = require("ccb")
+-- 在脚本开头校验平台主版本号，跨大版本加载时能第一时间给出明确提示
 assert(ccb.platform_version == 1, "需要 CCB Lua Platform v1")
 
+-- 注册带稳定代号的回调函数；末尾的 1 是存档任务载荷版本号（推荐从 1 起步）
 ccb.runtime.handler("my_mod_welcome", function(event)
+    -- 仅在新建角色首次进世界（event.new_game == true）时提示，避免每次读档重复刷屏
     if event and event.new_game then
         ccb.services.message("我的第一个 Mod 已经生效啦！")
     end
 end, 1)
 
+-- 订阅世界就绪事件，等主角与地图初始化完成后自动触发上面的回调
 ccb.runtime.on("world_ready", "my_mod_welcome")
 ```
 
@@ -190,7 +198,7 @@ ccb.runtime.on("world_ready", "my_mod_welcome")
     - `id`（`string`，必填）：当前 Mod 内唯一的处理函数名，推荐带上自己 Mod 的前缀（如 `"my_mod_welcome"`）。
     - `callback`（`function`，必填）：触发时执行的 Lua 函数。
     - `payload_version`（`integer`，可选）：存档任务载荷的数据版本号，新写逻辑推荐固定填 `1`。
-- `event.new_game`：`world_ready` 事件传入的载荷字段。刚创建新角色开局时为 `true`，中途读档恢复时为 `false`。加上这层判断后，玩家每次读档就不会被重复刷屏。
+- `event.new_game`：`world_ready` 事件传入的布尔字段。刚创建新角色开局时为 `true`，中途读档恢复时为 `false`。加上这层判断后，玩家每次读档就不会被重复刷屏。
 - `ccb.services.message(text)`：往游戏消息栏输出一条普通提示。注意**千万不要**在 `main.lua` 最外层直接调用它——最外层执行时世界尚未就绪，所有世界操作都必须放进 `handler` 回调内部。
 - `ccb.runtime.on("world_ready", "my_mod_welcome")`：订阅生命周期事件 `"world_ready"`。一旦世界和主角准备妥当，引擎就会自动运行 `"my_mod_welcome"`。
 
@@ -201,6 +209,7 @@ ccb.runtime.on("world_ready", "my_mod_welcome")
 `ccb.content.Item` 采用“先写草稿、最后一次性提交”的事务设计：你先在草稿对象上链式设置重量、体积、价格和材质，最后调用 `ccb.content.add(charm)` 提交。只要其中任何字段不合法（例如漏填 `id`、传入了负数重量），引擎会立刻报错并完整回滚，绝不会往游戏里塞进一件残缺的坏物品。
 
 ```lua
+-- 新建一件物品草稿；id 在全游戏与所有已启用 Mod 中共享，务必加上专属前缀
 local charm = ccb.content.Item {
     id = "my_first_charm",
     name = ccb.content.text("幸运净水吊坠"),
@@ -208,12 +217,16 @@ local charm = ccb.content.Item {
     symbol = "*",
     color = "light_cyan",
 }
+-- 设置物理属性：重量单位为克（25 g），体积单位为毫升（10 ml = 0.01 L），未设置时默认均为 0
 charm:mass_grams(25)
 charm:volume_ml(10)
+-- 灾变前标价与灾变后交易价单位均为美分（500 美分 = 5 美元，100 美分 = 1 美元）
 charm:price_cents(500)
 charm:price_postapoc_cents(100)
+-- 指定由 1 份钢材制成，并打上商人倾向保留不轻易出售的原生标签
 charm:material("steel", 1)
 charm:flag("TRADER_KEEP")
+-- 一次性校验并提交草稿；提交后不可再对 charm 调用修改方法
 ccb.content.add(charm)
 ```
 
@@ -237,13 +250,18 @@ ccb.content.add(charm)
 把下面这段代码插在 `ccb.content.add(charm)` **之前**：
 
 ```lua
+-- 注册物品主动使用的回调函数；context 携带当前使用者、具体物品实例与所在坐标
 ccb.runtime.handler("my_mod_use_charm", function(context)
+    -- 从本 Mod 专属的角色存档空间读取计数（首次尚未记录时回退为默认值 0），加 1 后写回存档
     local uses = ccb.state.character.get("charm_uses", 0) + 1
     ccb.state.character.set("charm_uses", uses)
+    -- 向当前使用者发送绿色正面提示（"good"）
     context:message("吊坠微微发热，你已累计祈愿 " .. uses .. " 次。", "good")
+    -- 返回本次消耗的充能点数：填 0 代表不扣充能，可无限次重复触摸
     return 0
 end, 1)
 
+-- 在提交草稿前挂载按 a 激活菜单项；首参必须传已注册的字符串代号而非裸函数
 charm:on_use(
     "my_mod_use_charm",
     ccb.content.text("摸一下吊坠"),
@@ -274,6 +292,7 @@ charm:on_use(
 为了让新角色一进游戏就能正大光明地把吊坠做出来，我们在 `main.lua` 最末尾再补一条合成配方——任意 1 块废金属或钢块，拿锤子或路边的石头敲几下就能成型：
 
 ```lua
+-- 定义合成配方草稿；配方 id 通常与产出的成品 result 保持一致
 local recipe = ccb.content.Recipe {
     id = "my_first_charm",
     result = "my_first_charm",
@@ -281,18 +300,23 @@ local recipe = ccb.content.Recipe {
     subcategory = "CSC_OTHER_OTHER",
     skill = "fabrication",
     difficulty = 1,
+    -- 耗时单位为行动点（moves）：标准 100 速度下 100 行动点 = 1 秒，500 约合 5 秒
     duration_moves = 500,
+    -- autolearn 默认即为 true（达标自动学会）；reversible 允许反向拆回可回收材料
     autolearn = true,
     reversible = true,
 }
+-- 多选一消耗材料：满足 1 块废金属或 1 块钢块其中任意一项即可合成
 recipe:component_any {
     { id = "scrap", count = 1 },
     { id = "steel_chunk", count = 1 },
 }
+-- 多选一借用工具：身边有锤子或随手捡的石头即可开工，不消耗工具本体
 recipe:tool_any {
     { id = "hammer", count = 1 },
     { id = "rock", count = 1 },
 }
+-- 校验并正式注册配方
 ccb.content.add(recipe)
 ```
 
@@ -349,7 +373,7 @@ ccb.content.add(recipe)
 
 - **加载期写错字段**：游戏会弹出清晰的错误提示，指明是哪个 Mod、哪个文件、哪条物品或配方的哪个字段被拒绝，不会把半截脏数据带进存档。
 - **运行期回调出错**：某次点击物品触发了 Lua 报错（例如访问了 `nil` 变量）时，引擎只会中止当前这次回调并在消息栏提示错误，游戏主循环不会闪退。
-- **详细堆栈位置**：打开用户目录下 `config/debug.log`，搜索你的 Mod ID（如 `my_first_mod`）即可看到完整的 Lua 调用栈与行号。第 6 章还会教你开启游戏内脚本控制台与免重启热重载（详见[进游戏调试与热重载](./debugging-and-testing.md)）。
+- **详细堆栈位置**：打开用户目录下 `config/debug.log`，搜索你的 Mod ID（如 `my_first_mod`）即可看到完整的 Lua 调用栈与行号。后续工程进阶篇还会教你开启游戏内脚本控制台与免重启热重载（详见[调试、热重载、补全与测试](debugging-and-testing.md)）。
 
 ## 拆分多文件结构
 
@@ -369,13 +393,16 @@ my_first_mod/
 
 ```lua
 local ccb = require("ccb")
+-- require 默认从当前 Mod 根目录解析 content/charm.lua 与 runtime/behaviour.lua
 local charm_content = require("content.charm")
 local behaviour = require("runtime.behaviour")
 
+-- 集中登记运行时回调函数与世界就绪事件（载荷版本均设为 1）
 ccb.runtime.handler("my_mod_welcome", behaviour.welcome, 1)
 ccb.runtime.handler("my_mod_use_charm", behaviour.use_charm, 1)
 ccb.runtime.on("world_ready", "my_mod_welcome")
 
+-- 调用子模块一次性提交所有静态物品与配方草稿
 charm_content.register(ccb)
 ```
 
@@ -383,6 +410,12 @@ charm_content.register(ccb)
 
 - 文档仓库配套示例：`examples/complete-lua-mod/`（极简双文件）与 `examples/lua-tutorial-mod/`（完整分层工程）。
 - 游戏源码内置范例：`data/mods/Lua_First_Example/`。
-- API 字典备查：[入口与核心类型](../api/lua/v1/reference/entrypoint-and-core.md) · [生命周期与架构](../api/lua/v1/lifecycle-and-architecture.md) · [常用写法速查](../api/lua/v1/cheatsheet.md)。
+- API 字典备查：[入口与基础类型](../api/lua/v1/reference/entrypoint-and-core.md) · [定义游戏内容](../api/lua/v1/reference/content.md) · [常用写法速查](../api/lua/v1/cheatsheet.md)。
 
-当你要一口气添加几十种食物、护甲、容器、武器、怪物和法术，或者微调原版物品属性时，用 `.data.lua` 数据文件会比手写构建器更省力——翻开下一章：**[添加物品、配方与怪物](./content-data-lua.md)**。
+## 下一步学什么
+
+跑通第一个 Mod 后，推荐按顺序继续下面三章，打牢工程基础与批量内容开发：
+
+- **[Mod 目录与加载规则](layout-and-loading.md)**：彻底搞懂多文件包结构、`mod.lua` 依赖与冲突排序，以及加载期注册与运行期存档的安全边界。
+- **[修改原版与多语言](editing-vanilla-and-i18n.md)**：学习用 `copy_from` 与增量 `inheritance` 无损微调原版数值，以及导出 `.po` 多语言翻译词条。
+- **[普通物品、工具与批量配置](content-data-lua.md)**：开启 `ordered_data_files = true`，用 `.data.lua` 批量注册材料、电池充能工具与物品分类，并掌握物理单位换算。

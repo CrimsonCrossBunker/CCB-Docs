@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2e81d92abae03aa75cf15ceedb68d9acb28d39a5a894232f2bc28ef6ed717553
+translation_source_fingerprint: d80df7ec9e988b1752583ac75498869ebd954e2835a1cebc8605eeb8a3a8c47c
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Inventory paging, moving items, equipping gear, recipes, crafting, requirements, and trade.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Items, Recipes & Monsters](../../../../mods/content-data-lua.md) · [Scripting Gameplay Logic](../../../../mods/scripting-and-services.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Armor & Multi-Pocket Gear](../../../../mods/armor-and-pockets.md) · [Recipes, Disassembly & Building](../../../../mods/recipes-and-construction.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=63 volume_functions=95 -->
 
@@ -79,9 +79,10 @@ Inventory paging, moving items, equipping gear, recipes, crafting, requirements,
 ```lua
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
-if avatar then
+if avatar and avatar:is_valid() then
+    -- Query the wielded item handle; res.value is nil when empty-handed
     local res = ccb.services.inventory.wielded(avatar)
-    if res.ok and res.value then ccb.services.message("正在手持物品。") end
+    if res.ok and res.value then ccb.services.message("Wielding an item.") end
 end
 ```
 

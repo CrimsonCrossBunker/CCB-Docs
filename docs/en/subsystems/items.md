@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a42ddc7826205974d4f834d9851c2df31210db243e8bf9a4c55eeede93ee20be
+translation_source_fingerprint: 0618d19ddfa7b758a8f39e920525f4a1e90575482c03235e99124a7811f71854
 prerequisites:
 - architecture.overview
 depends_on:
@@ -111,13 +111,16 @@ Define the item prototype in `*.data.lua`, add a pocket before calling `ccb.cont
 
 ```lua
 local ccb = require("ccb")
+-- Stage an item prototype; wrap strings with translation context (symbol defaults to "?")
 local canteen = ccb.content.Item {
     id = "ccb_canteen_sealed",
     name = ccb.content.text("sealed canteen", "manual item"),
     description = ccb.content.text("Holds water safely.", "manual item"),
     symbol = ")",
 }
+-- Empty mass is 250 g and outer volume is 1200 ml
 canteen:mass_grams(250):volume_ml(1200)
+-- Add pocket before add(): 1000 ml capacity, 1,200,000 mg (1.2 kg) max weight, watertight enabled (moves defaults to 100)
 canteen:container_pocket({ max_volume_ml = 1000,
     max_weight_milligrams = 1200000, watertight = true })
 ccb.content.add(canteen)
@@ -135,9 +138,12 @@ ccb.content.add(canteen)
 ```lua
 local ccb = require("ccb")
 local function inspect_item(item_handle)
+    -- Build a typed json_flag GameId to test for the FIRE flag
     local fire = ccb.services.types.id("json_flag", "FIRE")
     local flag_res = ccb.services.items.has_flag(item_handle, fire)
+    -- Capture a detached snapshot capped at 16 nested relations to keep large containers fast
     local snap_res = ccb.services.items.snapshot(item_handle, 16)
+    -- Check .ok first so destroyed or transformed item handles safely return false and nil
     return flag_res.ok and flag_res.value or false,
         snap_res.ok and snap_res.value or nil
 end

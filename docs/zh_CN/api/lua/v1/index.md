@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 66e51e142e7baee65aa1baa31dbd85331c1545b83d1de6a0726981ac2a7113bd
+translation_source_fingerprint: f02e676f8293e72298579933250d3dca0f0e5b143dcbfbf42689e04d43f7fd8c
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -69,33 +69,38 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Mod API 首页
 
-写 CCB **Lua Platform v1** Mod 时，已经知道自己想做什么，只是记不清函数名、参数或返回值？直接在这里查就好。如果你是第一次做 Mod，建议先看一遍[Mod 教程目录](../../../mods/index.md)。
+写 CCB **Lua Platform v1** Mod 时，已经知道自己想做什么，只是记不清函数名、参数或返回值？直接在这里查就好。如果你是第一次做 Mod，建议先从覆盖 5 大分组、共 20 章的[Mod 教程目录](../../../mods/index.md)起步。
 
 > **怎么选看哪一页：**
-> 1. 第一次做 Mod：先看[Mod 教程目录](../../../mods/index.md)，从零搭出第一个可运行 Mod。
+> 1. 系统学习或第一次做 Mod：进入 20 章[Mod 教程目录](../../../mods/index.md)，按推荐阅读路线边学原理边做出成品。
 > 2. 想抄一个现成功能：先看下面的[常见功能做法](#companion-guides)，每段 5–15 行。
 > 3. 只查某个函数签名和参数：直接进下面的[分类 API 字典](#dictionary-volumes)或[游戏事件列表](hooks-reference.md)。
 >
-> 现在所有 Mod 统一在文件顶部写 `local ccb = require("ccb")`（顶层共 **10** 个字段：7 个核心功能入口 + 3 个基础/桥接字段）。旧教程里的 `game.*`、`modinfo.json` 和 EOC（`effect_on_condition`）已经不再使用，跳过它们即可。
+> 现在所有 Mod 统一在文件顶部写 `local ccb = require("ccb")`（顶层共 **10** 个字段：7 个核心功能入口 + 3 个基础与桥接字段）。旧资料里的 `game.*`、`modinfo.json` 和 EOC（`effect_on_condition`）已经退役停用，跳过它们即可。
 
 <a id="task-lookup-matrix"></a>
 
 ## 你想查什么？按玩法功能直接找
 
-| 你想实现什么效果 | 常用模块 / 函数 | 查字典（精确签名） | 看教程（手把手） |
+| 你想实现什么效果 | 常用模块 / 函数 | 查字典 | 看对应专题教程 |
 | --- | --- | --- | --- |
-| 新建一个 Mod，写 `mod.lua` 和 `main.lua` | `ccb.ModDefinition`、`require("ccb")` | [入口与基础类型](reference/entrypoint-and-core.md) · [常用写法速查](cheatsheet.md#entrypoint-and-mod-lua) | [10 分钟做出第一个 Mod](../../../mods/quickstart.md) |
-| 加物品、配方、怪物、法术或载具 | `ccb.content.define_*`、`ccb.content.Recipe`、`edit_*` | [定义游戏内容](reference/content.md) · [常用写法速查](cheatsheet.md#content-builders-and-data-lua) | [添加物品、配方与怪物](../../../mods/content-data-lua.md) |
-| 找玩家、发提示消息、读当前回合 | `ccb.services.handles.avatar()`、`message()`、`turn()` | [游戏接口总览](reference/services.md) · [常用写法速查](cheatsheet.md#services-quick-reference) | [给游戏写逻辑](../../../mods/scripting-and-services.md) |
-| 改血量、治疗、受伤、加 Buff 或处理伤口 | `services.characters`、`effects`、`needs`、`wounds` | [战斗、怪物与法术](reference/services-combat.md#ccbeffectsapi) · [角色与属性](reference/services-characters.md) · [接口返回值与常见坑](reference/services-contracts.md) | [给游戏写逻辑](../../../mods/scripting-and-services.md) |
-| 刷物品、查背包、穿装备或转移物品 | `services.world.spawn_item`、`inventory`、`items`、`equipment` | [物品、背包与交易](reference/services-items.md#ccbitemsapi) · [常用写法速查](cheatsheet.md#give-items-and-inventory) | [给游戏写逻辑](../../../mods/scripting-and-services.md) |
-| 跨存档保存数据、过几回合触发定时任务 | `ccb.state.world/character`、`ccb.tasks.after/every` | [存档、定时与弹窗](reference/state-tasks-presentation.md) · [常用写法速查](cheatsheet.md#state-and-tasks) | [给游戏写逻辑](../../../mods/scripting-and-services.md) |
-| 弹出选项菜单、文本输入框或画个小窗口 | `ccb.presentation.choose`、`input_text`、`canvas` | [存档、定时与弹窗](reference/state-tasks-presentation.md#platformcanvascontext) · [常用写法速查](cheatsheet.md#presentation-and-canvas) | [给游戏写逻辑](../../../mods/scripting-and-services.md) |
-| 监听游戏事件，或让其他 Mod 改写/扩展你的逻辑 | `ccb.runtime.on/hook`、`require("ccb_hooks")` | [游戏事件列表](hooks-reference.md) · [事件回调与数据](reference/runtime-and-events.md) | [监听游戏事件](../../../mods/native-hooks-and-events.md) |
-| 写 NPC 对话树、回复选项和任务奖励 | `ccb.content.define_dialogue_topic`、`ccb.dialogue` | [NPC 对话接口](reference/dialogue.md) · [常用写法速查](cheatsheet.md#dialogue) | [NPC 对话与地图生成](../../../mods/dialogue-and-mapgen.md) |
-| 修改或生成地图、建筑和区域 | `ScriptMapgenContext`、`MapgenPatch`、`services.mapgen` | [定义游戏内容](reference/content.md#scriptmapgencontext) · [世界、地图与载具](reference/services-world.md) | [NPC 对话与地图生成](../../../mods/dialogue-and-mapgen.md) |
-| 查轨道、地月位置、辐射和大气环境数值 | `services.space`、`services.environment_models` | [世界、地图与载具](reference/services-world.md#ccbspaceapi) | [给游戏写逻辑](../../../mods/scripting-and-services.md) |
-| 调试台报错、热重载、编辑器补全和自动测试 | `create_lua_mod.py`、`mod_sdk.py`、`ccb_headless` | [常用写法速查](cheatsheet.md#cli-and-tooling) | [调试、热重载与补全](../../../mods/debugging-and-testing.md) |
+| 新建 Mod、组织多文件目录、改原版与多语言 | `ccb.ModDefinition`、`copy_from`、`services.translate` | [入口与基础类型](reference/entrypoint-and-core.md) · [常用写法速查](cheatsheet.md#entrypoint-and-mod-lua) | [10 分钟做出第一个 Mod](../../../mods/quickstart.md) · [Mod 目录与加载规则](../../../mods/layout-and-loading.md) · [修改原版与多语言](../../../mods/editing-vanilla-and-i18n.md) |
+| 加普通物品、充能工具、分类倍率与单位换算 | `ccb.content.define_item`、`services.item_categories`、`services.units` | [定义游戏内容](reference/content.md) · [物品、背包与交易](reference/services-items.md) | [普通物品、工具与批量配置](../../../mods/content-data-lua.md) |
+| 设计近战武器、枪械弹匣、分层护甲与多口袋容器 | `define_item`、`services.items`、`inventory`、`equipment` | [定义游戏内容](reference/content.md) · [物品、背包与交易](reference/services-items.md#ccbitemsapi) | [武器、枪械与弹药弹匣](../../../mods/weapons-guns-and-ammo.md) · [护甲穿戴与多口袋容器](../../../mods/armor-and-pockets.md) |
+| 写合成配方、拆解表、制造专长与实地建造工程 | `ccb.content.Recipe`、`define_construction`、`services.crafting` | [定义游戏内容](reference/content.md) · [物品、背包与交易](reference/services-items.md) | [合成配方、拆解与建造](../../../mods/recipes-and-construction.md) |
+| 找玩家、改属性技能、调度角色活动与定时任务 | `services.handles.avatar()`、`characters`、`skills`、`activities`、`ccb.tasks` | [角色与属性](reference/services-characters.md) · [接口返回值与常见坑](reference/services-contracts.md) | [角色属性、技能与日常活动](../../../mods/scripting-and-services.md) |
+| 做食物医药、调节饥渴疲劳、处理流血与肢体伤口 | `services.needs`、`vitamins`、`addictions`、`wounds` | [角色与属性](reference/services-characters.md) · [物品、背包与交易](reference/services-items.md) | [食物医药、生理与伤口医疗](../../../mods/food-medicine-and-wounds.md) |
+| 挂载状态效果、编写突变树、安装仿生插件 | `services.effects`、`mutations`、`bionics` | [角色与属性](reference/services-characters.md) · [战斗、怪物与法术](reference/services-combat.md#ccbeffectsapi) | [状态效果、突变与仿生插件](../../../mods/effects-mutations-and-bionics.md) |
+| 设计升级法术、命中回调、属性附魔与武术流派 | `define_spell`、`services.spells`、`martial_arts` | [战斗、怪物与法术](reference/services-combat.md) · [定义游戏内容](reference/content.md) | [法术系统、附魔与武术流派](../../../mods/spells-and-martial-arts.md) |
+| 定义新怪物、扩展战利品掉落池、操控大地图尸潮 | `define_monster`、`extend_item_group`、`services.monsters`、`hordes` | [战斗、怪物与法术](reference/services-combat.md) · [世界、地图与载具](reference/services-world.md) | [怪物、掉落表与大地图尸潮](../../../mods/monsters-loot-and-hordes.md) |
+| 转换地图坐标、改局部地形家具、生成自定义建筑 | `services.coords`、`services.map`、`ScriptMapgenContext`、`MapgenPatch` | [世界、地图与载具](reference/services-world.md) · [定义游戏内容](reference/content.md#scriptmapgencontext) | [局部地图、坐标与建筑生成](../../../mods/local-map-and-mapgen.md) |
+| 操作大地图特殊地点、物资功能区与实时天气温湿度 | `services.overmap`、`zones`、`weather` | [世界、地图与载具](reference/services-world.md) · [时间、弹窗与工具](reference/services-utility.md) | [大地图、功能区与天气气候](../../../mods/overmap-zones-and-weather.md) |
+| 改装载具部件、查轨道力学、地月位置、辐射与大气模型 | `define_vehicle`、`services.vehicles`、`space`、`environment_models` | [世界、地图与载具](reference/services-world.md#ccbspaceapi) | [载具改装与近地轨道太空](../../../mods/vehicles-and-space.md) |
+| 生成 NPC 与商人、指挥队友、管理派系与幸存者营地 | `services.npcs`、`followers`、`factions`、`camps`、`trade` | [NPC、派系与任务](reference/services-npcs.md) | [NPC、队友、派系与营地](../../../mods/npcs-factions-and-camps.md) |
+| 写 NPC 对话树、动态背景台词片段与多阶段任务链 | `define_dialogue_topic`、`ccb.dialogue`、`services.lore`、`missions` | [NPC 对话接口](reference/dialogue.md) · [对话条件与动作列表](reference/declarative-dialogue.md) | [对话树、动态台词与任务链](../../../mods/dialogue-and-mapgen.md) |
+| 弹选项菜单、画自定义画布面板、播音效与查贴图染色 | `ccb.presentation.choose/canvas`、`services.sound`、`tileset` | [存档、定时与弹窗](reference/state-tasks-presentation.md#platformcanvascontext) · [时间、弹窗与工具](reference/services-utility.md) | [弹窗菜单、画布与音效贴图](../../../mods/ui-canvas-and-media.md) |
+| 监听原生事件、跨 Mod 钩子扩展、存档迁移与联机规范 | `ccb.runtime.on/hook`、`require("ccb_hooks")`、`ccb.state` | [游戏事件列表](hooks-reference.md) · [事件回调与数据](reference/runtime-and-events.md) | [事件钩子、存档迁移与联机](../../../mods/native-hooks-and-events.md) |
+| 调试台排错、热重载、编辑器补全与无窗口自动化测试 | `create_lua_mod.py`、`mod_sdk.py`、`ccb_headless` | [常用写法速查](cheatsheet.md#cli-and-tooling) | [调试、热重载、补全与测试](../../../mods/debugging-and-testing.md) |
 | 只记得类名或函数名，想按字母直接搜 | A–Z 全部类、函数与别名 | [全部类与函数索引](reference/class-index.md) | [Mod 教程目录](../../../mods/index.md) |
 
 <a id="dictionary-volumes"></a>

@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 7aebaa4dd90224bf03421b77b214b28a9dcf5049b071a85a1eb8cb96bc1e9c7d
+translation_source_fingerprint: 837b456b5e2faa6a28dab69db62d176f800959f2506b0e28a98f2f358096c43c
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -97,34 +97,34 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <div class="ccb-track-card ccb-track-card--tutorial" markdown="1">
 <span class="ccb-track-badge">边做边学</span>
 
-### 边做边学（教程）
+### 边做边学
 
-从下载启动到做出第一件物品、写使用效果、加对话和翻译，跟着短例子一步步做就行。
+从下载启动到走完 5 大分组、20 篇专题 Mod 教程，跟着带注释的短例子一步步做出来。
 
-- [新手入门：认识游戏与文档怎么用](getting-started/index.md)
-- [下载、启动游戏与装 Mod](getting-started/install-and-run.md)
-- [Mod 教程路线图：每章能做出什么](mods/index.md)
-- [快速上手：20 行代码做出第一件物品](mods/quickstart.md)
-- [用 `.data.lua` 加食物、武器、配方与怪物](mods/content-data-lua.md)
-- [用 `main.lua` 写使用效果、存档数据与选项框](mods/scripting-and-services.md)
-- [在游戏事件里插代码（事件钩子）](mods/native-hooks-and-events.md)
-- [帮游戏做多语言翻译（Crowdin）](contributing/localization.md)
+- [新手入门：认识游戏与文档怎么用](getting-started/index.md) · [安装与运行](getting-started/install-and-run.md)
+- [Mod 教程目录：5 大分组 20 章全览与阅读路线](mods/index.md)
+- [10 分钟做出第一个 Mod](mods/quickstart.md) · [修改原版与多语言](mods/editing-vanilla-and-i18n.md)
+- [普通物品与工具](mods/content-data-lua.md) · [武器与枪械](mods/weapons-guns-and-ammo.md) · [护甲与口袋](mods/armor-and-pockets.md) · [配方与建造](mods/recipes-and-construction.md)
+- [角色属性与活动](mods/scripting-and-services.md) · [食物医药与伤口](mods/food-medicine-and-wounds.md) · [状态突变与仿生](mods/effects-mutations-and-bionics.md) · [法术与武术](mods/spells-and-martial-arts.md)
+- [怪物掉落与尸潮](mods/monsters-loot-and-hordes.md) · [局部地图与建筑](mods/local-map-and-mapgen.md) · [大地图与天气](mods/overmap-zones-and-weather.md) · [载具与近地轨道](mods/vehicles-and-space.md)
+- [NPC 与派系营地](mods/npcs-factions-and-camps.md) · [对话树与任务链](mods/dialogue-and-mapgen.md) · [弹窗画布与音效](mods/ui-canvas-and-media.md)
+- [事件钩子与联机](mods/native-hooks-and-events.md) · [调试、热重载与测试](mods/debugging-and-testing.md) · [多语言翻译指南](contributing/localization.md)
 
 </div>
 
 <div class="ccb-track-card ccb-track-card--reference" markdown="1">
 <span class="ccb-track-badge">写代码速查</span>
 
-### 写代码速查（API 字典）
+### 写代码速查
 
 已经知道自己想做什么，只缺函数名、参数或返回值？直接按玩法功能来查。
 
 - [API 字典首页：按玩法功能直接找](api/lua/v1/index.md)
 - [常见功能做法：按场景抄短代码](api/lua/v1/cookbook/items-and-recipes.md)
-- [常用写法速查（复制即改）](api/lua/v1/cheatsheet.md)
+- [常用写法速查](api/lua/v1/cheatsheet.md)
 - [游戏事件列表](api/lua/v1/hooks-reference.md)
-- [游戏接口总览（角色、物品、地图等）](api/lua/v1/reference/services.md)
-- [定义游戏内容（物品、配方、怪物）](api/lua/v1/reference/content.md)
+- [游戏接口总览](api/lua/v1/reference/services.md)
+- [定义游戏内容](api/lua/v1/reference/content.md)
 - [全部类与函数索引](api/lua/v1/reference/class-index.md)
 
 </div>
@@ -152,9 +152,9 @@ Mod 作者
 
 ### Mod 作者
 
-不用编译 C++。用 Lua 写静态配置和动态效果，做出自己的物品、任务、对话和小房间。
+不用编译 C++。沿着 20 章 Lua 教程从零做出专属装备、法术、载具、NPC 任务链与自定义画布窗口。
 
-[快速上手](mods/quickstart.md) · [调试与热重载](mods/debugging-and-testing.md)
+[20 章教程目录](mods/index.md) · [快速上手](mods/quickstart.md) · [调试与热重载](mods/debugging-and-testing.md)
 </div>
 
 <div class="ccb-role-card" markdown="1">

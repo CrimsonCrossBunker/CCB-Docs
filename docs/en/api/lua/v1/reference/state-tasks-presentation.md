@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1606cf5d76862098fca3f6ba8c826a352bbff8e5c2c2b712d93ba4db8b7d75e1
+translation_source_fingerprint: f69de6c3bf5e5ea3f569ea2a115147f7c6b893cc0c6a4ee66ba1747df168c129
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Three essentials for interactive Mods: saving data (`ccb.state`), turn timers (`ccb.tasks`), and menus, prompts, or a mini canvas (`ccb.presentation`).
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Scripting Gameplay Logic](../../../../mods/scripting-and-services.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Menus, Canvas UI & Sound](../../../../mods/ui-canvas-and-media.md) · [Hooks, Save State & Co-op](../../../../mods/native-hooks-and-events.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=17 volume_functions=32 -->
 
@@ -106,6 +106,7 @@ Perform the get operation on `CcbPlatformStateScope`.
 
   ```lua
   local ccb = require("ccb")
+  -- Read a character-scoped saved key, falling back to 0 when absent
   local count = ccb.state.character.get("my_mod.crafts", 0)
   ```
 
@@ -123,6 +124,7 @@ Read-only discovery for this Mod's selected scope after world_ready. Each call o
 
   ```lua
   local ccb = require("ccb")
+  -- Fetch the first page of up to 50 character-scoped state keys
   local page = ccb.state.character.keys(nil, 50)
   for _, key in ipairs(page.items) do
       ccb.services.message(key)
@@ -143,8 +145,9 @@ Perform the set operation on `CcbPlatformStateScope`.
 
   ```lua
   local ccb = require("ccb")
+  -- Persist world-scoped data (never store live GameHandles or functions)
   ccb.state.world.set("my_mod.counter", 1)
-  ccb.state.world.set("my_mod.obsolete", nil) -- 传 nil 会删除该键
+  ccb.state.world.set("my_mod.obsolete", nil) -- Passing nil deletes the key
   ```
 
 ### `ccb.tasks` {#ccbplatformtasks}
@@ -175,6 +178,7 @@ Perform the after operation on `CcbPlatformTasks`.
 
   ```lua
   local ccb = require("ccb")
+  -- Schedule a save-persistent character timer firing 10 turns from now
   local avatar = ccb.services.handles.avatar()
   if avatar:is_valid() then
       local task_id = ccb.tasks.after(10, "my_timer_done", { step = 1 }, 1, "character", avatar)
@@ -218,6 +222,7 @@ Cancels a pending task, including one due this turn whose callback has not start
 
   ```lua
   local ccb = require("ccb")
+  -- Cancel a pending or recurring task using its returned task_id
   local removed = ccb.tasks.cancel(task_id)
   ```
 
@@ -251,6 +256,7 @@ Perform the every operation on `CcbPlatformTasks`.
 
   ```lua
   local ccb = require("ccb")
+  -- Schedule a world-scoped recurring task every 30 turns
   local task_id = ccb.tasks.every(30, "my_periodic_tick", {}, 1, "world")
   ```
 
@@ -331,11 +337,12 @@ Runtime callbacks in a ready world only. Uses native ImGui/tileset rendering, fi
 
   ```lua
   local ccb = require("ccb")
+  -- Open a 260x140 custom canvas rendering a background, label, and close button
   ccb.presentation.canvas({ title = "Demo", width = 260, height = 140 }, function(ctx)
       if ctx:key_pressed("escape") then ctx:close() return end
       ctx:rect(0, 0, 260, 140, 20, 24, 32, 255)
-      ctx:text(16, 16, "你好，画布！", 255, 255, 255, 255)
-      if ctx:button("close", "关闭", 16, 56, 80, 28, false) then ctx:close() end
+      ctx:text(16, 16, "Hello, Canvas!", 255, 255, 255, 255)
+      if ctx:button("close", "Close", 16, 56, 80, 28, false) then ctx:close() end
   end)
   ```
 
@@ -353,11 +360,12 @@ Perform the choose operation on `CcbPlatformPresentation`.
 
   ```lua
   local ccb = require("ccb")
-  local choice = ccb.presentation.choose("要怎么处理？", {
-      { id = "yes", label = "继续" },
-      { id = "no", label = "算了" },
+  -- Show a replay-safe choice menu; returns the chosen id (or nil if cancelled)
+  local choice = ccb.presentation.choose("What next?", {
+      { id = "yes", label = "Continue" },
+      { id = "no", label = "Cancel" },
   })
-  if choice == "yes" then ccb.services.message("你选择了继续") end
+  if choice == "yes" then ccb.services.message("Continuing!") end
   ```
 
 <!-- ccb-lua-function:CcbPlatformPresentation.confirm -->
@@ -373,8 +381,9 @@ Perform the confirm operation on `CcbPlatformPresentation`.
 
   ```lua
   local ccb = require("ccb")
-  if ccb.presentation.confirm("确定要这么做吗？") then
-      ccb.services.message("已确认！")
+  -- Ask for confirmation; returns true only when the player confirms
+  if ccb.presentation.confirm("Are you sure?") then
+      ccb.services.message("Confirmed!")
   end
   ```
 
@@ -392,8 +401,9 @@ Perform the input text operation on `CcbPlatformPresentation`.
 
   ```lua
   local ccb = require("ccb")
-  local name = ccb.presentation.input_text("起个名字", { max_length = 24 })
-  if name then ccb.services.message("新名字：" .. name) end
+  -- Prompt for up to 24 characters; returns nil if the player cancels
+  local name = ccb.presentation.input_text("Enter a name", { max_length = 24 })
+  if name then ccb.services.message("Renamed to: " .. name) end
   ```
 
 <!-- ccb-lua-function:CcbPlatformPresentation.notice -->

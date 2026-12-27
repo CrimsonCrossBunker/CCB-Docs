@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.debugging-and-testing
-title: Debug, Reload & Testing
+title: Debug, Hot-Reload & Testing
 language: en
 status: active
 doc_type: tutorial
@@ -43,7 +43,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4268d46cf94c37340bd5c4f8bb84f19945741149b0e3657c013d6a1c49f21b84
+translation_source_fingerprint: 196c375f7fcf2428b27cb355554220371b78c83ea3d4dc6908c40e72e67ac882
 prerequisites:
 - mods.dialogue-and-mapgen
 depends_on: []
@@ -88,7 +88,7 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28mods.debugging-and-testing%29%3A+&body=Document+ID%3A+mods.debugging-and-testing%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Debug Console, Hot Reload, and Automated Testing
+# Debug, Hot-Reload & Testing
 
 Nothing slows modding down like restarting the entire game over a typo, or guessing what went wrong inside a player's save file. CCB ships a complete authoring and verification workflow from your editor all the way to automated CI:
 
@@ -203,6 +203,7 @@ Item `name` supports `ccb.content.plural_text(...)`, whereas `description` requi
 ```lua
 local ccb = require("ccb")
 
+-- Item name accepts plural_text, whereas description requires singular ccb.content.text(...)
 ccb.content.define_item {
     id = "my_first_charm",
     name = ccb.content.plural_text("lucky charm", "lucky charms"),
@@ -224,10 +225,12 @@ stale_world: GameHandle belongs to a different world generation
 local ccb = require("ccb")
 
 local function heal_player_safely()
+    -- Fetch the avatar handle fresh inside each callback instead of caching across reloads
     local avatar = ccb.services.handles.avatar()
     if not avatar or not avatar:is_valid() then
         return
     end
+    -- Restore 5 HP across every body part once handle validity is confirmed
     ccb.services.characters.heal_all(avatar, 5)
 end
 ```
@@ -347,9 +350,11 @@ Suppose your Mod has a pure calculation module `my_mod/logic/filter_wear.lua`:
 ```lua
 local M = {}
 
+-- Pure math module with no global ccb dependency; hardness defaults to 1 when omitted
 function M.remaining_durability(current, liters, hardness)
     assert(current >= 0 and liters >= 0, "inputs must be non-negative")
     local cost = liters * math.max(1, hardness or 1)
+    -- Clamp remaining filter durability so it never drops below zero
     return math.max(0, current - cost)
 end
 
@@ -359,9 +364,11 @@ return M
 Write a standalone `my_mod_test.lua` script with `assert(...)` checks covering normal inputs and edge cases:
 
 ```lua
+-- Prepend the Mod folder to package.path so lua5.4 can load pure modules offline
 package.path = "/path/to/my_mod/?.lua;" .. package.path
 local wear = require("logic.filter_wear")
 
+-- Verify normal wear, zero-floor clamping, and nil hardness fallback
 assert(wear.remaining_durability(100, 12, 2) == 76, "standard wear mismatch")
 assert(wear.remaining_durability(10, 20, 3) == 0, "durability must clamp at zero")
 assert(wear.remaining_durability(50, 5, nil) == 45, "default hardness should be 1")

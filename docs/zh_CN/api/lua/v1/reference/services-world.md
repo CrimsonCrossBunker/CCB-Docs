@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a31ae151018e888b880c4a33c1b0a54991e01f2dcea9f7292886de19baed0540
+translation_source_fingerprint: d4d4d7e61fceb12cc8eddcdb29014b9c734ca3eeb4ef89f2ed1b0f37789cd533
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 修改地形与地图、运行地图生成、搜索大地图、传送、操控载具、调节天气、计算轨道与坐标。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [NPC 对话与地图生成](../../../../mods/dialogue-and-mapgen.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [局部地图、坐标与建筑生成](../../../../mods/local-map-and-mapgen.md) · [大地图、功能区与天气气候](../../../../mods/overmap-zones-and-weather.md) · [载具改装与近地轨道太空](../../../../mods/vehicles-and-space.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=120 volume_functions=183 -->
 
@@ -79,7 +79,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ```lua
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
-if avatar then
+if avatar and avatar:is_valid() then
+    -- 先读取主角所在的局部三维坐标，再在该格生成 1 份净水
     local pos = ccb.services.characters.position(avatar)
     if pos.ok then ccb.services.world.spawn_item(pos.value, "water_clean", 1) end
 end
@@ -311,6 +312,7 @@ end
   local ccb = require("ccb")
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then return end
+  -- 读取主角当前三维坐标并在脚下生成 1 件物品（满格时允许溢出到邻格）
   local snap = ccb.services.creatures.snapshot(avatar)
   if snap.ok then
       local id = ccb.services.types.id("itype", "my_mod_charm")
@@ -1284,7 +1286,7 @@ end
   local ccb = require("ccb")
   local weather = ccb.services.weather.current()
   if weather.ok then
-      -- 读取 weather.value 里的天气详情
+      -- weather.value 包含当前天气 ID、气温、湿度与风速等字段
   end
   ```
 

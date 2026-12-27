@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: ffde3823917dd24bc873b068d09bebbd9b09f46fa92269b389264dc6047b5968
+translation_source_fingerprint: 2aa85deef236b0e064222d742611b46409974988276cea7dfa4e271a707ba39a
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 NPCs, factions, followers, basecamps, missions, prompts, lore, and text snippets.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [NPC Dialogue & Mapgen](../../../../mods/dialogue-and-mapgen.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [NPCs, Followers, Factions & Camps](../../../../mods/npcs-factions-and-camps.md) · [Dialogue Trees, Lore & Missions](../../../../mods/dialogue-and-mapgen.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=98 volume_functions=169 -->
 
@@ -78,9 +78,10 @@ NPCs, factions, followers, basecamps, missions, prompts, lore, and text snippets
 
 ```lua
 local ccb = require("ccb")
-local res = ccb.services.interaction.confirm("要领取补给吗？")
+-- Open a replay-safe confirmation dialog; res.value is true when confirmed
+local res = ccb.services.interaction.confirm("Claim the supply pack?")
 if res.ok and res.value then
-    ccb.services.message("你选择了确认。")
+    ccb.services.message("Confirmed.")
 end
 ```
 

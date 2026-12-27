@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1505fe9e1dfed9b966d9e34f197d9dd7c3d325b662436d30cc1ce084fb63f649
+translation_source_fingerprint: 4396e02d9aa943d330df65e753130aa52950d252fd685919b368203881f1f265
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 本页收录 `ccb.runtime` 下的回调函数注册、事件监听，以及各事件传进来的参数结构。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [监听游戏事件](../../../../mods/native-hooks-and-events.md) · [调试、热重载与补全](../../../../mods/debugging-and-testing.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [事件钩子、存档迁移与联机](../../../../mods/native-hooks-and-events.md) · [调试、热重载、补全与测试](../../../../mods/debugging-and-testing.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=70 volume_functions=41 -->
 
@@ -170,6 +170,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 注册命名回调函数（末尾的 1 为版本号，方便后续热更新或存档迁移）
   ccb.runtime.handler("welcome", function()
       ccb.services.message("Mod 已就绪！")
   end, 1)
@@ -190,6 +191,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 拦截主角致死事件：若角色存档标记拥有免死图腾，则返回 allow = false 阻止死亡
   ccb.runtime.handler("totem_save", function(payload)
       if ccb.state.character.get("has_totem", false) then
           return { allow = false }
@@ -213,6 +215,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 传入 nil 目标，读老存档时自动丢弃旧版遗留的 old_timer_fn 任务而不报错
   ccb.runtime.migrate_task_handler("my_mod", "old_timer_fn", nil)
   ```
 
@@ -243,6 +246,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 当存档加载或新建世界就绪时，自动触发上面注册的 welcome 回调
   ccb.runtime.on("world_ready", "welcome")
   ```
 

@@ -44,7 +44,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5ced26066165cfb66efaea9692cdea6419304f96a5e24a498b58add33265fb6e
+translation_source_fingerprint: b430da18e2db4c7f93170c0d49f1c1cae03e1e4ade9ee85d4cf5dfc1a6d140f0
 prerequisites:
 - api.lua.platform-v1.overview
 - api.lua.v1.reference.services
@@ -112,14 +112,18 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 ```lua
 local ccb = require("ccb")
+-- 获取当前主控角色的活体代数句柄（GameHandle）
 local avatar = ccb.services.handles.avatar()
 
+-- 读取动态实体快照返回标准 CcbResult 信封：必须先核验 res.ok 再访问 res.value
 local res = ccb.services.characters.snapshot(avatar)
 if not res.ok then
-    ccb.log.warn("读取失败 [" .. res.error.code .. "]：" .. res.error.message)
+    -- 句柄失效时 res.value 为 nil，通过 res.error.code 与 message 记录诊断日志
+    ccb.services.messages.add("读取失败 [" .. res.error.code .. "]：" .. res.error.message, "warning")
     return
 end
-local hp_body = res.value.name
+-- 成功后读取脱离态快照拷贝字段，不会持有任何悬空 C++ 指针
+local actor_name = res.value.name
 ```
 
 - **`res.ok`（`boolean`）**：唯一可信的成功标志；为 `true` 时 `res.value` 存放脱离态快照或结果表，为 `false` 时 `res.value` 为 `nil`。
@@ -134,15 +138,16 @@ local hp_body = res.value.name
     - `services.overmap`：`closest(origin, options?)`、`closest_city(origin, known?)`、`random(origin, options?)`（无匹配项时 `res.ok == true` 且 `res.value == nil`）。
     - `services.gameplay.environment.clear_saved_dimension(dimension)`。
 
-### 空间查询裸表特例
+### 空间与任务裸表特例
 
-全平台**仅有 3 个高频周围生物查询接口**采用直接返回数据页表的特例：成功时直接返回裸结果表（此时 `page.ok` 为 `nil`！），仅在观察者句柄失效或地图未加载时返回 `{ ok = false, error = ... }`。
+全平台有 **5 个带实体句柄的高频查询接口**采用直接返回数据页表的特例：成功时直接返回裸结果表（此时 `page.ok` 为 `nil`！），仅在观察者/拥有者句柄失效或地图未加载时返回 `{ ok = false, error = ... }`。
 
-**绝对不要对这 3 个接口写 `if page.ok then`，必须写成 `if page.ok == false then`：**
+**绝对不要对这 5 个接口写 `if page.ok then` 或 `if not page.ok then`，必须写成 `if page.ok == false then`：**
 
 ```lua
 local ccb = require("ccb")
 
+-- 查询半径 12 格（地图格）内视野可见的敌对怪物，单页最多返回 32 条（上限 256）
 local page = ccb.services.creatures.nearby(avatar, {
     radius = 12,
     kind = "monster",
@@ -150,11 +155,12 @@ local page = ccb.services.creatures.nearby(avatar, {
     visible_only = true,
     limit = 32,
 })
+-- 成功时 page.ok 为 nil，因此只能显式判断 page.ok == false 来拦截失效句柄错误
 if page.ok == false then
     return
 end
 for _, entry in ipairs(page.items) do
-    -- entry.handle 为活体句柄，entry.snapshot 为 CcbCreatureSnapshot
+    -- entry.handle 为当帧有效的活体句柄，entry.snapshot 为脱离态 CcbCreatureSnapshot
 end
 ```
 
@@ -163,6 +169,8 @@ end
 | `services.creatures.nearby(observer, options?)` | `CcbCreatureNearbyPage`（`items`、`total`、`returned`、`offset`、`radius`、`limit`、`kind`、`attitude`、`origin`、`visible_only`、`include_avatar`、`include_hallucinations`、`has_more`、`truncated`） | `{ ok = false, error }` |
 | `services.characters.nearby(observer, options?)` | `CcbCharacterNearbyPage`（同上分页与过滤回显字段，仅含角色/NPC/主角） | `{ ok = false, error }` |
 | `services.creatures.visible_monsters(observer, direction)` | `CcbVisibleMonsterSummary`（`direction`、`count`、`type_count`、`present`、`dangerous`） | `{ ok = false, error }` |
+| `services.missions.active(owner, options?)` | `CcbMissionActivePage`（`items`、`total`、`offset`、`limit`、`returned`、`has_more`、`owner`） | `{ ok = false, error }` |
+| `services.missions.list(owner, options?)` | `CcbMissionPage`（同上分页字段外加 `status` 过滤回显） | `{ ok = false, error }` |
 
 ### 只读目录与纯值接口
 
@@ -171,8 +179,11 @@ end
 ```lua
 local ccb = require("ccb")
 
+-- 静态原型目录、全局限额与激活 Mod 查询直接返回裸表或布尔值，不含 .ok 包装
 local limits = ccb.services.recipes.limits()
-local def = ccb.services.spells.definition("my_spell")
+-- 原型查询要求传入强类型 GameId<spell>，不可直接传裸字符串
+local spell_id = ccb.services.types.id("spell", "my_spell")
+local def = ccb.services.spells.definition(spell_id)
 local active = ccb.services.mods.is_active("dda")
 ```
 
@@ -197,14 +208,16 @@ local active = ccb.services.mods.is_active("dda")
 local ccb = require("ccb")
 
 local offset = 0
-local limit = 50
+local limit = 50 -- 单页条数上限通常为 256，offset 默认从 0 起算
 while true do
-    local res = ccb.services.missions.active(avatar, { offset = offset, limit = limit })
+    -- zones.list 返回标准 CcbResult 信封（若调 creatures.nearby 或 missions.active 则判断 page.ok == false）
+    local res = ccb.services.zones.list({ offset = offset, limit = limit })
     if not res.ok then break end
     local page = res.value
-    for _, m in ipairs(page.items) do
-        -- 处理 m.token、m.id、m.status
+    for _, z in ipairs(page.items) do
+        -- 处理当前页每条区域快照的 z.token（ZoneToken）、z.name 与 z.kind
     end
+    -- has_more 为 false 时说明已读完最后一页
     if not page.has_more then break end
     offset = offset + page.returned
 end
@@ -220,12 +233,15 @@ end
 ```lua
 local ccb = require("ccb")
 
+-- 初次扫描传 nil 从字典序首键开始；若遍历中途增删了状态键，须重置为 nil 重新扫描
 local cursor = nil
 repeat
+    -- 单页请求 50 个键名（允许范围 1..200，省略时默认 20）
     local page = ccb.state.world.keys(cursor, 50)
     for _, key in ipairs(page.items) do
         local val = ccb.state.world.get(key)
     end
+    -- next_after 为排他字节序游标，读到最后一页时自动变为 nil
     cursor = page.next_after
 until cursor == nil
 ```
@@ -239,17 +255,20 @@ until cursor == nil
 ```lua
 local ccb = require("ccb")
 
+-- 指定遍历根容器为主角背包槽位，递归展开最多 8 层嵌套口袋（max_depth 上限 64，page_size 上限 256）
 local holder = { kind = "character", character = avatar, slot = "inventory" }
 local opts = { page_size = 64, max_depth = 8, recursive = true }
 local cursor = nil
 
 repeat
+    -- 续读期间 holder 与 opts 必须保持不变，且不得在遍历中途增删容器内物品
     local res = ccb.services.items.page(holder, opts, cursor)
     if not res.ok then break end
     local page = res.value
     for _, entry in ipairs(page.items) do
-        -- entry.handle（活体物品句柄）、entry.depth、entry.holder
+        -- entry.handle 为活体物品句柄，entry.depth 为嵌套深度，entry.holder 为精确所属容器
     end
+    -- continuation 为一次性不透明续读令牌；自然遍历完毕或触发 stale_cursor 时为 nil
     cursor = page.continuation
 until cursor == nil
 ```
@@ -268,10 +287,13 @@ until cursor == nil
 
 ```lua
 local function inspect_handle(h)
+    -- 先用 :is_valid() 快速校验运行时、世界及实体身份代数是否全部有效
     if not h or not h:is_valid() then
+        -- 失效时调用 :status() 获取标准 CcbResult，从 error.code 读取精确失效原因
         local st = h and h:status()
         return false, st and st.error and st.error.code or "nil_handle"
     end
+    -- 读取脱离态定位快照（切勿将活体 GameHandle 本身跨回合缓存在全局表或存档状态中）
     local loc = h:locator()
     return true, h.kind .. ":" .. h.subtype .. "#" .. tostring(loc.stable_id)
 end
@@ -279,7 +301,7 @@ end
 
 - **属性与方法全解**：
     - `h.kind`：底层大类，取值为 `'creature'|'item'|'vehicle'|'vehicle_part'|'camp'|'computer'|'none'`（其中 `'computer'` 代表可交互的计算机终端家具）。
-    - `h.subtype`：细分提示，取值为 `'avatar'|'character'|'npc'|'monster'|'creature'|'item'|'vehicle'|'vehicle_part'|'camp'|'computer'`。具体领域服务在执行时仍会二次核验真实活体子类型。
+    - `h.subtype`：细分提示，取值为 `'avatar'|'character'|'npc'|'monster'|'creature'|'item'|'vehicle'|'vehicle_part'|'camp'|'computer'`。各服务接口在执行时仍会二次核验真实活体子类型。
     - `h.identity_generation`：原生身份代数。当物品被装入口袋/扔到地上、角色死亡、怪物升级替换或区块卸载重载时，代数都会递增，旧句柄随即失效。
     - `h:is_valid()`：快速返回 `boolean`，检查运行时、世界及目标实体代数是否全部有效。
     - `h:status()`：返回 `CcbResult`，失效时可通过 `status.error.code` 获知精确失效原因。
@@ -326,12 +348,14 @@ CCB 绝不允许把意义不明的裸表 `{ x = 10, y = 20, z = 0 }` 直接传�
 ```lua
 local coords = require("ccb").services.coords
 
+-- 构造全局绝对地图格坐标（1 格 = 1 步，现实气泡移动时绝不漂移，适合存档与世界服务）
 local pos_ms = coords.tripoint_abs_ms(125, -40, 0)
-local pos_omt = pos_ms:project_to("omt")          -- 投影到粗粒度 abs_omt
-local rem_ms = coords.project_remain(pos_ms, "omt") -- 该 omt 内部的余数格偏移
-local rebuilt = coords.project_combine(pos_omt, rem_ms)
+local pos_omt = pos_ms:project_to("omt")            -- 投影到粗粒度大地图格 abs_omt（1 omt = 24 × 24 ms）
+local rem_ms = coords.project_remain(pos_ms, "omt") -- 提取在该大地图格内部的局部余数格偏移
+local rebuilt = coords.project_combine(pos_omt, rem_ms) -- 由大地图格与余数偏移无损还原回原 abs_ms
 
-local flat_2d = pos_ms:xy()                       -- 仅三维 TripointCoord 提供 :xy()
+local flat_2d = pos_ms:xy()                         -- 丢弃 z 轴转为二维 PointCoord（仅三维坐标提供 :xy()）
+-- 计算同坐标系两点间的有界直线路径（第 3 个参数 32 为最大返回格点上限）
 local line_pts = coords.line(pos_ms, pos_ms + coords.tripoint_abs_ms(4, 0, 0), 32)
 ```
 

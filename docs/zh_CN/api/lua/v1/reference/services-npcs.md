@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: ffde3823917dd24bc873b068d09bebbd9b09f46fa92269b389264dc6047b5968
+translation_source_fingerprint: 2aa85deef236b0e064222d742611b46409974988276cea7dfa4e271a707ba39a
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 管理 NPC、派系好感、跟随队友、玩家营地、任务板、交互菜单、背景故事和文本片段。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [NPC 对话与地图生成](../../../../mods/dialogue-and-mapgen.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [NPC、队友、派系与营地](../../../../mods/npcs-factions-and-camps.md) · [对话树、动态台词与任务链](../../../../mods/dialogue-and-mapgen.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=98 volume_functions=169 -->
 
@@ -78,6 +78,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 ```lua
 local ccb = require("ccb")
+-- 弹出支持回放与联机同步的确认框，玩家点确认时 res.value 为 true
 local res = ccb.services.interaction.confirm("要领取补给吗？")
 if res.ok and res.value then
     ccb.services.message("你选择了确认。")

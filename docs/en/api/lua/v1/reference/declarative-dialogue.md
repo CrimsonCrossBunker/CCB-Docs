@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 56cdf9cfff2c462a869aa8292e28804112734dfa57315fa649a8950782c4cfba
+translation_source_fingerprint: 654ae0c1b044c615f476165909310bdd6cda37c04885f08f932f245d8ec715fd
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.native-hooks
@@ -109,10 +109,11 @@ Every declarative predicate and action shares consistent participant names and t
 - **Dynamic string variables (`StaticDialogueVariable`)**: Anywhere a parameter below is typed as `StaticDialogueStringValue`, you can pass either a literal string (such as `"water_clean"`) or a variable lookup table resolved dynamically when the conversation runs:
 
 ```lua
+-- Dynamic variable lookup descriptor usable anywhere StaticDialogueStringValue is expected
 local target_item_var = {
     scope = "interlocutor", -- 'speaker'|'interlocutor'|'global'|'conversation'|'indirect'
-    key = "requested_supply_id",
-    fallback = "water_clean", -- optional fallback when unset (defaults to "")
+    key = "requested_supply_id", -- entity variable key read from the NPC/monster/terminal
+    fallback = "water_clean", -- optional fallback item ID when unset (defaults to "")
 }
 ```
 
@@ -130,18 +131,23 @@ local target_item_var = {
 local ccb = require("ccb")
 local pred = ccb.content.dialogue_predicates
 
+-- Attach one declarative opening-line rule to two medic topic aliases in *.data.lua
 ccb.content.define_dialogue_topic {
     id = { "TALK_MY_MEDIC_A", "TALK_MY_MEDIC_B" },
     line = {
+        -- Check whether the player speaker has "bleed" anywhere (default min intensity is -1)
         when = pred.has_effect("speaker", "bleed"),
         yes = ccb.content.text("You're bleeding—sit down so I can patch that!"),
         no = {
+            -- Pick uniformly among calm greetings using the native dialogue RNG
             choices = {
                 ccb.content.text("Quiet shift around the clinic today."),
+                -- Adapt grammatical gender translation to the player speaker
                 ccb.content.gendered_line("Stay safe out there, traveler.", { "speaker" }),
             },
         },
     },
+    -- Place added replies above standard farewell/exit options (defaults to false)
     insert_before_standard_exits = true,
 }
 ```
@@ -169,13 +175,17 @@ ccb.content.define_dialogue_topic {
     replies = {
         {
             text = ccb.content.text("Step aside—I'm an inspector from headquarters."),
+            -- Gate availability on player intelligence >= 9 (hidden when false unless show_always/show_when is set)
             when = p.minimum_attribute("speaker", "intelligence", 9),
+            -- Run a lie check with base difficulty 35, boosted by 2x the NPC's current trust score
             trial = { kind = "lie", difficulty = 35, modifiers = { { score = "trust", scale = 2 } } },
+            -- When trial is active, place next_topic, opinion deltas, and actions inside success/failure
             success = {
                 next_topic = "TALK_GATE_OPEN", opinion = { trust = 2, value = 1 },
                 actions = { a.notify_player(ccb.content.text("The guard buys your story."), "good") },
             },
             failure = {
+                -- End conversation, trigger built-in action "hostile", and penalize NPC opinion
                 next_topic = "TALK_DONE", actions = { "hostile" }, opinion = { anger = 3, trust = -2 },
             },
         },
@@ -206,13 +216,17 @@ local a = ccb.content.dialogue_actions
 ccb.content.define_dialogue_topic {
     id = "TALK_MY_COLLECTOR",
     on_enter = {
+        -- once persists a per-speaker marker under TALK_MY_COLLECTOR so the greeting fires only once
         { once = "greeted_collector", actions = { a.notify_player(ccb.content.text("The collector eyes your pack.")) } },
     },
     repeat_replies = {
         {
+            -- Scan player inventory by default (interlocutor_inventory defaults to false), including nested containers
             categories = { "books" }, include_containers = true,
             reply = {
+                -- [<topic_item>] expands to the matched book's localized display name
                 text = ccb.content.text("Offer book: [<topic_item>]"),
+                -- Inside the writable action handler, call ctx:topic_item() to read the selected item ID
                 next_topic = "TALK_MY_COLLECTOR", actions = { a.handler("my_sell_topic_item") },
             },
         },
@@ -234,8 +248,10 @@ Access all **18** declarative predicates via `local p = ccb.content.dialogue_pre
 ```lua
 local p = require("ccb").content.dialogue_predicates
 
+-- p.all short-circuits on the first false: reject hostile interlocutors before checking clearance
 local can_enter = p.all {
     p.negate(p.actor_state("interlocutor", "hostile")),
+    -- Accept either a character JSON flag or a read-only runtime predicate handler (never mutate state in p.handler)
     p.any { p.has_flag("speaker", "BADGE_MARSHAL"), p.handler("my_custom_clearance") },
 }
 ```
@@ -284,9 +300,12 @@ local ccb = require("ccb")
 local p = ccb.content.dialogue_predicates
 local a = ccb.content.dialogue_actions
 
+-- Branch at runtime on whether the player carries at least 1 military ID card (or 1 charge)
 local act = a.conditional(
     p.has_item("speaker", "id_military"),
+    -- True branch: apply update_mapgen on the nearest "bunker_entrance" OMT, refresh map caches, and log a good notice
     { a.update_map("my_bunker_door_open", "bunker_entrance"), a.notify_player("Blast door unlocked!", "good") },
+    -- False branch: show a red warning message (severity defaults to "neutral" when omitted)
     { a.notify_player("Military keycard required.", "bad") }
 )
 ```
@@ -326,8 +345,11 @@ local act = a.conditional(
 local a = require("ccb").content.dialogue_actions
 
 local reward_actions = {
+    -- Hand over 2 units/charges of clean water from speaker to interlocutor with 0 cents added to owed debt
     a.transfer_items("water_clean", 2, 0),
+    -- Grant 3,600 turns of iodine radiation protection to the player (defaults to whole body when body_part is omitted)
     a.add_effect("speaker", "iodine", { turns = 3600, intensity = 1 }),
+    -- Purchase 1 pacified pet dog from the interlocutor for 500 cents ($5.00)
     a.purchase_pet("mon_dog", { cost = 500, count = 1, pacified = true }),
 }
 ```
@@ -370,11 +392,13 @@ ccb.content.define_mission {
     name = ccb.content.text("Deliver Cleanwater Samples"),
     goal = "MGOAL_CONDITION",
     difficulty = 2,
-    value = 1500,
-    complete_when = "my_check_sample_delivered",
+    value = 1500, -- Mission reward valuation in cents ($15.00)
+    complete_when = "my_check_sample_delivered", -- Read-only completion predicate registered in main.lua
     finish = {
         item_rewards = {
+            -- item and group are mutually exclusive: deliver 4 clean water charges inside a plastic jug (preview defaults to true)
             { item = "water_clean", count = 4, container = "jug_plastic", preview = true },
+            -- Also roll 1 reward draw from the native "farming_seeds" item_group
             { group = "farming_seeds", count = 1, preview = true },
         },
     },
@@ -396,6 +420,7 @@ local ccb = require("ccb")
 local p = ccb.content.dialogue_predicates
 local wc = ccb.content.widget_conditions
 
+-- Define a native C++ sidebar text widget evaluated each HUD refresh with zero Lua boundary cost
 ccb.content.define_widget {
     id = "my_combat_alert_widget",
     style = "text",
@@ -405,6 +430,7 @@ ccb.content.define_widget {
             id = "danger_north",
             text = ccb.content.text("Hostiles North + Bleeding"),
             color = "red",
+            -- Activate this clause only when monsters are visible north, pain >= 30, and bleed intensity > 0
             when = p.all {
                 wc.test("visible_monsters", "N"),
                 wc.compare("pain", ">=", 30),
@@ -434,14 +460,15 @@ Boolean state helper (equivalent to `compare(state, "!=", 0, argument)`):
 ```lua
 local ccb = require("ccb")
 
--- Register a custom numeric readout handler in main.lua:
+-- Register a read-only custom numeric readout handler in main.lua (never mutate game state here):
 ccb.runtime.handler("my_resonance_meter", function(payload)
+    -- Read the active character's persisted resonance load, falling back to 0 when unset
     local val = ccb.state.character.get("resonance_load", 0)
     return {
         value = val,
         minimum = 0,
-        normal_minimum = 0,
-        normal_maximum = 60,
+        normal_minimum = 0,  -- Lower healthy bound (use -2147483648 paired with 2147483647 if no normal band applies)
+        normal_maximum = 60, -- Values above 60 highlight as out-of-range in the HUD graph
         maximum = 100,
     }
 end)

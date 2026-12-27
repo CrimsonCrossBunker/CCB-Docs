@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4372526e91b1233f73f48bd1960c1771ceb8001655f37cff83af5cd3dd7c2432
+translation_source_fingerprint: 8648ca2a1e9ea5a75a929ee9641d087b068254481004eedf8c242c578bc4b674
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -108,13 +108,14 @@ local ccb = require("ccb")
 local content = ccb.content
 
 local scanner = content.Item { id = "my_pulse_scanner", name = "生物脉冲扫描仪", symbol = ";" }
-scanner:mass_grams(340):volume_ml(260)
+scanner:mass_grams(340):volume_ml(260) -- 340 克、260 毫升
 scanner:tool {
     ammo_types = { "battery" },
     max_charges = 100,
     initial_charges = 50,
-    charges_per_use = 10,
+    charges_per_use = 10, -- 激活前的最低电量预检门槛（不足 10 点电量时引擎直接拦截）
 }
+-- 挂载刚性电池仓以容纳 100 点电池充能
 scanner:magazine_pocket { ammo_capacities = { battery = 100 }, rigid = true }
 scanner:on_use("my_use_scanner", content.text("发射扫描脉冲"))
 content.add(scanner)
@@ -123,13 +124,15 @@ content.add(scanner)
 配套的 `on_use` 回调通过返回整数控制扣电；条件不满足时返回 `0` 就不会白扣玩家电量：
 
 ```lua
+-- 注册版本为 1 的使用回调；返回非负整数代表本次实际扣除的电量
 ccb.runtime.handler("my_use_scanner", function(ctx)
     local actor = ctx.character
+    -- 地图机制触发时 character 可能为 nil，调用服务前必须先验句柄有效性
     if not actor or not actor:is_valid() then return 0 end
     local count = ccb.services.monsters.count_nearby(ctx.item_position, nil, { radius = 25 })
-    if not count.ok then return 0 end
+    if not count.ok then return 0 end -- 查询失败时返回 0，不白扣玩家电量
     ctx:message(string.format("25 格内探测到 %d 个敌对目标。", count.value), "info")
-    return 10
+    return 10 -- 实际扣除 10 点充能
 end, 1)
 ```
 
@@ -138,12 +141,13 @@ end, 1)
 ```lua
 local beacon_on = content.Item {
     id = "my_beacon_on", copy_from = "my_pulse_scanner",
-    name = content.text("生物脉冲扫描仪 - 开启"), light = 12,
+    name = content.text("生物脉冲扫描仪 - 开启"), light = 12, -- 开启期间提供 12 强度照明
 }
-beacon_on:tool { turns_per_charge = 5 }
-beacon_on:transform_into { target = "my_pulse_scanner" }
-beacon_on:clear_use_actions()
+beacon_on:tool { turns_per_charge = 5 } -- 激活状态下每 5 回合自动消耗 1 点电量
+beacon_on:transform_into { target = "my_pulse_scanner" } -- 电量耗尽时自动变回关闭态物品
+beacon_on:clear_use_actions() -- 清空继承来的“开启”动作，替换为“关闭”动作
 beacon_on:on_use("my_turn_off_beacon", content.text("关闭扫描仪"))
+-- 每回合触发一次；注意物品丢在地上运转时 ctx.character 为 nil，回调内应读 ctx.item_position
 beacon_on:on_tick("my_tick_beacon")
 content.add(beacon_on)
 ```
@@ -165,15 +169,18 @@ content.add(beacon_on)
 ccb.runtime.handler("my_use_nano_tonic", function(ctx)
     local actor = ctx.character
     if not actor or not actor:is_valid() then return 0 end
+    -- 读取当前绝对回合数（1 回合 = 1 秒），直接对比解锁回合在睡眠/远行快进后依然精确
     local now = ccb.services.time.now().turn
     local item_cd = ccb.services.variables.get_number(ctx.item, "ready_turn")
     if item_cd.ok and (item_cd.value.value or 0) > now then
         ctx:message("这支注射器还在散热冷却中。", "bad"); return 0
     end
+    -- 检查并原子扣除 1 枚专用电容芯（不足时 ok 为 false，不会误扣部分物品）
     local cell = ccb.services.types.id("item", "my_cleanwater_cell")
     if not ccb.services.inventory.consume(actor, cell, 1).ok then
         ctx:message("缺少净水电容芯，无法启动注射。", "bad"); return 0
     end
+    -- 将 60 回合冷却截止时间写入当前这支物品实例的私有变量（跨存档持久化）
     ccb.services.variables.set(ctx.item, "ready_turn", now + 60, { include_before = false })
     ctx:message("纳米强心剂开始注入。", "good")
     return 0
@@ -197,19 +204,21 @@ end, 1)
 local ccb = require("ccb")
 local content = ccb.content
 
+-- 构造表中的 name 与 description 对应第 1 层强度
 local surge = content.EffectType {
     id = "my_stim_surge",
     name = content.text("肾上腺微热"),
     description = content.text("心率略微加快，动作更轻快。"),
     apply_message = content.text("一股暖流涌向四肢！"),
     remove_message = content.text("亢奋感彻底消退了。"),
-    rating = "good",
-    maximum_intensity = 3,
-    intensity_add_value = 1,
-    duration_add_percent = 50,
-    intensity_decay_tick = 20,
+    rating = "good", -- 状态提示颜色倾向（默认 'neutral'）
+    maximum_intensity = 3, -- 最高叠加 3 层（默认 1）
+    intensity_add_value = 1, -- 重复施加时自动 +1 层（默认 0）
+    duration_add_percent = 50, -- 重复施加时按新时长的 50% 累加剩余时间（默认 100）
+    intensity_decay_tick = 20, -- 每隔 20 回合自动降 1 层（intensity_decay_step = -1）
     intensity_decay_step = -1,
 }
+-- 依次追加第 2 层、第 3 层的名称与说明文字
 surge:name(content.text("肾上腺亢奋")):name(content.text("肾上腺过载"))
 surge:description(content.text("反应大幅提升。")):description(content.text("肌肉紧绷到极限。"))
 surge:decay_message(content.text("药效回落到了微热阶段。"), "neutral")
@@ -240,15 +249,18 @@ content.add(surge)
 状态效果本身无需每回合跑 Lua 脚本就能直接修改四维属性、速度、耐力、疼痛、肢体评分，并声明哪些突变或状态可以抵抗、免疫或驱散它：
 
 ```lua
+-- 克隆本 Mod 已暂存的状态效果，为其补充线性属性修正与免疫抗性规则
 local toxin = content.edit_effect_type("my_stim_surge")
+-- 未抵抗时速度加成 = 10 + (层数 - 1) * 5；被抵抗时降为 4 + (层数 - 1) * 2
 toxin:modifier("speed", "amount", {
     base = 10, per_intensity = 5,
     resisted_base = 4, resisted_per_intensity = 2,
 })
 toxin:modifier("strength", "amount", { base = 1, per_intensity = 1 })
 toxin:modifier("stamina", "amount", { base = 15, per_intensity = 10 })
-toxin:limb_score("reaction", { multiplier = 1.1, per_intensity = 0.05 })
-toxin:resist_trait("CHEMIMBALANCE")
+toxin:limb_score("reaction", { multiplier = 1.1, per_intensity = 0.05 }) -- 缩放反应肢体评分
+toxin:resist_trait("CHEMIMBALANCE") -- 拥有该突变时自动切换至 resisted_* 数值
+-- *_optional_effect 允许引用可选 Mod 的效果 ID，对方未启用时不会报错
 toxin:removes_optional_effect("winded")
 toxin:blocks_optional_effect("sleep")
 toxin:immune_character_flag("PARAIMMUNE")
@@ -274,9 +286,11 @@ content.edit(toxin)
 在回调函数中，通过 `ccb.services.effects`（完整签名见 [角色与属性服务](../reference/services-characters.md)）对任意玩家、NPC 或怪物增删查改状态效果：
 
 ```lua
+-- 查询目标是否已达 2 层亢奋：已达则再升 1 层，否则新挂 45 回合 1 层效果
 local function boost_or_refresh_surge(creature)
     local types = ccb.services.types
-    local eff = types.id("effect", "my_stim_surge")
+    local eff = types.id("effect", "my_stim_surge") -- 注意类型标签为 "effect"
+    -- 第 3 个参数传 nil 表示匹配任意部位/全身，第 4 个参数 2 限定最低层数 >= 2
     local has_res = ccb.services.effects.has(creature, eff, nil, 2)
     if has_res.ok and has_res.value then
         return ccb.services.effects.adjust_intensity(creature, eff, 1)
@@ -307,15 +321,16 @@ end
 local ccb = require("ccb")
 local content = ccb.content
 
+-- 注册自定义突变进化分类与破限阈值规则
 content.add(content.MutationCategory {
     id = "MY_CYBER_CAT",
     name = content.text("神经共振"),
-    threshold_mutation = "MY_THRESH_CYBER",
+    threshold_mutation = "MY_THRESH_CYBER", -- 破限时授予的阈值突变 ID
     mutagen_message = content.text("电流顺着脊柱蔓延，视界变得无比清晰。"),
     memorial_message = "跨越了神经共振阈值。",
     vitamin = "mutagen_alpha",
-    threshold_minimum = 2200,
-    skip_consistency_test = true,
+    threshold_minimum = 2200, -- 尝试破限所需的最低诱变维生素积累量（默认 2200）
+    skip_consistency_test = true, -- 独立小型分类设为 true 可跳过原版全树配平自检（默认 false）
 })
 ```
 
@@ -326,15 +341,16 @@ local optic = content.Mutation {
     id = "MY_OPTIC_FILTER",
     name = content.text("偏振滤光瞳"),
     description = content.text("可过滤强光炫目，并能继续进化为热成像视觉。"),
-    points = 2,
-    vitamin_cost = 100,
+    points = 2, -- 建卡特性消耗 2 点（默认 0）
+    vitamin_cost = 100, -- 诱变进化消耗 100 单位维生素（默认 100）
     visibility = 1,
     ugliness = 0,
-    starting_trait = true,
-    purifiable = true,
+    starting_trait = true, -- 允许在新建角色时直接选取（默认 false）
+    purifiable = true, -- 允许被净化剂洗掉（默认 true）
     categories = { "MY_CYBER_CAT" },
-    types = { "VISION" },
+    types = { "VISION" }, -- 同一 types 分组内默认互斥
 }
+-- 链式声明进化图谱：前置、冲突移除、覆盖升级（changes_to）与派生解锁（leads_to）
 optic:relationship("prereq", "NIGHTVISION")
 optic:relationship("cancel", "MYOPIC")
 optic:relationship("replace_with", "MY_OPTIC_THERMAL")
@@ -361,9 +377,11 @@ content.add(optic)
 把 `active = true` 与 `on_activate` / `on_deactivate` 配合起来，就能做出一键开关或触发技能的主动突变：
 
 ```lua
+-- 注册主动突变开启回调（版本 1）：先校验角色句柄，再在玩家触发时输出提示
 ccb.runtime.handler("my_optic_activate", function(payload)
     local actor = payload.character
     if not actor or not actor:is_valid() then return end
+    -- payload.mutation 为强类型 GameId<mutation>，读取 .value 取出原始字符串 ID
     ccb.services.characters.add_msg_if_player(
         actor, "偏振滤镜已激活（%s）。", payload.mutation.value
     )
@@ -378,13 +396,15 @@ local active_optic = content.Mutation {
     name = content.text("热成像滤光瞳"),
     description = content.text("主动开启红外热感视觉，持续消耗少量热量。"),
     points = 4,
+    -- on_activate / on_deactivate 必须搭配 active = true；activation_stays_on = true 保持持续开启
     active = true, activation_stays_on = true,
+    -- 每次消耗 15 点生理热量（consumes_kcal = true），关闭后冷却 10 回合
     activation_cost = 15, cooldown_turns = 10, consumes_kcal = true,
     on_activate = "my_optic_activate",
     on_deactivate = "my_optic_deactivate",
     categories = { "MY_CYBER_CAT" },
 }
-active_optic:armor("eyes", "bash", 2.0)
+active_optic:armor("eyes", "bash", 2.0) -- 为眼部额外提供 2.0 点钝击减伤
 content.add(active_optic)
 ```
 
@@ -409,17 +429,18 @@ content.add(active_optic)
 local ccb = require("ccb")
 local content = ccb.content
 
+-- 所有仿生能量字段均以毫焦（millijoules，1 kJ = 1,000,000 mJ）为整数单位
 content.add(content.Bionic {
     id = "my_bio_micro_reactor",
     name = content.text("微型电解质反应堆"),
     description = content.text("消耗电池电芯持续发电，并扩展躯干储电上限。"),
-    capacity_energy_millijoules = 250000000,
+    capacity_energy_millijoules = 250000000, -- 增加 250 kJ 生物电储量上限
     activation_energy_millijoules = 0,
-    charge_time_turns = 1,
+    charge_time_turns = 1, -- 开启期间每 1 回合结算一次发电周期
     fuel_options = { "battery" },
-    fuel_efficiency = 0.85,
+    fuel_efficiency = 0.85, -- 85% 燃料转电效率
     flags = { "BIONIC_POWER_SOURCE", "BIONIC_TOGGLED", "BIONIC_NPC_USABLE" },
-    occupied_bodyparts = { { bodypart = "torso", slots = 8 } },
+    occupied_bodyparts = { { bodypart = "torso", slots = 8 } }, -- 占用躯干 8 个仿生槽
     encumbrance = { { bodypart = "torso", amount = 2 } },
     protection = { { bodypart = "torso", damage_type = "electric", amount = 5 } },
 })
@@ -432,7 +453,8 @@ content.add(content.Bionic {
     id = "my_bio_emp_burst",
     name = content.text("皮下电磁脉冲器"),
     description = content.text("消耗生物电向四周释放一次短距脉冲。"),
-    activation_energy_millijoules = 50000000,
+    activation_energy_millijoules = 50000000, -- 每次激发扣除 50 kJ（50,000,000 mJ）生物电
+    -- 激发时自动以自身为中心施放 2 级安抚法术，从而进入该法术的 Lua 回调
     activation_spell = { id = "my_spell_pacify", level = 2, self = true },
     flags = { "BIONIC_NPC_USABLE" },
     occupied_bodyparts = { { bodypart = "arm_r", slots = 4 } },
@@ -459,15 +481,17 @@ content.add(content.Bionic {
 脚本中通过 `ccb.services.bionics` 检查角色电量与已安装 CBM，并可订阅 `game:befor_installs_cbm` 事件拦截手术安装：
 
 ```lua
+-- 检查角色当前剩余生物电（power.value 单位为毫焦 mJ）是否达到所需门槛
 local function has_enough_bionic_power(actor, needed_mj)
     local sum = ccb.services.bionics.summary(actor)
     if not sum.ok or not sum.value then return false end
     return sum.value.has_capacity and sum.value.power.value >= needed_mj
 end
 
+-- 手术安装前同步拦截钩子：禁止在无自动医疗仪（autodoc）的情况下徒手安装该 CBM
 ccb.runtime.on("game:befor_installs_cbm", function(ev)
     if ev.data.bionic == "my_bio_emp_burst" and not ev.data.autodoc then
-        return false
+        return false -- 返回 false 直接取消本次手术且不扣耗材
     end
 end)
 ```
@@ -488,17 +512,18 @@ end)
 local ccb = require("ccb")
 local content = ccb.content
 
+-- 定义共用魔法体系规则：指定默认能量池、禁魔条件与施法失败惩罚比例
 local pulse_magic = content.MagicType {
     id = "my_magic_pulse",
-    energy = "bionic",
+    energy = "bionic", -- 默认消耗生物电（省略时默认 'none'）
     energy_color = "c_light_cyan",
     cannot_cast_message = "电磁干扰阻断了你的脉冲回路！",
-    max_book_level = 8,
-    failure_cost_fraction = 0.5,
-    failure_experience_fraction = 0.25,
+    max_book_level = 8, -- 仅靠读法术书最高只能练到 8 级
+    failure_cost_fraction = 0.5, -- 施法失败仍扣除 50% 能量（默认 0.0）
+    failure_experience_fraction = 0.25, -- 施法失败仍获得 25% 熟练经验（默认 0.2）
 }
-pulse_magic:cannot_cast_when("EMP_DISABLED")
-pulse_magic:on_failure("my_pulse_backfire")
+pulse_magic:cannot_cast_when("EMP_DISABLED") -- 带有该角色标签时禁止施法
+pulse_magic:on_failure("my_pulse_backfire") -- 绑定施法反噬回调名
 content.add(pulse_magic)
 ```
 
@@ -520,16 +545,17 @@ local spell = content.Spell {
     name = content.text("安抚震波"),
     description = content.text("向目标区域发射神经安抚波，随等级扩大半径与持续时间。"),
     magic_type = "my_magic_pulse",
-    energy_source = "mana",
+    energy_source = "mana", -- 单法术覆盖为消耗法力值
     skill = "spellcraft",
-    shape = "blast",
-    valid_targets = { "hostile", "ground" },
+    shape = "blast", -- 圆形范围爆发（注意 shape 默认值是 'line'！）
+    valid_targets = { "hostile", "ground" }, -- 必须包含 "ground" 才能对着空地格点选施放
     flags = { "SILENT", "NO_HANDS" },
     max_level = 10,
     difficulty = 3,
-    min_range = 4, range_increment = 0.5, max_range = 9,
-    min_aoe = 1, aoe_increment = 0.4, max_aoe = 5,
-    min_duration = 1000, duration_increment = 500, max_duration = 6000,
+    min_range = 4, range_increment = 0.5, max_range = 9, -- 射程从 4 格随等级涨到 9 格
+    min_aoe = 1, aoe_increment = 0.4, max_aoe = 5, -- 爆炸半径从 1 格涨到 5 格
+    min_duration = 1000, duration_increment = 500, max_duration = 6000, -- 持续时间（行动点，100 = 1 回合）
+    -- 注意：必须显式填写 final_energy_cost 与 final_casting_time，否则默认等于 base_* 导致负数成长失效！
     base_energy_cost = 120, energy_increment = -5, final_energy_cost = 70,
     base_casting_time = 150, casting_time_increment = -10, final_casting_time = 50,
 }
@@ -558,17 +584,21 @@ content.add(spell)
 当原生法术效果（`effect = "attack"`、`"recover_energy"` 等）不够用时，可以挂载 Lua 回调接管法术结算：
 
 ```lua
+-- :lua_impact 会对法术覆盖范围内的每一个有效格调用一次
 ccb.runtime.handler("my_pacify_impact", function(impact)
     local victim = impact.target_creature
+    -- 空地格上 target_creature 为 nil，有生物时也需先调 :is_valid()
     if not victim or not victim:is_valid() then return end
     if victim.subtype == "monster" then
-        ccb.services.monsters.set_friendly(victim, true)
+        ccb.services.monsters.set_friendly(victim, true) -- 将命中的怪物转为友善
     elseif victim.subtype == "avatar" or victim.subtype == "npc" then
+        -- 按当前施法生效等级（impact.level）动态计算持续回合数
         local dur = ccb.services.time.duration(10 + impact.level * 5, "turn")
         ccb.services.effects.add(victim, ccb.services.types.id("effect", "my_stim_surge"), dur)
     end
 end, 1)
 
+-- 克隆同事务内的法术草稿并挂载命中回调
 local edit_pacify = content.edit_spell("my_spell_pacify")
 edit_pacify:lua_impact("my_pacify_impact")
 content.edit(edit_pacify)
@@ -598,15 +628,18 @@ content.edit(edit_pacify)
 ```lua
 local ccb = require("ccb")
 
+-- 注册周期恢复处理器（载荷版本 1）
 ccb.runtime.handler("my_regen_pulse", function(task)
     local actor = task.actor
+    -- 目标角色失效或死亡时立即取消后续周期任务
     if not actor or not actor:is_valid() then
         ccb.tasks.cancel(task.id); return
     end
     ccb.services.needs.modify(actor, { stamina = task.payload.bonus or 600 })
+    -- every 每次重用存档里的初始 payload 快照，可变步数计数应存入 ccb.state
     local step = ccb.state.character.get("my_regen_steps", 0) + 1
     if step >= 3 then
-        ccb.tasks.cancel(task.id)
+        ccb.tasks.cancel(task.id) -- 满 3 次脉冲后停止下一轮循环并清理存档记录
         ccb.state.character.set("my_regen_task_id", nil)
     else
         ccb.state.character.set("my_regen_steps", step)
@@ -618,9 +651,11 @@ end, 1)
 
 ```lua
 local function start_regen_loop(actor)
+    -- 若上一轮定时循环尚未结束，先取消旧任务避免重复叠加
     local old_id = ccb.state.character.get("my_regen_task_id")
     if old_id then ccb.tasks.cancel(old_id) end
     ccb.state.character.set("my_regen_steps", 0)
+    -- 每 10 回合触发一次（版本 1，"character" 作用域将 actor 按永久 UID 写入角色存档）
     local tid = ccb.tasks.every(10, "my_regen_pulse", { bonus = 600 }, 1, "character", actor)
     ccb.state.character.set("my_regen_task_id", tid)
 end
@@ -645,7 +680,8 @@ end
 ```lua
 ccb.runtime.handler("my_solar_trickle", function(task)
     local item = task.actor
-    if not item or not item:is_valid() then return end
+    if not item or not item:is_valid() then return end -- 校验由永久 UID 重新解析出的物品句柄
+    -- 睡眠或快进跨过多个周期时引擎只合并触发一次，用 overdue_turns / interval_turns 一次性补算总周期数
     local cycles = 1 + math.floor((task.overdue_turns or 0) / math.max(1, task.interval_turns))
     ccb.services.variables.set(item, "trickle_total", cycles, { include_before = false })
 end, 1)
@@ -665,10 +701,11 @@ end, 1)
 ccb.runtime.migrate_task_payload("my_stim_pulse", 1, 2, function(old_payload, meta)
     return {
         pulses_left = old_payload.remaining or 1,
-        power = 600,
+        power = 600, -- 为旧存档任务补齐 v2 新增的默认恢复量字段
     }
 end)
 
+-- 第 3 个参数显式声明当前处理器期望版本为 2，与上方迁移目标版本衔接
 ccb.runtime.handler("my_stim_pulse", function(task)
     if task.actor and task.actor:is_valid() then
         ccb.services.needs.modify(task.actor, { stamina = task.payload.power })
@@ -682,8 +719,8 @@ end, 2)
 -- 2. 将旧处理器改名转发到新处理器，或传 nil / 返回 { retire = true } 静默清理旧任务
 ccb.runtime.migrate_task_handler("my_mod_id", "my_legacy_pulse", function(saved)
     return {
-        handler_id = "my_stim_pulse",
-        args = { pulses_left = 1, power = 400 },
+        handler_id = "my_stim_pulse", -- 重定向到新版处理器 ID
+        args = { pulses_left = 1, power = 400 }, -- 同时替换旧存档任务的载荷参数表
     }
 end)
 ```

@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 56cdf9cfff2c462a869aa8292e28804112734dfa57315fa649a8950782c4cfba
+translation_source_fingerprint: 654ae0c1b044c615f476165909310bdd6cda37c04885f08f932f245d8ec715fd
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.native-hooks
@@ -109,10 +109,11 @@ CCB 提供两套对话定义接口，请按文件阶段与动态程度选择，*
 - **动态字符串与变量引用表（`StaticDialogueVariable`）**：在下方谓词与动作表中，凡是参数标注为 `StaticDialogueStringValue` 的位置，既可以传普通字符串字面量（如 `"water_clean"`），也可以传一张运行时动态读取的变量引用表：
 
 ```lua
+-- 定义运行时动态解析的变量引用表，可替代任意 StaticDialogueStringValue 字面量
 local target_item_var = {
-    scope = "interlocutor", -- 'speaker'|'interlocutor'|'global'|'conversation'|'indirect'
-    key = "requested_supply_id",
-    fallback = "water_clean", -- 变量未设置时的回退字符串（默认为空字符串 ""）
+    scope = "interlocutor", -- 作用域：'speaker'|'interlocutor'|'global'|'conversation'|'indirect'
+    key = "requested_supply_id", -- 读取对方 NPC 或终端身上的实体变量键名
+    fallback = "water_clean", -- 变量未设置时的回退物品 ID（省略时默认为空字符串 ""）
 }
 ```
 
@@ -130,18 +131,23 @@ local target_item_var = {
 local ccb = require("ccb")
 local pred = ccb.content.dialogue_predicates
 
+-- 在 *.data.lua 中同时为两个同构医疗兵话题注册声明式开场台词
 ccb.content.define_dialogue_topic {
     id = { "TALK_MY_MEDIC_A", "TALK_MY_MEDIC_B" },
     line = {
+        -- 检查主控玩家（speaker）全身是否带有流血状态（默认强度阈值 -1，即任意强度均命中）
         when = pred.has_effect("speaker", "bleed"),
         yes = ccb.content.text("你正在流血，快坐下包扎！"),
         no = {
+            -- 未流血时用原生对话随机数从候选台词中等权抽取一句
             choices = {
                 ccb.content.text("今天营地一切平稳。"),
+                -- 按主控玩家的语法性别实时选择合适的本地化译文
                 ccb.content.gendered_line("照顾好自己，旅人。", { "speaker" }),
             },
         },
     },
+    -- 将本批次新增的回应按钮插在标准“再见/离开”退出项之前（默认 false）
     insert_before_standard_exits = true,
 }
 ```
@@ -169,13 +175,17 @@ ccb.content.define_dialogue_topic {
     replies = {
         {
             text = ccb.content.text("让我进去，我是总部派来的检查员。"),
+            -- 仅当玩家当前智力 >= 9 时显示并允许选择该回应（未设 show_always 时不满足默认隐藏）
             when = p.minimum_attribute("speaker", "intelligence", 9),
+            -- 发起欺骗检定：基础成功率 35，并按对方当前信任度 × 2 叠加检定修正
             trial = { kind = "lie", difficulty = 35, modifiers = { { score = "trust", scale = 2 } } },
+            -- 启用 trial 时，跳转话题、好感增减与后续动作必须分别写进 success 与 failure 子表
             success = {
                 next_topic = "TALK_GATE_OPEN", opinion = { trust = 2, value = 1 },
                 actions = { a.notify_player(ccb.content.text("守卫信以为真。"), "good") },
             },
             failure = {
+                -- 检定失败后直接结束会话，触发内置无参动作 "hostile" 转入敌对并扣减信任
                 next_topic = "TALK_DONE", actions = { "hostile" }, opinion = { anger = 3, trust = -2 },
             },
         },
@@ -206,13 +216,17 @@ local a = ccb.content.dialogue_actions
 ccb.content.define_dialogue_topic {
     id = "TALK_MY_COLLECTOR",
     on_enter = {
+        -- once 会在玩家身上按主话题 ID 持久化一次性标记，避免每次刷新话题重复弹出提示
         { once = "greeted_collector", actions = { a.notify_player(ccb.content.text("收藏家打量着你的背包。")) } },
     },
     repeat_replies = {
         {
+            -- 默认扫描玩家背包（interlocutor_inventory 默认 false），并连同容器内部一并检索书籍分类
             categories = { "books" }, include_containers = true,
             reply = {
+                -- [<topic_item>] 会自动替换为当前匹配物品的本地化名称
                 text = ccb.content.text("把这本书卖给你：[<topic_item>]"),
+                -- 在可写动作回调内可通过 ctx:topic_item() 读取当前选中条目的原始物品 ID
                 next_topic = "TALK_MY_COLLECTOR", actions = { a.handler("my_sell_topic_item") },
             },
         },
@@ -234,8 +248,10 @@ ccb.content.define_dialogue_topic {
 ```lua
 local p = require("ccb").content.dialogue_predicates
 
+-- 组合逻辑谓词：p.all 按顺序短路求值，要求对方未处于敌对状态且玩家具备准入资格
 local can_enter = p.all {
     p.negate(p.actor_state("interlocutor", "hostile")),
+    -- p.any 命中任一即返回 true；注意 p.handler 必须保持严格只读，不可修改任何存档状态
     p.any { p.has_flag("speaker", "BADGE_MARSHAL"), p.handler("my_custom_clearance") },
 }
 ```
@@ -284,9 +300,12 @@ local ccb = require("ccb")
 local p = ccb.content.dialogue_predicates
 local a = ccb.content.dialogue_actions
 
+-- 运行时按谓词分流：检查玩家是否携带至少 1 张军方门禁卡（或至少 1 点充能）
 local act = a.conditional(
     p.has_item("speaker", "id_military"),
+    -- 条件为真：在最近匹配的 bunker_entrance 大地图格应用地图更新补丁并刷缓存，再发绿色提示
     { a.update_map("my_bunker_door_open", "bunker_entrance"), a.notify_player("闸门已解锁！", "good") },
+    -- 条件为假：弹出红色警告日志（severity 省略时默认为 "neutral"）
     { a.notify_player("缺少军方门禁卡。", "bad") }
 )
 ```
@@ -326,8 +345,11 @@ local act = a.conditional(
 local a = require("ccb").content.dialogue_actions
 
 local reward_actions = {
+    -- 从玩家向对方交接 2 份净水（count 默认 1），debt = 0 表示不增加对方欠款（单位：美分）
     a.transfer_items("water_clean", 2, 0),
+    -- 给玩家施加持续 3600 回合的碘片抗辐射效果（省略 body_part 时默认作用于全身）
     a.add_effect("speaker", "iodine", { turns = 3600, intensity = 1 }),
+    -- 花费 500 美分（$5.00）向对方购买 1 只已驯化（pacified = true）的家犬宠物
     a.purchase_pet("mon_dog", { cost = 500, count = 1, pacified = true }),
 }
 ```
@@ -370,11 +392,13 @@ ccb.content.define_mission {
     name = ccb.content.text("运送净水样本"),
     goal = "MGOAL_CONDITION",
     difficulty = 2,
-    value = 1500,
-    complete_when = "my_check_sample_delivered",
+    value = 1500, -- 任务基础奖励估值，单位为美分（即 $15.00）
+    complete_when = "my_check_sample_delivered", -- 绑定在 main.lua 中注册的只读完成判定处理器
     finish = {
         item_rewards = {
+            -- item 与 group 互斥二选一：发放装在塑料壶容器内的 4 份净水，并在任务面板显示预览（preview 默认 true）
             { item = "water_clean", count = 4, container = "jug_plastic", preview = true },
+            -- 同时从原生 farming_seeds 物品掉落组随机抽取 1 次奖励
             { group = "farming_seeds", count = 1, preview = true },
         },
     },
@@ -396,6 +420,7 @@ local ccb = require("ccb")
 local p = ccb.content.dialogue_predicates
 local wc = ccb.content.widget_conditions
 
+-- 定义纯原生求值的侧边栏文本警报控件（每帧刷新零 Lua 跨界开销）
 ccb.content.define_widget {
     id = "my_combat_alert_widget",
     style = "text",
@@ -405,6 +430,7 @@ ccb.content.define_widget {
             id = "danger_north",
             text = ccb.content.text("北方接敌且剧痛"),
             color = "red",
+            -- 同时满足三个条件时命中该子句：北方视野内有怪物、疼痛值 >= 30、全身流血强度 > 0
             when = p.all {
                 wc.test("visible_monsters", "N"),
                 wc.compare("pain", ">=", 30),
@@ -434,14 +460,15 @@ ccb.content.define_widget {
 ```lua
 local ccb = require("ccb")
 
--- 在 main.lua 注册自定义数值表盘计算器：
+-- 在 main.lua 注册自定义数值表盘计算器（只读回调，切勿在此修改游戏状态）：
 ccb.runtime.handler("my_resonance_meter", function(payload)
+    -- 读取当前主控角色的 Mod 持久化负载值，未设置时默认回退为 0
     local val = ccb.state.character.get("resonance_load", 0)
     return {
         value = val,
         minimum = 0,
-        normal_minimum = 0,
-        normal_maximum = 60,
+        normal_minimum = 0,  -- 正常健康区间下限（无正常区间时传 -2147483648）
+        normal_maximum = 60, -- 超过 60 后侧边栏自动按超标颜色高亮（无正常区间时传 2147483647）
         maximum = 100,
     }
 end)

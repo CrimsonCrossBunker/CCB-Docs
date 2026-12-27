@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.scripting-and-services
-title: 给游戏写逻辑
+title: 角色属性、技能与日常活动
 language: zh_CN
 status: active
 doc_type: tutorial
@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 7b98ab45f8a9a2ee621822c4807163d62e8a348df7b8d1bff9cacd717b736214
+translation_source_fingerprint: 70e654bd6c8cebbd4f68ba243b458fd6de87d9add3f5ae745bce11f578ee32ff
 prerequisites:
 - mods.content-data-lua
 depends_on: []
@@ -71,24 +71,27 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28mods.scripting-and-services%29%3A+&body=Document+ID%3A+mods.scripting-and-services%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 给游戏写逻辑
+# 角色属性、技能与日常活动
 
-有了前两章的静态物品、怪物和配方，你的 Mod 已经有了完整的物资骨架。这一章我们把这些内容真正写活：按下物品开关时扣电池、恢复血量与体力、挂上限时增益效果、往背包或地面刷出补给、跨存档记住冷却回合、预约几十回合后自动触发的脉冲任务，以及弹出录像回放与多人联机都安全的选择菜单。
+有了静态物品、怪物和配方，你的 Mod 已经具备了完整的物资骨架。本章进入运行期脚本的核心领地：注册安全的命名回调，校验实时句柄与返回值，读写角色的四维属性、部位血量与生理状态，练习并解锁技能、专长与随机缺失能力，调度读书、拾取等日常活动，管理实体变量与跨存档状态，以及弹出录像回放和多人联机都安全的选择菜单。
 
-写逻辑时推荐把以下字典放在手边备查：[游戏接口总览](../api/lua/v1/reference/services.md) · [状态、任务与弹窗](../api/lua/v1/reference/state-tasks-presentation.md) · [接口返回值与常见坑](../api/lua/v1/reference/services-contracts.md)。
+更深入的细分生存与超凡专题可继续阅读：[饮食、药物、维生素与伤口](food-medicine-and-wounds.md) · [状态效果、突变与义体](effects-mutations-and-bionics.md) · [法术体系与武术流派](spells-and-martial-arts.md)。写代码时推荐把以下字典放在手边备查：[服务接口总览](../api/lua/v1/reference/services.md) · [角色与属性字典](../api/lua/v1/reference/services-characters.md) · [状态、任务与弹窗](../api/lua/v1/reference/state-tasks-presentation.md) · [接口返回值与常见坑](../api/lua/v1/reference/services-contracts.md)。
 
 ## 运行时回调机制
 
-在 CCB 中，你几乎不会把匿名闭包直接塞给某个物品或定时器，而是统一走**“先起名字注册，再按名字引用”**的两步机制：
+在 CCB 中，你几乎不会把匿名闭包直接塞给某个物品或定时器，而是统一采用**“先起名字注册，再按名字引用”**的机制：
 
 ```lua
 local ccb = require("ccb")
 
+-- 注册名为 "my_mod_nano_use" 的回调；载荷版本号填 1 便于后续存档任务校验
 ccb.runtime.handler("my_mod_nano_use", function(context)
+    -- 每次进入回调都先确认角色句柄存活，避免实体已死亡或卸载
     if not context.character or not context.character:is_valid() then
         return 0
     end
     context:message("纳米注射器开始自检……", "info")
+    -- 物品使用回调返回消耗的充能数；0 表示本次自检不扣充能
     return 0
 end, 1)
 ```
@@ -97,13 +100,13 @@ end, 1)
 
 1. **跨存档任务恢复**：定时任务存盘时不能把内存里的 Lua 函数指针写进 JSON 文件，但可以把 `"my_mod_nano_use"` 这个字符串名字和版本号写进存档，下次读档后自动重新对上号。
 2. **录像回放与联机确定性**：所有触发入口都经由确定性的命名处理函数调度。
-3. **免重启热重载**：在游戏内改完代码执行热重载时，引擎直接用新函数原地替换 `"my_mod_nano_use"`，已绑定的物品、法术和事件立刻跑上新逻辑。
+3. **免重启热重载**：在游戏内改完代码触发热重载时，引擎直接用新函数原地替换 `"my_mod_nano_use"`，已绑定的物品、法术和事件立刻跑上新逻辑。
 4. **单次报错隔离**：某个处理函数内部抛错时，引擎会捕获异常、写入 `debug.log` 并只中止当前这次回调，绝不会把整局游戏拖崩溃。
 
 `ccb.runtime` 最核心的注册与跨 Mod 调用接口如下：
 
 - `ccb.runtime.handler(id, callback, payload_version?)`：
-    - `id`（`string`，必填）：本 Mod 内唯一的稳定代号，供 `:on_use`、`define_spell` 的 `impact_handler`、`ccb.tasks.after`、`ccb.runtime.on` 与 `ccb.runtime.hook` 引用。
+    - `id`（`string`，必填）：本 Mod 内唯一的稳定代号，供 `:on_use`、法术回调、`ccb.tasks.after`、`ccb.runtime.on` 与 `ccb.runtime.hook` 引用。
     - `callback`（`function`，必填）：真正执行的处理函数。收到的第一个参数取决于触发源（物品使用收到 `ItemUseContext`，定时任务收到 `PlatformTaskPayload`，事件收到事件表）。
     - `payload_version`（`integer`，可选）：存档任务载荷版本号；只要该回调会被 `ccb.tasks` 调度，都推荐显式填正整数（从 `1` 起步）。
 - **何时能调用 `ccb.services.*`**：只有在 `world_ready` 之后的运行期回调里，世界和角色才真正存在。注意少部分纯判定回调（如对话选项条件、附魔数值计算）处于**只读阶段**，不能在只读判定里偷偷刷怪或扣背包物品；修改世界请放在动作回调、物品 `:on_use`、事件或任务回调中。
@@ -111,7 +114,7 @@ end, 1)
 
 ## 句柄与返回值契约
 
-动手改血量和背包之前，先吃透 CCB 运行时里出场率最高的两个基础类型：`GameHandle` 与 `CcbResult`。
+动手改血量和属性之前，先吃透 CCB 运行时里出场率最高的两个基础类型：`GameHandle` 与 `CcbResult`。
 
 ### 临时句柄与有效性
 
@@ -120,10 +123,12 @@ end, 1)
 为什么不能直接给你底层对象引用？因为在大灾变的世界里，怪物随时会死、脚下的地图块走出视距（现实气泡）会被卸载、一件物品被丢到地上或变形为新物品时底层容器位置也会改变。每当实体死亡、销毁、卸载或转移归属时，它的原生代数（`identity_generation`）就会递增，旧句柄自动失效：
 
 ```lua
+-- 校验传入句柄是否仍指向当前世界里存活的生物实例
 local function ensure_live_creature(handle)
     if not handle or not handle:is_valid() then
         return false
     end
+    -- kind 为 "creature" 涵盖主角、NPC 与怪物三类生物
     return handle.kind == "creature"
 end
 ```
@@ -138,20 +143,23 @@ end
 
 为了避免把怪物 ID 错传成物品 ID、或者把局部坐标错当成世界绝对坐标，CCB 的服务接口广泛使用强类型值构造器，并用统一的 `CcbResult` 信封返回操作结果。
 
-先看日常必备的四个值构造器：
+先看日常必备的值构造器：
 
 ```lua
 local ccb = require("ccb")
 local types = ccb.services.types
 
+-- 构造带分类校验的强类型 GameId，传错分类会在入参边界立即报错
 local cell_id  = types.id("item", "lua_first_cleanwater_cell")
 local torso_id = types.id("body_part", "torso")
 local buff_id  = types.id("effect", "happy")
+-- 时长支持 turn/seconds/minutes/hours/days 等单位；这里构造 30 回合
 local buff_dur = ccb.services.time.duration(30, "turn")
+-- 构造已加载现实气泡内的绝对地图格三维坐标（z = 0 为地面层）
 local tile_pos = ccb.services.coords.tripoint_abs_ms(120, 145, 0)
 ```
 
-- `ccb.services.types.id(kind, value)`：构造带分类校验的 `GameId`（常见 `kind` 有 `"item"`、`"item_group"`、`"monster"`、`"effect"`、`"body_part"`、`"damage_type"`、`"mutation"`、`"bionic"`、`"spell"`、`"terrain"`、`"furniture"`、`"morale"`、`"vitamin"`、`"json_flag"`）。传错分类会在入参处直接报错提示，省去苦苦排查的麻烦。
+- `ccb.services.types.id(kind, value)`：构造带分类校验的 `GameId`（常见 `kind` 有 `"item"`、`"item_group"`、`"monster"`、`"effect"`、`"body_part"`、`"damage_type"`、`"skill"`、`"proficiency"`、`"activity"`、`"mutation"`、`"bionic"`、`"spell"`、`"recipe"`、`"mission"`、`"terrain"`、`"furniture"`、`"morale"`、`"vitamin"`、`"json_flag"`）。
 - `ccb.services.types.null`：显式空值占位符（用于存档数组或键值表里区分“空槽位”与 Lua `nil`）。
 - `ccb.services.time.duration(value, unit)`：构造时长对象 `TimeDuration`，常用单位支持 `"turns"` / `"turn"`、`"seconds"`、`"minutes"`、`"hours"`、`"days"`（另有 `duration_from_turns(n)`、`infinite_duration()` 与读取当前时间点的 `time.now()`）。
 - `ccb.services.coords.tripoint_abs_ms(x, y, z)`：构造绝对地图格三维坐标 `TripointCoord`（相对偏移用 `tripoint_rel_ms`，大地图格用 `tripoint_abs_omt`）。
@@ -161,6 +169,7 @@ local tile_pos = ccb.services.coords.tripoint_abs_ms(120, 145, 0)
 1. **绝大多数修改状态或读取实体的接口返回 `CcbResult`**：成功时为 `{ ok = true, value = ... }`，失败时为 `{ ok = false, error = { code = "...", message = "..." } }`，**不会直接抛异常中断脚本**。对于“背包里没电池”这类正常玩法分支，判断 `if not res.ok then` 给出提示即可；对于“前置条件已核实、失败即代表代码 Bug”的步骤，写一个 7 行的 `unwrap` 助手能第一时间报出精确错误码：
 
 ```lua
+-- 解包必须成功的 CcbResult；失败时拼出错误码与详情直接中断当前回调
 local function unwrap(res, label)
     if not res.ok then
         local code = res.error and res.error.code or "unknown"
@@ -171,95 +180,109 @@ local function unwrap(res, label)
 end
 ```
 
-2. **周围感知分页查询（如 `creatures.nearby`、`creatures.visible_monsters`）**：句柄有效时**直接返回裸结果表**（`page.items`、`page.total`），只有在传入了失效句柄或地图未加载时才返回 `{ ok = false, error = ... }`。因此写法是 `if page.ok == false then return end`。
+2. **周围感知分页查询（如 `creatures.nearby`、`characters.nearby`、`creatures.visible_monsters`）**：句柄有效时**直接返回裸结果表**（`page.items`、`page.total`），只有在传入了失效句柄或地图未加载时才返回 `{ ok = false, error = ... }`。因此写法是 `if page.ok == false then return end`。
 3. **纯值构造与全局只读快照（如 `time.snapshot()`、`turn()`、`random.int(a, b)`、`world.points_nearby(...)`）**：永不因句柄失效而失败，直接返回对应的值或普通表，没有 `.ok` 包装。
 
-## 角色快照与状态修改
+## 角色属性与状态读写
 
-下面我们串起最常用的角色读写流程：找到主角、查看他的坐标与属性快照、发送带颜色的日志消息、治疗或扣血、调整体力与口渴，以及挂载限时 Buff。
+`ccb.services.characters` 是管理主角与 NPC 核心数据的主接口，配合通用的 `creatures`、`needs` 与 `effects` 可以一站式完成快照读取、四维属性强化、部位回血与状态调整。
 
-### 获取主角与读取快照
+### 获取角色与读取快照
 
-使用 `handles.avatar()` 取回当前玩家控制角色的句柄，再按需读取轻量生物快照（`creatures.snapshot`，玩家、NPC 与怪物通用）或完整角色快照（`character_snapshot`，包含四维属性、负重与生理指标）：
+使用 `characters.avatar()`（或 `handles.avatar()`）取回当前玩家控制角色的句柄，再按需读取轻量生物快照（`creatures.snapshot`）或完整角色快照（`characters.snapshot`，别名 `ccb.services.character_snapshot`）：
 
 ```lua
 local ccb = require("ccb")
 
-local avatar = ccb.services.handles.avatar()
+-- 获取当前主角句柄并校验存活状态（在物品回调里推荐优先用 context.character）
+local avatar = ccb.services.characters.avatar()
 if not avatar or not avatar:is_valid() then
     return
 end
 
+-- 同时读取通用生物快照（含绝对坐标）与详细角色快照（含四维、负重克数/毫升数）
 local c_snap = ccb.services.creatures.snapshot(avatar)
-local full = ccb.services.character_snapshot(avatar)
+local full = ccb.services.characters.snapshot(avatar)
 if not c_snap.ok or not full.ok then
     return
 end
 
 local pos = c_snap.value.position
 local str = full.value.stats.strength
+local carry_g = full.value.carrying.weight_grams
 ccb.services.messages.add(
-    string.format("当前力量 %d，坐标 (%d, %d, %d)", str, pos.x, pos.y, pos.z),
+    string.format("力量 %d，负重 %d g，坐标 (%d, %d, %d)", str, carry_g, pos.x, pos.y, pos.z),
     "info"
 )
 ```
 
-常用查询与消息函数详解：
+常用查询与快照字段详解：
 
-- `ccb.services.handles.avatar()`（同 `characters.avatar()` / `creatures.avatar()`）：无需传参，返回当前主角 `GameHandle`（无主角时为 `nil`）。在 NPC 对话或物品使用回调里，优先使用回调自带的 `context.character` 以兼容同伴 NPC 使用物品的场景！
-- `ccb.services.creatures.snapshot(handle)`：返回 `CcbResult`，`value`（`CcbCreatureSnapshot`）包含：`position`（`TripointCoord` 绝对地图格坐标，可直接传给地图与刷物接口）、`kind`（`"avatar"` / `"npc"` / `"monster"`）、`name`、`hp`、`hp_max`、`hp_percent`、`speed`、`moves`、`pain`、`perceived_pain`、`outside`（是否在室外）、`underwater`、`dead`。
-- `ccb.services.character_snapshot(character)`：返回 `CcbResult`，`value`（`CcbCharacterSnapshot`）包含：`stats`（`strength`、`dexterity`、`intelligence`、`perception` 及其 `*_base` 与 `*_bonus`）、`stamina` / `stamina_max`、`hunger`、`thirst`、`sleepiness`、`focus`、`morale`、`radiation`、`bionic_power_kj`、`carrying`（`weight_grams`、`volume_ml`）与 `body_parts`。
-- `ccb.services.creatures.nearby(observer, options?)`：搜索观察者周围的生物。`options` 支持 `{ radius = 12, limit = 32, visible_only = true, kind = "monster", attitude = "hostile" }`（`limit` 范围 `1..256`，`kind` 可选 `"any"` / `"character"` / `"avatar"` / `"npc"` / `"monster"`）。记得先判 `if page.ok == false then return end`，再遍历 `for _, entry in ipairs(page.items) do`。
-- `ccb.services.message(text)` 与 `ccb.services.messages.add(text, severity?)`：向消息栏打印日志；`severity` 可选 `"neutral"`（默认）、`"good"`（绿）、`"warning"`（黄）、`"bad"`（红）、`"info"`（青）等原生消息等级。
+- `characters.avatar()`（同 `handles.avatar()` / `creatures.avatar()`）：返回当前主角 `GameHandle`（无主角时为 `nil`）。在 NPC 对话或物品使用回调里，优先使用回调自带的 `context.character` 以兼容同伴 NPC！
+- `characters.snapshot(character, body_part_limit?)`：返回 `CcbResult`，`value`（`CcbCharacterSnapshot`）包含：`stats`（`strength`、`dexterity`、`intelligence`、`perception` 及其 `*_base` 基础值与 `*_bonus` 修正值）、`stamina` / `stamina_max`、`hunger`、`thirst`、`sleepiness`、`focus`、`morale`、`radiation`、`bionic_power_kj`（义体能量千焦）、`carrying`（负重 `weight_grams` 克、体积 `volume_ml` 毫升）与 `body_parts`。
+- `creatures.snapshot(handle)`：返回 `CcbCreatureSnapshot`，包含 `position`（`TripointCoord` 绝对地图格坐标）、`kind`、`name`、`hp`、`hp_max`、`speed`、`moves`、`pain`、`outside`、`underwater`、`dead`。
+- `characters.nearby(observer, options?)` 与 `creatures.nearby(observer, options?)`：搜索周围角色或全部生物，`options` 支持 `{ radius = 12, limit = 32, visible_only = true, attitude = "hostile" }`；先判 `if page.ok == false then return end` 再遍历 `page.items`。
 
-### 血量体力与生理需求
+### 四维属性与可变状态调整
 
-想在玩家喝下药剂时恢复全身伤势、补充体力并缓解口渴，分别调用 `characters`（或通用的 `creatures`）与 `needs` 子模块：
+想通过剧情仪式永久提升角色基础四维、临时加减属性加成，或者一次性调整行动点、专注度、储备千卡与现金余额，`ccb.services.characters` 提供了专门的原子调整接口：
 
 ```lua
 local ccb = require("ccb")
-local types = ccb.services.types
+local chars = ccb.services.characters
 
--- 全身各部位同时恢复 12 点生命值
-local healed = ccb.services.characters.heal_all(avatar, 12)
-if not healed.ok then return end
-
--- 单独治疗躯干 15 点（对主角、NPC 与怪物均有效）
-ccb.services.creatures.heal(avatar, types.id("body_part", "torso"), 15)
-
--- 增加 250 点体力，同时降低 40 点口渴度与 10 点疲劳
-local needs_res = ccb.services.needs.modify(avatar, {
-    stamina = 250,
-    thirst = -40,
-    sleepiness = -10,
+-- 为角色基础智力永久 +1，并赋予 +2 临时感知修正（返回修改前后的属性快照）
+local attr_res = chars.modify_attributes(avatar, {
+    intelligence_base = 1,
+    perception_bonus = 2,
 })
+if not attr_res.ok then return end
+
+-- 批量增减角色可变状态：注意 cash 单位为美分（cents，2500 = 25.00 美元），thirst 负数代表解渴
+local adj_res = chars.adjust(avatar, {
+    moves = 100,
+    focus = 15,
+    stamina = 300,
+    thirst = -30,
+    stored_kcal = 250,
+    cash = 2500,
+})
+if adj_res.ok then
+    ccb.services.message("当前余额：" .. tostring(adj_res.value.after.cash) .. " 美分")
+end
 ```
 
-生命值、伤害与生理需求核心接口速查（完整列表见 **[角色与属性](../api/lua/v1/reference/services-characters.md)** 与 **[战斗、怪物与法术](../api/lua/v1/reference/services-combat.md)**）：
+`ccb.services.characters` 属性、血量与特征常用方法速查：
 
-- **查血与回血**：
-    - `characters.hp(char, body_part_id)` / `characters.hp_max(char, body_part_id)`：读取单个部位（如 `"head"`、`"torso"`、`"arm_l"`）当前或最大血量。
-    - `characters.hp_group(char, group)`：一次汇总 `"ALL"`、`"ALL_MAJOR"`（躯干与头部）或 `"ALL_MINOR"`（四肢）的当前总血量。
-    - `characters.heal_all(char, amount)` / `characters.hurt_all(char, amount)`：对角色全身所有部位同时治疗或无来源扣血。
-    - `creatures.heal(target, body_part_id, amount)`：单部位回血（`1..10000`），怪物同样适用（自动计入怪物总血池），返回实际恢复量 `res.value.healed`。
-- **结算护甲伤害**：
-    - `creatures.damage(target, damage_type_id, amount, options?)`：走原生护甲减免与受击逻辑造成伤害（如 `types.id("damage_type", "bash")` 或 `"electric"`）；`options` 可传 `{ body_part = ..., armor_penetration = 4, source = attacker_handle }`。若要无视护甲与上限直接覆写原始血量数值，才用 `characters.set_hp`。
-- **生理需求与士气（`ccb.services.needs.*`）**：
-    - `needs.get(char)`：读取当前口渴、体力、氧气与储备千卡快照。
-    - `needs.modify(char, deltas)`（加减变化量）与 `needs.set(char, values)`（直接设目标值，仍受引擎上下限钳制）：支持字段 `stamina`（正数回体力）、`thirst`（**注意方向：0 为不渴，正数越渴，因此解渴传负数！** `hunger` 与 `sleepiness` 同理，数值越高代表越饿、越困）、`sleep_deprivation`、`focus`（专注度）、`radiation`、`painkiller`、`oxygen`、`stimulant`。
-    - `needs.add_morale(char, morale_type_id, bonus, options?)`：添加带持续衰减的心情加成（`options` 支持 `maximum_bonus`、`duration`、`decay_start`）。
+- **四维属性与综合状态**：
+    - `characters.modify_attributes(char, deltas)` 与 `characters.set_attributes(char, values)`：增减或直接设定 `strength_base`、`dexterity_base`、`intelligence_base`、`perception_base` 及对应的 `*_bonus` 字段，返回 `value.before` 与 `value.after`。
+    - `characters.adjust(char, adjustments)`：在 `[-1000000, 1000000]` 范围内原子增减 `moves`（行动点）、`pain`、`stamina`、`hunger`、`thirst`、`sleepiness`、`focus`、`radiation`、`painkiller`、`stored_kcal`，以及 `cash`（**现金单位为美分 `cents`**，范围 `±1,000,000,000`）。
+    - `characters.set_demographics(char, { age?, height_cm?, male? })`、`characters.get_gender(char)` / `characters.set_gender(char, "male" | "female")`：读写年龄、基础身高（厘米 `cm`）与性别。
+    - `characters.has_profession(char, profession_id)`、`characters.has_flag(char, types.id("json_flag", "..."))`、`characters.kill_experience(char)` / `modify_kill_xp(char, delta)`：检查职业/爱好、特质旗标与击杀经验。
+- **部位血量、护甲与伤害**：
+    - `characters.hp(char, body_part_id)`、`characters.hp_max(char, body_part_id)` 与 `characters.hp_group(char, "ALL" | "ALL_MAJOR" | "ALL_MINOR")`：查询单部位或全身/躯干头部/四肢总血量。
+    - `characters.heal(char, body_part_id, amount)`（单部位恢复 `1..10000` 点）、`characters.heal_all(char, amount)` 与 `characters.hurt_all(char, amount)`：治疗或全身扣血；`characters.set_hp(char, body_part_id, hp, native_fallback?)` 则无视上限直接覆写原始生命值。
+    - `characters.damage(char, damage_type_id, amount, options?)`（及可指定 `source` 攻击者的 `creatures.damage`）：走原生护甲减免造成伤害；`characters.armor(char, damage_type_id, body_part_id)`、`characters.coverage(char, body_part_id)` 与 `characters.limb_score(char, score_id)` 可查询部位护甲值、覆盖率与肢体机能评分。
 
-### 添加与查询状态效果
+### 生理需求与状态效果
 
-在 CCB 里，中毒、流血、兴奋、隐身乃至你在 `main.lua` 用 `ccb.content.EffectType` 自定义的专属状态，都通过 `ccb.services.effects` 管理：
+单独调控饥渴、疲劳、心情与限时 Buff 时，可配合 `ccb.services.needs` 与 `ccb.services.effects`（更完整的卡路里、维生素、成瘾与包扎伤口做法见 **[饮食、药物、维生素与伤口](food-medicine-and-wounds.md)**；自定义 `EffectType`、突变进化树与义体供电见 **[状态效果、突变与义体](effects-mutations-and-bionics.md)**）：
 
 ```lua
 local ccb = require("ccb")
 local types = ccb.services.types
 local stim_id = types.id("effect", "adrenaline")
 
+-- 降低 40 点口渴度与 10 点困倦（0 为不渴不困，因此缓解需求传负数）
+local needs_res = ccb.services.needs.modify(avatar, {
+    stamina = 250,
+    thirst = -40,
+    sleepiness = -10,
+})
+
+-- 先用 effects.has 检查是否已有肾上腺素状态；res.ok 确认句柄有效，not res.value 确认尚未挂载
 local has_res = ccb.services.effects.has(avatar, stim_id)
-if has_res.ok and not has_res.value then
+if needs_res.ok and has_res.ok and not has_res.value then
     ccb.services.effects.add(
         avatar,
         stim_id,
@@ -268,14 +291,223 @@ if has_res.ok and not has_res.value then
 end
 ```
 
-`ccb.services.effects` 全部常用方法与细节：
+- **生理方向约定**：`needs.modify` / `needs.set` 中，`stamina`、`focus`、`oxygen` 越大越充沛；而 `thirst`、`hunger`、`sleepiness`、`radiation` 数值越高代表越渴、越饿、越困、辐射越深，恢复时请传**负数**。
+- **查状态用 `has` 而非 `get`**：目标没有某状态时，`effects.get` 会返回 `ok = false` 且 `error.code == "not_found"`；常规判存请用返回布尔 `res.value` 的 `effects.has(creature, effect_id, body_part?, min_intensity?)`。
 
-- `effects.add(creature, effect_id, duration, options?)`：给角色或怪物挂上状态。可选 `options` 表支持指定 `body_part`（`GameId<body_part>`，省略时作用于全身）、`intensity`（初始层数/强度）、`permanent`（是否永久）与 `force`（是否无视常规免疫）。即使传入 `0` 或负数时长，状态也会立即生效一次并在下次原生结算时自然过期。
-- `effects.has(creature, effect_id, body_part?, min_intensity?)`：返回 `CcbResult`，`res.value` 为布尔值。省略 `body_part` 时只要任意部位带有该状态即返回 `true`；填 `min_intensity` 可同时要求层数达标。
-- `effects.get(creature, effect_id, body_part?)`：读取状态的剩余时长与当前强度快照。**特别留心**：当目标身上没有该状态时，返回的是 `ok = false` 且 `error.code == "not_found"`——只查“有没有”优先用 `effects.has`，更直观。
-- `effects.adjust_intensity(creature, effect_id, delta, body_part?)`：在现有状态上增减层数。
-- `effects.remove(creature, effect_id, body_part?)`：移除状态；省略 `body_part` 会一次性清除全身及各部位上的所有同名实例，`res.value` 表示是否确实移除了至少一处。
-- `effects.list(creature, limit?)`：分页列出目标身上当前激活的全部状态快照。
+## 技能、专长与随机成长
+
+除了基础四维，角色在大灾变中的长期成长主要由**技能等级**（`ccb.services.skills`）、**制造/行动专长**（`ccb.services.proficiencies`）以及**未解锁能力随机补全**（`ccb.services.progression`）三套服务驱动。
+
+### 读写与练习技能
+
+每个技能在底层同时维护**实践等级**（`practical`，受生疏衰减与状态影响）和**理论等级**（`knowledge`）。使用 `ccb.services.skills` 可以直接读取有效等级、发放训练经验或精确设定理论与实践进度：
+
+```lua
+local ccb = require("ccb")
+local skills = ccb.services.skills
+local mech_id = ccb.services.types.id("skill", "mechanics")
+
+-- skills.level 接受原始字符串技能 ID，返回算入状态修正后的当前有效等级
+local lv_res = skills.level(avatar, "mechanics")
+if lv_res.ok and lv_res.value < 3 then
+    -- 直接把机械学实践与理论等级同步提升到 3 级
+    skills.set_level(avatar, mech_id, 3)
+else
+    -- 已满 3 级时改为发放练习进度，cap = 6 限制本次练习最多升到 6 级
+    skills.practice(avatar, mech_id, 35, {
+        cap = 6,
+        practical = true,
+        allow_multilevel = false,
+    })
+end
+```
+
+`ccb.services.skills` 常用方法与参数：
+
+- `skills.level(char, raw_id_string)`：直接传字符串 ID（如 `"mechanics"`、`"firstaid"`），读取角色当前有效技能等级（未注册 ID 安全按 0 基础等级计算）。
+- `skills.get(char, skill_game_id)`：传 `types.id("skill", "...")`，返回 `CcbSkillState` 快照，包含 `practical`、`practical_effective`、`practical_exercise_percent`（`0..99`）、`practical_exercise_raw` 与 `knowledge`。
+- `skills.set_level(char, skill_game_id, level)`：按原生升级规则同时写入等级；需要分别精调实践、理论和百分比进度时，用 `skills.set(char, skill_game_id, { practical = 3, knowledge = 4, exercise_percent = 50 })`（`knowledge` 不可低于 `practical`）。
+- `skills.practice(char, skill_game_id, amount, options?)`：发放技能练习经验，`options` 支持 `cap`（练习等级上限）、`practical`、`allow_multilevel`、`exercise_percent` 与 `exercise_raw`。
+- `skills.set_training(char, skill_game_id, enabled)`：开关该技能的日常经验获取开关；`skills.offered(teacher, student)` 可查询导师能教给学员的技能列表；`skills.list(char, options?)` 与 `skills.definitions(options?)` 用于分页遍历。
+
+### 授予与推进专长
+
+开锁、焊接、皮革加工等专长（Proficiency）按**累计练习时长**解锁。`ccb.services.proficiencies` 既支持直接跳过前置条件一键授予，也支持按 `TimeDuration` 推进学习进度：
+
+```lua
+local ccb = require("ccb")
+local profs = ccb.services.proficiencies
+local lock_prof = ccb.services.types.id("proficiency", "prof_lockpicking")
+
+-- has_id_text 直接按原生字符串检查是否已掌握，未知 ID 安全返回 false
+local known = profs.has_id_text(avatar, "prof_lockpicking")
+if known.ok and not known.value then
+    -- 读取当前已练习时长（TimeDuration），在此基础上推进 30 分钟
+    local st = profs.get(avatar, lock_prof)
+    local add_time = ccb.services.time.duration(30, "minutes")
+    if st.ok and st.value.practiced then
+        profs.set_practiced_time(avatar, lock_prof, st.value.practiced + add_time)
+    else
+        -- 若作为剧情奖励直接解锁，传 ignore_requirements = true 跳过前置专长检查
+        profs.grant(avatar, lock_prof, { ignore_requirements = true })
+    end
+end
+```
+
+`ccb.services.proficiencies` 核心方法：
+
+- `proficiencies.has_id_text(char, id_text)`：传字符串 ID 快速判断角色是否已学会该专长。
+- `proficiencies.get(char, prof_id)`：返回当前状态快照，含已练习时长 `practiced` 与剩余所需时长 `remaining`（均为 `TimeDuration`）；`proficiencies.definition(prof_id)` 可查看总学习门槛 `time_to_learn`。
+- `proficiencies.grant(char, prof_id, { ignore_requirements? = boolean })` 与 `proficiencies.remove(char, prof_id)`：直接授予或移除专长。
+- `proficiencies.set_progress(char, prof_id, duration)` 与 `proficiencies.set_practiced_time(char, prof_id, duration)`：设定已练习时长（`set_practiced_time` 传负数会移除专长，达到学习阈值且满足前置时自动转正学会）。
+- `proficiencies.list(char, { include_known?, include_learning?, include_unstarted?, offset?, limit? })`：分页列出角色身上不同阶段的专长。
+
+### 随机解锁缺失能力
+
+想做一本“阅读后从 4 个候选配方（或法术、突变、义体）里随机挑一个**玩家还没学会的**发给他，全学会了就给保底提示”的秘籍？自己手写过滤和抽签很容易踩坑，`ccb.services.progression.grant_random_missing` 一行就能搞定：
+
+```lua
+local ccb = require("ccb")
+local types = ccb.services.types
+
+-- 候选列表最多 64 项；重复写入同一个 GameId 会使它的抽中权重翻倍
+local pool = {
+    types.id("recipe", "water_clean"),
+    types.id("recipe", "water_clean"),
+    types.id("recipe", "clean_water_tablet"),
+}
+
+-- 从候选池里过滤出角色尚未掌握的配方，消耗一次原生随机数并自动学会
+local res = ccb.services.progression.grant_random_missing(avatar, "recipe", pool)
+if res.ok and res.value.granted then
+    ccb.services.messages.add("你领悟了新配方：" .. res.value.name, "good")
+elseif res.ok then
+    ccb.services.message("这本手册上的配方你早已全部掌握。")
+end
+```
+
+`progression.grant_random_missing(character, kind, ids)` 关键规则：
+
+- `kind` 支持四种成长类别：`'"mutation"'`、`'"spell"'`、`'"recipe"'`（仅统计已永久学会的配方，不含仅靠手头书本临时可做的配方）与 `'"bionic"'`。（关于法术学习与武术流派的更多专属接口，请看 **[法术体系与武术流派](spells-and-martial-arts.md)**。）
+- `ids` 必须是 `1..64` 个与 `kind` 同类型的 `GameId` 连续数组；同一个 ID 重复出现几次就占几份权重。
+- 若角色已经拥有列表里的全部能力，返回 `{ granted = false }` 且**不消耗**任何随机数；只要至少有 1 项未拥有，就会通过全局原生随机数抽取并调用原生解锁器，返回 `{ granted = true, id = GameId, name = 显示名称 }`。
+
+## 日常活动与持续动作
+
+在 CCB 中，需要花费几十回合乃至数小时慢慢推进的动作（如读书、训练、社交、冥想、弯腰捡起一摞物资）都由原生**角色活动队列**管理。通过 `ccb.services.activities` 可以读取角色当前正在干什么、安排耗时活动，或暂停/取消活动：
+
+```lua
+local ccb = require("ccb")
+local acts = ccb.services.activities
+
+-- 先读取角色当前活动快照（含进度 0..1 与挂起队列 backlog）
+local snap = acts.snapshot(avatar)
+if not snap.ok then return end
+
+if not snap.value.active then
+    -- 安排一段持续 15 分钟的原地等待/休整活动；allow_auto_needs 允许期间触发自动吃喝
+    local wait_act = ccb.services.types.id("activity", "ACT_WAIT")
+    local dur = ccb.services.time.duration(15, "minutes")
+    local started = acts.assign_timed(avatar, wait_act, dur, { allow_auto_needs = true })
+    if started.ok and started.value.changed then
+        ccb.services.message("开始原地休整 15 分钟……")
+    end
+end
+```
+
+`ccb.services.activities` 全家桶方法与句柄失效提醒：
+
+- **查进度与安排纯计时活动**：
+    - `activities.snapshot(char)`：返回 `CcbPlatformCharacterActivitySnapshot`，包含 `active`、`id`（`GameId<activity>?`）、`verb`（界面进行时动词）、`moves_total`、`moves_left`、`progress`（`0..1` 浮点进度）、`interruptible` 以及挂起队列 `backlog_size` / `backlog`。
+    - `activities.assign_timed(char, activity_id, duration, { allow_auto_needs? })`：给角色挂载基于时长的活动（如果你在 `main.lua` 用 `ccb.content.ActivityType { id = "...", verb = ... }:on_turn(...):on_finish(...)` 注册了自定义活动，也可以在这里直接排期触发！）。
+    - `activities.suspend(char)`、`activities.resume(char)`、`activities.cancel(char)` 与 `activities.clear_backlog(char)`：暂停、恢复、按原生清理规则取消当前活动，或清空挂起活动栈。
+    - `activities.offer_interruption(reason)` 与 `activities.offer_portal_storm_interruption(message)`：在自定义危机出现时礼貌弹出原生“是否中断当前活动”提示。
+- **内置专项日常活动**：
+    - 学习与互动：`activities.read(char, book_handle, duration, ereader_handle?, continuous?, learner_handle?)`（读书）、`activities.start_training(teacher, trainees_table, subject_id, duration)`（授课）、`activities.socialize(char, partner, duration)`（社交聊天）、`activities.target_practice(char)`（打靶练习）、`activities.wait_for_npc(char, npc, duration)`。
+    - 拾取与丢弃：`activities.pickup_item(char, item_handle, qty, autopickup?)`、`activities.pickup_at(char, abs_ms_pos, options?)`（打开目标格原生拾取选择器）、`activities.drop_item(char, item_handle, qty, rel_ms_offset, force_ground?)`。**重要安全提醒**：`pickup_item` 与 `drop_item` 会在排入活动前**立即作废传入的 `item_handle`**，调用后切勿继续读写旧物品句柄！
+    - 同伴职责：`activities.assign_npc_job(npc, job)` 与 `activities.revert_npc_job(npc)`（指派或撤销同伴 NPC 原生作业并恢复其跟随姿态）。
+
+## 实体变量与跨存档状态
+
+脚本保存数据有两套互补的持久化仓库，选对工具能让数据结构既干净又能与原生系统无缝互通：
+
+1. **Mod 私有存档柜 `ccb.state.character` / `ccb.state.world`**：每个 Mod 拥有完全隔离的命名空间，支持嵌套纯数据表与稠密数组，适合存放本 Mod 自己的剧情阶段、冷却回合、配置表与复杂结构。
+2. **原生实体与全局变量 `ccb.services.variables`**：直接读写挂在**单件物品、单个怪物、单个 NPC、载具、终端机**或原生全局表上的键值槽位。怪物原地进化会保留它身上的 `variables`，静态对话条件与物品附魔也能直接读取这些原生变量！
+
+### 读写单实体与原生变量
+
+使用 `ccb.services.variables` 给某件具体武器、怪物或角色打上随实体一起存盘的自定义标记、计数或坐标：
+
+```lua
+local ccb = require("ccb")
+local vars = ccb.services.variables
+
+-- 在可写回调里往角色（也可换作单件物品、怪物或载具句柄）身上写入计数与撤离坐标
+local home_pos = ccb.services.coords.tripoint_abs_ms(120, 145, 0)
+vars.set(avatar, "purifier_charges_logged", 3)
+vars.set(avatar, "purifier_home_pos", home_pos, { include_before = false })
+
+-- strict = true 会在存储类型不是数值时返回明确错误，而不是静默当成 0
+local num_res = vars.get_number(avatar, "purifier_charges_logged", { strict = true })
+local pos_res = vars.get_tripoint(avatar, "purifier_home_pos")
+if num_res.ok and num_res.value.exists and pos_res.ok and pos_res.value.exists then
+    local p = pos_res.value.value
+    ccb.services.message(string.format("已记录 %d 次充能，锚点 (%d,%d,%d)", num_res.value.value, p.x, p.y, p.z))
+end
+```
+
+`ccb.services.variables` 核心方法与边界：
+
+- **单实体读写（`owner` 支持存活生物、单件物品、载具或对话参与者）**：
+    - `variables.set(owner, key, value, { include_before? = true })`：写入布尔值、IEEE 浮点数、字符串、`tripoint_abs_ms` 绝对坐标、`types.null` 或数组。**注意**：给 `variables.set` 传 `nil` 会存入一个 `exists = true` 的原生空值；想彻底删除该键请调用 **`variables.remove(owner, key)`**！若需要修改角色字符串变量并同步触发原生变量变更事件，调用 `variables.set_string_notifying(character, key, str)`。
+    - `variables.get(owner, key)`：返回 `CcbResult`，`res.value` 含 `exists`（布尔值）与 `value`；只读特定类型而不想转换整棵大数组时，优先用零拷贝直读 `variables.get_string(owner, key)`、`variables.get_number(owner, key, { strict? })` 与 `variables.get_tripoint(owner, key)`。
+- **原生全局表与免转换拷贝**：
+    - `variables.set_global(key, value, options?)`、`variables.get_global(key)`（及 `get_global_string` / `get_global_number` / `get_global_tripoint`）与 `variables.remove_global(key)`：操作跨系统共享的原生全局变量表。
+    - `variables.copy(src_owner, src_key, dst_owner, dst_key)`：不经过 Lua 层转换，直接在两个实体或全局表（传 `nil` 代表全局表）之间原样克隆变量值。
+    - `variables.resolve(context, actor, scope, key, participants?)` 与 `variables.set_resolved(...)`：按 `'u' | 'npc' | 'global' | 'context' | 'var'` 作用域动态解析或写入变量。
+
+### 模组隔离存档柜
+
+当数据属于整个 Mod（如多阶段任务表、全局信标登记簿）且不希望与其他 Mod 撞名时，使用 `ccb.state.character` 与 `ccb.state.world`：
+
+```lua
+local ccb = require("ccb")
+
+-- 读取世界级进度（键不存在时返回第二个参数 0 作为默认值），随后写回新阶段
+local stage = ccb.state.world.get("purifier_quest_stage", 0)
+ccb.state.world.set("purifier_quest_stage", stage + 1)
+
+-- 绝对地图格坐标与嵌套纯数据表均可直接序列化进存档
+ccb.state.world.set("beacon_anchor", {
+    pos = ccb.services.coords.tripoint_abs_ms(120, 145, 0),
+    tags = { "calibrated", "active" },
+})
+
+-- 在 ccb.state 中传 nil 会彻底删除该键；若想在数组里保留空槽位则传 types.null
+ccb.state.world.set("obsolete_flag", nil)
+```
+
+需要按游标巡检本 Mod 已存下的所有键名时，调用 `keys(after_key?, limit?)`（`limit` 范围 `1..200`，默认 `20`）：
+
+```lua
+local cursor = nil
+repeat
+    -- 每次按字典序取出一页键名；若遍历期间增删了键，需把 cursor 重置回 nil
+    local page = ccb.state.world.keys(cursor, 50)
+    for _, key in ipairs(page.items) do
+        local val = ccb.state.world.get(key)
+        -- 在此检查或迁移旧版本字段
+        local _ = val
+    end
+    cursor = page.next_after
+until not cursor
+```
+
+`ccb.state` 类型白名单与硬配额：
+
+- **允许存入**：布尔值、64 位整数、有限浮点数（不含 `NaN` / `Inf`）、UTF-8 字符串、`ccb.services.types.null`、`tripoint_abs_ms` 绝对坐标、`1..N` 连续稠密数组、字符串键纯数据表。
+- **严禁存入（报错回滚）**：Lua 函数、**`GameHandle` 临时句柄**、带 `nil` 空洞的稀疏数组、整数与字符串混键表、带元表或循环引用的表。
+- **配额上限**：每作用域最多 **1,024** 个顶层键；单键名最长 **256 字节**；单字符串 **64 KiB**；单值最多 **512** 个容器节点、**8 层**嵌套；单作用域内存上限 **512 KiB**。
 
 ## 背包操作与世界刷物
 
@@ -283,7 +515,7 @@ end
 
 ### 查询发放与扣除物品
 
-先检查材料或消耗品够不够，扣除成功后再发放奖励物品：
+先检查材料或消耗品够不够，扣除成功后再通过安全派发通道发放奖励物品：
 
 ```lua
 local ccb = require("ccb")
@@ -291,43 +523,35 @@ local types = ccb.services.types
 local cell_id = types.id("item", "lua_first_cleanwater_cell")
 local core_id = types.id("item", "sample_filter_core")
 
+-- 按件数检查是否携带至少 1 枚净化电容电池（不按充能检查时第四个参数填 0）
 local check = ccb.services.inventory.has_items(avatar, cell_id, 1, 0)
 if not check.ok or not check.value then
     ccb.services.message("背包里没有净化电容电池。", "warning")
     return
 end
 
+-- 静默扣除 1 枚电池；成功后用 receive_item 发放奖励（背包塞不下会自动掉在脚下）
 local used = ccb.services.inventory.consume(avatar, cell_id, 1)
 if used.ok then
     ccb.services.inventory.receive_item(avatar, core_id, 2)
 end
 ```
 
-`ccb.services.inventory` 核心方法对比（更多单件物品属性读写见 **[物品、背包与交易](../api/lua/v1/reference/services-items.md)**）：
+`ccb.services.inventory` 与 `world.spawn_item` 核心要点（更多单件物品改名、耐久与故障接口见 **[物品、背包与交易](../api/lua/v1/reference/services-items.md)**）：
 
-- **查有没有**：
-    - `inventory.has_type(char, item_id)`：只要身上携带有至少 1 件（或至少 1 点充能）该类型物品即返回 `value = true`。
-    - `inventory.has_items(char, item_id, count, charges)`：严格按个数 `count` 或充能数 `charges` 检查（不关心的那一项填 `0`）。
-    - `inventory.is_wearing(char, item_id)` 与 `inventory.wielded(char)`：检查是否正穿着某件衣服，或直接取回当前握在手里的武器 `GameHandle`（空手时 `value` 为 `nil`）。
-    - `inventory.items_of_type(char, item_id)`：取回背包、穿戴与嵌套口袋里所有匹配物品的 `GameHandle[]` 数组。
-- **扣物品与耗材**：
-    - `inventory.consume(char, item_id, count?, charges?)`：静默扣除指定件数或充能；库存不足时干净地返回 `ok = false`，**不会弹出原生报错框**，最适合脚本自己控制提示语。
-    - `inventory.remove_type(char, item_id)`：一次性清空身上所有该类型物品并返回清理数量。
-- **发物品：`receive_item` vs `give` 的关键区别**：
-    - `inventory.receive_item(char, item_id, quantity, options?)`（及按掉落组发放的 `receive_group`）：走原生“塞进背包，装不下就自动掉在角色脚下”的安全派发通道（`i_add_or_drop`），还会自动补齐默认弹匣/弹药，并支持 `options = { container = types.id("item", "bottle_plastic"), force_equip = false }`。**发任务奖励或合成副产物时强烈首选 `receive_item`！**
-    - `inventory.give(char, item_id, quantity, options?)`（及 `give_group`）：直接向角色背包注入物品，支持 `{ charges = 20, birthday = ... }`；当角色无法接收时 `ok` 为 `false`。
-
-### 在地图格子生成物品
-
-如果想在祭坛、机器出口或角色脚下的地面格子直接刷出战利品，先从快照拿到 `abs_ms` 绝对坐标，再调用 `ccb.services.world.spawn_item` 或 `spawn_item_group`：
+- **查与扣**：`inventory.has_type(char, item_id)`、`inventory.has_items(char, item_id, count, charges)`、`inventory.is_wearing(char, item_id)`、`inventory.wielded(char)`、`inventory.items_of_type(char, item_id)`；静默扣除首选不会弹原生缺失报错框的 `inventory.consume(char, item_id, count?, charges?)`。
+- **`receive_item` 优于 `give`**：`inventory.receive_item(char, item_id, qty, options?)`（及 `receive_group`）走原生“装不进背包就掉在脚下”的安全通道（`i_add_or_drop`），发奖励首选它；`inventory.give` 在装不下时直接返回 `ok = false`。
+- **在地图格子刷物**：
 
 ```lua
 local ccb = require("ccb")
 local types = ccb.services.types
 
+-- 从生物快照获取当前所在的 abs_ms 绝对地图格坐标
 local snap = ccb.services.creatures.snapshot(avatar)
 if not snap.ok then return end
 
+-- 非充能独立物品单次上限 100 件；第四个参数 true 允许目标格满时溢出到相邻格
 local spawned = ccb.services.world.spawn_item(
     snap.value.position,
     types.id("item", "sample_nut_biscuit"),
@@ -339,83 +563,16 @@ if spawned.ok then
 end
 ```
 
-地图刷物三兄弟的参数与边界：
+## 延迟任务与非阻塞交互
 
-- `world.spawn_item(position, item_id, quantity, allow_overflow?, flags?)`：
-    - `position`（`TripointCoord`）：必须是当前已加载地图内的 `abs_ms` 绝对地图格坐标（来自 `creatures.snapshot(h).value.position` 或 `coords.tripoint_abs_ms(x, y, z)`）。
-    - `quantity`（`integer`）：正整数数量。按充能计数的物品最多单次 `1,000,000` 充能；**非充能独立物品单次调用上限为 `100` 件**（防止一行循环误刷一万把步枪卡死地图）。
-    - `allow_overflow`（`boolean`，可选，默认 `false`）：目标格塞满或地形不可放物时，设为 `true` 允许自动溢出摆放到紧邻格子。
-    - 返回 `CcbResult`，`value` 包含实际放入数量 `added`、被拒数量 `rejected` 以及新生成地面物品的句柄列表 `items`（每项含 `handle`、`uid`、`name`、`charges`）。
-- `world.spawn_item_group(position, group_id, flags?)`：按 `ItemGroup` 掉落表权重随机抽取整包战利品刷在指定格上。
-- `world.spawn_item_in_container(position, contents_id, quantity, container_id, flags?)`：直接刷出一个装好指定份数液体或物品的密封容器（例如装满净水的水桶）。
+### 持久化回合定时任务
 
-### 六大服务分卷速查
-
-`ccb.services` 一共提供 68 个专业子模块。我们已经将完整的函数卡片拆分为 6 卷主题字典，写到哪块玩法就直接点开对应分卷：
-
-| 主题分卷 | 涵盖的核心子模块 | 典型玩法场景 |
-| --- | --- | --- |
-| [角色与属性](../api/lua/v1/reference/services-characters.md) | `characters`、`needs`、`wounds`、`vitamins`、`addictions`、`morale`、`skills`、`proficiencies`、`mutations`、`bionics`、`activities`、`statistics` | 读写四维属性、部位血量、伤口包扎、技能经验、突变进化、CBM 义体电量与角色当前活动 |
-| [战斗、怪物与法术](../api/lua/v1/reference/services-combat.md) | `creatures`、`monsters`、`effects`、`spells`、`martial_arts`、`targeting`、`spawns`、`hordes` | 结算伤害、加减 Buff、习得与施放法术、切换武术流派、地图选格瞄准、刷怪与尸潮调度 |
-| [物品、背包与交易](../api/lua/v1/reference/services-items.md) | `items`、`inventory`、`equipment`、`crafting`、`recipes`、`requirements`、`trade` | 增删背包物资、读写单件物品变量与故障、穿脱装备、解锁配方、发起双边原子交易 |
-| [世界、地图与载具](../api/lua/v1/reference/services-world.md) | `world`、`map`、`mapgen`、`overmap`、`relocation`、`vehicles`、`weather`、`zones`、`coords` | 读写地图格地形家具与烟雾场、大地图搜点、瞬移传送、生成与控制载具、切换天气 |
-| [NPC、派系与任务](../api/lua/v1/reference/services-npcs.md) | `npcs`、`factions`、`followers`、`camps`、`missions`、`interaction`、`snippets` | 生成与指挥同伴 NPC、修改阵营好感与声望、派发与完结任务、带快捷键的高级交互菜单 |
-| [时间、弹窗与工具](../api/lua/v1/reference/services-utility.md) | `time`、`units`、`random`、`variables`、`types`、`registry`、`mods`、`messages`、`sound` | 时间与季节换算、确定性随机数、只读查询原生定义表、播放音效与格式化多语言文本 |
-
-## 跨存档持久化状态
-
-普通 Lua `local` 变量在玩家退出游戏或触发脚本热重载时就会归零。想让任务进度、机器充能时间戳、多阶段剧情开关跟着存档一起走，请使用 `ccb.state` 提供的两个 Mod 专属隔离存档柜：
-
-- **`ccb.state.character`**：绑定在**当前玩家角色**身上（适合个人技能冷却、祈愿计数、专属成长层数）。
-- **`ccb.state.world`**：绑定在**当前游戏世界**上（适合世界级剧情阶段、全局设施开关、已探索地标坐标）。
-
-每个 Mod 的 `ccb.state` 命名空间完全独立，哪怕两个 Mod 都写了 `"quest_stage"` 键也绝不会互相覆盖：
+想实现“喝下药剂后每 10 回合自动回一次体力，哪怕中途存盘退出再读档也照样接着跳完剩下几跳”，使用 `ccb.tasks` 即可。切记把存活实体通过第 6 个 `actor` 参数（或第 7 个 `participants` 表）交给引擎做跨存档重绑，**绝不要塞进 `payload` 表**：
 
 ```lua
 local ccb = require("ccb")
 
--- 读取与更新（键不存在时返回第二个参数作为默认值）
-local stage = ccb.state.world.get("purifier_quest_stage", 0)
-ccb.state.world.set("purifier_quest_stage", stage + 1)
-
--- 也能直接保存绝对坐标与纯数据表
-ccb.state.world.set("beacon_anchor", {
-    pos = ccb.services.coords.tripoint_abs_ms(120, 145, 0),
-    tags = { "calibrated", "active" },
-})
-
--- 传 nil 彻底删除该键；若想在表或数组里保留“空槽位”，传 types.null
-ccb.state.world.set("obsolete_flag", nil)
-```
-
-当你需要按前缀巡检本 Mod 已存下的所有键名时，使用只读游标分页 `keys(after_key?, limit?)`（`limit` 范围 `1..200`，默认 `20`）：
-
-```lua
-local cursor = nil
-repeat
-    local page = ccb.state.world.keys(cursor, 50)
-    for _, key in ipairs(page.items) do
-        -- 注意：遍历期间如果增删了键，请重新从 nil 开始分页
-    end
-    cursor = page.next_after
-until not cursor
-```
-
-`ccb.state` 的序列化类型白名单与源码硬配额（核自 `script_persistent_state.h` 与 `lua_platform_state.cpp`）：
-
-- **允许存入的类型**：布尔值、64 位整数、有限浮点数（不含 `NaN` / `Inf`）、UTF-8 字符串、`ccb.services.types.null`、`tripoint_abs_ms` 绝对地图格坐标、下标从 `1` 连续递增的稠密数组（`1..N`），以及键全为字符串的纯数据表。
-- **严禁存入的类型（会直接报错回滚）**：Lua 函数、**`GameHandle` 临时句柄**、带空洞的稀疏数组（如果在数组中间需要留空，必须放 `ccb.services.types.null` 而不能放 `nil`）、整数键与字符串键混用的混合表、带元表或循环自引用的表。
-- **精确配额上限**：每个作用域（`character` / `world`）最多 **1,024** 个顶层键；单个键名最长 **256 字节**；单个字符串最长 **64 KiB**；单个复合表最多 **512** 个容器节点、最多 **8 层**嵌套；单作用域内存总占用上限 **512 KiB**，序列化后的单个 JSON 状态文件上限 **1 MiB**。
-
-## 延迟与周期定时任务
-
-想实现“打一针纳米药剂，接下来每 10 回合自动回一次体力，哪怕中途存盘退出再读档也照样接着跳完剩下两跳”？这正是 `ccb.tasks` 持久化回合调度器的拿手好戏。
-
-第一步，先用 `ccb.runtime.handler` 注册任务到期时的处理函数（第三个参数填载荷版本号 `1`）：
-
-```lua
-local ccb = require("ccb")
-
+-- 注册载荷版本为 1 的定时回调；到期时引擎已把 task.actor 重新还原为新鲜句柄
 ccb.runtime.handler("my_mod_tonic_pulse", function(task)
     if not task.actor or not task.actor:is_valid() then
         return
@@ -424,54 +581,41 @@ ccb.runtime.handler("my_mod_tonic_pulse", function(task)
 
     local left = (task.payload.remaining or 1) - 1
     if left > 0 then
+        -- 预约 10 回合（turns）后的下一跳脉冲，绑定在角色存档作用域上
         ccb.tasks.after(10, "my_mod_tonic_pulse",
             { remaining = left }, 1, "character", task.actor)
     else
         ccb.services.message("纳米恢复脉冲已全部结束。", "info")
     end
 end, 1)
+
+-- 在物品使用或事件回调里排入首跳任务；返回整数 task_id 可供 tasks.cancel 取消
+local function start_tonic_pulses(character)
+    return ccb.tasks.after(
+        10,
+        "my_mod_tonic_pulse",
+        { remaining = 3 },
+        1,
+        "character",
+        character
+    )
+end
 ```
 
-第二步，在物品使用或事件回调里把任务排进队列——**切记把活角色作为第 6 个 `actor` 参数传入，千万不要塞进 `payload` 表里**：
+- 固定周期重复可用 `ccb.tasks.every(interval_turns, handler_id, payload?, version?, scope?, actor?, participants?)`；查询与取消可用 `ccb.tasks.get(id)`、`ccb.tasks.list(...)` 与 `ccb.tasks.cancel(id)`。
 
-```lua
--- 10 回合后单次触发；返回正整数 task_id 可用于后续查询或取消
-local task_id = ccb.tasks.after(
-    10,
-    "my_mod_tonic_pulse",
-    { remaining = 3 },
-    1,
-    "character",
-    context.character
-)
-```
+### 非阻塞菜单与输入弹窗
 
-`ccb.tasks` 全家桶方法、回调字段与版本迁移规则：
-
-- **排期与管理函数**：
-    - `ccb.tasks.after(turns, handler_id, payload?, payload_version?, scope?, actor?, participants?)`：延迟 `turns`（非负整数回合）后执行一次，返回整数 `task_id`。
-    - `ccb.tasks.every(interval_turns, handler_id, payload?, payload_version?, scope?, actor?, participants?)`：每隔 `interval_turns`（正整数回合）周期重复执行，直到调用 `ccb.tasks.cancel(task_id)` 取消。
-    - `scope`：可选 `"character"` 或 `"world"`，决定这份任务跟随角色存档还是世界存档。
-    - `actor` 与 `participants`：引擎在存盘时会自动提取角色稳定 ID 或物品/怪物/载具的唯一 UID，并在任务到期的那一刻为你重新还原成新鲜的 `task.actor` 与 `task.participants`（`participants` 最多支持 4 个命名角色，键名须匹配 `[A-Za-z_][A-Za-z0-9_]{0,31}`）。如果到期时某个必需怪物或载具恰好在现实气泡之外未加载，引擎会自动把任务推迟 `3600` 回合后重试，不会误跑或崩溃！
-    - `ccb.tasks.cancel(task_id)`：取消尚未执行的任务（返回布尔值）；查询队列可用 `ccb.tasks.get(task_id)`、`ccb.tasks.next(handler_id, scope?)` 与 `ccb.tasks.list(handler_id?, scope?, limit?)`。
-    - 轻量角色自身回合队列：如果只需要在某个角色自己的下一次行动回合跑一段逻辑，也可用 `ccb.tasks.after_character_turn(character, turns, handler_id, data?)` 或防重复排队的 `ccb.tasks.ensure_avatar_turn(turns, handler_id)`。
-- **回调收到的 `task`（`PlatformTaskPayload`）字段**：`task.id`（任务编号）、`task.due_turn`（应触发回合）、`task.overdue_turns`（延误回合数）、`task.recurring`、`task.interval_turns`、`task.owner`（`"character"` / `"world"`）、`task.actor`（临时 `GameHandle?`）、`task.participants`（`table<string, GameHandle>`）、`task.payload`（纯数据表）与 `task.payload_version`。
-- **升级旧存档任务结构**：当你的 Mod 升级到 v0.2、把 `payload` 字段改名并把 `handler` 的版本号升为 `2` 时，在 `main.lua` 补一行 `ccb.runtime.migrate_task_payload("my_mod_tonic_pulse", 1, 2, function(old_payload) ... return new_payload end)`，老玩家读旧档时未到期的任务就会平滑升级，不会丢失；若彻底废弃了某个旧任务，调用 `ccb.runtime.migrate_task_handler(mod_id, "old_handler", nil)` 即可静默清理旧档残留。
-
-## 非阻塞菜单与交互弹窗
-
-在许多传统单机脚本里，弹窗会直接卡死底层 C++ 主线程——一旦遇到多人合作联机、确定性录像回放（`--replay-play`）或无窗口自动化测试（`ccb_headless`），整局游戏就会直接死锁。
-
-CCB 的 `ccb.presentation` 与 `ccb.services.interaction` 在底层全部基于可回放的决策协议（`ChoiceSpec`）实现：玩家在图形界面里看到的是原生流畅的弹窗菜单，而在录像回放与无界面测试中，引擎会自动喂入记录好的选项而绝不卡死。
-
-最常用的通知、确认框与单选列表只需十几行代码：
+CCB 的 `ccb.presentation` 与 `ccb.services.interaction` 基于可回放的 `ChoiceSpec` 协议实现，在单人界面、多人合作联机、确定性录像回放（`--replay-play`）与无界面测试（`ccb_headless`）中都安全无死锁：
 
 ```lua
 local ccb = require("ccb")
 
+-- 弹出提示与确认框；玩家确认后再打开带禁用项说明的单选菜单
 ccb.presentation.notice("净水终端自检完毕。")
 
 if ccb.presentation.confirm("是否消耗 1 枚电池启动深度扫描？") then
+    -- entries 必须是 1..N 连续数组；玩家按 Esc 取消时 choose 返回 nil
     local mode = ccb.presentation.choose("请选择扫描工作模式：", {
         { id = "fast", label = "快速巡检", description = "仅检测当前房间，耗时更短" },
         { id = "deep", label = "深度共振", description = "标记相邻区域水源", enabled = true },
@@ -485,9 +629,10 @@ if ccb.presentation.confirm("是否消耗 1 枚电池启动深度扫描？") the
 end
 ```
 
-需要让玩家输入自定义备注名称或一串编号时，调用 `ccb.presentation.input_text`：
+需要读取玩家输入的自定义名称或编号时，使用 `ccb.presentation.input_text`（输入整数可用 `ccb.services.interaction.input_number`，自定义单键快捷键菜单用 `ccb.services.interaction.choose`，地图选格用 `ccb.services.targeting.*`，自绘 2D 面板详见 **[界面弹窗、自绘画布与音效](ui-canvas-and-media.md)**）：
 
 ```lua
+-- max_length 按 Unicode 字符数限制上限；玩家按 Esc 取消时返回 nil
 local label = ccb.presentation.input_text("给这座净水信标起个名字：", {
     initial = "东区一号信标",
     description = "留空或按 Esc 取消重命名。",
@@ -498,17 +643,17 @@ if label and label ~= "" then
 end
 ```
 
-交互与界面家族的完整分工如下（完整参数见 **[状态、任务与弹窗](../api/lua/v1/reference/state-tasks-presentation.md)**）：
+### 六大服务分卷速查
 
-- **`ccb.presentation` 标准弹窗**：
-    - `notice(message)`（另有 `notice_any_key`、`notice_large`、`notice_top`）：展示提示文本。
-    - `confirm(question)`：返回 `true`（确认）或 `false`（取消）。
-    - `choose(prompt, entries)`：`entries` 必须是 `1..N` 连续数组，每项包含必填的 `id`（选中后返回给 Lua 的稳定字符串）和 `label`（显示文字），以及可选的 `description`、`enabled`（默认 `true`，设 `false` 呈灰色不可选）和 `position`（地图预览高亮坐标，要么全填要么全不填）。玩家按 Esc 取消时返回 `nil`。
-    - `input_text(prompt, options?)`：`options` 支持 `initial`（初始文字）、`description`（辅助说明）、`width`（`0..240`）、`max_length`（`1..32768` Unicode 字符）与 `only_digits`（`true` 时仅允许输入数字）；取消时返回 `nil`。
-    - `play_sound(file, volume?)`：播放当前 Mod 目录内的相对路径音频文件（音量 `0..128`，默认 `100`；路径禁止越出本 Mod 根目录）。
-- **需要自定义快捷键、数字输入框或地图选格时**：
-    - `ccb.services.interaction.choose(entries, options?)`：支持为每个选项指定单字符 `hotkey`、`allow_cancel`、`highlight_disabled` 与 `show_descriptions`，返回 `{ accepted, cancelled, index, id }`；输入整数可用 `interaction.input_number(description, default_value)`。
-    - `ccb.services.targeting.*`：让玩家在地图上移动光标点选目标格！常用有 `choose_adjacent(msg)`（选紧邻一格）、`choose_visible_map_square(msg, range)`（选视野内 `0..1000` 格目标）、`choose_area(msg)`（框选矩形区域）与 `choose_overmap_point(msg)`（在大地图选坐标），取消均返回 `nil`。
-- **自绘 2D 交互小面板（`ccb.presentation.canvas`）**：想做仪表盘、密码锁或迷你小游戏时，调用 `ccb.presentation.canvas(options, function(ctx) ... end)`。默认逻辑分辨率 `960×720`（范围 `1..2048`，帧率 `15..120` 默认 `60`），每帧最多绘制 `4096` 个图元（`ctx:rect`、`ctx:text`、`ctx:sprite`、`ctx:button` 以及键盘鼠标输入查询 `ctx:key_pressed` / `ctx:mouse`），不会偷跑游戏回合；在无图形窗口环境下会安全返回 `false` 而不执行绘制回调。
+`ccb.services` 一共提供 68 个专业子模块。完整的函数签名与返回值已拆分为 6 卷主题字典：
 
-到这里，你已经掌握了在回调内部操控游戏世界的全部核心武器！下一章我们把所有触发时机彻底打通——除了点物品和开局之外，怎样在角色近战受击、合成出炉、怪物进化甚至安装义体前精准插入你的代码：**[在游戏事件里插代码](./native-hooks-and-events.md)**。
+| 主题分卷 | 涵盖的核心子模块 | 典型玩法场景 |
+| --- | --- | --- |
+| [角色与属性](../api/lua/v1/reference/services-characters.md) | `characters`、`needs`、`wounds`、`vitamins`、`addictions`、`morale`、`skills`、`proficiencies`、`progression`、`mutations`、`bionics`、`activities`、`statistics` | 读写四维属性、部位血量、伤口包扎、技能专长、随机解锁缺失能力、突变义体与日常活动 |
+| [战斗、怪物与法术](../api/lua/v1/reference/services-combat.md) | `creatures`、`monsters`、`effects`、`spells`、`martial_arts`、`targeting`、`spawns`、`hordes` | 结算伤害、加减 Buff、习得与施放法术、切换武术流派、地图选格瞄准、刷怪与尸潮调度 |
+| [物品、背包与交易](../api/lua/v1/reference/services-items.md) | `items`、`inventory`、`equipment`、`crafting`、`recipes`、`requirements`、`trade` | 增删背包物资、读写单件物品变量与故障、穿脱装备、解锁配方、发起双边原子交易 |
+| [世界、地图与载具](../api/lua/v1/reference/services-world.md) | `world`、`map`、`mapgen`、`overmap`、`relocation`、`vehicles`、`weather`、`zones`、`coords` | 读写地图格地形家具与烟雾场、大地图搜点、瞬移传送、生成与控制载具、切换天气 |
+| [NPC、派系与任务](../api/lua/v1/reference/services-npcs.md) | `npcs`、`factions`、`followers`、`camps`、`missions`、`lore`、`snippets`、`interaction` | 生成与指挥同伴 NPC、修改阵营声望、派发任务、记录已知传闻词条与动态文本展开 |
+| [时间、弹窗与工具](../api/lua/v1/reference/services-utility.md) | `time`、`units`、`random`、`variables`、`serde`、`native_events`、`types`、`registry`、`messages`、`sound` | 时间换算、确定性随机数、实体变量、纯数据序列化、原生事件派发与多语言音效 |
+
+掌握了角色属性、技能专长与日常活动后，你可以继续深入角色生存细节 **[饮食、药物、维生素与伤口](food-medicine-and-wounds.md)**、**[状态效果、突变与义体](effects-mutations-and-bionics.md)** 与 **[法术体系与武术流派](spells-and-martial-arts.md)**，或者前往 **[事件钩子、存档迁移与联机](native-hooks-and-events.md)** 把所有自动触发时机彻底打通。

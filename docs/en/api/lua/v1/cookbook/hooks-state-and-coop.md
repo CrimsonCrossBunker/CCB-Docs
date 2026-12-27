@@ -42,7 +42,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b22e0376ff96649c163492adb1a5f29e7cc0b20178769a091c01b70c556269c2
+translation_source_fingerprint: e62804451f2f6b994fe0cd817b2000167992884766e63646702cc99de66d7887
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 depends_on: []
@@ -111,14 +111,17 @@ Named handlers referenced by `ccb.runtime.on` and `ccb.runtime.hook` are registe
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_on_char_ready", function(payload)
+    -- Verify the live Character handle on every character creation or save load
     local actor = payload.actors and payload.actors.character
     if not actor or not actor:is_valid() then return end
+    -- new_character is true only on initial creation (false on reload); persist flag per character
     if payload.new_character and ccb.state.character.get("starter_kit") == nil then
         ccb.state.character.set("starter_kit", true)
         ccb.services.characters.add_msg_if_player(actor, "%s", "Cleanwater telemetry linked to your character.")
     end
 end, 1)
 
+-- Subscribe to character_ready (trailing 1 is the handler payload_version)
 ccb.runtime.on("character_ready", "my_on_char_ready")
 ```
 
@@ -152,14 +155,17 @@ For per-Character recurring turn timers whose due turn persists automatically on
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_track_melee", function(payload)
+    -- Guard handle liveness and count hits only for Character subtypes (avatar or NPC)
     local attacker = payload.attacker
     if not attacker or not attacker:is_valid() then return end
     if attacker.subtype == "avatar" or attacker.subtype == "npc" then
+        -- Fallback defaults to 0 when absent; writes stay isolated to this Character
         local hits = ccb.state.character.get("my_melee_hits", 0) + 1
         ccb.state.character.set("my_melee_hits", hits)
     end
 end, 1)
 
+-- observe hooks ignore return values; priority defaults to 0 (higher integers run first)
 ccb.runtime.hook("on_creature_melee_attacked", "my_track_melee", { priority = 0 })
 ```
 
@@ -171,8 +177,10 @@ The 15 `intercept` hooks read structured fields from your handler's return value
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_block_move", function(payload)
+    -- Let movement proceed (return true) if the moving Character handle is no longer valid
     local mover = payload.character
     if not mover or not mover:is_valid() then return true end
+    -- Read per-character anchor flag (default false) and return { allow = false } to veto movement
     if ccb.state.character.get("my_anchored", false) then
         ccb.services.characters.add_msg_if_player(mover, "%s", "Gravity anchors hold you in place.")
         return { allow = false }
@@ -180,6 +188,7 @@ ccb.runtime.handler("my_block_move", function(payload)
     return true
 end, 1)
 
+-- Priority 10 runs ahead of default priority-0 subscribers
 ccb.runtime.hook("on_character_try_move", "my_block_move", { priority = 10 })
 ```
 
@@ -187,12 +196,14 @@ On the synchronous fatal-damage boundary (`on_avatar_fatal` and `on_npc_fatal`),
 
 ```lua
 ccb.runtime.handler("my_second_wind", function(payload)
+    -- Skip if a higher-priority Mod (> 100) already rescued the player so we do not burn our one-time save
     if payload.results and payload.results.allowed == false then return true end
     local actor = payload.character
     if not actor or not actor:is_valid() then return true end
     if not ccb.state.character.get("my_saved_once", false) then
         ccb.state.character.set("my_saved_once", true)
         ccb.services.characters.add_msg_if_player(actor, "%s", "Your emergency stabilizer absorbs the fatal blow!")
+        -- Returning { allow = false } prevents death and restores vital body parts to >= 1 HP
         return { allow = false }
     end
     return true
@@ -236,12 +247,13 @@ All `ccb_hooks` declarations (`define`, `override`, `wrap`, `on`, `every`) **mus
 Here a base Mod defines a customizable action hook:
 
 ```lua
--- Base Mod (my_core/main.lua): expose a typed action hook
+-- Base Mod (my_core/main.lua): expose a typed action hook before hooks_frozen
 local hooks = require("ccb_hooks")
 
 hooks.define {
     id = "my_core:relay.purify_dose",
     kind = "action",
+    -- actor is required; trailing ? marks bonus as an optional integer (defaults to 0 below)
     params = { actor = "character", bonus = "integer?" },
     when = function(p) return p.actor:is_valid() end,
     run = function(p)
@@ -254,10 +266,11 @@ hooks.define {
 Downstream add-on Mods extend that behavior non-destructively with `hooks.wrap` (or replace `when` / `run` with `hooks.override`):
 
 ```lua
--- Expansion Mod (my_addon/main.lua): wrap without copying base files
+-- Expansion Mod (my_addon/main.lua): layer an onion wrapper without copying base files
 local hooks = require("ccb_hooks")
 
 hooks.wrap("my_core:relay.purify_dose", function(next_fn, p)
+    -- Adjust input parameters, delegate to the inner layer via next_fn(p), then double the output
     p.bonus = (p.bonus or 0) + 5
     local result = next_fn(p)
     return result * 2
@@ -329,6 +342,7 @@ To discover prefixed keys after `world_ready`, iterate lexicographically using `
 local ccb = require("ccb")
 
 local function scan_all_world_keys()
+    -- Call only after world_ready; cursor = nil starts at the first key (limit is 1..200, default 20)
     local cursor = nil
     while true do
         local page = ccb.state.world.keys(cursor, 100)
@@ -338,6 +352,7 @@ local function scan_all_world_keys()
                 ccb.services.message("Explicit null key: " .. key)
             end
         end
+        -- Stop once all remaining keys fit in the page (truncated == false)
         if not page.truncated or not page.next_after then break end
         cursor = page.next_after
     end
@@ -352,11 +367,12 @@ When evolving your Mod's save format across releases, combine **explicit state s
 ```lua
 local ccb = require("ccb")
 
--- 1) Migrate ccb.state.world schema on world_ready
+-- 1) Migrate ccb.state.world schema on world_ready (fallback 0 when schema_version is absent)
 ccb.runtime.handler("my_migrate_world_state", function()
     local ver = ccb.state.world.get("schema_version", 0)
     if ver < 2 then
         local old_count = ccb.state.world.get("relay_count", 0)
+        -- Pack into a dense array, delete obsolete key with nil, and record version 2
         ccb.state.world.set("relay_stats", { old_count, 0 })
         ccb.state.world.set("relay_count", nil)
         ccb.state.world.set("schema_version", 2)
@@ -364,7 +380,7 @@ ccb.runtime.handler("my_migrate_world_state", function()
 end, 1)
 ccb.runtime.on("world_ready", "my_migrate_world_state")
 
--- 2) Upgrade saved task payloads from v1 to v2 before execution
+-- 2) Upgrade saved v1 scheduled task payloads before invoking the v2 handler
 ccb.runtime.handler("my_decay_tick", function(task) end, 2)
 ccb.runtime.migrate_task_payload("my_decay_tick", 1, 2, function(payload)
     return { stacks = payload.count or 1, tier = 1 }
@@ -403,6 +419,7 @@ Read the live actor handle from the callback payload, store flags in `ccb.state.
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_good_shield", function(payload)
+    -- Fetch the live actor per callback and check :is_valid() to avoid stale_avatar_identity on reload/swap
     local actor = payload.character
     if not actor or not actor:is_valid() then return end
     ccb.state.character.set("shield_on", true)
@@ -425,6 +442,7 @@ Two mistakes break replay verification (`--replay-play`) and multiplayer synchro
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_use_supply_crate", function(ctx)
+    -- Item on_use returns charges consumed; return 0 when the user handle is invalid
     local actor = ctx.character
     if not actor or not actor:is_valid() then return 0 end
 
@@ -432,14 +450,16 @@ ccb.runtime.handler("my_use_supply_crate", function(ctx)
         { id = "water", label = "Purified Water Pack", description = "Grants 1-3 bottles of clean water" },
         { id = "med", label = "Field Trauma Kit", description = "Grants bandages" },
     })
-    if choice == nil then return 0 end -- Cancelled, headless, or non-interactive: consume 0 charges!
+    if choice == nil then return 0 end -- Esc, headless test, or non-interactive port: consume 0 charges!
 
     if choice == "water" then
+        -- Use services.random.int (never math.random) so replays and co-op peers stay deterministic
         local count = ccb.services.random.int(1, 3)
         ccb.services.inventory.give(actor, ccb.services.types.id("item", "water_clean"), count)
     else
         ccb.services.inventory.give(actor, ccb.services.types.id("item", "bandage"), 2)
     end
+    -- Consume 1 item charge after granting supplies
     return 1
 end, 1)
 ```

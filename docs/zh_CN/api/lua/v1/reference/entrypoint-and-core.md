@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c08621ce66360c3da2475a7774e8c680ac52d248b0e92df4f3e063e06419fa95
+translation_source_fingerprint: 1aa80152aed89cce9d19aa3d7475398346b4d3cb9e62278f69803d20a9a29074
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 本页介绍怎么用 `require("ccb")` 启动 Mod，以及最常用的基础类型：操作结果 `CcbResult`、临时句柄 `GameHandle`、坐标、时间和单位。
 
-[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [Mod 教程目录](../../../../mods/index.md) · [10 分钟做出第一个 Mod](../../../../mods/quickstart.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [Mod 教程目录](../../../../mods/index.md) · [10 分钟做出第一个 Mod](../../../../mods/quickstart.md) · [Mod 目录与加载规则](../../../../mods/layout-and-loading.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=18 volume_functions=1 -->
 
@@ -441,6 +441,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
   ```lua
   local ccb = require("ccb")
+  -- 获取当前玩家主角的临时句柄；用前务必检查 :is_valid()
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then
       return

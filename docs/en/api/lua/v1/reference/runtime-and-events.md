@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1505fe9e1dfed9b966d9e34f197d9dd7c3d325b662436d30cc1ce084fb63f649
+translation_source_fingerprint: 4396e02d9aa943d330df65e753130aa52950d252fd685919b368203881f1f265
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Everything under `ccb.runtime` for registering named callbacks, listening to game events, hooking engine actions, and inspecting event data.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Events & Hooks](../../../../mods/native-hooks-and-events.md) · [Debug, Reload & Testing](../../../../mods/debugging-and-testing.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Hooks, Save State & Co-op](../../../../mods/native-hooks-and-events.md) · [Debug, Hot-Reload & Testing](../../../../mods/debugging-and-testing.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=70 volume_functions=41 -->
 
@@ -170,8 +170,9 @@ Perform the handler operation on `CcbPlatformRuntime`.
 
   ```lua
   local ccb = require("ccb")
+  -- Register a named callback (version 1 supports clean task/save migration)
   ccb.runtime.handler("welcome", function()
-      ccb.services.message("Mod 已就绪！")
+      ccb.services.message("Mod ready!")
   end, 1)
   ```
 
@@ -190,6 +191,7 @@ Each dispatch snapshots its subscriber order; registrations made by callbacks be
 
   ```lua
   local ccb = require("ccb")
+  -- Intercept fatal damage: return allow = false to prevent death when a totem is active
   ccb.runtime.handler("totem_save", function(payload)
       if ccb.state.character.get("has_totem", false) then
           return { allow = false }
@@ -213,6 +215,7 @@ Register a load-time task migration or silent retirement rule executed before in
 
   ```lua
   local ccb = require("ccb")
+  -- Passing nil retires scheduled tasks pointing to removed legacy handler names
   ccb.runtime.migrate_task_handler("my_mod", "old_timer_fn", nil)
   ```
 
@@ -243,6 +246,7 @@ Character lifecycle events supply the live actor in `payload.actors.character`. 
 
   ```lua
   local ccb = require("ccb")
+  -- Run the registered "welcome" handler once the game world finishes loading
   ccb.runtime.on("world_ready", "welcome")
   ```
 

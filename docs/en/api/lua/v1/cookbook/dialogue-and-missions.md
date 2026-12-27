@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b9caf32a07016656721caf9a81c515e7b8ca916ff1f8f3ee2d1c999ec1f16441
+translation_source_fingerprint: 166add9fbe0d360c9697a7b288381c9f857cc0a4d6119befd27bd93ad58b028a
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -122,12 +122,14 @@ local ccb = require("ccb")
 local content = ccb.content
 local pred = content.dialogue_predicates
 
+-- Branch NPC greeting in *.data.lua depending on whether the conversation is over radio
 content.define_dialogue_topic {
     id = "MY_TALK_WATER_TECH",
     line = {
         when = pred.conversation_state("radio"),
         yes = "[Radio static] Relay telemetry is green. Go ahead.",
         no = {
+            -- In person, pick uniformly between a speaker-gendered greeting and a joined status line
             choices = {
                 content.gendered_line("Welcome to the pumping station, friend.", { "speaker" }),
                 { joined = { "Primary filters are stable. ", "Line pressure looks good." } },
@@ -154,10 +156,12 @@ local pred = ccb.content.dialogue_predicates
 
 ccb.content.define_dialogue_topic {
     id = "MY_TALK_WATER_TECH",
+    -- Place extension replies above "Goodbye." so multiple Mods never bury this option
     insert_before_standard_exits = true,
     replies = {
         {
             text = "I brought spare purifier cartridges and a wrench.",
+            -- Short-circuit AND: requires face-to-face talk, >= 2 water_purifier on the player (speaker), and INT >= 9
             when = pred.all({
                 pred.negate(pred.conversation_state("radio")),
                 pred.has_inventory("speaker", "water_purifier", 2),
@@ -202,10 +206,12 @@ ccb.content.define_dialogue_topic {
     replies = {
         {
             text = "[Persuade] Unlock the relay storeroom for my crew.",
+            -- Roll a base-45 persuasion trial and split into success/failure outcomes and opinion deltas
             trial = { kind = "persuade", difficulty = 45 },
             success = {
                 next_topic = "TALK_DONE", opinion = { trust = 2, value = 1 },
                 actions = {
+                    -- Hand 2 purifiers from player to NPC, run the registered OMT map update, and log feedback
                     act.transfer_items("water_purifier", 2),
                     act.update_map("my_upd_unlock_relay"),
                     act.notify_player("The technician unbolts the relay gate!", "good"),
@@ -242,7 +248,9 @@ local ccb = require("ccb")
 local services = ccb.services
 
 local function bargain_for_water(ctx)
+    -- Roll a difficulty-45 persuasion check (advances shared RNG inside writable on_action)
     if ctx:roll_trial("PERSUADE", 45, "speech") then
+        -- Grant clean water to the speaking player (drops at feet if full) and record a per-player claim flag
         ctx:grant_item_to_speaker(services.types.id("item", "water_clean"))
         ctx:set_speaker_variable_string("relay_water_claimed", "yes")
     else
@@ -257,6 +265,7 @@ Attach `bargain_for_water` to `MY_TALK_RELAY_HUB` and compose live translated fr
 ccb.dialogue.register_topic {
     id = "MY_TALK_RELAY_HUB",
     dynamic_line = function(ctx)
+        -- trial_chance previews percentage odds read-safely without consuming RNG; translate static phrases separately
         local chance = ctx:trial_chance("PERSUADE", 45, "speech")
         return services.translate("Filters stable. Active assignments: ")
             .. tostring(ctx:assigned_mission_count())
@@ -264,6 +273,7 @@ ccb.dialogue.register_topic {
     end,
     responses = {
         {
+            -- text_translation = {} opts static text into gettext extraction; TALK_NONE refreshes the current topic
             text = "[Persuade] Request an emergency water ration.", text_translation = {},
             topic = "TALK_NONE", on_action = bargain_for_water,
             success_opinion = { trust = 2, value = 1 },
@@ -295,6 +305,7 @@ To inject a custom option into a vanilla NPC topic such as `"TALK_STRANGER_NEUTR
 ```lua
 local ccb = require("ccb")
 
+-- Append an entry onto vanilla TALK_STRANGER_NEUTRAL without overwriting existing replies
 ccb.dialogue.extend_topic {
     id = "TALK_STRANGER_NEUTRAL",
     insert_before_standard_exits = true,
@@ -304,6 +315,7 @@ ccb.dialogue.extend_topic {
             text_translation = {},
             topic = "MY_TALK_RELAY_HUB",
             condition = function(ctx)
+                -- Guard against radio calls or detached computer sessions lacking live participants
                 return ctx:has_speaker() and ctx:has_interlocutor() and not ctx:by_radio()
             end,
         },
@@ -344,10 +356,12 @@ local ccb = require("ccb")
 local services = ccb.services
 
 ccb.runtime.handler("my_cell_mission_start", function(payload)
+    -- Message only the player who accepted the mission so co-op peers are not spammed
     services.characters.add_msg_if_player(payload.character, "%s", "Relay coordinates logged. Bring a battery cell.")
 end, 1)
 
 ccb.runtime.handler("my_cell_mission_finish", function(payload)
+    -- Verify the mission owner handle is still live before granting 3 clean water portions
     if payload.character and payload.character:is_valid() then
         services.inventory.give(payload.character, services.types.id("item", "water_clean"), 3)
     end
@@ -361,9 +375,11 @@ local m = ccb.content.Mission {
     id = "my_deliver_cell",
     name = "Deliver Purification Cell",
     description = "Carry a capacitor battery cell to the outer cleanwater relay.",
+    -- value is mission reward worth in cents (1500 cents = $15.00); item_count defaults to 1
     goal = "MGOAL_FIND_ITEM", difficulty = 2, value = 1500,
     origins = { "ORIGIN_SECONDARY" }, item = "battery", item_count = 1,
 }
+-- :reward declares UI preview metadata only; actual items are granted in :finish_with
 m:reward(3, "water_clean")
 m:start_with("my_cell_mission_start")
 m:finish_with("my_cell_mission_finish")
@@ -386,18 +402,22 @@ local ccb = require("ccb")
 local services = ccb.services
 
 local function assign_relay_mission(speaker, target_omt, npc_giver_id)
+    -- Mission logs are isolated per player; verify the explicit speaker handle and skip duplicates
     if not speaker or not speaker:is_valid() then return false end
     local m_id = services.types.id("mission", "my_deliver_cell")
     if services.missions.has_active(speaker, m_id).value == true then return false end
 
+    -- Step 1: reserve an instance and verify res.ok before reading MissionToken
     local res = services.missions.reserve(m_id, npc_giver_id)
     if not res.ok or not res.value then return false end
     local token = res.value.token
 
+    -- Step 2: assign to speaker; cancel the reservation if assignment fails so no orphan leaks
     if not services.missions.assign(speaker, token).ok then
         services.missions.cancel(token)
         return false
     end
+    -- Step 3: point the mission at target_omt and mark it as speaker's tracked quest
     services.missions.set_target(speaker, token, target_omt)
     services.missions.select(speaker, token)
     return true
@@ -424,6 +444,7 @@ Define a faction during bootstrap with `ccb.content.Faction`, then query or muta
 local ccb = require("ccb")
 local services = ccb.services
 
+-- Define a faction: wealth is initial wealth score, food_calories is in kcal, monster_faction defaults to "human"
 ccb.content.add(ccb.content.Faction {
     id = "my_cleanwater_guild",
     name = "Cleanwater Guild",
@@ -439,6 +460,7 @@ ccb.content.add(ccb.content.Faction {
 
 ccb.runtime.handler("my_boost_guild_rep", function()
     local fac = services.types.id("faction", "my_cleanwater_guild")
+    -- Apply signed reputation deltas and add 3500 kcal to the faction's shared food pool
     services.factions.modify_reputation(fac, { likes = 5, respects = 5, trusts = 8 })
     services.factions.modify_food(fac, 3500)
 end, 1)
@@ -457,6 +479,7 @@ Basecamp authoring splits into `ccb.content.FactionMission` (bulletin-board job 
 local ccb = require("ccb")
 local services = ccb.services
 
+-- Register a camp bulletin-board job card: positions is 0..65535; all text fields require singular strings (no plural_text)
 local job = ccb.content.FactionMission {
     id = "my_camp_filter_run",
     name = "Service Outer Filter Station",
@@ -474,10 +497,12 @@ At runtime, every `services.camps` call requires **an explicit overmap coordinat
 
 ```lua
 local function supply_nearest_camp(manager, omt_pos)
+    -- Camp APIs never infer an ambient player; verify manager liveness and query within a 4-OMT radius
     if not manager or not manager:is_valid() then return false end
     local page = services.camps.list(omt_pos, { radius_omt = 4, limit = 10 })
     if not page.ok or not page.value or #page.value.items == 0 then return false end
 
+    -- Deposit 4000 kcal into the first camp's food reserve; res.ok confirms manager authorization succeeded
     local camp_handle = page.value.items[1].handle
     local res = services.camps.food.add(camp_handle, manager, 4000)
     return res.ok

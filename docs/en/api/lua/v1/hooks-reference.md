@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d027c10e548ba335646c20a7caca4ba8d815e1a45699c4d71aca3489a954d71d
+translation_source_fingerprint: 2e5ee9443550d3482829f33b250d816e9d36c2528c59bacb83ebf9edc6b1d293
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -90,7 +90,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Look up every built-in game event you can hook (`ccb.runtime.hook`), cross-Mod hook helpers (`require("ccb_hooks")`), and the built-in `std.*` utility modules.
 
-[Mod API Overview](index.md) · [Quick Cheatsheet](cheatsheet.md) · [A–Z Class & Function Index](reference/class-index.md) · Tutorials: [Events & Hooks](../../../mods/native-hooks-and-events.md) · [Debug, Reload & Testing](../../../mods/debugging-and-testing.md)
+[Mod API Overview](index.md) · [Quick Cheatsheet](cheatsheet.md) · [A–Z Class & Function Index](reference/class-index.md) · Tutorials: [Hooks, Save State & Co-op](../../../mods/native-hooks-and-events.md) · [Debug, Hot-Reload & Testing](../../../mods/debugging-and-testing.md)
 
 <!-- ccb-hooks-summary: classes=7 functions=10 engine_hooks=62 -->
 <a id="hook-sdk-overview"></a>
@@ -240,11 +240,12 @@ Define a Mod-owned Native Hook during Mod loading (before `hooks_frozen`).
   ```lua
   local ccb = require("ccb")
   local hooks = require("ccb_hooks")
+  -- Define a schema-checked cross-Mod action hook that other Mods can wrap
   hooks.define {
       id = "my_mod:sample.greet",
       kind = "action",
       params = { actor = "character?" },
-      run = function(p) ccb.services.message("你好！") end,
+      run = function(p) ccb.services.message("Hello!") end,
   }
   ```
 
@@ -273,6 +274,7 @@ Wrap an `action` or `query` Hook with `function(next, p) ... end` during Mod loa
 
   ```lua
   local hooks = require("ccb_hooks")
+  -- Wrap an existing hook to run logic before or after next_fn(p)
   hooks.wrap("my_mod:sample.greet", function(next_fn, p)
       return next_fn(p)
   end)
@@ -293,7 +295,7 @@ Subscribe a listener `function(p)` to an `event` Hook during Mod loading.
   ```lua
   local hooks = require("ccb_hooks")
   hooks.on("my_mod:sample.changed", function(p)
-      -- 在这里响应变化
+      -- React to the broadcast event payload here
   end)
   ```
 
@@ -312,6 +314,7 @@ Dispatch an `action` Hook (never short-circuits on `when`; delegates `query` hoo
 
   ```lua
   local hooks = require("ccb_hooks")
+  -- optional = true skips silently when the target hook/Mod is not installed
   hooks.call("my_mod:sample.greet", {}, { optional = true })
   ```
 
@@ -354,6 +357,7 @@ Schedule a Hook via persistent `__ccb_hook_task` (supports cross-mod Hook target
 
   ```lua
   local hooks = require("ccb_hooks")
+  -- Schedule a save-persistent hook invocation 5 turns from now
   local task_id = hooks.schedule(5, "my_mod:sample.greet", {})
   ```
 

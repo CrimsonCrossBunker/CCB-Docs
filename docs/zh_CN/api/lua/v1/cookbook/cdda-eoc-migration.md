@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5fa2526ad317ed801ca210fec0fb1ba1d35c87da08a8317c9da5f4c4de131b4f
+translation_source_fingerprint: b7fc4b9f16cdb83f2b57f6438a4c4567d6813a7d067f6d2107d61db93371d584
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -135,18 +135,23 @@ CCB 已经彻底移除了 `effect_on_condition`（EOC）与旧版 `game.*` 全�
 ```lua
 local ccb = require("ccb")
 
+-- 加载期注册具名处理器；第 3 个参数为存档任务载荷版本号（省略时默认为 1）
 ccb.runtime.handler("my_welcome", function()
     ccb.services.message("欢迎来到净水协议！")
 end, 1)
 
 ccb.runtime.handler("my_on_gain_effect", function(event)
+    -- event.data 存放纯数据事件字段拷贝，先按状态 ID 过滤无关触发
     if event.data.effect ~= "nano_recovery" then return end
     local actor = event.actors.character
+    -- 事件触发时目标可能已阵亡或失效，调用活体服务前必须用 :is_valid() 校验句柄代数
     if actor and actor:is_valid() then
+        -- 仅当目标为玩家角色时输出消息，NPC 获得该效果时自动静默忽略
         ccb.services.characters.add_msg_if_player(actor, "%s", "纳米修复脉冲已激活！")
     end
 end, 1)
 
+-- 必须在 main.lua 加载期完成生命周期与游戏总线事件订阅
 ccb.runtime.on("world_ready", "my_welcome")
 ccb.runtime.on("game:character_gains_effect", "my_on_gain_effect")
 ```
@@ -176,16 +181,22 @@ ccb.runtime.on("game:character_gains_effect", "my_on_gain_effect")
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_prevent_death", function(payload)
+    -- 读取当前角色名下的 Mod 隔离状态（未写入时默认返回 fallback 值 false）
     if ccb.state.character.get("totem_used", false) then
-        return true
+        return true -- 返回 true 放行后续钩子与默认死亡流程
     end
     ccb.state.character.set("totem_used", true)
-    ccb.services.characters.add_msg_if_player(
-        payload.character, "%s", "护符碎裂，免死触发！"
-    )
+    -- 校验致命边界处的角色句柄仍然有效，再向玩家发送提示
+    if payload.character and payload.character:is_valid() then
+        ccb.services.characters.add_msg_if_player(
+            payload.character, "%s", "护符碎裂，免死触发！"
+        )
+    end
+    -- 返回 { allow = false } 否决本次死亡，引擎会将所有致命部位血量保底恢复至 1 点
     return { allow = false }
 end, 1)
 
+-- priority 默认为 0；设为 100 可让免死判定优先于普通低优先级结算钩子执行
 ccb.runtime.hook("on_avatar_fatal", "my_prevent_death", { priority = 100 })
 ```
 
@@ -217,9 +228,12 @@ local ccb = require("ccb")
 local cstate = ccb.state.character
 local wstate = ccb.state.world
 
+-- 读取当前角色专属充能计数（键不存在时返回默认值 0；联机下各玩家独立存档）
 local charges = cstate.get("tonic_charges", 0)
+-- 直接写入真实整数，无需像旧版 EOC 那样拼接字符串算式；传 nil 可删除该键
 cstate.set("tonic_charges", charges + 1)
 
+-- 写入随当前世界存档持久化的全局阶段标记（自动按当前 Mod ID 隔离命名空间）
 wstate.set("purifier_stage", 2)
 ```
 
@@ -237,11 +251,15 @@ local ccb = require("ccb")
 local vars = ccb.services.variables
 
 local function bump_npc_trust_flag(npc_handle)
+    -- 操作活体实体变量前先验证句柄未因区块卸载或死亡而失效
+    if not npc_handle or not npc_handle:is_valid() then return end
     local cur = 0
     local r = vars.get_number(npc_handle, "quest_stage")
+    -- r.ok 表示句柄合法且读取成功；r.value.exists 为 true 才说明该键已存入过数值
     if r.ok and r.value.exists then
         cur = r.value.value
     end
+    -- 更新 NPC 身上的原生变量，并同步写入可供静态对话与侧边栏读取的全局字符串变量
     vars.set(npc_handle, "quest_stage", cur + 1)
     vars.set_global("cleanwater_beacon_online", "1")
 end
@@ -276,9 +294,14 @@ CDDA 中的 `queue_eocs`、`time_in_future` 和 `eoc_type: "RECURRING"` 在 CCB 
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_tonic_tick", function(task)
+    -- 延时任务跨存档还原后，必须校验 task.actor 是否仍为存活有效的角色句柄
     if not task.actor or not task.actor:is_valid() then return end
-    ccb.services.needs.modify(task.actor, { stamina = 100 })
+    -- 恢复 100 点耐力，并检查 CcbResult.ok 确认属性变更未被拒绝
+    local mod = ccb.services.needs.modify(task.actor, { stamina = 100 })
+    if not mod.ok then return end
     if task.payload.remaining > 1 then
+        -- 延迟 10 回合（turns，1 标准回合 = 1 秒）触发下一跳；
+        -- 活体句柄必须传给第 6 参数 actor（严禁塞进 payload 表），载荷版本号保持为 1
         ccb.tasks.after(
             10, "my_tonic_tick",
             { remaining = task.payload.remaining - 1 },
@@ -287,7 +310,7 @@ ccb.runtime.handler("my_tonic_tick", function(task)
     end
 end, 1)
 
--- 在物品使用或事件回调中启动首次 10 回合倒计时：
+-- 在物品使用或事件回调中启动首次 10 回合（10 秒）倒计时：
 -- local id = ccb.tasks.after(10, "my_tonic_tick", { remaining = 3 }, 1, "character", actor)
 ```
 
@@ -310,16 +333,19 @@ end, 1)
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_aura_effect", function(p)
+    -- 到期触发时校验角色句柄有效性，再将困倦值下调 2 点
     if p.character and p.character:is_valid() then
         ccb.services.characters.adjust(p.character, { sleepiness = -2 })
     end
 end, 1)
 
 ccb.runtime.handler("my_aura_interval", function(p)
-    -- 初次挂载及每次触发后调用，必须返回 1..31536000 之间的整数回合
+    -- 初次挂载（first_schedule 为 true）等待 60 回合（1 分钟），之后每 120 回合（2 分钟）触发；
+    -- 返回值必须是 1..31536000 之间的整数回合数（turns）
     return p.first_schedule and 60 or 120
 end, 1)
 
+-- 将效果处理器与动态间隔处理器绑定为跨存档保留的角色级周期策略
 ccb.runtime.character_recurring("my_aura_effect", "my_aura_interval")
 ```
 
@@ -340,12 +366,16 @@ local ccb = require("ccb")
 local services = ccb.services
 
 local function can_receive_blessing(actor)
+    -- 先校验角色句柄有效，避免对已失效句柄发起查询
     if not actor or not actor:is_valid() then return false end
     local snap = services.characters.snapshot(actor)
+    -- snapshot 返回 CcbResult：先检查 snap.ok，再判定当前专注值是否至少为 40
     if not snap.ok or snap.value.focus < 40 then return false end
 
+    -- 服务接口要求强类型 GameId，不可直接传裸字符串
     local mut = services.mutations.has(actor, services.types.id("mutation", "SPIRITUAL"))
     local poisoned = services.effects.has(actor, services.types.id("effect", "poison"))
+    -- 同时校验 .ok 与布尔结果 .value，确认拥有 SPIRITUAL 特质且当前未中毒
     return (mut.ok and mut.value == true) and not (poisoned.ok and poisoned.value == true)
 end
 ```
@@ -363,29 +393,40 @@ local services = ccb.services
 
 ccb.runtime.handler("my_use_purifier_badge", function(ctx)
     local actor = ctx.character
+    -- 无有效使用者（如地图无主触发）时返回 0，表示本次未消耗物品自身充能
     if not actor or not actor:is_valid() then return 0 end
     local cell = services.types.id("item", "battery")
     local used = services.inventory.consume(actor, cell, 1)
+    -- 检查 used.ok 判断是否成功扣除 1 单位电池；不足时提示玩家并提前退出
     if not used.ok then
         ctx:message("电量不足：需要 1 节电池。")
         return 0
     end
     local eff = services.types.id("effect", "purified_aura")
-    services.effects.add(actor, eff, services.time.duration(60, "turn"))
+    -- 用 time.duration 构造 60 回合（turns，即 60 秒）的强类型持续时长并检查返回结果
+    local added = services.effects.add(actor, eff, services.time.duration(60, "turn"))
+    if not added.ok then return 0 end
     ctx:message("净化护盾已开启，持续 60 回合。")
-    return 1
+    return 1 -- 返回正整数表示本次成功激活并消耗 1 点充能
 end, 1)
 ```
 
 在加载期把该处理器绑到物品定义上：
 
 ```lua
-local item = ccb.content.Item("my_purifier_badge", "tool")
-    :name("净水护盾徽章")
-    :description("消耗电池释放短效净化力场。")
-    :weight("120 g")
-    :volume("100 ml")
-    :on_use("my_use_purifier_badge")
+-- 在 main.lua 加载期构造物品；显示名与描述放入构造表，物理计量调用带明确单位的方法
+local item = ccb.content.Item {
+    id = "my_purifier_badge",
+    name = "净水护盾徽章",
+    description = "消耗电池释放短效净化力场。",
+    symbol = "!", -- 省略 symbol 时默认为 "?"
+}
+item:mass_grams(120)     -- 重量单位为克（g）；极轻物品可改用 :mass_milligrams(mg)
+item:volume_ml(100)      -- 体积单位为毫升（ml）
+item:price_cents(1500)   -- 灾前价格单位为美分（cents），1500 即 15.00 美元
+item:material("steel", 1)
+-- 绑定使用回调；第 2 参数为动作菜单文本（省略时默认显示 handler_id）
+item:on_use("my_use_purifier_badge", "开启净化护盾")
 
 ccb.content.add(item)
 ```
@@ -406,17 +447,21 @@ CDDA 模组经常在 `talk_topic` 的 `responses` 里夹杂内联 EOC 条件与 
 
 ```lua
 local ccb = require("ccb")
+-- dialogue_predicates 与 dialogue_actions 仅在有序 *.data.lua 加载阶段可用
 local p = ccb.content.dialogue_predicates
 local a = ccb.content.dialogue_actions
 
 ccb.content.define_dialogue_topic {
     id = "TALK_STRANGER_FRIENDLY",
+    -- 设为 true（默认为 false）可将新增回应排在“再见”等标准退出项之前
     insert_before_standard_exits = true,
     replies = {
         {
             text = ccb.content.text("收下这片净水药剂吧。"),
+            -- "speaker" 固定指代发起对话的玩家（对应旧版 u）
             when = p.has_item("speaker", "water_purifier"),
             actions = {
+                -- 将 1 个净水药片从玩家移交给对话目标（数量省略时默认为 1），并提升 2 点派系信任度
                 a.transfer_items("water_purifier", 1),
                 a.adjust_faction_trust(2),
             },
@@ -433,6 +478,7 @@ ccb.content.define_dialogue_topic {
 ```lua
 local ccb = require("ccb")
 
+-- 在 main.lua 中向已有原版话题动态追加回应，不覆盖原话题自带选项
 ccb.dialogue.extend_topic {
     id = "TALK_REFUGEE_GUARD_1",
     insert_before_standard_exits = true,
@@ -440,13 +486,15 @@ ccb.dialogue.extend_topic {
         {
             text = "我已完成外围巡逻。",
             condition = function(ctx)
+                -- 读取世界存档状态（默认 false），并确认当前存在有效对话目标（旧版 npc）
                 return ccb.state.world.get("patrol_cleared", false) == true
                     and ctx:has_interlocutor()
             end,
             on_action = function(ctx)
+                -- 仅在可写的 on_action 阶段向对话目标写入原生字符串变量
                 ctx:set_interlocutor_variable_string("patrol_ack", "yes")
             end,
-            topic = "TALK_DONE",
+            topic = "TALK_DONE", -- 省略 topic 时默认跳转到 "TALK_NONE"
         },
     },
 }
@@ -461,7 +509,7 @@ ccb.dialogue.extend_topic {
 
 1. **不要寻找 JSON EOC 兼容开关**：CCB 已彻底移除 JSON `effect_on_condition` 解析器，遗留在 JSON 里的 `effect_on_condition` 对象无法运行。
 2. **不要忽略 `CcbResult.ok`**：几乎所有修改角色、背包、效果和地图的服务都返回 `CcbResult`。同时注意 `creatures.nearby`、`characters.nearby` 与 `creatures.visible_monsters` 这三个高频查询成功时直接返回裸页表（仅失败时 `ok == false`），详见 [接口返回值与常见坑](../reference/services-contracts.md)。
-3. **不要把 `GameHandle` 缓存在模块局部变量里跨回合使用**：角色上下车、物品进出容器或区块卸载都会推进句柄的 `identity_generation`。每次回调触发时都应从事件载荷、`ctx`、`task.actor` 或 `ccb.services.handles.avatar()` 取最新句柄，并用 `handle:is_valid()` 校验。
+3. **不要把 `GameHandle` 缓存在模块局部变量里跨回合使用**：角色上下车、物品进出容器或区块卸载都会推进句柄的 `identity_generation`。每次回调触发时都应从事件参数、`ctx`、`task.actor` 或 `ccb.services.handles.avatar()` 取最新句柄，并用 `handle:is_valid()` 校验。
 4. **不要把原始字符串传给要求 `GameId` 的服务**：看到参数类型为 `GameId` 时，先用 `ccb.services.types.id("item", "water_clean")` 包装；传裸字符串会直接触发参数类型错误。
 5. **升级存档任务字段时记得递增 `payload_version`**：修改已发布 Mod 的 `ccb.tasks.after` / `every` 载荷结构时，把 `payload_version` 加 `1` 并在 `main.lua` 注册 `ccb.runtime.migrate_task_payload(handler_id, from_v, to_v, fn)`，防止老存档任务因字段不匹配被丢弃。
 6. **大型跨 Mod 迁移优先接入 `ccb_hooks`**：如果旧 Mod 曾把某些 EOC ID 公开给附属包覆写，请阅读下一篇 [旧版 Mod 迁移指南](native-hooks-migration.md)，用 `require("ccb_hooks")` 和 `std.task_migrations` 平滑承接。

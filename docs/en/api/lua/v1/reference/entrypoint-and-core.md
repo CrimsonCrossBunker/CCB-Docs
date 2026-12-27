@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c08621ce66360c3da2475a7774e8c680ac52d248b0e92df4f3e063e06419fa95
+translation_source_fingerprint: 1aa80152aed89cce9d19aa3d7475398346b4d3cb9e62278f69803d20a9a29074
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 How to load `require("ccb")` and use the handful of building-block types: operation results (`CcbResult`), temporary handles (`GameHandle`), coordinates, time values, and units.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Mod Tutorials](../../../../mods/index.md) · [10-Minute Quickstart](../../../../mods/quickstart.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Mod Tutorials](../../../../mods/index.md) · [10-Minute Quickstart](../../../../mods/quickstart.md) · [Mod Layout & Load Rules](../../../../mods/layout-and-loading.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=18 volume_functions=1 -->
 
@@ -441,6 +441,7 @@ Perform the avatar operation on `CcbHandlesApi`.
 
   ```lua
   local ccb = require("ccb")
+  -- Fetch the player's live handle and always verify :is_valid() first
   local avatar = ccb.services.handles.avatar()
   if not avatar:is_valid() then
       return

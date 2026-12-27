@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 63e660991639af2a7ced46c3f0c73100b169d8c70f40f72ffddfebd6d6f2e1fb
+translation_source_fingerprint: ebdad47725df25e4107403853757d22603f87e132f54c0d2d995c2e981bc1141
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -106,10 +106,12 @@ A `Species` provides shared flags, bleed fields, and morale triggers for an enti
 local ccb = require("ccb")
 local content = ccb.content
 
+-- Define a robotic species: bleeds defaults to "fd_null" (no blood), angered when hurt, fears fire
 local sp = content.Species { id = "MY_SYNTH_GUARD", footsteps = "a quiet servo hum.", bleeds = "fd_null" }
 sp:flag("ELECTRONIC"):anger("HURT"):fear("FIRE")
 content.add(sp)
 
+-- Define a monster faction inheriting unspecified relations from passive_machine
 local fac = content.MonsterFaction { id = "my_fac_sentry", base = "passive_machine" }
 fac:attitude("friendly", "my_fac_sentry"):attitude("friendly", "bot"):attitude("neutral", "human")
 content.add(fac)
@@ -126,16 +128,20 @@ Key `Species` and `MonsterFaction` rules:
 Once the species and faction are staged, build the monster body, melee dice, movement speed, and sensory ranges with `content.Monster { ... }`:
 
 ```lua
+-- Build body stats: volume in ml (30 L), weight in g (40 kg)
 local mon = content.Monster {
     id = "my_mon_sentry", name = "Cleanwater Patrol Sentry", plural_name = "Cleanwater Patrol Sentries",
     description = "A hovering spherical drone scanning nearby filtration conduits.",
-    symbol = "d", color = "c_cyan", default_faction = "my_fac_sentry",
+    symbol = "d", color = "c_cyan", default_faction = "my_fac_sentry", harvest = "my_harvest_sentry",
     volume_ml = 30000, weight_grams = 40000, phase = "solid",
+    -- speed = 100 matches baseline human speed; attack_cost = 100 move points per melee swing
     hp = 65, speed = 110, aggression = 0, morale = 100,
     tracking_distance = 8, attack_cost = 100,
     melee_skill = 4, melee_dice = 2, melee_sides = 4, dodge = 3,
+    -- Day/night sight ranges are in tiles and require :flag("SEES") below to take effect
     vision_day = 35, vision_night = 25, luminance = 2.0,
 }
+-- Attach species plus mandatory sensory and headless flags
 mon:species("MY_SYNTH_GUARD"):flag("SEES"):flag("HEARS"):flag("NOHEAD")
 ```
 
@@ -151,13 +157,16 @@ Important stat semantics, ranges, and validation boundaries:
 Attach per-damage-type armor resistances, elemental melee damage, weakpoint sets, and custom harvest tables before committing `mon` with `content.add`:
 
 ```lua
+-- Define robotic harvest yields (Monster.harvest defaults to "human", so robots must override it!)
 local harvest = content.Harvest {
     id = "my_harvest_sentry", message = "You strip the sentry's casing and power cells.", leftovers = "ruined_chunks",
 }
+-- mass_ratio is a 0..1 share of corpse mass (default 0); base_minimum defaults to 1
 harvest:drop { output = "scrap", category = "flesh", base_minimum = 2, base_maximum = 4, mass_ratio = 0.3 }
 harvest:drop { output = "battery", category = "flesh", base_minimum = 1, base_maximum = 2, mass_ratio = 0.1 }
 content.add(harvest)
 
+-- Set flat armor resistances per damage type, plus 6 electric melee damage with 2 armor penetration
 mon:material("steel", 3):armor("bash", 8):armor("cut", 14):armor("bullet", 12):armor("electric", 25)
 mon:melee_damage("electric", 6, 2):weakpoint_set("wps_robot")
 content.add(mon)
@@ -175,11 +184,12 @@ Defense, regeneration, and butchery rules:
 To create variants of an existing monster or abstract template without repeating every stat, set `copy_from`:
 
 ```lua
--- 1) Override specific fields on top of an inherited monster in main.lua
+-- 1) Copy an existing monster in main.lua: omitted faction, size, and senses inherit from copy_from
 local elite = ccb.content.Monster {
     id = "my_mon_sentry_elite", copy_from = "my_mon_sentry",
     name = "Heavy Cleanwater Sentry", color = "c_light_red", hp = 130, speed = 120,
 }
+-- Raise bullet armor on the elite variant and commit
 elite:armor("bullet", 20)
 ccb.content.add(elite)
 ```
@@ -193,7 +203,9 @@ ccb.content.define_monster {
     copy_from = "my_mon_sentry",
     name = "Cleanwater Sentry Mk III",
     inheritance = {
+        -- scale multiplies inherited HP, speed, and typed armor values
         scale = { hp = 1.5, speed = 1.1, armor = { cut = 1.25, bullet = 1.25 } },
+        -- offset adds flat bonuses to melee skill and night vision range (tiles)
         offset = { melee_skill = 2, vision_night = 10 },
         add = { flags = { "HARDTOSHOOT" } },
         remove = { flags = { "HEARS" } },
@@ -217,11 +229,14 @@ Beyond basic melee swings, monsters can run cooldown-gated `MonsterAttack` abili
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_sentry_pulse", function(payload)
+    -- Verify the target handle is still live; returning false skips the attack without starting cooldown
     if not payload.target or not payload.target:is_valid() then return false end
     ccb.services.message("The patrol sentry discharges a warning shockwave!")
+    -- Returning true consumes the action and starts the 5-turn cooldown
     return true
 end, 1)
 
+-- Register a policy-driven special attack; cooldown is in turns (defaults to 1)
 local pulse = ccb.content.MonsterAttack { id = "my_atk_sentry_pulse", cooldown = 5 }
 pulse:policy("my_sentry_pulse")
 ccb.content.add(pulse)
@@ -231,12 +246,15 @@ To let the engine resolve melee hit rolls and armor first, then apply a status e
 
 ```lua
 ccb.runtime.handler("my_shock_hit", function(payload)
+    -- on_hit also fires on 0-damage armored hits, so require > 0 damage and a valid target handle
     if payload.total_damage > 0 and payload.target and payload.target:is_valid() then
         local dazed = ccb.services.types.id("effect", "dazed")
+        -- Inflict the dazed effect for 3 turns
         ccb.services.effects.add(payload.target, dazed, ccb.services.time.duration(3, "turn"))
     end
 end, 1)
 
+-- 4-turn cooldown melee attack; move_cost defaults to 100, dodgeable and blockable default to true
 local slam = ccb.content.MonsterAttack { id = "my_atk_shock_slam", cooldown = 4 }
 slam:melee {
     move_cost = 120, dodgeable = true, blockable = true,
@@ -245,7 +263,7 @@ slam:melee {
 }
 slam:on_hit("my_shock_hit")
 ccb.content.add(slam)
--- Attach to a monster (optional 2nd arg overrides cooldown): mon:attack("my_atk_shock_slam", 6)
+-- Attach to a monster (optional 2nd arg overrides cooldown in turns): mon:attack("my_atk_shock_slam", 6)
 ```
 
 `MonsterAttack` contracts and defaults:
@@ -263,17 +281,19 @@ ccb.content.add(slam)
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_should_patrol", function(payload)
+    -- Confirm the AI subject handle is still valid before selecting patrol
     return payload.subject ~= nil and payload.subject:is_valid()
 end, 1)
 
+-- Leaf nodes set goal (never mix goal with :child); inverted = false keeps the predicate unflipped
 local patrol = ccb.content.Behavior { id = "my_bhv_patrol", goal = "patrol" }
 patrol:when("my_should_patrol", "perimeter", false)
 ccb.content.add(patrol)
 
+-- Branch root sets strategy and attaches children; bind to a monster via mon:goal("my_bhv_root")
 local root = ccb.content.Behavior { id = "my_bhv_root", strategy = "fallback" }
 root:child("my_bhv_patrol")
 ccb.content.add(root)
--- Attach to monster: mon:goal("my_bhv_root")
 ```
 
 - **Leaf vs branch exclusivity**: A `Behavior` node must either set `goal` (leaf node) or set `strategy` (`"sequential"`, `"fallback"`, or `"utility"`) with one or more `:child(id)` calls (branch node)—**never both on the same definition**.
@@ -287,6 +307,7 @@ You can run Lua logic on monster death either directly on your prototype via `mo
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_sentry_self_destruct", function(payload)
+    -- payload.monster is dying and rejected by live-creature services; read saved vars via get_number
     local stacks = payload.get_number("charge_stacks") or 1
     local pos = ccb.services.coords.tripoint_abs_ms(
         payload.position.x, payload.position.y, payload.position.z
@@ -296,7 +317,7 @@ ccb.runtime.handler("my_sentry_self_destruct", function(payload)
     end
 end, 1)
 
--- Option A: on your own Monster builder (with BROKEN or NO_CORPSE disposition)
+-- Option A: on your own Monster builder (death_corpse_type defaults to "NORMAL", or use "BROKEN" / "NO_CORPSE")
 -- mon:on_death("my_sentry_self_destruct")
 
 -- Option B: attach to an existing monster without redefining its stats or drops
@@ -316,10 +337,13 @@ Worldgen, overmap hordes, and mapgen rarely hardcode a single monster ID; instea
 local ccb = require("ccb")
 local content = ccb.content
 
+-- load_mode = "append" extends any prior group safely; default_monster is used when no entry matches
 local grp = content.MonsterGroup {
     id = "GROUP_CLEANWATER_PATROL", default_monster = "my_mon_sentry", load_mode = "append",
 }
+-- Args: monster ID, relative weight 70, spawn budget cost_multiplier 10, pack size 1..2
 grp:monster("my_mon_sentry", 70, 10, 1, 2, { conditions = { "DAY", "NIGHT" } })
+-- Higher cost_multiplier (25) limits elite density; starts delays spawns until 14 days post-cataclysm
 grp:monster("my_mon_sentry_elite", 20, 25, 1, 1, {
     starts = ccb.services.time.duration(14, "day"),
     ammo = { { id = "battery", minimum = 20, maximum = 50 } },
@@ -370,11 +394,14 @@ Group-level container and ammo modifiers live right on `ItemGroup { ... }`: `wit
 When shorthand `:item(id, prob, variant?)` is too simple, `:entry(options)` lets you nest inline `collection` or `distribution` sub-pools and configure stack counts, charge ranges, damage levels, gun dirt, and containers per entry:
 
 ```lua
+-- Outer kind = "collection" rolls every entry independently as a 1..100 percentage
 local cache = ccb.content.ItemGroup { id = "my_ig_relay_cache", kind = "collection" }
+-- 100% guaranteed 1-2 sealed plastic bottles of clean water (1-4 charges each; sealed defaults to true)
 cache:entry {
     item = "water_clean", probability = 100, count = { 1, 2 },
     charges = { 1, 4 }, container = "bottle_plastic", sealed = true,
 }
+-- 60% chance to enter an inline "distribution" pool that picks 1 tool using 30:70 relative weights
 cache:entry {
     probability = 60,
     distribution = {
@@ -400,12 +427,14 @@ Key `ItemGroupEntryOptions` fields on `:entry(...)`:
 ```lua
 local ccb = require("ccb")
 
+-- Match the target vanilla group's kind ("electronics" is a weighted "distribution" pool)
 local patch = ccb.content.ItemGroup { id = "electronics", kind = "distribution" }
 patch:entry {
     item = "battery",
-    probability = 15,
-    charges = { 50, 100 },
+    probability = 15,      -- Relative selection weight 15
+    charges = { 50, 100 }, -- Spawn with 50..100 battery charges
 }
+-- Append non-destructively so vanilla and earlier Mod entries stay intact
 ccb.content.extend_item_group(patch)
 ```
 
@@ -424,6 +453,7 @@ During ordered `*.data.lua` loading, `content.define_mapgen_palette` and `conten
 ```lua
 local ccb = require("ccb")
 
+-- Map single-character ASCII glyphs to terrain, furniture, and an 80% loot rack in *.data.lua
 ccb.content.define_mapgen_palette {
     id = "my_pal_relay",
     layout = {
@@ -437,6 +467,7 @@ ccb.content.define_mapgen_palette {
 Reference your palette inside `define_mapgen`, draw `rows`, and add coordinate-based placements (shown below for a `6 × 6` `nested` room; `kind = "overmap"` uses 24 rows of 24 characters):
 
 ```lua
+-- Register a 6x6 nested room (weight defaults to 1000) and place a sentry inside {2..3, 2..3}
 ccb.content.define_mapgen {
     kind = "nested", id = "my_nest_relay_room", weight = 1000,
     layout = {
@@ -462,11 +493,14 @@ In `main.lua`, `content.add_nested_mapgen` and `content.add_update_mapgen` run a
 ```lua
 local ccb = require("ccb")
 
+-- Register a 4x4 nested square chunk in main.lua (size must be 1..24; weight defaults to 1000)
 ccb.content.add_nested_mapgen {
     id = "my_nest_relay_pad", size = 4, weight = 1000,
     build = function(layout)
+        -- Clear pre-existing furniture, traps, and loose items before laying new flooring
         layout:erase_before_terrain()
         layout:terrain({ 0, 3 }, { 0, 3 }, "t_metal_floor")
+        -- Plain string carries weight 1 vs broken console weight 2 (2/3 chance broken)
         layout:furniture(1, 1, { "f_console", { "f_console_broken", 2 } })
         layout:place_item_group("my_ig_relay_cache", { 2, 3 }, 2, { chance = 80, repetitions = 1 })
         layout:spawn_monster("my_mon_sentry", 2, 1, { chance = 100 })
@@ -477,11 +511,14 @@ ccb.content.add_nested_mapgen {
 Similarly, `content.add_update_mapgen` registers a named one-OMT modification patch ready to be triggered later by missions, dialogue, or Lua services:
 
 ```lua
+-- Pre-register a one-OMT (0..23 local tiles) update patch triggered later by quests or dialogue
 ccb.content.add_update_mapgen {
     id = "my_upd_unlock_relay",
     build = function(layout)
+        -- Keep existing tile items/furniture while swapping (11, 12) to an open metal door
         layout:preserve_tile_contents()
         layout:terrain(11, 12, "t_door_metal_o")
+        -- unique_id prevents duplicate copies of a unique story NPC from spawning
         layout:spawn_npc("npc_hacker", 12, 12, { unique_id = "MY_RELAY_TECH" })
     end,
 }
@@ -507,9 +544,11 @@ local ccb = require("ccb")
 
 ccb.runtime.handler("my_postprocess_field_relay", function(payload)
     local ctx = payload.context
+    -- Always verify ctx:valid() first, and roll via ctx:random_chance (1-in-5) for seed determinism
     if not ctx or not ctx:valid() then return end
     if not ctx:random_chance(1, 5) then return end
 
+    -- Lay a 5x5 metal pad inside local OMT coordinates (0..23)
     for x = 10, 14 do
         for y = 10, 14 do
             ctx:set_terrain_id(x, y, "t_metal_floor")
@@ -518,10 +557,12 @@ ccb.runtime.handler("my_postprocess_field_relay", function(payload)
     ctx:set_furniture_id(12, 11, "f_console")
     ctx:place_item_group(11, 12, 13, 12, "my_ig_relay_cache", 85, "your_followers")
     ctx:place_monster(12, 13, "my_mon_sentry", 1, false, "", false)
+    -- Zones and static NPCs queue (max 128 each) and publish atomically once the submap commits
     ctx:queue_zone(10, 10, 14, 14, "LOOT_UNSORTED", "your_followers", "Relay Depot", "")
     ctx:queue_npc(11, 11, "survivor_cop", "MY_OUTPOST_WARDEN")
 end, 1)
 
+-- Run postprocessing only on surface-level (z = 0) "field" overmap tiles
 ccb.services.mapgen.on_postprocess("my_postprocess_field_relay", {
     terrain_ids = { "field" }, z_min = 0, z_max = 0,
 })
@@ -553,11 +594,13 @@ local ccb = require("ccb")
 local services = ccb.services
 
 local function unlock_relay_at(omt_coord)
+    -- Resolve both OMT and update-blueprint tokens first; abort cleanly if either lookup fails
     local omt_tok = services.overmap.tile_token(omt_coord)
     local upd_id = services.types.id("update_mapgen", "my_upd_unlock_relay")
     local upd_tok = services.mapgen.update_token(upd_id)
     if not (omt_tok.ok and upd_tok.ok) then return false end
 
+    -- mapgen.apply runs collision preflight (cancel_on_collision = true by default) and rolls back if tx.ok is false
     local tx = services.mapgen.apply(omt_tok.value, upd_tok.value)
     if not tx.ok then
         services.message("Relay doorway blocked: " .. tostring(tx.error and tx.error.code))
@@ -583,15 +626,18 @@ local services = ccb.services
 
 ccb.runtime.handler("my_deploy_escort", function(payload)
     local actor = payload.character or services.handles.avatar()
+    -- Check snap.ok to confirm the actor is loaded and obtain a valid abs_ms position
     local snap = services.creatures.snapshot(actor)
     if not snap.ok or not snap.value then return end
 
     local mon_id = services.types.id("monster", "my_mon_sentry")
+    -- Spawn up to 2 friendly outdoor sentries 2..6 tiles away (defaults 1..10) for 150 turns, dropping no loot (default false)
     local res = services.spawns.population(mon_id, snap.value.position, {
         count = 2, min_radius = 2, max_radius = 6,
         outdoor_only = true, friendly = true, temporary_drop_items = false,
         lifespan = services.time.duration(150, "turn"),
     })
+    -- Blocked tiles reduce res.value.spawned without failing; check res.ok before reading counts
     if res.ok and res.value then
         services.message("Escort sentries deployed: " .. tostring(res.value.spawned))
     end

@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4372526e91b1233f73f48bd1960c1771ceb8001655f37cff83af5cd3dd7c2432
+translation_source_fingerprint: 8648ca2a1e9ea5a75a929ee9641d087b068254481004eedf8c242c578bc4b674
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -108,13 +108,14 @@ local ccb = require("ccb")
 local content = ccb.content
 
 local scanner = content.Item { id = "my_pulse_scanner", name = "biometric pulse scanner", symbol = ";" }
-scanner:mass_grams(340):volume_ml(260)
+scanner:mass_grams(340):volume_ml(260) -- 340 g, 260 mL
 scanner:tool {
     ammo_types = { "battery" },
     max_charges = 100,
     initial_charges = 50,
-    charges_per_use = 10,
+    charges_per_use = 10, -- pre-activation gate requiring >= 10 charges before Lua runs
 }
+-- Attach a rigid battery pocket so the scanner can physically store 100 charges
 scanner:magazine_pocket { ammo_capacities = { battery = 100 }, rigid = true }
 scanner:on_use("my_use_scanner", content.text("Emit scan pulse"))
 content.add(scanner)
@@ -123,13 +124,15 @@ content.add(scanner)
 Inside the `on_use` callback, the **integer return value** controls how many charges are actually consumed—returning `0` aborts cleanly without draining power:
 
 ```lua
+-- Register use handler (version 1); return non-negative integer charges to deduct
 ccb.runtime.handler("my_use_scanner", function(ctx)
     local actor = ctx.character
+    -- ctx.character can be nil if triggered without an actor; always check :is_valid()
     if not actor or not actor:is_valid() then return 0 end
     local count = ccb.services.monsters.count_nearby(ctx.item_position, nil, { radius = 25 })
-    if not count.ok then return 0 end
+    if not count.ok then return 0 end -- abort with 0 charge drain if the query fails
     ctx:message(string.format("Detected %d hostiles within 25 tiles.", count.value), "info")
-    return 10
+    return 10 -- deduct 10 battery charges
 end, 1)
 ```
 
@@ -138,12 +141,13 @@ For a sustained tool that ticks every turn and reverts automatically when deplet
 ```lua
 local beacon_on = content.Item {
     id = "my_beacon_on", copy_from = "my_pulse_scanner",
-    name = content.text("biometric pulse scanner - active"), light = 12,
+    name = content.text("biometric pulse scanner - active"), light = 12, -- emits radius-12 light
 }
-beacon_on:tool { turns_per_charge = 5 }
-beacon_on:transform_into { target = "my_pulse_scanner" }
-beacon_on:clear_use_actions()
+beacon_on:tool { turns_per_charge = 5 } -- drains 1 battery charge every 5 active turns
+beacon_on:transform_into { target = "my_pulse_scanner" } -- reverts automatically at 0 charges
+beacon_on:clear_use_actions() -- replace inherited turn-on action with turn-off action
 beacon_on:on_use("my_turn_off_beacon", content.text("Deactivate scanner"))
+-- Fires each active turn; note ctx.character is nil when ticking on the ground, so use ctx.item_position
 beacon_on:on_tick("my_tick_beacon")
 content.add(beacon_on)
 ```
@@ -165,15 +169,18 @@ Choose where to store a turn deadline (`ccb.services.time.now().turn + cooldown_
 ccb.runtime.handler("my_use_nano_tonic", function(ctx)
     local actor = ctx.character
     if not actor or not actor:is_valid() then return 0 end
+    -- Read current absolute game turn (1 turn = 1 s); turn deadlines stay exact across sleep
     local now = ccb.services.time.now().turn
     local item_cd = ccb.services.variables.get_number(ctx.item, "ready_turn")
     if item_cd.ok and (item_cd.value.value or 0) > now then
         ctx:message("This injector is still cooling down.", "bad"); return 0
     end
+    -- Atomically consume 1 capacitor cell (ok is false if missing, leaving inventory untouched)
     local cell = ccb.services.types.id("item", "my_cleanwater_cell")
     if not ccb.services.inventory.consume(actor, cell, 1).ok then
         ctx:message("Requires one purification capacitor cell.", "bad"); return 0
     end
+    -- Persist a 60-turn cooldown deadline directly on this specific item instance
     ccb.services.variables.set(ctx.item, "ready_turn", now + 60, { include_before = false })
     ctx:message("Nano-tonic sequence initiated.", "good")
     return 0
@@ -197,19 +204,21 @@ end, 1)
 local ccb = require("ccb")
 local content = ccb.content
 
+-- Constructor name and description define intensity 1
 local surge = content.EffectType {
     id = "my_stim_surge",
     name = content.text("Adrenaline Warmth"),
     description = content.text("Your pulse quickens slightly."),
     apply_message = content.text("Warmth floods through your limbs!"),
     remove_message = content.text("The stimulant rush fades completely."),
-    rating = "good",
-    maximum_intensity = 3,
-    intensity_add_value = 1,
-    duration_add_percent = 50,
-    intensity_decay_tick = 20,
+    rating = "good", -- UI/log tone (defaults to 'neutral')
+    maximum_intensity = 3, -- caps at 3 stacks (defaults to 1)
+    intensity_add_value = 1, -- re-applying adds +1 stack automatically (defaults to 0)
+    duration_add_percent = 50, -- re-applying adds 50% of incoming duration (defaults to 100)
+    intensity_decay_tick = 20, -- drops 1 stack every 20 turns (intensity_decay_step = -1)
     intensity_decay_step = -1,
 }
+-- Append per-intensity names and descriptions for stacks 2 and 3
 surge:name(content.text("Adrenaline Surge")):name(content.text("Adrenaline Overload"))
 surge:description(content.text("Reflexes sharpen.")):description(content.text("Muscles strain at peak output."))
 surge:decay_message(content.text("The rush settles back to a mild warmth."), "neutral")
@@ -240,15 +249,18 @@ Exact defaults for `EffectType` stacking and decay fields (use `content.upsert_e
 `EffectType` can modify stats, speed, stamina, pain, limb scores, and resistances natively without running per-turn Lua hooks:
 
 ```lua
+-- Clone the staged effect to attach linear stat modifiers, resistances, and immunities
 local edited = content.edit_effect_type("my_stim_surge")
+-- Unresisted speed bonus = 10 + (intensity - 1) * 5; resisted drops to 4 + (intensity - 1) * 2
 edited:modifier("speed", "amount", {
     base = 10, per_intensity = 5,
     resisted_base = 4, resisted_per_intensity = 2,
 })
 edited:modifier("strength", "amount", { base = 1, per_intensity = 1 })
 edited:modifier("stamina", "amount", { base = 15, per_intensity = 10 })
-edited:limb_score("reaction", { multiplier = 1.1, per_intensity = 0.05 })
-edited:resist_trait("CHEMIMBALANCE")
+edited:limb_score("reaction", { multiplier = 1.1, per_intensity = 0.05 }) -- scales limb score
+edited:resist_trait("CHEMIMBALANCE") -- switches to resisted_* values if the trait is present
+-- *_optional_effect safely tolerates effect IDs from uninstalled optional Mods
 edited:removes_optional_effect("winded")
 edited:blocks_optional_effect("sleep")
 edited:immune_character_flag("PARAIMMUNE")
@@ -274,9 +286,11 @@ Modifier, resistance, and flag methods on `EffectTypeDefinition`:
 Manage active effects on any character or monster via `ccb.services.effects` (full reference in [Character & Attribute Services](../reference/services-characters.md)):
 
 ```lua
+-- Upgrade an existing stack >= 2 by +1, or apply a fresh 45-turn stack 1 effect
 local function boost_or_refresh_surge(creature)
     local types = ccb.services.types
-    local eff = types.id("effect", "my_stim_surge")
+    local eff = types.id("effect", "my_stim_surge") -- kind tag is "effect", never "effect_type"
+    -- 3rd arg nil matches any body part; 4th arg 2 checks for minimum intensity >= 2
     local has_res = ccb.services.effects.has(creature, eff, nil, 2)
     if has_res.ok and has_res.value then
         return ccb.services.effects.adjust_intensity(creature, eff, 1)
@@ -303,15 +317,16 @@ A mutation line pairs a `MutationCategory` (mutagen vitamin and threshold rules)
 local ccb = require("ccb")
 local content = ccb.content
 
+-- Register a custom mutation category and threshold rule
 content.add(content.MutationCategory {
     id = "MY_CYBER_CAT",
     name = content.text("Cybernetic Resonance"),
-    threshold_mutation = "MY_THRESH_CYBER",
+    threshold_mutation = "MY_THRESH_CYBER", -- trait granted upon crossing the threshold
     mutagen_message = content.text("Current hums along your spine and sharpens your sight."),
     memorial_message = "Crossed the cybernetic resonance threshold.",
     vitamin = "mutagen_alpha",
-    threshold_minimum = 2200,
-    skip_consistency_test = true,
+    threshold_minimum = 2200, -- minimum mutagen vitamin units for threshold roll (default 2200)
+    skip_consistency_test = true, -- skip vanilla full-tree balance checks on compact custom trees
 })
 ```
 
@@ -322,15 +337,16 @@ local optic = content.Mutation {
     id = "MY_OPTIC_FILTER",
     name = content.text("Polarized Optic Filter"),
     description = content.text("Dampens glare and can evolve into thermal imaging."),
-    points = 2,
-    vitamin_cost = 100,
+    points = 2, -- character-creation point cost (defaults to 0)
+    vitamin_cost = 100, -- mutagen vitamin units consumed when mutating (defaults to 100)
     visibility = 1,
     ugliness = 0,
-    starting_trait = true,
-    purifiable = true,
+    starting_trait = true, -- selectable during character creation (defaults to false)
+    purifiable = true, -- removable by purifier (defaults to true)
     categories = { "MY_CYBER_CAT" },
-    types = { "VISION" },
+    types = { "VISION" }, -- traits sharing a type slot are mutually exclusive
 }
+-- Wire evolution graph links: prerequisite, cancellation, replacement (changes_to), and addition (leads_to)
 optic:relationship("prereq", "NIGHTVISION")
 optic:relationship("cancel", "MYOPIC")
 optic:relationship("replace_with", "MY_OPTIC_THERMAL")
@@ -357,9 +373,11 @@ Mutation category defaults, trait fields, and builder vs static syntax:
 Combine `active = true` with `on_activate` and `on_deactivate` to build toggleable or triggered active mutations:
 
 ```lua
+-- Register activation handler (version 1); validate character handle before messaging
 ccb.runtime.handler("my_optic_activate", function(payload)
     local actor = payload.character
     if not actor or not actor:is_valid() then return end
+    -- payload.mutation is a typed GameId<mutation>; read .value for the raw string ID
     ccb.services.characters.add_msg_if_player(
         actor, "Thermal filter online (%s).", payload.mutation.value
     )
@@ -374,13 +392,15 @@ local active_optic = content.Mutation {
     name = content.text("Thermal Optic Filter"),
     description = content.text("Toggleable infrared vision powered by metabolic heat."),
     points = 4,
+    -- on_activate / on_deactivate require active = true; activation_stays_on = true keeps it toggled on
     active = true, activation_stays_on = true,
+    -- Drains 15 kcal (consumes_kcal = true) with a 10-turn cooldown
     activation_cost = 15, cooldown_turns = 10, consumes_kcal = true,
     on_activate = "my_optic_activate",
     on_deactivate = "my_optic_deactivate",
     categories = { "MY_CYBER_CAT" },
 }
-active_optic:armor("eyes", "bash", 2.0)
+active_optic:armor("eyes", "bash", 2.0) -- grants 2.0 passive bash protection to the eyes
 content.add(active_optic)
 ```
 
@@ -401,17 +421,18 @@ Author bionic implants (CBMs) with `ccb.content.Bionic { ... }`. **Every bionic 
 local ccb = require("ccb")
 local content = ccb.content
 
+-- Every CBM energy field uses integer millijoules (1 kJ = 1,000,000 mJ)
 content.add(content.Bionic {
     id = "my_bio_micro_reactor",
     name = content.text("Micro Electrolyte Reactor"),
     description = content.text("Burns standard battery cells to charge internal bionic reserves."),
-    capacity_energy_millijoules = 250000000,
+    capacity_energy_millijoules = 250000000, -- adds 250 kJ of bionic power storage
     activation_energy_millijoules = 0,
-    charge_time_turns = 1,
+    charge_time_turns = 1, -- 1-turn generation cycle while toggled on
     fuel_options = { "battery" },
-    fuel_efficiency = 0.85,
+    fuel_efficiency = 0.85, -- converts 85% of fuel energy into stored bionic power
     flags = { "BIONIC_POWER_SOURCE", "BIONIC_TOGGLED", "BIONIC_NPC_USABLE" },
-    occupied_bodyparts = { { bodypart = "torso", slots = 8 } },
+    occupied_bodyparts = { { bodypart = "torso", slots = 8 } }, -- occupies 8 torso CBM slots
     encumbrance = { { bodypart = "torso", amount = 2 } },
     protection = { { bodypart = "torso", damage_type = "electric", amount = 5 } },
 })
@@ -424,7 +445,8 @@ content.add(content.Bionic {
     id = "my_bio_emp_burst",
     name = content.text("Subdermal EMP Emitter"),
     description = content.text("Discharges bionic reserves into a short-range calming pulse."),
-    activation_energy_millijoules = 50000000,
+    activation_energy_millijoules = 50000000, -- costs 50 kJ (50,000,000 mJ) per burst
+    -- Casts level-2 my_spell_pacify centered on self, invoking that spell's Lua impact callback
     activation_spell = { id = "my_spell_pacify", level = 2, self = true },
     flags = { "BIONIC_NPC_USABLE" },
     occupied_bodyparts = { { bodypart = "arm_r", slots = 4 } },
@@ -451,15 +473,17 @@ content.add(content.Bionic {
 Inspect stored power and installed CBMs through `ccb.services.bionics`, and gate surgical installation via `game:befor_installs_cbm`:
 
 ```lua
+-- Check whether stored bionic energy (power.value in millijoules) meets needed_mj
 local function has_enough_bionic_power(actor, needed_mj)
     local sum = ccb.services.bionics.summary(actor)
     if not sum.ok or not sum.value then return false end
     return sum.value.has_capacity and sum.value.power.value >= needed_mj
 end
 
+-- Synchronous pre-surgery hook: veto manual installation unless an Autodoc is used
 ccb.runtime.on("game:befor_installs_cbm", function(ev)
     if ev.data.bionic == "my_bio_emp_burst" and not ev.data.autodoc then
-        return false
+        return false -- returning false cancels surgery before consuming supplies
     end
 end)
 ```
@@ -480,17 +504,18 @@ end)
 local ccb = require("ccb")
 local content = ccb.content
 
+-- Define a custom magic school governing energy pools, casting blocks, and failure penalties
 local pulse_magic = content.MagicType {
     id = "my_magic_pulse",
-    energy = "bionic",
+    energy = "bionic", -- draws from bionic power by default (defaults to 'none')
     energy_color = "c_light_cyan",
     cannot_cast_message = "Electromagnetic interference disrupts your pulse circuit!",
-    max_book_level = 8,
-    failure_cost_fraction = 0.5,
-    failure_experience_fraction = 0.25,
+    max_book_level = 8, -- caps book study progression at level 8
+    failure_cost_fraction = 0.5, -- failed casts still drain 50% energy (defaults to 0.0)
+    failure_experience_fraction = 0.25, -- failed casts still award 25% XP (defaults to 0.2)
 }
-pulse_magic:cannot_cast_when("EMP_DISABLED")
-pulse_magic:on_failure("my_pulse_backfire")
+pulse_magic:cannot_cast_when("EMP_DISABLED") -- blocks casting while this character flag is set
+pulse_magic:on_failure("my_pulse_backfire") -- named backfire callback run on failed casts
 content.add(pulse_magic)
 ```
 
@@ -509,16 +534,17 @@ local spell = content.Spell {
     name = content.text("Pacifying Wave"),
     description = content.text("Projects a neural pulse whose radius and duration scale with level."),
     magic_type = "my_magic_pulse",
-    energy_source = "mana",
+    energy_source = "mana", -- overrides the school's default pool to spend mana
     skill = "spellcraft",
-    shape = "blast",
-    valid_targets = { "hostile", "ground" },
+    shape = "blast", -- circular burst around target tile (note shape defaults to 'line'!)
+    valid_targets = { "hostile", "ground" }, -- include "ground" so AoE blasts can target empty floor
     flags = { "SILENT", "NO_HANDS" },
     max_level = 10,
     difficulty = 3,
-    min_range = 4, range_increment = 0.5, max_range = 9,
-    min_aoe = 1, aoe_increment = 0.4, max_aoe = 5,
-    min_duration = 1000, duration_increment = 500, max_duration = 6000,
+    min_range = 4, range_increment = 0.5, max_range = 9, -- range scales from 4 to 9 tiles
+    min_aoe = 1, aoe_increment = 0.4, max_aoe = 5, -- blast radius scales from 1 to 5 tiles
+    min_duration = 1000, duration_increment = 500, max_duration = 6000, -- duration in moves (100 = 1 turn)
+    -- Always specify final_energy_cost and final_casting_time; omitting final_* clamps it to base_*!
     base_energy_cost = 120, energy_increment = -5, final_energy_cost = 70,
     base_casting_time = 150, casting_time_increment = -10, final_casting_time = 50,
 }
@@ -547,17 +573,21 @@ Spell shapes, target filters, and exact level-scaling rules:
 Attach a Lua impact callback whenever a spell needs custom creature, map, or status logic beyond built-in `effect` types:
 
 ```lua
+-- :lua_impact fires once for every accepted tile inside the spell's resolved AoE
 ccb.runtime.handler("my_pacify_impact", function(impact)
     local victim = impact.target_creature
+    -- target_creature is nil on empty ground tiles; always verify :is_valid() before mutating
     if not victim or not victim:is_valid() then return end
     if victim.subtype == "monster" then
-        ccb.services.monsters.set_friendly(victim, true)
+        ccb.services.monsters.set_friendly(victim, true) -- pacify impacted monsters
     elseif victim.subtype == "avatar" or victim.subtype == "npc" then
+        -- Scale buff duration in turns with effective cast level (impact.level)
         local dur = ccb.services.time.duration(10 + impact.level * 5, "turn")
         ccb.services.effects.add(victim, ccb.services.types.id("effect", "my_stim_surge"), dur)
     end
 end, 1)
 
+-- Clone the staged spell and attach the per-tile Lua impact handler
 local edit_pacify = content.edit_spell("my_spell_pacify")
 edit_pacify:lua_impact("my_pacify_impact")
 content.edit(edit_pacify)
@@ -584,15 +614,18 @@ content.edit(edit_pacify)
 ```lua
 local ccb = require("ccb")
 
+-- Register recurring pulse handler (payload version 1)
 ccb.runtime.handler("my_regen_pulse", function(task)
     local actor = task.actor
+    -- Cancel the repeating loop immediately if the target character is gone or invalid
     if not actor or not actor:is_valid() then
         ccb.tasks.cancel(task.id); return
     end
     ccb.services.needs.modify(actor, { stamina = task.payload.bonus or 600 })
+    -- every() reuses its initial saved payload snapshot, so track mutable step counts in ccb.state
     local step = ccb.state.character.get("my_regen_steps", 0) + 1
     if step >= 3 then
-        ccb.tasks.cancel(task.id)
+        ccb.tasks.cancel(task.id) -- stop future cycles after 3 pulses and clear saved ID
         ccb.state.character.set("my_regen_task_id", nil)
     else
         ccb.state.character.set("my_regen_steps", step)
@@ -604,9 +637,11 @@ Cancel any previous active loop before scheduling a fresh recurring task:
 
 ```lua
 local function start_regen_loop(actor)
+    -- Cancel any pre-existing loop so overlapping triggers do not stack timers
     local old_id = ccb.state.character.get("my_regen_task_id")
     if old_id then ccb.tasks.cancel(old_id) end
     ccb.state.character.set("my_regen_steps", 0)
+    -- Fire every 10 turns (version 1; "character" scope persists actor by stable UID)
     local tid = ccb.tasks.every(10, "my_regen_pulse", { bonus = 600 }, 1, "character", actor)
     ccb.state.character.set("my_regen_task_id", tid)
 end
@@ -631,7 +666,8 @@ Players routinely sleep for 28,800 turns, travel far outside a reality bubble, o
 ```lua
 ccb.runtime.handler("my_solar_trickle", function(task)
     local item = task.actor
-    if not item or not item:is_valid() then return end
+    if not item or not item:is_valid() then return end -- verify handle re-resolved from item UID
+    -- Sleep/fast-forward coalesces overdue ticks into 1 call; compute elapsed cycles from overdue_turns
     local cycles = 1 + math.floor((task.overdue_turns or 0) / math.max(1, task.interval_turns))
     ccb.services.variables.set(item, "trickle_total", cycles, { include_before = false })
 end, 1)
@@ -651,10 +687,11 @@ Whenever a Mod update changes a task's saved `payload` layout or renames/removes
 ccb.runtime.migrate_task_payload("my_stim_pulse", 1, 2, function(old_payload, meta)
     return {
         pulses_left = old_payload.remaining or 1,
-        power = 600,
+        power = 600, -- backfill the new v2 stamina recovery field for older saves
     }
 end)
 
+-- Pass version 2 as the 3rd argument so migrated v2 payloads match this handler
 ccb.runtime.handler("my_stim_pulse", function(task)
     if task.actor and task.actor:is_valid() then
         ccb.services.needs.modify(task.actor, { stamina = task.payload.power })
@@ -668,8 +705,8 @@ When renaming or retiring an obsolete task handler across versions, register `mi
 -- 2. Rewrite a renamed task handler (or pass nil / return { retire = true } to retire silently)
 ccb.runtime.migrate_task_handler("my_mod_id", "my_legacy_pulse", function(saved)
     return {
-        handler_id = "my_stim_pulse",
-        args = { pulses_left = 1, power = 400 },
+        handler_id = "my_stim_pulse", -- reroute saved tasks to the current handler ID
+        args = { pulses_left = 1, power = 400 }, -- supply the migrated payload table
     }
 end)
 ```

@@ -1726,49 +1726,61 @@ TUTORIAL_LINKS: dict[str, list[tuple[str, str, str]]] = {
     "entrypoint-and-core": [
         ("mods/index.md", "Mod 教程目录", "Mod Tutorials"),
         ("mods/quickstart.md", "10 分钟做出第一个 Mod", "10-Minute Quickstart"),
+        ("mods/layout-and-loading.md", "Mod 目录与加载规则", "Mod Layout & Load Rules"),
     ],
     "content": [
-        ("mods/content-data-lua.md", "添加物品、配方与怪物", "Items, Recipes & Monsters"),
-        ("mods/dialogue-and-mapgen.md", "NPC 对话与地图生成", "NPC Dialogue & Mapgen"),
+        ("mods/content-data-lua.md", "普通物品、工具与批量配置", "Items, Tools & Static Data"),
+        ("mods/weapons-guns-and-ammo.md", "武器、枪械与弹药弹匣", "Weapons, Guns & Ammo"),
+        ("mods/editing-vanilla-and-i18n.md", "修改原版与多语言", "Editing Vanilla & Localization"),
     ],
     "runtime-and-events": [
-        ("mods/native-hooks-and-events.md", "监听游戏事件", "Events & Hooks"),
-        ("mods/debugging-and-testing.md", "调试、热重载与补全", "Debug, Reload & Testing"),
+        ("mods/native-hooks-and-events.md", "事件钩子、存档迁移与联机", "Hooks, Save State & Co-op"),
+        ("mods/debugging-and-testing.md", "调试、热重载、补全与测试", "Debug, Hot-Reload & Testing"),
     ],
     "services": [
-        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+        ("mods/scripting-and-services.md", "角色属性、技能与日常活动", "Character Stats, Skills & Actions"),
+        ("mods/index.md", "Mod 教程目录", "Mod Tutorials"),
     ],
     "services-characters": [
-        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+        ("mods/scripting-and-services.md", "角色属性、技能与日常活动", "Character Stats, Skills & Actions"),
+        ("mods/food-medicine-and-wounds.md", "食物医药、生理与伤口医疗", "Food, Medicine, Needs & Wounds"),
+        ("mods/effects-mutations-and-bionics.md", "状态效果、突变与仿生插件", "Effects, Mutations & Bionics"),
     ],
     "services-combat": [
-        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+        ("mods/spells-and-martial-arts.md", "法术系统、附魔与武术流派", "Spells, Enchantments & Martial Arts"),
+        ("mods/monsters-loot-and-hordes.md", "怪物、掉落表与大地图尸潮", "Monsters, Loot Tables & Hordes"),
     ],
     "services-items": [
-        ("mods/content-data-lua.md", "添加物品、配方与怪物", "Items, Recipes & Monsters"),
-        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+        ("mods/armor-and-pockets.md", "护甲穿戴与多口袋容器", "Armor & Multi-Pocket Gear"),
+        ("mods/recipes-and-construction.md", "合成配方、拆解与建造", "Recipes, Disassembly & Building"),
     ],
     "services-world": [
-        ("mods/dialogue-and-mapgen.md", "NPC 对话与地图生成", "NPC Dialogue & Mapgen"),
+        ("mods/local-map-and-mapgen.md", "局部地图、坐标与建筑生成", "Local Map, Coords & Mapgen"),
+        ("mods/overmap-zones-and-weather.md", "大地图、功能区与天气气候", "Overmap, Zones & Weather"),
+        ("mods/vehicles-and-space.md", "载具改装与近地轨道太空", "Vehicles & Orbital Space"),
     ],
     "services-npcs": [
-        ("mods/dialogue-and-mapgen.md", "NPC 对话与地图生成", "NPC Dialogue & Mapgen"),
+        ("mods/npcs-factions-and-camps.md", "NPC、队友、派系与营地", "NPCs, Followers, Factions & Camps"),
+        ("mods/dialogue-and-mapgen.md", "对话树、动态台词与任务链", "Dialogue Trees, Lore & Missions"),
     ],
     "services-utility": [
-        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+        ("mods/layout-and-loading.md", "Mod 目录与加载规则", "Mod Layout & Load Rules"),
+        ("mods/ui-canvas-and-media.md", "弹窗菜单、画布与音效贴图", "Menus, Canvas UI & Sound"),
     ],
     "dialogue": [
-        ("mods/dialogue-and-mapgen.md", "NPC 对话与地图生成", "NPC Dialogue & Mapgen"),
+        ("mods/dialogue-and-mapgen.md", "对话树、动态台词与任务链", "Dialogue Trees, Lore & Missions"),
+        ("mods/npcs-factions-and-camps.md", "NPC、队友、派系与营地", "NPCs, Followers, Factions & Camps"),
     ],
     "state-tasks-presentation": [
-        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+        ("mods/ui-canvas-and-media.md", "弹窗菜单、画布与音效贴图", "Menus, Canvas UI & Sound"),
+        ("mods/native-hooks-and-events.md", "事件钩子、存档迁移与联机", "Hooks, Save State & Co-op"),
     ],
     "class-index": [
         ("mods/index.md", "Mod 教程目录", "Mod Tutorials"),
     ],
     "hooks-reference": [
-        ("mods/native-hooks-and-events.md", "监听游戏事件", "Events & Hooks"),
-        ("mods/debugging-and-testing.md", "调试、热重载与补全", "Debug, Reload & Testing"),
+        ("mods/native-hooks-and-events.md", "事件钩子、存档迁移与联机", "Hooks, Save State & Co-op"),
+        ("mods/debugging-and-testing.md", "调试、热重载、补全与测试", "Debug, Hot-Reload & Testing"),
     ],
 }
 
@@ -1831,24 +1843,43 @@ SERVICE_TOPIC_GROUPS: list[tuple[str, str, str, tuple[str, ...]]] = [
     ),
 ]
 
-SERVICE_VOLUME_EXAMPLES: dict[str, tuple[str, str, str]] = {
+SERVICE_VOLUME_EXAMPLES: dict[str, tuple[str, str, str, str]] = {
     "services": (
         "快速开始：拿主角句柄并发送一条消息",
         "Quick start: grab the player handle and post a message",
         "local ccb = require(\"ccb\")\n"
+        "-- 获取当前控制主角的临时句柄，未进入存档时返回无效句柄\n"
         "local avatar = ccb.services.handles.avatar()\n"
-        "if avatar then\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- 向左下角日志输出当前回合数提示\n"
         "    ccb.services.message(\"Mod 已就绪！当前回合：\" .. ccb.services.turn())\n"
+        "end",
+        "local ccb = require(\"ccb\")\n"
+        "-- Grab a temporary handle to the active avatar (invalid before world load)\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- Print the current turn counter to the message log\n"
+        "    ccb.services.message(\"Mod ready! Current turn: \" .. ccb.services.turn())\n"
         "end",
     ),
     "services-characters": (
         "检查并提高主角的某个技能等级",
         "Read the player's current stats and grant skill practice",
         "local ccb = require(\"ccb\")\n"
+        "-- 先取主角句柄并校验有效性\n"
         "local avatar = ccb.services.handles.avatar()\n"
-        "if avatar then\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- 为生存（survival）技能增加 120 点练习经验，并检查 res.ok\n"
         "    local res = ccb.services.skills.practice(avatar, \"survival\", 120)\n"
         "    if res.ok then ccb.services.message(\"练习了生存技能。\") end\n"
+        "end",
+        "local ccb = require(\"ccb\")\n"
+        "-- Fetch and validate the active avatar handle\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- Grant 120 practice points to survival and check res.ok\n"
+        "    local res = ccb.services.skills.practice(avatar, \"survival\", 120)\n"
+        "    if res.ok then ccb.services.message(\"Practiced survival.\") end\n"
         "end",
     ),
     "services-combat": (
@@ -1856,7 +1887,14 @@ SERVICE_VOLUME_EXAMPLES: dict[str, tuple[str, str, str]] = {
         "Apply a 30-turn status effect to the player",
         "local ccb = require(\"ccb\")\n"
         "local avatar = ccb.services.handles.avatar()\n"
-        "if avatar then\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- 用 time.turns(30) 构造 30 回合时长，挂上兴奋剂（stim）增益效果\n"
+        "    ccb.services.effects.add(avatar, \"stim\", ccb.services.time.turns(30))\n"
+        "end",
+        "local ccb = require(\"ccb\")\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- Build a 30-turn duration and apply the 'stim' status effect\n"
         "    ccb.services.effects.add(avatar, \"stim\", ccb.services.time.turns(30))\n"
         "end",
     ),
@@ -1865,9 +1903,17 @@ SERVICE_VOLUME_EXAMPLES: dict[str, tuple[str, str, str]] = {
         "Check what item the player is currently wielding",
         "local ccb = require(\"ccb\")\n"
         "local avatar = ccb.services.handles.avatar()\n"
-        "if avatar then\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- 查询当前手持物品句柄；空手时 res.value 为 nil\n"
         "    local res = ccb.services.inventory.wielded(avatar)\n"
         "    if res.ok and res.value then ccb.services.message(\"正在手持物品。\") end\n"
+        "end",
+        "local ccb = require(\"ccb\")\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- Query the wielded item handle; res.value is nil when empty-handed\n"
+        "    local res = ccb.services.inventory.wielded(avatar)\n"
+        "    if res.ok and res.value then ccb.services.message(\"Wielding an item.\") end\n"
         "end",
     ),
     "services-world": (
@@ -1875,7 +1921,15 @@ SERVICE_VOLUME_EXAMPLES: dict[str, tuple[str, str, str]] = {
         "Spawn a bottle of clean water at the player's tile",
         "local ccb = require(\"ccb\")\n"
         "local avatar = ccb.services.handles.avatar()\n"
-        "if avatar then\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- 先读取主角所在的局部三维坐标，再在该格生成 1 份净水\n"
+        "    local pos = ccb.services.characters.position(avatar)\n"
+        "    if pos.ok then ccb.services.world.spawn_item(pos.value, \"water_clean\", 1) end\n"
+        "end",
+        "local ccb = require(\"ccb\")\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar and avatar:is_valid() then\n"
+        "    -- Read the avatar's local tripoint, then spawn 1 clean water on that tile\n"
         "    local pos = ccb.services.characters.position(avatar)\n"
         "    if pos.ok then ccb.services.world.spawn_item(pos.value, \"water_clean\", 1) end\n"
         "end",
@@ -1884,33 +1938,59 @@ SERVICE_VOLUME_EXAMPLES: dict[str, tuple[str, str, str]] = {
         "查询并弹出一个简单的确认对话框",
         "Show a quick yes/no confirmation prompt",
         "local ccb = require(\"ccb\")\n"
+        "-- 弹出支持回放与联机同步的确认框，玩家点确认时 res.value 为 true\n"
         "local res = ccb.services.interaction.confirm(\"要领取补给吗？\")\n"
         "if res.ok and res.value then\n"
         "    ccb.services.message(\"你选择了确认。\")\n"
+        "end",
+        "local ccb = require(\"ccb\")\n"
+        "-- Open a replay-safe confirmation dialog; res.value is true when confirmed\n"
+        "local res = ccb.services.interaction.confirm(\"Claim the supply pack?\")\n"
+        "if res.ok and res.value then\n"
+        "    ccb.services.message(\"Confirmed.\")\n"
         "end",
     ),
     "services-utility": (
         "生成安全的确定性随机整数并输出提示",
         "Roll a deterministic random number and show a message",
         "local ccb = require(\"ccb\")\n"
+        "-- 使用引擎确定性随机数掷 1~6（切勿用 math.random，以免破坏回放一致性）\n"
         "local res = ccb.services.random.int(1, 6)\n"
         "if res.ok then\n"
         "    ccb.services.message(\"掷出了：\" .. tostring(res.value))\n"
         "end",
+        "local ccb = require(\"ccb\")\n"
+        "-- Roll 1..6 via deterministic RNG (avoid math.random so replays stay in sync)\n"
+        "local res = ccb.services.random.int(1, 6)\n"
+        "if res.ok then\n"
+        "    ccb.services.message(\"Rolled: \" .. tostring(res.value))\n"
+        "end",
     ),
 }
 
-CONTENT_GROUP_EXAMPLES: dict[str, tuple[str, str, str]] = {
+CONTENT_GROUP_EXAMPLES: dict[str, tuple[str, str, str, str]] = {
     "constructors": (
         "在 `main.lua` 里调用首字母大写构建器，最后交给 `ccb.content.add(...)` 生效：",
         "Call a capitalized builder in `main.lua`, chain methods, then pass it to "
         "`ccb.content.add(...)`:",
         "local ccb = require(\"ccb\")\n"
+        "-- 创建物品构建器，使用 content.text 标记可翻译名称\n"
         "local charm = ccb.content.Item {\n"
         "    id = \"my_charm\",\n"
-        "    name = \"净水铭牌\",\n"
+        "    name = ccb.content.text(\"purification tag\"),\n"
         "    symbol = \"*\",\n"
         "}\n"
+        "-- 重量单位为克（50 克），最后调用 content.add 提交到当前 Mod 事务\n"
+        "charm:mass_grams(50)\n"
+        "ccb.content.add(charm)",
+        "local ccb = require(\"ccb\")\n"
+        "-- Create an item builder and wrap its display name for localization\n"
+        "local charm = ccb.content.Item {\n"
+        "    id = \"my_charm\",\n"
+        "    name = ccb.content.text(\"purification tag\"),\n"
+        "    symbol = \"*\",\n"
+        "}\n"
+        "-- Set mass in grams (50 g), then stage it into the current mod transaction\n"
         "charm:mass_grams(50)\n"
         "ccb.content.add(charm)",
     ),
@@ -1918,6 +1998,13 @@ CONTENT_GROUP_EXAMPLES: dict[str, tuple[str, str, str]] = {
         "在 `*.data.lua` 静态配置文件里直接调用 `define_*`，无需再调用 `add(...)`：",
         "Call `define_*` directly inside `*.data.lua` static data files (no `add(...)` needed):",
         "local ccb = require(\"ccb\")\n"
+        "-- define_* 会直接把静态配置表登记进内容库，适合批量写在 .data.lua 中\n"
+        "ccb.content.define_ascii_art {\n"
+        "    id = \"my_badge\",\n"
+        "    lines = { \"<color_c_light_blue>[CCB]</color>\" },\n"
+        "}",
+        "local ccb = require(\"ccb\")\n"
+        "-- define_* registers a static table directly in .data.lua without add(...)\n"
         "ccb.content.define_ascii_art {\n"
         "    id = \"my_badge\",\n"
         "    lines = { \"<color_c_light_blue>[CCB]</color>\" },\n"
@@ -1927,6 +2014,12 @@ CONTENT_GROUP_EXAMPLES: dict[str, tuple[str, str, str]] = {
         "用 `edit_*` 打开已有条目，只改动你想修改的字段：",
         "Use `edit_*` to tweak specific fields of an existing definition:",
         "local ccb = require(\"ccb\")\n"
+        "-- 打开原版净水（water_clean），仅把价格改为 250 美分（2.50 美元），其余属性保留\n"
+        "local patch = ccb.content.edit_item(\"water_clean\")\n"
+        "patch:price_cents(250)\n"
+        "ccb.content.edit(patch)",
+        "local ccb = require(\"ccb\")\n"
+        "-- Patch vanilla water_clean: change price to 250 cents ($2.50), keep other fields\n"
         "local patch = ccb.content.edit_item(\"water_clean\")\n"
         "patch:price_cents(250)\n"
         "ccb.content.edit(patch)",
@@ -1935,7 +2028,14 @@ CONTENT_GROUP_EXAMPLES: dict[str, tuple[str, str, str]] = {
         "用 `upsert_*` 声明条目：已有同名 ID 就更新，没有就新建一份：",
         "Use `upsert_*` to update an entry if its ID exists, or create a new one:",
         "local ccb = require(\"ccb\")\n"
+        "-- 若 my_group 已由前置 Mod 定义则原地更新，否则自动新建该建造分组\n"
         "local cg = ccb.content.upsert_construction_group(\"my_group\")\n"
+        "cg:name(ccb.content.text(\"Purifier Assembly\"))\n"
+        "ccb.content.upsert(cg)",
+        "local ccb = require(\"ccb\")\n"
+        "-- Update 'my_group' if another mod defined it, or create it fresh\n"
+        "local cg = ccb.content.upsert_construction_group(\"my_group\")\n"
+        "cg:name(ccb.content.text(\"Purifier Assembly\"))\n"
         "ccb.content.upsert(cg)",
     ),
 }
@@ -3678,7 +3778,13 @@ def render_function_cards(
                         lines.append(f"    - {type_disp}")
 
         snippet = snippets.get(key)
-        if isinstance(snippet, dict) and snippet.get("code"):
+        code_key = "code" if language == "zh_CN" else "code_en"
+        snippet_code = (
+            (snippet.get(code_key) or snippet.get("code"))
+            if isinstance(snippet, dict)
+            else None
+        )
+        if snippet_code:
             title_key = "title_zh" if language == "zh_CN" else "title_en"
             stitle = snippet.get(title_key, "")
             if stitle:
@@ -3688,7 +3794,7 @@ def render_function_cards(
                 lines.append(f"- **{strings['example_label']}**")
             lines.append("")
             lines.append("  ```lua")
-            for code_line in str(snippet["code"]).rstrip("\n").splitlines():
+            for code_line in str(snippet_code).rstrip("\n").splitlines():
                 lines.append(f"  {code_line}" if code_line else "")
             lines.append("  ```")
         lines.append("")
@@ -3710,8 +3816,10 @@ def render_content_group_table(
     lines: list[str] = []
     ex = CONTENT_GROUP_EXAMPLES.get(group_key)
     if ex:
-        ex_zh, ex_en, ex_code = ex
-        lines.extend([ex_zh if language == "zh_CN" else ex_en, "", "```lua", ex_code, "```", ""])
+        ex_zh, ex_en, ex_code_zh, ex_code_en = ex
+        ex_intro = ex_zh if language == "zh_CN" else ex_en
+        ex_code = ex_code_zh if language == "zh_CN" else ex_code_en
+        lines.extend([ex_intro, "", "```lua", ex_code, "```", ""])
     headers = strings["content_table_headers"]
     lines.extend(
         [
@@ -4231,8 +4339,9 @@ def render_services_directory(
     lines = [f"> {strings['services_contract_note']}", ""]
     ex = SERVICE_VOLUME_EXAMPLES.get("services")
     if ex:
-        ex_zh, ex_en, ex_code = ex
+        ex_zh, ex_en, ex_code_zh, ex_code_en = ex
         ex_title = ex_zh if language == "zh_CN" else ex_en
+        ex_code = ex_code_zh if language == "zh_CN" else ex_code_en
         lines.extend([f"**{ex_title}**", "", "```lua", ex_code, "```", ""])
     lines.extend(
         [
@@ -4285,10 +4394,10 @@ def render_services_topic_header(
     lines = [f"> {strings['services_contract_note']}", ""]
     ex = SERVICE_VOLUME_EXAMPLES.get(slug)
     if ex:
-        ex_zh, ex_en, ex_code = ex
-        lines.extend(
-            [f"**{ex_zh if language == 'zh_CN' else ex_en}**", "", "```lua", ex_code, "```", ""]
-        )
+        ex_zh, ex_en, ex_code_zh, ex_code_en = ex
+        ex_title = ex_zh if language == "zh_CN" else ex_en
+        ex_code = ex_code_zh if language == "zh_CN" else ex_code_en
+        lines.extend([f"**{ex_title}**", "", "```lua", ex_code, "```", ""])
     lines.extend(
         [
             f"## {strings['quick_lookup_title']}",

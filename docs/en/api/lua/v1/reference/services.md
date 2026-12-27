@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d4f29ca3e72164ee031c873977c0195b5bd89a135f36e27f93af35b17ef870f4
+translation_source_fingerprint: 9e164494c4bde342b4fa797bd105e87f9857d6c1afddec3a850dcc287a32cfeb
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -68,7 +68,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Your day-to-day gameplay toolbox: 68 `ccb.services.*` sub-modules organized into 6 topic pages, plus 22 top-level shortcut functions right below.
 
-[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Scripting Gameplay Logic](../../../../mods/scripting-and-services.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Character Stats, Skills & Actions](../../../../mods/scripting-and-services.md) · [Mod Tutorials](../../../../mods/index.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=1 volume_functions=22 -->
 
@@ -78,9 +78,11 @@ Your day-to-day gameplay toolbox: 68 `ccb.services.*` sub-modules organized into
 
 ```lua
 local ccb = require("ccb")
+-- Grab a temporary handle to the active avatar (invalid before world load)
 local avatar = ccb.services.handles.avatar()
-if avatar then
-    ccb.services.message("Mod 已就绪！当前回合：" .. ccb.services.turn())
+if avatar and avatar:is_valid() then
+    -- Print the current turn counter to the message log
+    ccb.services.message("Mod ready! Current turn: " .. ccb.services.turn())
 end
 ```
 
@@ -230,7 +232,8 @@ Perform the message operation on `CcbPlatformServices`.
 
   ```lua
   local ccb = require("ccb")
-  ccb.services.message("欢迎回来！现在是第 " .. tostring(ccb.services.turn()) .. " 回合。")
+  -- Print a status line to the in-game message log
+  ccb.services.message("Welcome back! Turn: " .. tostring(ccb.services.turn()))
   ```
 
 <!-- ccb-lua-function:CcbPlatformServices.missions_snapshot -->
@@ -308,10 +311,11 @@ Translate runtime text using the current game language. Available after world_re
     - `context` (<code>string</code>, optional) — Literal disambiguation context.
 - **Returns**
     - <code>string</code>
-- **Example** (Translate text with context)
+- **Example** (Translate text using active game locale)
 
   ```lua
   local ccb = require("ccb")
+  -- Translate runtime text using the player's active language catalog
   local text = ccb.services.translate("Charge complete")
   ```
 
@@ -341,6 +345,7 @@ Perform the turn operation on `CcbPlatformServices`.
 
   ```lua
   local ccb = require("ccb")
+  -- Read the current game turn count
   local now = ccb.services.turn()
   ```
 

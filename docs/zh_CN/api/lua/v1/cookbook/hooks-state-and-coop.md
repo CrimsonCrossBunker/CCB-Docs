@@ -42,7 +42,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b22e0376ff96649c163492adb1a5f29e7cc0b20178769a091c01b70c556269c2
+translation_source_fingerprint: e62804451f2f6b994fe0cd817b2000167992884766e63646702cc99de66d7887
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 depends_on: []
@@ -111,14 +111,17 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_on_char_ready", function(payload)
+    -- 每次角色初始化或读档恢复时先校验存活句柄有效
     local actor = payload.actors and payload.actors.character
     if not actor or not actor:is_valid() then return end
+    -- new_character 为 true 代表新建角色（读档为 false），将一次性标记存进该角色专属的 state.character
     if payload.new_character and ccb.state.character.get("starter_kit") == nil then
         ccb.state.character.set("starter_kit", true)
         ccb.services.characters.add_msg_if_player(actor, "%s", "净水协议终端已绑定当前角色。")
     end
 end, 1)
 
+-- 订阅内置角色就绪事件（末尾参数 1 为处理器载荷版本号）
 ccb.runtime.on("character_ready", "my_on_char_ready")
 ```
 
@@ -152,14 +155,17 @@ ccb.runtime.on("character_ready", "my_on_char_ready")
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_track_melee", function(payload)
+    -- 校验攻击者句柄有效，且仅对人类角色（玩家或 NPC）统计个人近战命中次数
     local attacker = payload.attacker
     if not attacker or not attacker:is_valid() then return end
     if attacker.subtype == "avatar" or attacker.subtype == "npc" then
+        -- 键不存在时按默认值 0 起算，写回当前角色的持久状态表
         local hits = ccb.state.character.get("my_melee_hits", 0) + 1
         ccb.state.character.set("my_melee_hits", hits)
     end
 end, 1)
 
+-- observe 只读钩子忽略返回值；priority 默认为 0（数值越大越先执行）
 ccb.runtime.hook("on_creature_melee_attacked", "my_track_melee", { priority = 0 })
 ```
 
@@ -171,8 +177,10 @@ ccb.runtime.hook("on_creature_melee_attacked", "my_track_melee", { priority = 0 
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_block_move", function(payload)
+    -- 移动主体失效时直接放行（返回 true 表示不干预）
     local mover = payload.character
     if not mover or not mover:is_valid() then return true end
+    -- 读取该角色私有锚定状态（默认 false）；若开启则返回 { allow = false } 否决本次移动
     if ccb.state.character.get("my_anchored", false) then
         ccb.services.characters.add_msg_if_player(mover, "%s", "重力锚已锁定，你暂时无法移动。")
         return { allow = false }
@@ -180,6 +188,7 @@ ccb.runtime.handler("my_block_move", function(payload)
     return true
 end, 1)
 
+-- 设为 priority = 10，使其先于默认优先级（0）的钩子运行
 ccb.runtime.hook("on_character_try_move", "my_block_move", { priority = 10 })
 ```
 
@@ -187,12 +196,14 @@ ccb.runtime.hook("on_character_try_move", "my_block_move", { priority = 10 })
 
 ```lua
 ccb.runtime.handler("my_second_wind", function(payload)
+    -- 若更高优先级的 Mod 已经拦下本次致死（allowed == false），直接退出以免白扣本 Mod 的免死次数
     if payload.results and payload.results.allowed == false then return true end
     local actor = payload.character
     if not actor or not actor:is_valid() then return true end
     if not ccb.state.character.get("my_saved_once", false) then
         ccb.state.character.set("my_saved_once", true)
         ccb.services.characters.add_msg_if_player(actor, "%s", "应急稳定器替你挡下了致命一击！")
+        -- 返回 { allow = false } 阻止死亡，引擎会将所有要害部位恢复至至少 1 点生命值
         return { allow = false }
     end
     return true
@@ -236,12 +247,13 @@ ccb.runtime.hook("on_avatar_fatal", "my_second_wind", { priority = 100 })
 下面演示基础 Mod 定义一个治疗动作插口，并在运行时安全调用：
 
 ```lua
--- 基础 Mod (my_core/main.lua)：定义可扩展的动作钩子
+-- 基础 Mod (my_core/main.lua)：在 hooks_frozen 之前定义可扩展的动作钩子
 local hooks = require("ccb_hooks")
 
 hooks.define {
     id = "my_core:relay.purify_dose",
     kind = "action",
+    -- actor 必填，bonus 末尾带 ? 表示可选整数（未传时在 run 内回退为 0）
     params = { actor = "character", bonus = "integer?" },
     when = function(p) return p.actor:is_valid() end,
     run = function(p)
@@ -254,10 +266,11 @@ hooks.define {
 附属扩展 Mod 无需复制基础 Mod 代码，只需声明依赖并用 `hooks.wrap` 在外层包裹增强（或用 `hooks.override` 替换 `when` / `run`）：
 
 ```lua
--- 扩展 Mod (my_addon/main.lua)：用 wrap 无冲突叠加效果
+-- 扩展 Mod (my_addon/main.lua)：用洋葱模型 wrap 无冲突叠加效果
 local hooks = require("ccb_hooks")
 
 hooks.wrap("my_core:relay.purify_dose", function(next_fn, p)
+    -- 先改写传入参数，调用 next_fn(p) 执行内层基础逻辑，再将返回剂量翻倍
     p.bonus = (p.bonus or 0) + 5
     local result = next_fn(p)
     return result * 2
@@ -331,6 +344,7 @@ end, 1)
 local ccb = require("ccb")
 
 local function scan_all_world_keys()
+    -- 仅在 world_ready 之后调用；cursor = nil 表示从字典序第一个键开始分页（单页上限 1..200，默认 20）
     local cursor = nil
     while true do
         local page = ccb.state.world.keys(cursor, 100)
@@ -340,6 +354,7 @@ local function scan_all_world_keys()
                 ccb.services.message("显式空值键：" .. key)
             end
         end
+        -- 未被截断（truncated == false）或无下一页游标时结束遍历
         if not page.truncated or not page.next_after then break end
         cursor = page.next_after
     end
@@ -354,11 +369,12 @@ end
 ```lua
 local ccb = require("ccb")
 
--- 1) 升级 ccb.state.world 数据结构：在 world_ready 检查自定义 schema_version
+-- 1) 升级 ccb.state.world 数据结构：在 world_ready 检查自定义 schema_version（旧档不存在时回退为 0）
 ccb.runtime.handler("my_migrate_world_state", function()
     local ver = ccb.state.world.get("schema_version", 0)
     if ver < 2 then
         local old_count = ccb.state.world.get("relay_count", 0)
+        -- 迁移为稠密数组结构，赋 nil 删除废弃旧键，并写入新版本号 2
         ccb.state.world.set("relay_stats", { old_count, 0 })
         ccb.state.world.set("relay_count", nil)
         ccb.state.world.set("schema_version", 2)
@@ -366,7 +382,7 @@ ccb.runtime.handler("my_migrate_world_state", function()
 end, 1)
 ccb.runtime.on("world_ready", "my_migrate_world_state")
 
--- 2) 升级持久定时任务载荷：将 v1 任务无缝迁移到 v2 处理器
+-- 2) 升级持久定时任务载荷：处理器声明版本 2，读入旧档 v1 任务时先自动转换字段结构
 ccb.runtime.handler("my_decay_tick", function(task) end, 2)
 ccb.runtime.migrate_task_payload("my_decay_tick", 1, 2, function(payload)
     return { stacks = payload.count or 1, tier = 1 }
@@ -405,6 +421,7 @@ end, 1)
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_good_shield", function(payload)
+    -- 每次执行现取当前动作角色并校验 :is_valid()，彻底杜绝跨读档或换身体后的 stale_avatar_identity
     local actor = payload.character
     if not actor or not actor:is_valid() then return end
     ccb.state.character.set("shield_on", true)
@@ -427,6 +444,7 @@ end, 1)
 local ccb = require("ccb")
 
 ccb.runtime.handler("my_use_supply_crate", function(ctx)
+    -- 物品 on_use 返回消耗的充能数：操作者无效时返回 0（不扣充能）
     local actor = ctx.character
     if not actor or not actor:is_valid() then return 0 end
 
@@ -434,14 +452,16 @@ ccb.runtime.handler("my_use_supply_crate", function(ctx)
         { id = "water", label = "净水补给包", description = "随机获得 1~3 瓶净水" },
         { id = "med", label = "医疗急救包", description = "获得绷带与消毒棉" },
     })
-    if choice == nil then return 0 end -- 玩家取消、无界面测试或不可交互时安全退出，不扣充能
+    if choice == nil then return 0 end -- 玩家按 Esc 取消、无头测试或不可交互时安全退出，消耗 0 点充能
 
     if choice == "water" then
+        -- 必须走 services.random.int 保证录像回放与多人联机随机结果严格一致（严禁用 math.random）
         local count = ccb.services.random.int(1, 3)
         ccb.services.inventory.give(actor, ccb.services.types.id("item", "water_clean"), count)
     else
         ccb.services.inventory.give(actor, ccb.services.types.id("item", "bandage"), 2)
     end
+    -- 成功拆封，扣除 1 点道具充能
     return 1
 end, 1)
 ```
