@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.lifecycle-and-architecture
-title: Lua Platform v1：两阶段生命周期与运行时架构
+title: 加载顺序与存档规则
 language: zh_CN
 status: active
 doc_type: explanation

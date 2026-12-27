@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: getting-started.first-contribution
-title: 第一次贡献（三轨新人导航）
+title: 新人参与指南
 language: zh_CN
 status: active
 doc_type: tutorial

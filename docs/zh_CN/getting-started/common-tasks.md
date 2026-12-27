@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: getting-started.common-tasks
-title: 常见开发与 Mod 任务速查
+title: 常见任务速查
 language: zh_CN
 status: active
 doc_type: reference

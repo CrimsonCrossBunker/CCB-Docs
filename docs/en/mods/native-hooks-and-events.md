@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.native-hooks-and-events
-title: Native Hook Engine & Event-Driven Modding
+title: Events & Hooks
 language: en
 status: active
 doc_type: tutorial

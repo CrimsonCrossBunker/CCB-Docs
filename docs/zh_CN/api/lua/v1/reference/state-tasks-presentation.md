@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.state-tasks-presentation
-title: 状态、任务与界面表现
+title: 存档、定时与弹窗
 language: zh_CN
 status: active
 doc_type: generated-api
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d6309fecde87415dc1750fe79de812f70e877b43dbcb86c8339a0af6bdb23be4
+translation_source_fingerprint: 8917568375b248c1eeb17dee8007d5919cd44197ab470ffe828fc9b17446d80b
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -64,16 +64,15 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.state-tasks-presentation%29%3A+&body=Document+ID%3A+api.lua.v1.reference.state-tasks-presentation%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 状态、任务与界面表现
+# 存档、定时与弹窗
 
-本卷收录三件最实用的工具：跨存档保存数据（`ccb.state`）、过几回合自动执行（`ccb.tasks`）、以及弹出选项框/输入框/画布窗口（`ccb.presentation`）。
+跨存档保存数据（`ccb.state`）、过几回合自动执行任务（`ccb.tasks`）、以及弹出选项框、输入框和画布窗口（`ccb.presentation`）。
 
-[Mod API 字典首页](../index.md) · [快速速查表](../cheatsheet.md) · [游戏事件与钩子字典](../hooks-reference.md) · [入门总览](../overview.md) · [按 A–Z 查全部](class-index.md) · 配套教程: [状态、任务与非阻塞 UI](../../../../mods/scripting-and-services.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [给游戏写逻辑](../../../../mods/scripting-and-services.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=17 volume_functions=32 -->
-**字典分卷:** [入口与核心类型](entrypoint-and-core.md) · [内容定义与构建器 (ccb.content)](content.md) · [运行时与事件载荷 (ccb.runtime)](runtime-and-events.md) · [领域服务接口 (ccb.services)](services.md) · [NPC 对话系统 (ccb.dialogue)](dialogue.md) · **状态、任务与界面表现** · [完整类、函数与 A–Z 索引](class-index.md)
 
-## 存档数据、定时任务与弹窗界面一览
+## 存档数据、定时任务与弹窗一览
 
 | 入口 | 类型 | 函数数 |
 | --- | --- | --- |
@@ -95,8 +94,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>character</code> | <code>CcbPlatformStateScope</code> | 当前角色独立的持久存储作用域。 |
-| <code>world</code> | <code>CcbPlatformStateScope</code> | 整个存档共享的世界持久存储作用域。 |
+| <code>character</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | 当前角色独立的持久存储作用域。 |
+| <code>world</code> | [<code>CcbPlatformStateScope</code>](#ccbplatformstatescope) | 整个存档共享的世界持久存储作用域。 |
 
 ### CcbPlatformStateScope
 
@@ -113,8 +112,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 从当前存档作用域（`world` 或 `character`）读取一个已保存的键值。
 
 - **参数**
-    - `key`（`string`，**必填**）：键名（建议带 Mod 前缀，例如 `"my_mod.count"`）。
-    - `fallback`（`boolean|integer|number|string|NullValue|TripointCoord|any[]`，可选）：可选默认值；键不存在时返回该值（不填则返回 `nil`）。
+    - `key`（<code>string</code>）— 键名（建议带 Mod 前缀，例如 `"my_mod.count"`）。
+    - `fallback`（<code>boolean|integer|number|string|NullValue|TripointCoord|any[]</code>，可选）— 可选默认值；键不存在时返回该值（不填则返回 `nil`）。
 - **返回值**
     - 返回保存的值，或 `fallback` / `nil`。
 - **常见用法**（读取保存值并提供默认值）
@@ -130,8 +129,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按分页方式列出当前作用域中已保存的键名。
 
 - **参数**
-    - `after_key`（`string`，可选）：可选游标；传上一页返回的 `next_after` 继续翻页。
-    - `requested_limit`（`integer`，可选）：可选的单页最多返回键数。
+    - `after_key`（<code>string</code>，可选）— 可选游标；传上一页返回的 `next_after` 继续翻页。
+    - `requested_limit`（<code>integer</code>，可选）— 可选的单页最多返回键数。
 - **返回值**
     - 返回 `CcbPlatformStateKeyPage` 分页表。
 - **常见用法**（分页列出当前作用域的所有键名）
@@ -150,8 +149,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 往当前存档作用域写入或删除一个键值（注意不要存入 `GameHandle` 或函数）。
 
 - **参数**
-    - `key`（`string`，**必填**）：键名（最多 256 字节）。
-    - `value`（`boolean|integer|number|string|NullValue|TripointCoord|any[]|nil`，**必填**）：支持数字、布尔、字符串、绝对坐标、稠密数组或 `services.types.null`；传 `nil` 会删除该键。
+    - `key`（<code>string</code>）— 键名（最多 256 字节）。
+    - `value`（<code>boolean|integer|number|string|NullValue|TripointCoord|any[]|nil</code>）— 支持数字、布尔、字符串、绝对坐标、稠密数组或 `services.types.null`；传 `nil` 会删除该键。
 - **返回值**
     - 无返回值。
 - **常见用法**（写入一个可跨存档保存的计数器）
@@ -175,7 +174,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | --- | --- | --- |
 | <code>items</code> | <code>string[]</code> | 当前页返回的结果数组。 |
 | <code>total</code> | <code>integer</code> | 匹配条件的总条目数。 |
-| <code>matched</code> | <code>integer</code> | 数值配置：设置或读取「匹配」。 |
+| <code>matched</code> | <code>integer</code> | 匹配的数值。 |
 | <code>returned</code> | <code>integer</code> | 当前这一页实际返回的条目数。 |
 | <code>limit</code> | <code>integer</code> | 本次查询允许返回的最大条数。 |
 | <code>truncated</code> | <code>boolean</code> | 结果是否因超过上限而被截断。 |
@@ -196,13 +195,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 预约一个跨存档的延时定时任务，在指定回合后执行一次指定回调。
 
 - **参数**
-    - `turns`（`integer`，**必填**）：延迟的回合数。
-    - `handler_id`（`string`，**必填**）：已登记的回调名称。
-    - `payload`（`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的自定义参数表（仅限可保存类型）。
-    - `payload_version`（`integer`，可选）：可选的数据版本号（配合读档迁移使用）。
-    - `scope`（`'character'|'world'`，可选）：可选作用域：`'character'` 或 `'world'`。
-    - `actor`（`GameHandle`，可选）：可选的目标对象 `GameHandle`（如主角）。
-    - `participants`（`table<string, GameHandle>`，可选）：可选的其他参与实体映射表。
+    - `turns`（<code>integer</code>）— 延迟的回合数。
+    - `handler_id`（<code>string</code>）— 已登记的回调名称。
+    - `payload`（<code>table&lt;string, boolean|integer|number|string|NullValue|TripointCoord|any[]&gt;</code>，可选）— 可选的自定义参数表（仅限可保存类型）。
+    - `payload_version`（<code>integer</code>，可选）— 可选的数据版本号（配合读档迁移使用）。
+    - `scope`（<code>&#x27;character&#x27;|&#x27;world&#x27;</code>，可选）— 可选作用域：`'character'` 或 `'world'`。
+    - `actor`（[<code>GameHandle</code>](entrypoint-and-core.md#gamehandle)，可选）— 可选的目标对象 `GameHandle`（如主角）。
+    - `participants`（<code>table&lt;string, GameHandle&gt;</code>，可选）— 可选的其他参与实体映射表。
 - **返回值**
     - 返回任务整数 ID `task_id`，可用于取消或查询。
 - **常见用法**（10 回合后执行一次定时任务）
@@ -221,8 +220,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 快捷方法：若干回合后针对当前主角触发一次回调（不带自定义数据）。
 
 - **参数**
-    - `turns`（`integer`，**必填**）：延迟的回合数。
-    - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `turns`（<code>integer</code>）— 延迟的回合数。
+    - `handler_id`（<code>string</code>）— 已登记的回调名称。
 - **返回值**
     - 无返回值。
 
@@ -232,10 +231,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 快捷方法：若干回合后针对指定角色触发一次回调，并可附带简单数据。
 
 - **参数**
-    - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
-    - `turns`（`integer`，**必填**）：延迟的回合数。
-    - `handler_id`（`string`，**必填**）：已登记的回调名称。
-    - `data`（`table<string,boolean|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的简单键值表。
+    - `character`（[<code>GameHandle</code>](entrypoint-and-core.md#gamehandle)）— 目标角色 `GameHandle`。
+    - `turns`（<code>integer</code>）— 延迟的回合数。
+    - `handler_id`（<code>string</code>）— 已登记的回调名称。
+    - `data`（<code>table&lt;string,boolean|number|string|NullValue|TripointCoord|any[]&gt;</code>，可选）— 可选的简单键值表。
 - **返回值**
     - 无返回值。
 
@@ -245,7 +244,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 根据任务 ID 取消尚未执行完的定时任务。
 
 - **参数**
-    - `task_id`（`integer`，**必填**）：由 `after` 或 `every` 返回的任务编号。
+    - `task_id`（<code>integer</code>）— 由 `after` 或 `every` 返回的任务编号。
 - **返回值**
     - 成功找到并取消返回 `true`，否则返回 `false`。
 - **常见用法**（取消已预约的定时任务）
@@ -261,8 +260,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 快捷方法：只有当主角还没有同名待执行任务时，才预约一次定时任务。
 
 - **参数**
-    - `turns`（`integer`，**必填**）：延迟的回合数。
-    - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `turns`（<code>integer</code>）— 延迟的回合数。
+    - `handler_id`（<code>string</code>）— 已登记的回调名称。
 - **返回值**
     - 无返回值。
 
@@ -272,13 +271,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 预约一个跨存档的周期性定时任务，每隔指定回合重复执行一次。
 
 - **参数**
-    - `interval_turns`（`integer`，**必填**）：每次执行间隔的回合数。
-    - `handler_id`（`string`，**必填**）：已登记的回调名称。
-    - `payload`（`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的自定义参数表。
-    - `payload_version`（`integer`，可选）：可选的数据版本号。
-    - `scope`（`'character'|'world'`，可选）：可选作用域：`'character'` 或 `'world'`。
-    - `actor`（`GameHandle`，可选）：可选的目标对象 `GameHandle`。
-    - `participants`（`table<string, GameHandle>`，可选）：可选的其他参与实体映射表。
+    - `interval_turns`（<code>integer</code>）— 每次执行间隔的回合数。
+    - `handler_id`（<code>string</code>）— 已登记的回调名称。
+    - `payload`（<code>table&lt;string, boolean|integer|number|string|NullValue|TripointCoord|any[]&gt;</code>，可选）— 可选的自定义参数表。
+    - `payload_version`（<code>integer</code>，可选）— 可选的数据版本号。
+    - `scope`（<code>&#x27;character&#x27;|&#x27;world&#x27;</code>，可选）— 可选作用域：`'character'` 或 `'world'`。
+    - `actor`（[<code>GameHandle</code>](entrypoint-and-core.md#gamehandle)，可选）— 可选的目标对象 `GameHandle`。
+    - `participants`（<code>table&lt;string, GameHandle&gt;</code>，可选）— 可选的其他参与实体映射表。
 - **返回值**
     - 返回任务整数 ID `task_id`。
 - **常见用法**（每隔 30 回合重复执行）
@@ -294,7 +293,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按任务 ID 读取单个定时任务的当前状态与剩余回合。
 
 - **参数**
-    - `id`（`integer`，**必填**）：任务整数编号。
+    - `id`（<code>integer</code>）— 任务整数编号。
 - **返回值**
     - 存在时返回 `CcbPlatformTaskSnapshot`，不存在时返回 `nil`。
 
@@ -304,7 +303,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查当前主角是否已经排着同名的定时任务。
 
 - **参数**
-    - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `handler_id`（<code>string</code>）— 已登记的回调名称。
 - **返回值**
     - 已有排队任务返回 `true`，否则返回 `false`。
 
@@ -314,8 +313,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查指定角色是否已经排着同名的定时任务。
 
 - **参数**
-    - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
-    - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `character`（[<code>GameHandle</code>](entrypoint-and-core.md#gamehandle)）— 目标角色 `GameHandle`。
+    - `handler_id`（<code>string</code>）— 已登记的回调名称。
 - **返回值**
     - 存在返回 `true`，否则返回 `false`。
 
@@ -325,9 +324,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按条件分页查看当前排队的定时任务。
 
 - **参数**
-    - `handler_id`（`string`，可选）：可选，仅筛选某个回调名。
-    - `scope`（`string`，可选）：可选，仅筛选 `'world'` 或 `'character'`。
-    - `requested_limit`（`integer`，可选）：可选的单页返回上限。
+    - `handler_id`（<code>string</code>，可选）— 可选，仅筛选某个回调名。
+    - `scope`（<code>string</code>，可选）— 可选，仅筛选 `'world'` 或 `'character'`。
+    - `requested_limit`（<code>integer</code>，可选）— 可选的单页返回上限。
 - **返回值**
     - 返回 `CcbPlatformTaskPage` 分页表。
 
@@ -337,8 +336,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 查找某个回调名下一次即将到期的定时任务。
 
 - **参数**
-    - `handler_id`（`string`，**必填**）：要查询的回调名称。
-    - `scope`（`string`，可选）：可选作用域筛选。
+    - `handler_id`（<code>string</code>）— 要查询的回调名称。
+    - `scope`（<code>string</code>，可选）— 可选作用域筛选。
 - **返回值**
     - 存在时返回 `CcbPlatformTaskSnapshot`，否则返回 `nil`。
 
@@ -354,22 +353,22 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | <code>id</code> | <code>integer</code> | 唯一标识 ID。 |
-| <code>due_turn</code> | <code>integer</code> | 数值配置：设置或读取「到期回合」。 |
-| <code>overdue_turns</code> | <code>integer</code> | 数值配置：设置或读取「逾期回合数」。 |
-| <code>recurring</code> | <code>boolean</code> | 布尔开关：设置或读取「周期性」。 |
-| <code>interval_turns</code> | <code>integer</code> | 数值配置：设置或读取「间隔回合数」。 |
-| <code>next_due_turn?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「下一个到期回合」。 |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 选项取值：设置或读取「所属方」。 |
-| <code>owner_mod_id</code> | <code>string</code> | 文本或 ID：设置或读取「所属方 Mod ID」。 |
-| <code>actor?</code> | <code>GameHandle</code> | 临时引用编号（`GameHandle`）（可选）：设置或读取「角色」。 |
-| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 选项取值（可选）：设置或读取「角色类型」。 |
-| <code>actor_character_id?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色 ID」。 |
-| <code>actor_item_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色物品唯一编号」。 |
-| <code>actor_monster_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色怪物唯一编号」。 |
-| <code>actor_vehicle_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色载具唯一编号」。 |
-| <code>participants</code> | <code>table&lt;string, GameHandle&gt;</code> | 映射配置表：设置或读取「参与者」。 |
-| <code>payload_version</code> | <code>integer</code> | 数值配置：设置或读取「附加数据版本」。 |
-| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 映射配置表：设置或读取「附加数据」。 |
+| <code>due_turn</code> | <code>integer</code> | 到期回合的数值。 |
+| <code>overdue_turns</code> | <code>integer</code> | 逾期回合数（数值）。 |
+| <code>recurring</code> | <code>boolean</code> | 是否开启周期性。 |
+| <code>interval_turns</code> | <code>integer</code> | 间隔回合数（数值）。 |
+| <code>next_due_turn?</code> | <code>integer</code> | 下一个到期回合的数值。 |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 对应所属方的配置项。 |
+| <code>owner_mod_id</code> | <code>string</code> | 所属方 Mod ID。 |
+| <code>actor?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | 角色的临时句柄。 |
+| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 对应角色类型的配置项。 |
+| <code>actor_character_id?</code> | <code>integer</code> | 角色 ID的数值。 |
+| <code>actor_item_uid?</code> | <code>integer</code> | 角色物品唯一编号的数值。 |
+| <code>actor_monster_uid?</code> | <code>integer</code> | 角色怪物唯一编号的数值。 |
+| <code>actor_vehicle_uid?</code> | <code>integer</code> | 角色载具唯一编号的数值。 |
+| <code>participants</code> | <code>table&lt;string, GameHandle&gt;</code> | 参与者键值表。 |
+| <code>payload_version</code> | <code>integer</code> | 附加数据版本的数值。 |
+| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 附加数据键值表。 |
 
 ### PlatformTaskMigration
 
@@ -382,11 +381,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>task_id</code> | <code>integer</code> | 数值配置：设置或读取「任务 ID」。 |
-| <code>handler_id</code> | <code>string</code> | 文本或 ID：设置或读取「回调 ID」。 |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 选项取值：设置或读取「所属方」。 |
-| <code>from_version</code> | <code>integer</code> | 数值配置：设置或读取「起始版本」。 |
-| <code>to_version</code> | <code>integer</code> | 数值配置：设置或读取「到版本」。 |
+| <code>task_id</code> | <code>integer</code> | 任务 ID的数值。 |
+| <code>handler_id</code> | <code>string</code> | 回调 ID。 |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 对应所属方的配置项。 |
+| <code>from_version</code> | <code>integer</code> | 起始版本的数值。 |
+| <code>to_version</code> | <code>integer</code> | 到版本的数值。 |
 
 ### CcbPlatformTaskSnapshot
 
@@ -400,27 +399,27 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | <code>id</code> | <code>integer</code> | 唯一标识 ID。 |
-| <code>handler</code> | <code>string</code> | 文本或 ID：设置或读取「回调」。 |
-| <code>due_turn</code> | <code>integer</code> | 数值配置：设置或读取「到期回合」。 |
-| <code>remaining_turns</code> | <code>integer</code> | 数值配置：设置或读取「剩余回合数」。 |
-| <code>overdue_turns</code> | <code>integer</code> | 数值配置：设置或读取「逾期回合数」。 |
-| <code>recurring</code> | <code>boolean</code> | 布尔开关：设置或读取「周期性」。 |
-| <code>interval_turns</code> | <code>integer</code> | 数值配置：设置或读取「间隔回合数」。 |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 选项取值：设置或读取「所属方」。 |
-| <code>owner_mod_id</code> | <code>string</code> | 文本或 ID：设置或读取「所属方 Mod ID」。 |
-| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 选项取值（可选）：设置或读取「角色类型」。 |
-| <code>actor_character_id?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色 ID」。 |
-| <code>actor_item_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色物品唯一编号」。 |
-| <code>actor_item_pending</code> | <code>boolean</code> | 布尔开关：设置或读取「角色物品待定」。 |
-| <code>actor_monster_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色怪物唯一编号」。 |
-| <code>actor_monster_pending</code> | <code>boolean</code> | 布尔开关：设置或读取「角色怪物待定」。 |
-| <code>actor_vehicle_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色载具唯一编号」。 |
-| <code>actor_vehicle_pending</code> | <code>boolean</code> | 布尔开关：设置或读取「角色载具待定」。 |
-| <code>participants</code> | <code>table&lt;string, CcbPlatformTaskParticipantDescriptor&gt;</code> | 映射配置表：设置或读取「参与者」。 |
-| <code>payload_version</code> | <code>integer</code> | 数值配置：设置或读取「附加数据版本」。 |
-| <code>handler_available</code> | <code>boolean</code> | 布尔开关：设置或读取「回调可用」。 |
-| <code>payload_current</code> | <code>boolean</code> | 布尔开关：设置或读取「附加数据当前」。 |
-| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 映射配置表：设置或读取「附加数据」。 |
+| <code>handler</code> | <code>string</code> | 回调的名称或 ID。 |
+| <code>due_turn</code> | <code>integer</code> | 到期回合的数值。 |
+| <code>remaining_turns</code> | <code>integer</code> | 剩余回合数（数值）。 |
+| <code>overdue_turns</code> | <code>integer</code> | 逾期回合数（数值）。 |
+| <code>recurring</code> | <code>boolean</code> | 是否开启周期性。 |
+| <code>interval_turns</code> | <code>integer</code> | 间隔回合数（数值）。 |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 对应所属方的配置项。 |
+| <code>owner_mod_id</code> | <code>string</code> | 所属方 Mod ID。 |
+| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 对应角色类型的配置项。 |
+| <code>actor_character_id?</code> | <code>integer</code> | 角色 ID的数值。 |
+| <code>actor_item_uid?</code> | <code>integer</code> | 角色物品唯一编号的数值。 |
+| <code>actor_item_pending</code> | <code>boolean</code> | 是否开启角色物品待定。 |
+| <code>actor_monster_uid?</code> | <code>integer</code> | 角色怪物唯一编号的数值。 |
+| <code>actor_monster_pending</code> | <code>boolean</code> | 是否开启角色怪物待定。 |
+| <code>actor_vehicle_uid?</code> | <code>integer</code> | 角色载具唯一编号的数值。 |
+| <code>actor_vehicle_pending</code> | <code>boolean</code> | 是否开启角色载具待定。 |
+| <code>participants</code> | <code>table&lt;string, CcbPlatformTaskParticipantDescriptor&gt;</code> | 参与者键值表。 |
+| <code>payload_version</code> | <code>integer</code> | 附加数据版本的数值。 |
+| <code>handler_available</code> | <code>boolean</code> | 是否开启回调可用。 |
+| <code>payload_current</code> | <code>boolean</code> | 是否开启附加数据当前。 |
+| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 附加数据键值表。 |
 
 ### CcbPlatformTaskPage
 
@@ -450,12 +449,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>kind</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 选项取值：设置或读取「类型」。 |
-| <code>character_id?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色 ID」。 |
-| <code>item_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「物品唯一编号」。 |
-| <code>monster_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「怪物唯一编号」。 |
-| <code>vehicle_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「载具唯一编号」。 |
-| <code>pending</code> | <code>boolean</code> | 布尔开关：设置或读取「待定」。 |
+| <code>kind</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 对应类型的配置项。 |
+| <code>character_id?</code> | <code>integer</code> | 角色 ID的数值。 |
+| <code>item_uid?</code> | <code>integer</code> | 物品唯一编号的数值。 |
+| <code>monster_uid?</code> | <code>integer</code> | 怪物唯一编号的数值。 |
+| <code>vehicle_uid?</code> | <code>integer</code> | 载具唯一编号的数值。 |
+| <code>pending</code> | <code>boolean</code> | 是否开启待定。 |
 
 ### CcbPlatformPresentation
 
@@ -472,8 +471,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开一个可自定义绘制的简易交互窗口，每帧调用 `draw(ctx)`。
 
 - **参数**
-    - `options`（`PlatformCanvasOptions`，**必填**）：窗口配置（标题 `title`、宽高 `width`/`height`、帧率等）。
-    - `draw`（`fun(context: PlatformCanvasContext)`，**必填**）：绘制回调 `function(ctx)`，在里面调用 `ctx:rect`、`ctx:text`、`ctx:button` 等。
+    - `options`（[<code>PlatformCanvasOptions</code>](#platformcanvasoptions)）— 窗口配置（标题 `title`、宽高 `width`/`height`、帧率等）。
+    - `draw`（<code>fun(context: PlatformCanvasContext)</code>）— 绘制回调 `function(ctx)`，在里面调用 `ctx:rect`、`ctx:text`、`ctx:button` 等。
 - **返回值**
     - 窗口正常开启并结束时返回 `true`，无法打开时返回 `false`。
 - **常见用法**（打开一个带关闭按钮的简易画布）
@@ -494,8 +493,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出一个选项菜单让玩家点选，支持联机和回放。
 
 - **参数**
-    - `prompt`（`string`，**必填**）：显示在菜单顶部的提示语。
-    - `entries`（`PlatformChoice[]`，**必填**）：选项数组（每项为 `PlatformChoice`，含 `id` 和 `label`）。
+    - `prompt`（<code>string</code>）— 显示在菜单顶部的提示语。
+    - `entries`（<code>PlatformChoice[]</code>）— 选项数组（每项为 `PlatformChoice`，含 `id` 和 `label`）。
 - **返回值**
     - 玩家选中时返回该项的 `id` 字符串；取消时返回 `nil`。
 - **常见用法**（弹出让玩家二选一的菜单）
@@ -515,7 +514,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出一个“是/否”确认框。
 
 - **参数**
-    - `question`（`string`，**必填**）：询问玩家的问题文字。
+    - `question`（<code>string</code>）— 询问玩家的问题文字。
 - **返回值**
     - 选“是”返回 `true`，否则返回 `false`。
 - **常见用法**（弹出是/否确认框）
@@ -533,8 +532,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出一个文本输入框，让玩家输入文字或数字。
 
 - **参数**
-    - `prompt`（`string`，**必填**）：输入框提示标题。
-    - `options`（`PlatformTextInputOptions`，可选）：可选配置（默认文字、提示说明、长度上限和仅限数字）。
+    - `prompt`（<code>string</code>）— 输入框提示标题。
+    - `options`（[<code>PlatformTextInputOptions</code>](#platformtextinputoptions)，可选）— 可选配置（默认文字、提示说明、长度上限和仅限数字）。
 - **返回值**
     - 玩家确认时返回输入的字符串；取消时返回 `nil`。
 - **常见用法**（弹出文本输入框）
@@ -551,7 +550,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出一段消息提醒窗口（带默认确认）。
 
 - **参数**
-    - `message`（`string`，**必填**）：要展示的提示文本。
+    - `message`（<code>string</code>）— 要展示的提示文本。
 - **返回值**
     - 无返回值。
 
@@ -561,7 +560,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出消息并等待玩家按任意键关闭。
 
 - **参数**
-    - `message`（`string`，**必填**）：要展示的提示文本。
+    - `message`（<code>string</code>）— 要展示的提示文本。
 - **返回值**
     - 返回底层弹窗响应。
 
@@ -571,7 +570,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 用大号窗口显示较长的多行提示文本。
 
 - **参数**
-    - `message`（`string`，**必填**）：要展示的长文本。
+    - `message`（<code>string</code>）— 要展示的长文本。
 - **返回值**
     - 返回底层弹窗响应。
 
@@ -581,7 +580,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在屏幕顶部位置显示一条提示弹窗。
 
 - **参数**
-    - `message`（`string`，**必填**）：要展示的提示文本。
+    - `message`（<code>string</code>）— 要展示的提示文本。
 - **返回值**
     - 返回底层弹窗响应。
 
@@ -591,8 +590,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 通过表现层直接播放一段音效文件。
 
 - **参数**
-    - `file`（`string`，**必填**）：音效文件路径或 ID。
-    - `volume`（`integer`，可选）：可选音量整数。
+    - `file`（<code>string</code>）— 音效文件路径或 ID。
+    - `volume`（<code>integer</code>，可选）— 可选音量整数。
 - **返回值**
     - 无返回值。
 
@@ -638,13 +637,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 绘制一个可点击按钮，并返回玩家本帧是否点到了它。
 
 - **参数**
-    - `id`（`string`，**必填**）：按钮唯一标识。
-    - `label`（`string`，**必填**）：按钮上显示的文字。
-    - `x`（`number`，**必填**）：左上角横坐标。
-    - `y`（`number`，**必填**）：左上角纵坐标。
-    - `width`（`number`，**必填**）：按钮宽度。
-    - `height`（`number`，**必填**）：按钮高度。
-    - `request_focus`（`boolean`，可选）：是否把焦点默认放到该按钮上。
+    - `id`（<code>string</code>）— 按钮唯一标识。
+    - `label`（<code>string</code>）— 按钮上显示的文字。
+    - `x`（<code>number</code>）— 左上角横坐标。
+    - `y`（<code>number</code>）— 左上角纵坐标。
+    - `width`（<code>number</code>）— 按钮宽度。
+    - `height`（<code>number</code>）— 按钮高度。
+    - `request_focus`（<code>boolean</code>，可选）— 是否把焦点默认放到该按钮上。
 - **返回值**
     - 玩家本帧点击了该按钮时返回 `true`，否则返回 `false`。
 
@@ -674,7 +673,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断指定按键此刻是否正处于按住状态。
 
 - **参数**
-    - `key`（`string`，**必填**）：按键名称（例如 `"escape"`、`"up"`）。
+    - `key`（<code>string</code>）— 按键名称（例如 `"escape"`、`"up"`）。
 - **返回值**
     - 按住中返回 `true`，否则返回 `false`。
 
@@ -684,7 +683,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断指定按键是否在当前这一帧刚刚按下。
 
 - **参数**
-    - `key`（`string`，**必填**）：按键名称。
+    - `key`（<code>string</code>）— 按键名称。
 - **返回值**
     - 本帧刚按下返回 `true`，否则返回 `false`。
 
@@ -704,14 +703,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在画布上画一个纯色填充矩形。
 
 - **参数**
-    - `x`（`number`，**必填**）：左上角横坐标。
-    - `y`（`number`，**必填**）：左上角纵坐标。
-    - `width`（`number`，**必填**）：矩形宽度。
-    - `height`（`number`，**必填**）：矩形高度。
-    - `r`（`number`，**必填**）：红色分量（0–255）。
-    - `g`（`number`，**必填**）：绿色分量（0–255）。
-    - `b`（`number`，**必填**）：蓝色分量（0–255）。
-    - `a`（`number`，**必填**）：不透明度（0–255）。
+    - `x`（<code>number</code>）— 左上角横坐标。
+    - `y`（<code>number</code>）— 左上角纵坐标。
+    - `width`（<code>number</code>）— 矩形宽度。
+    - `height`（<code>number</code>）— 矩形高度。
+    - `r`（<code>number</code>）— 红色分量（0–255）。
+    - `g`（<code>number</code>）— 绿色分量（0–255）。
+    - `b`（<code>number</code>）— 蓝色分量（0–255）。
+    - `a`（<code>number</code>）— 不透明度（0–255）。
 - **返回值**
     - 无返回值。
 
@@ -721,11 +720,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在画布指定区域绘制一张贴图精灵。
 
 - **参数**
-    - `id`（`string`，**必填**）：贴图 ID。
-    - `x`（`number`，**必填**）：左上角横坐标。
-    - `y`（`number`，**必填**）：左上角纵坐标。
-    - `width`（`number`，**必填**）：绘制宽度。
-    - `height`（`number`，**必填**）：绘制高度。
+    - `id`（<code>string</code>）— 贴图 ID。
+    - `x`（<code>number</code>）— 左上角横坐标。
+    - `y`（<code>number</code>）— 左上角纵坐标。
+    - `width`（<code>number</code>）— 绘制宽度。
+    - `height`（<code>number</code>）— 绘制高度。
 - **返回值**
     - 无返回值。
 
@@ -735,13 +734,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在画布指定坐标绘制一段文字。
 
 - **参数**
-    - `x`（`number`，**必填**）：横坐标。
-    - `y`（`number`，**必填**）：纵坐标。
-    - `value`（`string`，**必填**）：要绘制的文字内容。
-    - `r`（`number`，**必填**）：红色分量（0–255）。
-    - `g`（`number`，**必填**）：绿色分量（0–255）。
-    - `b`（`number`，**必填**）：蓝色分量（0–255）。
-    - `a`（`number`，**必填**）：不透明度（0–255）。
+    - `x`（<code>number</code>）— 横坐标。
+    - `y`（<code>number</code>）— 纵坐标。
+    - `value`（<code>string</code>）— 要绘制的文字内容。
+    - `r`（<code>number</code>）— 红色分量（0–255）。
+    - `g`（<code>number</code>）— 绿色分量（0–255）。
+    - `b`（<code>number</code>）— 蓝色分量（0–255）。
+    - `a`（<code>number</code>）— 不透明度（0–255）。
 - **返回值**
     - 无返回值。
 
@@ -790,8 +789,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>accepted</code> | <code>boolean</code> | 布尔开关：设置或读取「accepted」。 |
-| <code>cancelled</code> | <code>boolean</code> | 布尔开关：设置或读取「cancelled」。 |
+| <code>accepted</code> | <code>boolean</code> | 是否开启接受的。 |
+| <code>cancelled</code> | <code>boolean</code> | 是否开启`cancelled`。 |
 | <code>value</code> | <code>integer</code> | 操作成功时返回的具体结果数据。 |
 
 ### PlatformInteractionTextInputOptions
@@ -805,11 +804,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>default?</code> | <code>string</code> | 文本或 ID（可选）：设置或读取「默认」。 |
+| <code>default?</code> | <code>string</code> | 默认的名称或 ID。 |
 | <code>description?</code> | <code>string&#124;fun():string</code> | 可读说明文字。 |
-| <code>identifier?</code> | <code>string&#124;fun():string</code> | 选项取值（可选）：设置或读取「标识符」。 |
+| <code>identifier?</code> | <code>string&#124;fun():string</code> | 对应标识符的配置项。 |
 | <code>width?</code> | <code>integer</code> | 宽度。 |
-| <code>width_text?</code> | <code>string</code> | 文本或 ID（可选）：设置或读取「宽度文本」。 |
+| <code>width_text?</code> | <code>string</code> | 宽度文本。 |
 
 ### PlatformInteractionTextInputResult
 
@@ -822,6 +821,6 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>accepted</code> | <code>boolean</code> | 布尔开关：设置或读取「accepted」。 |
-| <code>cancelled</code> | <code>boolean</code> | 布尔开关：设置或读取「cancelled」。 |
+| <code>accepted</code> | <code>boolean</code> | 是否开启接受的。 |
+| <code>cancelled</code> | <code>boolean</code> | 是否开启`cancelled`。 |
 | <code>value</code> | <code>string</code> | 操作成功时返回的具体结果数据。 |

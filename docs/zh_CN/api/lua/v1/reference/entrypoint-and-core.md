@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.entrypoint-and-core
-title: 入口与核心类型
+title: 入口与基础类型
 language: zh_CN
 status: active
 doc_type: generated-api
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6d7f9d0be01b8d5d8c1ccbd7dd0723a1f80620fa1771682b88476af10d674b31
+translation_source_fingerprint: c78ff3f4d7e1c26dcf5c446beb04cacc2815f796163601a06791607e1f4d6313
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -64,14 +64,13 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.entrypoint-and-core%29%3A+&body=Document+ID%3A+api.lua.v1.reference.entrypoint-and-core%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 入口与核心类型
+# 入口与基础类型
 
-本卷介绍怎么用 `require("ccb")` 启动 Mod，以及最常见的几个基础类型：操作结果 `CcbResult`（`ok = true/false`）、临时引用编号 `GameHandle`、坐标、时间和单位。
+本页介绍怎么用 `require("ccb")` 启动 Mod，以及最常用的基础类型：操作结果 `CcbResult`、临时句柄 `GameHandle`、坐标、时间和单位。
 
-[Mod API 字典首页](../index.md) · [快速速查表](../cheatsheet.md) · [游戏事件与钩子字典](../hooks-reference.md) · [入门总览](../overview.md) · [按 A–Z 查全部](class-index.md) · 配套教程: [Mod 开发学习路线图](../../../../mods/index.md) · [10 分钟做出第一个 Mod](../../../../mods/quickstart.md)
+[Mod API 首页](../index.md) · [常用写法速查](../cheatsheet.md) · [游戏事件列表](../hooks-reference.md) · [全部类与函数索引](class-index.md) · 配套教程: [Mod 教程目录](../../../../mods/index.md) · [10 分钟做出第一个 Mod](../../../../mods/quickstart.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=18 volume_functions=1 -->
-**字典分卷:** **入口与核心类型** · [内容定义与构建器 (ccb.content)](content.md) · [运行时与事件载荷 (ccb.runtime)](runtime-and-events.md) · [领域服务接口 (ccb.services)](services.md) · [NPC 对话系统 (ccb.dialogue)](dialogue.md) · [状态、任务与界面表现](state-tasks-presentation.md) · [完整类、函数与 A–Z 索引](class-index.md)
 
 ## 怎么引入 `ccb`
 
@@ -79,7 +78,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 ## `ccb` 顶层入口与字段（共 10 项）
 
-| 属性 | 类型 | 所属分卷 | 定位说明 |
+| 属性 | 类型 | 所属分卷 | 用途说明 |
 | --- | --- | --- | --- |
 | <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | [<code>ModDefinition</code>](#moddefinition) | 基础字段：在 mod.lua 中声明 Mod 的 ID、名称、版本与依赖项 |
 | <code>_hooks_native</code> | <code>CcbHooksNative</code> | [<code>CcbHooksNative</code>](runtime-and-events.md#ccbhooksnative) | 底层桥接字段：供 ccb_hooks.lua 内部使用，日常请调用 require("ccb_hooks") |
@@ -300,16 +299,16 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>platform_version</code> | <code>1</code> | 字段：设置或读取「平台版本」。 |
-| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | 回调函数：设置或读取「Mod 定义」。 |
-| <code>content</code> | <code>CcbPlatformContent</code> | 字段：设置或读取「内容」。 |
-| <code>runtime</code> | <code>CcbPlatformRuntime</code> | 字段：设置或读取「运行时」。 |
-| <code>_hooks_native</code> | <code>CcbHooksNative</code> | 字段：设置或读取「钩子原生」。 |
-| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | 字段：设置或读取「对话」。 |
-| <code>state</code> | <code>CcbPlatformState</code> | 字段：设置或读取「状态」。 |
-| <code>tasks</code> | <code>CcbPlatformTasks</code> | 字段：设置或读取「任务」。 |
-| <code>presentation</code> | <code>CcbPlatformPresentation</code> | 字段：设置或读取「presentation」。 |
-| <code>services</code> | <code>CcbPlatformServices</code> | 字段：设置或读取「services」。 |
+| <code>platform_version</code> | <code>1</code> | 对应平台版本的配置项。 |
+| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | Mod 定义回调函数。 |
+| <code>content</code> | [<code>CcbPlatformContent</code>](content.md#ccbplatformcontent) | 对应内容的配置项。 |
+| <code>runtime</code> | [<code>CcbPlatformRuntime</code>](runtime-and-events.md#ccbplatformruntime) | 对应运行时的配置项。 |
+| <code>_hooks_native</code> | [<code>CcbHooksNative</code>](runtime-and-events.md#ccbhooksnative) | 对应钩子原生的配置项。 |
+| <code>dialogue</code> | [<code>CcbPlatformDialogueApi</code>](dialogue.md#ccbplatformdialogueapi) | 对应对话的配置项。 |
+| <code>state</code> | [<code>CcbPlatformState</code>](state-tasks-presentation.md#ccbplatformstate) | 对应状态的配置项。 |
+| <code>tasks</code> | [<code>CcbPlatformTasks</code>](state-tasks-presentation.md#ccbplatformtasks) | 对应任务的配置项。 |
+| <code>presentation</code> | [<code>CcbPlatformPresentation</code>](state-tasks-presentation.md#ccbplatformpresentation) | 对应`presentation`的配置项。 |
+| <code>services</code> | [<code>CcbPlatformServices</code>](services.md#ccbplatformservices) | 对应`services`的配置项。 |
 
 ### ModDefinition
 
@@ -322,25 +321,25 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>data_path</code> | <code>string</code> | 文本或 ID：设置或读取「数据路径」。 |
-| <code>load_with_data</code> | <code>boolean</code> | 布尔开关：设置或读取「加载带数据」。 |
-| <code>ordered_data_files</code> | <code>boolean</code> | 布尔开关：设置或读取「有序数据 files」。 |
+| <code>data_path</code> | <code>string</code> | 数据路径的名称或 ID。 |
+| <code>load_with_data</code> | <code>boolean</code> | 是否开启加载带数据。 |
+| <code>ordered_data_files</code> | <code>boolean</code> | 是否开启有序数据 files。 |
 | <code>id</code> | <code>string</code> | 唯一标识 ID。 |
 | <code>name</code> | <code>string</code> | 显示名称（或稳定名称）。 |
-| <code>version</code> | <code>string</code> | 文本或 ID：设置或读取「版本」。 |
-| <code>entry</code> | <code>string</code> | 文本或 ID：设置或读取「条目」。 |
-| <code>dependencies</code> | <code>string[]</code> | 列表数组：设置或读取「dependencies」。 |
-| <code>authors</code> | <code>string[]</code> | 列表数组：设置或读取「authors」。 |
+| <code>version</code> | <code>string</code> | 版本的名称或 ID。 |
+| <code>entry</code> | <code>string</code> | 条目的名称或 ID。 |
+| <code>dependencies</code> | <code>string[]</code> | `dependencies`列表。 |
+| <code>authors</code> | <code>string[]</code> | `authors`列表。 |
 | <code>description</code> | <code>string</code> | 可读说明文字。 |
-| <code>category</code> | <code>string</code> | 文本或 ID：设置或读取「分类」。 |
-| <code>core</code> | <code>boolean</code> | 布尔开关：设置或读取「core」。 |
-| <code>conflicts</code> | <code>string[]</code> | 列表数组：设置或读取「conflicts」。 |
-| <code>maintainers</code> | <code>string[]</code> | 列表数组：设置或读取「maintainers」。 |
-| <code>loading_images</code> | <code>string[]</code> | 列表数组：设置或读取「loading images」。 |
-| <code>disable_other_loading_screens</code> | <code>boolean</code> | 布尔开关：设置或读取「禁用 other loading screens」。 |
-| <code>obsolete</code> | <code>boolean</code> | 布尔开关：设置或读取「obsolete」。 |
-| <code>world_options</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | 映射配置表：设置或读取「世界选项」。 |
-| <code>interaction_world_options</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | 映射配置表：设置或读取「交互世界选项」。 |
+| <code>category</code> | <code>string</code> | 分类的名称或 ID。 |
+| <code>core</code> | <code>boolean</code> | 是否开启`core`。 |
+| <code>conflicts</code> | <code>string[]</code> | `conflicts`列表。 |
+| <code>maintainers</code> | <code>string[]</code> | `maintainers`列表。 |
+| <code>loading_images</code> | <code>string[]</code> | `loading_images`列表。 |
+| <code>disable_other_loading_screens</code> | <code>boolean</code> | 是否开启禁用 other loading screens。 |
+| <code>obsolete</code> | <code>boolean</code> | 是否开启已弃用。 |
+| <code>world_options</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | 世界选项键值表。 |
+| <code>interaction_world_options</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | 交互世界选项键值表。 |
 
 ### ModDefinitionOptions
 
@@ -353,25 +352,25 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>data_path?</code> | <code>string</code> | 文本或 ID（可选）：设置或读取「数据路径」。 |
+| <code>data_path?</code> | <code>string</code> | 数据路径的名称或 ID。 |
 | <code>id?</code> | <code>string</code> | Mod 的全局唯一 ID（必填）。 |
 | <code>name?</code> | <code>string&#124;LocalizedText</code> | 显示给玩家的 Mod 名称（可用 `ccb.content.text` 支持翻译）。 |
 | <code>version?</code> | <code>string</code> | Mod 版本号字符串（如 `"0.1.0"`）。 |
 | <code>entry?</code> | <code>string</code> | 入口脚本路径（默认 `"main.lua"`）。 |
-| <code>load_with_data?</code> | <code>boolean</code> | 布尔开关（可选）：设置或读取「加载带数据」。 |
+| <code>load_with_data?</code> | <code>boolean</code> | 是否开启加载带数据。 |
 | <code>ordered_data_files?</code> | <code>boolean</code> | 设为 `true` 时按顺序自动加载 `*.data.lua` 静态配置文件。 |
 | <code>dependencies?</code> | <code>string[]</code> | 依赖的其他 Mod ID 列表（如 `{ "dda" }`）。 |
-| <code>authors?</code> | <code>string[]</code> | 列表数组（可选）：设置或读取「authors」。 |
+| <code>authors?</code> | <code>string[]</code> | `authors`列表。 |
 | <code>description?</code> | <code>string&#124;LocalizedText</code> | 可读说明文字。 |
-| <code>category?</code> | <code>string</code> | 文本或 ID（可选）：设置或读取「分类」。 |
-| <code>core?</code> | <code>boolean</code> | 布尔开关（可选）：设置或读取「core」。 |
-| <code>conflicts?</code> | <code>string[]</code> | 列表数组（可选）：设置或读取「conflicts」。 |
-| <code>maintainers?</code> | <code>string[]</code> | 列表数组（可选）：设置或读取「maintainers」。 |
-| <code>loading_images?</code> | <code>string[]</code> | 列表数组（可选）：设置或读取「loading images」。 |
-| <code>disable_other_loading_screens?</code> | <code>boolean</code> | 布尔开关（可选）：设置或读取「禁用 other loading screens」。 |
-| <code>obsolete?</code> | <code>boolean</code> | 布尔开关（可选）：设置或读取「obsolete」。 |
-| <code>world_options?</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | 映射配置表（可选）：设置或读取「世界选项」。 |
-| <code>interaction_world_options?</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | 映射配置表（可选）：设置或读取「交互世界选项」。 |
+| <code>category?</code> | <code>string</code> | 分类的名称或 ID。 |
+| <code>core?</code> | <code>boolean</code> | 是否开启`core`。 |
+| <code>conflicts?</code> | <code>string[]</code> | `conflicts`列表。 |
+| <code>maintainers?</code> | <code>string[]</code> | `maintainers`列表。 |
+| <code>loading_images?</code> | <code>string[]</code> | `loading_images`列表。 |
+| <code>disable_other_loading_screens?</code> | <code>boolean</code> | 是否开启禁用 other loading screens。 |
+| <code>obsolete?</code> | <code>boolean</code> | 是否开启已弃用。 |
+| <code>world_options?</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | 世界选项键值表。 |
+| <code>interaction_world_options?</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | 交互世界选项键值表。 |
 
 ### CcbResult
 
@@ -386,7 +385,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | --- | --- | --- |
 | <code>ok</code> | <code>boolean</code> | 操作是否成功（`true` 成功，`false` 失败并附带 `error`）。 |
 | <code>value?</code> | <code>any</code> | 成功时返回的具体数据。 |
-| <code>error?</code> | <code>CcbPlatformResultError</code> | 失败时的错误详情（`code` + `message`）。 |
+| <code>error?</code> | [<code>CcbPlatformResultError</code>](#ccbplatformresulterror) | 失败时的错误详情（`code` + `message`）。 |
 
 ### CcbPlatformResultError
 
@@ -414,8 +413,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | <code>kind</code> | <code>&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;vehicle&#x27;&#124;&#x27;vehicle_part&#x27;&#124;&#x27;camp&#x27;&#124;&#x27;computer&#x27;&#124;&#x27;none&#x27;</code> | 句柄指向的对象类型（如角色、怪物、物品、载具）。 |
-| <code>subtype</code> | <code>&#x27;avatar&#x27;&#124;&#x27;character&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;vehicle&#x27;&#124;&#x27;vehicle_part&#x27;&#124;&#x27;camp&#x27;&#124;&#x27;computer&#x27;</code> | 选项取值：设置或读取「subtype」。 |
-| <code>locator</code> | <code>fun(self: GameHandle): table&lt;string, any&gt;</code> | 回调函数：设置或读取「locator」。 |
+| <code>subtype</code> | <code>&#x27;avatar&#x27;&#124;&#x27;character&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;vehicle&#x27;&#124;&#x27;vehicle_part&#x27;&#124;&#x27;camp&#x27;&#124;&#x27;computer&#x27;</code> | 对应`subtype`的配置项。 |
+| <code>locator</code> | <code>fun(self: GameHandle): table&lt;string, any&gt;</code> | `locator`回调函数。 |
 | <code>identity_generation</code> | <code>integer</code> | 对象身份世代号，目标被销毁、替换或卸载后旧句柄会失效。 |
 | <code>is_valid</code> | <code>fun(self: GameHandle): boolean</code> | 检查这个临时引用编号此刻是否仍然指向有效对象。 |
 | <code>status</code> | <code>fun(self: GameHandle): CcbResult</code> | 返回带错误原因的句柄状态 `CcbResult`，方便排查为什么失效。 |
@@ -425,14 +424,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <!-- ccb-lua-class:CcbHandlesApi -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1049)
 
-获取当前主角等游戏对象临时引用编号（`GameHandle`）的快捷入口。
+获取当前主角等游戏对象临时句柄（`GameHandle`）的快捷入口。
 
 **函数与方法 (1):**
 
 <!-- ccb-lua-function:CcbHandlesApi.avatar -->
 #### `ccb.services.handles.avatar()` {#ccbhandlesapi-avatar}
 
-获取当前玩家主角的临时引用编号（`GameHandle`）。使用前务必检查 `:is_valid()`。
+获取当前玩家主角的临时句柄（`GameHandle`）。使用前务必检查 `:is_valid()`。
 
 - **参数**
     - 无需传参
@@ -494,23 +493,23 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>origin</code> | <code>string</code> | 文本或 ID：设置或读取「原点」。 |
-| <code>scale</code> | <code>string</code> | 文本或 ID：设置或读取「比例尺」。 |
-| <code>type</code> | <code>string</code> | 文本或 ID：设置或读取「类型」。 |
+| <code>origin</code> | <code>string</code> | 原点的名称或 ID。 |
+| <code>scale</code> | <code>string</code> | 比例尺的名称或 ID。 |
+| <code>type</code> | <code>string</code> | 类型的名称或 ID。 |
 | <code>x</code> | <code>integer</code> | 横坐标。 |
 | <code>y</code> | <code>integer</code> | 纵坐标。 |
-| <code>add</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | 回调函数：设置或读取「添加」。 |
-| <code>subtract</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | 回调函数：设置或读取「相减」。 |
-| <code>scale_by</code> | <code>fun(self: PointCoord, factor: integer): PointCoord</code> | 回调函数：设置或读取「比例尺按」。 |
-| <code>compare</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 回调函数：设置或读取「比较」。 |
-| <code>square_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 回调函数：设置或读取「方格距离」。 |
-| <code>game_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 回调函数：设置或读取「游戏距离」。 |
-| <code>manhattan_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 回调函数：设置或读取「曼哈顿距离」。 |
-| <code>euclidean_distance</code> | <code>fun(self: PointCoord, other: PointCoord): number</code> | 回调函数：设置或读取「欧氏距离」。 |
-| <code>project_to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 回调函数：设置或读取「投影到」。 |
-| <code>project_remain</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 回调函数：设置或读取「投影余数」。 |
-| <code>project_combine</code> | <code>fun(self: PointCoord, remainder: PointCoord): PointCoord</code> | 回调函数：设置或读取「投影合并」。 |
-| <code>to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 回调函数：设置或读取「到」。 |
+| <code>add</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | 添加回调函数。 |
+| <code>subtract</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | 相减回调函数。 |
+| <code>scale_by</code> | <code>fun(self: PointCoord, factor: integer): PointCoord</code> | 比例尺按回调函数。 |
+| <code>compare</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 比较回调函数。 |
+| <code>square_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 方格距离回调函数。 |
+| <code>game_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 游戏距离回调函数。 |
+| <code>manhattan_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 曼哈顿距离回调函数。 |
+| <code>euclidean_distance</code> | <code>fun(self: PointCoord, other: PointCoord): number</code> | 欧氏距离回调函数。 |
+| <code>project_to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 投影到回调函数。 |
+| <code>project_remain</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 投影余数回调函数。 |
+| <code>project_combine</code> | <code>fun(self: PointCoord, remainder: PointCoord): PointCoord</code> | 投影合并回调函数。 |
+| <code>to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 到回调函数。 |
 
 **运算符:** <code>add(PointCoord): PointCoord</code>, <code>sub(PointCoord): PointCoord</code>, <code>mul(integer): PointCoord</code>, <code>unm: PointCoord</code>, <code>eq(PointCoord): boolean</code>
 
@@ -525,17 +524,17 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>game_distance</code> | <code>fun(self: TripointCoord, other: TripointCoord): integer</code> | 回调函数：设置或读取「游戏距离」。 |
+| <code>game_distance</code> | <code>fun(self: TripointCoord, other: TripointCoord): integer</code> | 游戏距离回调函数。 |
 | <code>z</code> | <code>integer</code> | 楼层/高度坐标（地表为 `0`，负数为地下）。 |
-| <code>xy</code> | <code>fun(self: TripointCoord): PointCoord</code> | 回调函数：设置或读取「xy」。 |
-| <code>add</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | 回调函数：设置或读取「添加」。 |
-| <code>subtract</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | 回调函数：设置或读取「相减」。 |
-| <code>mirror_around</code> | <code>fun(self: TripointCoord, center: TripointCoord): TripointCoord</code> | 回调函数：设置或读取「镜像 around」。 |
-| <code>scale_by</code> | <code>fun(self: TripointCoord, factor: integer): TripointCoord</code> | 回调函数：设置或读取「比例尺按」。 |
-| <code>project_to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 回调函数：设置或读取「投影到」。 |
-| <code>project_remain</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 回调函数：设置或读取「投影余数」。 |
-| <code>project_combine</code> | <code>fun(self: TripointCoord, remainder: TripointCoord): TripointCoord</code> | 回调函数：设置或读取「投影合并」。 |
-| <code>to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 回调函数：设置或读取「到」。 |
+| <code>xy</code> | <code>fun(self: TripointCoord): PointCoord</code> | `xy`回调函数。 |
+| <code>add</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | 添加回调函数。 |
+| <code>subtract</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | 相减回调函数。 |
+| <code>mirror_around</code> | <code>fun(self: TripointCoord, center: TripointCoord): TripointCoord</code> | 镜像 around回调函数。 |
+| <code>scale_by</code> | <code>fun(self: TripointCoord, factor: integer): TripointCoord</code> | 比例尺按回调函数。 |
+| <code>project_to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 投影到回调函数。 |
+| <code>project_remain</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 投影余数回调函数。 |
+| <code>project_combine</code> | <code>fun(self: TripointCoord, remainder: TripointCoord): TripointCoord</code> | 投影合并回调函数。 |
+| <code>to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 到回调函数。 |
 
 ### TimeDuration
 
@@ -548,12 +547,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>turns</code> | <code>integer</code> | 数值配置：设置或读取「回合数」。 |
+| <code>turns</code> | <code>integer</code> | 回合数（数值）。 |
 | <code>value</code> | <code>fun(self: TimeDuration, unit: string): number</code> | 操作成功时返回的具体结果数据。 |
-| <code>display</code> | <code>fun(self: TimeDuration): string</code> | 回调函数：设置或读取「显示」。 |
-| <code>compare</code> | <code>fun(self: TimeDuration, other: TimeDuration): integer</code> | 回调函数：设置或读取「比较」。 |
-| <code>scale</code> | <code>fun(self: TimeDuration, factor: number): TimeDuration</code> | 回调函数：设置或读取「比例尺」。 |
-| <code>divide</code> | <code>fun(self: TimeDuration, divisor: number): TimeDuration</code> | 回调函数：设置或读取「相除」。 |
+| <code>display</code> | <code>fun(self: TimeDuration): string</code> | 显示回调函数。 |
+| <code>compare</code> | <code>fun(self: TimeDuration, other: TimeDuration): integer</code> | 比较回调函数。 |
+| <code>scale</code> | <code>fun(self: TimeDuration, factor: number): TimeDuration</code> | 比例尺回调函数。 |
+| <code>divide</code> | <code>fun(self: TimeDuration, divisor: number): TimeDuration</code> | 相除回调函数。 |
 
 **运算符:** <code>add(TimeDuration): TimeDuration</code>, <code>sub(TimeDuration): TimeDuration</code>, <code>mul(number): TimeDuration</code>, <code>div(number): TimeDuration</code>, <code>unm: TimeDuration</code>, <code>eq(TimeDuration): boolean</code>
 
@@ -568,20 +567,20 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>turn</code> | <code>integer</code> | 数值配置：设置或读取「回合」。 |
-| <code>display</code> | <code>fun(self: TimePoint): string</code> | 回调函数：设置或读取「显示」。 |
-| <code>compare</code> | <code>fun(self: TimePoint, other: TimePoint): integer</code> | 回调函数：设置或读取「比较」。 |
-| <code>hour_of_day</code> | <code>fun(self: TimePoint): integer</code> | 回调函数：设置或读取「小时的白天」。 |
-| <code>minute_of_hour</code> | <code>fun(self: TimePoint): integer</code> | 回调函数：设置或读取「分钟的小时」。 |
-| <code>second_of_minute</code> | <code>fun(self: TimePoint): integer</code> | 回调函数：设置或读取「秒的分钟」。 |
-| <code>season</code> | <code>fun(self: TimePoint): string</code> | 回调函数：设置或读取「季节」。 |
-| <code>moon_phase</code> | <code>fun(self: TimePoint): string</code> | 回调函数：设置或读取「月相阶段」。 |
-| <code>sunrise</code> | <code>fun(self: TimePoint): TimePoint</code> | 回调函数：设置或读取「日出」。 |
-| <code>sunset</code> | <code>fun(self: TimePoint): TimePoint</code> | 回调函数：设置或读取「日落」。 |
-| <code>is_dawn</code> | <code>fun(self: TimePoint): boolean</code> | 回调函数：设置或读取「是否黎明」。 |
-| <code>is_day</code> | <code>fun(self: TimePoint): boolean</code> | 回调函数：设置或读取「是否白天」。 |
-| <code>is_dusk</code> | <code>fun(self: TimePoint): boolean</code> | 回调函数：设置或读取「是否黄昏」。 |
-| <code>is_night</code> | <code>fun(self: TimePoint): boolean</code> | 回调函数：设置或读取「是否夜晚」。 |
+| <code>turn</code> | <code>integer</code> | 回合的数值。 |
+| <code>display</code> | <code>fun(self: TimePoint): string</code> | 显示回调函数。 |
+| <code>compare</code> | <code>fun(self: TimePoint, other: TimePoint): integer</code> | 比较回调函数。 |
+| <code>hour_of_day</code> | <code>fun(self: TimePoint): integer</code> | 小时的白天回调函数。 |
+| <code>minute_of_hour</code> | <code>fun(self: TimePoint): integer</code> | 分钟的小时回调函数。 |
+| <code>second_of_minute</code> | <code>fun(self: TimePoint): integer</code> | 秒的分钟回调函数。 |
+| <code>season</code> | <code>fun(self: TimePoint): string</code> | 季节回调函数。 |
+| <code>moon_phase</code> | <code>fun(self: TimePoint): string</code> | 月相阶段回调函数。 |
+| <code>sunrise</code> | <code>fun(self: TimePoint): TimePoint</code> | 日出回调函数。 |
+| <code>sunset</code> | <code>fun(self: TimePoint): TimePoint</code> | 日落回调函数。 |
+| <code>is_dawn</code> | <code>fun(self: TimePoint): boolean</code> | 是否黎明回调函数。 |
+| <code>is_day</code> | <code>fun(self: TimePoint): boolean</code> | 是否白天回调函数。 |
+| <code>is_dusk</code> | <code>fun(self: TimePoint): boolean</code> | 是否黄昏回调函数。 |
+| <code>is_night</code> | <code>fun(self: TimePoint): boolean</code> | 是否夜晚回调函数。 |
 
 **运算符:** <code>add(TimeDuration): TimePoint</code>, <code>sub(TimePoint|TimeDuration): TimeDuration|TimePoint</code>, <code>eq(TimePoint): boolean</code>
 
@@ -596,14 +595,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>kind</code> | <code>string</code> | 文本或 ID：设置或读取「类型」。 |
+| <code>kind</code> | <code>string</code> | 类型的名称或 ID。 |
 | <code>value</code> | <code>fun(self: UnitValue, unit: string): number</code> | 操作成功时返回的具体结果数据。 |
-| <code>canonical_unit</code> | <code>string</code> | 文本或 ID：设置或读取「标准单位」。 |
-| <code>is_integral</code> | <code>fun(self: UnitValue): boolean</code> | 回调函数：设置或读取「是否整数」。 |
-| <code>add</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | 回调函数：设置或读取「添加」。 |
-| <code>subtract</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | 回调函数：设置或读取「相减」。 |
-| <code>scale</code> | <code>fun(self: UnitValue, factor: number): UnitValue</code> | 回调函数：设置或读取「比例尺」。 |
-| <code>compare</code> | <code>fun(self: UnitValue, other: UnitValue): integer</code> | 回调函数：设置或读取「比较」。 |
+| <code>canonical_unit</code> | <code>string</code> | 标准单位的名称或 ID。 |
+| <code>is_integral</code> | <code>fun(self: UnitValue): boolean</code> | 是否整数回调函数。 |
+| <code>add</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | 添加回调函数。 |
+| <code>subtract</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | 相减回调函数。 |
+| <code>scale</code> | <code>fun(self: UnitValue, factor: number): UnitValue</code> | 比例尺回调函数。 |
+| <code>compare</code> | <code>fun(self: UnitValue, other: UnitValue): integer</code> | 比较回调函数。 |
 
 **运算符:** <code>add(UnitValue): UnitValue</code>, <code>sub(UnitValue): UnitValue</code>, <code>eq(UnitValue): boolean</code>
 
@@ -632,7 +631,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>coordinate_space</code> | <code>&#x27;abs_ms&#x27;</code> | 选项取值：设置或读取「coordinate 空间」。 |
+| <code>coordinate_space</code> | <code>&#x27;abs_ms&#x27;</code> | 对应coordinate 空间的配置项。 |
 | <code>x</code> | <code>integer</code> | 横坐标。 |
 | <code>y</code> | <code>integer</code> | 纵坐标。 |
 | <code>z</code> | <code>integer</code> | 楼层/高度坐标（地表为 `0`，负数为地下）。 |
@@ -648,7 +647,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>coordinate_space</code> | <code>&#x27;bub_ms&#x27;</code> | 选项取值：设置或读取「coordinate 空间」。 |
+| <code>coordinate_space</code> | <code>&#x27;bub_ms&#x27;</code> | 对应coordinate 空间的配置项。 |
 | <code>x</code> | <code>integer</code> | 横坐标。 |
 | <code>y</code> | <code>integer</code> | 纵坐标。 |
 | <code>z</code> | <code>integer</code> | 楼层/高度坐标（地表为 `0`，负数为地下）。 |

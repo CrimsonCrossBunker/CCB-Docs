@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 75f14159d784e9736c5b20327a537f854526d34a431d9b78c2f1c50cd2f619e4
+translation_source_fingerprint: 7aebaa4dd90224bf03421b77b214b28a9dcf5049b071a85a1eb8cb96bc1e9c7d
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -120,12 +120,12 @@ Follow short, runnable examples from downloading the game to making your first i
 Already know what you want to do and just need the function name, arguments, or return value? Jump straight to it by feature.
 
 - [API Dictionary home: browse by gameplay task](api/lua/v1/index.md)
-- [Cookbooks: short copy-and-adapt recipes](api/lua/v1/cookbook/items-and-recipes.md)
-- [Common snippets cheatsheet (copy & tweak)](api/lua/v1/cheatsheet.md)
-- [Game event hooks reference](api/lua/v1/hooks-reference.md)
-- [Everyday helpers for characters, items, maps & more](api/lua/v1/reference/services.md)
-- [Tools for adding items, recipes & monsters](api/lua/v1/reference/content.md)
-- [Complete class & function index (A–Z)](api/lua/v1/reference/class-index.md)
+- [How-To Guides: short copy-and-adapt recipes](api/lua/v1/cookbook/items-and-recipes.md)
+- [Quick Cheatsheet (copy & tweak)](api/lua/v1/cheatsheet.md)
+- [Game Events & Hooks](api/lua/v1/hooks-reference.md)
+- [Gameplay Services Overview (characters, items, maps)](api/lua/v1/reference/services.md)
+- [Content Builders (items, recipes, monsters)](api/lua/v1/reference/content.md)
+- [A–Z Class & Function Index](api/lua/v1/reference/class-index.md)
 
 </div>
 

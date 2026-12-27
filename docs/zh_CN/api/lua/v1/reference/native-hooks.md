@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.native-hooks
-title: 原生 Hook 引擎、标准库模块与领域处理器参考
+title: 钩子进阶与工具库
 language: zh_CN
 status: active
 doc_type: reference

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.scripting-and-services
-title: Gameplay Logic with require("ccb")
+title: Scripting Gameplay Logic
 language: en
 status: active
 doc_type: tutorial

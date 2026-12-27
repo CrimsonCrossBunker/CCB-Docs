@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: cpp.native-binding-guide
-title: C++ 引擎底层 Native 绑定与 Lua 导出指南
+title: C++ 原生 Lua 绑定
 language: zh_CN
 status: active
 doc_type: how-to

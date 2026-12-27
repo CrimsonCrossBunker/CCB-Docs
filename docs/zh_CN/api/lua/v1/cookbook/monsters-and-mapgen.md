@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.monsters-and-mapgen
-title: Cookbook：怪物、特殊攻击、掉落组与地图生成
+title: 做怪物、掉落和地图
 language: zh_CN
 status: active
 doc_type: how-to
@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6999ce0bd12ec931c8232f250404feae418614a4ae0486987807f80b3d9f820e
+translation_source_fingerprint: 68fafac7fcb59e22b9d377c690cf0842dc3c6a2d171fffd5386c12b346e8c5d3
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -74,7 +74,7 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.monsters-and-mapgen%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.monsters-and-mapgen%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 怪物、特殊攻击、掉落组与地图生成（实战手册）
+# 做怪物、掉落和地图
 
 在 CCB 中，你可以一步步用 Lua 拼出新怪物、自定义它的特殊技能和 AI 决策、安全往原版掉落组里加物品，还能在生成地图时摆房间、刷怪和放 NPC。
 

@@ -46,6 +46,7 @@
                 "required": [ "section", "order" ],
                 "properties": {
                   "section": { "type": "string", "minLength": 1 },
+                  "group": { "type": "string", "minLength": 1 },
                   "order": { "type": "integer" }
                 },
                 "additionalProperties": false

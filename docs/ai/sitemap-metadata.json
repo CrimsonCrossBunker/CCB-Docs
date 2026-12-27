@@ -440,6 +440,50 @@
     }
   },
   {
+    "id": "api.lua.v1.reference.services-characters",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-characters",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-combat",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-combat",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/"
+    }
+  },
+  {
     "id": "api.lua.v1.reference.services-contracts",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
@@ -459,6 +503,94 @@
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-items",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-items",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-npcs",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-npcs",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-utility",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-utility",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-world",
+    "language": "en",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/"
+    }
+  },
+  {
+    "id": "api.lua.v1.reference.services-world",
+    "language": "zh_CN",
+    "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
+    "last_verified": "2026-12-27",
+    "status": "active",
+    "alternate": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/"
     }
   },
   {

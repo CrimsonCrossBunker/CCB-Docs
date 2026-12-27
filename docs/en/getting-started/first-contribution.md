@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: getting-started.first-contribution
-title: Your First Contribution (3-Track Onboarding)
+title: First Contribution
 language: en
 status: active
 doc_type: tutorial

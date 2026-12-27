@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: operations.release-assets-sync
-title: 'Draft: Android sound and translation release archive'
+title: Release Assets Draft
 language: en
 status: draft
 doc_type: how-to

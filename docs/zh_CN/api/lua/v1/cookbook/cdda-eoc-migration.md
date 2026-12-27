@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.cdda-eoc-migration
-title: Cookbook：CDDA JSON + EOC 迁入 CCB Lua 速查表
+title: 从 CDDA 迁移过来
 language: zh_CN
 status: active
 doc_type: how-to
@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 607519c7413eb7c467e787b4a70e8326e27b9a7da6e2e3077ecadfe415ce0795
+translation_source_fingerprint: cd22666f8c3832ed5db3c214d9667ce5b53b4c53b402261996ea3fdc48ba6f58
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -73,7 +73,7 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.cdda-eoc-migration%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.cdda-eoc-migration%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# CDDA JSON + EOC 迁入 CCB Lua 速查表（实战手册）
+# 从 CDDA 迁移过来
 
 CCB 已经**彻底移除了 `effect_on_condition`（EOC）**。以前靠堆叠 JSON 条件树和 `EOC` 拼出来的玩法，现在直接用普通的 Lua `if`、`for` 和 CCB 服务函数就能写出来——更短、更好调试，也更容易查错。
 

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.overview
-title: CCB 项目架构与四层边界
+title: 项目架构与四层边界
 language: zh_CN
 status: active
 doc_type: explanation

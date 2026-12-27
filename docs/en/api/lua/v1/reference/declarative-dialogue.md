@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.declarative-dialogue
-title: Declarative Dialogue, Missions, & Widget Predicates Reference
+title: Dialogue Conditions & Actions
 language: en
 status: active
 doc_type: reference

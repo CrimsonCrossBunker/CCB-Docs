@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.declarative-dialogue
-title: 声明式对话、任务与 Widget 谓词动作参考
+title: 对话条件与动作列表
 language: zh_CN
 status: active
 doc_type: reference

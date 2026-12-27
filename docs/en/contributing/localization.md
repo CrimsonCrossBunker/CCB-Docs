@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: contributing.localization
-title: Localization & Crowdin Translation Guide
+title: Localization & Crowdin
 language: en
 status: active
 doc_type: how-to

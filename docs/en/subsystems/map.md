@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.map
-title: Map and Mapgen Manual
+title: Map & Generation
 language: en
 status: active
 doc_type: explanation

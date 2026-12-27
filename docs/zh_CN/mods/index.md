@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.index
-title: Mod 开发学习路线图
+title: Mod 教程目录
 language: zh_CN
 status: active
 doc_type: tutorial
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4ad87f9b697a163432b2192b7475a1138df0a223fc0c625d89a5ca024b445e97
+translation_source_fingerprint: 1386a3d8e8f70c010f2621228cf8e112bd2d1b07910809ddf2e88ede77299e42
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -90,12 +90,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 3. **静态设定放 `.data.lua`，动态效果放 `main.lua`**：物品、食物、武器、怪物、地形这些“摆在那里的设定”推荐放进 `.data.lua`；欢迎语、物品使用效果、定时任务和选项框这些“会动起来的逻辑”放进 `main.lua`。哪条写错了，游戏会直接提示原因，不会悄悄留下一半坏数据。
 4. **先看对象还在不在、操作成没成功**：角色、怪物和物品都用临时引用编号（`GameHandle`）表示，用前先调用 `is_valid()`，也不要把它存进存档。多数会修改游戏的函数都会返回一个带 `ok` 的结果表，先写 `if not res.ok then return end` 就稳妥得多。
 
-## 学完主线之后：实战食谱 vs API 字典
+## 学完主线之后：常见功能做法 vs API 字典
 
 这三栏分工很清楚，写代码时按手头的需要翻就行：
 
 - **Mod 教程（本栏目）**：按从零到一的顺序串起完整主线，适合第一次写 CCB Mod。
-- **实战食谱 Cookbook（按玩法抄短代码）**：学完第 6 章想做更具体的功能，直接挑一篇看 10 行微示例：
+- **常见功能做法（按玩法抄短代码）**：学完第 6 章想做更具体的功能，直接挑一篇看 10 行微示例：
   - [物品、护甲、容器、配方与建造](../api/lua/v1/cookbook/items-and-recipes.md)
   - [主动物品、Buff、突变、义体与定时任务](../api/lua/v1/cookbook/active-items-buffs-and-tasks.md)
   - [怪物、AI 与地图生成](../api/lua/v1/cookbook/monsters-and-mapgen.md)

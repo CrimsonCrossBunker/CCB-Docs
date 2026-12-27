@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.native-hooks
-title: Native Hook Engine, Standard Modules & Domain Handlers Reference
+title: Hooks & Std Modules
 language: en
 status: active
 doc_type: reference

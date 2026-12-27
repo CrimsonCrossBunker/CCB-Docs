@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.cheatsheet
-title: Mod API Cheatsheet (Lua Platform v1)
+title: Quick Cheatsheet
 language: en
 status: active
 doc_type: reference

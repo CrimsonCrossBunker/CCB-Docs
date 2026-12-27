@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.hooks-reference
-title: Native Hooks & Events Dictionary (ccb_hooks)
+title: Game Events & Hooks
 language: en
 status: active
 doc_type: generated-api
@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 65cefe25f66120c9326520d410e99b3f229d1fcc7515031f21e0eafd8f9bc65f
+translation_source_fingerprint: d027c10e548ba335646c20a7caca4ba8d815e1a45699c4d71aca3489a954d71d
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -86,11 +86,11 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.hooks-reference%29%3A+&body=Document+ID%3A+api.lua.v1.hooks-reference%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Native Hooks & Events Dictionary (ccb_hooks)
+# Game Events & Hooks
 
 Look up every built-in game event you can hook (`ccb.runtime.hook`), cross-Mod hook helpers (`require("ccb_hooks")`), and the built-in `std.*` utility modules.
 
-[Mod API Dictionary](index.md) · [Cheatsheet](cheatsheet.md) · [A–Z Index](reference/class-index.md) · Tutorials: [Native Hooks & Events](../../../mods/native-hooks-and-events.md) · [Debugging & Testing](../../../mods/debugging-and-testing.md)
+[Mod API Overview](index.md) · [Quick Cheatsheet](cheatsheet.md) · [A–Z Class & Function Index](reference/class-index.md) · Tutorials: [Events & Hooks](../../../mods/native-hooks-and-events.md) · [Debug, Reload & Testing](../../../mods/debugging-and-testing.md)
 
 <!-- ccb-hooks-summary: classes=7 functions=10 engine_hooks=62 -->
 <a id="hook-sdk-overview"></a>
@@ -99,7 +99,7 @@ Look up every built-in game event you can hook (`ccb.runtime.hook`), cross-Mod h
 
 Use `require("ccb_hooks")` to define your own game event hooks so other Mods can override or wrap your logic, and call them safely once every Mod finishes loading. Maximum nesting depth is `MAX_HOOK_DEPTH = 64`.
 
-> For deeper rules and magic formula handlers, see [Game Event Hooks Deep Dive](reference/native-hooks.md). For a hands-on walkthrough, see [Events & Hooks Tutorial](../../../mods/native-hooks-and-events.md).
+> For deeper rules and magic formula handlers, see [Hooks & Std Modules](reference/native-hooks.md). For a hands-on walkthrough, see [Events & Hooks](../../../mods/native-hooks-and-events.md).
 
 <a id="official-prefix-map"></a>
 
@@ -213,7 +213,7 @@ Data structure for ccb hook schedule options.
 | <code>scope?</code> | <code>&#x27;world&#x27;&#124;&#x27;character&#x27;</code> | Defaults to `'character'` when `actor` is set, else `'world'`. |
 | <code>actor?</code> | <code>GameHandle</code> | Temporary handle (`GameHandle`) for actor. |
 | <code>participants?</code> | <code>table&lt;string, GameHandle&gt;</code> | Mapping table for participants. |
-| <code>interval_turns?</code> | <code>integer</code> | Numeric value for interval turns. |
+| <code>interval_turns?</code> | <code>integer</code> | Integer value for interval turns. |
 
 ### CcbHooksSdk
 
@@ -232,7 +232,7 @@ Data structure for ccb hooks sdk.
 Define a Mod-owned Native Hook during Mod loading (before `hooks_frozen`).
 
 - **Parameters**
-    - `spec` (`CcbHookDefineOptions`, **required**): Value for spec.
+    - `spec` (<code>CcbHookDefineOptions</code>) — Value for spec.
 - **Returns**
     - Nothing (side-effect only)
 - **Example** (Define a cross-Mod action hook)
@@ -254,8 +254,8 @@ Define a Mod-owned Native Hook during Mod loading (before `hooks_frozen`).
 Override `when` and/or `run` on an existing Hook during Mod loading.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `spec` (`CcbHookOverrideOptions`, **required**): Value for spec.
+    - `id` (<code>string</code>) — Value for id.
+    - `spec` (<code>CcbHookOverrideOptions</code>) — Value for spec.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -265,8 +265,8 @@ Override `when` and/or `run` on an existing Hook during Mod loading.
 Wrap an `action` or `query` Hook with `function(next, p) ... end` during Mod loading.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `fn` (`fun(next_fn: fun(p?: table<string, any>): ..., p: table<string, any>): ...`, **required**): Value for fn.
+    - `id` (<code>string</code>) — Value for id.
+    - `fn` (<code>fun(next_fn: fun(p?: table&lt;string, any&gt;): ..., p: table&lt;string, any&gt;): ...</code>) — Value for fn.
 - **Returns**
     - Nothing (side-effect only)
 - **Example** (Wrap an existing hook)
@@ -284,8 +284,8 @@ Wrap an `action` or `query` Hook with `function(next, p) ... end` during Mod loa
 Subscribe a listener `function(p)` to an `event` Hook during Mod loading.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `fn` (`fun(p: table<string, any>)`, **required**): Value for fn.
+    - `id` (<code>string</code>) — Value for id.
+    - `fn` (<code>fun(p: table&lt;string, any&gt;)</code>) — Value for fn.
 - **Returns**
     - Nothing (side-effect only)
 - **Example** (Listen to an event hook)
@@ -303,11 +303,11 @@ Subscribe a listener `function(p)` to an `event` Hook during Mod loading.
 Dispatch an `action` Hook (never short-circuits on `when`; delegates `query` hooks to `hooks.query`).
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `p` (`table<string, any>`, optional): Value for p.
-    - `opts` (`CcbHookCallOptions`, optional): Value for opts.
+    - `id` (<code>string</code>) — Value for id.
+    - `p` (<code>table&lt;string, any&gt;</code>, optional) — Value for p.
+    - `opts` (<code>CcbHookCallOptions</code>, optional) — Value for opts.
 - **Returns**
-    - `...`
+    - <code>...</code>
 - **Example** (Call an action hook optionally)
 
   ```lua
@@ -321,11 +321,11 @@ Dispatch an `action` Hook (never short-circuits on `when`; delegates `query` hoo
 Evaluate a `query` Hook or an `action` Hook's `when` predicate inside native purity checks.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `p` (`table<string, any>`, optional): Value for p.
-    - `opts` (`CcbHookCallOptions`, optional): Value for opts.
+    - `id` (<code>string</code>) — Value for id.
+    - `p` (<code>table&lt;string, any&gt;</code>, optional) — Value for p.
+    - `opts` (<code>CcbHookCallOptions</code>, optional) — Value for opts.
 - **Returns**
-    - `...`
+    - <code>...</code>
 
 <!-- ccb-hook-function:ccb_hooks.emit -->
 #### `ccb_hooks.emit(id, p)` {#ccb_hooks-emit}
@@ -333,8 +333,8 @@ Evaluate a `query` Hook or an `action` Hook's `when` predicate inside native pur
 Emit an `event` Hook synchronously to all ordered listeners.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `p` (`table<string, any>`, optional): Value for p.
+    - `id` (<code>string</code>) — Value for id.
+    - `p` (<code>table&lt;string, any&gt;</code>, optional) — Value for p.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -344,12 +344,12 @@ Emit an `event` Hook synchronously to all ordered listeners.
 Schedule a Hook via persistent `__ccb_hook_task` (supports cross-mod Hook targets).
 
 - **Parameters**
-    - `turns` (`integer`, **required**): Value for turns.
-    - `hook_id` (`string`, **required**): Value for hook id.
-    - `args` (`table<string, any>`, optional): Value for args.
-    - `opts` (`CcbHookScheduleOptions`, optional): Value for opts.
+    - `turns` (<code>integer</code>) — Value for turns.
+    - `hook_id` (<code>string</code>) — Value for hook id.
+    - `args` (<code>table&lt;string, any&gt;</code>, optional) — Value for args.
+    - `opts` (<code>CcbHookScheduleOptions</code>, optional) — Value for opts.
 - **Returns**
-    - `integer`
+    - <code>integer</code>
 - **Example** (Schedule a hook 5 turns later)
 
   ```lua
@@ -363,7 +363,7 @@ Schedule a Hook via persistent `__ccb_hook_task` (supports cross-mod Hook target
 Register a persistent recurring Hook schedule (`world` or `character` scope).
 
 - **Parameters**
-    - `spec` (`CcbHookEveryOptions`, **required**): Value for spec.
+    - `spec` (<code>CcbHookEveryOptions</code>) — Value for spec.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -373,9 +373,9 @@ Register a persistent recurring Hook schedule (`world` or `character` scope).
 Return resolved provider metadata populated at `hooks_frozen`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
+    - `id` (<code>string</code>) — Value for id.
 - **Returns**
-    - `CcbHookProviderInfo|nil`
+    - <code>CcbHookProviderInfo|nil</code>
 
 <a id="engine-script-hooks"></a>
 
@@ -456,49 +456,49 @@ These types live in `ccb_platform_v1.d.lua`; click any link to inspect its field
 
 | Type Name | Volume | Fields | Source Line |
 | --- | --- | --- | --- |
-| [`ActivityPolicyPayload`](reference/runtime-and-events.md#activitypolicypayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 8 | <code>L4124</code> |
-| [`AddictionTickPolicyPayload`](reference/runtime-and-events.md#addictiontickpolicypayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L3812</code> |
-| [`AmmoImpactPolicyPayload`](reference/runtime-and-events.md#ammoimpactpolicypayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 6 | <code>L3745</code> |
-| [`BehaviorPolicyPayload`](reference/runtime-and-events.md#behaviorpolicypayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L2419</code> |
-| [`CcbHooksNative`](reference/runtime-and-events.md#ccbhooksnative) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 0 | <code>L22073</code> |
-| [`CcbMonsterDefinitionDeathPayload`](reference/runtime-and-events.md#ccbmonsterdefinitiondeathpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 6 | <code>L21095</code> |
-| [`CcbMonsterUpgradedHookPayload`](reference/runtime-and-events.md#ccbmonsterupgradedhookpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 7 | <code>L12788</code> |
-| [`CcbMountedChargeDamagePayload`](reference/runtime-and-events.md#ccbmountedchargedamagepayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 9 | <code>L4316</code> |
-| [`CcbNativeHookCharacterRecurringSpec`](reference/runtime-and-events.md#ccbnativehookcharacterrecurringspec) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L22041</code> |
-| [`CcbNativeHookDefineSpec`](reference/runtime-and-events.md#ccbnativehookdefinespec) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L22030</code> |
-| [`CcbNativeHookFrozenEntry`](reference/runtime-and-events.md#ccbnativehookfrozenentry) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 13 | <code>L22054</code> |
-| [`CcbNativeHookFrozenSnapshot`](reference/runtime-and-events.md#ccbnativehookfrozensnapshot) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 2 | <code>L22069</code> |
-| [`CcbNativeHookOptions`](reference/runtime-and-events.md#ccbnativehookoptions) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 1 | <code>L12785</code> |
-| [`CcbNativeHookOverrideSpec`](reference/runtime-and-events.md#ccbnativehookoverridespec) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 2 | <code>L22037</code> |
-| [`CcbNativeHookScheduleOpts`](reference/runtime-and-events.md#ccbnativehookscheduleopts) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L22048</code> |
-| [`CcbPlatformAbsoluteMapSquarePayload`](reference/entrypoint-and-core.md#ccbplatformabsolutemapsquarepayload) | [Entrypoint and Core Types](reference/entrypoint-and-core.md) | 4 | <code>L1104</code> |
-| [`CcbPlatformAvatarFatalHook`](reference/runtime-and-events.md#ccbplatformavatarfatalhook) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L12684</code> |
-| [`CcbPlatformBubbleMapSquarePayload`](reference/entrypoint-and-core.md#ccbplatformbubblemapsquarepayload) | [Entrypoint and Core Types](reference/entrypoint-and-core.md) | 4 | <code>L1098</code> |
-| [`CcbPlatformDialogueEndHook`](reference/dialogue.md#ccbplatformdialogueendhook) | [NPC Dialogue System (ccb.dialogue)](reference/dialogue.md) | 5 | <code>L12677</code> |
-| [`CcbPlatformDialogueOptionHook`](reference/dialogue.md#ccbplatformdialogueoptionhook) | [NPC Dialogue System (ccb.dialogue)](reference/dialogue.md) | 6 | <code>L12669</code> |
-| [`CcbPlatformDialogueRenderHook`](reference/dialogue.md#ccbplatformdialoguerenderhook) | [NPC Dialogue System (ccb.dialogue)](reference/dialogue.md) | 8 | <code>L13074</code> |
-| [`CcbPlatformDialogueStartHook`](reference/dialogue.md#ccbplatformdialoguestarthook) | [NPC Dialogue System (ccb.dialogue)](reference/dialogue.md) | 5 | <code>L12662</code> |
-| [`CcbPlatformNpcFatalHook`](reference/runtime-and-events.md#ccbplatformnpcfatalhook) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L12692</code> |
-| [`CcbTechniqueConditionPayload`](reference/runtime-and-events.md#ccbtechniqueconditionpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 22 | <code>L4366</code> |
-| [`CcbTechniqueCooldownPayload`](reference/runtime-and-events.md#ccbtechniquecooldownpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L20018</code> |
-| [`CcbTechniqueGrapplePayload`](reference/runtime-and-events.md#ccbtechniquegrapplepayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 7 | <code>L4350</code> |
-| [`CcbTechniquePositionPayload`](reference/runtime-and-events.md#ccbtechniquepositionpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 15 | <code>L4327</code> |
-| [`CharacterModifierPayload`](reference/runtime-and-events.md#charactermodifierpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 3 | <code>L3831</code> |
-| [`EmissionProfilePayload`](reference/runtime-and-events.md#emissionprofilepayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 3 | <code>L3337</code> |
-| [`EndScreenConditionPayload`](reference/runtime-and-events.md#endscreenconditionpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 6 | <code>L4087</code> |
-| [`MissionPhasePayload`](reference/runtime-and-events.md#missionphasepayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L6964</code> |
-| [`MonsterAttackPolicyPayload`](reference/runtime-and-events.md#monsterattackpolicypayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L2460</code> |
-| [`MonsterAttackResultPayload`](reference/runtime-and-events.md#monsterattackresultpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L2467</code> |
-| [`MutationActivationPayload`](reference/runtime-and-events.md#mutationactivationpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 2 | <code>L7431</code> |
-| [`PlatformAvatarDeathPayload`](reference/runtime-and-events.md#platformavatardeathpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L12759</code> |
-| [`PlatformCharacterRecurringPayload`](reference/runtime-and-events.md#platformcharacterrecurringpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L12742</code> |
-| [`PlatformDamageTypePayload`](reference/runtime-and-events.md#platformdamagetypepayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 7 | <code>L6291</code> |
-| [`PlatformNativeEventPayload`](reference/runtime-and-events.md#platformnativeeventpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L12753</code> |
-| [`PlatformTaskPayload`](reference/state-tasks-presentation.md#platformtaskpayload) | [State, Tasks, and Presentation](reference/state-tasks-presentation.md) | 17 | <code>L13154</code> |
-| [`ShopkeeperWhitelistPayload`](reference/runtime-and-events.md#shopkeeperwhitelistpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 2 | <code>L4956</code> |
-| [`SnippetExaminePayload`](reference/runtime-and-events.md#snippetexaminepayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L4181</code> |
-| [`WeatherConditionPayload`](reference/runtime-and-events.md#weatherconditionpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 13 | <code>L3976</code> |
-| [`WeatherDebugActionPayload`](reference/runtime-and-events.md#weatherdebugactionpayload) | [Runtime and Event Payloads (ccb.runtime)](reference/runtime-and-events.md) | 3 | <code>L3995</code> |
+| [`ActivityPolicyPayload`](reference/runtime-and-events.md#activitypolicypayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 8 | <code>L4124</code> |
+| [`AddictionTickPolicyPayload`](reference/runtime-and-events.md#addictiontickpolicypayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 4 | <code>L3812</code> |
+| [`AmmoImpactPolicyPayload`](reference/runtime-and-events.md#ammoimpactpolicypayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 6 | <code>L3745</code> |
+| [`BehaviorPolicyPayload`](reference/runtime-and-events.md#behaviorpolicypayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 4 | <code>L2419</code> |
+| [`CcbHooksNative`](reference/runtime-and-events.md#ccbhooksnative) | [Runtime & Event Data](reference/runtime-and-events.md) | 0 | <code>L22073</code> |
+| [`CcbMonsterDefinitionDeathPayload`](reference/runtime-and-events.md#ccbmonsterdefinitiondeathpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 6 | <code>L21095</code> |
+| [`CcbMonsterUpgradedHookPayload`](reference/runtime-and-events.md#ccbmonsterupgradedhookpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 7 | <code>L12788</code> |
+| [`CcbMountedChargeDamagePayload`](reference/runtime-and-events.md#ccbmountedchargedamagepayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 9 | <code>L4316</code> |
+| [`CcbNativeHookCharacterRecurringSpec`](reference/runtime-and-events.md#ccbnativehookcharacterrecurringspec) | [Runtime & Event Data](reference/runtime-and-events.md) | 5 | <code>L22041</code> |
+| [`CcbNativeHookDefineSpec`](reference/runtime-and-events.md#ccbnativehookdefinespec) | [Runtime & Event Data](reference/runtime-and-events.md) | 5 | <code>L22030</code> |
+| [`CcbNativeHookFrozenEntry`](reference/runtime-and-events.md#ccbnativehookfrozenentry) | [Runtime & Event Data](reference/runtime-and-events.md) | 13 | <code>L22054</code> |
+| [`CcbNativeHookFrozenSnapshot`](reference/runtime-and-events.md#ccbnativehookfrozensnapshot) | [Runtime & Event Data](reference/runtime-and-events.md) | 2 | <code>L22069</code> |
+| [`CcbNativeHookOptions`](reference/runtime-and-events.md#ccbnativehookoptions) | [Runtime & Event Data](reference/runtime-and-events.md) | 1 | <code>L12785</code> |
+| [`CcbNativeHookOverrideSpec`](reference/runtime-and-events.md#ccbnativehookoverridespec) | [Runtime & Event Data](reference/runtime-and-events.md) | 2 | <code>L22037</code> |
+| [`CcbNativeHookScheduleOpts`](reference/runtime-and-events.md#ccbnativehookscheduleopts) | [Runtime & Event Data](reference/runtime-and-events.md) | 4 | <code>L22048</code> |
+| [`CcbPlatformAbsoluteMapSquarePayload`](reference/entrypoint-and-core.md#ccbplatformabsolutemapsquarepayload) | [Entrypoint & Core Types](reference/entrypoint-and-core.md) | 4 | <code>L1104</code> |
+| [`CcbPlatformAvatarFatalHook`](reference/runtime-and-events.md#ccbplatformavatarfatalhook) | [Runtime & Event Data](reference/runtime-and-events.md) | 5 | <code>L12684</code> |
+| [`CcbPlatformBubbleMapSquarePayload`](reference/entrypoint-and-core.md#ccbplatformbubblemapsquarepayload) | [Entrypoint & Core Types](reference/entrypoint-and-core.md) | 4 | <code>L1098</code> |
+| [`CcbPlatformDialogueEndHook`](reference/dialogue.md#ccbplatformdialogueendhook) | [NPC Dialogue API](reference/dialogue.md) | 5 | <code>L12677</code> |
+| [`CcbPlatformDialogueOptionHook`](reference/dialogue.md#ccbplatformdialogueoptionhook) | [NPC Dialogue API](reference/dialogue.md) | 6 | <code>L12669</code> |
+| [`CcbPlatformDialogueRenderHook`](reference/dialogue.md#ccbplatformdialoguerenderhook) | [NPC Dialogue API](reference/dialogue.md) | 8 | <code>L13074</code> |
+| [`CcbPlatformDialogueStartHook`](reference/dialogue.md#ccbplatformdialoguestarthook) | [NPC Dialogue API](reference/dialogue.md) | 5 | <code>L12662</code> |
+| [`CcbPlatformNpcFatalHook`](reference/runtime-and-events.md#ccbplatformnpcfatalhook) | [Runtime & Event Data](reference/runtime-and-events.md) | 5 | <code>L12692</code> |
+| [`CcbTechniqueConditionPayload`](reference/runtime-and-events.md#ccbtechniqueconditionpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 22 | <code>L4366</code> |
+| [`CcbTechniqueCooldownPayload`](reference/runtime-and-events.md#ccbtechniquecooldownpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 4 | <code>L20018</code> |
+| [`CcbTechniqueGrapplePayload`](reference/runtime-and-events.md#ccbtechniquegrapplepayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 7 | <code>L4350</code> |
+| [`CcbTechniquePositionPayload`](reference/runtime-and-events.md#ccbtechniquepositionpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 15 | <code>L4327</code> |
+| [`CharacterModifierPayload`](reference/runtime-and-events.md#charactermodifierpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 3 | <code>L3831</code> |
+| [`EmissionProfilePayload`](reference/runtime-and-events.md#emissionprofilepayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 3 | <code>L3337</code> |
+| [`EndScreenConditionPayload`](reference/runtime-and-events.md#endscreenconditionpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 6 | <code>L4087</code> |
+| [`MissionPhasePayload`](reference/runtime-and-events.md#missionphasepayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 5 | <code>L6964</code> |
+| [`MonsterAttackPolicyPayload`](reference/runtime-and-events.md#monsterattackpolicypayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 5 | <code>L2460</code> |
+| [`MonsterAttackResultPayload`](reference/runtime-and-events.md#monsterattackresultpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 5 | <code>L2467</code> |
+| [`MutationActivationPayload`](reference/runtime-and-events.md#mutationactivationpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 2 | <code>L7431</code> |
+| [`PlatformAvatarDeathPayload`](reference/runtime-and-events.md#platformavatardeathpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 4 | <code>L12759</code> |
+| [`PlatformCharacterRecurringPayload`](reference/runtime-and-events.md#platformcharacterrecurringpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 4 | <code>L12742</code> |
+| [`PlatformDamageTypePayload`](reference/runtime-and-events.md#platformdamagetypepayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 7 | <code>L6291</code> |
+| [`PlatformNativeEventPayload`](reference/runtime-and-events.md#platformnativeeventpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 4 | <code>L12753</code> |
+| [`PlatformTaskPayload`](reference/state-tasks-presentation.md#platformtaskpayload) | [State, Tasks & UI](reference/state-tasks-presentation.md) | 17 | <code>L13154</code> |
+| [`ShopkeeperWhitelistPayload`](reference/runtime-and-events.md#shopkeeperwhitelistpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 2 | <code>L4956</code> |
+| [`SnippetExaminePayload`](reference/runtime-and-events.md#snippetexaminepayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 4 | <code>L4181</code> |
+| [`WeatherConditionPayload`](reference/runtime-and-events.md#weatherconditionpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 13 | <code>L3976</code> |
+| [`WeatherDebugActionPayload`](reference/runtime-and-events.md#weatherdebugactionpayload) | [Runtime & Event Data](reference/runtime-and-events.md) | 3 | <code>L3995</code> |
 
 <a id="std-modules"></a>
 

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.index
-title: Modding Learning Roadmap
+title: Mod Tutorials
 language: en
 status: active
 doc_type: tutorial
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4ad87f9b697a163432b2192b7475a1138df0a223fc0c625d89a5ca024b445e97
+translation_source_fingerprint: 1386a3d8e8f70c010f2621228cf8e112bd2d1b07910809ddf2e88ede77299e42
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -90,12 +90,12 @@ These tutorials borrow their rhythm from the official Ren'Py docs: **explain wha
 3. **Static definitions go in `.data.lua`; live behavior goes in `main.lua`**: Things that just sit there — items, food, weapons, monsters, terrain — belong in `.data.lua`. Things that happen — welcome messages, item effects, timers, menus — belong in `main.lua`. Mistakes are caught and reported cleanly instead of half-loading broken data.
 4. **Check whether objects still exist and calls succeeded**: Characters, monsters, and items use temporary reference tokens (`GameHandle`). Call `is_valid()` before touching one, and never store one in a save file. Most calls that change the game return a result table with `ok`, so start with `if not res.ok then return end`.
 
-## After the Tutorials: Cookbook vs. API Dictionary
+## After the Tutorials: How-To Guides vs. API Reference
 
 Each section has a clear job so you never have to hunt through the wrong page:
 
-- **Modding Tutorials (this track)**: Step-by-step path from zero to a working Mod — best when you are just starting out.
-- **Cookbook (short task recipes)**: Once you finish Chapter 6, grab focused 10-line examples by topic:
+- **Mod Tutorials (this track)**: Step-by-step path from zero to a working Mod — best when you are just starting out.
+- **How-To Guides (short task recipes)**: Once you finish Chapter 6, grab focused 10-line examples by topic:
   - [Items, Armor, Pockets, Recipes & Construction](../api/lua/v1/cookbook/items-and-recipes.md)
   - [Active Items, Buffs, Mutations, Bionics & Tasks](../api/lua/v1/cookbook/active-items-buffs-and-tasks.md)
   - [Monsters, AI & Mapgen](../api/lua/v1/cookbook/monsters-and-mapgen.md)

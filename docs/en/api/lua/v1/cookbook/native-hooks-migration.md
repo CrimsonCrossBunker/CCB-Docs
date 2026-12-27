@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.native-hooks-migration
-title: 'Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula Handlers'
+title: Legacy Mod Migration
 language: en
 status: active
 doc_type: how-to
@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 17be2481000b4897b7192e5201413e33013ad6f06bc1804509629b6183330f02
+translation_source_fingerprint: 0cd6696a3405da0fa16de30620f4846b9dd2b93fb7fe817cf99d3619952eac1f
 prerequisites:
 - api.lua.v1.reference.native-hooks
 - api.lua.v1.reference.declarative-dialogue

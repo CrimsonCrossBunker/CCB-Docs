@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.dialogue-and-missions
-title: 'Cookbook: NPC Dialogue Trees, Factions, Camps & Missions'
+title: Dialogue & Missions
 language: en
 status: active
 doc_type: how-to
@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b433f209e5c4fe7545bb5e2c039929490bfab6821f1a0c2db186b24f933ef974
+translation_source_fingerprint: 61e7110aa27cbb7f3b0fa870f06ca0011b975cb049c64174cb75010abba07fb8
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []

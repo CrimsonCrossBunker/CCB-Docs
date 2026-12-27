@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: contributing.responsible-human
-title: Responsible human and AI-assisted contributions
+title: Responsible Human Policy
 language: en
 status: active
 doc_type: explanation

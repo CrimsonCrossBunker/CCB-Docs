@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: contributing.localization
-title: 本地化与 Crowdin 翻译指南
+title: 多语言翻译指南
 language: zh_CN
 status: active
 doc_type: how-to

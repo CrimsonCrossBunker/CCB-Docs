@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.content-data-lua
-title: 使用 .data.lua 定义声明式内容
+title: 添加物品、配方与怪物
 language: zh_CN
 status: active
 doc_type: tutorial

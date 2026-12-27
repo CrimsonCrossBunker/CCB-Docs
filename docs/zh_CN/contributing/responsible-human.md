@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: contributing.responsible-human
-title: Responsible human 与 AI 辅助贡献
+title: 贡献责任人规则
 language: zh_CN
 status: active
 doc_type: explanation

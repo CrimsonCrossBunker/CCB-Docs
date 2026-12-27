@@ -79,9 +79,33 @@
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/"
   },
+  "api.lua.v1.reference.services-characters": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/"
+  },
+  "api.lua.v1.reference.services-combat": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/"
+  },
   "api.lua.v1.reference.services-contracts": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
     "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
+  },
+  "api.lua.v1.reference.services-items": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/"
+  },
+  "api.lua.v1.reference.services-npcs": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/"
+  },
+  "api.lua.v1.reference.services-utility": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/"
+  },
+  "api.lua.v1.reference.services-world": {
+    "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
+    "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/"
   },
   "api.lua.v1.reference.state-tasks-presentation": {
     "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",

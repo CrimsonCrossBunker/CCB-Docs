@@ -297,8 +297,8 @@ class LuaPlatformV1ReferenceTests(unittest.TestCase):
         for token in FORBIDDEN_RETIRED_TOKENS:
             self.assertNotIn(token, raw_cfg)
         orders = [vol["order"] for vol in config["volumes"]]
-        self.assertEqual(orders, list(range(112, 119)))
-        self.assertEqual(config["hooks_page"]["order"], 102)
+        self.assertEqual(orders, [*range(112, 123), 124, 129])
+        self.assertEqual(config["hooks_page"]["order"], 123)
         self.assertEqual(
             config["nav_sections"],
             {"zh_CN": "Mod API 字典", "en": "Mod API Dictionary"},
@@ -310,7 +310,7 @@ class LuaPlatformV1ReferenceTests(unittest.TestCase):
             for page in catalog["pages"]
             if page.get("generated_by") == config["generator"]
         ]
-        self.assertEqual(len(entries), 16)
+        self.assertEqual(len(entries), 28)
 
         page_schema = json.loads(
             (ROOT / "schemas/page-metadata.schema.json").read_text(encoding="utf-8")
@@ -438,6 +438,8 @@ function SampleClass:check(target) end
             self.assertNotIn("](#ccbplatformnativeeventsapi)", services_body)
             self.assertIn("](entrypoint-and-core.md#ccbhandlesapi)", services_body)
             self.assertIn("](runtime-and-events.md#ccbplatformnativeeventsapi)", services_body)
+            self.assertIn("](services-combat.md#ccbeffectsapi)", services_body)
+            self.assertIn("](services-items.md#ccbitemsapi)", services_body)
 
             hooks_page = ROOT / "docs" / language / config["hooks_page"]["path"]
             self.assertTrue(hooks_page.is_file(), f"missing {hooks_page}")

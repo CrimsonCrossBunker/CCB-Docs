@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.vehicles
-title: Vehicles and Parts Manual
+title: Vehicles & Parts
 language: en
 status: active
 doc_type: explanation

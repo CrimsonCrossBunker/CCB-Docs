@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: cpp.crafting-reservations-sync
-title: 'Draft: crafting reservations and temporary inventory'
+title: Crafting Reservations Draft
 language: en
 status: draft
 doc_type: reference

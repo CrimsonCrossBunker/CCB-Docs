@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.items
-title: 物品与 Pocket 容器系统技术手册
+title: 物品与容器系统
 language: zh_CN
 status: active
 doc_type: explanation

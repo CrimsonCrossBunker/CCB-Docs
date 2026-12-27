@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.overview
-title: CCB Project Architecture and 4-Layer Boundary
+title: Architecture & Layers
 language: en
 status: active
 doc_type: explanation

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: resources.sound
-title: Sound and soundpacks
+title: Sound & Soundpacks
 language: en
 status: active
 doc_type: reference

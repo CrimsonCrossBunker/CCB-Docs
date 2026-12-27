@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: operations.crash-reports
-title: Crash report 与 symbol
+title: 崩溃报告与符号表
 language: zh_CN
 status: active
 doc_type: how-to

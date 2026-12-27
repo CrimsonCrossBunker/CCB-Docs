@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.map
-title: 地图与程序化生成技术手册
+title: 地图与生成系统
 language: zh_CN
 status: active
 doc_type: explanation

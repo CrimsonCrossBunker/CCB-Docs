@@ -146,6 +146,25 @@
   padding-bottom: 0.35rem;
 }
 
+/* Hide redundant active info badges in the sidebar; keep draft/stale/archived visible */
+.md-status--active {
+  display: none;
+}
+
+/* Ren'Py-style crisp group headers inside the left navigation sidebar */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  color: var(--md-default-fg-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-top: 0.9rem;
+}
+
+.md-nav--primary .md-nav__item--section > .md-nav .md-nav__link {
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
 .md-typeset code {
   border-radius: 0.25rem;
   font-size: 0.86em;

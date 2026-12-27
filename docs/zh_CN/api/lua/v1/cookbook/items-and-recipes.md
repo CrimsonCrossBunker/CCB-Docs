@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.items-and-recipes
-title: Cookbook：物品、护甲、多口袋与配方/建造
+title: 做物品、护甲和配方
 language: zh_CN
 status: active
 doc_type: how-to
@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4f9e8c7252817ee34d5061b70acd5ce6841050e142108e490aa0bc2421f8aa5d
+translation_source_fingerprint: b209819bb85e6359928fa28bee2cd4fdc5876eddc272b5d340a2957144a524ef
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -71,7 +71,7 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.items-and-recipes%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.items-and-recipes%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 物品、防具、口袋、配方与建造（实战手册）
+# 做物品、护甲和配方
 
 在 CCB 里，不管是往世界里加一件新道具、给背包缝上水密口袋，还是写一套制作、拆解和建造蓝图，全都通过 `ccb.content` 来完成。
 

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: operations.release-assets-sync
-title: Android 音效与翻译包发布草稿
+title: 发布资源包同步草稿
 language: zh_CN
 status: draft
 doc_type: how-to

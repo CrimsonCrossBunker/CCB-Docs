@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: cpp.native-binding-guide
-title: C++ Engine Native Binding and Lua Export Guide
+title: C++ Native Lua Bindings
 language: en
 status: active
 doc_type: how-to

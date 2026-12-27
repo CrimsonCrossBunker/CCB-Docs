@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: getting-started.common-tasks
-title: Common Development & Mod Tasks
+title: Common Tasks
 language: en
 status: active
 doc_type: reference

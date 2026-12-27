@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.dialogue-and-missions
-title: Cookbook：NPC 对话树、阵营、营地与任务
+title: 做 NPC 对话和任务
 language: zh_CN
 status: active
 doc_type: how-to
@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b433f209e5c4fe7545bb5e2c039929490bfab6821f1a0c2db186b24f933ef974
+translation_source_fingerprint: 61e7110aa27cbb7f3b0fa870f06ca0011b975cb049c64174cb75010abba07fb8
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -73,7 +73,7 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.dialogue-and-missions%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.dialogue-and-missions%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# NPC 对话树、阵营、营地与任务（实战手册）
+# 做 NPC 对话和任务
 
 在 CCB 中，你可以直接用 Lua 写会动态变台词、能做口才检定、还能发奖励和派任务的 NPC 对话，不用再拼复杂的静态 JSON。
 

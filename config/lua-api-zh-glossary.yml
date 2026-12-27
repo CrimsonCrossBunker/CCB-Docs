@@ -50,7 +50,7 @@ classes:
   GameHandle:
     zh_CN: "游戏对象的“临时门牌号”。角色死亡、物品消失、离开加载区块或读档后立刻失效，使用前先检查 `:is_valid()`，不要直接存进 `ccb.state`。"
   CcbHandlesApi:
-    zh_CN: "获取当前主角等游戏对象临时引用编号（`GameHandle`）的快捷入口。"
+    zh_CN: "获取当前主角等游戏对象临时句柄（`GameHandle`）的快捷入口。"
   GameId:
     zh_CN: "带类型标签的稳定游戏 ID（例如物品 ID、怪物 ID、效果 ID），可以安全保存并传给服务函数。"
   GameEnum:
@@ -577,7 +577,7 @@ functions:
     returns_zh:
       - "返回布尔值，表示事件是否成功派出。"
   "CcbHandlesApi.avatar":
-    summary_zh: "获取当前玩家主角的临时引用编号（`GameHandle`）。使用前务必检查 `:is_valid()`。"
+    summary_zh: "获取当前玩家主角的临时句柄（`GameHandle`）。使用前务必检查 `:is_valid()`。"
     returns_zh:
       - "返回主角的 `GameHandle`；无有效主角时返回无效句柄。"
   "CcbPlatformServices.message":
@@ -623,19 +623,98 @@ functions:
       arguments: "按顺序填入占位符的值数组（字符串、数字或布尔值）。"
     returns_zh:
       - "返回格式化后的字符串。"
+  "CcbPlatformServices.activity_snapshot":
+    summary_zh: "一次读取角色当前正在进行的活动列表。"
+    params_zh:
+      character: "角色句柄（`GameHandle`）。"
+      limit: "可选的最大返回条数上限。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取活动快照。"
+  "CcbPlatformServices.bionics_snapshot":
+    summary_zh: "一次读取角色已安装的仿生插件（CBM）清单。"
+    params_zh:
+      character: "角色句柄（`GameHandle`）。"
+      limit: "可选的最大返回条数上限。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取仿生插件列表。"
   "CcbPlatformServices.character_snapshot":
     summary_zh: "一次读取角色的基础状态快照（名称、血量等）。"
     params_zh:
-      character: "角色 `GameHandle`。"
+      character: "角色句柄（`GameHandle`）。"
     returns_zh:
-      - "返回 `CcbResult`，`ok == true` 时从 `value` 读取快照。"
+      - "返回操作结果（`CcbResult`），`ok == true` 时从 `value` 读取快照。"
+  "CcbPlatformServices.current_tile_snapshot":
+    summary_zh: "读取角色脚下那一格的地形、家具和场地效果。"
+    params_zh:
+      character: "角色句柄（`GameHandle`）。"
+      field_limit: "可选，最多返回的场地效果条数。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取当前方格信息。"
+  "CcbPlatformServices.effects_snapshot":
+    summary_zh: "一次读取角色身上当前的 Buff 与负面效果列表。"
+    params_zh:
+      character: "角色句柄（`GameHandle`）。"
+      limit: "可选的最大返回条数上限。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取状态效果列表。"
+  "CcbPlatformServices.equipment_snapshot":
+    summary_zh: "一次读取角色当前穿戴的装备列表。"
+    params_zh:
+      character: "角色句柄（`GameHandle`）。"
+      limit: "可选的最大返回条数上限。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取装备列表。"
   "CcbPlatformServices.inventory_snapshot":
     summary_zh: "一次读取角色背包里的物品摘要列表。"
     params_zh:
-      character: "角色 `GameHandle`。"
+      character: "角色句柄（`GameHandle`）。"
       limit: "可选的最大返回条数上限。"
     returns_zh:
-      - "返回 `CcbResult`，`ok == true` 时从 `value` 读取物品清单。"
+      - "返回操作结果（`CcbResult`），`ok == true` 时从 `value` 读取物品清单。"
+  "CcbPlatformServices.item_contents_snapshot":
+    summary_zh: "分页读取某个容器物品里面装着的子物品。"
+    params_zh:
+      character: "持有该物品的角色句柄（`GameHandle`）。"
+      item_handle: "容器物品的句柄（`GameHandle`）。"
+      offset: "跳过前面的条数，用于翻页。"
+      limit: "单次最多返回的条数。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取子物品列表。"
+  "CcbPlatformServices.missions_snapshot":
+    summary_zh: "一次读取角色当前进行中的任务列表。"
+    params_zh:
+      character: "角色句柄（`GameHandle`）。"
+      limit: "可选的最大返回条数上限。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取任务列表。"
+  "CcbPlatformServices.movement_modes_snapshot":
+    summary_zh: "读取角色当前可用和已选中的移动模式（走、跑、潜行等）。"
+    params_zh:
+      character: "角色句柄（`GameHandle`）。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取移动模式信息。"
+  "CcbPlatformServices.mutations_snapshot":
+    summary_zh: "一次读取角色当前拥有的突变与特性列表。"
+    params_zh:
+      character: "角色句柄（`GameHandle`）。"
+      limit: "可选的最大返回条数上限。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取突变列表。"
+  "CcbPlatformServices.nearby_creatures_snapshot":
+    summary_zh: "读取角色周围一定半径内的生物与怪物摘要。"
+    params_zh:
+      character: "作为搜索中心的角色句柄（`GameHandle`）。"
+      radius: "搜索半径（格数）。"
+      limit: "可选的最大返回条数上限。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取附近生物列表。"
+  "CcbPlatformServices.skills_snapshot":
+    summary_zh: "一次读取角色各项技能的等级与练习进度。"
+    params_zh:
+      character: "角色句柄（`GameHandle`）。"
+      limit: "可选的最大返回条数上限。"
+    returns_zh:
+      - "返回操作结果（`CcbResult`），成功时从 `value` 读取技能列表。"
   "CcbPlatformServices.time_snapshot":
     summary_zh: "读取当前时间、日出日落和午夜节点快照。"
     returns_zh:

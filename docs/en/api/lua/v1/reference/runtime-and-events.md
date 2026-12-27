@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.runtime-and-events
-title: Runtime and Event Payloads (ccb.runtime)
+title: Runtime & Event Data
 language: en
 status: active
 doc_type: generated-api
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: dc569406e059af9c88ad5dd4cb59e1386ba556f6092e9aa7d6bacfc120a2cd75
+translation_source_fingerprint: 683a37c61d6fee6a6fcb11a74a6df7cdf2726c8a905b5ccda6f0e0af6c7263f0
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -64,18 +64,17 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.runtime-and-events%29%3A+&body=Document+ID%3A+api.lua.v1.reference.runtime-and-events%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Runtime and Event Payloads (ccb.runtime)
+# Runtime & Event Data
 
-Everything under `ccb.runtime` for registering named callbacks, listening to game events, hooking engine actions, and checking each event's fields.
+Everything under `ccb.runtime` for registering named callbacks, listening to game events, hooking engine actions, and inspecting event data.
 
-[Mod API Dictionary](../index.md) · [Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [Overview](../overview.md) · [A–Z Index](class-index.md) · Tutorials: [Native Hooks & Events](../../../../mods/native-hooks-and-events.md) · [Debugging & Testing](../../../../mods/debugging-and-testing.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Events & Hooks](../../../../mods/native-hooks-and-events.md) · [Debug, Reload & Testing](../../../../mods/debugging-and-testing.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=70 volume_functions=41 -->
-**Volumes:** [Entrypoint and Core Types](entrypoint-and-core.md) · [Content Definitions and Builders (ccb.content)](content.md) · **Runtime and Event Payloads (ccb.runtime)** · [Domain Services (ccb.services)](services.md) · [NPC Dialogue System (ccb.dialogue)](dialogue.md) · [State, Tasks, and Presentation](state-tasks-presentation.md) · [Complete Class, Function & A–Z Index](class-index.md)
 
-> For all 62 engine events, cross-Mod hooks (`require("ccb_hooks")`), and the `std.*` helper modules, visit the [Game Events & Hooks Dictionary](../hooks-reference.md) and [Game Event Hooks Deep Dive](native-hooks.md).
+> For all 62 engine events, cross-Mod hooks (`require("ccb_hooks")`), and the `std.*` helper modules, visit [Game Events & Hooks](../hooks-reference.md) and [Hooks & Std Modules](native-hooks.md).
 
-## At a Glance: `ccb.runtime`
+## Modules in this Page: `ccb.runtime`
 
 | Function | Parameters | Returns | What it does |
 | --- | --- | --- | --- |
@@ -107,10 +106,10 @@ Data structure for ccb platform runtime.
 Call the last active Mod's named behavior with the exact live Character. The Character is rebound to the provider's runtime; no Lua userdata is shared between states. Provider lookup follows active Mod order and hot reload on every call. Handler errors propagate. Requires a live runtime callback; missing, stale or non-Character targets fail without selecting another actor.
 
 - **Parameters**
-    - `id` (`string`, **required**): Handler registered with runtime.handler; receives one GameHandle.
-    - `character` (`GameHandle`, **required**): Exact live avatar or NPC owned by the calling runtime.
+    - `id` (<code>string</code>) — Handler registered with runtime.handler; receives one GameHandle.
+    - `character` ([<code>GameHandle</code>](entrypoint-and-core.md#gamehandle)) — Exact live avatar or NPC owned by the calling runtime.
 - **Returns**
-    - `nil`: Handler results are ignored.
+    - <code>nil</code> — Handler results are ignored.
 
 <!-- ccb-lua-function:CcbPlatformRuntime.call_creature -->
 #### `ccb.runtime.call_creature(id, creature)` {#ccbplatformruntime-call_creature}
@@ -118,10 +117,10 @@ Call the last active Mod's named behavior with the exact live Character. The Cha
 Call the last active Mod's named behavior with an exact live Creature, or an explicit absent actor. Handles are rebound to the provider; missing, stale or non-Creature handles fail without selecting another actor. Nil clears the provider's implicit actor for this callback. Character-only services reject monster actors. Provider lookup follows active Mod order and hot reload. Requires a live runtime callback; errors propagate.
 
 - **Parameters**
-    - `id` (`string`, **required**): Handler registered with runtime.handler; receives one GameHandle or nil.
-    - `creature` (`GameHandle`, optional): Exact live avatar, NPC or monster; nil preserves an absent actor.
+    - `id` (<code>string</code>) — Handler registered with runtime.handler; receives one GameHandle or nil.
+    - `creature` ([<code>GameHandle</code>](entrypoint-and-core.md#gamehandle), optional) — Exact live avatar, NPC or monster; nil preserves an absent actor.
 - **Returns**
-    - `nil`: Handler results are ignored.
+    - <code>nil</code> — Handler results are ignored.
 
 <!-- ccb-lua-function:CcbPlatformRuntime.call_number -->
 #### `ccb.runtime.call_number(id, ...)` {#ccbplatformruntime-call_number}
@@ -129,10 +128,10 @@ Call the last active Mod's named behavior with an exact live Creature, or an exp
 Calls the last active Mod's named handler with copied numeric arguments. Available inside runtime callbacks, including detached save reconstruction. Provider lookup follows active Mod order on every call and follows hot reload. Errors, missing handlers and nonnumeric or nonfinite results raise an error.
 
 - **Parameters**
-    - `id` (`string`, **required**): Handler registered with runtime.handler.
-    - `...` (`number`, **required**): Finite numeric arguments.
+    - `id` (<code>string</code>) — Handler registered with runtime.handler.
+    - `...` (<code>number</code>) — Finite numeric arguments.
 - **Returns**
-    - `number`: value Exactly one finite numeric result.
+    - <code>number</code> — value Exactly one finite numeric result.
 
 <!-- ccb-lua-function:CcbPlatformRuntime.character_recurring -->
 #### `ccb.runtime.character_recurring(effect_handler, interval_handler)` {#ccbplatformruntime-character_recurring}
@@ -140,8 +139,8 @@ Calls the last active Mod's named handler with copied numeric arguments. Availab
 Register one per-Character recurring policy. The effect handler runs only when the Character-local due turn is reached; the interval handler runs on initial enrollment and after every due effect and must return 1..31536000 integral turns. Due state is stored on each Character and survives save/load.
 
 - **Parameters**
-    - `effect_handler` (`string`, **required**): Registered handler receiving PlatformCharacterRecurringPayload.
-    - `interval_handler` (`string`, **required**): Registered handler receiving PlatformCharacterRecurringPayload and returning integer turns.
+    - `effect_handler` (<code>string</code>) — Registered handler receiving PlatformCharacterRecurringPayload.
+    - `interval_handler` (<code>string</code>) — Registered handler receiving PlatformCharacterRecurringPayload and returning integer turns.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -151,8 +150,8 @@ Register one per-Character recurring policy. The effect handler runs only when t
 Render a low-level Lua-owned topic inside the native NPC dialogue window. The named handler receives CcbPlatformDialogueRenderHook for both phases. A topic id cannot also be registered with ccb.dialogue.register_topic.
 
 - **Parameters**
-    - `topic_id` (`string`, **required**): Native dialogue topic id.
-    - `handler_id` (`string`, **required**): Named Platform handler returning a line or response array.
+    - `topic_id` (<code>string</code>) — Native dialogue topic id.
+    - `handler_id` (<code>string</code>) — Named Platform handler returning a line or response array.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -162,9 +161,9 @@ Render a low-level Lua-owned topic inside the native NPC dialogue window. The na
 Perform the handler operation on `CcbPlatformRuntime`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `callback` (`fun(...: any): any`, **required**): Value for callback.
-    - `payload_version` (`integer`, optional): Value for payload version.
+    - `id` (<code>string</code>) — Value for id.
+    - `callback` (<code>fun(...: any): any</code>) — Value for callback.
+    - `payload_version` (<code>integer</code>, optional) — Value for payload version.
 - **Returns**
     - Nothing (side-effect only)
 - **Example** (Register a named handler)
@@ -182,9 +181,9 @@ Perform the handler operation on `CcbPlatformRuntime`.
 Each dispatch snapshots its subscriber order; registrations made by callbacks begin on later dispatches. `on_monster_upgraded` receives CcbMonsterUpgradedHookPayload synchronously after each native upgrade step (including `grow_at_age` and `half_life`), while preserving the monster's native `services.variables`.
 
 - **Parameters**
-    - `hook_name` (`string`, **required**): Native synchronous hook name from the checked hook catalog.
-    - `handler_id` (`string`, **required**): Named Platform handler.
-    - `options` (`CcbNativeHookOptions`, optional): Optional ordering within this hook; handler payload versions are independent.
+    - `hook_name` (<code>string</code>) — Native synchronous hook name from the checked hook catalog.
+    - `handler_id` (<code>string</code>) — Named Platform handler.
+    - `options` ([<code>CcbNativeHookOptions</code>](#ccbnativehookoptions), optional) — Optional ordering within this hook; handler payload versions are independent.
 - **Returns**
     - Nothing (side-effect only)
 - **Example** (Register a handler and attach on_avatar_fatal)
@@ -205,9 +204,9 @@ Each dispatch snapshots its subscriber order; registrations made by callbacks be
 Register a load-time task migration or silent retirement rule executed before invalid task retirement. Passing nil (or returning nil, false, or { retire = true }) drops obsolete saved tasks silently without player popups.
 
 - **Parameters**
-    - `old_owner` (`string`, **required**): Value for old owner.
-    - `old_handler` (`string`, **required**): Value for old handler.
-    - `fn` (`fun(task: PlatformTaskHandlerRewriteInput): (PlatformTaskHandlerRewriteOutput|boolean|nil)`, optional): Value for fn.
+    - `old_owner` (<code>string</code>) — Value for old owner.
+    - `old_handler` (<code>string</code>) — Value for old handler.
+    - `fn` (<code>fun(task: PlatformTaskHandlerRewriteInput): (PlatformTaskHandlerRewriteOutput|boolean|nil)</code>, optional) — Value for fn.
 - **Returns**
     - Nothing (side-effect only)
 - **Example** (Silently retire a removed legacy task on load)
@@ -223,10 +222,10 @@ Register a load-time task migration or silent retirement rule executed before in
 Supply migrations before tasks with different payload versions are processed. Missing handlers or failed payload migrations discard the affected persistent tasks, including on script reload. Detailed reasons go to debug.log; the message log summarizes discarded task counts.
 
 - **Parameters**
-    - `handler_id` (`string`, **required**): Value for handler id.
-    - `from_version` (`integer`, **required**): Value for from version.
-    - `to_version` (`integer`, **required**): Value for to version.
-    - `callback` (`fun(payload: table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>, migration: PlatformTaskMigration): table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`, **required**): Value for callback.
+    - `handler_id` (<code>string</code>) — Value for handler id.
+    - `from_version` (<code>integer</code>) — Value for from version.
+    - `to_version` (<code>integer</code>) — Value for to version.
+    - `callback` (<code>fun(payload: table&lt;string, boolean|integer|number|string|NullValue|TripointCoord|any[]&gt;, migration: PlatformTaskMigration): table&lt;string, boolean|integer|number|string|NullValue|TripointCoord|any[]&gt;</code>) — Value for callback.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -236,8 +235,8 @@ Supply migrations before tasks with different payload versions are processed. Mi
 Character lifecycle events supply the live actor in `payload.actors.character`. `character_ready` also sets `payload.new_character` and runs once per native initialization or load. Early load notifications are delivered at world readiness. `character_conditions_changed` runs after native trait or bionic changes. `avatar_death` receives PlatformAvatarDeathPayload after rescue hooks, before messages are disabled. It runs once before the death camera, with no live actor handle. `game:befor_installs_cbm` receives CcbPlatformBeforInstallsCbmEvent before installation costs or surgery. Returning false cancels the attempt; true, nil, or no return allows native checks to continue. The first false stops dispatch. Errors and invalid return types are logged and ignored. Other event returns are ignored. The permission is not rechecked during an ongoing operation. `game:character_gender_changed` receives CcbPlatformCharacterGenderChangedEvent synchronously after a net gender change. Handler returns cannot cancel the change or stop other observers. Construction, loading, character creation, and initial multiplayer snapshots do not notify. Later local replica changes notify locally; this subscription does not itself transmit network events.
 
 - **Parameters**
-    - `event_name` (`string`, **required**): `world_ready`, `hooks_frozen`, `before_save`, `after_save`, `shutdown`, `character_ready`, `character_conditions_changed`, `avatar_death`, `game:befor_installs_cbm`, `game:character_gender_changed`, or `game:<event>`.
-    - `handler_id` (`string|fun(payload?: any): any`, **required**): Value for handler id.
+    - `event_name` (<code>string</code>) — `world_ready`, `hooks_frozen`, `before_save`, `after_save`, `shutdown`, `character_ready`, `character_conditions_changed`, `avatar_death`, `game:befor_installs_cbm`, `game:character_gender_changed`, or `game:<event>`.
+    - `handler_id` (<code>string|fun(payload?: any): any</code>) — Value for handler id.
 - **Returns**
     - Nothing (side-effect only)
 - **Example** (Subscribe to world_ready)
@@ -262,10 +261,10 @@ Data structure for ccb platform native events api.
 Strings pass through byte-for-byte; other values use native diag_value serialization: finite numbers, booleans (1/0), absolute map-square TripointCoord, and dense arrays bounded to 512 nodes, 8 nested levels and 8192 bytes per nested string. The entry count must match the registered event's native field count.
 
 - **Parameters**
-    - `type_name` (`string`, **required**): Registered native event type name, 1..128 bytes.
-    - `requested_args` (`any[]`, optional): Dense 1-based values; at most 64 entries. Use services.types.null for an explicit empty value.
+    - `type_name` (<code>string</code>) — Registered native event type name, 1..128 bytes.
+    - `requested_args` (<code>any[]</code>, optional) — Dense 1-based values; at most 64 entries. Use services.types.null for an explicit empty value.
 - **Returns**
-    - `boolean`: True after dispatch, false when the native event arity does not match.
+    - <code>boolean</code> — True after dispatch, false when the native event arity does not match.
 
 ### ActivityPolicyPayload
 
@@ -280,9 +279,9 @@ Data structure for activity policy payload.
 | --- | --- | --- |
 | <code>activity_type_id</code> | <code>string</code> | String or ID for activity type id. |
 | <code>phase</code> | <code>&#x27;do_turn&#x27;&#124;&#x27;completion&#x27;</code> | Configuration field for phase. |
-| <code>character</code> | <code>GameHandle</code> | Generation-checked character handle. |
-| <code>moves_total</code> | <code>integer</code> | Numeric value for moves total. |
-| <code>moves_left</code> | <code>integer</code> | Numeric value for moves left. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Generation-checked character handle. |
+| <code>moves_total</code> | <code>integer</code> | Integer value for moves total. |
+| <code>moves_left</code> | <code>integer</code> | Integer value for moves left. |
 | <code>index</code> | <code>integer</code> | Deprecated native activity state exposed only as a bounded snapshot. |
 | <code>position</code> | <code>integer</code> | Deprecated native activity state exposed only as a bounded snapshot. |
 | <code>name</code> | <code>string</code> | Deprecated native activity state exposed only as a bounded snapshot. |
@@ -317,9 +316,9 @@ Data structure for addiction tick policy payload.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>addiction_type_id</code> | <code>string</code> | String or ID for addiction type id. |
-| <code>intensity</code> | <code>integer</code> | Numeric value for intensity. |
-| <code>sated_turns</code> | <code>integer</code> | Numeric value for sated turns. |
-| <code>character</code> | <code>GameHandle</code> | Generation-checked addicted character. |
+| <code>intensity</code> | <code>integer</code> | Integer value for intensity. |
+| <code>sated_turns</code> | <code>integer</code> | Integer value for sated turns. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Generation-checked addicted character. |
 
 ### AmmoImpactPolicyPayload
 
@@ -333,11 +332,11 @@ Data structure for ammo impact policy payload.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>ammo_effect_id</code> | <code>string</code> | String or ID for ammo effect id. |
-| <code>dealt_damage</code> | <code>integer</code> | Numeric value for dealt damage. |
+| <code>dealt_damage</code> | <code>integer</code> | Integer value for dealt damage. |
 | <code>source</code> | <code>GameHandle&#124;nil</code> | Generation-checked source creature when present. |
 | <code>target</code> | <code>GameHandle&#124;nil</code> | Generation-checked target creature when present. |
-| <code>position</code> | <code>CcbPlatformBubbleMapSquarePayload</code> | Detached impact position. |
-| <code>absolute_position</code> | <code>TripointCoord</code> | Impact position as an absolute map-square coordinate. |
+| <code>position</code> | [<code>CcbPlatformBubbleMapSquarePayload</code>](entrypoint-and-core.md#ccbplatformbubblemapsquarepayload) | Detached impact position. |
+| <code>absolute_position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Impact position as an absolute map-square coordinate. |
 
 ### BehaviorPolicyPayload
 
@@ -380,8 +379,8 @@ Data structure for ccb enchantment character context.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>character_inputs?</code> | <code>CcbEnchantmentCharacterSnapshot</code> | Detached inputs requested by the definition. |
-| <code>speaker?</code> | <code>GameHandle</code> | Available only after world_ready. |
+| <code>character_inputs?</code> | [<code>CcbEnchantmentCharacterSnapshot</code>](#ccbenchantmentcharactersnapshot) | Detached inputs requested by the definition. |
+| <code>speaker?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Available only after world_ready. |
 
 ### CcbEnchantmentCharacterCountQuery
 
@@ -459,7 +458,7 @@ Data structure for ccb enchantment character inputs.
 | <code>max_mana?</code> | <code>boolean</code> | Request current maximum mana. |
 | <code>radiation?</code> | <code>boolean</code> | Request current radiation. |
 | <code>kill_xp?</code> | <code>boolean</code> | Request current experience from kills. |
-| <code>environment?</code> | <code>CcbEnchantmentEnvironmentInputs</code> | Configuration field for environment. |
+| <code>environment?</code> | [<code>CcbEnchantmentEnvironmentInputs</code>](#ccbenchantmentenvironmentinputs) | Configuration field for environment. |
 | <code>body_part_effects?</code> | <code>table&lt;string, string[]&gt;</code> | Body part IDs mapped to the effect IDs to test on each part. |
 | <code>spell_school_counts?</code> | <code>string[]</code> | School IDs whose number of known spells is requested. |
 | <code>nearby_monsters?</code> | <code>table&lt;string, CcbEnchantmentMonsterCountQuery&gt;</code> | Counts keyed by name. |
@@ -476,7 +475,7 @@ Data structure for ccb enchantment character snapshot.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>character_strings?</code> | <code>table&lt;string, string&gt;</code> | Missing keys read as empty strings. Legacy conversions and type errors surface on access. |
-| <code>mana?</code> | <code>integer</code> | Numeric value for mana. |
+| <code>mana?</code> | <code>integer</code> | Integer value for mana. |
 | <code>active_traits?</code> | <code>table&lt;string, boolean&gt;</code> | Mapping table for active traits. |
 | <code>wielded_damage?</code> | <code>table&lt;string, integer&gt;</code> | Mapping table for wielded damage. |
 | <code>body_part_armor?</code> | <code>table&lt;string, table&lt;string, number&gt;&gt;</code> | Mapping table for body part armor. |
@@ -489,7 +488,7 @@ Data structure for ccb enchantment character snapshot.
 | <code>encumbrance?</code> | <code>table&lt;string, integer&gt;</code> | Mapping table for encumbrance. |
 | <code>identity?</code> | <code>{ avatar: boolean, npc: boolean, character: boolean, monster: boolean }</code> | Configuration field for identity. |
 | <code>stat_bonuses?</code> | <code>{ strength: integer, dexterity: integer, intelligence: integer, perception: integer }</code> | Configuration field for stat bonuses. |
-| <code>artifact_resonance?</code> | <code>integer</code> | Numeric value for artifact resonance. |
+| <code>artifact_resonance?</code> | <code>integer</code> | Integer value for artifact resonance. |
 | <code>body_part_effect_intensities?</code> | <code>table&lt;string, table&lt;string, integer&gt;&gt;</code> | Missing effects have intensity -1. |
 | <code>nearby_characters?</code> | <code>table&lt;string, integer&gt;</code> | Mapping table for nearby characters. |
 | <code>hit_points?</code> | <code>table&lt;string, integer&gt;</code> | Mapping table for hit points. |
@@ -497,11 +496,11 @@ Data structure for ccb enchantment character snapshot.
 | <code>known_proficiencies?</code> | <code>table&lt;string, boolean&gt;</code> | Mapping table for known proficiencies. |
 | <code>calorie_reserves?</code> | <code>{ stored: integer, healthy: integer }</code> | Values in kcal, before percentage conversion. |
 | <code>base_stats?</code> | <code>{ strength: integer, dexterity: integer, intelligence: integer, perception: integer }</code> | Configuration field for base stats. |
-| <code>climate_heat?</code> | <code>integer</code> | Numeric value for climate heat. |
+| <code>climate_heat?</code> | <code>integer</code> | Integer value for climate heat. |
 | <code>category_counts?</code> | <code>table&lt;string, integer&gt;</code> | Mapping table for category counts. |
 | <code>skills?</code> | <code>table&lt;string, integer&gt;</code> | Mapping table for skills. |
-| <code>physiology?</code> | <code>CcbEnchantmentPhysiologySnapshot</code> | Configuration field for physiology. |
-| <code>fine_detail_vision?</code> | <code>integer</code> | Numeric value for fine detail vision. |
+| <code>physiology?</code> | [<code>CcbEnchantmentPhysiologySnapshot</code>](#ccbenchantmentphysiologysnapshot) | Configuration field for physiology. |
+| <code>fine_detail_vision?</code> | <code>integer</code> | Integer value for fine detail vision. |
 | <code>stats?</code> | <code>{ strength: integer, dexterity: integer, intelligence: integer, perception: integer }</code> | Configuration field for stats. |
 | <code>vitamins?</code> | <code>table&lt;string, integer&gt;</code> | Requested vitamin amounts. Reading an unsupported speaker raises an error. |
 | <code>effects</code> | <code>table&lt;string, boolean&gt;</code> | Mapping table for effects. |
@@ -519,12 +518,12 @@ Data structure for ccb enchantment character snapshot.
 | <code>spell_school_level_sums</code> | <code>table&lt;string, integer&gt;</code> | Schools with no known spells have sum 0. |
 | <code>move_mode?</code> | <code>string</code> | String or ID for move mode. |
 | <code>armed?</code> | <code>boolean</code> | Boolean flag for armed. |
-| <code>pain?</code> | <code>integer</code> | Numeric value for pain. |
-| <code>morale?</code> | <code>integer</code> | Numeric value for morale. |
-| <code>max_mana?</code> | <code>integer</code> | Numeric value for max mana. |
-| <code>radiation?</code> | <code>integer</code> | Numeric value for radiation. |
-| <code>kill_xp?</code> | <code>integer</code> | Numeric value for kill xp. |
-| <code>environment?</code> | <code>CcbEnchantmentEnvironmentSnapshot</code> | Configuration field for environment. |
+| <code>pain?</code> | <code>integer</code> | Integer value for pain. |
+| <code>morale?</code> | <code>integer</code> | Integer value for morale. |
+| <code>max_mana?</code> | <code>integer</code> | Integer value for max mana. |
+| <code>radiation?</code> | <code>integer</code> | Integer value for radiation. |
+| <code>kill_xp?</code> | <code>integer</code> | Integer value for kill xp. |
+| <code>environment?</code> | [<code>CcbEnchantmentEnvironmentSnapshot</code>](#ccbenchantmentenvironmentsnapshot) | Configuration field for environment. |
 | <code>body_part_effects?</code> | <code>table&lt;string, table&lt;string, boolean&gt;&gt;</code> | Mapping table for body part effects. |
 | <code>spell_school_counts</code> | <code>table&lt;string, integer&gt;</code> | Mapping table for spell school counts. |
 | <code>nearby_monsters?</code> | <code>table&lt;string, integer&gt;</code> | Mapping table for nearby monsters. |
@@ -573,12 +572,12 @@ Data structure for ccb enchantment environment snapshot.
 | <code>furniture?</code> | <code>string</code> | String or ID for furniture. |
 | <code>faction_camp?</code> | <code>boolean</code> | Queried lazily at the actor's captured overmap position. |
 | <code>moon_phase?</code> | <code>integer</code> | Native lunar phase from 0 (new moon) through 7 (waning crescent). |
-| <code>turns_since_midnight?</code> | <code>integer</code> | Numeric value for turns since midnight. |
+| <code>turns_since_midnight?</code> | <code>integer</code> | Integer value for turns since midnight. |
 | <code>temperature_fahrenheit?</code> | <code>number</code> | Numeric value for temperature fahrenheit. |
 | <code>season?</code> | <code>&quot;spring&quot;&#124;&quot;summer&quot;&#124;&quot;autumn&quot;&#124;&quot;winter&quot;</code> | Configuration field for season. |
 | <code>weather?</code> | <code>string</code> | String or ID for weather. |
 | <code>dimension?</code> | <code>string</code> | String or ID for dimension. |
-| <code>position_z?</code> | <code>integer</code> | Numeric value for position z. |
+| <code>position_z?</code> | <code>integer</code> | Integer value for position z. |
 | <code>daylight?</code> | <code>boolean</code> | Boolean flag for daylight. |
 | <code>outside?</code> | <code>boolean</code> | Boolean flag for outside. |
 | <code>terrain?</code> | <code>string</code> | String or ID for terrain. |
@@ -631,10 +630,10 @@ Data structure for ccb enchantment physiology snapshot.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>hunger</code> | <code>integer</code> | Numeric value for hunger. |
-| <code>thirst</code> | <code>integer</code> | Numeric value for thirst. |
-| <code>sleepiness</code> | <code>integer</code> | Numeric value for sleepiness. |
-| <code>focus</code> | <code>integer</code> | Numeric value for focus. |
+| <code>hunger</code> | <code>integer</code> | Integer value for hunger. |
+| <code>thirst</code> | <code>integer</code> | Integer value for thirst. |
+| <code>sleepiness</code> | <code>integer</code> | Integer value for sleepiness. |
+| <code>focus</code> | <code>integer</code> | Integer value for focus. |
 | <code>perceived_pain</code> | <code>integer</code> | Pain after painkiller reduction. |
 | <code>body_size</code> | <code>integer</code> | Native creature size value. |
 
@@ -667,8 +666,8 @@ Data structure for ccb enchantment vision context.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>target_inputs?</code> | <code>CcbEnchantmentVisionTargetSnapshot</code> | Requested facts for the detection and description handlers. |
-| <code>interlocutor?</code> | <code>GameHandle</code> | Available only after world_ready. |
+| <code>target_inputs?</code> | [<code>CcbEnchantmentVisionTargetSnapshot</code>](#ccbenchantmentvisiontargetsnapshot) | Requested facts for the detection and description handlers. |
+| <code>interlocutor?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Available only after world_ready. |
 
 ### CcbEnchantmentVisionDescription
 
@@ -682,7 +681,7 @@ Data structure for ccb enchantment vision description.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>text</code> | <code>string&#124;LocalizedText</code> | Translatable text for text. |
-| <code>target_inputs?</code> | <code>CcbEnchantmentVisionTargetInputs</code> | Optional inputs specific to this description. |
+| <code>target_inputs?</code> | [<code>CcbEnchantmentVisionTargetInputs</code>](#ccbenchantmentvisiontargetinputs) | Optional inputs specific to this description. |
 | <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
 
 ### CcbEnchantmentVisionOptions
@@ -699,7 +698,7 @@ Data structure for ccb enchantment vision options.
 | <code>distance?</code> | <code>number</code> | Detection range in map tiles. |
 | <code>distance_handler?</code> | <code>string</code> | Registered handler whose numeric result sets the range. |
 | <code>condition_handler?</code> | <code>string</code> | Registered handler deciding whether the vision detects the target. |
-| <code>target_inputs?</code> | <code>CcbEnchantmentVisionTargetInputs</code> | Inputs for the condition and description handlers. |
+| <code>target_inputs?</code> | [<code>CcbEnchantmentVisionTargetInputs</code>](#ccbenchantmentvisiontargetinputs) | Inputs for the condition and description handlers. |
 | <code>descriptions?</code> | <code>CcbEnchantmentVisionDescription[]</code> | Array list for descriptions. |
 | <code>[string]</code> | <code>any</code> | Additional extension key/value entries. |
 
@@ -748,12 +747,12 @@ Data structure for ccb enchantment vision target snapshot.
 | <code>effects?</code> | <code>table&lt;string, boolean&gt;</code> | Mapping table for effects. |
 | <code>line_of_sight?</code> | <code>boolean</code> | Boolean flag for line of sight. |
 | <code>warm?</code> | <code>boolean</code> | Boolean flag for warm. |
-| <code>size?</code> | <code>integer</code> | Numeric value for size. |
+| <code>size?</code> | <code>integer</code> | Integer value for size. |
 | <code>npc?</code> | <code>boolean</code> | Boolean flag for npc. |
 | <code>character?</code> | <code>boolean</code> | Boolean flag for character. |
 | <code>hostile?</code> | <code>boolean</code> | Boolean flag for hostile. |
-| <code>anger?</code> | <code>integer</code> | Numeric value for anger. |
-| <code>spell_count?</code> | <code>integer</code> | Numeric value for spell count. |
+| <code>anger?</code> | <code>integer</code> | Integer value for anger. |
+| <code>spell_count?</code> | <code>integer</code> | Integer value for spell count. |
 
 ### CcbHooksNative
 
@@ -770,11 +769,11 @@ Data structure for ccb hooks native.
 Perform the call by id operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `p` (`table<string, any>`, **required**): Value for p.
-    - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `id` (<code>string</code>) — Value for id.
+    - `p` (<code>table&lt;string, any&gt;</code>) — Value for p.
+    - `caller_chain` (<code>string[]</code>, optional) — Value for caller chain.
 - **Returns**
-    - `...`
+    - <code>...</code>
 
 <!-- ccb-lua-function:CcbHooksNative.call_slot -->
 #### `CcbHooksNative.call_slot(slot_id, p, caller_chain)` {#ccbhooksnative-call_slot}
@@ -782,11 +781,11 @@ Perform the call by id operation on `CcbHooksNative`.
 Perform the call slot operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `slot_id` (`integer`, **required**): Value for slot id.
-    - `p` (`table<string, any>`, **required**): Value for p.
-    - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `slot_id` (<code>integer</code>) — Value for slot id.
+    - `p` (<code>table&lt;string, any&gt;</code>) — Value for p.
+    - `caller_chain` (<code>string[]</code>, optional) — Value for caller chain.
 - **Returns**
-    - `...`
+    - <code>...</code>
 
 <!-- ccb-lua-function:CcbHooksNative.emit_by_id -->
 #### `CcbHooksNative.emit_by_id(id, p, caller_chain)` {#ccbhooksnative-emit_by_id}
@@ -794,9 +793,9 @@ Perform the call slot operation on `CcbHooksNative`.
 Perform the emit by id operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `p` (`table<string, any>`, **required**): Value for p.
-    - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `id` (<code>string</code>) — Value for id.
+    - `p` (<code>table&lt;string, any&gt;</code>) — Value for p.
+    - `caller_chain` (<code>string[]</code>, optional) — Value for caller chain.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -806,9 +805,9 @@ Perform the emit by id operation on `CcbHooksNative`.
 Perform the emit slot operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `slot_id` (`integer`, **required**): Value for slot id.
-    - `p` (`table<string, any>`, **required**): Value for p.
-    - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `slot_id` (<code>integer</code>) — Value for slot id.
+    - `p` (<code>table&lt;string, any&gt;</code>) — Value for p.
+    - `caller_chain` (<code>string[]</code>, optional) — Value for caller chain.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -818,11 +817,11 @@ Perform the emit slot operation on `CcbHooksNative`.
 Perform the eval when by id operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `p` (`table<string, any>`, **required**): Value for p.
-    - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `id` (<code>string</code>) — Value for id.
+    - `p` (<code>table&lt;string, any&gt;</code>) — Value for p.
+    - `caller_chain` (<code>string[]</code>, optional) — Value for caller chain.
 - **Returns**
-    - `any`
+    - <code>any</code>
 
 <!-- ccb-lua-function:CcbHooksNative.eval_when_slot -->
 #### `CcbHooksNative.eval_when_slot(slot_id, p, caller_chain)` {#ccbhooksnative-eval_when_slot}
@@ -830,11 +829,11 @@ Perform the eval when by id operation on `CcbHooksNative`.
 Perform the eval when slot operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `slot_id` (`integer`, **required**): Value for slot id.
-    - `p` (`table<string, any>`, **required**): Value for p.
-    - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `slot_id` (<code>integer</code>) — Value for slot id.
+    - `p` (<code>table&lt;string, any&gt;</code>) — Value for p.
+    - `caller_chain` (<code>string[]</code>, optional) — Value for caller chain.
 - **Returns**
-    - `any`
+    - <code>any</code>
 
 <!-- ccb-lua-function:CcbHooksNative.is_dev_mode -->
 #### `CcbHooksNative.is_dev_mode()` {#ccbhooksnative-is_dev_mode}
@@ -844,7 +843,7 @@ Perform the is dev mode operation on `CcbHooksNative`.
 - **Parameters**
     - None
 - **Returns**
-    - `boolean`
+    - <code>boolean</code>
 
 <!-- ccb-lua-function:CcbHooksNative.is_frozen -->
 #### `CcbHooksNative.is_frozen()` {#ccbhooksnative-is_frozen}
@@ -854,7 +853,7 @@ Perform the is frozen operation on `CcbHooksNative`.
 - **Parameters**
     - None
 - **Returns**
-    - `boolean`
+    - <code>boolean</code>
 
 <!-- ccb-lua-function:CcbHooksNative.max_depth -->
 #### `CcbHooksNative.max_depth()` {#ccbhooksnative-max_depth}
@@ -864,7 +863,7 @@ Perform the max depth operation on `CcbHooksNative`.
 - **Parameters**
     - None
 - **Returns**
-    - `integer`
+    - <code>integer</code>
 
 <!-- ccb-lua-function:CcbHooksNative.normalize_prefix -->
 #### `CcbHooksNative.normalize_prefix(mod_id)` {#ccbhooksnative-normalize_prefix}
@@ -872,9 +871,9 @@ Perform the max depth operation on `CcbHooksNative`.
 Perform the normalize prefix operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `mod_id` (`string`, **required**): Value for mod id.
+    - `mod_id` (<code>string</code>) — Value for mod id.
 - **Returns**
-    - `string`
+    - <code>string</code>
 
 <!-- ccb-lua-function:CcbHooksNative.query_by_id -->
 #### `CcbHooksNative.query_by_id(id, p, caller_chain)` {#ccbhooksnative-query_by_id}
@@ -882,11 +881,11 @@ Perform the normalize prefix operation on `CcbHooksNative`.
 Perform the query by id operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `p` (`table<string, any>`, **required**): Value for p.
-    - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `id` (<code>string</code>) — Value for id.
+    - `p` (<code>table&lt;string, any&gt;</code>) — Value for p.
+    - `caller_chain` (<code>string[]</code>, optional) — Value for caller chain.
 - **Returns**
-    - `...`
+    - <code>...</code>
 
 <!-- ccb-lua-function:CcbHooksNative.query_slot -->
 #### `CcbHooksNative.query_slot(slot_id, p, caller_chain)` {#ccbhooksnative-query_slot}
@@ -894,11 +893,11 @@ Perform the query by id operation on `CcbHooksNative`.
 Perform the query slot operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `slot_id` (`integer`, **required**): Value for slot id.
-    - `p` (`table<string, any>`, **required**): Value for p.
-    - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `slot_id` (<code>integer</code>) — Value for slot id.
+    - `p` (<code>table&lt;string, any&gt;</code>) — Value for p.
+    - `caller_chain` (<code>string[]</code>, optional) — Value for caller chain.
 - **Returns**
-    - `...`
+    - <code>...</code>
 
 <!-- ccb-lua-function:CcbHooksNative.register_character_recurring -->
 #### `CcbHooksNative.register_character_recurring(opts)` {#ccbhooksnative-register_character_recurring}
@@ -906,7 +905,7 @@ Perform the query slot operation on `CcbHooksNative`.
 Perform the register character recurring operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `opts` (`CcbNativeHookCharacterRecurringSpec`, **required**): Value for opts.
+    - `opts` ([<code>CcbNativeHookCharacterRecurringSpec</code>](#ccbnativehookcharacterrecurringspec)) — Value for opts.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -916,7 +915,7 @@ Perform the register character recurring operation on `CcbHooksNative`.
 Perform the register define operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `spec` (`CcbNativeHookDefineSpec`, **required**): Value for spec.
+    - `spec` ([<code>CcbNativeHookDefineSpec</code>](#ccbnativehookdefinespec)) — Value for spec.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -926,8 +925,8 @@ Perform the register define operation on `CcbHooksNative`.
 Perform the register on operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `fn` (`fun(p: table<string, any>)`, **required**): Value for fn.
+    - `id` (<code>string</code>) — Value for id.
+    - `fn` (<code>fun(p: table&lt;string, any&gt;)</code>) — Value for fn.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -937,8 +936,8 @@ Perform the register on operation on `CcbHooksNative`.
 Perform the register override operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `spec` (`CcbNativeHookOverrideSpec`, **required**): Value for spec.
+    - `id` (<code>string</code>) — Value for id.
+    - `spec` ([<code>CcbNativeHookOverrideSpec</code>](#ccbnativehookoverridespec)) — Value for spec.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -948,8 +947,8 @@ Perform the register override operation on `CcbHooksNative`.
 Perform the register wrap operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
-    - `fn` (`fun(next_fn: fun(p: table<string, any>): ..., p: table<string, any>): ...`, **required**): Value for fn.
+    - `id` (<code>string</code>) — Value for id.
+    - `fn` (<code>fun(next_fn: fun(p: table&lt;string, any&gt;): ..., p: table&lt;string, any&gt;): ...</code>) — Value for fn.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -959,12 +958,12 @@ Perform the register wrap operation on `CcbHooksNative`.
 Perform the schedule hook task operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `turns` (`integer`, **required**): Value for turns.
-    - `hook_id` (`string`, **required**): Value for hook id.
-    - `args` (`table<string, any>`, optional): Value for args.
-    - `opts` (`CcbNativeHookScheduleOpts`, optional): Value for opts.
+    - `turns` (<code>integer</code>) — Value for turns.
+    - `hook_id` (<code>string</code>) — Value for hook id.
+    - `args` (<code>table&lt;string, any&gt;</code>, optional) — Value for args.
+    - `opts` ([<code>CcbNativeHookScheduleOpts</code>](#ccbnativehookscheduleopts), optional) — Value for opts.
 - **Returns**
-    - `integer`
+    - <code>integer</code>
 
 <!-- ccb-lua-function:CcbHooksNative.set_entry_depth_sink -->
 #### `CcbHooksNative.set_entry_depth_sink(sink)` {#ccbhooksnative-set_entry_depth_sink}
@@ -972,7 +971,7 @@ Perform the schedule hook task operation on `CcbHooksNative`.
 Perform the set entry depth sink operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `sink` (`fun(depth: integer, chain?: string[])`, **required**): Value for sink.
+    - `sink` (<code>fun(depth: integer, chain?: string[])</code>) — Value for sink.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -982,9 +981,9 @@ Perform the set entry depth sink operation on `CcbHooksNative`.
 Perform the slot of operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `id` (`string`, **required**): Value for id.
+    - `id` (<code>string</code>) — Value for id.
 - **Returns**
-    - `integer|nil`
+    - <code>integer|nil</code>
 
 <!-- ccb-lua-function:CcbHooksNative.throw_depth_error -->
 #### `CcbHooksNative.throw_depth_error(chain, overflow_hook)` {#ccbhooksnative-throw_depth_error}
@@ -992,8 +991,8 @@ Perform the slot of operation on `CcbHooksNative`.
 Perform the throw depth error operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `chain` (`string[]|string`, **required**): Value for chain.
-    - `overflow_hook` (`string`, optional): Value for overflow hook.
+    - `chain` (<code>string[]|string</code>) — Value for chain.
+    - `overflow_hook` (<code>string</code>, optional) — Value for overflow hook.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -1003,9 +1002,9 @@ Perform the throw depth error operation on `CcbHooksNative`.
 Perform the with purity operation on `CcbHooksNative`.
 
 - **Parameters**
-    - `fn` (`fun(): ...`, **required**): Value for fn.
+    - `fn` (<code>fun(): ...</code>) — Value for fn.
 - **Returns**
-    - `...`
+    - <code>...</code>
 
 ### CcbMartialArtPhaseContext
 
@@ -1020,7 +1019,7 @@ Data structure for ccb martial art phase context.
 | --- | --- | --- |
 | <code>martial_art_id</code> | <code>string</code> | Stable style ID. |
 | <code>phase</code> | <code>CcbMartialArtPhase</code> | Configuration field for phase. |
-| <code>character</code> | <code>GameHandle</code> | Character performing the action. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Character performing the action. |
 
 ### CcbMonsterDefinitionDeathPayload
 
@@ -1034,10 +1033,10 @@ Data structure for ccb monster definition death payload.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>monster_type_id</code> | <code>string</code> | Native id of the dying monster. |
-| <code>monster</code> | <code>GameHandle</code> | Identity of the dying monster. Live-creature services still reject it. |
-| <code>killer?</code> | <code>GameHandle</code> | Native killer identity, when supplied. |
-| <code>position</code> | <code>CcbPlatformAbsoluteMapSquarePayload</code> | Position of the dying monster. |
-| <code>killer_position?</code> | <code>TripointCoord</code> | Killer's absolute map-square position, when supplied. |
+| <code>monster</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Identity of the dying monster. Live-creature services still reject it. |
+| <code>killer?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Native killer identity, when supplied. |
+| <code>position</code> | [<code>CcbPlatformAbsoluteMapSquarePayload</code>](entrypoint-and-core.md#ccbplatformabsolutemapsquarepayload) | Position of the dying monster. |
+| <code>killer_position?</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Killer's absolute map-square position, when supplied. |
 | <code>get_number</code> | <code>fun(key: string): number?</code> | Read a number from the dying monster's native variables during this callback. A missing value returns nil. |
 
 ### CcbMonsterUpgradedHookPayload
@@ -1053,9 +1052,9 @@ Data structure for ccb monster upgraded hook payload.
 | --- | --- | --- |
 | <code>hook</code> | <code>&#x27;on_monster_upgraded&#x27;</code> | Configuration field for hook. |
 | <code>cancellable</code> | <code>boolean</code> | Always false for this observe-only hook. |
-| <code>monster</code> | <code>GameHandle</code> | Live upgraded monster handle; in-place native upgrade preserves `services.variables`. |
-| <code>from_type</code> | <code>GameId</code> | GameId&lt;monster&gt; before this upgrade step. |
-| <code>to_type</code> | <code>GameId</code> | GameId&lt;monster&gt; after this upgrade step. |
+| <code>monster</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Live upgraded monster handle; in-place native upgrade preserves `services.variables`. |
+| <code>from_type</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;monster&gt; before this upgrade step. |
+| <code>to_type</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;monster&gt; after this upgrade step. |
 | <code>position</code> | <code>{coordinate_space:&#x27;abs_ms&#x27;,x:integer,y:integer,z:integer}</code> | Copied absolute map-square coordinates; use services.coords.tripoint_abs_ms to construct a coordinate value for world services. |
 | <code>reason</code> | <code>&#x27;age_grow&#x27;&#124;&#x27;half_life&#x27;</code> | Native upgrade trigger category. |
 
@@ -1071,7 +1070,7 @@ Data structure for ccb mounted charge damage payload.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>technique_id</code> | <code>string</code> | Stable native technique id. |
-| <code>character</code> | <code>GameHandle</code> | Exact rider handle; no borrowed native pointers. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact rider handle; no borrowed native pointers. |
 | <code>weapon_id</code> | <code>string</code> | Wielded weapon type id. |
 | <code>completed_steps</code> | <code>integer</code> | Completed charge movement steps before contact. |
 | <code>mount_speed</code> | <code>number</code> | Current mount speed including animal walk/trot modifiers, not terrain or movement-cost penalties. |
@@ -1093,7 +1092,7 @@ Data structure for ccb native event creature.
 | --- | --- | --- |
 | <code>kind</code> | <code>&#x27;avatar&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;creature&#x27;</code> | Configuration field for kind. |
 | <code>dead</code> | <code>boolean</code> | Native death state captured for this event. |
-| <code>position</code> | <code>TripointCoord</code> | Absolute map-square position, including for a dead participant. |
+| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Absolute map-square position, including for a dead participant. |
 | <code>species</code> | <code>string[]</code> | Species IDs for a monster participant. |
 
 ### CcbNativeHookCharacterRecurringSpec
@@ -1142,7 +1141,7 @@ Data structure for ccb native hook frozen entry.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | String or ID for id. |
-| <code>slot_id</code> | <code>integer</code> | Numeric value for slot id. |
+| <code>slot_id</code> | <code>integer</code> | Integer value for slot id. |
 | <code>kind</code> | <code>&#x27;action&#x27;&#124;&#x27;query&#x27;&#124;&#x27;event&#x27;</code> | Configuration field for kind. |
 | <code>params</code> | <code>table&lt;string, any&gt;</code> | Mapping table for params. |
 | <code>owner_mod_id</code> | <code>string</code> | String or ID for owner mod id. |
@@ -1208,9 +1207,9 @@ Data structure for ccb native hook schedule opts.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>scope?</code> | <code>&#x27;world&#x27;&#124;&#x27;character&#x27;</code> | Configuration field for scope. |
-| <code>actor?</code> | <code>GameHandle</code> | Temporary handle (`GameHandle`) for actor. |
+| <code>actor?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Temporary handle (`GameHandle`) for actor. |
 | <code>participants?</code> | <code>table&lt;string, GameHandle&gt;</code> | Mapping table for participants. |
-| <code>interval_turns?</code> | <code>integer</code> | Numeric value for interval turns. |
+| <code>interval_turns?</code> | <code>integer</code> | Integer value for interval turns. |
 
 ### CcbNpcDeathContext
 
@@ -1224,8 +1223,8 @@ Data structure for ccb npc death context.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>npc_template_id</code> | <code>string</code> | String or ID for npc template id. |
-| <code>npc</code> | <code>GameHandle</code> | Temporary handle (`GameHandle`) for npc. |
-| <code>killer?</code> | <code>GameHandle</code> | Temporary handle (`GameHandle`) for killer. |
+| <code>npc</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Temporary handle (`GameHandle`) for npc. |
+| <code>killer?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Temporary handle (`GameHandle`) for killer. |
 | <code>position</code> | <code>{coordinate_space:&quot;abs_ms&quot;,x:integer,y:integer,z:integer}</code> | Configuration field for position. |
 | <code>prevent_death</code> | <code>fun()</code> | Restore vital HP through the native NPC death-prevention path. |
 | <code>cast_spell</code> | <code>fun(spell:GameId)</code> | Cast a level-zero fake spell at the dying NPC's position. Pass a GameId&lt;spell&gt;. |
@@ -1241,10 +1240,10 @@ Data structure for ccb npc shop condition context.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>avatar</code> | <code>GameHandle</code> | The world's avatar. |
-| <code>customer</code> | <code>GameHandle</code> | The actual trade counterparty. Restocking uses the avatar. |
-| <code>shopkeeper</code> | <code>GameHandle</code> | The NPC whose policy is being evaluated. |
-| <code>item?</code> | <code>GameHandle</code> | Candidate item for a price rule. |
+| <code>avatar</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | The world's avatar. |
+| <code>customer</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | The actual trade counterparty. Restocking uses the avatar. |
+| <code>shopkeeper</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | The NPC whose policy is being evaluated. |
+| <code>item?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Candidate item for a price rule. |
 | <code>owner_id</code> | <code>string</code> | NPC class or faction ID. |
 | <code>policy_kind</code> | <code>&quot;npc_class_shop_group&quot;&#124;&quot;npc_class_price_rule&quot;&#124;&quot;faction_price_rule&quot;&#124;&quot;shopkeeper_blacklist&quot;&#124;&quot;shopkeeper_whitelist&quot;&#124;&quot;shopkeeper_consumption_rate&quot;</code> | Configuration field for policy kind. |
 | <code>selector_kind</code> | <code>&quot;item&quot;&#124;&quot;group&quot;&#124;&quot;category&quot;&#124;&quot;all&quot;</code> | Configuration field for selector kind. |
@@ -1262,8 +1261,8 @@ Data structure for ccb platform avatar fatal hook.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>hook</code> | <code>&#x27;on_avatar_fatal&#x27;</code> | Configuration field for hook. |
-| <code>character</code> | <code>GameHandle</code> | Avatar at the synchronous fatal-damage boundary. |
-| <code>killer?</code> | <code>GameHandle</code> | Creature credited with the fatal damage, when still available. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Avatar at the synchronous fatal-damage boundary. |
+| <code>killer?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Creature credited with the fatal damage, when still available. |
 | <code>cancellable</code> | <code>true</code> | Returning false prevents death by restoring each vital body part to at least one HP. |
 | <code>results</code> | <code>table</code> | A surviving Avatar's fatal-damage killer credit is cleared after the hook dispatch. Aggregate results from earlier handlers; `allowed` is false after a veto. |
 
@@ -1297,8 +1296,8 @@ Data structure for ccb platform npc fatal hook.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>hook</code> | <code>&#x27;on_npc_fatal&#x27;</code> | Configuration field for hook. |
-| <code>character</code> | <code>GameHandle</code> | NPC at the synchronous fatal-damage boundary. |
-| <code>killer?</code> | <code>GameHandle</code> | Creature credited with the fatal damage, when available. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | NPC at the synchronous fatal-damage boundary. |
+| <code>killer?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Creature credited with the fatal damage, when available. |
 | <code>cancellable</code> | <code>true</code> | Returning false prevents death by restoring each vital body part to at least one HP. |
 | <code>results</code> | <code>table</code> | Aggregate results from earlier handlers; `allowed` is false after a veto. |
 
@@ -1314,8 +1313,8 @@ Data structure for ccb technique application context.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>technique_id</code> | <code>string</code> | String or ID for technique id. |
-| <code>attacker</code> | <code>GameHandle</code> | Attacking Character. |
-| <code>target</code> | <code>GameHandle</code> | Target Creature. |
+| <code>attacker</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Attacking Character. |
+| <code>target</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Target Creature. |
 | <code>repeat_index</code> | <code>integer</code> | One-based repetition currently being applied. |
 | <code>repeat_count</code> | <code>integer</code> | Total repetitions. |
 | <code>total_damage?</code> | <code>number</code> | Adjusted damage before applying it to the target. |
@@ -1332,8 +1331,8 @@ Data structure for ccb technique combat context.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>attacker</code> | <code>GameHandle</code> | Attacking Character. |
-| <code>target</code> | <code>GameHandle</code> | Target Creature. |
+| <code>attacker</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Attacking Character. |
+| <code>target</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Target Creature. |
 | <code>attacker_size</code> | <code>integer</code> | Native creature size ordinal. |
 | <code>target_size</code> | <code>integer</code> | Native creature size ordinal. |
 | <code>attacker_strength</code> | <code>integer</code> | Current attacker's strength. |
@@ -1353,8 +1352,8 @@ Data structure for ccb technique condition payload.
 | --- | --- | --- |
 | <code>technique_id</code> | <code>string</code> | Stable native technique id. |
 | <code>phase</code> | <code>&#x27;menu&#x27;&#124;&#x27;start&#x27;&#124;&#x27;continue&#x27;&#124;&#x27;target&#x27;</code> | Native activation phase. Target eligibility is checked during manual selection/execution and automatic candidate evaluation. |
-| <code>target?</code> | <code>CcbTechniqueTargetSnapshot</code> | Present only when a creature target is being checked. |
-| <code>character</code> | <code>GameHandle</code> | Exact Character being evaluated. |
+| <code>target?</code> | [<code>CcbTechniqueTargetSnapshot</code>](#ccbtechniquetargetsnapshot) | Present only when a creature target is being checked. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact Character being evaluated. |
 | <code>weapon_id</code> | <code>string</code> | Wielded item id, or an empty string when unarmed. |
 | <code>moves</code> | <code>integer</code> | Current native move points. |
 | <code>stamina</code> | <code>integer</code> | Current native stamina. |
@@ -1386,7 +1385,7 @@ Data structure for ccb technique cooldown payload.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>technique_id</code> | <code>string</code> | The handler returns exactly one finite number in 0..86400 game seconds, rounded up. Missing, erroring, or invalid handlers use the base cooldown. Duration handlers should be side-effect-free. |
-| <code>character</code> | <code>GameHandle</code> | Typed character handle. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Typed character handle. |
 | <code>weapon_id</code> | <code>string</code> | Empty when unarmed. |
 | <code>base_cooldown_seconds</code> | <code>number</code> | Numeric value for base cooldown seconds. |
 
@@ -1480,7 +1479,7 @@ Data structure for ccb technique target snapshot.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>creature</code> | <code>GameHandle</code> | Exact selected creature, not a borrowed native pointer. |
+| <code>creature</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact selected creature, not a borrowed native pointer. |
 | <code>kind</code> | <code>&#x27;avatar&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;</code> | Native creature category. |
 | <code>hostile</code> | <code>boolean</code> | Whether the target is hostile to the acting Character. This does not restrict manual targeting. |
 | <code>alive</code> | <code>boolean</code> | Whether the selected creature is alive. |
@@ -1509,7 +1508,7 @@ Data structure for ccb tile examine context.
 | <code>target_id</code> | <code>string</code> | String or ID for target id. |
 | <code>terrain_id</code> | <code>string</code> | String or ID for terrain id. |
 | <code>furniture_id</code> | <code>string</code> | String or ID for furniture id. |
-| <code>character</code> | <code>GameHandle</code> | Temporary handle (`GameHandle`) for character. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Temporary handle (`GameHandle`) for character. |
 | <code>position</code> | <code>{coordinate_space:&quot;abs_ms&quot;,x:integer,y:integer,z:integer}</code> | Absolute map-square position being examined. |
 
 ### CcbTrapTriggerContext
@@ -1525,7 +1524,7 @@ Data structure for ccb trap trigger context.
 | --- | --- | --- |
 | <code>trap_id</code> | <code>string</code> | Native triggered trap id. |
 | <code>position</code> | <code>{coordinate_space:&#x27;abs_ms&#x27;,x:integer,y:integer,z:integer}</code> | Copied absolute map-square coordinates; use services.coords.tripoint_abs_ms to construct a coordinate value for world services. |
-| <code>creature?</code> | <code>GameHandle</code> | Exact triggering creature; absent for item/environment triggers. |
+| <code>creature?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact triggering creature; absent for item/environment triggers. |
 | <code>trigger_kind</code> | <code>&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;environment&#x27;</code> | Configuration field for trigger kind. |
 
 ### CharacterModifierPayload
@@ -1541,7 +1540,7 @@ Data structure for character modifier payload.
 | --- | --- | --- |
 | <code>modifier_id</code> | <code>string</code> | String or ID for modifier id. |
 | <code>skill_id</code> | <code>string</code> | Empty when the consumer did not provide a skill. |
-| <code>character</code> | <code>GameHandle</code> | Generation-checked character being evaluated. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Generation-checked character being evaluated. |
 
 ### ComputerAccessContext
 
@@ -1555,12 +1554,12 @@ Data structure for computer access context.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>access_denied</code> | <code>string</code> | String or ID for access denied. |
-| <code>alerts</code> | <code>integer</code> | Numeric value for alerts. |
-| <code>character</code> | <code>GameHandle</code> | Exact Character handle; concrete Avatar/NPC subtypes are preserved. |
-| <code>mission_id</code> | <code>integer</code> | Numeric value for mission id. |
+| <code>alerts</code> | <code>integer</code> | Integer value for alerts. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact Character handle; concrete Avatar/NPC subtypes are preserved. |
+| <code>mission_id</code> | <code>integer</code> | Integer value for mission id. |
 | <code>name</code> | <code>string</code> | String or ID for name. |
-| <code>position</code> | <code>TripointCoord</code> | 3D map coordinate for position. |
-| <code>security</code> | <code>integer</code> | Numeric value for security. |
+| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | 3D map coordinate for position. |
+| <code>security</code> | <code>integer</code> | Integer value for security. |
 
 **Functions & Methods (4):**
 
@@ -1570,9 +1569,9 @@ Data structure for computer access context.
 Perform the get value operation on `ComputerAccessContext`.
 
 - **Parameters**
-    - `key` (`string`, **required**): Value for key.
+    - `key` (<code>string</code>) — Value for key.
 - **Returns**
-    - `any`: Detached snapshot; nested empty slots use services.types.null; top-level empty or missing values return nil.
+    - <code>any</code> — Detached snapshot; nested empty slots use services.types.null; top-level empty or missing values return nil.
 
 <!-- ccb-lua-function:ComputerAccessContext.message -->
 #### `ComputerAccessContext:message(text)` {#computeraccesscontext-message}
@@ -1580,7 +1579,7 @@ Perform the get value operation on `ComputerAccessContext`.
 Perform the message operation on `ComputerAccessContext`.
 
 - **Parameters**
-    - `text` (`string`, **required**): Value for text.
+    - `text` (<code>string</code>) — Value for text.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -1590,9 +1589,9 @@ Perform the message operation on `ComputerAccessContext`.
 Perform the remove value operation on `ComputerAccessContext`.
 
 - **Parameters**
-    - `key` (`string`, **required**): Value for key.
+    - `key` (<code>string</code>) — Value for key.
 - **Returns**
-    - `boolean`
+    - <code>boolean</code>
 
 <!-- ccb-lua-function:ComputerAccessContext.set_value -->
 #### `ComputerAccessContext:set_value(key, value)` {#computeraccesscontext-set_value}
@@ -1600,8 +1599,8 @@ Perform the remove value operation on `ComputerAccessContext`.
 Perform the set value operation on `ComputerAccessContext`.
 
 - **Parameters**
-    - `key` (`string`, **required**): Value for key.
-    - `value` (`any`, **required**): Nil deletes the key; services.types.null stores an explicit empty value, including inside arrays.
+    - `key` (<code>string</code>) — Value for key.
+    - `value` (<code>any</code>) — Nil deletes the key; services.types.null stores an explicit empty value, including inside arrays.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -1617,8 +1616,8 @@ Data structure for emission profile payload.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>emission_id</code> | <code>string</code> | String or ID for emission id. |
-| <code>position</code> | <code>CcbPlatformBubbleMapSquarePayload</code> | Detached bubble map-square position of this emission. |
-| <code>fallback</code> | <code>EmissionProfile</code> | Immutable static fallback authored on the definition. |
+| <code>position</code> | [<code>CcbPlatformBubbleMapSquarePayload</code>](entrypoint-and-core.md#ccbplatformbubblemapsquarepayload) | Detached bubble map-square position of this emission. |
+| <code>fallback</code> | [<code>EmissionProfile</code>](class-index.md#emissionprofile) | Immutable static fallback authored on the definition. |
 
 ### EndScreenConditionPayload
 
@@ -1632,7 +1631,7 @@ Data structure for end screen condition payload.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>end_screen_id</code> | <code>string</code> | String or ID for end screen id. |
-| <code>character</code> | <code>GameHandle</code> | Generation-checked character handle. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Generation-checked character handle. |
 | <code>alive</code> | <code>boolean</code> | Whether the character is alive at end-screen evaluation. |
 | <code>traits</code> | <code>table&lt;string, boolean&gt;</code> | Set of trait/mutation ids currently present on the character. |
 | <code>effects</code> | <code>table&lt;string, boolean&gt;</code> | Set of active effect type ids currently present on the character. |
@@ -1651,12 +1650,12 @@ Non-copyable borrowed callback context. Every member becomes stale after the ite
 | --- | --- | --- |
 | <code>player_name?</code> | <code>string</code> | Name of the actual using Character; nil when native code supplies no Character. |
 | <code>item_id</code> | <code>string</code> | String or ID for item id. |
-| <code>character?</code> | <code>GameHandle</code> | Runtime-owner- and generation-safe handle for the actual using Character (alpha), or nil when native code supplies no Character; NPCs are preserved. |
-| <code>item</code> | <code>GameHandle</code> | Runtime-owner- and generation-safe handle for this exact used item instance (beta), retaining its native location hint. |
-| <code>position</code> | <code>TripointCoord</code> | Reality-bubble map-square (`bub`/`ms`) position of use. |
-| <code>item_position</code> | <code>TripointCoord</code> | Current absolute map-square position of the exact item. |
+| <code>character?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Runtime-owner- and generation-safe handle for the actual using Character (alpha), or nil when native code supplies no Character; NPCs are preserved. |
+| <code>item</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Runtime-owner- and generation-safe handle for this exact used item instance (beta), retaining its native location hint. |
+| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Reality-bubble map-square (`bub`/`ms`) position of use. |
+| <code>item_position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Current absolute map-square position of the exact item. |
 | <code>damage_level</code> | <code>integer</code> | The used item's native discrete damage level. |
-| <code>charges</code> | <code>integer</code> | Numeric value for charges. |
+| <code>charges</code> | <code>integer</code> | Integer value for charges. |
 
 **Functions & Methods (4):**
 
@@ -1666,9 +1665,9 @@ Non-copyable borrowed callback context. Every member becomes stale after the ite
 Expand native snippet and dialogue tags with the actual using Character, the item and an id context value.
 
 - **Parameters**
-    - `text` (`string`, **required**): Native text to expand.
+    - `text` (<code>string</code>) — Native text to expand.
 - **Returns**
-    - `string`
+    - <code>string</code>
 
 <!-- ccb-lua-function:ItemUseContext.message -->
 #### `ItemUseContext:message(text, type)` {#itemusecontext-message}
@@ -1676,8 +1675,8 @@ Expand native snippet and dialogue tags with the actual using Character, the ite
 The message uses the actual using Character's add_msg_if_player path; with no native Character, the call is a no-op before severity parsing.
 
 - **Parameters**
-    - `text` (`string`, **required**): Value for text.
-    - `type` (`CcbPlatformMessageType`, optional): Optional native severity; defaults to neutral.
+    - `text` (<code>string</code>) — Value for text.
+    - `type` (<code>CcbPlatformMessageType</code>, optional) — Optional native severity; defaults to neutral.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -1689,7 +1688,7 @@ Check whether the acting Character wields this exact item, showing the native ac
 - **Parameters**
     - None
 - **Returns**
-    - `boolean`
+    - <code>boolean</code>
 
 <!-- ccb-lua-function:ItemUseContext.transform -->
 #### `ItemUseContext:transform(target, active)` {#itemusecontext-transform}
@@ -1697,8 +1696,8 @@ Check whether the acting Character wields this exact item, showing the native ac
 Convert the exact used item with its callback carrier and invalidate its prior item handles.
 
 - **Parameters**
-    - `target` (`GameId`, **required**): GameId&lt;item&gt;
-    - `active` (`boolean`, optional): Defaults to false. Temperature-tracked items remain active.
+    - `target` ([<code>GameId</code>](entrypoint-and-core.md#gameid)) — GameId&lt;item&gt;
+    - `active` (<code>boolean</code>, optional) — Defaults to false. Temperature-tracked items remain active.
 - **Returns**
     - Nothing (side-effect only)
 
@@ -1713,11 +1712,11 @@ Data structure for mission phase payload.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>mission</code> | <code>MissionToken</code> | Exact live mission instance. |
-| <code>mission_type</code> | <code>GameId</code> | GameId&lt;mission_type&gt;. |
+| <code>mission</code> | [<code>MissionToken</code>](services-npcs.md#missiontoken) | Exact live mission instance. |
+| <code>mission_type</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | GameId&lt;mission_type&gt;. |
 | <code>phase</code> | <code>&#x27;start&#x27;&#124;&#x27;success&#x27;&#124;&#x27;failure&#x27;</code> | Configuration field for phase. |
-| <code>character</code> | <code>GameHandle</code> | Exact Character supplied by the native mission phase. |
-| <code>giver?</code> | <code>GameHandle</code> | NPC that issued this mission, when present at this phase. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact Character supplied by the native mission phase. |
+| <code>giver?</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | NPC that issued this mission, when present at this phase. |
 
 ### MonsterAttackPolicyPayload
 
@@ -1731,7 +1730,7 @@ Data structure for monster attack policy payload.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>attack_id</code> | <code>string</code> | Native attack id being invoked. |
-| <code>attacker</code> | <code>GameHandle</code> | Generation-safe attacking monster handle. |
+| <code>attacker</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Generation-safe attacking monster handle. |
 | <code>target</code> | <code>GameHandle&#124;nil</code> | Generation-safe current target when one exists. |
 | <code>attacker_size</code> | <code>integer</code> | Native size category. |
 | <code>target_size?</code> | <code>integer</code> | Native size category when a target is present. |
@@ -1749,7 +1748,7 @@ Data structure for monster attack result payload.
 | --- | --- | --- |
 | <code>monster_type_id</code> | <code>string</code> | Native monster type id. |
 | <code>attack_id</code> | <code>string</code> | Native attack id. |
-| <code>attacker</code> | <code>GameHandle</code> | Generation-safe attacking monster. |
+| <code>attacker</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Generation-safe attacking monster. |
 | <code>target</code> | <code>GameHandle&#124;nil</code> | Generation-safe target. |
 | <code>total_damage</code> | <code>integer</code> | Native damage after armor and blocks. |
 
@@ -1764,8 +1763,8 @@ Data structure for mutation activation payload.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>character</code> | <code>GameHandle</code> | Exact Character performing the mutation action. |
-| <code>mutation</code> | <code>GameId</code> | Native mutation ID. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Exact Character performing the mutation action. |
+| <code>mutation</code> | [<code>GameId</code>](entrypoint-and-core.md#gameid) | Native mutation ID. |
 
 ### PlatformAvatarDeathPayload
 
@@ -1779,7 +1778,7 @@ Data structure for platform avatar death payload.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>character_id</code> | <code>integer</code> | Copied native avatar ID. |
-| <code>position</code> | <code>TripointCoord</code> | Copied absolute map-square position at final death. |
+| <code>position</code> | [<code>TripointCoord</code>](entrypoint-and-core.md#tripointcoord) | Copied absolute map-square position at final death. |
 | <code>dimension</code> | <code>string</code> | Copied dimension ID at final death. |
 | <code>whole_body_effects</code> | <code>table&lt;string, integer&gt;</code> | Whole-body effect IDs and their copied intensities at final death. |
 
@@ -1794,7 +1793,7 @@ Data structure for platform character recurring payload.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>character</code> | <code>GameHandle</code> | Generation-safe Character handle. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Generation-safe Character handle. |
 | <code>first_schedule</code> | <code>boolean</code> | True while initializing this Character's first due turn. |
 | <code>due_turn?</code> | <code>integer</code> | Absolute due turn when an effect is running. |
 | <code>overdue_turns</code> | <code>integer</code> | Non-negative lateness at invocation. |
@@ -1877,7 +1876,7 @@ Data structure for snippet examine payload.
 | <code>snippet_id</code> | <code>string</code> | String or ID for snippet id. |
 | <code>category_id</code> | <code>string</code> | String or ID for category id. |
 | <code>item_type_id</code> | <code>string</code> | Stable type id of the item whose description exposed the snippet. |
-| <code>character</code> | <code>GameHandle</code> | Generation-checked character handle. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Generation-checked character handle. |
 
 ### WeatherConditionPayload
 
@@ -1900,9 +1899,9 @@ Data structure for weather condition payload.
 | <code>pressure</code> | <code>number</code> | Numeric value for pressure. |
 | <code>windpower</code> | <code>number</code> | Numeric value for windpower. |
 | <code>wind_description</code> | <code>string</code> | String or ID for wind description. |
-| <code>wind_direction</code> | <code>integer</code> | Numeric value for wind direction. |
-| <code>turn</code> | <code>integer</code> | Numeric value for turn. |
-| <code>location</code> | <code>CcbPlatformAbsoluteMapSquarePayload</code> | Detached absolute map-square sample location. |
+| <code>wind_direction</code> | <code>integer</code> | Integer value for wind direction. |
+| <code>turn</code> | <code>integer</code> | Integer value for turn. |
+| <code>location</code> | [<code>CcbPlatformAbsoluteMapSquarePayload</code>](entrypoint-and-core.md#ccbplatformabsolutemapsquarepayload) | Detached absolute map-square sample location. |
 
 ### WeatherDebugActionPayload
 
@@ -1917,4 +1916,4 @@ Data structure for weather debug action payload.
 | --- | --- | --- |
 | <code>weather_type_id</code> | <code>string</code> | String or ID for weather type id. |
 | <code>phase</code> | <code>&#x27;enter&#x27;&#124;&#x27;leave&#x27;</code> | Configuration field for phase. |
-| <code>character</code> | <code>GameHandle</code> | Character using the debug menu. |
+| <code>character</code> | [<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | Character using the debug menu. |

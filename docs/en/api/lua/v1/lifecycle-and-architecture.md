@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.lifecycle-and-architecture
-title: 'Lua Platform v1: Two-Stage Lifecycle & Runtime Architecture'
+title: Load Order & Saves
 language: en
 status: active
 doc_type: explanation

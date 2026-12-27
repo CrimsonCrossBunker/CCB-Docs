@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.content-data-lua
-title: Declarative Content with .data.lua
+title: Items, Recipes & Monsters
 language: en
 status: active
 doc_type: tutorial

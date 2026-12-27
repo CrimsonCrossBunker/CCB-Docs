@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.vehicles
-title: 车辆动力学与模块化部件系统技术手册
+title: 车辆与部件系统
 language: zh_CN
 status: active
 doc_type: explanation

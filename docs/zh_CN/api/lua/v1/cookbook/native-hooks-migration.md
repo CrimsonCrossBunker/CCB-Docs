@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.native-hooks-migration
-title: Cookbook：第三方 Mod 迁移至原生 Hook、类型化规则与公式处理器
+title: 旧版 Mod 迁移指南
 language: zh_CN
 status: active
 doc_type: how-to
@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 17be2481000b4897b7192e5201413e33013ad6f06bc1804509629b6183330f02
+translation_source_fingerprint: 0cd6696a3405da0fa16de30620f4846b9dd2b93fb7fe817cf99d3619952eac1f
 prerequisites:
 - api.lua.v1.reference.native-hooks
 - api.lua.v1.reference.declarative-dialogue
@@ -83,7 +83,7 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.native-hooks-migration%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.native-hooks-migration%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 将 Mod 迁移到跨 Mod 钩子与类型化规则（实战手册）
+# 旧版 Mod 迁移指南
 
 当你把一个大型 Mod 改造成纯 Lua 写法时，最常见的需求不是“从零写一个新物品”，而是：给别的 Mod 留可扩展入口、不互相覆盖地修改原版逻辑、把旧 JSON 条件和数学公式迁到 Lua，以及兼容旧存档里排队中的定时任务。
 

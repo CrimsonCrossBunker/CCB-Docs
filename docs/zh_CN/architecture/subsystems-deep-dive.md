@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.subsystems-deep-dive
-title: 核心引擎子系统深度剖析
+title: 核心子系统概览
 language: zh_CN
 status: active
 doc_type: explanation

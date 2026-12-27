@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.combat
-title: Combat and Damage Manual
+title: Combat, Damage & Armor
 language: en
 status: active
 doc_type: explanation

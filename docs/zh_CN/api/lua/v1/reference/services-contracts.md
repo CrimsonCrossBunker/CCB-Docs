@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.services-contracts
-title: ccb.services 返回值与常见踩坑指南
+title: 接口返回值与常见坑
 language: zh_CN
 status: active
 doc_type: reference

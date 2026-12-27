@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.subsystems-deep-dive
-title: Core Engine Subsystems Deep Dive
+title: Subsystems Deep Dive
 language: en
 status: active
 doc_type: explanation

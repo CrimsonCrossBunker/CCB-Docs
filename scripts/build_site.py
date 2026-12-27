@@ -61,14 +61,25 @@ def navigation_for(pages: list[dict]) -> list[dict]:
     """Create deterministic MkDocs navigation from catalog entries."""
     navigation: list[dict] = []
     sections: OrderedDict[str, list[dict]] = OrderedDict()
+    section_groups: dict[str, dict[str, list[dict]]] = {}
     for page in pages:
         if page["status"] not in {"active", "stale"}:
             continue
         item = {page["title"]: page["path"]}
+        section = page["nav"]["section"]
         if page["path"] == "index.md":
-            navigation.append({page["nav"]["section"]: page["path"]})
+            navigation.append({section: page["path"]})
             continue
-        sections.setdefault(page["nav"]["section"], []).append(item)
+        items = sections.setdefault(section, [])
+        group = page["nav"].get("group")
+        if not group:
+            items.append(item)
+            continue
+        groups = section_groups.setdefault(section, {})
+        if group not in groups:
+            groups[group] = []
+            items.append({group: groups[group]})
+        groups[group].append(item)
     navigation.extend({section: items} for section, items in sections.items())
     return navigation
 

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.cdda-eoc-migration
-title: 'Cookbook: Migrating CDDA JSON + EOC to CCB Lua Platform v1'
+title: Migrating from CDDA
 language: en
 status: active
 doc_type: how-to
@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 607519c7413eb7c467e787b4a70e8326e27b9a7da6e2e3077ecadfe415ce0795
+translation_source_fingerprint: cd22666f8c3832ed5db3c214d9667ce5b53b4c53b402261996ea3fdc48ba6f58
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []

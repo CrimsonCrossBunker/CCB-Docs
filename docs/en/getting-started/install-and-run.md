@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: getting-started.install-and-run
-title: Install, Run & Troubleshooting
+title: Install & Troubleshoot
 language: en
 status: active
 doc_type: how-to

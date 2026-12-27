@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.entrypoint-and-core
-title: Entrypoint and Core Types
+title: Entrypoint & Core Types
 language: en
 status: active
 doc_type: generated-api
@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6d7f9d0be01b8d5d8c1ccbd7dd0723a1f80620fa1771682b88476af10d674b31
+translation_source_fingerprint: c78ff3f4d7e1c26dcf5c446beb04cacc2815f796163601a06791607e1f4d6313
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -64,14 +64,13 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.entrypoint-and-core%29%3A+&body=Document+ID%3A+api.lua.v1.reference.entrypoint-and-core%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Entrypoint and Core Types
+# Entrypoint & Core Types
 
-How to load `require("ccb")` and use the handful of building-block types: operation results (`CcbResult`, `ok = true/false`), temporary object handles (`GameHandle`), coordinates, time values, and units.
+How to load `require("ccb")` and use the handful of building-block types: operation results (`CcbResult`), temporary handles (`GameHandle`), coordinates, time values, and units.
 
-[Mod API Dictionary](../index.md) · [Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [Overview](../overview.md) · [A–Z Index](class-index.md) · Tutorials: [Modding Learning Roadmap](../../../../mods/index.md) · [10-Minute Quickstart](../../../../mods/quickstart.md)
+[Mod API Overview](../index.md) · [Quick Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [A–Z Class & Function Index](class-index.md) · Tutorials: [Mod Tutorials](../../../../mods/index.md) · [10-Minute Quickstart](../../../../mods/quickstart.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=18 volume_functions=1 -->
-**Volumes:** **Entrypoint and Core Types** · [Content Definitions and Builders (ccb.content)](content.md) · [Runtime and Event Payloads (ccb.runtime)](runtime-and-events.md) · [Domain Services (ccb.services)](services.md) · [NPC Dialogue System (ccb.dialogue)](dialogue.md) · [State, Tasks, and Presentation](state-tasks-presentation.md) · [Complete Class, Function & A–Z Index](class-index.md)
 
 ## How to load `ccb`
 
@@ -302,14 +301,14 @@ Data structure for ccb platform v1.
 | --- | --- | --- |
 | <code>platform_version</code> | <code>1</code> | Configuration field for platform version. |
 | <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | Callback function for mod definition. |
-| <code>content</code> | <code>CcbPlatformContent</code> | Configuration field for content. |
-| <code>runtime</code> | <code>CcbPlatformRuntime</code> | Configuration field for runtime. |
-| <code>_hooks_native</code> | <code>CcbHooksNative</code> | Configuration field for hooks native. |
-| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | Configuration field for dialogue. |
-| <code>state</code> | <code>CcbPlatformState</code> | Configuration field for state. |
-| <code>tasks</code> | <code>CcbPlatformTasks</code> | Configuration field for tasks. |
-| <code>presentation</code> | <code>CcbPlatformPresentation</code> | Configuration field for presentation. |
-| <code>services</code> | <code>CcbPlatformServices</code> | Configuration field for services. |
+| <code>content</code> | [<code>CcbPlatformContent</code>](content.md#ccbplatformcontent) | Configuration field for content. |
+| <code>runtime</code> | [<code>CcbPlatformRuntime</code>](runtime-and-events.md#ccbplatformruntime) | Configuration field for runtime. |
+| <code>_hooks_native</code> | [<code>CcbHooksNative</code>](runtime-and-events.md#ccbhooksnative) | Configuration field for hooks native. |
+| <code>dialogue</code> | [<code>CcbPlatformDialogueApi</code>](dialogue.md#ccbplatformdialogueapi) | Configuration field for dialogue. |
+| <code>state</code> | [<code>CcbPlatformState</code>](state-tasks-presentation.md#ccbplatformstate) | Configuration field for state. |
+| <code>tasks</code> | [<code>CcbPlatformTasks</code>](state-tasks-presentation.md#ccbplatformtasks) | Configuration field for tasks. |
+| <code>presentation</code> | [<code>CcbPlatformPresentation</code>](state-tasks-presentation.md#ccbplatformpresentation) | Configuration field for presentation. |
+| <code>services</code> | [<code>CcbPlatformServices</code>](services.md#ccbplatformservices) | Configuration field for services. |
 
 ### ModDefinition
 
@@ -386,7 +385,7 @@ Data structure for ccb result.
 | --- | --- | --- |
 | <code>ok</code> | <code>boolean</code> | True only when `value` is present. |
 | <code>value?</code> | <code>any</code> | Detached value returned by the Platform operation. |
-| <code>error?</code> | <code>CcbPlatformResultError</code> | Present when the exact handle or value was rejected. |
+| <code>error?</code> | [<code>CcbPlatformResultError</code>](#ccbplatformresulterror) | Present when the exact handle or value was rejected. |
 
 ### CcbPlatformResultError
 
@@ -437,7 +436,7 @@ Perform the avatar operation on `CcbHandlesApi`.
 - **Parameters**
     - None
 - **Returns**
-    - `GameHandle`
+    - [<code>GameHandle</code>](#gamehandle)
 - **Example** (Get the player handle and check validity first)
 
   ```lua
@@ -497,8 +496,8 @@ Data structure for point coord.
 | <code>origin</code> | <code>string</code> | Coordinate origin tag. |
 | <code>scale</code> | <code>string</code> | Coordinate scale tag. |
 | <code>type</code> | <code>string</code> | Native coordinate type. |
-| <code>x</code> | <code>integer</code> | Numeric value for x. |
-| <code>y</code> | <code>integer</code> | Numeric value for y. |
+| <code>x</code> | <code>integer</code> | Integer value for x. |
+| <code>y</code> | <code>integer</code> | Integer value for y. |
 | <code>add</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | Callback function for add. |
 | <code>subtract</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | Callback function for subtract. |
 | <code>scale_by</code> | <code>fun(self: PointCoord, factor: integer): PointCoord</code> | Callback function for scale by. |
@@ -526,7 +525,7 @@ Data structure for tripoint coord.
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>game_distance</code> | <code>fun(self: TripointCoord, other: TripointCoord): integer</code> | Callback function for game distance. |
-| <code>z</code> | <code>integer</code> | Numeric value for z. |
+| <code>z</code> | <code>integer</code> | Integer value for z. |
 | <code>xy</code> | <code>fun(self: TripointCoord): PointCoord</code> | Callback function for xy. |
 | <code>add</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | Callback function for add. |
 | <code>subtract</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | Callback function for subtract. |
@@ -548,7 +547,7 @@ Data structure for time duration.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>turns</code> | <code>integer</code> | Numeric value for turns. |
+| <code>turns</code> | <code>integer</code> | Integer value for turns. |
 | <code>value</code> | <code>fun(self: TimeDuration, unit: string): number</code> | Callback function for value. |
 | <code>display</code> | <code>fun(self: TimeDuration): string</code> | Callback function for display. |
 | <code>compare</code> | <code>fun(self: TimeDuration, other: TimeDuration): integer</code> | Callback function for compare. |
@@ -568,7 +567,7 @@ Data structure for time point.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>turn</code> | <code>integer</code> | Numeric value for turn. |
+| <code>turn</code> | <code>integer</code> | Integer value for turn. |
 | <code>display</code> | <code>fun(self: TimePoint): string</code> | Callback function for display. |
 | <code>compare</code> | <code>fun(self: TimePoint, other: TimePoint): integer</code> | Callback function for compare. |
 | <code>hour_of_day</code> | <code>fun(self: TimePoint): integer</code> | Callback function for hour of day. |

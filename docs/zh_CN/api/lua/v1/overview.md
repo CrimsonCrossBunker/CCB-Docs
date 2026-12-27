@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.overview
-title: Lua Platform v1：从零到运行
+title: 10 分钟跑通脚本
 language: zh_CN
 status: active
 doc_type: tutorial
@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a306a45b187dbd99ac0c6ef69bb98a71a9a3d0f01bfb55b177beb4976adc5127
+translation_source_fingerprint: cd58d16cc26e79e4a975074366a671193909957811ce2233ad052fad865bea30
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -184,9 +184,9 @@ mkdir -p /tmp/ccb-mod-check/config /tmp/ccb-mod-check/mods
 
 ## 接下来去哪看
 
-### 加载流程与实战示例（Cookbook）
+### 加载流程与常见功能做法
 
-- [两阶段加载与运行流程](lifecycle-and-architecture.md)：一图看懂 `.data.lua` 静态配置和 `main.lua` 动态效果分别是怎么运行的，以及 `GameHandle`（临时引用编号）、`ccb.state`（跨存档保存数据）和 `ccb.tasks`（定时任务）的用法。
+- [加载顺序与存档规则](lifecycle-and-architecture.md)：一图看懂 `.data.lua` 静态配置和 `main.lua` 动态效果分别是怎么运行的，以及 `GameHandle`（临时句柄）、`ccb.state`（跨存档保存数据）和 `ccb.tasks`（定时任务）的用法。
 - [物品、武器、护甲、多口袋容器、配方与建造](cookbook/items-and-recipes.md)
 - [主动物品、Buff、突变、仿生、法术与定时任务](cookbook/active-items-buffs-and-tasks.md)
 - [怪物、特殊攻击、物品组、地图生成与刷怪](cookbook/monsters-and-mapgen.md)

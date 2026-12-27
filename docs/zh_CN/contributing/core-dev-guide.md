@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: contributing.core-dev-guide
-title: 游戏本体核心开发与贡献指南
+title: 参与本体开发
 language: zh_CN
 status: active
 doc_type: how-to

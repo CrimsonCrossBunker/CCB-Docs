@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.hooks-reference
-title: 原生 Hooks 与事件字典 (ccb_hooks)
+title: 游戏事件列表
 language: zh_CN
 status: active
 doc_type: generated-api
@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 65cefe25f66120c9326520d410e99b3f229d1fcc7515031f21e0eafd8f9bc65f
+translation_source_fingerprint: d027c10e548ba335646c20a7caca4ba8d815e1a45699c4d71aca3489a954d71d
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -86,11 +86,11 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.hooks-reference%29%3A+&body=Document+ID%3A+api.lua.v1.hooks-reference%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 原生 Hooks 与事件字典 (ccb_hooks)
+# 游戏事件列表
 
 查所有可监听的游戏事件名（`ccb.runtime.hook`）、跨 Mod 扩展钩子 (`require("ccb_hooks")`) 以及内置 `std.*` 工具函数，都在这一页。
 
-[Mod API 字典首页](index.md) · [快速速查表](cheatsheet.md) · [按 A–Z 查全部](reference/class-index.md) · 配套教程: [原生 Hook 与事件驱动](../../../mods/native-hooks-and-events.md) · [调试与自动化测试](../../../mods/debugging-and-testing.md)
+[Mod API 首页](index.md) · [常用写法速查](cheatsheet.md) · [全部类与函数索引](reference/class-index.md) · 配套教程: [监听游戏事件](../../../mods/native-hooks-and-events.md) · [调试、热重载与补全](../../../mods/debugging-and-testing.md)
 
 <!-- ccb-hooks-summary: classes=7 functions=10 engine_hooks=62 -->
 <a id="hook-sdk-overview"></a>
@@ -99,7 +99,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 用 `require("ccb_hooks")` 可以定义你自己的游戏事件钩子，让其他 Mod 覆盖或包一层逻辑，也可以等所有 Mod 加载完毕后安全地按顺序调用。最大嵌套深度为 `MAX_HOOK_DEPTH = 64`。
 
-> 进阶规则和魔法公式写法见 [游戏事件钩子进阶说明](reference/native-hooks.md)；手把手教程见 [游戏事件与钩子教程](../../../mods/native-hooks-and-events.md)。
+> 进阶规则和魔法公式写法见 [钩子进阶与工具库](reference/native-hooks.md)；手把手教程见 [监听游戏事件](../../../mods/native-hooks-and-events.md)。
 
 <a id="official-prefix-map"></a>
 
@@ -232,7 +232,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 Mod 加载阶段（钩子冻结前）定义一个供自己或其他 Mod 调用的扩展钩子。
 
 - **参数**
-    - `spec`（`CcbHookDefineOptions`，**必填**）：钩子定义表，含唯一 `id`（格式 `前缀:分组.名称`）、类型 `kind`、参数表 `params` 和可选 `when`/`run`。
+    - `spec`（<code>CcbHookDefineOptions</code>）— 钩子定义表，含唯一 `id`（格式 `前缀:分组.名称`）、类型 `kind`、参数表 `params` 和可选 `when`/`run`。
 - **返回值**
     - 无返回值（仅执行登记）。
 - **常见用法**（定义一个可供其他 Mod 扩展的动作钩子）
@@ -254,8 +254,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 Mod 加载阶段替换某个已有钩子的 `when` 条件或 `run` 主逻辑。
 
 - **参数**
-    - `id`（`string`，**必填**）：要覆盖的钩子 ID。
-    - `spec`（`CcbHookOverrideOptions`，**必填**）：包含新 `when` 和/或新 `run` 的配置表。
+    - `id`（<code>string</code>）— 要覆盖的钩子 ID。
+    - `spec`（<code>CcbHookOverrideOptions</code>）— 包含新 `when` 和/或新 `run` 的配置表。
 - **返回值**
     - 无返回值（仅执行覆盖）。
 
@@ -265,8 +265,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 Mod 加载阶段给 `action` 或 `query` 钩子包一层逻辑（可在原逻辑前后加代码）。
 
 - **参数**
-    - `id`（`string`，**必填**）：要包裹的钩子 ID。
-    - `fn`（`fun(next_fn: fun(p?: table<string, any>): ..., p: table<string, any>): ...`，**必填**）：包裹函数 `function(next_fn, p)`，调用 `next_fn(p)` 可继续执行原本的逻辑。
+    - `id`（<code>string</code>）— 要包裹的钩子 ID。
+    - `fn`（<code>fun(next_fn: fun(p?: table&lt;string, any&gt;): ..., p: table&lt;string, any&gt;): ...</code>）— 包裹函数 `function(next_fn, p)`，调用 `next_fn(p)` 可继续执行原本的逻辑。
 - **返回值**
     - 无返回值（仅注册包裹层）。
 - **常见用法**（在原有钩子前后包一层自定义逻辑）
@@ -284,8 +284,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 Mod 加载阶段订阅一个 `event` 类型的广播钩子。
 
 - **参数**
-    - `id`（`string`，**必填**）：要监听的事件钩子 ID。
-    - `fn`（`fun(p: table<string, any>)`，**必填**）：事件触发时执行的回调函数 `function(p)`。
+    - `id`（<code>string</code>）— 要监听的事件钩子 ID。
+    - `fn`（<code>fun(p: table&lt;string, any&gt;)</code>）— 事件触发时执行的回调函数 `function(p)`。
 - **返回值**
     - 无返回值（仅登记监听）。
 - **常见用法**（监听一个事件广播钩子）
@@ -303,9 +303,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调用一个 `action` 钩子（若目标是 `query` 钩子会自动转交 `query`）。不会因为 `when` 返回 `false` 而跳过执行。
 
 - **参数**
-    - `id`（`string`，**必填**）：目标钩子 ID。
-    - `p`（`table<string, any>`，可选）：传给钩子的参数表（须符合 `define` 时声明的 `params` 规则）。
-    - `opts`（`CcbHookCallOptions`，可选）：可选选项表；设 `optional = true` 时若钩子不存在会直接返回 `nil`/`false` 而不报错。
+    - `id`（<code>string</code>）— 目标钩子 ID。
+    - `p`（<code>table&lt;string, any&gt;</code>，可选）— 传给钩子的参数表（须符合 `define` 时声明的 `params` 规则）。
+    - `opts`（<code>CcbHookCallOptions</code>，可选）— 可选选项表；设 `optional = true` 时若钩子不存在会直接返回 `nil`/`false` 而不报错。
 - **返回值**
     - 返回钩子执行体 `run` 的返回值。
 - **常见用法**（安全调用一个动作钩子（未注册时不报错））
@@ -321,9 +321,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行一个 `query` 钩子，或在纯检查环境中计算某个 `action` 钩子的 `when` 条件。
 
 - **参数**
-    - `id`（`string`，**必填**）：目标钩子 ID。
-    - `p`（`table<string, any>`，可选）：传给钩子的参数表。
-    - `opts`（`CcbHookCallOptions`，可选）：可选选项表；设 `optional = true` 时若无提供者则安全返回空值。
+    - `id`（<code>string</code>）— 目标钩子 ID。
+    - `p`（<code>table&lt;string, any&gt;</code>，可选）— 传给钩子的参数表。
+    - `opts`（<code>CcbHookCallOptions</code>，可选）— 可选选项表；设 `optional = true` 时若无提供者则安全返回空值。
 - **返回值**
     - 返回查询钩子或 `when` 条件的计算结果。
 
@@ -333,8 +333,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按顺序同步触发一个 `event` 钩子的全部监听器。
 
 - **参数**
-    - `id`（`string`，**必填**）：事件钩子 ID。
-    - `p`（`table<string, any>`，可选）：广播给每个监听器的参数表。
+    - `id`（<code>string</code>）— 事件钩子 ID。
+    - `p`（<code>table&lt;string, any&gt;</code>，可选）— 广播给每个监听器的参数表。
 - **返回值**
     - 无返回值（仅逐个通知监听器）。
 
@@ -344,10 +344,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 通过跨存档持久任务预约在若干回合后调用指定钩子（支持跨 Mod 调用）。
 
 - **参数**
-    - `turns`（`integer`，**必填**）：延迟的回合数。
-    - `hook_id`（`string`，**必填**）：到期后要调用的钩子 ID。
-    - `args`（`table<string, any>`，可选）：传给目标钩子的参数表。
-    - `opts`（`CcbHookScheduleOptions`，可选）：作用域与目标对象选项；传了 `actor` 时默认按 `character` 作用域保存。
+    - `turns`（<code>integer</code>）— 延迟的回合数。
+    - `hook_id`（<code>string</code>）— 到期后要调用的钩子 ID。
+    - `args`（<code>table&lt;string, any&gt;</code>，可选）— 传给目标钩子的参数表。
+    - `opts`（<code>CcbHookScheduleOptions</code>，可选）— 作用域与目标对象选项；传了 `actor` 时默认按 `character` 作用域保存。
 - **返回值**
     - 返回新建定时任务的整数编号 `task_id`，可用于 `ccb.tasks.cancel(task_id)` 取消。
 - **常见用法**（预约 5 回合后触发指定钩子）
@@ -363,7 +363,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 注册一个跨存档的周期性重复钩子（世界级或角色级）。
 
 - **参数**
-    - `spec`（`CcbHookEveryOptions`，**必填**）：周期调度配置表，需指定 `id`、`scope` 和 `interval`（回合数或计算函数）。
+    - `spec`（<code>CcbHookEveryOptions</code>）— 周期调度配置表，需指定 `id`、`scope` 和 `interval`（回合数或计算函数）。
 - **返回值**
     - 无返回值（登记后自动在世界就绪/读档时按防重规则启动）。
 
@@ -373,7 +373,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在所有 Mod 加载完成、钩子冻结后，查询某个钩子最终由哪个 Mod 提供和覆盖。
 
 - **参数**
-    - `id`（`string`，**必填**）：要查询的钩子 ID。
+    - `id`（<code>string</code>）— 要查询的钩子 ID。
 - **返回值**
     - 找到时返回 `CcbHookProviderInfo` 表；未注册时返回 `nil`。
 
@@ -456,49 +456,49 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 类型名称 | 所属分卷 | 字段数 | 源码行 |
 | --- | --- | --- | --- |
-| [`ActivityPolicyPayload`](reference/runtime-and-events.md#activitypolicypayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 8 | <code>L4124</code> |
-| [`AddictionTickPolicyPayload`](reference/runtime-and-events.md#addictiontickpolicypayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L3812</code> |
-| [`AmmoImpactPolicyPayload`](reference/runtime-and-events.md#ammoimpactpolicypayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 6 | <code>L3745</code> |
-| [`BehaviorPolicyPayload`](reference/runtime-and-events.md#behaviorpolicypayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L2419</code> |
-| [`CcbHooksNative`](reference/runtime-and-events.md#ccbhooksnative) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 0 | <code>L22073</code> |
-| [`CcbMonsterDefinitionDeathPayload`](reference/runtime-and-events.md#ccbmonsterdefinitiondeathpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 6 | <code>L21095</code> |
-| [`CcbMonsterUpgradedHookPayload`](reference/runtime-and-events.md#ccbmonsterupgradedhookpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 7 | <code>L12788</code> |
-| [`CcbMountedChargeDamagePayload`](reference/runtime-and-events.md#ccbmountedchargedamagepayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 9 | <code>L4316</code> |
-| [`CcbNativeHookCharacterRecurringSpec`](reference/runtime-and-events.md#ccbnativehookcharacterrecurringspec) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L22041</code> |
-| [`CcbNativeHookDefineSpec`](reference/runtime-and-events.md#ccbnativehookdefinespec) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L22030</code> |
-| [`CcbNativeHookFrozenEntry`](reference/runtime-and-events.md#ccbnativehookfrozenentry) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 13 | <code>L22054</code> |
-| [`CcbNativeHookFrozenSnapshot`](reference/runtime-and-events.md#ccbnativehookfrozensnapshot) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 2 | <code>L22069</code> |
-| [`CcbNativeHookOptions`](reference/runtime-and-events.md#ccbnativehookoptions) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 1 | <code>L12785</code> |
-| [`CcbNativeHookOverrideSpec`](reference/runtime-and-events.md#ccbnativehookoverridespec) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 2 | <code>L22037</code> |
-| [`CcbNativeHookScheduleOpts`](reference/runtime-and-events.md#ccbnativehookscheduleopts) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L22048</code> |
-| [`CcbPlatformAbsoluteMapSquarePayload`](reference/entrypoint-and-core.md#ccbplatformabsolutemapsquarepayload) | [入口与核心类型](reference/entrypoint-and-core.md) | 4 | <code>L1104</code> |
-| [`CcbPlatformAvatarFatalHook`](reference/runtime-and-events.md#ccbplatformavatarfatalhook) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L12684</code> |
-| [`CcbPlatformBubbleMapSquarePayload`](reference/entrypoint-and-core.md#ccbplatformbubblemapsquarepayload) | [入口与核心类型](reference/entrypoint-and-core.md) | 4 | <code>L1098</code> |
-| [`CcbPlatformDialogueEndHook`](reference/dialogue.md#ccbplatformdialogueendhook) | [NPC 对话系统 (ccb.dialogue)](reference/dialogue.md) | 5 | <code>L12677</code> |
-| [`CcbPlatformDialogueOptionHook`](reference/dialogue.md#ccbplatformdialogueoptionhook) | [NPC 对话系统 (ccb.dialogue)](reference/dialogue.md) | 6 | <code>L12669</code> |
-| [`CcbPlatformDialogueRenderHook`](reference/dialogue.md#ccbplatformdialoguerenderhook) | [NPC 对话系统 (ccb.dialogue)](reference/dialogue.md) | 8 | <code>L13074</code> |
-| [`CcbPlatformDialogueStartHook`](reference/dialogue.md#ccbplatformdialoguestarthook) | [NPC 对话系统 (ccb.dialogue)](reference/dialogue.md) | 5 | <code>L12662</code> |
-| [`CcbPlatformNpcFatalHook`](reference/runtime-and-events.md#ccbplatformnpcfatalhook) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L12692</code> |
-| [`CcbTechniqueConditionPayload`](reference/runtime-and-events.md#ccbtechniqueconditionpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 22 | <code>L4366</code> |
-| [`CcbTechniqueCooldownPayload`](reference/runtime-and-events.md#ccbtechniquecooldownpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L20018</code> |
-| [`CcbTechniqueGrapplePayload`](reference/runtime-and-events.md#ccbtechniquegrapplepayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 7 | <code>L4350</code> |
-| [`CcbTechniquePositionPayload`](reference/runtime-and-events.md#ccbtechniquepositionpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 15 | <code>L4327</code> |
-| [`CharacterModifierPayload`](reference/runtime-and-events.md#charactermodifierpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 3 | <code>L3831</code> |
-| [`EmissionProfilePayload`](reference/runtime-and-events.md#emissionprofilepayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 3 | <code>L3337</code> |
-| [`EndScreenConditionPayload`](reference/runtime-and-events.md#endscreenconditionpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 6 | <code>L4087</code> |
-| [`MissionPhasePayload`](reference/runtime-and-events.md#missionphasepayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L6964</code> |
-| [`MonsterAttackPolicyPayload`](reference/runtime-and-events.md#monsterattackpolicypayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L2460</code> |
-| [`MonsterAttackResultPayload`](reference/runtime-and-events.md#monsterattackresultpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 5 | <code>L2467</code> |
-| [`MutationActivationPayload`](reference/runtime-and-events.md#mutationactivationpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 2 | <code>L7431</code> |
-| [`PlatformAvatarDeathPayload`](reference/runtime-and-events.md#platformavatardeathpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L12759</code> |
-| [`PlatformCharacterRecurringPayload`](reference/runtime-and-events.md#platformcharacterrecurringpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L12742</code> |
-| [`PlatformDamageTypePayload`](reference/runtime-and-events.md#platformdamagetypepayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 7 | <code>L6291</code> |
-| [`PlatformNativeEventPayload`](reference/runtime-and-events.md#platformnativeeventpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L12753</code> |
-| [`PlatformTaskPayload`](reference/state-tasks-presentation.md#platformtaskpayload) | [状态、任务与界面表现](reference/state-tasks-presentation.md) | 17 | <code>L13154</code> |
-| [`ShopkeeperWhitelistPayload`](reference/runtime-and-events.md#shopkeeperwhitelistpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 2 | <code>L4956</code> |
-| [`SnippetExaminePayload`](reference/runtime-and-events.md#snippetexaminepayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 4 | <code>L4181</code> |
-| [`WeatherConditionPayload`](reference/runtime-and-events.md#weatherconditionpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 13 | <code>L3976</code> |
-| [`WeatherDebugActionPayload`](reference/runtime-and-events.md#weatherdebugactionpayload) | [运行时与事件载荷 (ccb.runtime)](reference/runtime-and-events.md) | 3 | <code>L3995</code> |
+| [`ActivityPolicyPayload`](reference/runtime-and-events.md#activitypolicypayload) | [事件回调与数据](reference/runtime-and-events.md) | 8 | <code>L4124</code> |
+| [`AddictionTickPolicyPayload`](reference/runtime-and-events.md#addictiontickpolicypayload) | [事件回调与数据](reference/runtime-and-events.md) | 4 | <code>L3812</code> |
+| [`AmmoImpactPolicyPayload`](reference/runtime-and-events.md#ammoimpactpolicypayload) | [事件回调与数据](reference/runtime-and-events.md) | 6 | <code>L3745</code> |
+| [`BehaviorPolicyPayload`](reference/runtime-and-events.md#behaviorpolicypayload) | [事件回调与数据](reference/runtime-and-events.md) | 4 | <code>L2419</code> |
+| [`CcbHooksNative`](reference/runtime-and-events.md#ccbhooksnative) | [事件回调与数据](reference/runtime-and-events.md) | 0 | <code>L22073</code> |
+| [`CcbMonsterDefinitionDeathPayload`](reference/runtime-and-events.md#ccbmonsterdefinitiondeathpayload) | [事件回调与数据](reference/runtime-and-events.md) | 6 | <code>L21095</code> |
+| [`CcbMonsterUpgradedHookPayload`](reference/runtime-and-events.md#ccbmonsterupgradedhookpayload) | [事件回调与数据](reference/runtime-and-events.md) | 7 | <code>L12788</code> |
+| [`CcbMountedChargeDamagePayload`](reference/runtime-and-events.md#ccbmountedchargedamagepayload) | [事件回调与数据](reference/runtime-and-events.md) | 9 | <code>L4316</code> |
+| [`CcbNativeHookCharacterRecurringSpec`](reference/runtime-and-events.md#ccbnativehookcharacterrecurringspec) | [事件回调与数据](reference/runtime-and-events.md) | 5 | <code>L22041</code> |
+| [`CcbNativeHookDefineSpec`](reference/runtime-and-events.md#ccbnativehookdefinespec) | [事件回调与数据](reference/runtime-and-events.md) | 5 | <code>L22030</code> |
+| [`CcbNativeHookFrozenEntry`](reference/runtime-and-events.md#ccbnativehookfrozenentry) | [事件回调与数据](reference/runtime-and-events.md) | 13 | <code>L22054</code> |
+| [`CcbNativeHookFrozenSnapshot`](reference/runtime-and-events.md#ccbnativehookfrozensnapshot) | [事件回调与数据](reference/runtime-and-events.md) | 2 | <code>L22069</code> |
+| [`CcbNativeHookOptions`](reference/runtime-and-events.md#ccbnativehookoptions) | [事件回调与数据](reference/runtime-and-events.md) | 1 | <code>L12785</code> |
+| [`CcbNativeHookOverrideSpec`](reference/runtime-and-events.md#ccbnativehookoverridespec) | [事件回调与数据](reference/runtime-and-events.md) | 2 | <code>L22037</code> |
+| [`CcbNativeHookScheduleOpts`](reference/runtime-and-events.md#ccbnativehookscheduleopts) | [事件回调与数据](reference/runtime-and-events.md) | 4 | <code>L22048</code> |
+| [`CcbPlatformAbsoluteMapSquarePayload`](reference/entrypoint-and-core.md#ccbplatformabsolutemapsquarepayload) | [入口与基础类型](reference/entrypoint-and-core.md) | 4 | <code>L1104</code> |
+| [`CcbPlatformAvatarFatalHook`](reference/runtime-and-events.md#ccbplatformavatarfatalhook) | [事件回调与数据](reference/runtime-and-events.md) | 5 | <code>L12684</code> |
+| [`CcbPlatformBubbleMapSquarePayload`](reference/entrypoint-and-core.md#ccbplatformbubblemapsquarepayload) | [入口与基础类型](reference/entrypoint-and-core.md) | 4 | <code>L1098</code> |
+| [`CcbPlatformDialogueEndHook`](reference/dialogue.md#ccbplatformdialogueendhook) | [NPC 对话接口](reference/dialogue.md) | 5 | <code>L12677</code> |
+| [`CcbPlatformDialogueOptionHook`](reference/dialogue.md#ccbplatformdialogueoptionhook) | [NPC 对话接口](reference/dialogue.md) | 6 | <code>L12669</code> |
+| [`CcbPlatformDialogueRenderHook`](reference/dialogue.md#ccbplatformdialoguerenderhook) | [NPC 对话接口](reference/dialogue.md) | 8 | <code>L13074</code> |
+| [`CcbPlatformDialogueStartHook`](reference/dialogue.md#ccbplatformdialoguestarthook) | [NPC 对话接口](reference/dialogue.md) | 5 | <code>L12662</code> |
+| [`CcbPlatformNpcFatalHook`](reference/runtime-and-events.md#ccbplatformnpcfatalhook) | [事件回调与数据](reference/runtime-and-events.md) | 5 | <code>L12692</code> |
+| [`CcbTechniqueConditionPayload`](reference/runtime-and-events.md#ccbtechniqueconditionpayload) | [事件回调与数据](reference/runtime-and-events.md) | 22 | <code>L4366</code> |
+| [`CcbTechniqueCooldownPayload`](reference/runtime-and-events.md#ccbtechniquecooldownpayload) | [事件回调与数据](reference/runtime-and-events.md) | 4 | <code>L20018</code> |
+| [`CcbTechniqueGrapplePayload`](reference/runtime-and-events.md#ccbtechniquegrapplepayload) | [事件回调与数据](reference/runtime-and-events.md) | 7 | <code>L4350</code> |
+| [`CcbTechniquePositionPayload`](reference/runtime-and-events.md#ccbtechniquepositionpayload) | [事件回调与数据](reference/runtime-and-events.md) | 15 | <code>L4327</code> |
+| [`CharacterModifierPayload`](reference/runtime-and-events.md#charactermodifierpayload) | [事件回调与数据](reference/runtime-and-events.md) | 3 | <code>L3831</code> |
+| [`EmissionProfilePayload`](reference/runtime-and-events.md#emissionprofilepayload) | [事件回调与数据](reference/runtime-and-events.md) | 3 | <code>L3337</code> |
+| [`EndScreenConditionPayload`](reference/runtime-and-events.md#endscreenconditionpayload) | [事件回调与数据](reference/runtime-and-events.md) | 6 | <code>L4087</code> |
+| [`MissionPhasePayload`](reference/runtime-and-events.md#missionphasepayload) | [事件回调与数据](reference/runtime-and-events.md) | 5 | <code>L6964</code> |
+| [`MonsterAttackPolicyPayload`](reference/runtime-and-events.md#monsterattackpolicypayload) | [事件回调与数据](reference/runtime-and-events.md) | 5 | <code>L2460</code> |
+| [`MonsterAttackResultPayload`](reference/runtime-and-events.md#monsterattackresultpayload) | [事件回调与数据](reference/runtime-and-events.md) | 5 | <code>L2467</code> |
+| [`MutationActivationPayload`](reference/runtime-and-events.md#mutationactivationpayload) | [事件回调与数据](reference/runtime-and-events.md) | 2 | <code>L7431</code> |
+| [`PlatformAvatarDeathPayload`](reference/runtime-and-events.md#platformavatardeathpayload) | [事件回调与数据](reference/runtime-and-events.md) | 4 | <code>L12759</code> |
+| [`PlatformCharacterRecurringPayload`](reference/runtime-and-events.md#platformcharacterrecurringpayload) | [事件回调与数据](reference/runtime-and-events.md) | 4 | <code>L12742</code> |
+| [`PlatformDamageTypePayload`](reference/runtime-and-events.md#platformdamagetypepayload) | [事件回调与数据](reference/runtime-and-events.md) | 7 | <code>L6291</code> |
+| [`PlatformNativeEventPayload`](reference/runtime-and-events.md#platformnativeeventpayload) | [事件回调与数据](reference/runtime-and-events.md) | 4 | <code>L12753</code> |
+| [`PlatformTaskPayload`](reference/state-tasks-presentation.md#platformtaskpayload) | [存档、定时与弹窗](reference/state-tasks-presentation.md) | 17 | <code>L13154</code> |
+| [`ShopkeeperWhitelistPayload`](reference/runtime-and-events.md#shopkeeperwhitelistpayload) | [事件回调与数据](reference/runtime-and-events.md) | 2 | <code>L4956</code> |
+| [`SnippetExaminePayload`](reference/runtime-and-events.md#snippetexaminepayload) | [事件回调与数据](reference/runtime-and-events.md) | 4 | <code>L4181</code> |
+| [`WeatherConditionPayload`](reference/runtime-and-events.md#weatherconditionpayload) | [事件回调与数据](reference/runtime-and-events.md) | 13 | <code>L3976</code> |
+| [`WeatherDebugActionPayload`](reference/runtime-and-events.md#weatherdebugactionpayload) | [事件回调与数据](reference/runtime-and-events.md) | 3 | <code>L3995</code> |
 
 <a id="std-modules"></a>
 

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.native-hooks-and-events
-title: 原生 Hook 引擎与事件驱动开发
+title: 监听游戏事件
 language: zh_CN
 status: active
 doc_type: tutorial

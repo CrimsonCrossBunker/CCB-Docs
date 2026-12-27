@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.debugging-and-testing
-title: 调试控制台、热重载、IDE 补全与自动化测试
+title: 调试、热重载与补全
 language: zh_CN
 status: active
 doc_type: tutorial

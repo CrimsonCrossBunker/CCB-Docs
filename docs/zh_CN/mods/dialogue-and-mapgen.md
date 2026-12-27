@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.dialogue-and-mapgen
-title: 声明式 NPC 对话与脚本化地图生成
+title: NPC 对话与地图生成
 language: zh_CN
 status: active
 doc_type: tutorial

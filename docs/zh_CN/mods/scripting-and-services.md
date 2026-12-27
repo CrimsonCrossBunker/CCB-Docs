@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.scripting-and-services
-title: 用 require("ccb") 编写玩法逻辑
+title: 给游戏写逻辑
 language: zh_CN
 status: active
 doc_type: tutorial

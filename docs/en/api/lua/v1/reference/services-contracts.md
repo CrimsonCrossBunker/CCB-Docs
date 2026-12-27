@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.services-contracts
-title: ccb.services Return Values & Pitfalls Guide
+title: Return Values & Pitfalls
 language: en
 status: active
 doc_type: reference

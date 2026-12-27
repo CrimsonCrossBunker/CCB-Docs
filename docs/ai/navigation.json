@@ -16,21 +16,21 @@
     },
     {
       "id": "getting-started.install-and-run",
-      "title": "安装、运行与常见问题排障",
+      "title": "安装、运行与排障",
       "section": "新手入门",
       "order": 11,
       "path": "getting-started/install-and-run.md"
     },
     {
       "id": "getting-started.first-contribution",
-      "title": "第一次贡献（三轨新人导航）",
+      "title": "新人参与指南",
       "section": "新手入门",
       "order": 12,
       "path": "getting-started/first-contribution.md"
     },
     {
       "id": "getting-started.common-tasks",
-      "title": "常见开发与 Mod 任务速查",
+      "title": "常见任务速查",
       "section": "新手入门",
       "order": 13,
       "path": "getting-started/common-tasks.md"
@@ -44,7 +44,7 @@
     },
     {
       "id": "mods.index",
-      "title": "Mod 开发学习路线图",
+      "title": "Mod 教程目录",
       "section": "Mod 教程",
       "order": 30,
       "path": "mods/index.md"
@@ -58,203 +58,245 @@
     },
     {
       "id": "mods.content-data-lua",
-      "title": "使用 .data.lua 定义声明式内容",
+      "title": "添加物品、配方与怪物",
       "section": "Mod 教程",
       "order": 32,
       "path": "mods/content-data-lua.md"
     },
     {
       "id": "mods.scripting-and-services",
-      "title": "用 require(\"ccb\") 编写玩法逻辑",
+      "title": "给游戏写逻辑",
       "section": "Mod 教程",
       "order": 33,
       "path": "mods/scripting-and-services.md"
     },
     {
       "id": "mods.native-hooks-and-events",
-      "title": "原生 Hook 引擎与事件驱动开发",
+      "title": "监听游戏事件",
       "section": "Mod 教程",
       "order": 34,
       "path": "mods/native-hooks-and-events.md"
     },
     {
       "id": "mods.dialogue-and-mapgen",
-      "title": "声明式 NPC 对话与脚本化地图生成",
+      "title": "NPC 对话与地图生成",
       "section": "Mod 教程",
       "order": 35,
       "path": "mods/dialogue-and-mapgen.md"
     },
     {
       "id": "mods.debugging-and-testing",
-      "title": "调试控制台、热重载、IDE 补全与自动化测试",
+      "title": "调试、热重载与补全",
       "section": "Mod 教程",
       "order": 36,
       "path": "mods/debugging-and-testing.md"
     },
     {
       "id": "api.lua.v1.index",
-      "title": "Mod API 字典总览（Lua Platform v1）",
+      "title": "Mod API 首页",
       "section": "Mod API 字典",
       "order": 100,
       "path": "api/lua/v1/index.md"
     },
     {
       "id": "api.lua.v1.cheatsheet",
-      "title": "Mod API 快速速查表（Cheatsheet）",
+      "title": "常用写法速查",
       "section": "Mod API 字典",
       "order": 101,
       "path": "api/lua/v1/cheatsheet.md"
     },
     {
-      "id": "api.lua.v1.hooks-reference",
-      "title": "原生 Hooks 与事件字典 (ccb_hooks)",
-      "section": "Mod API 字典",
-      "order": 102,
-      "path": "api/lua/v1/hooks-reference.md"
-    },
-    {
       "id": "api.lua.platform-v1.overview",
-      "title": "Lua Platform v1：从零到运行",
+      "title": "10 分钟跑通脚本",
       "section": "Mod API 字典",
       "order": 103,
       "path": "api/lua/v1/overview.md"
     },
     {
       "id": "api.lua.platform-v1.lifecycle-and-architecture",
-      "title": "Lua Platform v1：两阶段生命周期与运行时架构",
+      "title": "加载顺序与存档规则",
       "section": "Mod API 字典",
       "order": 104,
       "path": "api/lua/v1/lifecycle-and-architecture.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.items-and-recipes",
-      "title": "Cookbook：物品、护甲、多口袋与配方/建造",
+      "title": "做物品、护甲和配方",
       "section": "Mod API 字典",
       "order": 105,
       "path": "api/lua/v1/cookbook/items-and-recipes.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks",
-      "title": "Cookbook：主动道具、增益效果、突变、CBM、法术与定时任务",
+      "title": "做道具、法术和效果",
       "section": "Mod API 字典",
       "order": 106,
       "path": "api/lua/v1/cookbook/active-items-buffs-and-tasks.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.monsters-and-mapgen",
-      "title": "Cookbook：怪物、特殊攻击、掉落组与地图生成",
+      "title": "做怪物、掉落和地图",
       "section": "Mod API 字典",
       "order": 107,
       "path": "api/lua/v1/cookbook/monsters-and-mapgen.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.dialogue-and-missions",
-      "title": "Cookbook：NPC 对话树、阵营、营地与任务",
+      "title": "做 NPC 对话和任务",
       "section": "Mod API 字典",
       "order": 108,
       "path": "api/lua/v1/cookbook/dialogue-and-missions.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.hooks-state-and-coop",
-      "title": "Cookbook：事件钩子、交互拦截、持久状态与多人协同",
+      "title": "事件、存档与联机",
       "section": "Mod API 字典",
       "order": 109,
       "path": "api/lua/v1/cookbook/hooks-state-and-coop.md"
     },
     {
-      "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
-      "title": "Cookbook：CDDA JSON + EOC 迁入 CCB Lua 速查表",
+      "id": "api.lua.v1.reference.services-contracts",
+      "title": "接口返回值与常见坑",
       "section": "Mod API 字典",
       "order": 110,
-      "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
-    },
-    {
-      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
-      "title": "Cookbook：第三方 Mod 迁移至原生 Hook、类型化规则与公式处理器",
-      "section": "Mod API 字典",
-      "order": 111,
-      "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+      "path": "api/lua/v1/reference/services-contracts.md"
     },
     {
       "id": "api.lua.v1.reference.entrypoint-and-core",
-      "title": "入口与核心类型",
+      "title": "入口与基础类型",
       "section": "Mod API 字典",
       "order": 112,
       "path": "api/lua/v1/reference/entrypoint-and-core.md"
     },
     {
-      "id": "api.lua.v1.reference.content",
-      "title": "内容定义与构建器 (ccb.content)",
+      "id": "api.lua.v1.reference.services",
+      "title": "游戏接口总览",
       "section": "Mod API 字典",
       "order": 113,
-      "path": "api/lua/v1/reference/content.md"
-    },
-    {
-      "id": "api.lua.v1.reference.runtime-and-events",
-      "title": "运行时与事件载荷 (ccb.runtime)",
-      "section": "Mod API 字典",
-      "order": 114,
-      "path": "api/lua/v1/reference/runtime-and-events.md"
-    },
-    {
-      "id": "api.lua.v1.reference.services",
-      "title": "领域服务接口 (ccb.services)",
-      "section": "Mod API 字典",
-      "order": 115,
       "path": "api/lua/v1/reference/services.md"
     },
     {
-      "id": "api.lua.v1.reference.dialogue",
-      "title": "NPC 对话系统 (ccb.dialogue)",
+      "id": "api.lua.v1.reference.services-characters",
+      "title": "角色与属性",
+      "section": "Mod API 字典",
+      "order": 114,
+      "path": "api/lua/v1/reference/services-characters.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-combat",
+      "title": "战斗、怪物与法术",
+      "section": "Mod API 字典",
+      "order": 115,
+      "path": "api/lua/v1/reference/services-combat.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-items",
+      "title": "物品、背包与交易",
       "section": "Mod API 字典",
       "order": 116,
-      "path": "api/lua/v1/reference/dialogue.md"
+      "path": "api/lua/v1/reference/services-items.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-world",
+      "title": "世界、地图与载具",
+      "section": "Mod API 字典",
+      "order": 117,
+      "path": "api/lua/v1/reference/services-world.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-npcs",
+      "title": "NPC、派系与任务",
+      "section": "Mod API 字典",
+      "order": 118,
+      "path": "api/lua/v1/reference/services-npcs.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-utility",
+      "title": "时间、弹窗与工具",
+      "section": "Mod API 字典",
+      "order": 119,
+      "path": "api/lua/v1/reference/services-utility.md"
     },
     {
       "id": "api.lua.v1.reference.state-tasks-presentation",
-      "title": "状态、任务与界面表现",
+      "title": "存档、定时与弹窗",
       "section": "Mod API 字典",
-      "order": 117,
+      "order": 120,
       "path": "api/lua/v1/reference/state-tasks-presentation.md"
     },
     {
-      "id": "api.lua.v1.reference.class-index",
-      "title": "完整类、函数与 A–Z 索引",
+      "id": "api.lua.v1.reference.dialogue",
+      "title": "NPC 对话接口",
       "section": "Mod API 字典",
-      "order": 118,
-      "path": "api/lua/v1/reference/class-index.md"
+      "order": 121,
+      "path": "api/lua/v1/reference/dialogue.md"
+    },
+    {
+      "id": "api.lua.v1.reference.content",
+      "title": "定义游戏内容",
+      "section": "Mod API 字典",
+      "order": 122,
+      "path": "api/lua/v1/reference/content.md"
+    },
+    {
+      "id": "api.lua.v1.hooks-reference",
+      "title": "游戏事件列表",
+      "section": "Mod API 字典",
+      "order": 123,
+      "path": "api/lua/v1/hooks-reference.md"
+    },
+    {
+      "id": "api.lua.v1.reference.runtime-and-events",
+      "title": "事件回调与数据",
+      "section": "Mod API 字典",
+      "order": 124,
+      "path": "api/lua/v1/reference/runtime-and-events.md"
     },
     {
       "id": "api.lua.v1.reference.native-hooks",
-      "title": "原生 Hook 引擎、标准库模块与领域处理器参考",
+      "title": "钩子进阶与工具库",
       "section": "Mod API 字典",
-      "order": 119,
+      "order": 125,
       "path": "api/lua/v1/reference/native-hooks.md"
     },
     {
       "id": "api.lua.v1.reference.declarative-dialogue",
-      "title": "声明式对话、任务与 Widget 谓词动作参考",
+      "title": "对话条件与动作列表",
       "section": "Mod API 字典",
-      "order": 120,
+      "order": 126,
       "path": "api/lua/v1/reference/declarative-dialogue.md"
     },
     {
-      "id": "api.lua.v1.reference.services-contracts",
-      "title": "ccb.services 返回值与常见踩坑指南",
+      "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
+      "title": "从 CDDA 迁移过来",
       "section": "Mod API 字典",
-      "order": 121,
-      "path": "api/lua/v1/reference/services-contracts.md"
+      "order": 127,
+      "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
+    },
+    {
+      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+      "title": "旧版 Mod 迁移指南",
+      "section": "Mod API 字典",
+      "order": 128,
+      "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+    },
+    {
+      "id": "api.lua.v1.reference.class-index",
+      "title": "全部类与函数索引",
+      "section": "Mod API 字典",
+      "order": 129,
+      "path": "api/lua/v1/reference/class-index.md"
     },
     {
       "id": "contributing.responsible-human",
-      "title": "Responsible human 与 AI 辅助贡献",
+      "title": "贡献责任人规则",
       "section": "参与贡献与开发",
       "order": 200,
       "path": "contributing/responsible-human.md"
     },
     {
       "id": "contributing.core-dev-guide",
-      "title": "游戏本体核心开发与贡献指南",
+      "title": "参与本体开发",
       "section": "参与贡献与开发",
       "order": 201,
       "path": "contributing/core-dev-guide.md"
@@ -275,7 +317,7 @@
     },
     {
       "id": "contributing.localization",
-      "title": "本地化与 Crowdin 翻译指南",
+      "title": "多语言翻译指南",
       "section": "参与贡献与开发",
       "order": 204,
       "path": "contributing/localization.md"
@@ -289,7 +331,7 @@
     },
     {
       "id": "architecture.overview",
-      "title": "CCB 项目架构与四层边界",
+      "title": "项目架构与四层边界",
       "section": "参与贡献与开发",
       "order": 230,
       "path": "architecture/overview.md"
@@ -310,7 +352,7 @@
     },
     {
       "id": "architecture.core-engine-lifecycle",
-      "title": "核心引擎生命周期与回合循环",
+      "title": "核心引擎回合循环",
       "section": "参与贡献与开发",
       "order": 233,
       "path": "architecture/core-engine-lifecycle.md"
@@ -324,49 +366,49 @@
     },
     {
       "id": "architecture.subsystems-deep-dive",
-      "title": "核心引擎子系统深度剖析",
+      "title": "核心子系统概览",
       "section": "参与贡献与开发",
       "order": 235,
       "path": "architecture/subsystems-deep-dive.md"
     },
     {
       "id": "subsystems.character",
-      "title": "角色与生物系统技术手册",
+      "title": "角色与生物系统",
       "section": "参与贡献与开发",
       "order": 250,
       "path": "subsystems/character.md"
     },
     {
       "id": "subsystems.items",
-      "title": "物品与 Pocket 容器系统技术手册",
+      "title": "物品与容器系统",
       "section": "参与贡献与开发",
       "order": 251,
       "path": "subsystems/items.md"
     },
     {
       "id": "subsystems.map",
-      "title": "地图与程序化生成技术手册",
+      "title": "地图与生成系统",
       "section": "参与贡献与开发",
       "order": 252,
       "path": "subsystems/map.md"
     },
     {
       "id": "subsystems.combat",
-      "title": "战斗、伤害与护甲结算技术手册",
+      "title": "战斗、伤害与护甲",
       "section": "参与贡献与开发",
       "order": 253,
       "path": "subsystems/combat.md"
     },
     {
       "id": "subsystems.water",
-      "title": "有限水体与环境物理系统技术手册",
+      "title": "有限水体与环境",
       "section": "参与贡献与开发",
       "order": 254,
       "path": "subsystems/water.md"
     },
     {
       "id": "subsystems.vehicles",
-      "title": "车辆动力学与模块化部件系统技术手册",
+      "title": "车辆与部件系统",
       "section": "参与贡献与开发",
       "order": 255,
       "path": "subsystems/vehicles.md"
@@ -513,14 +555,14 @@
     },
     {
       "id": "cpp.native-binding-guide",
-      "title": "C++ 引擎底层 Native 绑定与 Lua 导出指南",
+      "title": "C++ 原生 Lua 绑定",
       "section": "参与贡献与开发",
       "order": 291,
       "path": "cpp/native-binding-guide.md"
     },
     {
       "id": "build.overview",
-      "title": "构建 CCB（CMake + Ninja + CMakePresets）",
+      "title": "构建 CCB",
       "section": "参与贡献与开发",
       "order": 320,
       "path": "build/overview.md"
@@ -534,7 +576,7 @@
     },
     {
       "id": "validation.testing",
-      "title": "三层测试金字塔与验证策略",
+      "title": "三层测试与验证策略",
       "section": "参与贡献与开发",
       "order": 331,
       "path": "validation/testing.md"
@@ -604,7 +646,7 @@
     },
     {
       "id": "resources.tiles",
-      "title": "Tileset",
+      "title": "贴图集",
       "section": "参与贡献与开发",
       "order": 360,
       "path": "resources/tiles.md"
@@ -618,7 +660,7 @@
     },
     {
       "id": "resources.sound",
-      "title": "Sound 与 soundpack",
+      "title": "音效与音效包",
       "section": "参与贡献与开发",
       "order": 362,
       "path": "resources/sound.md"
@@ -646,7 +688,7 @@
     },
     {
       "id": "operations.crash-reports",
-      "title": "Crash report 与 symbol",
+      "title": "崩溃报告与符号表",
       "section": "参与贡献与开发",
       "order": 382,
       "path": "operations/crash-reports.md"
@@ -697,21 +739,21 @@
     },
     {
       "id": "getting-started.install-and-run",
-      "title": "Install, Run & Troubleshooting",
+      "title": "Install & Troubleshoot",
       "section": "Getting Started",
       "order": 11,
       "path": "getting-started/install-and-run.md"
     },
     {
       "id": "getting-started.first-contribution",
-      "title": "Your First Contribution (3-Track Onboarding)",
+      "title": "First Contribution",
       "section": "Getting Started",
       "order": 12,
       "path": "getting-started/first-contribution.md"
     },
     {
       "id": "getting-started.common-tasks",
-      "title": "Common Development & Mod Tasks",
+      "title": "Common Tasks",
       "section": "Getting Started",
       "order": 13,
       "path": "getting-started/common-tasks.md"
@@ -725,217 +767,259 @@
     },
     {
       "id": "mods.index",
-      "title": "Modding Learning Roadmap",
+      "title": "Mod Tutorials",
       "section": "Modding Tutorials",
       "order": 30,
       "path": "mods/index.md"
     },
     {
       "id": "mods.quickstart",
-      "title": "Build Your First Mod in 10 Minutes",
+      "title": "10-Minute Quickstart",
       "section": "Modding Tutorials",
       "order": 31,
       "path": "mods/quickstart.md"
     },
     {
       "id": "mods.content-data-lua",
-      "title": "Declarative Content with .data.lua",
+      "title": "Items, Recipes & Monsters",
       "section": "Modding Tutorials",
       "order": 32,
       "path": "mods/content-data-lua.md"
     },
     {
       "id": "mods.scripting-and-services",
-      "title": "Gameplay Logic with require(\"ccb\")",
+      "title": "Scripting Gameplay Logic",
       "section": "Modding Tutorials",
       "order": 33,
       "path": "mods/scripting-and-services.md"
     },
     {
       "id": "mods.native-hooks-and-events",
-      "title": "Native Hook Engine & Event-Driven Modding",
+      "title": "Events & Hooks",
       "section": "Modding Tutorials",
       "order": 34,
       "path": "mods/native-hooks-and-events.md"
     },
     {
       "id": "mods.dialogue-and-mapgen",
-      "title": "Declarative NPC Dialogue & Scripted Mapgen",
+      "title": "NPC Dialogue & Mapgen",
       "section": "Modding Tutorials",
       "order": 35,
       "path": "mods/dialogue-and-mapgen.md"
     },
     {
       "id": "mods.debugging-and-testing",
-      "title": "Debugging Console, Hot Reload, LuaLS & Automated Testing",
+      "title": "Debug, Reload & Testing",
       "section": "Modding Tutorials",
       "order": 36,
       "path": "mods/debugging-and-testing.md"
     },
     {
       "id": "api.lua.v1.index",
-      "title": "Mod API Dictionary Overview (Lua Platform v1)",
+      "title": "Mod API Overview",
       "section": "Mod API Dictionary",
       "order": 100,
       "path": "api/lua/v1/index.md"
     },
     {
       "id": "api.lua.v1.cheatsheet",
-      "title": "Mod API Cheatsheet (Lua Platform v1)",
+      "title": "Quick Cheatsheet",
       "section": "Mod API Dictionary",
       "order": 101,
       "path": "api/lua/v1/cheatsheet.md"
     },
     {
-      "id": "api.lua.v1.hooks-reference",
-      "title": "Native Hooks & Events Dictionary (ccb_hooks)",
-      "section": "Mod API Dictionary",
-      "order": 102,
-      "path": "api/lua/v1/hooks-reference.md"
-    },
-    {
       "id": "api.lua.platform-v1.overview",
-      "title": "Lua Platform v1: Quickstart",
+      "title": "Script Quickstart",
       "section": "Mod API Dictionary",
       "order": 103,
       "path": "api/lua/v1/overview.md"
     },
     {
       "id": "api.lua.platform-v1.lifecycle-and-architecture",
-      "title": "Lua Platform v1: Two-Stage Lifecycle & Runtime Architecture",
+      "title": "Load Order & Saves",
       "section": "Mod API Dictionary",
       "order": 104,
       "path": "api/lua/v1/lifecycle-and-architecture.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.items-and-recipes",
-      "title": "Cookbook: Items, Armor, Multi-Pockets, Recipes & Construction",
+      "title": "Items, Armor & Recipes",
       "section": "Mod API Dictionary",
       "order": 105,
       "path": "api/lua/v1/cookbook/items-and-recipes.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks",
-      "title": "Cookbook: Active Items, Effects, Mutations, CBMs, Spells & Tasks",
+      "title": "Items, Spells & Effects",
       "section": "Mod API Dictionary",
       "order": 106,
       "path": "api/lua/v1/cookbook/active-items-buffs-and-tasks.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.monsters-and-mapgen",
-      "title": "Cookbook: Monsters, Special Attacks, Item Groups & Mapgen",
+      "title": "Monsters, Loot & Mapgen",
       "section": "Mod API Dictionary",
       "order": 107,
       "path": "api/lua/v1/cookbook/monsters-and-mapgen.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.dialogue-and-missions",
-      "title": "Cookbook: NPC Dialogue Trees, Factions, Camps & Missions",
+      "title": "Dialogue & Missions",
       "section": "Mod API Dictionary",
       "order": 108,
       "path": "api/lua/v1/cookbook/dialogue-and-missions.md"
     },
     {
       "id": "api.lua.platform-v1.cookbook.hooks-state-and-coop",
-      "title": "Cookbook: Event Hooks, Interception, State & Co-op Multiplayer",
+      "title": "Hooks, State & Co-op",
       "section": "Mod API Dictionary",
       "order": 109,
       "path": "api/lua/v1/cookbook/hooks-state-and-coop.md"
     },
     {
-      "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
-      "title": "Cookbook: Migrating CDDA JSON + EOC to CCB Lua Platform v1",
+      "id": "api.lua.v1.reference.services-contracts",
+      "title": "Return Values & Pitfalls",
       "section": "Mod API Dictionary",
       "order": 110,
-      "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
-    },
-    {
-      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
-      "title": "Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula Handlers",
-      "section": "Mod API Dictionary",
-      "order": 111,
-      "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+      "path": "api/lua/v1/reference/services-contracts.md"
     },
     {
       "id": "api.lua.v1.reference.entrypoint-and-core",
-      "title": "Entrypoint and Core Types",
+      "title": "Entrypoint & Core Types",
       "section": "Mod API Dictionary",
       "order": 112,
       "path": "api/lua/v1/reference/entrypoint-and-core.md"
     },
     {
-      "id": "api.lua.v1.reference.content",
-      "title": "Content Definitions and Builders (ccb.content)",
+      "id": "api.lua.v1.reference.services",
+      "title": "Gameplay Services Overview",
       "section": "Mod API Dictionary",
       "order": 113,
-      "path": "api/lua/v1/reference/content.md"
-    },
-    {
-      "id": "api.lua.v1.reference.runtime-and-events",
-      "title": "Runtime and Event Payloads (ccb.runtime)",
-      "section": "Mod API Dictionary",
-      "order": 114,
-      "path": "api/lua/v1/reference/runtime-and-events.md"
-    },
-    {
-      "id": "api.lua.v1.reference.services",
-      "title": "Domain Services (ccb.services)",
-      "section": "Mod API Dictionary",
-      "order": 115,
       "path": "api/lua/v1/reference/services.md"
     },
     {
-      "id": "api.lua.v1.reference.dialogue",
-      "title": "NPC Dialogue System (ccb.dialogue)",
+      "id": "api.lua.v1.reference.services-characters",
+      "title": "Characters & Stats",
+      "section": "Mod API Dictionary",
+      "order": 114,
+      "path": "api/lua/v1/reference/services-characters.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-combat",
+      "title": "Combat, Monsters & Spells",
+      "section": "Mod API Dictionary",
+      "order": 115,
+      "path": "api/lua/v1/reference/services-combat.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-items",
+      "title": "Items, Inventory & Trade",
       "section": "Mod API Dictionary",
       "order": 116,
-      "path": "api/lua/v1/reference/dialogue.md"
+      "path": "api/lua/v1/reference/services-items.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-world",
+      "title": "World, Maps & Vehicles",
+      "section": "Mod API Dictionary",
+      "order": 117,
+      "path": "api/lua/v1/reference/services-world.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-npcs",
+      "title": "NPCs, Factions & Missions",
+      "section": "Mod API Dictionary",
+      "order": 118,
+      "path": "api/lua/v1/reference/services-npcs.md"
+    },
+    {
+      "id": "api.lua.v1.reference.services-utility",
+      "title": "Time, UI & Utilities",
+      "section": "Mod API Dictionary",
+      "order": 119,
+      "path": "api/lua/v1/reference/services-utility.md"
     },
     {
       "id": "api.lua.v1.reference.state-tasks-presentation",
-      "title": "State, Tasks, and Presentation",
+      "title": "State, Tasks & UI",
       "section": "Mod API Dictionary",
-      "order": 117,
+      "order": 120,
       "path": "api/lua/v1/reference/state-tasks-presentation.md"
     },
     {
-      "id": "api.lua.v1.reference.class-index",
-      "title": "Complete Class, Function & A–Z Index",
+      "id": "api.lua.v1.reference.dialogue",
+      "title": "NPC Dialogue API",
       "section": "Mod API Dictionary",
-      "order": 118,
-      "path": "api/lua/v1/reference/class-index.md"
+      "order": 121,
+      "path": "api/lua/v1/reference/dialogue.md"
+    },
+    {
+      "id": "api.lua.v1.reference.content",
+      "title": "Content Builders",
+      "section": "Mod API Dictionary",
+      "order": 122,
+      "path": "api/lua/v1/reference/content.md"
+    },
+    {
+      "id": "api.lua.v1.hooks-reference",
+      "title": "Game Events & Hooks",
+      "section": "Mod API Dictionary",
+      "order": 123,
+      "path": "api/lua/v1/hooks-reference.md"
+    },
+    {
+      "id": "api.lua.v1.reference.runtime-and-events",
+      "title": "Runtime & Event Data",
+      "section": "Mod API Dictionary",
+      "order": 124,
+      "path": "api/lua/v1/reference/runtime-and-events.md"
     },
     {
       "id": "api.lua.v1.reference.native-hooks",
-      "title": "Native Hook Engine, Standard Modules & Domain Handlers Reference",
+      "title": "Hooks & Std Modules",
       "section": "Mod API Dictionary",
-      "order": 119,
+      "order": 125,
       "path": "api/lua/v1/reference/native-hooks.md"
     },
     {
       "id": "api.lua.v1.reference.declarative-dialogue",
-      "title": "Declarative Dialogue, Missions, & Widget Predicates Reference",
+      "title": "Dialogue Conditions & Actions",
       "section": "Mod API Dictionary",
-      "order": 120,
+      "order": 126,
       "path": "api/lua/v1/reference/declarative-dialogue.md"
     },
     {
-      "id": "api.lua.v1.reference.services-contracts",
-      "title": "ccb.services Return Values & Pitfalls Guide",
+      "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
+      "title": "Migrating from CDDA",
       "section": "Mod API Dictionary",
-      "order": 121,
-      "path": "api/lua/v1/reference/services-contracts.md"
+      "order": 127,
+      "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
+    },
+    {
+      "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+      "title": "Legacy Mod Migration",
+      "section": "Mod API Dictionary",
+      "order": 128,
+      "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+    },
+    {
+      "id": "api.lua.v1.reference.class-index",
+      "title": "A–Z Class & Function Index",
+      "section": "Mod API Dictionary",
+      "order": 129,
+      "path": "api/lua/v1/reference/class-index.md"
     },
     {
       "id": "contributing.responsible-human",
-      "title": "Responsible human and AI-assisted contributions",
+      "title": "Responsible Human Policy",
       "section": "Contributing & Development",
       "order": 200,
       "path": "contributing/responsible-human.md"
     },
     {
       "id": "contributing.core-dev-guide",
-      "title": "Core Development and Contribution Guide",
+      "title": "Core Engine Dev Guide",
       "section": "Contributing & Development",
       "order": 201,
       "path": "contributing/core-dev-guide.md"
@@ -956,7 +1040,7 @@
     },
     {
       "id": "contributing.localization",
-      "title": "Localization & Crowdin Translation Guide",
+      "title": "Localization & Crowdin",
       "section": "Contributing & Development",
       "order": 204,
       "path": "contributing/localization.md"
@@ -970,7 +1054,7 @@
     },
     {
       "id": "architecture.overview",
-      "title": "CCB Project Architecture and 4-Layer Boundary",
+      "title": "Architecture & Layers",
       "section": "Contributing & Development",
       "order": 230,
       "path": "architecture/overview.md"
@@ -991,7 +1075,7 @@
     },
     {
       "id": "architecture.core-engine-lifecycle",
-      "title": "Core Engine Lifecycle and Turn Loop",
+      "title": "Engine Turn Loop",
       "section": "Contributing & Development",
       "order": 233,
       "path": "architecture/core-engine-lifecycle.md"
@@ -1005,49 +1089,49 @@
     },
     {
       "id": "architecture.subsystems-deep-dive",
-      "title": "Core Engine Subsystems Deep Dive",
+      "title": "Subsystems Deep Dive",
       "section": "Contributing & Development",
       "order": 235,
       "path": "architecture/subsystems-deep-dive.md"
     },
     {
       "id": "subsystems.character",
-      "title": "Characters and Creatures Manual",
+      "title": "Characters & Creatures",
       "section": "Contributing & Development",
       "order": 250,
       "path": "subsystems/character.md"
     },
     {
       "id": "subsystems.items",
-      "title": "Items and Pockets Manual",
+      "title": "Items & Pockets",
       "section": "Contributing & Development",
       "order": 251,
       "path": "subsystems/items.md"
     },
     {
       "id": "subsystems.map",
-      "title": "Map and Mapgen Manual",
+      "title": "Map & Generation",
       "section": "Contributing & Development",
       "order": 252,
       "path": "subsystems/map.md"
     },
     {
       "id": "subsystems.combat",
-      "title": "Combat and Damage Manual",
+      "title": "Combat, Damage & Armor",
       "section": "Contributing & Development",
       "order": 253,
       "path": "subsystems/combat.md"
     },
     {
       "id": "subsystems.water",
-      "title": "Finite Water and Environment Manual",
+      "title": "Finite Water & Physics",
       "section": "Contributing & Development",
       "order": 254,
       "path": "subsystems/water.md"
     },
     {
       "id": "subsystems.vehicles",
-      "title": "Vehicles and Parts Manual",
+      "title": "Vehicles & Parts",
       "section": "Contributing & Development",
       "order": 255,
       "path": "subsystems/vehicles.md"
@@ -1194,14 +1278,14 @@
     },
     {
       "id": "cpp.native-binding-guide",
-      "title": "C++ Engine Native Binding and Lua Export Guide",
+      "title": "C++ Native Lua Bindings",
       "section": "Contributing & Development",
       "order": 291,
       "path": "cpp/native-binding-guide.md"
     },
     {
       "id": "build.overview",
-      "title": "Building CCB (CMake + Ninja + CMakePresets)",
+      "title": "Building CCB",
       "section": "Contributing & Development",
       "order": 320,
       "path": "build/overview.md"
@@ -1215,7 +1299,7 @@
     },
     {
       "id": "validation.testing",
-      "title": "3-Tier Testing Pyramid and Verification Strategy",
+      "title": "3-Tier Testing Strategy",
       "section": "Contributing & Development",
       "order": 331,
       "path": "validation/testing.md"
@@ -1299,7 +1383,7 @@
     },
     {
       "id": "resources.sound",
-      "title": "Sound and soundpacks",
+      "title": "Sound & Soundpacks",
       "section": "Contributing & Development",
       "order": 362,
       "path": "resources/sound.md"
@@ -1327,7 +1411,7 @@
     },
     {
       "id": "operations.crash-reports",
-      "title": "Crash reports and symbols",
+      "title": "Crash Reports & Symbols",
       "section": "Contributing & Development",
       "order": 382,
       "path": "operations/crash-reports.md"

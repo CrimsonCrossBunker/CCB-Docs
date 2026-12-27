@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.overview
-title: 'Lua Platform v1: Quickstart'
+title: Script Quickstart
 language: en
 status: active
 doc_type: tutorial
@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a306a45b187dbd99ac0c6ef69bb98a71a9a3d0f01bfb55b177beb4976adc5127
+translation_source_fingerprint: cd58d16cc26e79e4a975074366a671193909957811ce2233ad052fad865bea30
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -184,9 +184,9 @@ To inspect saved Mod data offline without launching the game, run `python3 tools
 
 ## Where to go next
 
-### Loading Flow & Cookbooks
+### Loading Flow & How-To Guides
 
-- [Two-Stage Loading & Lifecycle](lifecycle-and-architecture.md): how `.data.lua` static configs and `main.lua` dynamic behavior run, plus plain explanations of `GameHandle` (temporary reference IDs), `ccb.state` (data that persists across saves), and `ccb.tasks` (turn timers).
+- [Load Order & Saves](lifecycle-and-architecture.md): how `.data.lua` static configs and `main.lua` dynamic behavior run, plus plain explanations of `GameHandle` (temporary handles), `ccb.state` (data that persists across saves), and `ccb.tasks` (turn timers).
 - [Items, Weapons, Armor, Multi-Pocket Containers, Recipes & Construction](cookbook/items-and-recipes.md)
 - [Active Items, Buffs, Mutations, CBMs, Spells & Timers](cookbook/active-items-buffs-and-tasks.md)
 - [Monsters, Special Attacks, Item Groups, Mapgen & Spawning](cookbook/monsters-and-mapgen.md)

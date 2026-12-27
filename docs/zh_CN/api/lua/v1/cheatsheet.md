@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.cheatsheet
-title: Mod API 快速速查表（Cheatsheet）
+title: 常用写法速查
 language: zh_CN
 status: active
 doc_type: reference

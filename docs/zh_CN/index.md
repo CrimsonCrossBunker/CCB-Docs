@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 75f14159d784e9736c5b20327a537f854526d34a431d9b78c2f1c50cd2f619e4
+translation_source_fingerprint: 7aebaa4dd90224bf03421b77b214b28a9dcf5049b071a85a1eb8cb96bc1e9c7d
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -120,12 +120,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 已经知道自己想做什么，只缺函数名、参数或返回值？直接按玩法功能来查。
 
 - [API 字典首页：按玩法功能直接找](api/lua/v1/index.md)
-- [实用小例子（Cookbook）：按场景抄短代码](api/lua/v1/cookbook/items-and-recipes.md)
-- [常用代码速查表（复制即改）](api/lua/v1/cheatsheet.md)
-- [游戏事件钩子大全](api/lua/v1/hooks-reference.md)
-- [角色、物品、地图等常用功能](api/lua/v1/reference/services.md)
-- [添加物品、配方、怪物的配置工具](api/lua/v1/reference/content.md)
-- [全部类与函数索引（A–Z）](api/lua/v1/reference/class-index.md)
+- [常见功能做法：按场景抄短代码](api/lua/v1/cookbook/items-and-recipes.md)
+- [常用写法速查（复制即改）](api/lua/v1/cheatsheet.md)
+- [游戏事件列表](api/lua/v1/hooks-reference.md)
+- [游戏接口总览（角色、物品、地图等）](api/lua/v1/reference/services.md)
+- [定义游戏内容（物品、配方、怪物）](api/lua/v1/reference/content.md)
+- [全部类与函数索引](api/lua/v1/reference/class-index.md)
 
 </div>
 

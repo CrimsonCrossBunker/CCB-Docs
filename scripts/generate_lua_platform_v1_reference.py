@@ -5,7 +5,7 @@ The CCB source repository remains authoritative.  This generator reads
 ``data/lua/reference/ccb_platform_api_v1.json``,
 ``data/lua/types/ccb_platform_v1.d.lua``, ``data/lua/types/ccb_hooks.d.lua``,
 and supporting hook/std sources from the pinned commit (or ``--commit``
-override) via ``git show`` and writes 7 domain-partitioned bilingual Markdown
+override) via ``git show`` and writes 13 domain-partitioned bilingual Markdown
 volumes under ``docs/{zh_CN,en}/api/lua/v1/reference/`` plus the auto-generated
 ``docs/{zh_CN,en}/api/lua/v1/hooks-reference.md``.
 """
@@ -74,6 +74,8 @@ ENGLISH_TERM_ZH: dict[str, str] = {
     "advance": "推进",
     "after": "之后",
     "age": "年龄",
+    "aid": "辅助工具",
+    "aim": "瞄准",
     "ai": "AI",
     "airtight": "气密",
     "alert": "警戒",
@@ -99,6 +101,16 @@ ENGLISH_TERM_ZH: dict[str, str] = {
     "arguments": "参数",
     "armor": "护甲",
     "array": "数组",
+    "art": "艺术",
+    "arts": "流派",
+    "artifact": "神器",
+    "adjacent": "相邻",
+    "accepted": "接受的",
+    "abstract": "抽象基类",
+    "armed": "已上膛",
+    "at": "位置",
+    "all": "全部",
+    "any": "任意",
     "ascii": "字符画",
     "assign": "分配",
     "assigned": "已分配",
@@ -133,6 +145,9 @@ ENGLISH_TERM_ZH: dict[str, str] = {
     "body": "身体",
     "bodypart": "身体部位",
     "bonus": "加成",
+    "bonuses": "加成",
+    "buffs": "增益效果",
+    "buyer": "买方",
     "book": "书籍",
     "bool": "布尔值",
     "boost": "增强",
@@ -237,9 +252,11 @@ ENGLISH_TERM_ZH: dict[str, str] = {
     "custom": "自定义",
     "cut": "切割",
     "damage": "伤害",
+    "dangerous": "危险",
     "data": "数据",
     "dawn": "黎明",
     "day": "白天",
+    "days": "天数",
     "deact": "停用",
     "deactivate": "停用",
     "deadline": "截止时间",
@@ -248,6 +265,115 @@ ENGLISH_TERM_ZH: dict[str, str] = {
     "debug": "调试",
     "default": "默认",
     "defaults": "默认",
+    "deg": "角度",
+    "degradation": "衰减",
+    "denominator": "分母",
+    "dexterity": "敏捷",
+    "dispersion": "散布",
+    "distribution": "分布",
+    "divable": "可潜水",
+    "drops": "掉落",
+    "efficiency": "效率",
+    "engine": "引擎",
+    "exercise": "锻炼",
+    "existing": "已有",
+    "experience": "经验",
+    "extras": "额外内容",
+    "failure": "失败",
+    "follow": "跟随",
+    "forbidden": "禁止的",
+    "furn": "家具",
+    "gameplay": "玩法查询",
+    "gender": "性别",
+    "glyphs": "字形",
+    "graph": "图谱",
+    "goal": "目标",
+    "hallucinations": "幻觉",
+    "healthy": "健康",
+    "hit": "命中",
+    "hostile": "敌对",
+    "include": "包含",
+    "intelligence": "智力",
+    "into": "转为",
+    "invert": "反转",
+    "kcal": "千卡",
+    "knockback": "击退",
+    "lifespan": "寿命",
+    "like": "类似",
+    "locations": "地点",
+    "looks": "外观",
+    "male": "男性",
+    "mana": "法力",
+    "manager": "负责人",
+    "match": "匹配",
+    "models": "模型",
+    "numerator": "分子",
+    "obsolete": "已弃用",
+    "operation": "操作",
+    "outside": "室外",
+    "overmaps": "大地图",
+    "peak": "峰值",
+    "penalty": "惩罚",
+    "percent": "百分比",
+    "perception": "感知",
+    "permanent": "永久",
+    "placements": "放置位置",
+    "population": "种群数量",
+    "practical": "实战",
+    "pressure": "压力",
+    "probability": "概率",
+    "qualities": "工具品质",
+    "rate": "倍率",
+    "rating": "评分",
+    "relationship": "关系",
+    "relocation": "传送与迁移",
+    "removed": "已移除",
+    "rename": "重命名",
+    "repair": "修理",
+    "repetitions": "重复次数",
+    "resource": "资源",
+    "resources": "资源",
+    "role": "角色职责",
+    "rotation": "旋转角度",
+    "rpm": "转速",
+    "scaling": "缩放系数",
+    "scent": "气味",
+    "school": "学派",
+    "seller": "卖方",
+    "shore": "岸边",
+    "sleepiness": "困倦度",
+    "spread": "扩散",
+    "stable": "稳定",
+    "strategy": "策略",
+    "strict": "严格模式",
+    "student": "学员",
+    "targeting": "选点与瞄准",
+    "targets": "目标",
+    "teachable": "可传授",
+    "template": "模板",
+    "ter": "地形",
+    "terrains": "地形",
+    "tire": "轮胎",
+    "training": "训练",
+    "unique": "唯一",
+    "variant": "变体",
+    "variants": "变体",
+    "visibility": "可见度",
+    "vision": "视野",
+    "wall": "墙体",
+    "weakpoint": "弱点",
+    "where": "条件",
+    "worker": "成员",
+    "x": "横坐标 X",
+    "y": "纵坐标 Y",
+    "z": "楼层 Z",
+    "chat": "闲聊",
+    "comfort": "舒适度",
+    "connection": "连接",
+    "connections": "连接",
+    "caller": "调用方",
+    "chain": "连锁",
+    "currency": "货币",
     "defense": "防御",
     "define": "定义",
     "definition": "定义",
@@ -826,6 +952,7 @@ ENGLISH_TERM_ZH: dict[str, str] = {
     "var": "变量",
     "variable": "变量",
     "variables": "变量",
+    "vector": "向量",
     "vehicle": "载具",
     "vehicles": "载具",
     "version": "版本",
@@ -1006,24 +1133,26 @@ SERVICE_EXTRA_CLASSES = frozenset(
 
 TEXT = {
     "zh_CN": {
-        "portal_link": "Mod API 字典首页",
-        "cheatsheet_link": "快速速查表",
-        "hooks_link": "游戏事件与钩子字典",
-        "overview_link": "入门总览",
-        "index_link": "按 A–Z 查全部",
+        "portal_link": "Mod API 首页",
+        "cheatsheet_link": "常用写法速查",
+        "hooks_link": "游戏事件列表",
+        "overview_link": "10 分钟跑通脚本",
+        "index_link": "全部类与函数索引",
         "tutorial_label": "配套教程",
-        "nav_title": "字典分卷",
-        "quick_lookup_title": "快速一览",
+        "nav_title": "相关分卷",
+        "quick_lookup_title": "本页包含的子模块",
         "az_jump_label": "按字母跳转",
         "domain_index_title": "常用配置选项与辅助类型分类",
         "domain_index_headers": ("分类", "类型数", "代表类型"),
-        "hooks_sdk_index_title": "钩子工具 (`ccb_hooks`) 索引",
+        "hooks_sdk_index_title": "跨 Mod 钩子工具索引",
         "hooks_sdk_index_headers": ("符号", "类型", "跳转位置"),
         "content_group_headers": ("分组", "方法数", "什么时候用", "常用例子"),
+        "content_table_headers": ("函数", "传入配置表", "说明"),
         "runtime_quick_headers": ("函数", "参数", "返回值", "用途"),
-        "service_cat_headers": ("玩法分类", "子模块（函数数）"),
+        "service_cat_headers": ("玩法分类", "所在分卷", "包含子模块"),
+        "service_vol_headers": ("子模块", "用途说明", "函数数"),
         "dialogue_quick_title": "对话系统常用入口",
-        "stp_quick_title": "存档数据、定时任务与弹窗界面一览",
+        "stp_quick_title": "存档数据、定时任务与弹窗一览",
         "entrypoint_title": "怎么引入 `ccb`",
         "root_fields_title": "`ccb` 顶层入口与字段（共 {count} 项）",
         "native_roots_title": "引擎内置接口一览（C++）",
@@ -1031,9 +1160,9 @@ TEXT = {
         "fields_collapse_summary": "展开查看全部 {count} 个配置字段",
         "core_aliases_title": "常用类型别名",
         "core_classes_title": "核心类型说明",
-        "services_directory_title": "`ccb.services` 全部子模块目录",
+        "services_directory_title": "按功能查找子模块",
         "classes_section_title": "类型与函数详情",
-        "aliases_title": "类型别名 (`@alias`)",
+        "aliases_title": "类型别名",
         "volume_summary_title": "各分卷收录一览",
         "class_index_title": "全部类型（按 A–Z 排序）",
         "func_index_title": "全部函数（按 A–Z 排序）",
@@ -1048,9 +1177,9 @@ TEXT = {
         "no_return": "无返回值（仅执行操作）",
         "field_headers": ("字段", "类型", "说明"),
         "method_headers": ("函数写法", "参数", "返回值", "说明"),
-        "root_headers": ("属性", "类型", "所属分卷", "定位说明"),
+        "root_headers": ("属性", "类型", "所属分卷", "用途说明"),
         "native_headers": ("Lua 名称", "C++ 类型", "注册函数", "源码位置"),
-        "service_dir_headers": ("子服务", "用途说明", "函数数", "类型"),
+        "service_dir_headers": ("子模块", "用途说明", "函数数", "类型"),
         "quick_entry_headers": ("入口", "类型", "函数数"),
         "vol_sum_headers": ("分卷", "类型数", "函数数"),
         "alias_headers": ("别名", "定义", "源码行"),
@@ -1073,69 +1202,87 @@ TEXT = {
         ),
         "volume_intros": {
             "entrypoint-and-core": (
-                "本卷介绍怎么用 `require(\"ccb\")` 启动 Mod，以及最常见的几个基础类型："
-                "操作结果 `CcbResult`（`ok = true/false`）、临时引用编号 `GameHandle`、"
-                "坐标、时间和单位。"
+                "本页介绍怎么用 `require(\"ccb\")` 启动 Mod，以及最常用的基础类型："
+                "操作结果 `CcbResult`、临时句柄 `GameHandle`、坐标、时间和单位。"
             ),
             "content": (
-                "本卷收录 `ccb.content` 下的全部接口：在 `.data.lua` 静态配置里新增物品和怪物、"
-                "在 `main.lua` 里用链式写法加配方、修改已有内容，以及编写地图生成补丁。"
+                "本页收录 `ccb.content` 下的全部接口：新建物品/怪物、修改原版内容、编写地图补丁。"
+                "规律一致的构建器与 `define_*` / `edit_*` / `upsert_*` 已按组打包成紧凑表格，"
+                "常用辅助函数附完整说明和例子。"
             ),
             "runtime-and-events": (
-                "本卷收录 `ccb.runtime` 下的回调函数注册、游戏事件监听、"
-                "以及每个事件传进来的参数字段说明。"
+                "本页收录 `ccb.runtime` 下的回调函数注册、事件监听，以及各事件传进来的参数结构。"
             ),
             "services": (
-                "本卷是日常写玩法用得最多的一卷，按用途分好了 68 个 `ccb.services.*` 子模块"
-                "（改血量、查背包、加 Buff、刷物品、看天气、算轨道等等），"
-                "外加 22 个顶层快捷函数。"
+                "写日常玩法逻辑时，主要用 `ccb.services` 下的 68 个子模块（改血量、查背包、"
+                "加 Buff、刷物品、看天气、算轨道等等），外加 22 个快捷函数。"
+                "下面按玩法分好 6 个主题页，点进去就是对应的说明、例子和函数列表。"
+            ),
+            "services-characters": (
+                "管理角色血量、饥渴、伤口、技能、专长、突变、仿生插件、成就与活动。"
+            ),
+            "services-combat": (
+                "查询周围生物和怪物、处理伤害与状态效果、施放法术、切换武术流派、刷怪与尸潮。"
+            ),
+            "services-items": (
+                "查看和转移背包物品、穿脱装备、学会配方、开始制作、查询材料与交易结算。"
+            ),
+            "services-world": (
+                "修改地形与地图、运行地图生成、搜索大地图、传送、操控载具、调节天气、计算轨道与坐标。"
+            ),
+            "services-npcs": (
+                "管理 NPC、派系好感、跟随队友、玩家营地、任务板、交互菜单、背景故事和文本片段。"
+            ),
+            "services-utility": (
+                "时间与单位、随机数、常量与枚举、读写变量、序列化、提示消息、音效、贴图和设置查询。"
             ),
             "dialogue": (
-                "本卷介绍怎么用 `ccb.dialogue` 动态注册或扩展 NPC 对话，"
-                "以及静态对话配置里内置的检查条件和动作。"
+                "在 `main.lua` 中动态注册或扩展 NPC 对话主题，并查询静态对话自带的检查条件与动作。"
             ),
             "state-tasks-presentation": (
-                "本卷收录三件最实用的工具：跨存档保存数据（`ccb.state`）、"
-                "过几回合自动执行（`ccb.tasks`）、以及弹出选项框/输入框/画布窗口（`ccb.presentation`）。"
+                "跨存档保存数据（`ccb.state`）、过几回合自动执行任务（`ccb.tasks`）、"
+                "以及弹出选项框、输入框和画布窗口（`ccb.presentation`）。"
             ),
             "class-index": (
                 "记不清某个类型或函数在哪个分卷？直接在下面的 A–Z 列表里按首字母找就行。"
-                "本卷末尾也附上了各类配置选项表的字段说明。"
+                "页底也附上了各类配置选项表的字段说明。"
             ),
         },
         "services_contract_note": (
             "**小提醒：** 大多数操作函数返回带 `ok = true/false` 的结果（`CcbResult`）；"
-            "`nearby` / `visible_monsters` 这类查询在成功时直接返回列表表，只在出错时才返回 "
-            "`{ ok = false, error = ... }`。详情见 [各接口返回值说明](services-contracts.md)。"
+            "`nearby` / `visible_monsters` 这类查询成功时直接返回列表表，出错时才返回 "
+            "`{ ok = false, error = ... }`。详情见 [接口返回值与常见坑](services-contracts.md)。"
         ),
         "services_top_methods_title": "`ccb.services` 顶层快捷函数",
         "runtime_hooks_note": (
-            "想看全部 62 个引擎事件、跨 Mod 扩展钩子 (`require(\"ccb_hooks\")`) "
-            "和 `std.*` 小工具，请去 [游戏事件与钩子字典](../hooks-reference.md) "
-            "与 [游戏事件钩子进阶说明](native-hooks.md)。"
+            "想看全部 62 个引擎事件、跨 Mod 扩展钩子（`require(\"ccb_hooks\")`）"
+            "和 `std.*` 工具函数，请看 [游戏事件列表](../hooks-reference.md) "
+            "与 [钩子进阶与工具库](native-hooks.md)。"
         ),
         "dialogue_note": (
-            "用 `.data.lua` 静态配置写对话（`ccb.content.define_dialogue_topic`）、"
-            "内置条件、动作和界面组件的完整列表，见 [静态对话与界面组件参考](declarative-dialogue.md)。"
+            "用 `.data.lua` 写静态对话（`ccb.content.define_dialogue_topic`）、"
+            "内置条件、动作和界面组件的完整列表，见 [对话条件与动作列表](declarative-dialogue.md)。"
         ),
     },
     "en": {
-        "portal_link": "Mod API Dictionary",
-        "cheatsheet_link": "Cheatsheet",
+        "portal_link": "Mod API Overview",
+        "cheatsheet_link": "Quick Cheatsheet",
         "hooks_link": "Game Events & Hooks",
-        "overview_link": "Overview",
-        "index_link": "A–Z Index",
+        "overview_link": "Script Quickstart",
+        "index_link": "A–Z Class & Function Index",
         "tutorial_label": "Tutorials",
         "nav_title": "Volumes",
-        "quick_lookup_title": "At a Glance",
+        "quick_lookup_title": "Modules in this Page",
         "az_jump_label": "Jump A–Z",
         "domain_index_title": "Config Option & Helper Categories",
         "domain_index_headers": ("Category", "Types", "Examples"),
-        "hooks_sdk_index_title": "Hook SDK (`ccb_hooks`) Index",
+        "hooks_sdk_index_title": "Cross-Mod Hook SDK Index",
         "hooks_sdk_index_headers": ("Symbol", "Kind", "Link"),
         "content_group_headers": ("Group", "Methods", "When to use it", "Examples"),
+        "content_table_headers": ("Function", "Options / Input", "Summary"),
         "runtime_quick_headers": ("Function", "Parameters", "Returns", "What it does"),
-        "service_cat_headers": ("Area", "Sub-modules (functions)"),
+        "service_cat_headers": ("Area", "Page", "Sub-modules"),
+        "service_vol_headers": ("Sub-module", "What it does", "Functions"),
         "dialogue_quick_title": "Main Dialogue Entrypoints",
         "stp_quick_title": "Saved Data, Timers & UI at a Glance",
         "entrypoint_title": "How to load `ccb`",
@@ -1147,9 +1294,9 @@ TEXT = {
         "fields_collapse_summary": "Expand all {count} configuration fields",
         "core_aliases_title": "Common Type Aliases",
         "core_classes_title": "Core Types",
-        "services_directory_title": "All `ccb.services` Sub-modules",
+        "services_directory_title": "Browse Sub-modules by Topic",
         "classes_section_title": "Types & Functions",
-        "aliases_title": "Type Aliases (`@alias`)",
+        "aliases_title": "Type Aliases",
         "volume_summary_title": "What is in each volume",
         "class_index_title": "All Types (A–Z)",
         "func_index_title": "All Functions (A–Z)",
@@ -1166,7 +1313,7 @@ TEXT = {
         "method_headers": ("Signature", "Parameters", "Returns", "Description"),
         "root_headers": ("Field", "Type", "Volume", "What it does"),
         "native_headers": ("Lua Name", "C++ Type", "Installer", "Source"),
-        "service_dir_headers": ("Service", "What it does", "Functions", "Type"),
+        "service_dir_headers": ("Sub-module", "What it does", "Functions", "Type"),
         "quick_entry_headers": ("Entrypoint", "Type", "Functions"),
         "vol_sum_headers": ("Volume", "Types", "Functions"),
         "alias_headers": ("Alias", "Definition", "Source Line"),
@@ -1191,53 +1338,74 @@ TEXT = {
         "volume_intros": {
             "entrypoint-and-core": (
                 "How to load `require(\"ccb\")` and use the handful of building-block types: "
-                "operation results (`CcbResult`, `ok = true/false`), temporary object handles "
-                "(`GameHandle`), coordinates, time values, and units."
+                "operation results (`CcbResult`), temporary handles (`GameHandle`), "
+                "coordinates, time values, and units."
             ),
             "content": (
-                "Everything under `ccb.content` for adding items and monsters in `.data.lua` "
-                "static config files, building recipes in `main.lua`, tweaking existing game "
-                "content, and writing mapgen patches."
+                "Everything under `ccb.content` for adding items and monsters, editing vanilla "
+                "content, and writing mapgen patches. Uniform builders, `define_*`, `edit_*`, and "
+                "`upsert_*` families are grouped into compact tables; helper functions keep "
+                "full cards."
             ),
             "runtime-and-events": (
                 "Everything under `ccb.runtime` for registering named callbacks, listening to "
-                "game events, hooking engine actions, and checking each event's fields."
+                "game events, hooking engine actions, and inspecting event data."
             ),
             "services": (
-                "Your day-to-day gameplay toolbox: 68 `ccb.services.*` sub-modules organized "
-                "by job (HP, inventory, buffs, spawning, weather, orbits, and more), plus 22 "
-                "top-level shortcut functions."
+                "Your day-to-day gameplay toolbox: 68 `ccb.services.*` sub-modules organized into "
+                "6 topic pages, plus 22 top-level shortcut functions right below."
+            ),
+            "services-characters": (
+                "Character HP, needs, wounds, vitamins, skills, mutations, bionics, and activities."
+            ),
+            "services-combat": (
+                "Nearby creatures, monsters, damage, status effects, spells, martial arts, spawns, "
+                "and hordes."
+            ),
+            "services-items": (
+                "Inventory paging, moving items, equipping gear, recipes, crafting, requirements, "
+                "and trade."
+            ),
+            "services-world": (
+                "Local maps, mapgen, overmap search, teleportation, vehicles, weather, zones, "
+                "orbits, and coordinates."
+            ),
+            "services-npcs": (
+                "NPCs, factions, followers, basecamps, missions, prompts, lore, and text snippets."
+            ),
+            "services-utility": (
+                "Time, units, randomness, constants, enums, variables, serde, messages, sound, "
+                "tilesets, and queries."
             ),
             "dialogue": (
-                "How to register or extend NPC dialogue topics in Lua with `ccb.dialogue`, "
-                "plus the built-in checks and actions for static dialogue files."
+                "Register or extend NPC dialogue topics in `main.lua`, plus built-in checks and "
+                "actions for static dialogue files."
             ),
             "state-tasks-presentation": (
-                "Three essentials for interactive Mods: saving data across saves (`ccb.state`), "
-                "scheduling turn timers (`ccb.tasks`), and popping up menus, prompts, or a "
-                "simple canvas (`ccb.presentation`)."
+                "Three essentials for interactive Mods: saving data (`ccb.state`), turn timers "
+                "(`ccb.tasks`), and menus, prompts, or a mini canvas (`ccb.presentation`)."
             ),
             "class-index": (
-                "Not sure which volume a type or function lives in? Jump straight to its "
-                "starting letter below. Config option table fields are also listed at the end."
+                "Not sure which page a type or function lives in? Jump straight to its starting "
+                "letter below. Config option table fields are listed at the end."
             ),
         },
         "services_contract_note": (
             "**Quick tip:** Most action calls return a `CcbResult` with `ok = true/false`. "
-            "A few queries like `nearby` / `visible_monsters` return a plain list table when "
-            "they succeed, and `{ ok = false, error = ... }` only when something goes wrong. "
-            "See the [Return Value Guide](services-contracts.md)."
+            "Queries like `nearby` / `visible_monsters` return a plain list on success, and "
+            "`{ ok = false, error = ... }` only on error. See "
+            "[Return Values & Pitfalls](services-contracts.md)."
         ),
         "services_top_methods_title": "Top-level `ccb.services` shortcuts",
         "runtime_hooks_note": (
             "For all 62 engine events, cross-Mod hooks (`require(\"ccb_hooks\")`), and the "
-            "`std.*` helper modules, visit the [Game Events & Hooks Dictionary]"
-            "(../hooks-reference.md) and [Game Event Hooks Deep Dive](native-hooks.md)."
+            "`std.*` helper modules, visit [Game Events & Hooks](../hooks-reference.md) "
+            "and [Hooks & Std Modules](native-hooks.md)."
         ),
         "dialogue_note": (
             "For static `.data.lua` dialogue (`ccb.content.define_dialogue_topic`), built-in "
-            "checks, actions, and widgets, see [Static Dialogue & Widgets]"
-            "(declarative-dialogue.md)."
+            "checks, actions, and widgets, see "
+            "[Dialogue Conditions & Actions](declarative-dialogue.md)."
         ),
     },
 }
@@ -1320,7 +1488,7 @@ SERVICE_DESCRIPTIONS: dict[str, tuple[str, str]] = {
         "List, add, or remove companion followers",
     ),
     "handles": (
-        "获取当前玩家角色的临时引用编号（GameHandle）",
+        "获取主角等对象的临时句柄（GameHandle）",
         "Get the player's temporary handle (`GameHandle`)",
     ),
     "interaction": (
@@ -1554,79 +1722,378 @@ CONTENT_GROUP_DESC = {
 
 TUTORIAL_LINKS: dict[str, list[tuple[str, str, str]]] = {
     "entrypoint-and-core": [
-        ("mods/index.md", "Mod 开发学习路线图", "Modding Learning Roadmap"),
+        ("mods/index.md", "Mod 教程目录", "Mod Tutorials"),
         ("mods/quickstart.md", "10 分钟做出第一个 Mod", "10-Minute Quickstart"),
     ],
     "content": [
-        ("mods/content-data-lua.md", "声明式内容 (.data.lua)", "Declarative Content (.data.lua)"),
-        ("mods/dialogue-and-mapgen.md", "对话与过程式地图生成", "Dialogue & Mapgen"),
+        ("mods/content-data-lua.md", "添加物品、配方与怪物", "Items, Recipes & Monsters"),
+        ("mods/dialogue-and-mapgen.md", "NPC 对话与地图生成", "NPC Dialogue & Mapgen"),
     ],
     "runtime-and-events": [
-        ("mods/native-hooks-and-events.md", "原生 Hook 与事件驱动", "Native Hooks & Events"),
-        ("mods/debugging-and-testing.md", "调试与自动化测试", "Debugging & Testing"),
+        ("mods/native-hooks-and-events.md", "监听游戏事件", "Events & Hooks"),
+        ("mods/debugging-and-testing.md", "调试、热重载与补全", "Debug, Reload & Testing"),
     ],
     "services": [
-        ("mods/scripting-and-services.md", "脚本逻辑与领域服务", "Scripting & Domain Services"),
+        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+    ],
+    "services-characters": [
+        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+    ],
+    "services-combat": [
+        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+    ],
+    "services-items": [
+        ("mods/content-data-lua.md", "添加物品、配方与怪物", "Items, Recipes & Monsters"),
+        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
+    ],
+    "services-world": [
+        ("mods/dialogue-and-mapgen.md", "NPC 对话与地图生成", "NPC Dialogue & Mapgen"),
+    ],
+    "services-npcs": [
+        ("mods/dialogue-and-mapgen.md", "NPC 对话与地图生成", "NPC Dialogue & Mapgen"),
+    ],
+    "services-utility": [
+        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
     ],
     "dialogue": [
-        ("mods/dialogue-and-mapgen.md", "对话与过程式地图生成", "Dialogue & Mapgen"),
+        ("mods/dialogue-and-mapgen.md", "NPC 对话与地图生成", "NPC Dialogue & Mapgen"),
     ],
     "state-tasks-presentation": [
-        ("mods/scripting-and-services.md", "状态、任务与非阻塞 UI", "State, Tasks & Non-blocking UI"),
+        ("mods/scripting-and-services.md", "给游戏写逻辑", "Scripting Gameplay Logic"),
     ],
     "class-index": [
-        ("mods/index.md", "Mod 开发学习路线图", "Modding Learning Roadmap"),
+        ("mods/index.md", "Mod 教程目录", "Mod Tutorials"),
     ],
     "hooks-reference": [
-        ("mods/native-hooks-and-events.md", "原生 Hook 与事件驱动", "Native Hooks & Events"),
-        ("mods/debugging-and-testing.md", "调试与自动化测试", "Debugging & Testing"),
+        ("mods/native-hooks-and-events.md", "监听游戏事件", "Events & Hooks"),
+        ("mods/debugging-and-testing.md", "调试、热重载与补全", "Debug, Reload & Testing"),
     ],
 }
 
-SERVICE_CATEGORY_DEFS: list[tuple[str, str, tuple[str, ...]]] = [
+SERVICE_TOPIC_GROUPS: list[tuple[str, str, str, tuple[str, ...]]] = [
     (
-        "角色、生物与生存",
-        "Characters, Creatures & Survival",
+        "services-characters",
+        "角色与属性",
+        "Characters & Stats",
         (
-            "handles", "characters", "creatures", "monsters", "effects",
-            "needs", "wounds", "vitamins", "addictions", "morale",
-            "mutations", "bionics", "skills", "proficiencies",
+            "handles", "characters", "needs", "wounds", "vitamins", "addictions",
+            "morale", "skills", "proficiencies", "mutations", "bionics",
             "activities", "progression", "achievements", "statistics",
         ),
     ),
     (
-        "战斗、魔法与武术",
-        "Combat, Magic & Martial Arts",
-        ("spells", "martial_arts", "targeting"),
+        "services-combat",
+        "战斗、怪物与法术",
+        "Combat, Monsters & Spells",
+        (
+            "creatures", "monsters", "effects", "spells", "martial_arts",
+            "targeting", "spawns", "hordes",
+        ),
     ),
     (
-        "物品、背包与制造",
-        "Items, Inventory & Crafting",
-        ("inventory", "items", "item_categories", "equipment", "crafting", "recipes",
-         "requirements", "trade"),
+        "services-items",
+        "物品、背包与交易",
+        "Items, Inventory & Trade",
+        (
+            "items", "inventory", "equipment", "crafting", "recipes",
+            "requirements", "trade", "item_categories",
+        ),
     ),
     (
-        "世界、大地图、载具与刷怪",
-        "World, Overmap, Vehicles & Spawns",
-        ("world", "map", "mapgen", "overmap", "relocation", "vehicles",
-         "spawns", "hordes", "weather", "zones", "camps", "gameplay"),
+        "services-world",
+        "世界、地图与载具",
+        "World, Maps & Vehicles",
+        (
+            "world", "map", "mapgen", "overmap", "relocation", "vehicles",
+            "weather", "zones", "space", "environment_models", "coords",
+        ),
     ),
     (
-        "NPC、派系、任务与叙事",
-        "NPCs, Factions, Missions & Narrative",
-        ("npcs", "factions", "followers", "missions", "interaction", "lore", "snippets"),
+        "services-npcs",
+        "NPC、派系与任务",
+        "NPCs, Factions & Missions",
+        (
+            "npcs", "factions", "followers", "camps", "missions",
+            "interaction", "lore", "snippets", "text",
+        ),
     ),
     (
-        "空间、环境模型、时间与数值",
-        "Space, Environment Models, Time & Math",
-        ("space", "environment_models", "time", "coords", "units", "random", "constants"),
+        "services-utility",
+        "时间、弹窗与工具",
+        "Time, UI & Utilities",
+        (
+            "time", "units", "random", "constants", "variables", "enums",
+            "types", "registry", "serde", "mods", "options", "safety",
+            "messages", "sound", "tileset", "gameplay", "native_events",
+        ),
+    ),
+]
+
+SERVICE_VOLUME_EXAMPLES: dict[str, tuple[str, str, str]] = {
+    "services": (
+        "快速开始：拿主角句柄并发送一条消息",
+        "Quick start: grab the player handle and post a message",
+        "local ccb = require(\"ccb\")\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar then\n"
+        "    ccb.services.message(\"Mod 已就绪！当前回合：\" .. ccb.services.turn())\n"
+        "end",
+    ),
+    "services-characters": (
+        "检查并提高主角的某个技能等级",
+        "Read the player's current stats and grant skill practice",
+        "local ccb = require(\"ccb\")\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar then\n"
+        "    local res = ccb.services.skills.practice(avatar, \"survival\", 120)\n"
+        "    if res.ok then ccb.services.message(\"练习了生存技能。\") end\n"
+        "end",
+    ),
+    "services-combat": (
+        "给主角添加 30 回合的状态效果",
+        "Apply a 30-turn status effect to the player",
+        "local ccb = require(\"ccb\")\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar then\n"
+        "    ccb.services.effects.add(avatar, \"stim\", ccb.services.time.turns(30))\n"
+        "end",
+    ),
+    "services-items": (
+        "看看主角手上拿着什么物品",
+        "Check what item the player is currently wielding",
+        "local ccb = require(\"ccb\")\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar then\n"
+        "    local res = ccb.services.inventory.wielded(avatar)\n"
+        "    if res.ok and res.value then ccb.services.message(\"正在手持物品。\") end\n"
+        "end",
+    ),
+    "services-world": (
+        "在主角脚下刷出 1 瓶净水",
+        "Spawn a bottle of clean water at the player's tile",
+        "local ccb = require(\"ccb\")\n"
+        "local avatar = ccb.services.handles.avatar()\n"
+        "if avatar then\n"
+        "    local pos = ccb.services.characters.position(avatar)\n"
+        "    if pos.ok then ccb.services.world.spawn_item(pos.value, \"water_clean\", 1) end\n"
+        "end",
+    ),
+    "services-npcs": (
+        "查询并弹出一个简单的确认对话框",
+        "Show a quick yes/no confirmation prompt",
+        "local ccb = require(\"ccb\")\n"
+        "local res = ccb.services.interaction.confirm(\"要领取补给吗？\")\n"
+        "if res.ok and res.value then\n"
+        "    ccb.services.message(\"你选择了确认。\")\n"
+        "end",
+    ),
+    "services-utility": (
+        "生成安全的确定性随机整数并输出提示",
+        "Roll a deterministic random number and show a message",
+        "local ccb = require(\"ccb\")\n"
+        "local res = ccb.services.random.int(1, 6)\n"
+        "if res.ok then\n"
+        "    ccb.services.message(\"掷出了：\" .. tostring(res.value))\n"
+        "end",
+    ),
+}
+
+CONTENT_GROUP_EXAMPLES: dict[str, tuple[str, str, str]] = {
+    "constructors": (
+        "在 `main.lua` 里调用首字母大写构建器，最后交给 `ccb.content.add(...)` 生效：",
+        "Call a capitalized builder in `main.lua`, chain methods, then pass it to "
+        "`ccb.content.add(...)`:",
+        "local ccb = require(\"ccb\")\n"
+        "local charm = ccb.content.Item {\n"
+        "    id = \"my_charm\",\n"
+        "    name = \"净水铭牌\",\n"
+        "    symbol = \"*\",\n"
+        "}\n"
+        "charm:mass_grams(50)\n"
+        "ccb.content.add(charm)",
+    ),
+    "define": (
+        "在 `*.data.lua` 静态配置文件里直接调用 `define_*`，无需再调用 `add(...)`：",
+        "Call `define_*` directly inside `*.data.lua` static data files (no `add(...)` needed):",
+        "local ccb = require(\"ccb\")\n"
+        "ccb.content.define_ascii_art {\n"
+        "    id = \"my_badge\",\n"
+        "    lines = { \"<color_c_light_blue>[CCB]</color>\" },\n"
+        "}",
+    ),
+    "edit": (
+        "用 `edit_*` 打开已有条目，只改动你想修改的字段：",
+        "Use `edit_*` to tweak specific fields of an existing definition:",
+        "local ccb = require(\"ccb\")\n"
+        "local patch = ccb.content.edit_item(\"water_clean\")\n"
+        "patch:price_cents(250)\n"
+        "ccb.content.edit(patch)",
+    ),
+    "upsert": (
+        "用 `upsert_*` 声明条目：已有同名 ID 就更新，没有就新建一份：",
+        "Use `upsert_*` to update an entry if its ID exists, or create a new one:",
+        "local ccb = require(\"ccb\")\n"
+        "local cg = ccb.content.upsert_construction_group(\"my_group\")\n"
+        "ccb.content.upsert(cg)",
+    ),
+}
+
+SERVICE_API_TO_SLUG: dict[str, str] = {
+    "CcbAchievementsApi": "services-characters",
+    "CcbPlatformAchievementsApi": "services-characters",
+    "CcbPlatformActivitiesApi": "services-characters",
+    "CcbAddictionsApi": "services-characters",
+    "CcbBionicsApi": "services-characters",
+    "CcbPlatformBionicsApi": "services-characters",
+    "CcbCharactersApi": "services-characters",
+    "CcbMoraleApi": "services-characters",
+    "CcbPlatformMoraleApi": "services-characters",
+    "CcbMutationsApi": "services-characters",
+    "CcbNeedsApi": "services-characters",
+    "CcbProficienciesApi": "services-characters",
+    "CcbPlatformProgressionApi": "services-characters",
+    "CcbSkillsApi": "services-characters",
+    "CcbStatisticsApi": "services-characters",
+    "CcbVitaminsApi": "services-characters",
+    "CcbPlatformWoundsApi": "services-characters",
+    "CcbCreaturesApi": "services-combat",
+    "CcbEffectsApi": "services-combat",
+    "CcbHordesApi": "services-combat",
+    "CcbMartialArtsApi": "services-combat",
+    "CcbPlatformMartialArtsApi": "services-combat",
+    "CcbMonstersApi": "services-combat",
+    "CcbSpawnsApi": "services-combat",
+    "CcbSpellsApi": "services-combat",
+    "CcbTargetingApi": "services-combat",
+    "CcbCraftingApi": "services-items",
+    "CcbEquipmentApi": "services-items",
+    "CcbInventoryApi": "services-items",
+    "CcbPlatformInventoryApi": "services-items",
+    "CcbItemCategoriesApi": "services-items",
+    "CcbItemsApi": "services-items",
+    "CcbRecipesApi": "services-items",
+    "CcbPlatformRecipesApi": "services-items",
+    "CcbRequirementsApi": "services-items",
+    "CcbTradeApi": "services-items",
+    "CcbCoordsApi": "services-world",
+    "CcbEnvironmentModelsApi": "services-world",
+    "CcbMapApi": "services-world",
+    "CcbMapgenApi": "services-world",
+    "CcbOvermapApi": "services-world",
+    "CcbRelocationApi": "services-world",
+    "CcbSpaceApi": "services-world",
+    "CcbVehiclesApi": "services-world",
+    "CcbWeatherApi": "services-world",
+    "CcbWorldApi": "services-world",
+    "CcbZonesApi": "services-world",
+    "CcbCampsApi": "services-npcs",
+    "CcbCampExpansionsApi": "services-npcs",
+    "CcbCampFoodApi": "services-npcs",
+    "CcbCampInventoryApi": "services-npcs",
+    "CcbCampResourcesApi": "services-npcs",
+    "CcbCampTasksApi": "services-npcs",
+    "CcbFactionsApi": "services-npcs",
+    "CcbFollowersApi": "services-npcs",
+    "CcbPlatformInteractionApi": "services-npcs",
+    "CcbPlatformLoreApi": "services-npcs",
+    "CcbMissionsApi": "services-npcs",
+    "CcbNpcsApi": "services-npcs",
+    "CcbNpcGroomingApi": "services-npcs",
+    "CcbNpcMedicalApi": "services-npcs",
+    "CcbNpcMissionsApi": "services-npcs",
+    "CcbNpcOrdersApi": "services-npcs",
+    "CcbNpcTrainingApi": "services-npcs",
+    "CcbPlatformSnippetsApi": "services-npcs",
+    "CcbPlatformTextApi": "services-npcs",
+    "CcbConstantsApi": "services-utility",
+    "CcbEnumsApi": "services-utility",
+    "CcbPlatformGameplayApi": "services-utility",
+    "CcbPlatformGameplayOptionsApi": "services-utility",
+    "CcbPlatformMessagesApi": "services-utility",
+    "CcbModsApi": "services-utility",
+    "CcbOptionsApi": "services-utility",
+    "CcbRandomApi": "services-utility",
+    "CcbPlatformRandomApi": "services-utility",
+    "CcbRegistryApi": "services-utility",
+    "CcbRegistryDefinitionsApi": "services-utility",
+    "CcbSafetyApi": "services-utility",
+    "CcbSerdeApi": "services-utility",
+    "CcbPlatformSoundApi": "services-utility",
+    "CcbPlatformTilesetApi": "services-utility",
+    "CcbTimeApi": "services-utility",
+    "CcbTypesApi": "services-utility",
+    "CcbUnitsApi": "services-utility",
+    "CcbVariablesApi": "services-utility",
+}
+
+SERVICE_HELPER_PREFIX_ROUTES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "services-npcs",
+        (
+            "Camp", "CcbCamp", "CcbFaction", "CcbMission", "MissionToken",
+            "CcbNpc", "CcbOfferedSkills", "CcbPlatformInteraction", "CcbSellingOffer",
+        ),
     ),
     (
-        "平台、注册表、界面与本地化",
-        "Platform, Registry, UI & Localization",
-        ("registry", "types", "enums", "serde", "options", "mods", "safety",
-         "native_events", "messages", "text", "sound", "tileset", "variables"),
+        "services-items",
+        (
+            "CcbBoundedItem", "CcbCrafting", "CcbEquipment", "CcbInventory",
+            "CcbItem", "CcbPickupAt", "CcbPlatformRecipe", "CcbRecipe",
+            "CcbRequirement", "CcbTrade", "TradeQuoteToken",
+        ),
     ),
+    (
+        "services-combat",
+        (
+            "CcbCreature", "CcbDamage", "CcbEffect", "CcbFakeSpell",
+            "CcbHallucination", "CcbHorde", "HordeEntityToken", "LegacyHordeToken",
+            "CcbMartialArt", "CcbMonster", "CcbNearbyMonster", "CcbSpell",
+            "CcbTechnique", "CcbVisibleMonster",
+        ),
+    ),
+    (
+        "services-world",
+        (
+            "CcbAvatarTeleport", "CcbColorGrading", "CcbEnvironmentModel",
+            "CcbIonosphere", "CcbMap", "CcbNearEarthOrbit", "CcbOvermap",
+            "CcbPlatformFieldArea", "CcbPlatformMapgen", "CcbRelocation",
+            "CcbSpace", "CcbTroposphere", "CcbVehicle", "CcbWeather",
+            "CcbWorld", "CcbZone",
+        ),
+    ),
+    (
+        "services-characters",
+        (
+            "CcbAchievement", "CcbAddiction", "CcbBionic", "CcbBodyPart",
+            "CcbCharacter", "CcbHealing", "CcbHealthDeltas", "CcbMorale",
+            "CcbMovementModes", "CcbMutation", "CcbNeeds", "CcbPlatformActivity",
+            "CcbPlatformBeforInstallsCbm", "CcbPlatformBionic",
+            "CcbPlatformCharacter", "CcbPlatformMorale", "CcbPlatformWound",
+            "CcbProficiency", "CcbProgression", "CcbSkill", "CcbStatistics",
+            "CcbThermalSnapshot", "CcbTimedActivity", "CcbVitamin",
+        ),
+    ),
+)
+
+VOLUME_ORDER = (
+    "entrypoint-and-core",
+    "services",
+    "services-characters",
+    "services-combat",
+    "services-items",
+    "services-world",
+    "services-npcs",
+    "services-utility",
+    "state-tasks-presentation",
+    "dialogue",
+    "content",
+    "runtime-and-events",
+    "class-index",
+)
+
+SERVICE_CATEGORY_DEFS: list[tuple[str, str, tuple[str, ...]]] = [
+    (zh_label, en_label, members)
+    for _, zh_label, en_label, members in SERVICE_TOPIC_GROUPS
 ]
 
 STATIC_CATEGORY_DEFS: list[tuple[str, str, Any]] = [
@@ -1649,14 +2116,14 @@ STATIC_CATEGORY_DEFS: list[tuple[str, str, Any]] = [
 
 HOOKS_TEXT = {
     "zh_CN": {
-        "title": "原生 Hooks 与事件字典 (ccb_hooks)",
+        "title": "游戏事件列表",
         "overview_heading": "这里能做什么",
         "overview_body": (
             "用 `require(\"ccb_hooks\")` 可以定义你自己的游戏事件钩子，让其他 Mod 覆盖或包一层逻辑，"
             "也可以等所有 Mod 加载完毕后安全地按顺序调用。最大嵌套深度为 "
             "`MAX_HOOK_DEPTH = {max_depth}`。\n\n"
-            "> 进阶规则和魔法公式写法见 [游戏事件钩子进阶说明](reference/native-hooks.md)；"
-            "手把手教程见 [游戏事件与钩子教程](../../../mods/native-hooks-and-events.md)。"
+            "> 进阶规则和魔法公式写法见 [钩子进阶与工具库](reference/native-hooks.md)；"
+            "手把手教程见 [监听游戏事件](../../../mods/native-hooks-and-events.md)。"
         ),
         "intro": (
             "查所有可监听的游戏事件名（`ccb.runtime.hook`）、跨 Mod 扩展钩子 "
@@ -1695,16 +2162,16 @@ HOOKS_TEXT = {
         "no_ret_fields": "只观察，无返回值",
     },
     "en": {
-        "title": "Native Hooks & Events Dictionary (ccb_hooks)",
+        "title": "Game Events & Hooks",
         "overview_heading": "What you can do here",
         "overview_body": (
             "Use `require(\"ccb_hooks\")` to define your own game event hooks so other Mods "
             "can override or wrap your logic, and call them safely once every Mod finishes "
             "loading. Maximum nesting depth is `MAX_HOOK_DEPTH = {max_depth}`.\n\n"
             "> For deeper rules and magic formula handlers, see "
-            "[Game Event Hooks Deep Dive](reference/native-hooks.md). "
+            "[Hooks & Std Modules](reference/native-hooks.md). "
             "For a hands-on walkthrough, see "
-            "[Events & Hooks Tutorial](../../../mods/native-hooks-and-events.md)."
+            "[Events & Hooks](../../../mods/native-hooks-and-events.md)."
         ),
         "intro": (
             "Look up every built-in game event you can hook (`ccb.runtime.hook`), "
@@ -1990,8 +2457,8 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
     if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise LuaReferenceError(f"{path}: source_commit must be a 40-char lowercase SHA")
     volumes = data.get("volumes")
-    if not isinstance(volumes, list) or len(volumes) != 7:
-        raise LuaReferenceError(f"{path}: volumes must list exactly 7 reference volumes")
+    if not isinstance(volumes, list) or len(volumes) < 7:
+        raise LuaReferenceError(f"{path}: volumes must list at least 7 reference volumes")
     return data
 
 
@@ -2319,8 +2786,20 @@ def load_and_validate_contract(
     return contract, parsed
 
 
+def classify_service_class(name: str) -> str:
+    """Assign a Ccb* or service helper class to one of the 7 services volumes."""
+    if name == "CcbPlatformServices":
+        return "services"
+    if name in SERVICE_API_TO_SLUG:
+        return SERVICE_API_TO_SLUG[name]
+    for slug, prefixes in SERVICE_HELPER_PREFIX_ROUTES:
+        if name.startswith(prefixes):
+            return slug
+    return "services-utility"
+
+
 def classify_class(name: str) -> str:
-    """Deterministically assign every LuaLS class to one of the 7 volume slugs."""
+    """Deterministically assign every LuaLS class to one of the 13 volume slugs."""
     if name in CORE_CLASSES:
         return "entrypoint-and-core"
     if name in STATE_TASKS_PRES_CLASSES:
@@ -2344,7 +2823,7 @@ def classify_class(name: str) -> str:
     ):
         return "content"
     if name in SERVICE_EXTRA_CLASSES or name.startswith("Ccb"):
-        return "services"
+        return classify_service_class(name)
     return "class-index"
 
 
@@ -2391,7 +2870,7 @@ def order_volume_classes(
     volume_classes: dict[str, list[str]],
     contract: dict[str, Any],
 ) -> dict[str, list[str]]:
-    """Order classes ergonomically within each volume."""
+    """Order classes ergonomically within each volume (primary APIs first)."""
     priority: dict[str, list[str]] = {
         "entrypoint-and-core": [
             "CcbPlatformV1",
@@ -2411,9 +2890,58 @@ def order_volume_classes(
             "LocalizedText",
             "NullValue",
         ],
-        "content": ["CcbPlatformContent", "ScriptMapgenContext", "MapgenPatch"],
-        "runtime-and-events": ["CcbPlatformRuntime", "CcbPlatformNativeEventsApi"],
         "services": ["CcbPlatformServices"],
+        "services-characters": [
+            "CcbCharactersApi", "CcbNeedsApi", "CcbPlatformWoundsApi",
+            "CcbVitaminsApi", "CcbAddictionsApi", "CcbPlatformMoraleApi",
+            "CcbSkillsApi", "CcbProficienciesApi", "CcbMutationsApi",
+            "CcbPlatformBionicsApi", "CcbPlatformActivitiesApi",
+            "CcbPlatformProgressionApi", "CcbPlatformAchievementsApi",
+            "CcbStatisticsApi", "CcbAchievementsApi", "CcbBionicsApi",
+            "CcbMoraleApi",
+        ],
+        "services-combat": [
+            "CcbCreaturesApi", "CcbMonstersApi", "CcbEffectsApi",
+            "CcbSpellsApi", "CcbPlatformMartialArtsApi", "CcbTargetingApi",
+            "CcbSpawnsApi", "CcbHordesApi", "CcbMartialArtsApi",
+        ],
+        "services-items": [
+            "CcbItemsApi", "CcbPlatformInventoryApi", "CcbEquipmentApi",
+            "CcbCraftingApi", "CcbPlatformRecipesApi", "CcbRequirementsApi",
+            "CcbTradeApi", "CcbItemCategoriesApi", "CcbInventoryApi",
+            "CcbRecipesApi",
+        ],
+        "services-world": [
+            "CcbWorldApi", "CcbMapApi", "CcbMapgenApi", "CcbOvermapApi",
+            "CcbRelocationApi", "CcbVehiclesApi", "CcbWeatherApi",
+            "CcbZonesApi", "CcbSpaceApi", "CcbEnvironmentModelsApi",
+            "CcbCoordsApi",
+        ],
+        "services-npcs": [
+            "CcbNpcsApi", "CcbNpcOrdersApi", "CcbNpcMissionsApi",
+            "CcbNpcMedicalApi", "CcbNpcTrainingApi", "CcbNpcGroomingApi",
+            "CcbFactionsApi", "CcbFollowersApi", "CcbCampsApi",
+            "CcbCampExpansionsApi", "CcbCampFoodApi", "CcbCampInventoryApi",
+            "CcbCampResourcesApi", "CcbCampTasksApi", "CcbMissionsApi",
+            "CcbPlatformInteractionApi", "CcbPlatformLoreApi",
+            "CcbPlatformSnippetsApi", "CcbPlatformTextApi",
+        ],
+        "services-utility": [
+            "CcbTimeApi", "CcbUnitsApi", "CcbPlatformRandomApi",
+            "CcbRandomApi", "CcbConstantsApi", "CcbVariablesApi",
+            "CcbEnumsApi", "CcbTypesApi", "CcbRegistryApi",
+            "CcbRegistryDefinitionsApi", "CcbSerdeApi", "CcbModsApi",
+            "CcbOptionsApi", "CcbSafetyApi", "CcbPlatformMessagesApi",
+            "CcbPlatformSoundApi", "CcbPlatformTilesetApi",
+            "CcbPlatformGameplayApi", "CcbPlatformGameplayOptionsApi",
+        ],
+        "content": [
+            "CcbPlatformContent", "ItemDefinition", "RecipeDefinition",
+            "MonsterDefinition", "EffectTypeDefinition", "SpellDefinition",
+            "MutationDefinition", "BionicDefinition", "VehicleDefinition",
+            "ConstructionDefinition", "ScriptMapgenContext", "MapgenPatch",
+        ],
+        "runtime-and-events": ["CcbPlatformRuntime", "CcbPlatformNativeEventsApi"],
         "dialogue": [
             "CcbPlatformDialogueApi",
             "PlatformDialogueContext",
@@ -2439,19 +2967,13 @@ def order_volume_classes(
         "class-index": [],
     }
     ordered: dict[str, list[str]] = {}
-    for slug in (
-        "entrypoint-and-core",
-        "content",
-        "runtime-and-events",
-        "services",
-        "dialogue",
-        "state-tasks-presentation",
-        "class-index",
-    ):
+    for slug in VOLUME_ORDER:
         items = set(volume_classes.get(slug, []))
         head = [name for name in priority.get(slug, []) if name in items]
-        tail = sorted(items - set(head))
-        ordered[slug] = head + tail
+        rest = sorted(items - set(head))
+        apis = [name for name in rest if name.endswith("Api")]
+        helpers = [name for name in rest if not name.endswith("Api")]
+        ordered[slug] = head + apis + helpers
     return ordered
 
 
@@ -2597,38 +3119,114 @@ def humanize_words_en(name: str) -> str:
     return " ".join(tokens) if tokens else name
 
 
+def link_type_expr(
+    type_str: str,
+    class_volume: dict[str, str],
+    current_slug: str,
+) -> str:
+    """Wrap known LuaLS class identifiers in clickable links inside a type string."""
+    raw = type_str.strip()
+    if raw in class_volume:
+        return class_link(raw, class_volume, current_slug)
+    return code(raw)
+
+
+def _phrase_zh(name: str) -> str:
+    """Convert an identifier to natural Chinese, falling back to backticked name."""
+    tokens = split_identifier_words(name)
+    if not tokens:
+        return f"`{name}`"
+    translated: list[str] = []
+    for tok in tokens:
+        zh = ENGLISH_TERM_ZH.get(tok)
+        if zh:
+            if not translated or translated[-1] != zh:
+                translated.append(zh)
+        elif tok.isdigit():
+            translated.append(tok)
+        else:
+            translated.append(tok)
+    has_zh = any(re.search(r"[\u4e00-\u9fff]", t) for t in translated)
+    if not has_zh:
+        return f"`{name}`"
+    parts: list[str] = []
+    for i, t in enumerate(translated):
+        is_zh = bool(re.search(r"[\u4e00-\u9fff]", t))
+        if i > 0:
+            prev_zh = bool(re.search(r"[\u4e00-\u9fff]", translated[i - 1]))
+            if is_zh != prev_zh or (not is_zh and not prev_zh):
+                parts.append(" ")
+        parts.append(t)
+    return "".join(parts)
+
+
+def _format_typed_phrase_zh(phrase: str, t: str, *, is_param: bool) -> str:
+    """Combine a Chinese phrase with its LuaLS type cleanly without stutter."""
+    if t == "boolean":
+        if phrase.startswith(("是否", "允许", "启用", "禁止", "忽略")):
+            return f"控制{phrase}。"
+        return f"是否开启{phrase}。"
+    if t in ("integer", "number"):
+        return f"{phrase}（数值）。" if phrase.endswith(("上限", "数量", "值", "数", "量")) else f"{phrase}的数值。"
+    if t == "GameHandle":
+        return "目标对象的临时句柄。" if "句柄" in phrase else f"{phrase}的临时句柄。"
+    if t == "GameId":
+        return f"{phrase}。" if phrase.endswith("ID") else f"{phrase}的游戏 ID。"
+    if t == "string":
+        return f"{phrase}。" if phrase.endswith(("ID", "名称", "文本")) else f"{phrase}的名称或 ID。"
+    if t.endswith("[]"):
+        return f"{phrase}。" if phrase.endswith("列表") else f"{phrase}列表。"
+    if t.startswith("fun("):
+        return f"{phrase}。" if phrase.endswith("回调") else f"{phrase}回调函数。"
+    if t.startswith("table"):
+        return f"{phrase}键值表。"
+    if t.startswith("TimeDuration"):
+        return f"{phrase}。" if phrase.endswith(("时长", "时间")) else f"{phrase}的持续时长。"
+    if t.startswith("TimePoint"):
+        return f"{phrase}。" if phrase.endswith("时刻") else f"{phrase}的游戏时刻。"
+    if t.startswith(("TripointCoord", "PointCoord")):
+        return f"{phrase}。" if "坐标" in phrase else f"{phrase}的地图坐标。"
+    if "LocalizedText" in t:
+        return f"{phrase}（支持多语言翻译）。"
+    return f"指定{phrase}。" if is_param else f"对应{phrase}的配置项。"
+
+
 def field_type_hint_zh(type_str: str) -> str:
-    """Return a plain Chinese category label for a LuaLS field type."""
+    """Return a concise natural Chinese description of a LuaLS type."""
     t = type_str.strip()
     if t == "boolean":
-        return "布尔开关"
-    if t in ("integer", "number"):
-        return "数值配置"
+        return "布尔值（`true` / `false`）"
+    if t == "integer":
+        return "整数"
+    if t == "number":
+        return "数值"
     if t == "string":
-        return "文本或 ID"
-    if t == "LocalizedText" or "LocalizedText" in t:
+        return "字符串或 ID"
+    if "LocalizedText" in t:
         return "可翻译文本"
     if t == "GameHandle":
-        return "临时引用编号（`GameHandle`）"
+        return "游戏对象临时句柄"
     if t == "GameId":
-        return "强类型游戏 ID"
+        return "带类型标签的游戏 ID"
     if t == "TripointCoord":
         return "三维地图坐标"
     if t == "PointCoord":
         return "二维地图坐标"
     if t == "TimeDuration":
-        return "时长对象"
+        return "时间段（时长）"
     if t == "TimePoint":
-        return "时刻对象"
+        return "游戏时刻"
+    if t == "UnitValue":
+        return "带单位的数值"
     if t.startswith("fun("):
         return "回调函数"
     if t.endswith("[]"):
-        return "列表数组"
+        return "列表（数组）"
     if t.startswith("table"):
-        return "映射配置表"
+        return "键值表"
     if t.startswith("'") or "|" in t:
-        return "选项取值"
-    return "字段"
+        return "枚举取值"
+    return f"`{t}` 对象"
 
 
 def field_type_hint_en(type_str: str) -> str:
@@ -2636,7 +3234,9 @@ def field_type_hint_en(type_str: str) -> str:
     t = type_str.strip()
     if t == "boolean":
         return "Boolean flag"
-    if t in ("integer", "number"):
+    if t == "integer":
+        return "Integer value"
+    if t == "number":
         return "Numeric value"
     if t == "string":
         return "String or ID"
@@ -2661,20 +3261,25 @@ def field_type_hint_en(type_str: str) -> str:
 
 def synthesize_class_doc_zh(name: str) -> str:
     """Synthesize a plain Chinese summary for an unglossed class name."""
+    if name.startswith("Ccb") and name.endswith("Api"):
+        subject = _phrase_zh(name[3:-3])
+        return f"{subject}相关接口集合。"
+    if name.endswith("Options"):
+        return f"配置{_phrase_zh(name[:-7])}时传入的选项表。"
+    if name.endswith("Definition"):
+        return f"{_phrase_zh(name[:-10])}构建器，可继续链式设置属性。"
+    if name.endswith("Payload"):
+        return f"触发{_phrase_zh(name[:-7])}时传入的数据表。"
+    if name.endswith("Snapshot"):
+        return f"{_phrase_zh(name[:-8])}的只读状态快照。"
+    if name.endswith("Page"):
+        return f"{_phrase_zh(name[:-4])}的分页查询结果。"
+    if name.endswith("Result"):
+        return f"{_phrase_zh(name[:-6])}的返回结果表。"
     for prefix, label in CLASS_PREFIX_LABELS_ZH:
         if name.startswith(prefix) and len(name) > len(prefix):
-            subject = humanize_words_zh(name[len(prefix):])
-            if prefix == "Ccb" and name.endswith("Api"):
-                subject = humanize_words_zh(name[3:-3])
-                return f"与「{subject}」相关的服务接口集合。"
-            return f"用于描述「{subject}」的{label}。"
-    if name.endswith("Options"):
-        return f"配置「{humanize_words_zh(name[:-7])}」时传入的选项表。"
-    if name.endswith("Definition"):
-        return f"「{humanize_words_zh(name[:-10])}」的链式构建器对象。"
-    if name.endswith("Payload"):
-        return f"触发「{humanize_words_zh(name[:-7])}」时传入的数据载荷表。"
-    return f"与「{humanize_words_zh(name)}」相关的平台数据结构。"
+            return f"用于描述{_phrase_zh(name[len(prefix):])}的{label}。"
+    return f"{_phrase_zh(name)}相关数据结构。"
 
 
 def resolve_class_doc(decl: ClassDecl, language: str, glossary: dict[str, Any]) -> str:
@@ -2691,13 +3296,48 @@ def resolve_class_doc(decl: ClassDecl, language: str, glossary: dict[str, Any]) 
     return f"Data structure for {humanize_words_en(decl.name)}."
 
 
+COMMON_FIELD_DESC_ZH: dict[str, str] = {
+    "ok": "是否成功（`true` 成功，`false` 失败）。",
+    "value": "成功时的返回值，失败时为 `nil`。",
+    "error": "失败时的错误信息（包含错误码与说明）。",
+    "id": "唯一 ID。",
+    "name": "显示名称。",
+    "description": "说明文字。",
+    "limit": "单次最多返回的条数。",
+    "cursor": "翻页游标，用于接着读下一页。",
+    "next_cursor": "下一页游标；为 `nil` 表示已读完。",
+    "items": "本页返回的条目列表。",
+    "entries": "本页返回的记录列表。",
+    "truncated": "是否因数量上限被截断。",
+    "count": "数量。",
+    "amount": "数量或变化量。",
+    "duration": "持续时长。",
+    "body_part": "目标身体部位 ID。",
+    "message": "提示或说明文本。",
+    "code": "机器可识别的错误码或标识。",
+    "symbol": "地图或列表里显示的单个字符。",
+    "color": "显示颜色名（如 `c_light_cyan`）。",
+    "weight": "重量。",
+    "volume": "体积。",
+    "price": "价格。",
+    "flags": "标志列表。",
+    "enabled": "是否启用。",
+    "active": "当前是否处于启用状态。",
+    "field_limit": "最多返回的场地效果条数。",
+    "radius": "搜索或作用半径（格数）。",
+    "x": "横向坐标 X。",
+    "y": "纵向坐标 Y。",
+    "z": "楼层高度 Z（0 为地面）。",
+}
+
+
 def resolve_field_desc(
     owner: str,
     fld: FieldDecl,
     language: str,
     glossary: dict[str, Any],
 ) -> str:
-    """Resolve a clean bilingual description for a class field without bare placeholders."""
+    """Resolve a natural bilingual description for a class field without boilerplate."""
     if language == "zh_CN":
         fmap = glossary.get("fields", {})
         exact = fmap.get(f"{owner}.{fld.name}")
@@ -2706,12 +3346,11 @@ def resolve_field_desc(
         wildcard = fmap.get(f"*.{fld.name}")
         if isinstance(wildcard, dict) and wildcard.get("zh_CN"):
             return escape_prose(str(wildcard["zh_CN"]))
-        kind = field_type_hint_zh(fld.type_str)
         if fld.name.startswith("["):
             return "允许附带的其他扩展键值。"
-        phrase = humanize_words_zh(fld.name)
-        opt_note = "（可选）" if fld.optional else ""
-        return f"{kind}{opt_note}：设置或读取「{phrase}」。"
+        if fld.name in COMMON_FIELD_DESC_ZH:
+            return COMMON_FIELD_DESC_ZH[fld.name]
+        return _format_typed_phrase_zh(_phrase_zh(fld.name), fld.type_str.strip(), is_param=False)
     desc_parts = [p for p in (fld.doc, fld.desc) if p]
     if desc_parts:
         return escape_prose(" ".join(desc_parts))
@@ -2721,69 +3360,77 @@ def resolve_field_desc(
 
 
 def synthesize_function_summary_zh(fn: FunctionDecl) -> str:
-    """Synthesize a readable Chinese summary for an unglossed function."""
+    """Synthesize a crisp, natural Chinese summary for an unglossed function."""
     name = fn.name
     owner = fn.owner
     if owner == "CcbPlatformContent":
         if name[:1].isupper():
-            subject = humanize_words_zh(name)
-            return f"创建「{subject}」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。"
+            return f"新建{_phrase_zh(name)}构建器，配好后调用 `ccb.content.add(...)` 提交。"
         if name.startswith("define_"):
-            return f"在 `*.data.lua` 静态配置文件中定义「{humanize_words_zh(name[7:])}」。"
+            return f"在 `*.data.lua` 里直接定义{_phrase_zh(name[7:])}。"
         if name.startswith("edit_"):
-            return f"打开已有的「{humanize_words_zh(name[5:])}」进行局部修改。"
+            return f"打开已有的{_phrase_zh(name[5:])}进行局部修改。"
         if name.startswith("upsert_"):
-            return f"更新或新建「{humanize_words_zh(name[7:])}」（有则改、无则加）。"
+            return f"更新或新建{_phrase_zh(name[7:])}（有则改、无则加）。"
     if owner.endswith("Definition") and fn.call_sep == ":":
         if name.startswith(("has_", "is_")):
-            return f"检查当前构建器的「{humanize_words_zh(name)}」。"
-        return f"配置当前构建器的「{humanize_words_zh(name)}」属性，并返回自身以便链式调用。"
+            return f"判断是否设置了{_phrase_zh(name.split('_', 1)[1])}。"
+        return f"设置{_phrase_zh(name)}属性，并返回构建器本身以便链式调用。"
     if name.startswith("define_"):
-        return f"定义「{humanize_words_zh(name[7:])}」。"
+        return f"定义{_phrase_zh(name[7:])}。"
     if name.startswith("edit_"):
-        return f"修改已有的「{humanize_words_zh(name[5:])}」。"
+        return f"修改已有的{_phrase_zh(name[5:])}。"
     if name.startswith("upsert_"):
-        return f"更新或新建「{humanize_words_zh(name[7:])}」。"
+        return f"更新或新建{_phrase_zh(name[7:])}。"
     if name.startswith("has_"):
-        return f"判断是否拥有或存在「{humanize_words_zh(name[4:])}」。"
+        return f"判断是否拥有{_phrase_zh(name[4:])}。"
     if name.startswith("is_"):
-        return f"检查是否满足「{humanize_words_zh(name[3:])}」。"
+        return f"检查是否处于{_phrase_zh(name[3:])}状态。"
     if name.startswith("can_"):
-        return f"判断是否可以「{humanize_words_zh(name[4:])}」。"
+        return f"判断是否允许{_phrase_zh(name[4:])}。"
+    if owner == "CcbCreaturesApi" and name == "at":
+        return "查找指定地图格上的生物（角色、NPC 或怪物）。"
+    if owner == "CcbCreaturesApi" and name == "avatar":
+        return "获取当前玩家主角的句柄。"
     if name.startswith("get_"):
-        return f"读取「{humanize_words_zh(name[4:])}」。"
+        return f"读取{_phrase_zh(name[4:])}。"
     if name.startswith("set_"):
-        return f"设置「{humanize_words_zh(name[4:])}」。"
+        return f"设置{_phrase_zh(name[4:])}。"
     if name.startswith("add_"):
-        return f"添加「{humanize_words_zh(name[4:])}」。"
+        return f"添加{_phrase_zh(name[4:])}。"
     if name.startswith(("remove_", "clear_", "erase_")):
-        return f"移除或清除「{humanize_words_zh(name.split('_', 1)[1])}」。"
+        return f"移除或清除{_phrase_zh(name.split('_', 1)[1])}。"
     if name.startswith("reset_"):
-        return f"重置「{humanize_words_zh(name[6:])}」。"
+        return f"重置{_phrase_zh(name[6:])}。"
     if name.startswith(("adjust_", "modify_")):
-        return f"调整「{humanize_words_zh(name.split('_', 1)[1])}」。"
+        return f"调整{_phrase_zh(name.split('_', 1)[1])}。"
     if name.startswith("count_"):
-        return f"统计「{humanize_words_zh(name[6:])}」数量。"
+        return f"统计{_phrase_zh(name[6:])}数量。"
     if name.startswith(("find_", "search_")):
-        return f"查找「{humanize_words_zh(name.split('_', 1)[1])}」。"
+        return f"查找{_phrase_zh(name.split('_', 1)[1])}。"
     if name.startswith("register_"):
-        return f"注册「{humanize_words_zh(name[9:])}」。"
+        return f"注册{_phrase_zh(name[9:])}。"
     if name.startswith("extend_"):
-        return f"扩展「{humanize_words_zh(name[7:])}」。"
+        return f"给已有的{_phrase_zh(name[7:])}追加新内容。"
     if name.startswith("list"):
         rest = name[4:].lstrip("_")
-        return f"列出「{humanize_words_zh(rest)}」。" if rest else "列出当前条目。"
+        return f"列出{_phrase_zh(rest)}。" if rest else "列出当前条目。"
     if name.endswith("snapshot"):
         prefix = name[:-8].rstrip("_")
-        return (
-            f"读取「{humanize_words_zh(prefix)}」快照。" if prefix else "读取当前状态快照。"
-        )
-    return f"执行「{humanize_words_zh(name)}」操作。"
+        return f"读取{_phrase_zh(prefix)}的当前状态快照。" if prefix else "读取当前状态快照。"
+    return f"调用{_phrase_zh(name)}。"
 
 
-def display_function_call(fn: FunctionDecl) -> str:
-    """Format a friendly Lua call signature for card headings."""
-    prefix = SINGLETON_DISPLAY_PREFIX.get(fn.owner, fn.owner)
+def display_function_call(
+    fn: FunctionDecl,
+    service_prefixes: dict[str, str] | None = None,
+) -> str:
+    """Format a friendly Lua call signature for card headings (Ren'Py style)."""
+    prefix = SINGLETON_DISPLAY_PREFIX.get(fn.owner)
+    if prefix is None and service_prefixes:
+        prefix = service_prefixes.get(fn.owner)
+    if prefix is None:
+        prefix = fn.owner
     return f"{prefix}{fn.call_sep}{fn.name}({fn.raw_params})"
 
 
@@ -2819,6 +3466,69 @@ def resolve_function_summary(
     return f"Perform the {humanize_words_en(fn.name)} operation on `{fn.owner}`."
 
 
+COMMON_PARAM_DESC_ZH: dict[str, str] = {
+    "character": "目标角色句柄（例如 `ccb.services.handles.avatar()`）。",
+    "creature": "目标角色或怪物的句柄。",
+    "monster": "目标怪物句柄。",
+    "npc": "目标 NPC 句柄。",
+    "item": "目标物品或物品 ID。",
+    "item_handle": "目标物品的临时句柄。",
+    "faction": "派系 ID。",
+    "vehicle": "载具句柄或 ID。",
+    "limit": "单次最多返回的条数，不填则用默认值。",
+    "offset": "跳过的条目数，用于翻页读取。",
+    "cursor": "上次返回的翻页游标，用于继续读下一页。",
+    "field_limit": "最多返回的场地效果条数。",
+    "options": "配置选项表。",
+    "descriptor": "描述配置表。",
+    "definition": "由 `ccb.content.*` 创建的构建器对象。",
+    "body_part": "指定作用的身体部位 ID，不填则作用于全身。",
+    "effect": "状态效果 ID（例如 `\"bleed\"`、`\"stim\"`）。",
+    "duration": "持续时长（可用 `ccb.services.time.turns(...)` 生成）。",
+    "delta": "增减变化量（正数增加，负数减少）。",
+    "amount": "数量或数值。",
+    "coord": "地图坐标。",
+    "pos": "目标位置坐标。",
+    "point": "二维坐标点。",
+    "tripoint": "三维地图坐标。",
+    "center": "中心点坐标。",
+    "origin": "起点坐标。",
+    "target": "目标对象或位置。",
+    "id": "唯一 ID。",
+    "key": "键名。",
+    "value": "要写入的值。",
+    "flag": "标志名。",
+    "flags": "标志名列表。",
+    "skill": "技能 ID。",
+    "spell": "法术 ID。",
+    "mutation": "突变或特性 ID。",
+    "bionic": "仿生插件（CBM）ID。",
+    "recipe": "配方 ID。",
+    "mission": "任务句柄或 ID。",
+    "camp": "营地句柄或 ID。",
+    "zone": "区域句柄或 ID。",
+    "radius": "作用或搜索半径（格数）。",
+    "handler": "回调函数或已注册的回调名。",
+    "callback": "回调函数。",
+    "mod_id": "目标 Mod 的 ID。",
+    "text": "要显示或处理的文本。",
+    "message": "提示文本。",
+    "context": "翻译上下文标签，用于区分同词不同义。",
+    "singular": "单数形式的英文原文。",
+    "plural": "复数形式的英文原文。",
+    "count": "用于决定单复数或循环次数。",
+    "arguments": "按顺序填入占位符的值数组。",
+    "name": "名称。",
+    "enabled": "是否启用。",
+    "phase": "触发阶段名。",
+    "handler_id": "通过 `ccb.runtime.handler` 注册的回调名。",
+    "participants": "参与对话的角色说明。",
+    "alternatives": "可选的替代材料方案。",
+    "children": "要追加的子项列表。",
+    "result": "配方产出结果或返回值。",
+}
+
+
 def resolve_param_desc(
     fn: FunctionDecl,
     param_name: str,
@@ -2829,7 +3539,7 @@ def resolve_param_desc(
     *,
     is_hook_sdk: bool = False,
 ) -> str:
-    """Resolve a plain explanation for one function parameter."""
+    """Resolve a clean Ren'Py-style explanation for one function parameter."""
     key = f"{fn.owner}.{fn.name}"
     if language == "zh_CN":
         section = "hook_functions" if is_hook_sdk else "functions"
@@ -2839,12 +3549,41 @@ def resolve_param_desc(
             if isinstance(pmap, dict) and pmap.get(param_name):
                 return escape_prose(str(pmap[param_name]))
         if param_name == "...":
-            return "可变参数列表。"
-        hint = field_type_hint_zh(param_type) if param_type else "参数"
-        return f"{hint}：「{humanize_words_zh(param_name)}」。"
+            return "按顺序传入的可变参数。"
+        if param_name in COMMON_PARAM_DESC_ZH:
+            return COMMON_PARAM_DESC_ZH[param_name]
+        return _format_typed_phrase_zh(_phrase_zh(param_name), param_type.strip(), is_param=True)
     if param_desc:
         return escape_prose(param_desc)
     return f"Value for {humanize_words_en(param_name)}."
+
+
+def render_return_desc_zh(
+    ret: ReturnDecl,
+    class_volume: dict[str, str],
+    current_slug: str,
+) -> str:
+    """Format one return annotation cleanly in Ren'Py-style Chinese."""
+    t = ret.type_str.strip()
+    if t == "CcbResult":
+        return (
+            "返回操作结果（`CcbResult`）：先判断 `ok` 是否为 `true`，"
+            "成功读 `value`，失败看 `error`。"
+        )
+    if t == "boolean":
+        return "返回布尔值（`true` / `false`）。"
+    if t == "integer":
+        return "返回整数。"
+    if t == "number":
+        return "返回数值。"
+    if t == "string":
+        return "返回字符串。"
+    if t in class_volume:
+        link = class_link(t, class_volume, current_slug)
+        if t.endswith("Definition"):
+            return f"返回 {link} 构建器，可继续链式设置属性。"
+        return f"返回 {link}。"
+    return f"返回 {field_type_hint_zh(t)}。"
 
 
 def render_function_cards(
@@ -2855,17 +3594,21 @@ def render_function_cards(
     snippets: dict[str, dict[str, Any]],
     used_anchors: set[str],
     *,
+    class_volume: dict[str, str] | None = None,
+    current_slug: str = "",
+    service_prefixes: dict[str, str] | None = None,
     marker_prefix: str = "ccb-lua-function",
     is_hook_sdk: bool = False,
 ) -> list[str]:
     """Render FunctionDecl entries as Ren'Py-style per-function cards."""
     strings = TEXT[language]
+    vol_map = class_volume or {}
     lines: list[str] = []
     for fn in funcs:
         key = f"{owner}.{fn.name}"
         marker = f"<!-- {marker_prefix}:{key} -->"
         anchor = allocate_unique_anchor(f"{owner}-{fn.name}", used_anchors)
-        call = display_function_call(fn)
+        call = display_function_call(fn, service_prefixes)
         summary = resolve_function_summary(fn, language, glossary, is_hook_sdk=is_hook_sdk)
         lines.extend(
             [
@@ -2880,7 +3623,6 @@ def render_function_cards(
 
         if fn.params:
             for param in fn.params:
-                req_label = strings["optional"] if param.optional else f"**{strings['required']}**"
                 pdesc = resolve_param_desc(
                     fn,
                     param.name,
@@ -2890,25 +3632,22 @@ def render_function_cards(
                     glossary,
                     is_hook_sdk=is_hook_sdk,
                 )
+                type_disp = link_type_expr(param.type_str, vol_map, current_slug)
                 if language == "zh_CN":
-                    lines.append(f"    - `{param.name}`（`{param.type_str}`，{req_label}）：{pdesc}")
+                    opt_txt = f"，{strings['optional']}" if param.optional else ""
+                    lines.append(f"    - `{param.name}`（{type_disp}{opt_txt}）— {pdesc}")
                 else:
-                    lines.append(f"    - `{param.name}` (`{param.type_str}`, {req_label}): {pdesc}")
+                    opt_txt = f", {strings['optional']}" if param.optional else ""
+                    lines.append(f"    - `{param.name}` ({type_disp}{opt_txt}) — {pdesc}")
         elif fn.raw_params:
             for raw_p in [p.strip() for p in fn.raw_params.split(",") if p.strip()]:
                 pdesc = resolve_param_desc(
-                    fn,
-                    raw_p,
-                    "",
-                    "",
-                    language,
-                    glossary,
-                    is_hook_sdk=is_hook_sdk,
+                    fn, raw_p, "", "", language, glossary, is_hook_sdk=is_hook_sdk
                 )
                 if language == "zh_CN":
-                    lines.append(f"    - `{raw_p}`（**{strings['required']}**）：{pdesc}")
+                    lines.append(f"    - `{raw_p}` — {pdesc}")
                 else:
-                    lines.append(f"    - `{raw_p}` (**{strings['required']}**): {pdesc}")
+                    lines.append(f"    - `{raw_p}` — {pdesc}")
         else:
             lines.append(f"    - {strings['no_params']}")
 
@@ -2919,24 +3658,22 @@ def render_function_cards(
         if isinstance(g_returns, list) and g_returns:
             for item in g_returns:
                 lines.append(f"    - {escape_prose(str(item))}")
-        elif not fn.returns or (len(fn.returns) == 1 and fn.returns[0].type_str == "nil"
-                                and not fn.returns[0].rest):
+        elif not fn.returns or (
+            len(fn.returns) == 1
+            and fn.returns[0].type_str == "nil"
+            and not fn.returns[0].rest
+        ):
             lines.append(f"    - {strings['no_return']}")
         else:
             for ret in fn.returns:
                 if language == "zh_CN":
-                    if ret.type_str == "CcbResult":
-                        lines.append(
-                            "    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，"
-                            "成功读 `value`，失败看 `error`。"
-                        )
-                    else:
-                        lines.append(f"    - `{ret.type_str}`：{field_type_hint_zh(ret.type_str)}。")
+                    lines.append(f"    - {render_return_desc_zh(ret, vol_map, current_slug)}")
                 else:
+                    type_disp = link_type_expr(ret.type_str, vol_map, current_slug)
                     if ret.rest:
-                        lines.append(f"    - `{ret.type_str}`: {escape_prose(ret.rest)}")
+                        lines.append(f"    - {type_disp} — {escape_prose(ret.rest)}")
                     else:
-                        lines.append(f"    - `{ret.type_str}`")
+                        lines.append(f"    - {type_disp}")
 
         snippet = snippets.get(key)
         if isinstance(snippet, dict) and snippet.get("code"):
@@ -2956,6 +3693,51 @@ def render_function_cards(
     return lines
 
 
+def render_content_group_table(
+    funcs: list[FunctionDecl],
+    owner: str,
+    group_key: str,
+    language: str,
+    glossary: dict[str, Any],
+    class_volume: dict[str, str],
+    current_slug: str,
+    used_anchors: set[str],
+) -> list[str]:
+    """Render uniform CcbPlatformContent builder families as a compact Ren'Py table."""
+    strings = TEXT[language]
+    lines: list[str] = []
+    ex = CONTENT_GROUP_EXAMPLES.get(group_key)
+    if ex:
+        ex_zh, ex_en, ex_code = ex
+        lines.extend([ex_zh if language == "zh_CN" else ex_en, "", "```lua", ex_code, "```", ""])
+    headers = strings["content_table_headers"]
+    lines.extend(
+        [
+            "| " + " | ".join(headers) + " |",
+            "| " + " | ".join("---" for _ in headers) + " |",
+        ]
+    )
+    for fn in funcs:
+        key = f"{owner}.{fn.name}"
+        marker = f"<!-- ccb-lua-function:{key} -->"
+        anchor = allocate_unique_anchor(f"{owner}-{fn.name}", used_anchors)
+        sig = f'<a id="{anchor}"></a>{marker}{code(display_function_call(fn))}'
+        if fn.params:
+            inp_parts = [
+                link_type_expr(p.type_str, class_volume, current_slug)
+                for p in fn.params
+            ]
+            inp_txt = ", ".join(inp_parts)
+        elif fn.raw_params:
+            inp_txt = code(fn.raw_params)
+        else:
+            inp_txt = strings["none"]
+        summary = resolve_function_summary(fn, language, glossary)
+        lines.append("| " + " | ".join(cell(v) for v in (sig, inp_txt, summary)) + " |")
+    lines.append("")
+    return lines
+
+
 def render_class_section(
     decl: ClassDecl,
     funcs: list[FunctionDecl],
@@ -2967,6 +3749,7 @@ def render_class_section(
     glossary: dict[str, Any],
     snippets: dict[str, dict[str, Any]],
     used_anchors: set[str],
+    service_prefixes: dict[str, str] | None = None,
 ) -> list[str]:
     """Render a class section with heading, summary, fields, operators, and function cards."""
     strings = TEXT[language]
@@ -2986,7 +3769,7 @@ def render_class_section(
     lines.append(resolve_class_doc(decl, language, glossary))
     lines.append("")
 
-    if decl.fields:
+    if decl.fields and decl.name != "CcbPlatformServices":
         headers = strings["field_headers"]
         field_table = [
             "| " + " | ".join(headers) + " |",
@@ -2995,9 +3778,10 @@ def render_class_section(
         for fld in decl.fields:
             fname = fld.name + ("?" if fld.optional else "")
             desc = resolve_field_desc(decl.name, fld, language, glossary)
+            ftype_cell = link_type_expr(fld.type_str, class_volume, current_slug)
             field_table.append(
                 "| "
-                + " | ".join(cell(v) for v in (code(fname), code(fld.type_str), desc))
+                + " | ".join(cell(v) for v in (code(fname), ftype_cell, desc))
                 + " |"
             )
         if current_slug == "class-index" and len(decl.fields) > 15:
@@ -3035,16 +3819,32 @@ def render_class_section(
                 label = CONTENT_GROUP_LABELS[language][group_key]
                 lines.append(f"#### {label} ({len(group_funcs)})")
                 lines.append("")
-                lines.extend(
-                    render_function_cards(
-                        group_funcs,
-                        decl.name,
-                        language,
-                        glossary,
-                        snippets,
-                        used_anchors,
+                if group_key == "other":
+                    lines.extend(
+                        render_function_cards(
+                            group_funcs,
+                            decl.name,
+                            language,
+                            glossary,
+                            snippets,
+                            used_anchors,
+                            class_volume=class_volume,
+                            current_slug=current_slug,
+                        )
                     )
-                )
+                else:
+                    lines.extend(
+                        render_content_group_table(
+                            group_funcs,
+                            decl.name,
+                            group_key,
+                            language,
+                            glossary,
+                            class_volume,
+                            current_slug,
+                            used_anchors,
+                        )
+                    )
         else:
             lines.append(f"**{strings['methods_heading']} ({len(funcs)}):**")
             lines.append("")
@@ -3056,6 +3856,9 @@ def render_class_section(
                     glossary,
                     snippets,
                     used_anchors,
+                    class_volume=class_volume,
+                    current_slug=current_slug,
+                    service_prefixes=service_prefixes,
                 )
             )
     return lines
@@ -3081,26 +3884,17 @@ def render_volume_header(
     commit: str,
     config: dict[str, Any],
 ) -> list[str]:
-    """Render friendly intro, compact link bar, hidden summary marker, and volume nav."""
+    """Render concise Ren'Py intro, single quick-link bar, and summary marker."""
     strings = TEXT[language]
     title = volume["title"][language]
     slug = volume["slug"]
     total_classes = contract["lua_luals"]["class_count"]
     total_functions = contract["lua_luals"]["function_count"]
 
-    nav_links = []
-    for item in all_volumes:
-        item_title = item["title"][language]
-        if item["slug"] == slug:
-            nav_links.append(f"**{item_title}**")
-        else:
-            nav_links.append(f"[{item_title}]({item['slug']}.md)")
-
     quick_items = [
         f"[{strings['portal_link']}](../index.md)",
         f"[{strings['cheatsheet_link']}](../cheatsheet.md)",
         f"[{strings['hooks_link']}](../hooks-reference.md)",
-        f"[{strings['overview_link']}](../overview.md)",
         f"[{strings['index_link']}](class-index.md)",
     ]
     tut_links = render_tutorial_links(slug, language, "../../../../")
@@ -3119,7 +3913,6 @@ def render_volume_header(
             f"total_functions={total_functions} volume_classes={vol_class_count} "
             f"volume_functions={vol_func_count} -->"
         ),
-        f"**{strings['nav_title']}:** " + " · ".join(nav_links),
         "",
     ]
     return lines
@@ -3360,86 +4153,97 @@ def render_services_directory(
     class_volume: dict[str, str],
     language: str,
 ) -> list[str]:
-    """Render categorized quick-jump directory and full table for ccb.services."""
+    """Render one clean categorized topic directory + short example for services.md."""
     strings = TEXT[language]
     svc_decl = parsed.classes.get("CcbPlatformServices")
     if svc_decl is None:
         return []
     fields_by_name = {fld.name: fld for fld in svc_decl.fields}
-    assigned: set[str] = set()
-    lines = [
-        f"> {strings['services_contract_note']}",
-        "",
-        f"## {strings['quick_lookup_title']}",
-        "",
-        "| " + " | ".join(strings["service_cat_headers"]) + " |",
-        "| " + " | ".join("---" for _ in strings["service_cat_headers"]) + " |",
-    ]
-
-    def service_href(type_name: str) -> str:
-        target_slug = class_volume.get(type_name, "services")
-        anchor = type_name.lower()
-        if target_slug == "services":
-            return f"#{anchor}"
-        return f"{target_slug}.md#{anchor}"
+    lines = [f"> {strings['services_contract_note']}", ""]
+    ex = SERVICE_VOLUME_EXAMPLES.get("services")
+    if ex:
+        ex_zh, ex_en, ex_code = ex
+        ex_title = ex_zh if language == "zh_CN" else ex_en
+        lines.extend([f"**{ex_title}**", "", "```lua", ex_code, "```", ""])
+    lines.extend(
+        [
+            f"## {strings['services_directory_title']}",
+            "",
+            "| " + " | ".join(strings["service_cat_headers"]) + " |",
+            "| " + " | ".join("---" for _ in strings["service_cat_headers"]) + " |",
+        ]
+    )
 
     idx = 0 if language == "zh_CN" else 1
-    for zh_cat, en_cat, members in SERVICE_CATEGORY_DEFS:
+    for topic_slug, zh_cat, en_cat, members in SERVICE_TOPIC_GROUPS:
         links: list[str] = []
         for name in members:
             fld = fields_by_name.get(name)
             if fld is None:
                 continue
-            assigned.add(name)
+            target_slug = class_volume.get(fld.type_str, topic_slug)
+            href = f"{target_slug}.md#{fld.type_str.lower()}"
             cnt = len(funcs_by_owner.get(fld.type_str, []))
-            links.append(f"[{code(name)}]({service_href(fld.type_str)}) ({cnt})")
+            links.append(f"[{code(name)}]({href}) ({cnt})")
         if links:
             cat_label = zh_cat if idx == 0 else en_cat
-            lines.append("| " + " | ".join(cell(v) for v in (cat_label, ", ".join(links))) + " |")
-    leftover = sorted(set(fields_by_name) - assigned)
-    if leftover:
-        links = [
-            f"[{code(name)}]({service_href(fields_by_name[name].type_str)}) "
-            f"({len(funcs_by_owner.get(fields_by_name[name].type_str, []))})"
-            for name in leftover
-        ]
-        other_label = "其他" if idx == 0 else "Other"
-        lines.append("| " + " | ".join(cell(v) for v in (other_label, ", ".join(links))) + " |")
+            page_link = f"[{cat_label}]({topic_slug}.md)"
+            lines.append(
+                "| " + " | ".join(cell(v) for v in (cat_label, page_link, ", ".join(links))) + " |"
+            )
+    lines.append("")
+    return lines
+
+
+def render_services_topic_header(
+    slug: str,
+    parsed: ParsedDeclarations,
+    funcs_by_owner: dict[str, list[FunctionDecl]],
+    class_volume: dict[str, str],
+    language: str,
+) -> list[str]:
+    """Render concise intro example and single sub-module jump table for services-* pages."""
+    strings = TEXT[language]
+    svc_decl = parsed.classes.get("CcbPlatformServices")
+    if svc_decl is None:
+        return []
+    fields_by_name = {fld.name: fld for fld in svc_decl.fields}
+    members: tuple[str, ...] = ()
+    for group_slug, _, _, group_members in SERVICE_TOPIC_GROUPS:
+        if group_slug == slug:
+            members = group_members
+            break
+    lines = [f"> {strings['services_contract_note']}", ""]
+    ex = SERVICE_VOLUME_EXAMPLES.get(slug)
+    if ex:
+        ex_zh, ex_en, ex_code = ex
+        lines.extend(
+            [f"**{ex_zh if language == 'zh_CN' else ex_en}**", "", "```lua", ex_code, "```", ""]
+        )
     lines.extend(
         [
+            f"## {strings['quick_lookup_title']}",
             "",
-            f"## {strings['services_directory_title']} ({len(svc_decl.fields)})",
-            "",
-            "| " + " | ".join(strings["service_dir_headers"]) + " |",
-            "| " + " | ".join("---" for _ in strings["service_dir_headers"]) + " |",
+            "| " + " | ".join(strings["service_vol_headers"]) + " |",
+            "| " + " | ".join("---" for _ in strings["service_vol_headers"]) + " |",
         ]
     )
-    for fld in svc_decl.fields:
+    for name in members:
+        fld = fields_by_name.get(name)
+        if fld is None:
+            continue
+        target_slug = class_volume.get(fld.type_str, slug)
+        anchor = fld.type_str.lower()
+        href = f"#{anchor}" if target_slug == slug else f"{target_slug}.md#{anchor}"
+        link = f"[{code(f'ccb.services.{name}')}]({href})"
+        desc_pair = SERVICE_DESCRIPTIONS.get(name)
+        desc = (
+            strings["none"]
+            if desc_pair is None
+            else (desc_pair[0] if language == "zh_CN" else desc_pair[1])
+        )
         fn_count = len(funcs_by_owner.get(fld.type_str, []))
-        target = class_link(fld.type_str, class_volume, "services")
-        desc_pair = SERVICE_DESCRIPTIONS.get(fld.name)
-        if desc_pair is None:
-            desc = strings["none"]
-        else:
-            desc = desc_pair[0] if language == "zh_CN" else desc_pair[1]
-        lines.append(
-            "| "
-            + " | ".join(
-                cell(v)
-                for v in (code(f"ccb.services.{fld.name}"), desc, fn_count, target)
-            )
-            + " |"
-        )
-    top_funcs = funcs_by_owner.get("CcbPlatformServices", [])
-    if top_funcs:
-        lines.extend(
-            [
-                "",
-                f"## {strings['services_top_methods_title']} ({len(top_funcs)})",
-                "",
-                ", ".join(code(f"ccb.services.{fn.name}") for fn in top_funcs),
-            ]
-        )
+        lines.append("| " + " | ".join(cell(v) for v in (link, desc, fn_count)) + " |")
     lines.append("")
     return lines
 
@@ -3995,6 +4799,10 @@ def render_volume(
         lines.extend(render_runtime_quick_lookup(funcs_by_owner, language, glossary))
     elif slug == "services":
         lines.extend(render_services_directory(parsed, funcs_by_owner, class_volume, language))
+    elif slug.startswith("services-"):
+        lines.extend(
+            render_services_topic_header(slug, parsed, funcs_by_owner, class_volume, language)
+        )
     elif slug == "dialogue":
         lines.extend(render_dialogue_quick_lookup(funcs_by_owner, class_volume, language))
     elif slug == "state-tasks-presentation":
@@ -4015,10 +4823,17 @@ def render_volume(
 
     section_heading = {
         "entrypoint-and-core": strings["core_classes_title"],
+        "services": strings["services_top_methods_title"],
         "class-index": strings["remaining_classes_title"],
     }.get(slug, strings["classes_section_title"])
     lines.extend([f"## {section_heading}", ""])
 
+    svc_decl = parsed.classes.get("CcbPlatformServices")
+    service_prefixes = (
+        {fld.type_str: f"ccb.services.{fld.name}" for fld in svc_decl.fields}
+        if svc_decl is not None
+        else {}
+    )
     decl_path = config["declarations_path"]
     for cname in cnames:
         decl = parsed.classes[cname]
@@ -4035,6 +4850,7 @@ def render_volume(
                 glossary,
                 snippets,
                 used_anchors,
+                service_prefixes=service_prefixes,
             )
         )
 

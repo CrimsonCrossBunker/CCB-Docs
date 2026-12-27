@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.character
-title: Characters and Creatures Manual
+title: Characters & Creatures
 language: en
 status: active
 doc_type: explanation

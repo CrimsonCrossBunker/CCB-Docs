@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.character
-title: 角色与生物系统技术手册
+title: 角色与生物系统
 language: zh_CN
 status: active
 doc_type: explanation

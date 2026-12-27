@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.items-and-recipes
-title: 'Cookbook: Items, Armor, Multi-Pockets, Recipes & Construction'
+title: Items, Armor & Recipes
 language: en
 status: active
 doc_type: how-to
@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4f9e8c7252817ee34d5061b70acd5ce6841050e142108e490aa0bc2421f8aa5d
+translation_source_fingerprint: b209819bb85e6359928fa28bee2cd4fdc5876eddc272b5d340a2957144a524ef
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []

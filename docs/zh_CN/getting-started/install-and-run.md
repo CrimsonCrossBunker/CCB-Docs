@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: getting-started.install-and-run
-title: 安装、运行与常见问题排障
+title: 安装、运行与排障
 language: zh_CN
 status: active
 doc_type: how-to

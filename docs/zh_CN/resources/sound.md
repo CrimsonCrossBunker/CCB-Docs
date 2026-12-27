@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: resources.sound
-title: Sound 与 soundpack
+title: 音效与音效包
 language: zh_CN
 status: active
 doc_type: reference

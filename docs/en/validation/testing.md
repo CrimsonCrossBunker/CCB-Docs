@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: validation.testing
-title: 3-Tier Testing Pyramid and Verification Strategy
+title: 3-Tier Testing Strategy
 language: en
 status: active
 doc_type: how-to

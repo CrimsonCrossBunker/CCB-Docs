@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: cpp.crafting-reservations-sync
-title: 制作材料预留与临时库存同步草稿
+title: 制作材料预留同步草稿
 language: zh_CN
 status: draft
 doc_type: reference

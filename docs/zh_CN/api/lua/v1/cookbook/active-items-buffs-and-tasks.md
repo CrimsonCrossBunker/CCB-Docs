@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.active-items-buffs-and-tasks
-title: Cookbook：主动道具、增益效果、突变、CBM、法术与定时任务
+title: 做道具、法术和效果
 language: zh_CN
 status: active
 doc_type: how-to
@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 18e1621cbb71c536a9a8bec80899e25b529f1594bb712d82d725e42b137875b1
+translation_source_fingerprint: cc14ae59b1212967822301fda1a750d9ac047b30891d3592621c4739224fd61f
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -80,7 +80,7 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.active-items-buffs-and-tasks%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.active-items-buffs-and-tasks%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 主动道具、状态效果、突变、CBM、法术与定时任务（实战手册）
+# 做道具、法术和效果
 
 当你想让玩家按下某个物品、激活一项突变、打开仿生插件（CBM）、施放法术，或者让某件事“过 10 回合后再发生一次”，都可以用 Lua 直接组合完成——并且定时任务会自动写进存档，读档后照常触发。
 

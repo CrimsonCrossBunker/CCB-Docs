@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.combat
-title: 战斗、伤害与护甲结算技术手册
+title: 战斗、伤害与护甲
 language: zh_CN
 status: active
 doc_type: explanation

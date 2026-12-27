@@ -31,6 +31,8 @@ This file is sufficient for basic offline work.
 
 - Edit metadata in `docs-catalog.yml`, then run the generator. Do not hand-edit
   generated front matter, `docs/llms*.txt`, or any file under `docs/ai/`.
+- Before writing or editing documentation prose, navigation titles, or the Lua
+  API reference generator, read `.agents/skills/ccb-docs-writing/SKILL.md`.
 - Lua Platform v1 API dictionary pages under `docs/*/api/lua/v1/` are generated
   by `scripts/generate_lua_platform_v1_reference.py` from the exact CCB commit
   pinned in `config/lua-platform-v1-reference.yml`.

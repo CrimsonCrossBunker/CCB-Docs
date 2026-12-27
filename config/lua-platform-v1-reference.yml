@@ -24,57 +24,141 @@ hooks_page:
   id: api.lua.v1.hooks-reference
   slug: hooks-reference
   path: api/lua/v1/hooks-reference.md
-  order: 102
+  order: 123
+  group:
+    zh_CN: 内容与事件字典
+    en: Content & Events
   title:
-    zh_CN: 原生 Hooks 与事件字典 (ccb_hooks)
-    en: Native Hooks & Events Dictionary (ccb_hooks)
+    zh_CN: 游戏事件列表
+    en: Game Events & Hooks
 volumes:
   - id: api.lua.v1.reference.entrypoint-and-core
     slug: entrypoint-and-core
     path: api/lua/v1/reference/entrypoint-and-core.md
     order: 112
+    group:
+      zh_CN: 游戏脚本 API
+      en: Gameplay APIs
     title:
-      zh_CN: 入口与核心类型
-      en: Entrypoint and Core Types
-  - id: api.lua.v1.reference.content
-    slug: content
-    path: api/lua/v1/reference/content.md
-    order: 113
-    title:
-      zh_CN: 内容定义与构建器 (ccb.content)
-      en: Content Definitions and Builders (ccb.content)
-  - id: api.lua.v1.reference.runtime-and-events
-    slug: runtime-and-events
-    path: api/lua/v1/reference/runtime-and-events.md
-    order: 114
-    title:
-      zh_CN: 运行时与事件载荷 (ccb.runtime)
-      en: Runtime and Event Payloads (ccb.runtime)
+      zh_CN: 入口与基础类型
+      en: Entrypoint & Core Types
   - id: api.lua.v1.reference.services
     slug: services
     path: api/lua/v1/reference/services.md
+    order: 113
+    group:
+      zh_CN: 游戏脚本 API
+      en: Gameplay APIs
+    title:
+      zh_CN: 游戏接口总览
+      en: Gameplay Services Overview
+  - id: api.lua.v1.reference.services-characters
+    slug: services-characters
+    path: api/lua/v1/reference/services-characters.md
+    order: 114
+    group:
+      zh_CN: 游戏脚本 API
+      en: Gameplay APIs
+    title:
+      zh_CN: 角色与属性
+      en: Characters & Stats
+  - id: api.lua.v1.reference.services-combat
+    slug: services-combat
+    path: api/lua/v1/reference/services-combat.md
     order: 115
+    group:
+      zh_CN: 游戏脚本 API
+      en: Gameplay APIs
     title:
-      zh_CN: 领域服务接口 (ccb.services)
-      en: Domain Services (ccb.services)
-  - id: api.lua.v1.reference.dialogue
-    slug: dialogue
-    path: api/lua/v1/reference/dialogue.md
+      zh_CN: 战斗、怪物与法术
+      en: Combat, Monsters & Spells
+  - id: api.lua.v1.reference.services-items
+    slug: services-items
+    path: api/lua/v1/reference/services-items.md
     order: 116
+    group:
+      zh_CN: 游戏脚本 API
+      en: Gameplay APIs
     title:
-      zh_CN: NPC 对话系统 (ccb.dialogue)
-      en: NPC Dialogue System (ccb.dialogue)
+      zh_CN: 物品、背包与交易
+      en: Items, Inventory & Trade
+  - id: api.lua.v1.reference.services-world
+    slug: services-world
+    path: api/lua/v1/reference/services-world.md
+    order: 117
+    group:
+      zh_CN: 游戏脚本 API
+      en: Gameplay APIs
+    title:
+      zh_CN: 世界、地图与载具
+      en: World, Maps & Vehicles
+  - id: api.lua.v1.reference.services-npcs
+    slug: services-npcs
+    path: api/lua/v1/reference/services-npcs.md
+    order: 118
+    group:
+      zh_CN: 游戏脚本 API
+      en: Gameplay APIs
+    title:
+      zh_CN: NPC、派系与任务
+      en: NPCs, Factions & Missions
+  - id: api.lua.v1.reference.services-utility
+    slug: services-utility
+    path: api/lua/v1/reference/services-utility.md
+    order: 119
+    group:
+      zh_CN: 游戏脚本 API
+      en: Gameplay APIs
+    title:
+      zh_CN: 时间、弹窗与工具
+      en: Time, UI & Utilities
   - id: api.lua.v1.reference.state-tasks-presentation
     slug: state-tasks-presentation
     path: api/lua/v1/reference/state-tasks-presentation.md
-    order: 117
+    order: 120
+    group:
+      zh_CN: 游戏脚本 API
+      en: Gameplay APIs
     title:
-      zh_CN: 状态、任务与界面表现
-      en: State, Tasks, and Presentation
+      zh_CN: 存档、定时与弹窗
+      en: State, Tasks & UI
+  - id: api.lua.v1.reference.dialogue
+    slug: dialogue
+    path: api/lua/v1/reference/dialogue.md
+    order: 121
+    group:
+      zh_CN: 内容与事件字典
+      en: Content & Events
+    title:
+      zh_CN: NPC 对话接口
+      en: NPC Dialogue API
+  - id: api.lua.v1.reference.content
+    slug: content
+    path: api/lua/v1/reference/content.md
+    order: 122
+    group:
+      zh_CN: 内容与事件字典
+      en: Content & Events
+    title:
+      zh_CN: 定义游戏内容
+      en: Content Builders
+  - id: api.lua.v1.reference.runtime-and-events
+    slug: runtime-and-events
+    path: api/lua/v1/reference/runtime-and-events.md
+    order: 124
+    group:
+      zh_CN: 内容与事件字典
+      en: Content & Events
+    title:
+      zh_CN: 事件回调与数据
+      en: Runtime & Event Data
   - id: api.lua.v1.reference.class-index
     slug: class-index
     path: api/lua/v1/reference/class-index.md
-    order: 118
+    order: 129
+    group:
+      zh_CN: 旧版迁移与索引
+      en: Migration & Full Index
     title:
-      zh_CN: 完整类、函数与 A–Z 索引
-      en: Complete Class, Function & A–Z Index
+      zh_CN: 全部类与函数索引
+      en: A–Z Class & Function Index

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: build.overview
-title: Building CCB (CMake + Ninja + CMakePresets)
+title: Building CCB
 language: en
 status: active
 doc_type: how-to

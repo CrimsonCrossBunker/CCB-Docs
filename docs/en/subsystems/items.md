@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.items
-title: Items and Pockets Manual
+title: Items & Pockets
 language: en
 status: active
 doc_type: explanation

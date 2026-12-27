@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: contributing.core-dev-guide
-title: Core Development and Contribution Guide
+title: Core Engine Dev Guide
 language: en
 status: active
 doc_type: how-to

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.quickstart
-title: Build Your First Mod in 10 Minutes
+title: 10-Minute Quickstart
 language: en
 status: active
 doc_type: tutorial

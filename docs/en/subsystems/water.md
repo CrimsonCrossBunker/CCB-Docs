@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.water
-title: Finite Water and Environment Manual
+title: Finite Water & Physics
 language: en
 status: active
 doc_type: explanation

@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.hooks-state-and-coop
-title: 'Cookbook: Event Hooks, Interception, State & Co-op Multiplayer'
+title: Hooks, State & Co-op
 language: en
 status: active
 doc_type: how-to
@@ -42,7 +42,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: baf3367f1940cccc6d51c19c48c14359355cfa052c12a98b4f9a34cccbe34c79
+translation_source_fingerprint: 3f7f16f33f4388368587df8267f1bd36da9b81accad0c69ae03039b041b91008
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 depends_on: []

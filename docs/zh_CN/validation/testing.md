@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: validation.testing
-title: 三层测试金字塔与验证策略
+title: 三层测试与验证策略
 language: zh_CN
 status: active
 doc_type: how-to

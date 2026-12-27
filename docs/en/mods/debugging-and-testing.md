@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.debugging-and-testing
-title: Debugging Console, Hot Reload, LuaLS & Automated Testing
+title: Debug, Reload & Testing
 language: en
 status: active
 doc_type: tutorial

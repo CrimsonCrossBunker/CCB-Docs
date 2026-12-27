@@ -16,6 +16,88 @@ from generate_catalog import ROOT, load_catalog, public_url
 
 HEX_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
 MARKDOWN_IMAGE = re.compile(r"!\[([^\]]*)\]\([^\n)]+\)")
+BANNED_NAV_WORDS_ZH = (
+    "Cookbook",
+    "Cheatsheet",
+    "Lua Platform v1：",
+    "两阶段生命周期",
+    "领域服务",
+    "谓词动作",
+    "事件载荷",
+    "运行时架构",
+)
+BANNED_PROSE_PHRASES_ZH = (
+    "字段：设置或读取「",
+    "字段：「",
+    "数值配置：「",
+    "临时引用编号（`GameHandle`）：「",
+    "：字段。",
+    "文本或 ID：「",
+    "布尔开关：「",
+    "强类型游戏 ID：「",
+    "选项取值：「",
+    "列表数组：「",
+    "映射配置表：「",
+    "字段（可选）：",
+    "武术 arts",
+    "环境 models",
+    "「relocation」",
+    "「targeting」",
+    "「gameplay」",
+    "执行「",
+)
+MAX_ZH_NAV_TITLE_LEN = 16
+
+
+def strip_front_matter_and_fences(text: str) -> str:
+    """Remove YAML front matter and fenced code blocks before prose scanning."""
+    body = text
+    if body.startswith("---\n"):
+        end = body.find("\n---\n", 4)
+        if end >= 0:
+            body = body[end + len("\n---\n"):]
+    lines = []
+    in_fence = False
+    for line in body.splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            lines.append(line)
+    return "\n".join(lines)
+
+
+def check_writing_quality(catalog: dict) -> list[str]:
+    """Enforce Ren'Py-style clean nav titles, anti-slop prose, and hidden active badges."""
+    errors: list[str] = []
+    css = (ROOT / "docs/stylesheets/extra.css").read_text(encoding="utf-8")
+    if ".md-status--active" not in css or "display: none" not in css:
+        errors.append("docs/stylesheets/extra.css must hide .md-status--active badges")
+    for page in catalog["pages"]:
+        if page["status"] not in {"active", "stale"}:
+            continue
+        title = page["title"]
+        pid = page["id"]
+        lang = page["language"]
+        if any(ch in title for ch in ("(", ")", "（", "）")):
+            errors.append(f"{pid} ({lang}): nav title must not contain parentheses: {title}")
+        if lang == "zh_CN":
+            if len(title) > MAX_ZH_NAV_TITLE_LEN:
+                errors.append(
+                    f"{pid} (zh_CN): nav title exceeds {MAX_ZH_NAV_TITLE_LEN} chars: {title}"
+                )
+            for word in BANNED_NAV_WORDS_ZH:
+                if word in title:
+                    errors.append(f"{pid} (zh_CN): banned word '{word}' in nav title: {title}")
+            source = ROOT / "docs" / lang / page["path"]
+            if source.is_file():
+                prose = strip_front_matter_and_fences(source.read_text(encoding="utf-8"))
+                for phrase in BANNED_PROSE_PHRASES_ZH:
+                    if phrase in prose:
+                        errors.append(
+                            f"{source.relative_to(ROOT)}: banned robotic phrase '{phrase}'"
+                        )
+    return errors
 
 
 def html_path(site_dir: Path, page: dict) -> Path:
@@ -180,7 +262,11 @@ def check_rendered_page(catalog: dict, site_dir: Path, page: dict) -> list[str]:
 
 
 def check_site(catalog: dict, site_dir: Path) -> list[str]:
-    errors = check_contrast() + check_markdown_alt_text(catalog)
+    errors = (
+        check_contrast()
+        + check_markdown_alt_text(catalog)
+        + check_writing_quality(catalog)
+    )
     for page in catalog["pages"]:
         if page["status"] in {"active", "stale", "archived", "draft"}:
             errors.extend(check_rendered_page(catalog, site_dir, page))

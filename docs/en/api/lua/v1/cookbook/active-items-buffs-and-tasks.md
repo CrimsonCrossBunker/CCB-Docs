@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.platform-v1.cookbook.active-items-buffs-and-tasks
-title: 'Cookbook: Active Items, Effects, Mutations, CBMs, Spells & Tasks'
+title: Items, Spells & Effects
 language: en
 status: active
 doc_type: how-to
@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 18e1621cbb71c536a9a8bec80899e25b529f1594bb712d82d725e42b137875b1
+translation_source_fingerprint: cc14ae59b1212967822301fda1a750d9ac047b30891d3592621c4739224fd61f
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []

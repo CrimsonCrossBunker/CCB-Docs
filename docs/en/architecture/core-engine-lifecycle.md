@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.core-engine-lifecycle
-title: Core Engine Lifecycle and Turn Loop
+title: Engine Turn Loop
 language: en
 status: active
 doc_type: explanation

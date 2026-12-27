@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: mods.dialogue-and-mapgen
-title: Declarative NPC Dialogue & Scripted Mapgen
+title: NPC Dialogue & Mapgen
 language: en
 status: active
 doc_type: tutorial

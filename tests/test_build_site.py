@@ -72,6 +72,63 @@ class BuildSiteTests(unittest.TestCase):
             [{"Docs": [{"Active": "active.md"}]}],
         )
 
+    def test_navigation_groups_nest_items_and_preserve_ungrouped_order(self) -> None:
+        pages = [
+            {
+                "id": "home",
+                "title": "CCB Docs",
+                "path": "index.md",
+                "status": "active",
+                "nav": {"section": "Home", "order": 0},
+            },
+            {
+                "id": "api.index",
+                "title": "API Overview",
+                "path": "api/index.md",
+                "status": "active",
+                "nav": {"section": "API", "order": 10},
+            },
+            {
+                "id": "api.a",
+                "title": "Quickstart",
+                "path": "api/quickstart.md",
+                "status": "active",
+                "nav": {"section": "API", "group": "Start", "order": 11},
+            },
+            {
+                "id": "api.b",
+                "title": "Effects",
+                "path": "api/effects.md",
+                "status": "active",
+                "nav": {"section": "API", "group": "Gameplay", "order": 12},
+            },
+            {
+                "id": "api.c",
+                "title": "Cheatsheet",
+                "path": "api/cheatsheet.md",
+                "status": "active",
+                "nav": {"section": "API", "group": "Start", "order": 13},
+            },
+        ]
+        self.assertEqual(
+            navigation_for(pages),
+            [
+                {"Home": "index.md"},
+                {
+                    "API": [
+                        {"API Overview": "api/index.md"},
+                        {
+                            "Start": [
+                                {"Quickstart": "api/quickstart.md"},
+                                {"Cheatsheet": "api/cheatsheet.md"},
+                            ]
+                        },
+                        {"Gameplay": [{"Effects": "api/effects.md"}]},
+                    ]
+                },
+            ],
+        )
+
     def test_sitemap_has_complete_bilingual_alternates(self) -> None:
         catalog = load_catalog()
         with tempfile.TemporaryDirectory() as temporary:

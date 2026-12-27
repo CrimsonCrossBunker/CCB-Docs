@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: resources.tiles
-title: Tileset
+title: 贴图集
 language: zh_CN
 status: active
 doc_type: reference

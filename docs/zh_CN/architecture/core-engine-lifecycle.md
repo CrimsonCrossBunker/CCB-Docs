@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: architecture.core-engine-lifecycle
-title: 核心引擎生命周期与回合循环
+title: 核心引擎回合循环
 language: zh_CN
 status: active
 doc_type: explanation

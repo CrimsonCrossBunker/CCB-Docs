@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: subsystems.water
-title: 有限水体与环境物理系统技术手册
+title: 有限水体与环境
 language: zh_CN
 status: active
 doc_type: explanation

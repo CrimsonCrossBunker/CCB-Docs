@@ -4,7 +4,7 @@
   "pages": [
     {
       "id": "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks",
-      "title": "Cookbook: Active Items, Effects, Mutations, CBMs, Spells & Tasks",
+      "title": "Items, Spells & Effects",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -50,7 +50,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "18e1621cbb71c536a9a8bec80899e25b529f1594bb712d82d725e42b137875b1",
+      "translation_source_fingerprint": "cc14ae59b1212967822301fda1a750d9ac047b30891d3592621c4739224fd61f",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -72,7 +72,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks",
-      "title": "Cookbook：主动道具、增益效果、突变、CBM、法术与定时任务",
+      "title": "做道具、法术和效果",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -118,7 +118,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "18e1621cbb71c536a9a8bec80899e25b529f1594bb712d82d725e42b137875b1",
+      "translation_source_fingerprint": "cc14ae59b1212967822301fda1a750d9ac047b30891d3592621c4739224fd61f",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -140,7 +140,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
-      "title": "Cookbook: Migrating CDDA JSON + EOC to CCB Lua Platform v1",
+      "title": "Migrating from CDDA",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -183,7 +183,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "607519c7413eb7c467e787b4a70e8326e27b9a7da6e2e3077ecadfe415ce0795",
+      "translation_source_fingerprint": "cd22666f8c3832ed5db3c214d9667ce5b53b4c53b402261996ea3fdc48ba6f58",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -205,7 +205,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
-      "title": "Cookbook：CDDA JSON + EOC 迁入 CCB Lua 速查表",
+      "title": "从 CDDA 迁移过来",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -248,7 +248,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "607519c7413eb7c467e787b4a70e8326e27b9a7da6e2e3077ecadfe415ce0795",
+      "translation_source_fingerprint": "cd22666f8c3832ed5db3c214d9667ce5b53b4c53b402261996ea3fdc48ba6f58",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -270,7 +270,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.dialogue-and-missions",
-      "title": "Cookbook: NPC Dialogue Trees, Factions, Camps & Missions",
+      "title": "Dialogue & Missions",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -313,7 +313,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b433f209e5c4fe7545bb5e2c039929490bfab6821f1a0c2db186b24f933ef974",
+      "translation_source_fingerprint": "61e7110aa27cbb7f3b0fa870f06ca0011b975cb049c64174cb75010abba07fb8",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -335,7 +335,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.dialogue-and-missions",
-      "title": "Cookbook：NPC 对话树、阵营、营地与任务",
+      "title": "做 NPC 对话和任务",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -378,7 +378,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b433f209e5c4fe7545bb5e2c039929490bfab6821f1a0c2db186b24f933ef974",
+      "translation_source_fingerprint": "61e7110aa27cbb7f3b0fa870f06ca0011b975cb049c64174cb75010abba07fb8",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -400,7 +400,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.hooks-state-and-coop",
-      "title": "Cookbook: Event Hooks, Interception, State & Co-op Multiplayer",
+      "title": "Hooks, State & Co-op",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -447,7 +447,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "baf3367f1940cccc6d51c19c48c14359355cfa052c12a98b4f9a34cccbe34c79",
+      "translation_source_fingerprint": "3f7f16f33f4388368587df8267f1bd36da9b81accad0c69ae03039b041b91008",
       "prerequisites": [
         "api.lua.platform-v1.lifecycle-and-architecture"
       ],
@@ -469,7 +469,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.hooks-state-and-coop",
-      "title": "Cookbook：事件钩子、交互拦截、持久状态与多人协同",
+      "title": "事件、存档与联机",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -516,7 +516,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "baf3367f1940cccc6d51c19c48c14359355cfa052c12a98b4f9a34cccbe34c79",
+      "translation_source_fingerprint": "3f7f16f33f4388368587df8267f1bd36da9b81accad0c69ae03039b041b91008",
       "prerequisites": [
         "api.lua.platform-v1.lifecycle-and-architecture"
       ],
@@ -538,7 +538,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.items-and-recipes",
-      "title": "Cookbook: Items, Armor, Multi-Pockets, Recipes & Construction",
+      "title": "Items, Armor & Recipes",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -581,7 +581,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4f9e8c7252817ee34d5061b70acd5ce6841050e142108e490aa0bc2421f8aa5d",
+      "translation_source_fingerprint": "b209819bb85e6359928fa28bee2cd4fdc5876eddc272b5d340a2957144a524ef",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -603,7 +603,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.items-and-recipes",
-      "title": "Cookbook：物品、护甲、多口袋与配方/建造",
+      "title": "做物品、护甲和配方",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -646,7 +646,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4f9e8c7252817ee34d5061b70acd5ce6841050e142108e490aa0bc2421f8aa5d",
+      "translation_source_fingerprint": "b209819bb85e6359928fa28bee2cd4fdc5876eddc272b5d340a2957144a524ef",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -668,7 +668,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.monsters-and-mapgen",
-      "title": "Cookbook: Monsters, Special Attacks, Item Groups & Mapgen",
+      "title": "Monsters, Loot & Mapgen",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -712,7 +712,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6999ce0bd12ec931c8232f250404feae418614a4ae0486987807f80b3d9f820e",
+      "translation_source_fingerprint": "68fafac7fcb59e22b9d377c690cf0842dc3c6a2d171fffd5386c12b346e8c5d3",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -734,7 +734,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.monsters-and-mapgen",
-      "title": "Cookbook：怪物、特殊攻击、掉落组与地图生成",
+      "title": "做怪物、掉落和地图",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -778,7 +778,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6999ce0bd12ec931c8232f250404feae418614a4ae0486987807f80b3d9f820e",
+      "translation_source_fingerprint": "68fafac7fcb59e22b9d377c690cf0842dc3c6a2d171fffd5386c12b346e8c5d3",
       "prerequisites": [
         "api.lua.platform-v1.overview"
       ],
@@ -800,7 +800,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
-      "title": "Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula Handlers",
+      "title": "Legacy Mod Migration",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -845,7 +845,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "17be2481000b4897b7192e5201413e33013ad6f06bc1804509629b6183330f02",
+      "translation_source_fingerprint": "0cd6696a3405da0fa16de30620f4846b9dd2b93fb7fe817cf99d3619952eac1f",
       "prerequisites": [
         "api.lua.v1.reference.native-hooks",
         "api.lua.v1.reference.declarative-dialogue",
@@ -869,7 +869,7 @@
     },
     {
       "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
-      "title": "Cookbook：第三方 Mod 迁移至原生 Hook、类型化规则与公式处理器",
+      "title": "旧版 Mod 迁移指南",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -914,7 +914,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "17be2481000b4897b7192e5201413e33013ad6f06bc1804509629b6183330f02",
+      "translation_source_fingerprint": "0cd6696a3405da0fa16de30620f4846b9dd2b93fb7fe817cf99d3619952eac1f",
       "prerequisites": [
         "api.lua.v1.reference.native-hooks",
         "api.lua.v1.reference.declarative-dialogue",
@@ -938,7 +938,7 @@
     },
     {
       "id": "api.lua.platform-v1.lifecycle-and-architecture",
-      "title": "Lua Platform v1: Two-Stage Lifecycle & Runtime Architecture",
+      "title": "Load Order & Saves",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -1004,7 +1004,7 @@
     },
     {
       "id": "api.lua.platform-v1.lifecycle-and-architecture",
-      "title": "Lua Platform v1：两阶段生命周期与运行时架构",
+      "title": "加载顺序与存档规则",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "api.lua.platform-v1.overview",
-      "title": "Lua Platform v1: Quickstart",
+      "title": "Script Quickstart",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -1116,7 +1116,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a306a45b187dbd99ac0c6ef69bb98a71a9a3d0f01bfb55b177beb4976adc5127",
+      "translation_source_fingerprint": "cd58d16cc26e79e4a975074366a671193909957811ce2233ad052fad865bea30",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -1140,7 +1140,7 @@
     },
     {
       "id": "api.lua.platform-v1.overview",
-      "title": "Lua Platform v1：从零到运行",
+      "title": "10 分钟跑通脚本",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "tutorial",
@@ -1186,7 +1186,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a306a45b187dbd99ac0c6ef69bb98a71a9a3d0f01bfb55b177beb4976adc5127",
+      "translation_source_fingerprint": "cd58d16cc26e79e4a975074366a671193909957811ce2233ad052fad865bea30",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -1210,7 +1210,7 @@
     },
     {
       "id": "api.lua.v1.cheatsheet",
-      "title": "Mod API Cheatsheet (Lua Platform v1)",
+      "title": "Quick Cheatsheet",
       "language": "en",
       "status": "active",
       "doc_type": "reference",
@@ -1272,7 +1272,7 @@
     },
     {
       "id": "api.lua.v1.cheatsheet",
-      "title": "Mod API 快速速查表（Cheatsheet）",
+      "title": "常用写法速查",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "reference",
@@ -1334,7 +1334,7 @@
     },
     {
       "id": "api.lua.v1.hooks-reference",
-      "title": "Native Hooks & Events Dictionary (ccb_hooks)",
+      "title": "Game Events & Hooks",
       "language": "en",
       "status": "active",
       "doc_type": "generated-api",
@@ -1380,7 +1380,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "65cefe25f66120c9326520d410e99b3f229d1fcc7515031f21e0eafd8f9bc65f",
+      "translation_source_fingerprint": "d027c10e548ba335646c20a7caca4ba8d815e1a45699c4d71aca3489a954d71d",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1402,7 +1402,7 @@
     },
     {
       "id": "api.lua.v1.hooks-reference",
-      "title": "原生 Hooks 与事件字典 (ccb_hooks)",
+      "title": "游戏事件列表",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "generated-api",
@@ -1448,7 +1448,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "65cefe25f66120c9326520d410e99b3f229d1fcc7515031f21e0eafd8f9bc65f",
+      "translation_source_fingerprint": "d027c10e548ba335646c20a7caca4ba8d815e1a45699c4d71aca3489a954d71d",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1470,7 +1470,7 @@
     },
     {
       "id": "api.lua.v1.index",
-      "title": "Mod API Dictionary Overview (Lua Platform v1)",
+      "title": "Mod API Overview",
       "language": "en",
       "status": "active",
       "doc_type": "reference",
@@ -1510,7 +1510,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e1abde1ad058aec131455cf6775523887198de41b88f6918fdd07e3bb7c8a509",
+      "translation_source_fingerprint": "66e51e142e7baee65aa1baa31dbd85331c1545b83d1de6a0726981ac2a7113bd",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -1530,7 +1530,7 @@
     },
     {
       "id": "api.lua.v1.index",
-      "title": "Mod API 字典总览（Lua Platform v1）",
+      "title": "Mod API 首页",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "reference",
@@ -1570,7 +1570,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e1abde1ad058aec131455cf6775523887198de41b88f6918fdd07e3bb7c8a509",
+      "translation_source_fingerprint": "66e51e142e7baee65aa1baa31dbd85331c1545b83d1de6a0726981ac2a7113bd",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -1590,7 +1590,7 @@
     },
     {
       "id": "api.lua.v1.reference.class-index",
-      "title": "Complete Class, Function & A–Z Index",
+      "title": "A–Z Class & Function Index",
       "language": "en",
       "status": "active",
       "doc_type": "generated-api",
@@ -1628,7 +1628,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "fddb73febc6de09aca8b443f9d4cecb7de1024f659d567339f6b4b6514656457",
+      "translation_source_fingerprint": "0eb6d3bc4c29d98d558c5a6ecb8804f774fea58e7cf5a8a2d9c270ab41e93005",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1650,7 +1650,7 @@
     },
     {
       "id": "api.lua.v1.reference.class-index",
-      "title": "完整类、函数与 A–Z 索引",
+      "title": "全部类与函数索引",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "generated-api",
@@ -1688,7 +1688,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "fddb73febc6de09aca8b443f9d4cecb7de1024f659d567339f6b4b6514656457",
+      "translation_source_fingerprint": "0eb6d3bc4c29d98d558c5a6ecb8804f774fea58e7cf5a8a2d9c270ab41e93005",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1710,7 +1710,7 @@
     },
     {
       "id": "api.lua.v1.reference.content",
-      "title": "Content Definitions and Builders (ccb.content)",
+      "title": "Content Builders",
       "language": "en",
       "status": "active",
       "doc_type": "generated-api",
@@ -1747,7 +1747,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d8f8ba65c8fe82e85ee6039d68f62174298133c746efbaf1a8b4f2f18727f113",
+      "translation_source_fingerprint": "a24b5f4852c02f16ccf8e0482e9d5ffa49a327f0e861769dbdc73e4a9898391e",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1769,7 +1769,7 @@
     },
     {
       "id": "api.lua.v1.reference.content",
-      "title": "内容定义与构建器 (ccb.content)",
+      "title": "定义游戏内容",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "generated-api",
@@ -1806,7 +1806,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d8f8ba65c8fe82e85ee6039d68f62174298133c746efbaf1a8b4f2f18727f113",
+      "translation_source_fingerprint": "a24b5f4852c02f16ccf8e0482e9d5ffa49a327f0e861769dbdc73e4a9898391e",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1828,7 +1828,7 @@
     },
     {
       "id": "api.lua.v1.reference.declarative-dialogue",
-      "title": "Declarative Dialogue, Missions, & Widget Predicates Reference",
+      "title": "Dialogue Conditions & Actions",
       "language": "en",
       "status": "active",
       "doc_type": "reference",
@@ -1896,7 +1896,7 @@
     },
     {
       "id": "api.lua.v1.reference.declarative-dialogue",
-      "title": "声明式对话、任务与 Widget 谓词动作参考",
+      "title": "对话条件与动作列表",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "reference",
@@ -1964,7 +1964,7 @@
     },
     {
       "id": "api.lua.v1.reference.dialogue",
-      "title": "NPC Dialogue System (ccb.dialogue)",
+      "title": "NPC Dialogue API",
       "language": "en",
       "status": "active",
       "doc_type": "generated-api",
@@ -2001,7 +2001,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "56b56bcae70e99eccccbec395e6d4f453bd71efe9d689629cb5a82d698e7af96",
+      "translation_source_fingerprint": "29707f332098cb5b39049cbe3f2fdc1161d41b912172c00d1cbbd527e9ef3166",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2023,7 +2023,7 @@
     },
     {
       "id": "api.lua.v1.reference.dialogue",
-      "title": "NPC 对话系统 (ccb.dialogue)",
+      "title": "NPC 对话接口",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "generated-api",
@@ -2060,7 +2060,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "56b56bcae70e99eccccbec395e6d4f453bd71efe9d689629cb5a82d698e7af96",
+      "translation_source_fingerprint": "29707f332098cb5b39049cbe3f2fdc1161d41b912172c00d1cbbd527e9ef3166",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2082,7 +2082,7 @@
     },
     {
       "id": "api.lua.v1.reference.entrypoint-and-core",
-      "title": "Entrypoint and Core Types",
+      "title": "Entrypoint & Core Types",
       "language": "en",
       "status": "active",
       "doc_type": "generated-api",
@@ -2119,7 +2119,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6d7f9d0be01b8d5d8c1ccbd7dd0723a1f80620fa1771682b88476af10d674b31",
+      "translation_source_fingerprint": "c78ff3f4d7e1c26dcf5c446beb04cacc2815f796163601a06791607e1f4d6313",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2141,7 +2141,7 @@
     },
     {
       "id": "api.lua.v1.reference.entrypoint-and-core",
-      "title": "入口与核心类型",
+      "title": "入口与基础类型",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "generated-api",
@@ -2178,7 +2178,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6d7f9d0be01b8d5d8c1ccbd7dd0723a1f80620fa1771682b88476af10d674b31",
+      "translation_source_fingerprint": "c78ff3f4d7e1c26dcf5c446beb04cacc2815f796163601a06791607e1f4d6313",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2200,7 +2200,7 @@
     },
     {
       "id": "api.lua.v1.reference.native-hooks",
-      "title": "Native Hook Engine, Standard Modules & Domain Handlers Reference",
+      "title": "Hooks & Std Modules",
       "language": "en",
       "status": "active",
       "doc_type": "reference",
@@ -2269,7 +2269,7 @@
     },
     {
       "id": "api.lua.v1.reference.native-hooks",
-      "title": "原生 Hook 引擎、标准库模块与领域处理器参考",
+      "title": "钩子进阶与工具库",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "reference",
@@ -2338,7 +2338,7 @@
     },
     {
       "id": "api.lua.v1.reference.runtime-and-events",
-      "title": "Runtime and Event Payloads (ccb.runtime)",
+      "title": "Runtime & Event Data",
       "language": "en",
       "status": "active",
       "doc_type": "generated-api",
@@ -2375,7 +2375,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "dc569406e059af9c88ad5dd4cb59e1386ba556f6092e9aa7d6bacfc120a2cd75",
+      "translation_source_fingerprint": "683a37c61d6fee6a6fcb11a74a6df7cdf2726c8a905b5ccda6f0e0af6c7263f0",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2397,7 +2397,7 @@
     },
     {
       "id": "api.lua.v1.reference.runtime-and-events",
-      "title": "运行时与事件载荷 (ccb.runtime)",
+      "title": "事件回调与数据",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "generated-api",
@@ -2434,7 +2434,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "dc569406e059af9c88ad5dd4cb59e1386ba556f6092e9aa7d6bacfc120a2cd75",
+      "translation_source_fingerprint": "683a37c61d6fee6a6fcb11a74a6df7cdf2726c8a905b5ccda6f0e0af6c7263f0",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2456,7 +2456,7 @@
     },
     {
       "id": "api.lua.v1.reference.services",
-      "title": "Domain Services (ccb.services)",
+      "title": "Gameplay Services Overview",
       "language": "en",
       "status": "active",
       "doc_type": "generated-api",
@@ -2493,7 +2493,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "98e575cb41147b0c0de408f623e7642ad79735121d74908eab4cf4b219be7b4e",
+      "translation_source_fingerprint": "1684eae77f8a2382a9e7332c9b7e232dc4888ce96b59ffcd8cee6a54feffe0da",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2515,7 +2515,7 @@
     },
     {
       "id": "api.lua.v1.reference.services",
-      "title": "领域服务接口 (ccb.services)",
+      "title": "游戏接口总览",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "generated-api",
@@ -2552,7 +2552,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "98e575cb41147b0c0de408f623e7642ad79735121d74908eab4cf4b219be7b4e",
+      "translation_source_fingerprint": "1684eae77f8a2382a9e7332c9b7e232dc4888ce96b59ffcd8cee6a54feffe0da",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2573,8 +2573,244 @@
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/"
     },
     {
+      "id": "api.lua.v1.reference.services-characters",
+      "title": "Characters & Stats",
+      "language": "en",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "7c918c321be5364286a2b3ce34d84820897ac2714f3261b7de78e0c2335e521c",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-characters.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-characters",
+      "title": "角色与属性",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "7c918c321be5364286a2b3ce34d84820897ac2714f3261b7de78e0c2335e521c",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-characters.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-combat",
+      "title": "Combat, Monsters & Spells",
+      "language": "en",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "a9743341c431c276d83106aecbdfda9695afa17cd4ae34e42ea1a559b6988bc2",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-combat.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-combat",
+      "title": "战斗、怪物与法术",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "a9743341c431c276d83106aecbdfda9695afa17cd4ae34e42ea1a559b6988bc2",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-combat.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/"
+    },
+    {
       "id": "api.lua.v1.reference.services-contracts",
-      "title": "ccb.services Return Values & Pitfalls Guide",
+      "title": "Return Values & Pitfalls",
       "language": "en",
       "status": "active",
       "doc_type": "reference",
@@ -2646,7 +2882,7 @@
     },
     {
       "id": "api.lua.v1.reference.services-contracts",
-      "title": "ccb.services 返回值与常见踩坑指南",
+      "title": "接口返回值与常见坑",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "reference",
@@ -2717,8 +2953,8 @@
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/"
     },
     {
-      "id": "api.lua.v1.reference.state-tasks-presentation",
-      "title": "State, Tasks, and Presentation",
+      "id": "api.lua.v1.reference.services-items",
+      "title": "Items, Inventory & Trade",
       "language": "en",
       "status": "active",
       "doc_type": "generated-api",
@@ -2755,7 +2991,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d6309fecde87415dc1750fe79de812f70e877b43dbcb86c8339a0af6bdb23be4",
+      "translation_source_fingerprint": "154d159c7a80291bb432b3d3279f958217e2ecb00034cb081c94cb6c0a96d6b5",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2772,12 +3008,12 @@
       "risk_level": "high",
       "pending_source_pr": null,
       "stale_reason": null,
-      "path": "api/lua/v1/reference/state-tasks-presentation.md",
-      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/"
+      "path": "api/lua/v1/reference/services-items.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/"
     },
     {
-      "id": "api.lua.v1.reference.state-tasks-presentation",
-      "title": "状态、任务与界面表现",
+      "id": "api.lua.v1.reference.services-items",
+      "title": "物品、背包与交易",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "generated-api",
@@ -2814,7 +3050,479 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d6309fecde87415dc1750fe79de812f70e877b43dbcb86c8339a0af6bdb23be4",
+      "translation_source_fingerprint": "154d159c7a80291bb432b3d3279f958217e2ecb00034cb081c94cb6c0a96d6b5",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-items.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-npcs",
+      "title": "NPCs, Factions & Missions",
+      "language": "en",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "b3a65f3f73d57cb36b93e9b630be392bc44164053eabc6a8b4c544d41a4eec93",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-npcs.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-npcs",
+      "title": "NPC、派系与任务",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "b3a65f3f73d57cb36b93e9b630be392bc44164053eabc6a8b4c544d41a4eec93",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-npcs.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-utility",
+      "title": "Time, UI & Utilities",
+      "language": "en",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "64348747467045b4b2c11df21948e88c1d2fddcf239efdbe6299712f957f457c",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-utility.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-utility",
+      "title": "时间、弹窗与工具",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "64348747467045b4b2c11df21948e88c1d2fddcf239efdbe6299712f957f457c",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-utility.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-world",
+      "title": "World, Maps & Vehicles",
+      "language": "en",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "a044f733e9b5c2c7656bdcdd9b75ad71758596bfb033dcdbb86be8f1a1e45b74",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-world.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/"
+    },
+    {
+      "id": "api.lua.v1.reference.services-world",
+      "title": "世界、地图与载具",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "a044f733e9b5c2c7656bdcdd9b75ad71758596bfb033dcdbb86be8f1a1e45b74",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/services-world.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/"
+    },
+    {
+      "id": "api.lua.v1.reference.state-tasks-presentation",
+      "title": "State, Tasks & UI",
+      "language": "en",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "8917568375b248c1eeb17dee8007d5919cd44197ab470ffe828fc9b17446d80b",
+      "prerequisites": [
+        "api.lua.v1.index"
+      ],
+      "depends_on": [],
+      "redirect_from": [],
+      "supersedes": [],
+      "license": "CC-BY-SA-3.0",
+      "attribution": "Generated from CCB Lua Platform v1 contracts; CCB contributors retain source attribution.",
+      "example_validation_ids": [],
+      "api_version": "1",
+      "deprecated": false,
+      "deprecation_replacement": null,
+      "risk_group": "lua-api",
+      "risk_level": "high",
+      "pending_source_pr": null,
+      "stale_reason": null,
+      "path": "api/lua/v1/reference/state-tasks-presentation.md",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/"
+    },
+    {
+      "id": "api.lua.v1.reference.state-tasks-presentation",
+      "title": "存档、定时与弹窗",
+      "language": "zh_CN",
+      "status": "active",
+      "doc_type": "generated-api",
+      "audiences": [
+        "mod-author",
+        "api-user",
+        "experienced-contributor"
+      ],
+      "owners": [
+        "CCB Lua API maintainers"
+      ],
+      "reviewers": [
+        "Documentation reviewers",
+        "Lua API reviewers"
+      ],
+      "review_interval_days": 30,
+      "last_human_reviewer": "LYHGLYTX",
+      "source_paths": [
+        "data/lua/reference/ccb_platform_api_v1.json",
+        "data/lua/types/ccb_platform_v1.d.lua"
+      ],
+      "source_symbols": [
+        "CcbPlatformV1",
+        "ModDefinition"
+      ],
+      "source_queries": [],
+      "source_fingerprint": "319bc9dc97be7e8e8782cebe3c1fbfb2a47a80571a14c49d66fe0f2ddc92a81f",
+      "authority": "api-contract",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
+      "generated": true,
+      "generated_by": "scripts/generate_lua_platform_v1_reference.py",
+      "include_in_search": true,
+      "include_in_ai_index": true,
+      "translation_status": "current",
+      "translation_stale_since": null,
+      "translation_source_fingerprint": "8917568375b248c1eeb17dee8007d5919cd44197ab470ffe828fc9b17446d80b",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2836,7 +3544,7 @@
     },
     {
       "id": "architecture.core-engine-lifecycle",
-      "title": "Core Engine Lifecycle and Turn Loop",
+      "title": "Engine Turn Loop",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -2905,7 +3613,7 @@
     },
     {
       "id": "architecture.core-engine-lifecycle",
-      "title": "核心引擎生命周期与回合循环",
+      "title": "核心引擎回合循环",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -3114,7 +3822,7 @@
     },
     {
       "id": "architecture.overview",
-      "title": "CCB Project Architecture and 4-Layer Boundary",
+      "title": "Architecture & Layers",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -3184,7 +3892,7 @@
     },
     {
       "id": "architecture.overview",
-      "title": "CCB 项目架构与四层边界",
+      "title": "项目架构与四层边界",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -3510,7 +4218,7 @@
     },
     {
       "id": "architecture.subsystems-deep-dive",
-      "title": "Core Engine Subsystems Deep Dive",
+      "title": "Subsystems Deep Dive",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -3581,7 +4289,7 @@
     },
     {
       "id": "architecture.subsystems-deep-dive",
-      "title": "核心引擎子系统深度剖析",
+      "title": "核心子系统概览",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -3652,7 +4360,7 @@
     },
     {
       "id": "build.overview",
-      "title": "Building CCB (CMake + Ninja + CMakePresets)",
+      "title": "Building CCB",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -3730,7 +4438,7 @@
     },
     {
       "id": "build.overview",
-      "title": "构建 CCB（CMake + Ninja + CMakePresets）",
+      "title": "构建 CCB",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -3968,7 +4676,7 @@
     },
     {
       "id": "contributing.core-dev-guide",
-      "title": "Core Development and Contribution Guide",
+      "title": "Core Engine Dev Guide",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -4052,7 +4760,7 @@
     },
     {
       "id": "contributing.core-dev-guide",
-      "title": "游戏本体核心开发与贡献指南",
+      "title": "参与本体开发",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -4254,7 +4962,7 @@
     },
     {
       "id": "contributing.localization",
-      "title": "Localization & Crowdin Translation Guide",
+      "title": "Localization & Crowdin",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -4320,7 +5028,7 @@
     },
     {
       "id": "contributing.localization",
-      "title": "本地化与 Crowdin 翻译指南",
+      "title": "多语言翻译指南",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -4386,7 +5094,7 @@
     },
     {
       "id": "contributing.responsible-human",
-      "title": "Responsible human and AI-assisted contributions",
+      "title": "Responsible Human Policy",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -4442,7 +5150,7 @@
     },
     {
       "id": "contributing.responsible-human",
-      "title": "Responsible human 与 AI 辅助贡献",
+      "title": "贡献责任人规则",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -5006,7 +5714,7 @@
     },
     {
       "id": "cpp.crafting-reservations-sync",
-      "title": "Draft: crafting reservations and temporary inventory",
+      "title": "Crafting Reservations Draft",
       "language": "en",
       "status": "draft",
       "doc_type": "reference",
@@ -5077,7 +5785,7 @@
     },
     {
       "id": "cpp.crafting-reservations-sync",
-      "title": "制作材料预留与临时库存同步草稿",
+      "title": "制作材料预留同步草稿",
       "language": "zh_CN",
       "status": "draft",
       "doc_type": "reference",
@@ -6722,7 +7430,7 @@
     },
     {
       "id": "cpp.native-binding-guide",
-      "title": "C++ Engine Native Binding and Lua Export Guide",
+      "title": "C++ Native Lua Bindings",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -6794,7 +7502,7 @@
     },
     {
       "id": "cpp.native-binding-guide",
-      "title": "C++ 引擎底层 Native 绑定与 Lua 导出指南",
+      "title": "C++ 原生 Lua 绑定",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -7770,7 +8478,7 @@
     },
     {
       "id": "getting-started.common-tasks",
-      "title": "Common Development & Mod Tasks",
+      "title": "Common Tasks",
       "language": "en",
       "status": "active",
       "doc_type": "reference",
@@ -7840,7 +8548,7 @@
     },
     {
       "id": "getting-started.common-tasks",
-      "title": "常见开发与 Mod 任务速查",
+      "title": "常见任务速查",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "reference",
@@ -8044,7 +8752,7 @@
     },
     {
       "id": "getting-started.first-contribution",
-      "title": "Your First Contribution (3-Track Onboarding)",
+      "title": "First Contribution",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -8116,7 +8824,7 @@
     },
     {
       "id": "getting-started.first-contribution",
-      "title": "第一次贡献（三轨新人导航）",
+      "title": "新人参与指南",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "tutorial",
@@ -8188,7 +8896,7 @@
     },
     {
       "id": "getting-started.install-and-run",
-      "title": "Install, Run & Troubleshooting",
+      "title": "Install & Troubleshoot",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -8251,7 +8959,7 @@
     },
     {
       "id": "getting-started.install-and-run",
-      "title": "安装、运行与常见问题排障",
+      "title": "安装、运行与排障",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -8595,7 +9303,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "75f14159d784e9736c5b20327a537f854526d34a431d9b78c2f1c50cd2f619e4",
+      "translation_source_fingerprint": "7aebaa4dd90224bf03421b77b214b28a9dcf5049b071a85a1eb8cb96bc1e9c7d",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -8658,7 +9366,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "75f14159d784e9736c5b20327a537f854526d34a431d9b78c2f1c50cd2f619e4",
+      "translation_source_fingerprint": "7aebaa4dd90224bf03421b77b214b28a9dcf5049b071a85a1eb8cb96bc1e9c7d",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -8918,7 +9626,7 @@
     },
     {
       "id": "mods.content-data-lua",
-      "title": "Declarative Content with .data.lua",
+      "title": "Items, Recipes & Monsters",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -8987,7 +9695,7 @@
     },
     {
       "id": "mods.content-data-lua",
-      "title": "使用 .data.lua 定义声明式内容",
+      "title": "添加物品、配方与怪物",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "tutorial",
@@ -9056,7 +9764,7 @@
     },
     {
       "id": "mods.debugging-and-testing",
-      "title": "Debugging Console, Hot Reload, LuaLS & Automated Testing",
+      "title": "Debug, Reload & Testing",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -9128,7 +9836,7 @@
     },
     {
       "id": "mods.debugging-and-testing",
-      "title": "调试控制台、热重载、IDE 补全与自动化测试",
+      "title": "调试、热重载与补全",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "tutorial",
@@ -9200,7 +9908,7 @@
     },
     {
       "id": "mods.dialogue-and-mapgen",
-      "title": "Declarative NPC Dialogue & Scripted Mapgen",
+      "title": "NPC Dialogue & Mapgen",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -9265,7 +9973,7 @@
     },
     {
       "id": "mods.dialogue-and-mapgen",
-      "title": "声明式 NPC 对话与脚本化地图生成",
+      "title": "NPC 对话与地图生成",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "tutorial",
@@ -9330,7 +10038,7 @@
     },
     {
       "id": "mods.index",
-      "title": "Modding Learning Roadmap",
+      "title": "Mod Tutorials",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -9367,7 +10075,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4ad87f9b697a163432b2192b7475a1138df0a223fc0c625d89a5ca024b445e97",
+      "translation_source_fingerprint": "1386a3d8e8f70c010f2621228cf8e112bd2d1b07910809ddf2e88ede77299e42",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -9387,7 +10095,7 @@
     },
     {
       "id": "mods.index",
-      "title": "Mod 开发学习路线图",
+      "title": "Mod 教程目录",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "tutorial",
@@ -9424,7 +10132,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4ad87f9b697a163432b2192b7475a1138df0a223fc0c625d89a5ca024b445e97",
+      "translation_source_fingerprint": "1386a3d8e8f70c010f2621228cf8e112bd2d1b07910809ddf2e88ede77299e42",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -9444,7 +10152,7 @@
     },
     {
       "id": "mods.native-hooks-and-events",
-      "title": "Native Hook Engine & Event-Driven Modding",
+      "title": "Events & Hooks",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -9510,7 +10218,7 @@
     },
     {
       "id": "mods.native-hooks-and-events",
-      "title": "原生 Hook 引擎与事件驱动开发",
+      "title": "监听游戏事件",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "tutorial",
@@ -9576,7 +10284,7 @@
     },
     {
       "id": "mods.quickstart",
-      "title": "Build Your First Mod in 10 Minutes",
+      "title": "10-Minute Quickstart",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -9706,7 +10414,7 @@
     },
     {
       "id": "mods.scripting-and-services",
-      "title": "Gameplay Logic with require(\"ccb\")",
+      "title": "Scripting Gameplay Logic",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -9770,7 +10478,7 @@
     },
     {
       "id": "mods.scripting-and-services",
-      "title": "用 require(\"ccb\") 编写玩法逻辑",
+      "title": "给游戏写逻辑",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "tutorial",
@@ -9950,7 +10658,7 @@
     },
     {
       "id": "operations.crash-reports",
-      "title": "Crash reports and symbols",
+      "title": "Crash Reports & Symbols",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -10012,7 +10720,7 @@
     },
     {
       "id": "operations.crash-reports",
-      "title": "Crash report 与 symbol",
+      "title": "崩溃报告与符号表",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -10328,7 +11036,7 @@
     },
     {
       "id": "operations.release-assets-sync",
-      "title": "Draft: Android sound and translation release archive",
+      "title": "Release Assets Draft",
       "language": "en",
       "status": "draft",
       "doc_type": "how-to",
@@ -10389,7 +11097,7 @@
     },
     {
       "id": "operations.release-assets-sync",
-      "title": "Android 音效与翻译包发布草稿",
+      "title": "发布资源包同步草稿",
       "language": "zh_CN",
       "status": "draft",
       "doc_type": "how-to",
@@ -11836,7 +12544,7 @@
     },
     {
       "id": "resources.sound",
-      "title": "Sound and soundpacks",
+      "title": "Sound & Soundpacks",
       "language": "en",
       "status": "active",
       "doc_type": "reference",
@@ -11900,7 +12608,7 @@
     },
     {
       "id": "resources.sound",
-      "title": "Sound 与 soundpack",
+      "title": "音效与音效包",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "reference",
@@ -12027,7 +12735,7 @@
     },
     {
       "id": "resources.tiles",
-      "title": "Tileset",
+      "title": "贴图集",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "reference",
@@ -12220,7 +12928,7 @@
     },
     {
       "id": "subsystems.character",
-      "title": "Characters and Creatures Manual",
+      "title": "Characters & Creatures",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -12289,7 +12997,7 @@
     },
     {
       "id": "subsystems.character",
-      "title": "角色与生物系统技术手册",
+      "title": "角色与生物系统",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -12358,7 +13066,7 @@
     },
     {
       "id": "subsystems.combat",
-      "title": "Combat and Damage Manual",
+      "title": "Combat, Damage & Armor",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -12425,7 +13133,7 @@
     },
     {
       "id": "subsystems.combat",
-      "title": "战斗、伤害与护甲结算技术手册",
+      "title": "战斗、伤害与护甲",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -12492,7 +13200,7 @@
     },
     {
       "id": "subsystems.items",
-      "title": "Items and Pockets Manual",
+      "title": "Items & Pockets",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -12561,7 +13269,7 @@
     },
     {
       "id": "subsystems.items",
-      "title": "物品与 Pocket 容器系统技术手册",
+      "title": "物品与容器系统",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -12630,7 +13338,7 @@
     },
     {
       "id": "subsystems.map",
-      "title": "Map and Mapgen Manual",
+      "title": "Map & Generation",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -12698,7 +13406,7 @@
     },
     {
       "id": "subsystems.map",
-      "title": "地图与程序化生成技术手册",
+      "title": "地图与生成系统",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -12766,7 +13474,7 @@
     },
     {
       "id": "subsystems.vehicles",
-      "title": "Vehicles and Parts Manual",
+      "title": "Vehicles & Parts",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -12835,7 +13543,7 @@
     },
     {
       "id": "subsystems.vehicles",
-      "title": "车辆动力学与模块化部件系统技术手册",
+      "title": "车辆与部件系统",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -12904,7 +13612,7 @@
     },
     {
       "id": "subsystems.water",
-      "title": "Finite Water and Environment Manual",
+      "title": "Finite Water & Physics",
       "language": "en",
       "status": "active",
       "doc_type": "explanation",
@@ -12972,7 +13680,7 @@
     },
     {
       "id": "subsystems.water",
-      "title": "有限水体与环境物理系统技术手册",
+      "title": "有限水体与环境",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "explanation",
@@ -13306,7 +14014,7 @@
     },
     {
       "id": "validation.testing",
-      "title": "3-Tier Testing Pyramid and Verification Strategy",
+      "title": "3-Tier Testing Strategy",
       "language": "en",
       "status": "active",
       "doc_type": "how-to",
@@ -13380,7 +14088,7 @@
     },
     {
       "id": "validation.testing",
-      "title": "三层测试金字塔与验证策略",
+      "title": "三层测试与验证策略",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "how-to",
@@ -13534,9 +14242,33 @@
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/"
     },
+    "api.lua.v1.reference.services-characters": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/"
+    },
+    "api.lua.v1.reference.services-combat": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/"
+    },
     "api.lua.v1.reference.services-contracts": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
       "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
+    },
+    "api.lua.v1.reference.services-items": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/"
+    },
+    "api.lua.v1.reference.services-npcs": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/"
+    },
+    "api.lua.v1.reference.services-utility": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/"
+    },
+    "api.lua.v1.reference.services-world": {
+      "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
+      "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/"
     },
     "api.lua.v1.reference.state-tasks-presentation": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
@@ -13888,7 +14620,13 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
@@ -13944,7 +14682,13 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/",
@@ -14084,7 +14828,13 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
@@ -14140,7 +14890,13 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/",
@@ -14280,7 +15036,13 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/entrypoint-and-core/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
@@ -14336,7 +15098,13 @@
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/entrypoint-and-core/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/runtime-and-events/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/",
+    "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/",
     "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/",
@@ -14492,21 +15260,21 @@
       },
       {
         "id": "getting-started.install-and-run",
-        "title": "安装、运行与常见问题排障",
+        "title": "安装、运行与排障",
         "section": "新手入门",
         "order": 11,
         "path": "getting-started/install-and-run.md"
       },
       {
         "id": "getting-started.first-contribution",
-        "title": "第一次贡献（三轨新人导航）",
+        "title": "新人参与指南",
         "section": "新手入门",
         "order": 12,
         "path": "getting-started/first-contribution.md"
       },
       {
         "id": "getting-started.common-tasks",
-        "title": "常见开发与 Mod 任务速查",
+        "title": "常见任务速查",
         "section": "新手入门",
         "order": 13,
         "path": "getting-started/common-tasks.md"
@@ -14520,7 +15288,7 @@
       },
       {
         "id": "mods.index",
-        "title": "Mod 开发学习路线图",
+        "title": "Mod 教程目录",
         "section": "Mod 教程",
         "order": 30,
         "path": "mods/index.md"
@@ -14534,203 +15302,245 @@
       },
       {
         "id": "mods.content-data-lua",
-        "title": "使用 .data.lua 定义声明式内容",
+        "title": "添加物品、配方与怪物",
         "section": "Mod 教程",
         "order": 32,
         "path": "mods/content-data-lua.md"
       },
       {
         "id": "mods.scripting-and-services",
-        "title": "用 require(\"ccb\") 编写玩法逻辑",
+        "title": "给游戏写逻辑",
         "section": "Mod 教程",
         "order": 33,
         "path": "mods/scripting-and-services.md"
       },
       {
         "id": "mods.native-hooks-and-events",
-        "title": "原生 Hook 引擎与事件驱动开发",
+        "title": "监听游戏事件",
         "section": "Mod 教程",
         "order": 34,
         "path": "mods/native-hooks-and-events.md"
       },
       {
         "id": "mods.dialogue-and-mapgen",
-        "title": "声明式 NPC 对话与脚本化地图生成",
+        "title": "NPC 对话与地图生成",
         "section": "Mod 教程",
         "order": 35,
         "path": "mods/dialogue-and-mapgen.md"
       },
       {
         "id": "mods.debugging-and-testing",
-        "title": "调试控制台、热重载、IDE 补全与自动化测试",
+        "title": "调试、热重载与补全",
         "section": "Mod 教程",
         "order": 36,
         "path": "mods/debugging-and-testing.md"
       },
       {
         "id": "api.lua.v1.index",
-        "title": "Mod API 字典总览（Lua Platform v1）",
+        "title": "Mod API 首页",
         "section": "Mod API 字典",
         "order": 100,
         "path": "api/lua/v1/index.md"
       },
       {
         "id": "api.lua.v1.cheatsheet",
-        "title": "Mod API 快速速查表（Cheatsheet）",
+        "title": "常用写法速查",
         "section": "Mod API 字典",
         "order": 101,
         "path": "api/lua/v1/cheatsheet.md"
       },
       {
-        "id": "api.lua.v1.hooks-reference",
-        "title": "原生 Hooks 与事件字典 (ccb_hooks)",
-        "section": "Mod API 字典",
-        "order": 102,
-        "path": "api/lua/v1/hooks-reference.md"
-      },
-      {
         "id": "api.lua.platform-v1.overview",
-        "title": "Lua Platform v1：从零到运行",
+        "title": "10 分钟跑通脚本",
         "section": "Mod API 字典",
         "order": 103,
         "path": "api/lua/v1/overview.md"
       },
       {
         "id": "api.lua.platform-v1.lifecycle-and-architecture",
-        "title": "Lua Platform v1：两阶段生命周期与运行时架构",
+        "title": "加载顺序与存档规则",
         "section": "Mod API 字典",
         "order": 104,
         "path": "api/lua/v1/lifecycle-and-architecture.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.items-and-recipes",
-        "title": "Cookbook：物品、护甲、多口袋与配方/建造",
+        "title": "做物品、护甲和配方",
         "section": "Mod API 字典",
         "order": 105,
         "path": "api/lua/v1/cookbook/items-and-recipes.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks",
-        "title": "Cookbook：主动道具、增益效果、突变、CBM、法术与定时任务",
+        "title": "做道具、法术和效果",
         "section": "Mod API 字典",
         "order": 106,
         "path": "api/lua/v1/cookbook/active-items-buffs-and-tasks.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.monsters-and-mapgen",
-        "title": "Cookbook：怪物、特殊攻击、掉落组与地图生成",
+        "title": "做怪物、掉落和地图",
         "section": "Mod API 字典",
         "order": 107,
         "path": "api/lua/v1/cookbook/monsters-and-mapgen.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.dialogue-and-missions",
-        "title": "Cookbook：NPC 对话树、阵营、营地与任务",
+        "title": "做 NPC 对话和任务",
         "section": "Mod API 字典",
         "order": 108,
         "path": "api/lua/v1/cookbook/dialogue-and-missions.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.hooks-state-and-coop",
-        "title": "Cookbook：事件钩子、交互拦截、持久状态与多人协同",
+        "title": "事件、存档与联机",
         "section": "Mod API 字典",
         "order": 109,
         "path": "api/lua/v1/cookbook/hooks-state-and-coop.md"
       },
       {
-        "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
-        "title": "Cookbook：CDDA JSON + EOC 迁入 CCB Lua 速查表",
+        "id": "api.lua.v1.reference.services-contracts",
+        "title": "接口返回值与常见坑",
         "section": "Mod API 字典",
         "order": 110,
-        "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
-      },
-      {
-        "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
-        "title": "Cookbook：第三方 Mod 迁移至原生 Hook、类型化规则与公式处理器",
-        "section": "Mod API 字典",
-        "order": 111,
-        "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+        "path": "api/lua/v1/reference/services-contracts.md"
       },
       {
         "id": "api.lua.v1.reference.entrypoint-and-core",
-        "title": "入口与核心类型",
+        "title": "入口与基础类型",
         "section": "Mod API 字典",
         "order": 112,
         "path": "api/lua/v1/reference/entrypoint-and-core.md"
       },
       {
-        "id": "api.lua.v1.reference.content",
-        "title": "内容定义与构建器 (ccb.content)",
+        "id": "api.lua.v1.reference.services",
+        "title": "游戏接口总览",
         "section": "Mod API 字典",
         "order": 113,
-        "path": "api/lua/v1/reference/content.md"
-      },
-      {
-        "id": "api.lua.v1.reference.runtime-and-events",
-        "title": "运行时与事件载荷 (ccb.runtime)",
-        "section": "Mod API 字典",
-        "order": 114,
-        "path": "api/lua/v1/reference/runtime-and-events.md"
-      },
-      {
-        "id": "api.lua.v1.reference.services",
-        "title": "领域服务接口 (ccb.services)",
-        "section": "Mod API 字典",
-        "order": 115,
         "path": "api/lua/v1/reference/services.md"
       },
       {
-        "id": "api.lua.v1.reference.dialogue",
-        "title": "NPC 对话系统 (ccb.dialogue)",
+        "id": "api.lua.v1.reference.services-characters",
+        "title": "角色与属性",
+        "section": "Mod API 字典",
+        "order": 114,
+        "path": "api/lua/v1/reference/services-characters.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-combat",
+        "title": "战斗、怪物与法术",
+        "section": "Mod API 字典",
+        "order": 115,
+        "path": "api/lua/v1/reference/services-combat.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-items",
+        "title": "物品、背包与交易",
         "section": "Mod API 字典",
         "order": 116,
-        "path": "api/lua/v1/reference/dialogue.md"
+        "path": "api/lua/v1/reference/services-items.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-world",
+        "title": "世界、地图与载具",
+        "section": "Mod API 字典",
+        "order": 117,
+        "path": "api/lua/v1/reference/services-world.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-npcs",
+        "title": "NPC、派系与任务",
+        "section": "Mod API 字典",
+        "order": 118,
+        "path": "api/lua/v1/reference/services-npcs.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-utility",
+        "title": "时间、弹窗与工具",
+        "section": "Mod API 字典",
+        "order": 119,
+        "path": "api/lua/v1/reference/services-utility.md"
       },
       {
         "id": "api.lua.v1.reference.state-tasks-presentation",
-        "title": "状态、任务与界面表现",
+        "title": "存档、定时与弹窗",
         "section": "Mod API 字典",
-        "order": 117,
+        "order": 120,
         "path": "api/lua/v1/reference/state-tasks-presentation.md"
       },
       {
-        "id": "api.lua.v1.reference.class-index",
-        "title": "完整类、函数与 A–Z 索引",
+        "id": "api.lua.v1.reference.dialogue",
+        "title": "NPC 对话接口",
         "section": "Mod API 字典",
-        "order": 118,
-        "path": "api/lua/v1/reference/class-index.md"
+        "order": 121,
+        "path": "api/lua/v1/reference/dialogue.md"
+      },
+      {
+        "id": "api.lua.v1.reference.content",
+        "title": "定义游戏内容",
+        "section": "Mod API 字典",
+        "order": 122,
+        "path": "api/lua/v1/reference/content.md"
+      },
+      {
+        "id": "api.lua.v1.hooks-reference",
+        "title": "游戏事件列表",
+        "section": "Mod API 字典",
+        "order": 123,
+        "path": "api/lua/v1/hooks-reference.md"
+      },
+      {
+        "id": "api.lua.v1.reference.runtime-and-events",
+        "title": "事件回调与数据",
+        "section": "Mod API 字典",
+        "order": 124,
+        "path": "api/lua/v1/reference/runtime-and-events.md"
       },
       {
         "id": "api.lua.v1.reference.native-hooks",
-        "title": "原生 Hook 引擎、标准库模块与领域处理器参考",
+        "title": "钩子进阶与工具库",
         "section": "Mod API 字典",
-        "order": 119,
+        "order": 125,
         "path": "api/lua/v1/reference/native-hooks.md"
       },
       {
         "id": "api.lua.v1.reference.declarative-dialogue",
-        "title": "声明式对话、任务与 Widget 谓词动作参考",
+        "title": "对话条件与动作列表",
         "section": "Mod API 字典",
-        "order": 120,
+        "order": 126,
         "path": "api/lua/v1/reference/declarative-dialogue.md"
       },
       {
-        "id": "api.lua.v1.reference.services-contracts",
-        "title": "ccb.services 返回值与常见踩坑指南",
+        "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
+        "title": "从 CDDA 迁移过来",
         "section": "Mod API 字典",
-        "order": 121,
-        "path": "api/lua/v1/reference/services-contracts.md"
+        "order": 127,
+        "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
+      },
+      {
+        "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+        "title": "旧版 Mod 迁移指南",
+        "section": "Mod API 字典",
+        "order": 128,
+        "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+      },
+      {
+        "id": "api.lua.v1.reference.class-index",
+        "title": "全部类与函数索引",
+        "section": "Mod API 字典",
+        "order": 129,
+        "path": "api/lua/v1/reference/class-index.md"
       },
       {
         "id": "contributing.responsible-human",
-        "title": "Responsible human 与 AI 辅助贡献",
+        "title": "贡献责任人规则",
         "section": "参与贡献与开发",
         "order": 200,
         "path": "contributing/responsible-human.md"
       },
       {
         "id": "contributing.core-dev-guide",
-        "title": "游戏本体核心开发与贡献指南",
+        "title": "参与本体开发",
         "section": "参与贡献与开发",
         "order": 201,
         "path": "contributing/core-dev-guide.md"
@@ -14751,7 +15561,7 @@
       },
       {
         "id": "contributing.localization",
-        "title": "本地化与 Crowdin 翻译指南",
+        "title": "多语言翻译指南",
         "section": "参与贡献与开发",
         "order": 204,
         "path": "contributing/localization.md"
@@ -14765,7 +15575,7 @@
       },
       {
         "id": "architecture.overview",
-        "title": "CCB 项目架构与四层边界",
+        "title": "项目架构与四层边界",
         "section": "参与贡献与开发",
         "order": 230,
         "path": "architecture/overview.md"
@@ -14786,7 +15596,7 @@
       },
       {
         "id": "architecture.core-engine-lifecycle",
-        "title": "核心引擎生命周期与回合循环",
+        "title": "核心引擎回合循环",
         "section": "参与贡献与开发",
         "order": 233,
         "path": "architecture/core-engine-lifecycle.md"
@@ -14800,49 +15610,49 @@
       },
       {
         "id": "architecture.subsystems-deep-dive",
-        "title": "核心引擎子系统深度剖析",
+        "title": "核心子系统概览",
         "section": "参与贡献与开发",
         "order": 235,
         "path": "architecture/subsystems-deep-dive.md"
       },
       {
         "id": "subsystems.character",
-        "title": "角色与生物系统技术手册",
+        "title": "角色与生物系统",
         "section": "参与贡献与开发",
         "order": 250,
         "path": "subsystems/character.md"
       },
       {
         "id": "subsystems.items",
-        "title": "物品与 Pocket 容器系统技术手册",
+        "title": "物品与容器系统",
         "section": "参与贡献与开发",
         "order": 251,
         "path": "subsystems/items.md"
       },
       {
         "id": "subsystems.map",
-        "title": "地图与程序化生成技术手册",
+        "title": "地图与生成系统",
         "section": "参与贡献与开发",
         "order": 252,
         "path": "subsystems/map.md"
       },
       {
         "id": "subsystems.combat",
-        "title": "战斗、伤害与护甲结算技术手册",
+        "title": "战斗、伤害与护甲",
         "section": "参与贡献与开发",
         "order": 253,
         "path": "subsystems/combat.md"
       },
       {
         "id": "subsystems.water",
-        "title": "有限水体与环境物理系统技术手册",
+        "title": "有限水体与环境",
         "section": "参与贡献与开发",
         "order": 254,
         "path": "subsystems/water.md"
       },
       {
         "id": "subsystems.vehicles",
-        "title": "车辆动力学与模块化部件系统技术手册",
+        "title": "车辆与部件系统",
         "section": "参与贡献与开发",
         "order": 255,
         "path": "subsystems/vehicles.md"
@@ -14989,14 +15799,14 @@
       },
       {
         "id": "cpp.native-binding-guide",
-        "title": "C++ 引擎底层 Native 绑定与 Lua 导出指南",
+        "title": "C++ 原生 Lua 绑定",
         "section": "参与贡献与开发",
         "order": 291,
         "path": "cpp/native-binding-guide.md"
       },
       {
         "id": "build.overview",
-        "title": "构建 CCB（CMake + Ninja + CMakePresets）",
+        "title": "构建 CCB",
         "section": "参与贡献与开发",
         "order": 320,
         "path": "build/overview.md"
@@ -15010,7 +15820,7 @@
       },
       {
         "id": "validation.testing",
-        "title": "三层测试金字塔与验证策略",
+        "title": "三层测试与验证策略",
         "section": "参与贡献与开发",
         "order": 331,
         "path": "validation/testing.md"
@@ -15080,7 +15890,7 @@
       },
       {
         "id": "resources.tiles",
-        "title": "Tileset",
+        "title": "贴图集",
         "section": "参与贡献与开发",
         "order": 360,
         "path": "resources/tiles.md"
@@ -15094,7 +15904,7 @@
       },
       {
         "id": "resources.sound",
-        "title": "Sound 与 soundpack",
+        "title": "音效与音效包",
         "section": "参与贡献与开发",
         "order": 362,
         "path": "resources/sound.md"
@@ -15122,7 +15932,7 @@
       },
       {
         "id": "operations.crash-reports",
-        "title": "Crash report 与 symbol",
+        "title": "崩溃报告与符号表",
         "section": "参与贡献与开发",
         "order": 382,
         "path": "operations/crash-reports.md"
@@ -15173,21 +15983,21 @@
       },
       {
         "id": "getting-started.install-and-run",
-        "title": "Install, Run & Troubleshooting",
+        "title": "Install & Troubleshoot",
         "section": "Getting Started",
         "order": 11,
         "path": "getting-started/install-and-run.md"
       },
       {
         "id": "getting-started.first-contribution",
-        "title": "Your First Contribution (3-Track Onboarding)",
+        "title": "First Contribution",
         "section": "Getting Started",
         "order": 12,
         "path": "getting-started/first-contribution.md"
       },
       {
         "id": "getting-started.common-tasks",
-        "title": "Common Development & Mod Tasks",
+        "title": "Common Tasks",
         "section": "Getting Started",
         "order": 13,
         "path": "getting-started/common-tasks.md"
@@ -15201,217 +16011,259 @@
       },
       {
         "id": "mods.index",
-        "title": "Modding Learning Roadmap",
+        "title": "Mod Tutorials",
         "section": "Modding Tutorials",
         "order": 30,
         "path": "mods/index.md"
       },
       {
         "id": "mods.quickstart",
-        "title": "Build Your First Mod in 10 Minutes",
+        "title": "10-Minute Quickstart",
         "section": "Modding Tutorials",
         "order": 31,
         "path": "mods/quickstart.md"
       },
       {
         "id": "mods.content-data-lua",
-        "title": "Declarative Content with .data.lua",
+        "title": "Items, Recipes & Monsters",
         "section": "Modding Tutorials",
         "order": 32,
         "path": "mods/content-data-lua.md"
       },
       {
         "id": "mods.scripting-and-services",
-        "title": "Gameplay Logic with require(\"ccb\")",
+        "title": "Scripting Gameplay Logic",
         "section": "Modding Tutorials",
         "order": 33,
         "path": "mods/scripting-and-services.md"
       },
       {
         "id": "mods.native-hooks-and-events",
-        "title": "Native Hook Engine & Event-Driven Modding",
+        "title": "Events & Hooks",
         "section": "Modding Tutorials",
         "order": 34,
         "path": "mods/native-hooks-and-events.md"
       },
       {
         "id": "mods.dialogue-and-mapgen",
-        "title": "Declarative NPC Dialogue & Scripted Mapgen",
+        "title": "NPC Dialogue & Mapgen",
         "section": "Modding Tutorials",
         "order": 35,
         "path": "mods/dialogue-and-mapgen.md"
       },
       {
         "id": "mods.debugging-and-testing",
-        "title": "Debugging Console, Hot Reload, LuaLS & Automated Testing",
+        "title": "Debug, Reload & Testing",
         "section": "Modding Tutorials",
         "order": 36,
         "path": "mods/debugging-and-testing.md"
       },
       {
         "id": "api.lua.v1.index",
-        "title": "Mod API Dictionary Overview (Lua Platform v1)",
+        "title": "Mod API Overview",
         "section": "Mod API Dictionary",
         "order": 100,
         "path": "api/lua/v1/index.md"
       },
       {
         "id": "api.lua.v1.cheatsheet",
-        "title": "Mod API Cheatsheet (Lua Platform v1)",
+        "title": "Quick Cheatsheet",
         "section": "Mod API Dictionary",
         "order": 101,
         "path": "api/lua/v1/cheatsheet.md"
       },
       {
-        "id": "api.lua.v1.hooks-reference",
-        "title": "Native Hooks & Events Dictionary (ccb_hooks)",
-        "section": "Mod API Dictionary",
-        "order": 102,
-        "path": "api/lua/v1/hooks-reference.md"
-      },
-      {
         "id": "api.lua.platform-v1.overview",
-        "title": "Lua Platform v1: Quickstart",
+        "title": "Script Quickstart",
         "section": "Mod API Dictionary",
         "order": 103,
         "path": "api/lua/v1/overview.md"
       },
       {
         "id": "api.lua.platform-v1.lifecycle-and-architecture",
-        "title": "Lua Platform v1: Two-Stage Lifecycle & Runtime Architecture",
+        "title": "Load Order & Saves",
         "section": "Mod API Dictionary",
         "order": 104,
         "path": "api/lua/v1/lifecycle-and-architecture.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.items-and-recipes",
-        "title": "Cookbook: Items, Armor, Multi-Pockets, Recipes & Construction",
+        "title": "Items, Armor & Recipes",
         "section": "Mod API Dictionary",
         "order": 105,
         "path": "api/lua/v1/cookbook/items-and-recipes.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks",
-        "title": "Cookbook: Active Items, Effects, Mutations, CBMs, Spells & Tasks",
+        "title": "Items, Spells & Effects",
         "section": "Mod API Dictionary",
         "order": 106,
         "path": "api/lua/v1/cookbook/active-items-buffs-and-tasks.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.monsters-and-mapgen",
-        "title": "Cookbook: Monsters, Special Attacks, Item Groups & Mapgen",
+        "title": "Monsters, Loot & Mapgen",
         "section": "Mod API Dictionary",
         "order": 107,
         "path": "api/lua/v1/cookbook/monsters-and-mapgen.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.dialogue-and-missions",
-        "title": "Cookbook: NPC Dialogue Trees, Factions, Camps & Missions",
+        "title": "Dialogue & Missions",
         "section": "Mod API Dictionary",
         "order": 108,
         "path": "api/lua/v1/cookbook/dialogue-and-missions.md"
       },
       {
         "id": "api.lua.platform-v1.cookbook.hooks-state-and-coop",
-        "title": "Cookbook: Event Hooks, Interception, State & Co-op Multiplayer",
+        "title": "Hooks, State & Co-op",
         "section": "Mod API Dictionary",
         "order": 109,
         "path": "api/lua/v1/cookbook/hooks-state-and-coop.md"
       },
       {
-        "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
-        "title": "Cookbook: Migrating CDDA JSON + EOC to CCB Lua Platform v1",
+        "id": "api.lua.v1.reference.services-contracts",
+        "title": "Return Values & Pitfalls",
         "section": "Mod API Dictionary",
         "order": 110,
-        "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
-      },
-      {
-        "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
-        "title": "Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula Handlers",
-        "section": "Mod API Dictionary",
-        "order": 111,
-        "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+        "path": "api/lua/v1/reference/services-contracts.md"
       },
       {
         "id": "api.lua.v1.reference.entrypoint-and-core",
-        "title": "Entrypoint and Core Types",
+        "title": "Entrypoint & Core Types",
         "section": "Mod API Dictionary",
         "order": 112,
         "path": "api/lua/v1/reference/entrypoint-and-core.md"
       },
       {
-        "id": "api.lua.v1.reference.content",
-        "title": "Content Definitions and Builders (ccb.content)",
+        "id": "api.lua.v1.reference.services",
+        "title": "Gameplay Services Overview",
         "section": "Mod API Dictionary",
         "order": 113,
-        "path": "api/lua/v1/reference/content.md"
-      },
-      {
-        "id": "api.lua.v1.reference.runtime-and-events",
-        "title": "Runtime and Event Payloads (ccb.runtime)",
-        "section": "Mod API Dictionary",
-        "order": 114,
-        "path": "api/lua/v1/reference/runtime-and-events.md"
-      },
-      {
-        "id": "api.lua.v1.reference.services",
-        "title": "Domain Services (ccb.services)",
-        "section": "Mod API Dictionary",
-        "order": 115,
         "path": "api/lua/v1/reference/services.md"
       },
       {
-        "id": "api.lua.v1.reference.dialogue",
-        "title": "NPC Dialogue System (ccb.dialogue)",
+        "id": "api.lua.v1.reference.services-characters",
+        "title": "Characters & Stats",
+        "section": "Mod API Dictionary",
+        "order": 114,
+        "path": "api/lua/v1/reference/services-characters.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-combat",
+        "title": "Combat, Monsters & Spells",
+        "section": "Mod API Dictionary",
+        "order": 115,
+        "path": "api/lua/v1/reference/services-combat.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-items",
+        "title": "Items, Inventory & Trade",
         "section": "Mod API Dictionary",
         "order": 116,
-        "path": "api/lua/v1/reference/dialogue.md"
+        "path": "api/lua/v1/reference/services-items.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-world",
+        "title": "World, Maps & Vehicles",
+        "section": "Mod API Dictionary",
+        "order": 117,
+        "path": "api/lua/v1/reference/services-world.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-npcs",
+        "title": "NPCs, Factions & Missions",
+        "section": "Mod API Dictionary",
+        "order": 118,
+        "path": "api/lua/v1/reference/services-npcs.md"
+      },
+      {
+        "id": "api.lua.v1.reference.services-utility",
+        "title": "Time, UI & Utilities",
+        "section": "Mod API Dictionary",
+        "order": 119,
+        "path": "api/lua/v1/reference/services-utility.md"
       },
       {
         "id": "api.lua.v1.reference.state-tasks-presentation",
-        "title": "State, Tasks, and Presentation",
+        "title": "State, Tasks & UI",
         "section": "Mod API Dictionary",
-        "order": 117,
+        "order": 120,
         "path": "api/lua/v1/reference/state-tasks-presentation.md"
       },
       {
-        "id": "api.lua.v1.reference.class-index",
-        "title": "Complete Class, Function & A–Z Index",
+        "id": "api.lua.v1.reference.dialogue",
+        "title": "NPC Dialogue API",
         "section": "Mod API Dictionary",
-        "order": 118,
-        "path": "api/lua/v1/reference/class-index.md"
+        "order": 121,
+        "path": "api/lua/v1/reference/dialogue.md"
+      },
+      {
+        "id": "api.lua.v1.reference.content",
+        "title": "Content Builders",
+        "section": "Mod API Dictionary",
+        "order": 122,
+        "path": "api/lua/v1/reference/content.md"
+      },
+      {
+        "id": "api.lua.v1.hooks-reference",
+        "title": "Game Events & Hooks",
+        "section": "Mod API Dictionary",
+        "order": 123,
+        "path": "api/lua/v1/hooks-reference.md"
+      },
+      {
+        "id": "api.lua.v1.reference.runtime-and-events",
+        "title": "Runtime & Event Data",
+        "section": "Mod API Dictionary",
+        "order": 124,
+        "path": "api/lua/v1/reference/runtime-and-events.md"
       },
       {
         "id": "api.lua.v1.reference.native-hooks",
-        "title": "Native Hook Engine, Standard Modules & Domain Handlers Reference",
+        "title": "Hooks & Std Modules",
         "section": "Mod API Dictionary",
-        "order": 119,
+        "order": 125,
         "path": "api/lua/v1/reference/native-hooks.md"
       },
       {
         "id": "api.lua.v1.reference.declarative-dialogue",
-        "title": "Declarative Dialogue, Missions, & Widget Predicates Reference",
+        "title": "Dialogue Conditions & Actions",
         "section": "Mod API Dictionary",
-        "order": 120,
+        "order": 126,
         "path": "api/lua/v1/reference/declarative-dialogue.md"
       },
       {
-        "id": "api.lua.v1.reference.services-contracts",
-        "title": "ccb.services Return Values & Pitfalls Guide",
+        "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
+        "title": "Migrating from CDDA",
         "section": "Mod API Dictionary",
-        "order": 121,
-        "path": "api/lua/v1/reference/services-contracts.md"
+        "order": 127,
+        "path": "api/lua/v1/cookbook/cdda-eoc-migration.md"
+      },
+      {
+        "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
+        "title": "Legacy Mod Migration",
+        "section": "Mod API Dictionary",
+        "order": 128,
+        "path": "api/lua/v1/cookbook/native-hooks-migration.md"
+      },
+      {
+        "id": "api.lua.v1.reference.class-index",
+        "title": "A–Z Class & Function Index",
+        "section": "Mod API Dictionary",
+        "order": 129,
+        "path": "api/lua/v1/reference/class-index.md"
       },
       {
         "id": "contributing.responsible-human",
-        "title": "Responsible human and AI-assisted contributions",
+        "title": "Responsible Human Policy",
         "section": "Contributing & Development",
         "order": 200,
         "path": "contributing/responsible-human.md"
       },
       {
         "id": "contributing.core-dev-guide",
-        "title": "Core Development and Contribution Guide",
+        "title": "Core Engine Dev Guide",
         "section": "Contributing & Development",
         "order": 201,
         "path": "contributing/core-dev-guide.md"
@@ -15432,7 +16284,7 @@
       },
       {
         "id": "contributing.localization",
-        "title": "Localization & Crowdin Translation Guide",
+        "title": "Localization & Crowdin",
         "section": "Contributing & Development",
         "order": 204,
         "path": "contributing/localization.md"
@@ -15446,7 +16298,7 @@
       },
       {
         "id": "architecture.overview",
-        "title": "CCB Project Architecture and 4-Layer Boundary",
+        "title": "Architecture & Layers",
         "section": "Contributing & Development",
         "order": 230,
         "path": "architecture/overview.md"
@@ -15467,7 +16319,7 @@
       },
       {
         "id": "architecture.core-engine-lifecycle",
-        "title": "Core Engine Lifecycle and Turn Loop",
+        "title": "Engine Turn Loop",
         "section": "Contributing & Development",
         "order": 233,
         "path": "architecture/core-engine-lifecycle.md"
@@ -15481,49 +16333,49 @@
       },
       {
         "id": "architecture.subsystems-deep-dive",
-        "title": "Core Engine Subsystems Deep Dive",
+        "title": "Subsystems Deep Dive",
         "section": "Contributing & Development",
         "order": 235,
         "path": "architecture/subsystems-deep-dive.md"
       },
       {
         "id": "subsystems.character",
-        "title": "Characters and Creatures Manual",
+        "title": "Characters & Creatures",
         "section": "Contributing & Development",
         "order": 250,
         "path": "subsystems/character.md"
       },
       {
         "id": "subsystems.items",
-        "title": "Items and Pockets Manual",
+        "title": "Items & Pockets",
         "section": "Contributing & Development",
         "order": 251,
         "path": "subsystems/items.md"
       },
       {
         "id": "subsystems.map",
-        "title": "Map and Mapgen Manual",
+        "title": "Map & Generation",
         "section": "Contributing & Development",
         "order": 252,
         "path": "subsystems/map.md"
       },
       {
         "id": "subsystems.combat",
-        "title": "Combat and Damage Manual",
+        "title": "Combat, Damage & Armor",
         "section": "Contributing & Development",
         "order": 253,
         "path": "subsystems/combat.md"
       },
       {
         "id": "subsystems.water",
-        "title": "Finite Water and Environment Manual",
+        "title": "Finite Water & Physics",
         "section": "Contributing & Development",
         "order": 254,
         "path": "subsystems/water.md"
       },
       {
         "id": "subsystems.vehicles",
-        "title": "Vehicles and Parts Manual",
+        "title": "Vehicles & Parts",
         "section": "Contributing & Development",
         "order": 255,
         "path": "subsystems/vehicles.md"
@@ -15670,14 +16522,14 @@
       },
       {
         "id": "cpp.native-binding-guide",
-        "title": "C++ Engine Native Binding and Lua Export Guide",
+        "title": "C++ Native Lua Bindings",
         "section": "Contributing & Development",
         "order": 291,
         "path": "cpp/native-binding-guide.md"
       },
       {
         "id": "build.overview",
-        "title": "Building CCB (CMake + Ninja + CMakePresets)",
+        "title": "Building CCB",
         "section": "Contributing & Development",
         "order": 320,
         "path": "build/overview.md"
@@ -15691,7 +16543,7 @@
       },
       {
         "id": "validation.testing",
-        "title": "3-Tier Testing Pyramid and Verification Strategy",
+        "title": "3-Tier Testing Strategy",
         "section": "Contributing & Development",
         "order": 331,
         "path": "validation/testing.md"
@@ -15775,7 +16627,7 @@
       },
       {
         "id": "resources.sound",
-        "title": "Sound and soundpacks",
+        "title": "Sound & Soundpacks",
         "section": "Contributing & Development",
         "order": 362,
         "path": "resources/sound.md"
@@ -15803,7 +16655,7 @@
       },
       {
         "id": "operations.crash-reports",
-        "title": "Crash reports and symbols",
+        "title": "Crash Reports & Symbols",
         "section": "Contributing & Development",
         "order": 382,
         "path": "operations/crash-reports.md"
@@ -16280,6 +17132,50 @@
       }
     },
     {
+      "id": "api.lua.v1.reference.services-characters",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-characters",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-characters/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-characters/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-combat",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-combat",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-combat/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-combat/"
+      }
+    },
+    {
       "id": "api.lua.v1.reference.services-contracts",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
@@ -16299,6 +17195,94 @@
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
         "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-items",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-items",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-items/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-items/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-npcs",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-npcs",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-npcs/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-npcs/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-utility",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-utility",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-utility/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-utility/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-world",
+      "language": "en",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/"
+      }
+    },
+    {
+      "id": "api.lua.v1.reference.services-world",
+      "language": "zh_CN",
+      "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
+      "last_verified": "2026-12-27",
+      "status": "active",
+      "alternate": {
+        "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-world/",
+        "en": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-world/"
       }
     },
     {
