@@ -42,7 +42,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8c0130ab6879a953718aacf0153dff5379d47cb9f012993d71f3efd39cfb91cd
+translation_source_fingerprint: a12c36e7b93f015ac980e6c3f17d536314066b5d2427977a2bc4aa0520921496
 prerequisites:
 - cpp.lua-bridge
 depends_on: []
@@ -90,30 +90,39 @@ search:
 
 # 制作材料预留与临时库存同步草稿
 
-本页记录已合并的 CCB #998 制作同步。源代码与测试是行为依据，最终组合版本的编译、Mod 加载和平台 CI 尚未验收。
+> 本页为草稿记录，对应 CCB #998 的制作材料预留同步（尚未加入正式导航）。当前正式架构与源码路径请优先查阅 [Crafting 子系统](crafting.md)；涉及组合版本的编译、Mod 加载和各平台 CI 验收当时仍待完成。
 
-## 预留工具的范围
+## 工具预留的粒度
 
-无人值守制作步骤按实际物品身份预留工具、材料及相关供能资源，其他自动操作应跳过被预留对象。暂停后保留原因，重复检查不会重复发送相同提示。
+无人值守的制作步骤会按实际物品身份锁定所需的工具、材料和供能来源，其他自动操作会跳过已被预留的对象。暂停后会保留暂停原因，因此反复检查也不会刷屏发送重复提示。
 
-CCB 的穿戴存储与上游旧库存结构不同：穿戴容器的独立存储物品分别作为工具单元，工具的弹匣和配件仍属于同一单元。一个预留工具不会使同背包里的独立工具全部消失。移动含预留对象的容器仍受到整体保护。
+CCB 的穿戴容器结构和上游旧库存不同：背包或口袋里彼此独立的物品会各自作为独立工具单元参与预留，而工具自身的弹匣和配件仍和工具算成同一单元。这样一来，预留一把工具不会导致同背包里另一把独立工具也跟着不可用；但如果移动整个装有预留对象的容器，容器本身仍会受到整体保护。
 
-## 临时库存与 Lua
+## 临时库存与 Lua 接口
 
-临时制作库存保存对现有物品的引用，以及必要的临时伪工具或副本。它不是可持久化的玩家库存。读取期间引用对象必须有效；不能借快照改变持有者或绕过预留。
+临时制作库存只存放对现有物品的引用，以及必要的临时伪工具或副本，并不是可以存盘的玩家背包。查询期间引用的物品必须保持有效，且不能借临时视图改变持有者或绕过预留保护。
 
-Lua 仍通过 Platform v1 的现有制作、物品和任务服务调用行为。此次适配更新营地及 Lua 的库存查询类型，并保留材料托管、退款、身份核对和重复结算限制，没有增加第二套 Lua 接口。
+Lua 侧继续使用 Platform v1 现有的制作、物品和任务服务。本次适配只更新了营地与 Lua 的库存查询类型，完整保留材料托管、退款、身份校验和防重复结算约束，没有引入第二套 Lua 接口。
 
-## 载具和区域搬运
+## 载具安装与区域搬运
 
-载具安装界面先建立一次可用材料类型快照，排除不可能满足的部件，再执行完整数量、工具品质及角色检查。新增临时库存不应使每个部件重复扫描数千件物品。
+载具安装界面会先建立一次可用材料类型的快照，提前排除明显缺料的部件，再做完整的数量、工具品质和角色条件检查，避免临时库存导致每个部件都重复扫描成千上万件物品。
 
-区域搬运保留 CCB 的直接交付流程和批量搬运耗时。小推车拒绝继续装载时可尝试角色携带；每回合的零移动点循环有上限，转交路线前清空计数。
+区域搬运保留了 CCB 的直接交付流程和批量搬运耗时。小推车装不下时会尝试改由角色携带；每回合的零移动点循环设有上限，在转交路线前会清空计数。
 
-## 验证边界
+## 当时的验证范围与接口检查
 
-本组 288 个案例已有通过证据：完整运行通过 287 个，最后一个修正夹具后单独通过 26 条断言；另一次聚焦运行通过 8 个案例、89 条断言。检查包含材料预留、临时库存、有限水源、安装材料查询、区域搬运和 Lua 托管恢复。不要把这些局部证据写成新组合版本、所有平台或旧存档的完整验收。
+这组改动当时的 `288` 个测试案例已有通过记录：领域测试完整运行通过 `287` 个，最后一个修正测试夹具后单独通过 `26` 条断言；另一次聚焦运行通过 `8` 个案例、`89` 条断言。覆盖范围包括材料预留、临时库存、有限水源、安装材料查询、区域搬运和 Lua 托管恢复。不要将这些局部结果等同于新组合版本、全部平台或旧存档的完整验收。
 
-版本头文件由 CMake 生成。版本值不变时保留其时间戳，防止相同内容反复触发编译；真实生成器的回归测试修复前失败、修复后通过。
+版本头文件由 CMake 生成。当版本值没有变化时，会保留原有文件时间戳，避免无意义地触发重复编译；对应生成器的回归测试已验证修复前失败、修复后通过。
 
-来源及署名：[CDDA #88559](https://github.com/CleverRaven/Cataclysm-DDA/pull/88559): dobbry-vechur; [CDDA #88647](https://github.com/CleverRaven/Cataclysm-DDA/pull/88647): dobbry-vechur; [CDDA #88606](https://github.com/CleverRaven/Cataclysm-DDA/pull/88606): Curtis Merrill; [CDDA #88656](https://github.com/CleverRaven/Cataclysm-DDA/pull/88656): dobbry-vechur; [CDDA #88767](https://github.com/CleverRaven/Cataclysm-DDA/pull/88767): dobbry-vechur。Responsible human: LYHGLYTX。
+在 CCB 源码根目录运行下面的命令，确认 Lua 平台接口检查脚本通过：
+
+```sh
+# validation: lua-contract
+python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
+```
+
+## 来源与署名
+
+[CDDA #88559](https://github.com/CleverRaven/Cataclysm-DDA/pull/88559)：dobbry-vechur；[CDDA #88647](https://github.com/CleverRaven/Cataclysm-DDA/pull/88647)：dobbry-vechur；[CDDA #88606](https://github.com/CleverRaven/Cataclysm-DDA/pull/88606)：Curtis Merrill；[CDDA #88656](https://github.com/CleverRaven/Cataclysm-DDA/pull/88656)：dobbry-vechur；[CDDA #88767](https://github.com/CleverRaven/Cataclysm-DDA/pull/88767)：dobbry-vechur。Responsible human: LYHGLYTX。

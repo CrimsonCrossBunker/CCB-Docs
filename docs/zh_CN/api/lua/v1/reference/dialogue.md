@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 767020682977cc1985202dd7efac6801498e0d2d8c30f1feb37708ff202fa61b
+translation_source_fingerprint: 56b56bcae70e99eccccbec395e6d4f453bd71efe9d689629cb5a82d698e7af96
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -101,9 +101,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给原版或其他 Mod 的 NPC 对话主题追加新的回复选项，不用覆盖整段对话。
 
 - **参数**
-  - `descriptor`（`CcbPlatformDialogueExtensionDescriptor`，**必填**）：对话扩展描述表（目标主题 ID 与要追加的回复）。
+    - `descriptor`（`CcbPlatformDialogueExtensionDescriptor`，**必填**）：对话扩展描述表（目标主题 ID 与要追加的回复）。
 - **返回值**
-  - 返回登记编号整数。
+    - 返回登记编号整数。
 - **常见用法**（给已有 NPC 对话追加一个新选项）
 
   ```lua
@@ -120,9 +120,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 查询对话系统的数量、嵌套深度与文本长度上限。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回 `CcbPlatformDialogueLimits` 表。
+    - 返回 `CcbPlatformDialogueLimits` 表。
 
 <!-- ccb-lua-function:CcbPlatformDialogueApi.register_topic -->
 #### `ccb.dialogue.register_topic(descriptor)` {#ccbplatformdialogueapi-register_topic}
@@ -130,9 +130,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `main.lua` 中动态注册一个新的 NPC 对话主题（支持用 Lua 函数生成台词与选项）。
 
 - **参数**
-  - `descriptor`（`CcbPlatformDialogueTopicDescriptor`，**必填**）：对话主题描述表（`id`、`dynamic_line`、`responses` 等）。
+    - `descriptor`（`CcbPlatformDialogueTopicDescriptor`，**必填**）：对话主题描述表（`id`、`dynamic_line`、`responses` 等）。
 - **返回值**
-  - 返回登记编号整数。
+    - 返回登记编号整数。
 - **常见用法**（注册一段动态生成台词的对话）
 
   ```lua
@@ -161,9 +161,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「已分配任务数量」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:PlatformDialogueContext.by_radio -->
 #### `PlatformDialogueContext:by_radio()` {#platformdialoguecontext-by_radio}
@@ -171,9 +171,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断这段对话是不是通过无线电远程进行的。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无线电对话返回 `true`，当面交谈返回 `false`。
+    - 无线电对话返回 `true`，当面交谈返回 `false`。
 
 <!-- ccb-lua-function:PlatformDialogueContext.clear_selected_mission -->
 #### `PlatformDialogueContext:clear_selected_mission()` {#platformdialoguecontext-clear_selected_mission}
@@ -181,9 +181,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「选中的任务」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:PlatformDialogueContext.end_interlocutor_conversation -->
 #### `PlatformDialogueContext:end_interlocutor_conversation()` {#platformdialoguecontext-end_interlocutor_conversation}
@@ -191,9 +191,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 立即结束当前 NPC 对话。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:PlatformDialogueContext.evaluate_conditional -->
 #### `PlatformDialogueContext:evaluate_conditional(key)` {#platformdialoguecontext-evaluate_conditional}
@@ -201,9 +201,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「求值条件」操作。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:PlatformDialogueContext.expand_text -->
 #### `PlatformDialogueContext:expand_text(text, item_id)` {#platformdialoguecontext-expand_text}
@@ -211,10 +211,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「展开文本」操作。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
-  - `item_id`（`string`，可选）：文本或 ID：「物品 ID」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `item_id`（`string`，可选）：文本或 ID：「物品 ID」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:PlatformDialogueContext.fail_selected_mission -->
 #### `PlatformDialogueContext:fail_selected_mission()` {#platformdialoguecontext-fail_selected_mission}
@@ -222,9 +222,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「失败选中的任务」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:PlatformDialogueContext.gendered_text -->
 #### `PlatformDialogueContext:gendered_text(text, participants)` {#platformdialoguecontext-gendered_text}
@@ -232,10 +232,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「性别化文本」操作。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
-  - `participants`（`('speaker'|'interlocutor')[]`，**必填**）：列表数组：「参与者」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `participants`（`('speaker'|'interlocutor')[]`，**必填**）：列表数组：「参与者」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:PlatformDialogueContext.generation -->
 #### `PlatformDialogueContext:generation()` {#platformdialoguecontext-generation}
@@ -243,9 +243,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「世代」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:PlatformDialogueContext.get -->
 #### `PlatformDialogueContext:get(key)` {#platformdialoguecontext-get}
@@ -253,9 +253,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取本次对话会话里的临时键值。
 
 - **参数**
-  - `key`（`string`，**必填**）：键名。
+    - `key`（`string`，**必填**）：键名。
 - **返回值**
-  - 返回保存的值或 `nil`。
+    - 返回保存的值或 `nil`。
 
 <!-- ccb-lua-function:PlatformDialogueContext.get_number -->
 #### `PlatformDialogueContext:get_number(key)` {#platformdialoguecontext-get_number}
@@ -263,9 +263,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「数值」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `number|nil`：选项取值。
+    - `number|nil`：选项取值。
 
 <!-- ccb-lua-function:PlatformDialogueContext.get_string -->
 #### `PlatformDialogueContext:get_string(key)` {#platformdialoguecontext-get_string}
@@ -273,9 +273,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「字符串」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `string|nil`：选项取值。
+    - `string|nil`：选项取值。
 
 <!-- ccb-lua-function:PlatformDialogueContext.grant_item_to_speaker -->
 #### `PlatformDialogueContext:grant_item_to_speaker(item_type)` {#platformdialoguecontext-grant_item_to_speaker}
@@ -283,9 +283,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「授予物品到说话方」操作。
 
 - **参数**
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:PlatformDialogueContext.has_interlocutor -->
 #### `PlatformDialogueContext:has_interlocutor()` {#platformdialoguecontext-has_interlocutor}
@@ -293,9 +293,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「对话 NPC」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:PlatformDialogueContext.has_interlocutor_effect -->
 #### `PlatformDialogueContext:has_interlocutor_effect(effect_type)` {#platformdialoguecontext-has_interlocutor_effect}
@@ -303,9 +303,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「对话 NPC状态效果」。
 
 - **参数**
-  - `effect_type`（`GameId`，**必填**）：强类型游戏 ID：「状态效果类型」。
+    - `effect_type`（`GameId`，**必填**）：强类型游戏 ID：「状态效果类型」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:PlatformDialogueContext.has_reason -->
 #### `PlatformDialogueContext:has_reason()` {#platformdialoguecontext-has_reason}
@@ -313,9 +313,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「原因」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:PlatformDialogueContext.has_speaker -->
 #### `PlatformDialogueContext:has_speaker()` {#platformdialoguecontext-has_speaker}
@@ -323,9 +323,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「说话方」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:PlatformDialogueContext.interlocutor -->
 #### `PlatformDialogueContext:interlocutor()` {#platformdialoguecontext-interlocutor}
@@ -333,9 +333,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 获取当前对话对象（通常是 NPC）的句柄。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回对话对象句柄。
+    - 返回对话对象句柄。
 
 <!-- ccb-lua-function:PlatformDialogueContext.interlocutor_at_safe_space -->
 #### `PlatformDialogueContext:interlocutor_at_safe_space()` {#platformdialoguecontext-interlocutor_at_safe_space}
@@ -343,9 +343,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「对话 NPC at 安全空间」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:PlatformDialogueContext.interlocutor_variable_string -->
 #### `PlatformDialogueContext:interlocutor_variable_string(key)` {#platformdialoguecontext-interlocutor_variable_string}
@@ -353,9 +353,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「对话 NPC变量字符串」操作。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `string|nil`：选项取值。
+    - `string|nil`：选项取值。
 
 <!-- ccb-lua-function:PlatformDialogueContext.offer_item_to_interlocutor -->
 #### `PlatformDialogueContext:offer_item_to_interlocutor(use_item)` {#platformdialoguecontext-offer_item_to_interlocutor}
@@ -363,9 +363,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「提供物品到对话 NPC」操作。
 
 - **参数**
-  - `use_item`（`boolean`，**必填**）：布尔开关：「使用物品」。
+    - `use_item`（`boolean`，**必填**）：布尔开关：「使用物品」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:PlatformDialogueContext.purchase_pet -->
 #### `PlatformDialogueContext:purchase_pet(monster_type, options)` {#platformdialoguecontext-purchase_pet}
@@ -373,10 +373,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「购买宠物」操作。
 
 - **参数**
-  - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
-  - `options`（`PlatformPurchasePetOptions`，可选）：字段：「选项」。
+    - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
+    - `options`（`PlatformPurchasePetOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:PlatformDialogueContext.reason -->
 #### `PlatformDialogueContext:reason()` {#platformdialoguecontext-reason}
@@ -384,9 +384,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「原因」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:PlatformDialogueContext.remove -->
 #### `PlatformDialogueContext:remove(key)` {#platformdialoguecontext-remove}
@@ -394,9 +394,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:PlatformDialogueContext.roll_trial -->
 #### `PlatformDialogueContext:roll_trial(kind, difficulty, skill)` {#platformdialoguecontext-roll_trial}
@@ -404,11 +404,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按口才、恐吓或欺骗等属性执行一次对话检定掷骰。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
-  - `difficulty`（`integer`，**必填**）：数值配置：「难度」。
-  - `skill`（`string`，可选）：文本或 ID：「技能」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `difficulty`（`integer`，**必填**）：数值配置：「难度」。
+    - `skill`（`string`，可选）：文本或 ID：「技能」。
 - **返回值**
-  - 检定通过返回 `true`，失败返回 `false`。
+    - 检定通过返回 `true`，失败返回 `false`。
 
 <!-- ccb-lua-function:PlatformDialogueContext.sample_technique -->
 #### `PlatformDialogueContext:sample_technique(critical, dodge_counter, block_counter, blacklist)` {#platformdialoguecontext-sample_technique}
@@ -416,12 +416,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「抽样招式」操作。
 
 - **参数**
-  - `critical`（`boolean`，**必填**）：布尔开关：「critical」。
-  - `dodge_counter`（`boolean`，**必填**）：布尔开关：「闪避 counter」。
-  - `block_counter`（`boolean`，**必填**）：布尔开关：「格挡 counter」。
-  - `blacklist`（`(string|GameId)[]`，可选）：列表数组：「黑名单」。
+    - `critical`（`boolean`，**必填**）：布尔开关：「critical」。
+    - `dodge_counter`（`boolean`，**必填**）：布尔开关：「闪避 counter」。
+    - `block_counter`（`boolean`，**必填**）：布尔开关：「格挡 counter」。
+    - `blacklist`（`(string|GameId)[]`，可选）：列表数组：「黑名单」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:PlatformDialogueContext.set -->
 #### `PlatformDialogueContext:set(key, value)` {#platformdialoguecontext-set}
@@ -429,10 +429,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在本次对话会话里写入一个临时键值。
 
 - **参数**
-  - `key`（`string`，**必填**）：键名。
-  - `value`（`boolean|number|string|NullValue|nil`，**必填**）：要写入的值。
+    - `key`（`string`，**必填**）：键名。
+    - `value`（`boolean|number|string|NullValue|nil`，**必填**）：要写入的值。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:PlatformDialogueContext.set_conditional -->
 #### `PlatformDialogueContext:set_conditional(key, value)` {#platformdialoguecontext-set_conditional}
@@ -440,10 +440,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「条件」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`boolean`，**必填**）：布尔开关：「值」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`boolean`，**必填**）：布尔开关：「值」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:PlatformDialogueContext.set_interlocutor_variable_string -->
 #### `PlatformDialogueContext:set_interlocutor_variable_string(key, value)` {#platformdialoguecontext-set_interlocutor_variable_string}
@@ -451,10 +451,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「对话 NPC变量字符串」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:PlatformDialogueContext.set_speaker_variable_string -->
 #### `PlatformDialogueContext:set_speaker_variable_string(key, value)` {#platformdialoguecontext-set_speaker_variable_string}
@@ -462,10 +462,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「说话方变量字符串」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:PlatformDialogueContext.speaker -->
 #### `PlatformDialogueContext:speaker()` {#platformdialoguecontext-speaker}
@@ -473,9 +473,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 获取当前对话里的“说话发起方”（通常是玩家主角）句柄。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回说话方句柄。
+    - 返回说话方句柄。
 
 <!-- ccb-lua-function:PlatformDialogueContext.speaker_variable_string -->
 #### `PlatformDialogueContext:speaker_variable_string(key)` {#platformdialoguecontext-speaker_variable_string}
@@ -483,9 +483,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「说话方变量字符串」操作。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `string|nil`：选项取值。
+    - `string|nil`：选项取值。
 
 <!-- ccb-lua-function:PlatformDialogueContext.start_trade -->
 #### `PlatformDialogueContext:start_trade()` {#platformdialoguecontext-start_trade}
@@ -493,9 +493,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 直接打开与当前 NPC 的交易界面。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回是否成功开启交易的布尔值。
+    - 返回是否成功开启交易的布尔值。
 
 <!-- ccb-lua-function:PlatformDialogueContext.succeed_selected_mission -->
 #### `PlatformDialogueContext:succeed_selected_mission()` {#platformdialoguecontext-succeed_selected_mission}
@@ -503,9 +503,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「成功选中的任务」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:PlatformDialogueContext.topic -->
 #### `PlatformDialogueContext:topic()` {#platformdialoguecontext-topic}
@@ -513,9 +513,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前正停留在哪一个对话主题 ID。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回当前主题 ID 字符串。
+    - 返回当前主题 ID 字符串。
 
 <!-- ccb-lua-function:PlatformDialogueContext.topic_item -->
 #### `PlatformDialogueContext:topic_item()` {#platformdialoguecontext-topic_item}
@@ -523,9 +523,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「对话主题物品」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:PlatformDialogueContext.trial_chance -->
 #### `PlatformDialogueContext:trial_chance(kind, difficulty, skill)` {#platformdialoguecontext-trial_chance}
@@ -533,11 +533,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「trial 概率」操作。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
-  - `difficulty`（`integer`，**必填**）：数值配置：「难度」。
-  - `skill`（`string`，可选）：文本或 ID：「技能」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `difficulty`（`integer`，**必填**）：数值配置：「难度」。
+    - `skill`（`string`，可选）：文本或 ID：「技能」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:PlatformDialogueContext.valid -->
 #### `PlatformDialogueContext:valid()` {#platformdialoguecontext-valid}
@@ -545,9 +545,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「是否有效」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 ### StaticDialogueActions
 
@@ -564,11 +564,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「状态效果」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
-  - `options`（`StaticDialogueEffectOptions`，**必填**）：字段：「选项」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `options`（`StaticDialogueEffectOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.adjust_faction_trust -->
 #### `StaticDialogueActions.adjust_faction_trust(amount)` {#staticdialogueactions-adjust_faction_trust}
@@ -576,9 +576,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「派系信任度」。
 
 - **参数**
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.assign_mission -->
 #### `StaticDialogueActions.assign_mission(id, deadline)` {#staticdialogueactions-assign_mission}
@@ -586,10 +586,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分配任务」操作。
 
 - **参数**
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
-  - `deadline`（`number`，可选）：数值配置：「截止时间」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `deadline`（`number`，可选）：数值配置：「截止时间」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.clear_actor_value -->
 #### `StaticDialogueActions.clear_actor_value(role, key)` {#staticdialogueactions-clear_actor_value}
@@ -597,10 +597,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「角色值」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.conditional -->
 #### `StaticDialogueActions.conditional(when, then_actions, else_actions)` {#staticdialogueactions-conditional}
@@ -608,11 +608,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「条件」操作。
 
 - **参数**
-  - `when`（`StaticDialoguePredicate`，**必填**）：字段：「条件」。
-  - `then_actions`（`StaticDialogueAction|StaticDialogueAction[]`，**必填**）：列表数组：「then 动作」。
-  - `else_actions`（`StaticDialogueAction|StaticDialogueAction[]`，可选）：列表数组：「else 动作」。
+    - `when`（`StaticDialoguePredicate`，**必填**）：字段：「条件」。
+    - `then_actions`（`StaticDialogueAction|StaticDialogueAction[]`，**必填**）：列表数组：「then 动作」。
+    - `else_actions`（`StaticDialogueAction|StaticDialogueAction[]`，可选）：列表数组：「else 动作」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.finish_mission -->
 #### `StaticDialogueActions.finish_mission(id, result)` {#staticdialogueactions-finish_mission}
@@ -620,10 +620,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「完成任务」操作。
 
 - **参数**
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
-  - `result`（`StaticDialogueMissionResult`，**必填**）：字段：「结果」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `result`（`StaticDialogueMissionResult`，**必填**）：字段：「结果」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.give_equipment -->
 #### `StaticDialogueActions.give_equipment(allowance)` {#staticdialogueactions-give_equipment}
@@ -631,9 +631,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「给予装备」操作。
 
 - **参数**
-  - `allowance`（`integer|StaticDialogueTrialModifier[]`，**必填**）：列表数组：「allowance」。
+    - `allowance`（`integer|StaticDialogueTrialModifier[]`，**必填**）：列表数组：「allowance」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.handler -->
 #### `StaticDialogueActions.handler(id)` {#staticdialogueactions-handler}
@@ -641,9 +641,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「回调」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.notify_player -->
 #### `StaticDialogueActions.notify_player(message, severity)` {#staticdialogueactions-notify_player}
@@ -651,10 +651,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「通知玩家」操作。
 
 - **参数**
-  - `message`（`string|LocalizedText|StaticDialogueLocalizedVariable`，**必填**）：可翻译文本：「消息」。
-  - `severity`（`string`，可选）：文本或 ID：「严重级别」。
+    - `message`（`string|LocalizedText|StaticDialogueLocalizedVariable`，**必填**）：可翻译文本：「消息」。
+    - `severity`（`string`，可选）：文本或 ID：「严重级别」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.offer_mission -->
 #### `StaticDialogueActions.offer_mission(id)` {#staticdialogueactions-offer_mission}
@@ -662,9 +662,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「提供任务」操作。
 
 - **参数**
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.open_conversation -->
 #### `StaticDialogueActions.open_conversation(topic)` {#staticdialogueactions-open_conversation}
@@ -672,9 +672,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开对话」操作。
 
 - **参数**
-  - `topic`（`StaticDialogueStringValue`，**必填**）：字段：「对话主题」。
+    - `topic`（`StaticDialogueStringValue`，**必填**）：字段：「对话主题」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.purchase_pet -->
 #### `StaticDialogueActions.purchase_pet(id, options)` {#staticdialogueactions-purchase_pet}
@@ -682,10 +682,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「购买宠物」操作。
 
 - **参数**
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
-  - `options`（`StaticDialoguePetOptions`，**必填**）：字段：「选项」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `options`（`StaticDialoguePetOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.record_time -->
 #### `StaticDialogueActions.record_time(target)` {#staticdialogueactions-record_time}
@@ -693,9 +693,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「记录时间」操作。
 
 - **参数**
-  - `target`（`StaticDialogueVariable`，**必填**）：字段：「目标」。
+    - `target`（`StaticDialogueVariable`，**必填**）：字段：「目标」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.record_turn -->
 #### `StaticDialogueActions.record_turn(role, key)` {#staticdialogueactions-record_turn}
@@ -703,10 +703,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「记录回合」操作。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.remove_effects -->
 #### `StaticDialogueActions.remove_effects(role, ids, body_part)` {#staticdialogueactions-remove_effects}
@@ -714,11 +714,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「状态效果」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `ids`（`StaticDialogueStringValue[]`，**必填**）：列表数组：「ID 列表」。
-  - `body_part`（`StaticDialogueStringValue`，可选）：字段：「身体部件」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `ids`（`StaticDialogueStringValue[]`，**必填**）：列表数组：「ID 列表」。
+    - `body_part`（`StaticDialogueStringValue`，可选）：字段：「身体部件」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.remove_items -->
 #### `StaticDialogueActions.remove_items(role, id)` {#staticdialogueactions-remove_items}
@@ -726,10 +726,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「物品」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.replace_mutation -->
 #### `StaticDialogueActions.replace_mutation(role, id, variant)` {#staticdialogueactions-replace_mutation}
@@ -737,11 +737,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「替换突变」操作。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
-  - `variant`（`StaticDialogueStringValue`，可选）：字段：「variant」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `variant`（`StaticDialogueStringValue`，可选）：字段：「variant」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.set_actor_value -->
 #### `StaticDialogueActions.set_actor_value(role, key, value)` {#staticdialogueactions-set_actor_value}
@@ -749,11 +749,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「角色值」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`string|string[]`，**必填**）：列表数组：「值」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`string|string[]`，**必填**）：列表数组：「值」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.set_ally_rule -->
 #### `StaticDialogueActions.set_ally_rule(rule, enabled)` {#staticdialogueactions-set_ally_rule}
@@ -761,10 +761,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「盟友规则」。
 
 - **参数**
-  - `rule`（`StaticDialogueStringValue`，**必填**）：字段：「规则」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `rule`（`StaticDialogueStringValue`，**必填**）：字段：「规则」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.set_first_topic -->
 #### `StaticDialogueActions.set_first_topic(topic)` {#staticdialogueactions-set_first_topic}
@@ -772,9 +772,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「首个对话主题」。
 
 - **参数**
-  - `topic`（`StaticDialogueStringValue`，**必填**）：字段：「对话主题」。
+    - `topic`（`StaticDialogueStringValue`，**必填**）：字段：「对话主题」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.set_string -->
 #### `StaticDialogueActions.set_string(target, values, expand_tags)` {#staticdialogueactions-set_string}
@@ -782,11 +782,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「字符串」。
 
 - **参数**
-  - `target`（`StaticDialogueVariable`，**必填**）：字段：「目标」。
-  - `values`（`StaticDialogueStringValue[]`，**必填**）：列表数组：「数值」。
-  - `expand_tags`（`boolean`，可选）：布尔开关：「展开 tags」。
+    - `target`（`StaticDialogueVariable`，**必填**）：字段：「目标」。
+    - `values`（`StaticDialogueStringValue[]`，**必填**）：列表数组：「数值」。
+    - `expand_tags`（`boolean`，可选）：布尔开关：「展开 tags」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.set_translated_string -->
 #### `StaticDialogueActions.set_translated_string(target, values, expand_tags)` {#staticdialogueactions-set_translated_string}
@@ -794,11 +794,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「已翻译字符串」。
 
 - **参数**
-  - `target`（`StaticDialogueVariable`，**必填**）：字段：「目标」。
-  - `values`（`(string|LocalizedText|StaticDialogueLocalizedVariable)[]`，**必填**）：可翻译文本：「数值」。
-  - `expand_tags`（`boolean`，可选）：布尔开关：「展开 tags」。
+    - `target`（`StaticDialogueVariable`，**必填**）：字段：「目标」。
+    - `values`（`(string|LocalizedText|StaticDialogueLocalizedVariable)[]`，**必填**）：可翻译文本：「数值」。
+    - `expand_tags`（`boolean`，可选）：布尔开关：「展开 tags」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.transfer_items -->
 #### `StaticDialogueActions.transfer_items(id, count, debt)` {#staticdialogueactions-transfer_items}
@@ -806,11 +806,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「转移物品」操作。
 
 - **参数**
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
-  - `count`（`integer`，可选）：数值配置：「数量」。
-  - `debt`（`integer`，可选）：数值配置：「debt」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `count`（`integer`，可选）：数值配置：「数量」。
+    - `debt`（`integer`，可选）：数值配置：「debt」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 <!-- ccb-lua-function:StaticDialogueActions.update_map -->
 #### `StaticDialogueActions.update_map(id, terrain)` {#staticdialogueactions-update_map}
@@ -818,10 +818,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「更新地图」操作。
 
 - **参数**
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
-  - `terrain`（`StaticDialogueStringValue`，可选）：字段：「地形」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `terrain`（`StaticDialogueStringValue`，可选）：字段：「地形」。
 - **返回值**
-  - `StaticDialogueAction`：字段。
+    - `StaticDialogueAction`：字段。
 
 ### StaticDialoguePredicates
 
@@ -838,10 +838,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「角色状态」操作。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `state`（`StaticDialogueActorState`，**必填**）：字段：「状态」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `state`（`StaticDialogueActorState`，**必填**）：字段：「状态」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.all -->
 #### `StaticDialoguePredicates.all(conditions)` {#staticdialoguepredicates-all}
@@ -849,9 +849,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「all」操作。
 
 - **参数**
-  - `conditions`（`StaticDialoguePredicate[]`，**必填**）：列表数组：「条件」。
+    - `conditions`（`StaticDialoguePredicate[]`，**必填**）：列表数组：「条件」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.any -->
 #### `StaticDialoguePredicates.any(conditions)` {#staticdialoguepredicates-any}
@@ -859,9 +859,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「any」操作。
 
 - **参数**
-  - `conditions`（`StaticDialoguePredicate[]`，**必填**）：列表数组：「条件」。
+    - `conditions`（`StaticDialoguePredicate[]`，**必填**）：列表数组：「条件」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.any_equal -->
 #### `StaticDialoguePredicates.any_equal(values)` {#staticdialoguepredicates-any_equal}
@@ -869,9 +869,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「any equal」操作。
 
 - **参数**
-  - `values`（`StaticDialogueStringValue[]`，**必填**）：列表数组：「数值」。
+    - `values`（`StaticDialogueStringValue[]`，**必填**）：列表数组：「数值」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.assigned_missions -->
 #### `StaticDialoguePredicates.assigned_missions(minimum, maximum)` {#staticdialoguepredicates-assigned_missions}
@@ -879,10 +879,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「已分配任务」操作。
 
 - **参数**
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，可选）：数值配置：「最大」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，可选）：数值配置：「最大」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.available_missions -->
 #### `StaticDialoguePredicates.available_missions(role, minimum, maximum)` {#staticdialoguepredicates-available_missions}
@@ -890,11 +890,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「可用任务」操作。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，可选）：数值配置：「最大」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，可选）：数值配置：「最大」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.conversation_state -->
 #### `StaticDialoguePredicates.conversation_state(state)` {#staticdialoguepredicates-conversation_state}
@@ -902,9 +902,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「对话状态」操作。
 
 - **参数**
-  - `state`（`'daylight'|'has_speaker'|'radio'|'has_reason'|'mission_offers_generic_rewards'`，**必填**）：选项取值：「状态」。
+    - `state`（`'daylight'|'has_speaker'|'radio'|'has_reason'|'mission_offers_generic_rewards'`，**必填**）：选项取值：「状态」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.handler -->
 #### `StaticDialoguePredicates.handler(id)` {#staticdialoguepredicates-handler}
@@ -912,9 +912,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「回调」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_any_trait -->
 #### `StaticDialoguePredicates.has_any_trait(role, ids)` {#staticdialoguepredicates-has_any_trait}
@@ -922,10 +922,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「any 特性」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `ids`（`StaticDialogueStringValue[]`，**必填**）：列表数组：「ID 列表」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `ids`（`StaticDialogueStringValue[]`，**必填**）：列表数组：「ID 列表」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_effect -->
 #### `StaticDialoguePredicates.has_effect(role, id, intensity, body_part)` {#staticdialoguepredicates-has_effect}
@@ -933,12 +933,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「状态效果」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
-  - `intensity`（`number`，可选）：数值配置：「强度」。
-  - `body_part`（`StaticDialogueStringValue`，可选）：字段：「身体部件」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `intensity`（`number`，可选）：数值配置：「强度」。
+    - `body_part`（`StaticDialogueStringValue`，可选）：字段：「身体部件」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_flag -->
 #### `StaticDialoguePredicates.has_flag(role, id)` {#staticdialoguepredicates-has_flag}
@@ -946,10 +946,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「标记」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_inventory -->
 #### `StaticDialoguePredicates.has_inventory(role, id, count, charges)` {#staticdialoguepredicates-has_inventory}
@@ -957,12 +957,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「背包」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
-  - `count`（`number`，可选）：数值配置：「数量」。
-  - `charges`（`number`，可选）：数值配置：「充能次数」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `count`（`number`，可选）：数值配置：「数量」。
+    - `charges`（`number`，可选）：数值配置：「充能次数」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_item -->
 #### `StaticDialoguePredicates.has_item(role, id)` {#staticdialoguepredicates-has_item}
@@ -970,10 +970,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「物品」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_mission -->
 #### `StaticDialoguePredicates.has_mission(id)` {#staticdialoguepredicates-has_mission}
@@ -981,9 +981,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「任务」。
 
 - **参数**
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_trait -->
 #### `StaticDialoguePredicates.has_trait(role, id)` {#staticdialoguepredicates-has_trait}
@@ -991,10 +991,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「特性」。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.minimum_attribute -->
 #### `StaticDialoguePredicates.minimum_attribute(role, attribute, minimum)` {#staticdialoguepredicates-minimum_attribute}
@@ -1002,11 +1002,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「最小属性」操作。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `attribute`（`'strength'|'dexterity'|'intelligence'|'perception'`，**必填**）：选项取值：「属性」。
-  - `minimum`（`number`，**必填**）：数值配置：「最小」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `attribute`（`'strength'|'dexterity'|'intelligence'|'perception'`，**必填**）：选项取值：「属性」。
+    - `minimum`（`number`，**必填**）：数值配置：「最小」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.negate -->
 #### `StaticDialoguePredicates.negate(condition)` {#staticdialoguepredicates-negate}
@@ -1014,9 +1014,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「取反」操作。
 
 - **参数**
-  - `condition`（`StaticDialoguePredicate`，**必填**）：字段：「条件」。
+    - `condition`（`StaticDialoguePredicate`，**必填**）：字段：「条件」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 <!-- ccb-lua-function:StaticDialoguePredicates.wears -->
 #### `StaticDialoguePredicates.wears(role, id)` {#staticdialoguepredicates-wears}
@@ -1024,10 +1024,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「穿着」操作。
 
 - **参数**
-  - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
-  - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
+    - `role`（`StaticDialogueParticipant`，**必填**）：字段：「role」。
+    - `id`（`StaticDialogueStringValue`，**必填**）：字段：「ID」。
 - **返回值**
-  - `StaticDialoguePredicate`：字段。
+    - `StaticDialoguePredicate`：字段。
 
 ### CcbDetachedDialogueParticipant
 
@@ -1076,9 +1076,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「完成」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcDialogueActionsApi.provoke_combat -->
 #### `CcbNpcDialogueActionsApi.provoke_combat(handle)` {#ccbnpcdialogueactionsapi-provoke_combat}
@@ -1086,9 +1086,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「provoke 战斗」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbNpcDialogueMissions
 

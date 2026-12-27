@@ -15,25 +15,24 @@ reviewers:
 review_interval_days: 120
 last_human_reviewer: Pending human review
 source_paths:
-- doc/c++/PERFORMANCE.md
-- src/profiling.h
+- src/domains/systems/profiling.h
 - CMakeLists.txt
 - tests/cata_catch.h
 source_symbols:
 - CATA_PROFILE_SCOPE()
 source_queries:
 - option(TRACY
-source_fingerprint: dd3d2a998e43239a7273ff9f5d564607c28bf9b08c96eb37890eac1870aa3eff
+source_fingerprint: 9e59c103f8886419dab2299252a510089aef8d406ef067d8a177a145c4badd31
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8cb921c250a51e014a9c075ad0e2ae808c596ca752bfaa6e66a2beea3bd9e545
+translation_source_fingerprint: ce8fda6b260e4a1f265b16e6f3937a1c87388294201ee94e54de01ddd5b463db
 prerequisites:
 - validation.testing
 - validation.debugging
@@ -58,65 +57,71 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/performance-profiling/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/operations/performance-profiling/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
-- path: doc/c++/PERFORMANCE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/c++/PERFORMANCE.md
-- path: src/profiling.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/profiling.h
+- path: src/domains/systems/profiling.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/systems/profiling.h
 - path: CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakeLists.txt
 - path: tests/cata_catch.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/cata_catch.h
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28operations.performance-profiling%29%3A+&body=Document+ID%3A+operations.performance-profiling%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/cata_catch.h
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28operations.performance-profiling%29%3A+&body=Document+ID%3A+operations.performance-profiling%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Performance profiling
 
-Performance work begins with a reproducible scenario and a user-visible metric. Do not optimize
-from intuition, one debug build, or a profile captured from a different commit/configuration.
+Good performance work starts with a **reproducible scenario** and a **user-visible metric** (turn time, frame time, or memory usage). Do not optimize from guesswork or compare measurements captured from different commits or build configs.
 
-## Choose the evidence
+## Profile `RelWithDebInfo`, not `Debug`
 
-- Use Catch2 microbenchmarks for repeatable, isolated algorithm comparisons.
-- Use stable wall/turn/frame measurements for an end-to-end scenario.
-- Use the `CATA_PROFILE_*` wrappers in `src/profiling.h` for Tracy scopes, frames, text, and plots.
-- Use a platform profiler for CPU, allocation, I/O, GPU, or Android-specific questions.
-- Use diagnostic timings only to explain a live failure, not as a substitute for a benchmark.
+`Debug` builds disable compiler optimizations and keep extra runtime checks enabled. Function inlining and loop optimizations do not run, so profiles get drowned in tiny helpers and container bounds checks—producing hotspots that bear little resemblance to what players run.
 
-## Tracy build
+Always profile with `RelWithDebInfo`: it runs with release-like optimizations while retaining symbols so profilers map samples back to real function names and source lines.
 
-With an installed Tracy client library, the repository contract is:
+## Adding Tracy scopes in C++
+
+`src/domains/systems/profiling.h` defines the `CATA_PROFILE_*` wrappers. When `TRACY` is off they compile to no-ops with zero runtime cost; never call raw Tracy macros directly in game code. Minimal usage:
+
+```cpp
+#include "domains/systems/profiling.h"
+
+void expensive_step() {
+    CATA_PROFILE_SCOPE();
+    // Hot-path work to measure
+}
+```
+
+You can also use `CATA_PROFILE_SCOPE_NAMED("name")`, `CATA_PROFILE_FRAME()`, and `CATA_PROFILE_PLOT("name", value)`.
+
+## Building with Tracy and running microbenchmarks
+
+With the Tracy client library installed, configure an optimized build with `-DTRACY=ON` (`CMakeLists.txt` locates `TracyClient` and defines `TRACY_ENABLE`):
 
 ```sh
-cmake -S . -B build-tracy -DTRACY=ON
+# validation: cmake-configure
+cmake -S . -B build-tracy -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DTRACY=ON
 cmake --build build-tracy -j
 ```
 
-When `TRACY` is off, the wrappers compile to no-ops. Game code must not call Tracy macros
-directly; this preserves disabled builds and profiler choice.
+For isolated algorithm comparisons, use `BENCHMARK_TEST_CASE` from `tests/cata_catch.h`. Those benchmarks are tagged `[.][benchmark]` so they stay hidden during default test runs; invoke them explicitly:
 
-## Reproducible comparison
+```sh
+# validation: cpp-tests
+cmake --preset dev-tests && cmake --build --preset dev-tests
+./out/build/dev-tests/cata_test-tiles "[benchmark]" --rng-seed 20261207
+```
 
-Record commit, compiler, optimization/LTO, sanitizer, frontend, SDL version, hardware, power
-mode, world/save/mods, RNG seed, scenario, warmup, sample count, statistic, and raw results.
-Compare before/after under the same conditions and inspect correctness tests before accepting a
-speedup.
+(Note: the legacy `doc/c++/PERFORMANCE.md` file is no longer present in the CCB source tree; rely on `src/domains/systems/profiling.h` and `CMakeLists.txt`.)
 
-## Hot-path rules
+## Choosing the right measurement
 
-Name the owner and invalidation boundary before caching. Check complexity, allocations, string/
-translation work, registry lookups, map/inventory scans, renderer stalls, and cross-language calls.
-Do not trade deterministic behavior, save compatibility, or bounded Lua handles for speed.
+- **Isolated algorithms**: Catch2 `BENCHMARK_TEST_CASE` microbenchmarks.
+- **End-to-end play**: stable wall, turn, or frame timings.
+- **Hotspots and frame timelines**: `CATA_PROFILE_*` with Tracy.
+- **Allocations, I/O, GPU, or Android specifics**: platform-native profilers.
 
-## Generated artifacts
+## Recording comparisons and hot-path rules
 
-Profiler captures, compiler time traces, flame graphs, `compile_commands.json`, Doxygen, ctags,
-clangd indexes, and large symbol databases are generated. Upload them as scoped CI/review
-artifacts when useful; do not commit them.
-
-## Acceptance
-
-State baseline and new numbers with uncertainty, correctness checks, platforms tested, and any
-memory/startup/build-size regression. If results are inconclusive, report that rather than
-claiming an optimization.
+- Record commit SHA, compiler, optimization/LTO flags, sanitizer state, frontend, SDL3 version, hardware, power mode, world/save/mods, RNG seed, scenario, warmup, sample count, statistic, and raw results. Compare before/after under identical conditions and pass correctness tests first.
+- Before adding a cache, name its owner and invalidation boundary. Check algorithmic complexity, allocations, string/translation churn, registry lookups, map/inventory scans, renderer stalls, and cross-language calls. Never trade determinism, save compatibility, or bounded Lua handles for speed.
+- Do not commit captures, compiler time traces, flame graphs, `compile_commands.json`, Doxygen output, ctags, clangd indexes, or large symbol databases. Report before/after numbers, variance, correctness checks, platform, and any memory/startup/size regressions; if results are inconclusive, say so plainly.

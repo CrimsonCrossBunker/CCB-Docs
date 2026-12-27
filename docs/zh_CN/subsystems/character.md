@@ -30,17 +30,17 @@ source_symbols:
 - CcbCharactersApi.hp
 - CcbEffectsApi.add
 source_queries: []
-source_fingerprint: 448b82f1a425f6d5445e2d466b5b1ab60b7c59ba88a5ac7f1f98c76afc09da79
+source_fingerprint: 29a0f95db9bf98ccbab0a33256ef6f11fcbd6d26008cb4f2dd1f87d75aaf44f1
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2d2dfdabab3e6a69c35ec8b374bd05f7d9958b1a5b1d98e302f9c7a96d8cf24b
+translation_source_fingerprint: 1ee3796b1b6231a3d335e37e8ae557415e1d06dbd8964c4edae1ff750c562ba9
 prerequisites:
 - architecture.overview
 depends_on:
@@ -64,96 +64,91 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/character/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/character/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/character/character.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/character.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/character.h
 - path: src/domains/character/player_session_state.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/player_session_state.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/player_session_state.h
 - path: src/domains/creatures/creature.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/creature.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/creature.h
 - path: src/domains/creatures/monster.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/creatures/monster.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/creatures/monster.h
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.character%29%3A+&body=Document+ID%3A+subsystems.character%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.character%29%3A+&body=Document+ID%3A+subsystems.character%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # 角色与生物系统技术手册
 
-本手册说明 **Cataclysm: Cleanwater Bomb（CCB）** 在四层重构后的角色（`Character`）、玩家会话状态（`PlayerSessionState`）、生物（`Creature` / `monster` / `npc`）实体架构，以及通过 **Lua Platform v1（`require("ccb")`）** 操作角色与状态效果的契约。
+你可以把游戏里的角色拆成两样东西来理解：**一副“身体”，加上一份“谁在操作这副身体”的笔记。** 在 CCB 里，玩家和 NPC 共用同一套身体结构（`Character`），只有玩家独有的地图记忆、随从列表和日记才单独放在会话笔记（`PlayerSessionState`）里。
 
-> **架构变更**：旧版 `class avatar` 与 `game.*` / `events.on` 接口均已移除。玩家与 NPC 统一由同构 `Character` 建模，脚本调用统一使用代际安全的 `GameHandle`。
+这样设计以后，怪物、NPC 和玩家走同一套受伤、穿衣和状态效果规则，不会再出现“玩家一套代码、NPC 另一套代码”的老毛病。
 
----
+> **重要变化**：旧版 `class avatar` 以及 `game.*` / `events.on` 接口已移除。Lua 脚本一律通过 `require("ccb")` 和带安全编号检查的 `GameHandle` 操作角色。
 
-## 1. 实体模型与分层边界（L1 `src/domains/character/` & `src/domains/creatures/`）
+## 1. 核心概念与 C++ 源码位置
 
-* **`Creature`（`src/domains/creatures/creature.h`）**：生物基础类，封装坐标、移动点数（`moves`）、速度、基础属性、状态效果表（`effects_map`）与伤害接收契约（已剥离 UI `viewer` 耦合）。
-* **`Character`（`src/domains/character/character.h`）**：同构人形角色模型，统一服务玩家与 NPC；管理 12 个身体部位、装备穿戴、手持物品、技能、熟练度、变异与活动状态。
-* **`PlayerSessionState`（`src/domains/character/player_session_state.h`）**：承载玩家会话独有字段（`local_player_id`、`map_memory`、关注点、`follower_ids`、`movecounter`、`daily_calories`），与 `player_control_registry` / `player_control_modes` 解耦控制权。
-* **`monster`（`src/domains/creatures/monster.h`）**：挂载 `mtype` 原型、AI 寻路与特殊攻击。
-
----
-
-## 2. 身体部位与解剖模型
-
-`Character` 按注册表 `body_part` ID 管理独立部位生命值与护甲覆盖：
-
-| 部位标识符 (`body_part`) | 部位 | 关键机制影响 |
+| 概念 | 大白话作用 | C++ 类与文件 |
 | --- | --- | --- |
-| `"head"` / `"torso"` | 头部 / 躯干 | 致命部位，HP 归零导致死亡；躯干承载核心负重与护甲 |
-| `"eyes"` / `"mouth"` | 眼部 / 嘴部 | 影响视野清晰度、闪光致盲与防毒/呼吸防护 |
-| `"arm_l"` / `"arm_r"` | 左臂 / 右臂 | 影响近战武器挥舞、瞄准稳定性与格挡 |
-| `"hand_l"` / `"hand_r"` | 左手 / 右手 | 影响精细制作、握持容量与敏捷检定 |
-| `"leg_l"` / `"leg_r"` / `"foot_l"` / `"foot_r"` | 腿部 / 脚部 | 影响移动速度、翻越地形与奔跑耐力消耗 |
+| 生物底座 | 所有会动的生物共有的属性：位置、行动点数、速度、血量、状态效果 | `Creature`（`src/domains/creatures/creature.h`） |
+| 人形身体 | 玩家和 NPC 共用：12 个身体部位、穿戴装备、手持武器、技能和变异 | `Character`（`src/domains/character/character.h`） |
+| 玩家会话笔记 | 只有玩家需要保存的东西：地图记忆、兴趣点、随从 ID、步数与热量记录 | `PlayerSessionState`（`src/domains/character/player_session_state.h`） |
+| 控制权归属 | 决定当前镜头跟着谁、玩家正在控制哪副身体 | `player_control_registry` / `player_control_modes` |
+| 怪物实体 | 挂着怪物模板（`mtype`），负责寻路 AI 和特殊攻击 | `monster`（`src/domains/creatures/monster.h`） |
 
----
+## 2. 12 个身体部位各自管什么
 
-## 3. Lua Platform v1 核心角色与效果接口
+| 部位编号（`body_part`） | 对应部位 | 受伤或穿戴后的影响 |
+| --- | --- | --- |
+| `"head"` / `"torso"` | 头部 / 躯干 | 致命部位，归零即死亡；躯干承载核心负重和护甲 |
+| `"eyes"` / `"mouth"` | 眼部 / 嘴部 | 影响视野清晰度、强光致盲以及防毒面具防护 |
+| `"arm_l"` / `"arm_r"` | 左臂 / 右臂 | 影响挥击速度、瞄准稳度和格挡能力 |
+| `"hand_l"` / `"hand_r"` | 左手 / 右手 | 影响精细制作、握持物品与灵巧判定 |
+| `"leg_l"` / `"leg_r"` / `"foot_l"` / `"foot_r"` | 双腿 / 双脚 | 影响移动速度、翻越地形和奔跑耐力消耗 |
 
-在 Platform v1 中，先通过事件或任务上下文获得代际安全句柄 `GameHandle`，再调用 `ccb.services.characters` 与 `ccb.services.effects`（需传入 `ccb.services.types.id(...)` 构造的强类型 `GameId`）：
+## 3. Lua 示例：检查血量、减轻疼痛并加状态
+
+先用 `ccb.services.types.id` 把字符串转成强类型编号，再调用 `ccb.services.characters` 和 `ccb.services.effects`：
 
 ```lua
 local ccb = require("ccb")
-
-ccb.runtime.handler("example_adrenaline_check", function(context)
-    local actor = context.character
-    local torso_res = ccb.services.characters.hp(
-        actor, ccb.services.types.id("body_part", "torso")
-    )
-    if torso_res.ok and torso_res.value < 20 then
+local function calm_if_hurt(actor)
+    local torso = ccb.services.types.id("body_part", "torso")
+    local hp_res = ccb.services.characters.hp(actor, torso)
+    if hp_res.ok and hp_res.value < 20 then
         ccb.services.characters.adjust(actor, { pain = -10 })
-        ccb.services.effects.add(
-            actor,
-            ccb.services.types.id("effect", "adrenaline"),
-            ccb.services.time.duration(60, "turn")
-        )
-        context:message("紧急肾上腺素激活，疼痛暂时缓解。")
+        local eff = ccb.services.types.id("effect", "adrenaline")
+        local dur = ccb.services.time.duration(60, "turn")
+        ccb.services.effects.add(actor, eff, dur)
     end
-    return 0
-end, 1)
+end
 ```
 
----
+**参数与返回值说明：**
+- `actor`（`GameHandle`，必填）：要操作的角色句柄，通常来自回调上下文或事件载荷。
+- `ccb.services.types.id(kind, name)`（必填）：把 `"body_part"`、`"effect"` 等类别和名称转成强类型 `GameId`，防止拼错类别。
+- `ccb.services.characters.hp(actor, body_part)`：返回结果表（含 `ok` 和 `value`），先判断 `hp_res.ok` 再读 `hp_res.value`。
+- `ccb.services.characters.adjust(actor, adjustments)`：按整数差值调整状态，支持 `pain`、`moves`、`stamina`、`hunger`、`thirst` 等字段（未填项不变）。
+- `ccb.services.effects.add(actor, effect, duration)`：给角色添加指定持续时间的状态效果；时间长度用 `ccb.services.time.duration(数值, "turn")` 构造。
 
-## 4. 事件订阅与多角色归属（`ccb.runtime.on`）
+## 4. Lua 示例：监听角色获得状态效果
 
-订阅角色状态事件时，优先从 `event.actors.character` 获取实际触发角色句柄，避免误用本地玩家的 `ccb.services.characters.avatar()` 从而破坏合作联机或 NPC 隔离：
+联机时可能同时有多个玩家和 NPC，事件里一定从 `event.actors.character` 取真正触发事件的那个人：
 
 ```lua
 local ccb = require("ccb")
-
-ccb.runtime.handler("on_gain_effect_log", function(event)
+ccb.runtime.handler("log_effect_gain", function(event)
     local actor = event.actors and event.actors.character
-    if actor == nil then
-        return
-    end
-    local count = ccb.state.character.get("effect_triggers", 0) + 1
-    ccb.state.character.set("effect_triggers", count)
+    if actor == nil then return end
+    local n = ccb.state.character.get("effect_triggers", 0) + 1
+    ccb.state.character.set("effect_triggers", n)
 end, 1)
-
-ccb.runtime.on("game:character_gains_effect", "on_gain_effect_log")
+ccb.runtime.on("game:character_gains_effect", "log_effect_gain")
 ```
 
-更多服务接口与案例请查阅 [C++ Character 子系统](../cpp/character.md)、[状态、任务与表现参考](../api/lua/v1/reference/services.md)与[钩子、状态与合作实战](../api/lua/v1/cookbook/hooks-state-and-coop.md)。
+- `ccb.runtime.handler(name, fn, version)`：注册可存档识别的处理函数，末尾 `1` 是版本号。
+- `event.actors.character`：触发这次事件的角色句柄；判空后再使用更安全。
+- `ccb.state.character.get(key, default)`：读取挂在该角色身上的持久变量，没有时返回 `default`（这里为 `0`）。
+
+延伸阅读：[C++ Character 子系统](../cpp/character.md)、[服务字典参考](../api/lua/v1/reference/services.md)、[钩子、状态与合作实战](../api/lua/v1/cookbook/hooks-state-and-coop.md)。

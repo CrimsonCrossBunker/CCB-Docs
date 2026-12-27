@@ -16,26 +16,25 @@ reviewers:
 review_interval_days: 120
 last_human_reviewer: Pending human review
 source_paths:
-- doc/SOUNDPACKS.md
-- src/sound_backend.h
-- src/sdlsound.h
-- src/sounds.h
+- src/legacy_frontends/audio/sound_backend.h
+- src/legacy_frontends/audio/sdlsound.h
+- src/domains/systems/sounds.h
 - tests/sound_backend_test.cpp
 source_symbols:
 - namespace sounds
 source_queries:
-- soundpack
-source_fingerprint: 59e489c2bde0bae0ad6c494826393cec0491a3ab7acc2ac5e2d4b3d8421725ca
+- sound_backend
+source_fingerprint: 65b5cb8de8462b6a979e1070a494c6678b30c37be6492b4ce316686ef7104c37
 authority: source-and-tests
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2fdbeb17854bd1a16140a2ce7e58ee04b53a81f8c6fc01e91d8a1a2f636e41e2
+translation_source_fingerprint: 41e783843b3045d5fd66f7b4bc3c3bdf872a0ba0bd2224ae0ffbf12ad9e3838b
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -59,59 +58,74 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/sound/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/resources/sound/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
-- path: doc/SOUNDPACKS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/SOUNDPACKS.md
-- path: src/sound_backend.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/sound_backend.h
-- path: src/sdlsound.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/sdlsound.h
-- path: src/sounds.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/src/sounds.h
+- path: src/legacy_frontends/audio/sound_backend.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/audio/sound_backend.h
+- path: src/legacy_frontends/audio/sdlsound.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/audio/sdlsound.h
+- path: src/domains/systems/sounds.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/systems/sounds.h
 - path: tests/sound_backend_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/tests/sound_backend_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28resources.sound%29%3A+&body=Document+ID%3A+resources.sound%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/sound_backend_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28resources.sound%29%3A+&body=Document+ID%3A+resources.sound%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Sound 与 soundpack
+# 声音与音效包
 
-CCB 区分玩法 sound event 与音频 sample playback。`sounds` namespace 记录用于 hearing、AI
-与 marker 的 simulation event；`sfx`/backend 把 ID/variant 映射到 file、playlist、channel、
-attenuation 与 SDL playback。
+CCB 把“玩法里的声音事件”和“真正播出来的音频”严格分开。`sounds` 命名空间只负责模拟层的听觉判定、怪物感知与提示标记；声音后端负责把编号和变体映射成音频文件、播放列表、声道、距离衰减与 SDL3 播放。
+
+## 最小音效包怎么写
+
+参考仓库内置的迷你示例 `data/sound/Menu_Sound_Test/`，一个最简音效包目录包含三类文件：`soundpack.txt`（声明 `NAME:` 与 `VIEW:` 显示名）、`musicset.json`（音乐播放列表）和 `soundset.json`（音效映射）。下面是一个可直接参考的 `soundset.json` 片段：
+
+```json
+[
+  {
+    "type": "sound_effect",
+    "id": "menu_move",
+    "volume": 100,
+    "files": [ "menu_move.ogg" ]
+  }
+]
+```
+
+- `type`：固定填 `"sound_effect"`。
+- `id`：对应的声音事件编号，需与游戏代码或数据发出的编号一致。
+- `volume`：基础音量（示例为 `100`）。
+- `files`：相对于当前音效包目录的音频文件列表；切勿写死本机绝对路径。
 
 ## 权威路径
 
-- `src/sounds.*` 定义玩法 sound category 与 event processing；
-- `src/legacy_frontends/audio/sound_backend.h` 与唯一音频后端 `sound_backend_sdl3.cpp`（SDL3）定义 device/sample 行为（`SDL2` 已移除）；
-- `src/sdlsound.*` 协调初始化、soundset load、music 与 shutdown；
-- `doc/SOUNDPACKS.md` 解释 pack metadata/JSON，`data/sound/Menu_Sound_Test/` 是小型 checked
-  example/fixture。
+- 玩法事件与分类：`src/domains/systems/sounds.h`。
+- 唯一音频后端：`src/legacy_frontends/audio/sound_backend.h` 与基于 `SDL3` / `SDL3_mixer` 的 `src/legacy_frontends/audio/sound_backend_sdl3.cpp`（`SDL2` 已移除）。
+- 初始化与音效加载协调：`src/legacy_frontends/audio/sdlsound.h`。
+- 迷你测试夹具：`data/sound/Menu_Sound_Test/`。注：早期文档 `doc/SOUNDPACKS.md` 已不在当前 CCB 源码树中。
 
-## ID、variant 与所有权
+## 贡献与版权要求
 
-code/data 发出稳定 sound ID、variant 与 context，soundpack 将其映射到有许可证音频。即使
-关闭 `SOUND` 或 device init 失败，玩法 event 仍须工作；audio playback 不能成为 simulation
-权威。
+代码与数据只负责发出稳定的声音编号、变体和场景上下文；就算编译时关掉了 `SOUND` 或音频设备初始化失败，玩法里的声音判定也必须照常工作，不能反过来依赖音频播放。
 
-## 贡献流程
+添加每条音频采样时，都要记录原始出处、作者、许可证、编辑处理、是否循环、格式与署名说明。音频归一化只能走有记录的处理流程，并注意补齐变体回退项。
 
-每个 sample 记录原始 source、creator、license、edit、loop 状态、format 与 attribution。
-normalize 只能使用已记录流程。更新 mapping/fallback variant，绝不硬编码本地绝对路径。
+## 验证方法
 
-## 验证
+先检查 JSON 契约，再用带音效的构建跑音频后端测试（注意：`dev-tests` 默认关闭 `SOUND`，验证音频后端需使用开启了音效的预设，如 `linux-tiles-sounds-x64`）：
 
-验证 soundpack JSON/引用 file、exact/fallback variant、playlist、loop/fade、channel/group、
-indoor/night/season、angle/volume、missing sample diagnostic、device init failure、SDL3
-与 no-sound build；适用时运行 sound backend test。
+```sh
+# validation: json-load
+python3 tools/json_api/generate_contracts.py --check
+```
 
-## 性能与打包
+```sh
+# validation: cpp-tests
+./out/build/linux-tiles-sounds-x64/RelWithDebInfo/cata_test-tiles "[sound_backend]" --rng-seed 20261207
+```
 
-preload policy、decoded sample size、同时 channel 数和重复 variant resolution 影响内存/
-frame time。只打包可分发 asset 并保持大小写路径。大型第三方 soundpack 除非政策/license
-明确允许，应独立分发。
+发版或大改前，还应核对：JSON 引用文件是否存在、精确与回退变体、播放列表、循环与淡入淡出、声道分组、室内/夜间/季节切换、方向与音量衰减、缺文件提示、设备初始化失败以及无音效构建。
 
-## CCB 边界
+## 性能、打包与上游差异
 
-CCB 可能与上游共享历史 ID，但当前发出的 context 与 bundled mapping 才是契约。移植要
-按 CCB event 验证，不能假设上游 soundpack 已完整覆盖。
+预加载策略、解码后采样体积、同时发声的通道数和重复变体查找都会影响内存与帧耗时。打包时只带允许分发的资源，并保持文件名大小写一致；大型第三方音效包除非政策和许可证明确允许，应单独分发。
+
+虽然 CCB 与上游保留了不少历史声音编号，但最终契约以 CCB 当前实际发出的场景和随包映射为准。搬运上游音效包时请按 CCB 事件实测，不要假设能直接全覆盖。

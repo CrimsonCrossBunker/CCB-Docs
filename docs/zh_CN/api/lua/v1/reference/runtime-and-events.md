@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5dafe2eb64a6f973884c7ea271864937044f972cd1dc075efd263ae48d6ec87a
+translation_source_fingerprint: dc569406e059af9c88ad5dd4cb59e1386ba556f6092e9aa7d6bacfc120a2cd75
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -107,10 +107,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按名字调用最后一个生效 Mod 注册的回调，并传入一个当前存活的角色句柄。
 
 - **参数**
-  - `id`（`string`，**必填**）：已登记的回调名称。
-  - `character`（`GameHandle`，**必填**）：存活的角色 `GameHandle`。
+    - `id`（`string`，**必填**）：已登记的回调名称。
+    - `character`（`GameHandle`，**必填**）：存活的角色 `GameHandle`。
 - **返回值**
-  - 无返回值（回调返回值会被忽略）。
+    - 无返回值（回调返回值会被忽略）。
 
 <!-- ccb-lua-function:CcbPlatformRuntime.call_creature -->
 #### `ccb.runtime.call_creature(id, creature)` {#ccbplatformruntime-call_creature}
@@ -118,10 +118,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按名字调用最后一个生效 Mod 注册的回调，并传入一个存活的生物句柄。
 
 - **参数**
-  - `id`（`string`，**必填**）：已登记的回调名称。
-  - `creature`（`GameHandle`，可选）：可选的生物 `GameHandle`。
+    - `id`（`string`，**必填**）：已登记的回调名称。
+    - `creature`（`GameHandle`，可选）：可选的生物 `GameHandle`。
 - **返回值**
-  - 无返回值（回调返回值会被忽略）。
+    - 无返回值（回调返回值会被忽略）。
 
 <!-- ccb-lua-function:CcbPlatformRuntime.call_number -->
 #### `ccb.runtime.call_number(id, ...)` {#ccbplatformruntime-call_number}
@@ -129,10 +129,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按名字调用最后一个生效 Mod 注册的数值公式回调，传入数字并取回唯一有限数字结果。
 
 - **参数**
-  - `id`（`string`，**必填**）：已登记的回调名称。
-  - `...`（`number`，**必填**）：要传入的数字参数（会先做值拷贝）。
+    - `id`（`string`，**必填**）：已登记的回调名称。
+    - `...`（`number`，**必填**）：要传入的数字参数（会先做值拷贝）。
 - **返回值**
-  - 返回单个有限数字结果。
+    - 返回单个有限数字结果。
 
 <!-- ccb-lua-function:CcbPlatformRuntime.character_recurring -->
 #### `ccb.runtime.character_recurring(effect_handler, interval_handler)` {#ccbplatformruntime-character_recurring}
@@ -140,10 +140,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 注册一条按角色周期性执行的效果与间隔规则。
 
 - **参数**
-  - `effect_handler`（`string`，**必填**）：实际执行效果的回调名称。
-  - `interval_handler`（`string`，**必填**）：决定下次等待回合数的回调名称。
+    - `effect_handler`（`string`，**必填**）：实际执行效果的回调名称。
+    - `interval_handler`（`string`，**必填**）：决定下次等待回合数的回调名称。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:CcbPlatformRuntime.dialogue_topic -->
 #### `ccb.runtime.dialogue_topic(topic_id, handler_id)` {#ccbplatformruntime-dialogue_topic}
@@ -151,10 +151,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 把某个对话主题 ID 交给底层 Lua 回调直接接管渲染。
 
 - **参数**
-  - `topic_id`（`string`，**必填**）：NPC 对话主题 ID。
-  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `topic_id`（`string`，**必填**）：NPC 对话主题 ID。
+    - `handler_id`（`string`，**必填**）：已登记的回调名称。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:CcbPlatformRuntime.handler -->
 #### `ccb.runtime.handler(id, callback, payload_version)` {#ccbplatformruntime-handler}
@@ -162,11 +162,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给一段 Lua 回调函数登记一个固定名字，供事件、物品使用、定时任务和引擎钩子引用。
 
 - **参数**
-  - `id`（`string`，**必填**）：在本 Mod 内唯一的回调名称。
-  - `callback`（`fun(...: any): any`，**必填**）：要执行的函数。
-  - `payload_version`（`integer`，可选）：可选的数据版本号整数（用于定时任务读档升级，推荐写 `1`）。
+    - `id`（`string`，**必填**）：在本 Mod 内唯一的回调名称。
+    - `callback`（`fun(...: any): any`，**必填**）：要执行的函数。
+    - `payload_version`（`integer`，可选）：可选的数据版本号整数（用于定时任务读档升级，推荐写 `1`）。
 - **返回值**
-  - 无返回值（仅登记回调）。
+    - 无返回值（仅登记回调）。
 - **常见用法**（登记一个命名为 welcome 的回调）
 
   ```lua
@@ -182,11 +182,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 挂接引擎自带的 62 个事件钩子之一（观察或拦截改写默认行为）。
 
 - **参数**
-  - `hook_name`（`string`，**必填**）：引擎事件钩子名（见《游戏事件与钩子字典》）。
-  - `handler_id`（`string`，**必填**）：已通过 `ccb.runtime.handler` 登记的回调名称。
-  - `options`（`CcbNativeHookOptions`，可选）：可选配置表，可通过 `priority` 控制跨 Mod 调用顺序（数值越大越先执行，默认 `0`）。
+    - `hook_name`（`string`，**必填**）：引擎事件钩子名（见《游戏事件与钩子字典》）。
+    - `handler_id`（`string`，**必填**）：已通过 `ccb.runtime.handler` 登记的回调名称。
+    - `options`（`CcbNativeHookOptions`，可选）：可选配置表，可通过 `priority` 控制跨 Mod 调用顺序（数值越大越先执行，默认 `0`）。
 - **返回值**
-  - 无返回值（仅登记钩子监听）。
+    - 无返回值（仅登记钩子监听）。
 - **常见用法**（先登记回调再挂接主角致命伤拦截）
 
   ```lua
@@ -205,11 +205,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 登记读档时的定时任务迁移或静默退场规则，避免旧存档改名或删除回调后报错。
 
 - **参数**
-  - `old_owner`（`string`，**必填**）：旧任务所属 Mod ID。
-  - `old_handler`（`string`，**必填**）：旧回调名称。
-  - `fn`（`fun(task: PlatformTaskHandlerRewriteInput): (PlatformTaskHandlerRewriteOutput|boolean|nil)`，可选）：迁移函数；传 `nil` 表示静默丢弃该旧任务。
+    - `old_owner`（`string`，**必填**）：旧任务所属 Mod ID。
+    - `old_handler`（`string`，**必填**）：旧回调名称。
+    - `fn`（`fun(task: PlatformTaskHandlerRewriteInput): (PlatformTaskHandlerRewriteOutput|boolean|nil)`，可选）：迁移函数；传 `nil` 表示静默丢弃该旧任务。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 - **常见用法**（读档时静默清理已删除的旧定时任务）
 
   ```lua
@@ -223,12 +223,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 登记定时任务自定义数据的版本升级函数，在旧版本任务执行前自动把字段改成新格式。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：目标回调名称。
-  - `from_version`（`integer`，**必填**）：旧版本号。
-  - `to_version`（`integer`，**必填**）：新版本号。
-  - `callback`（`fun(payload: table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>, migration: PlatformTaskMigration): table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，**必填**）：接收旧表并返回新表的升级函数。
+    - `handler_id`（`string`，**必填**）：目标回调名称。
+    - `from_version`（`integer`，**必填**）：旧版本号。
+    - `to_version`（`integer`，**必填**）：新版本号。
+    - `callback`（`fun(payload: table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>, migration: PlatformTaskMigration): table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，**必填**）：接收旧表并返回新表的升级函数。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:CcbPlatformRuntime.on -->
 #### `ccb.runtime.on(event_name, handler_id)` {#ccbplatformruntime-on}
@@ -236,10 +236,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 订阅平台生命周期事件（如 `world_ready`、`character_loaded`）。
 
 - **参数**
-  - `event_name`（`string`，**必填**）：生命周期事件名。
-  - `handler_id`（`string|fun(payload?: any): any`，**必填**）：已登记的回调名称，也可直接传函数（如需跨存档请用回调名称）。
+    - `event_name`（`string`，**必填**）：生命周期事件名。
+    - `handler_id`（`string|fun(payload?: any): any`，**必填**）：已登记的回调名称，也可直接传函数（如需跨存档请用回调名称）。
 - **返回值**
-  - 无返回值（仅建立订阅）。
+    - 无返回值（仅建立订阅）。
 - **常见用法**（在世界加载好后运行回调）
 
   ```lua
@@ -262,10 +262,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 手动向原生事件总线广播一条事件通知。
 
 - **参数**
-  - `type_name`（`string`，**必填**）：事件类型名。
-  - `requested_args`（`any[]`，可选）：可选的附加参数表。
+    - `type_name`（`string`，**必填**）：事件类型名。
+    - `requested_args`（`any[]`，可选）：可选的附加参数表。
 - **返回值**
-  - 返回布尔值，表示事件是否成功派出。
+    - 返回布尔值，表示事件是否成功派出。
 
 ### ActivityPolicyPayload
 
@@ -770,11 +770,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「调用按 ID」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
-  - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
+    - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
 - **返回值**
-  - `...`：字段。
+    - `...`：字段。
 
 <!-- ccb-lua-function:CcbHooksNative.call_slot -->
 #### `CcbHooksNative.call_slot(slot_id, p, caller_chain)` {#ccbhooksnative-call_slot}
@@ -782,11 +782,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「调用槽位」操作。
 
 - **参数**
-  - `slot_id`（`integer`，**必填**）：数值配置：「槽位 ID」。
-  - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
-  - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
+    - `slot_id`（`integer`，**必填**）：数值配置：「槽位 ID」。
+    - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
+    - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
 - **返回值**
-  - `...`：字段。
+    - `...`：字段。
 
 <!-- ccb-lua-function:CcbHooksNative.emit_by_id -->
 #### `CcbHooksNative.emit_by_id(id, p, caller_chain)` {#ccbhooksnative-emit_by_id}
@@ -794,11 +794,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「释放按 ID」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
-  - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
+    - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbHooksNative.emit_slot -->
 #### `CcbHooksNative.emit_slot(slot_id, p, caller_chain)` {#ccbhooksnative-emit_slot}
@@ -806,11 +806,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「释放槽位」操作。
 
 - **参数**
-  - `slot_id`（`integer`，**必填**）：数值配置：「槽位 ID」。
-  - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
-  - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
+    - `slot_id`（`integer`，**必填**）：数值配置：「槽位 ID」。
+    - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
+    - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbHooksNative.eval_when_by_id -->
 #### `CcbHooksNative.eval_when_by_id(id, p, caller_chain)` {#ccbhooksnative-eval_when_by_id}
@@ -818,11 +818,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「eval 条件按 ID」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
-  - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
+    - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbHooksNative.eval_when_slot -->
 #### `CcbHooksNative.eval_when_slot(slot_id, p, caller_chain)` {#ccbhooksnative-eval_when_slot}
@@ -830,11 +830,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「eval 条件槽位」操作。
 
 - **参数**
-  - `slot_id`（`integer`，**必填**）：数值配置：「槽位 ID」。
-  - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
-  - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
+    - `slot_id`（`integer`，**必填**）：数值配置：「槽位 ID」。
+    - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
+    - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbHooksNative.is_dev_mode -->
 #### `CcbHooksNative.is_dev_mode()` {#ccbhooksnative-is_dev_mode}
@@ -842,9 +842,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「dev 模式」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbHooksNative.is_frozen -->
 #### `CcbHooksNative.is_frozen()` {#ccbhooksnative-is_frozen}
@@ -852,9 +852,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「frozen」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbHooksNative.max_depth -->
 #### `CcbHooksNative.max_depth()` {#ccbhooksnative-max_depth}
@@ -862,9 +862,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「最大深度」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbHooksNative.normalize_prefix -->
 #### `CcbHooksNative.normalize_prefix(mod_id)` {#ccbhooksnative-normalize_prefix}
@@ -872,9 +872,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「normalize 前缀」操作。
 
 - **参数**
-  - `mod_id`（`string`，**必填**）：文本或 ID：「Mod ID」。
+    - `mod_id`（`string`，**必填**）：文本或 ID：「Mod ID」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbHooksNative.query_by_id -->
 #### `CcbHooksNative.query_by_id(id, p, caller_chain)` {#ccbhooksnative-query_by_id}
@@ -882,11 +882,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「查询按 ID」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
-  - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
+    - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
 - **返回值**
-  - `...`：字段。
+    - `...`：字段。
 
 <!-- ccb-lua-function:CcbHooksNative.query_slot -->
 #### `CcbHooksNative.query_slot(slot_id, p, caller_chain)` {#ccbhooksnative-query_slot}
@@ -894,11 +894,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「查询槽位」操作。
 
 - **参数**
-  - `slot_id`（`integer`，**必填**）：数值配置：「槽位 ID」。
-  - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
-  - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
+    - `slot_id`（`integer`，**必填**）：数值配置：「槽位 ID」。
+    - `p`（`table<string, any>`，**必填**）：映射配置表：「p」。
+    - `caller_chain`（`string[]`，可选）：列表数组：「caller chain」。
 - **返回值**
-  - `...`：字段。
+    - `...`：字段。
 
 <!-- ccb-lua-function:CcbHooksNative.register_character_recurring -->
 #### `CcbHooksNative.register_character_recurring(opts)` {#ccbhooksnative-register_character_recurring}
@@ -906,9 +906,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 注册「角色周期性」。
 
 - **参数**
-  - `opts`（`CcbNativeHookCharacterRecurringSpec`，**必填**）：字段：「opts」。
+    - `opts`（`CcbNativeHookCharacterRecurringSpec`，**必填**）：字段：「opts」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbHooksNative.register_define -->
 #### `CcbHooksNative.register_define(spec)` {#ccbhooksnative-register_define}
@@ -916,9 +916,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 注册「定义」。
 
 - **参数**
-  - `spec`（`CcbNativeHookDefineSpec`，**必填**）：字段：「spec」。
+    - `spec`（`CcbNativeHookDefineSpec`，**必填**）：字段：「spec」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbHooksNative.register_on -->
 #### `CcbHooksNative.register_on(id, fn)` {#ccbhooksnative-register_on}
@@ -926,10 +926,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 注册「在」。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `fn`（`fun(p: table<string, any>)`，**必填**）：回调函数：「fn」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `fn`（`fun(p: table<string, any>)`，**必填**）：回调函数：「fn」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbHooksNative.register_override -->
 #### `CcbHooksNative.register_override(id, spec)` {#ccbhooksnative-register_override}
@@ -937,10 +937,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 注册「覆盖」。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `spec`（`CcbNativeHookOverrideSpec`，**必填**）：字段：「spec」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `spec`（`CcbNativeHookOverrideSpec`，**必填**）：字段：「spec」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbHooksNative.register_wrap -->
 #### `CcbHooksNative.register_wrap(id, fn)` {#ccbhooksnative-register_wrap}
@@ -948,10 +948,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 注册「wrap」。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `fn`（`fun(next_fn: fun(p: table<string, any>): ..., p: table<string, any>): ...`，**必填**）：回调函数：「fn」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `fn`（`fun(next_fn: fun(p: table<string, any>): ..., p: table<string, any>): ...`，**必填**）：回调函数：「fn」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbHooksNative.schedule_hook_task -->
 #### `CcbHooksNative.schedule_hook_task(turns, hook_id, args, opts)` {#ccbhooksnative-schedule_hook_task}
@@ -959,12 +959,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「预约钩子任务」操作。
 
 - **参数**
-  - `turns`（`integer`，**必填**）：数值配置：「回合数」。
-  - `hook_id`（`string`，**必填**）：文本或 ID：「钩子 ID」。
-  - `args`（`table<string, any>`，可选）：映射配置表：「参数」。
-  - `opts`（`CcbNativeHookScheduleOpts`，可选）：字段：「opts」。
+    - `turns`（`integer`，**必填**）：数值配置：「回合数」。
+    - `hook_id`（`string`，**必填**）：文本或 ID：「钩子 ID」。
+    - `args`（`table<string, any>`，可选）：映射配置表：「参数」。
+    - `opts`（`CcbNativeHookScheduleOpts`，可选）：字段：「opts」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbHooksNative.set_entry_depth_sink -->
 #### `CcbHooksNative.set_entry_depth_sink(sink)` {#ccbhooksnative-set_entry_depth_sink}
@@ -972,9 +972,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「条目深度 sink」。
 
 - **参数**
-  - `sink`（`fun(depth: integer, chain?: string[])`，**必填**）：回调函数：「sink」。
+    - `sink`（`fun(depth: integer, chain?: string[])`，**必填**）：回调函数：「sink」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbHooksNative.slot_of -->
 #### `CcbHooksNative.slot_of(id)` {#ccbhooksnative-slot_of}
@@ -982,9 +982,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「槽位的」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `integer|nil`：选项取值。
+    - `integer|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbHooksNative.throw_depth_error -->
 #### `CcbHooksNative.throw_depth_error(chain, overflow_hook)` {#ccbhooksnative-throw_depth_error}
@@ -992,10 +992,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「投掷深度错误」操作。
 
 - **参数**
-  - `chain`（`string[]|string`，**必填**）：选项取值：「chain」。
-  - `overflow_hook`（`string`，可选）：文本或 ID：「溢出钩子」。
+    - `chain`（`string[]|string`，**必填**）：选项取值：「chain」。
+    - `overflow_hook`（`string`，可选）：文本或 ID：「溢出钩子」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbHooksNative.with_purity -->
 #### `CcbHooksNative.with_purity(fn)` {#ccbhooksnative-with_purity}
@@ -1003,9 +1003,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「带 purity」操作。
 
 - **参数**
-  - `fn`（`fun(): ...`，**必填**）：回调函数：「fn」。
+    - `fn`（`fun(): ...`，**必填**）：回调函数：「fn」。
 - **返回值**
-  - `...`：字段。
+    - `...`：字段。
 
 ### CcbMartialArtPhaseContext
 
@@ -1570,9 +1570,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「值」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:ComputerAccessContext.message -->
 #### `ComputerAccessContext:message(text)` {#computeraccesscontext-message}
@@ -1580,9 +1580,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「消息」操作。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ComputerAccessContext.remove_value -->
 #### `ComputerAccessContext:remove_value(key)` {#computeraccesscontext-remove_value}
@@ -1590,9 +1590,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「值」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ComputerAccessContext.set_value -->
 #### `ComputerAccessContext:set_value(key, value)` {#computeraccesscontext-set_value}
@@ -1600,10 +1600,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「值」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`any`，**必填**）：字段：「值」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`any`，**必填**）：字段：「值」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 ### EmissionProfilePayload
 
@@ -1666,9 +1666,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「展开文本」操作。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:ItemUseContext.message -->
 #### `ItemUseContext:message(text, type)` {#itemusecontext-message}
@@ -1676,10 +1676,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「消息」操作。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
-  - `type`（`CcbPlatformMessageType`，可选）：字段：「类型」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `type`（`CcbPlatformMessageType`，可选）：字段：「类型」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ItemUseContext.require_wielded -->
 #### `ItemUseContext:require_wielded()` {#itemusecontext-require_wielded}
@@ -1687,9 +1687,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「要求手持的」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ItemUseContext.transform -->
 #### `ItemUseContext:transform(target, active)` {#itemusecontext-transform}
@@ -1697,10 +1697,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「变形」操作。
 
 - **参数**
-  - `target`（`GameId`，**必填**）：强类型游戏 ID：「目标」。
-  - `active`（`boolean`，可选）：布尔开关：「启用」。
+    - `target`（`GameId`，**必填**）：强类型游戏 ID：「目标」。
+    - `active`（`boolean`，可选）：布尔开关：「启用」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 ### MissionPhasePayload
 

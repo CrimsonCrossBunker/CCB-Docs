@@ -32,7 +32,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8e73ee7a18624c5587638586e4f16ac31f8765fced8cfb51293ca51ea1ceb6ef
+translation_source_fingerprint: 622e271468071ce1e6e6efd8312f46f0eac40b8ab5530edf0241e3a714626f87
 prerequisites:
 - operations.releases
 - platforms.android
@@ -69,16 +69,27 @@ search:
 
 # Android 音效与翻译包发布草稿
 
-CCB #993 引入翻译归档及 Android 音效包配置。本地工具验证覆盖矩阵和归档命令；Android 构建、设备播放及实际 Release 上传仍需发布验收。
+CCB #993 新增了独立的翻译压缩包上传步骤，并调整了 Android 音效包配置。目前本地工具检查已覆盖构建矩阵解析和打包命令；Android 实机编译、音频播放以及真实的 Release 上传仍待发版验收。
 
-后续 Android 打包变更移除了 Experimental Release 中 Android x64、Android x64 New UI 和 Android x32 的内置音效包配置。设备播放和签名需单独验收。
+## 翻译归档如何上传
 
-翻译构建完成后，独立步骤把 `translations` artifact 打包为 `ccb-translations-<timestamp>.tar.gz`，上传到创建发布步骤输出的实际 `tag_name`。Experimental 使用时间戳标签；Candidate 和 Stable 保留版本标签。翻译归档是额外文件，不能替代平台安装包。
+翻译构建完成后，独立步骤会把名为 `translations` 的构建产物打包为 `ccb-translations-<timestamp>.tar.gz`，再上传到创建发布步骤输出的实际 `tag_name` 上：
 
-重跑不覆盖同名归档。已有归档或上传失败时，检查准确来源、日志及文件状态，不静默替换翻译。
+- **实验版（`Experimental`）**：使用时间戳标签。
+- **候选版（`Candidate`）与稳定版（`Stable`）**：保留对应的版本标签。
 
-五项回归测试覆盖新增翻译字符串、macOS 别名占比累加、真实 tar 归档与三种渠道的模拟上传。模拟上传只记录命令；最终验收仍需核对源码 SHA、workflow run、全部安装包和实际 Release 文件。
+这份翻译归档属于附加下载文件，不能替代各平台安装包。重跑流水线时不会覆盖同名归档；若目标文件已存在或上传失败，请检查确切的来源记录、日志与发布页文件状态，不要悄悄替换翻译文件。
 
-改动适配自 CDDA #88516、#88789、#88791、#88836，各来源提交保留原作者与出处。Responsible human: LYHGLYTX。
+## Android 音效包变动
 
-CI 矩阵使用 Clang 14 作为基本编译器，在 Ubuntu 26.04 上检查 Clang 22 和 GCC 16。保留 Lua、铁路、高级物品管理专项检查和 GCC 单编译任务的内存限制，并显式安装所需包。已记录的矩阵检查覆盖配置解析。
+后续的 Android 打包调整移除了实验版发布里 `Android x64`、`Android x64 New UI` 与 `Android x32` 的内置音效包配置。真机播放与包体签名仍需单独验收。
+
+## 回归测试与上游来源
+
+五项本地回归测试覆盖了新增翻译字符串、macOS 别名列占比累加、真实 `tar` 归档以及三种发布渠道的模拟上传。模拟上传只会记录要执行的命令；最终验收仍须核对源码提交哈希、工作流运行记录、全部平台安装包以及发布页上的真实文件。
+
+相关改动适配自 CDDA #88516、#88789、#88791 与 #88836，来源提交均保留原作者与出处。人类责任人（`Responsible human`）：`LYHGLYTX`。
+
+## 构建矩阵备注
+
+CI 构建矩阵以 Clang 14 作为基础编译器，并在 Ubuntu 26.04 上额外检查 Clang 22 和 GCC 16，同时保留 Lua、铁路和高级物品管理专项检查以及 GCC 单编译任务的内存上限，并显式安装所需编译器包。已记录的矩阵检查范围仅覆盖配置解析。

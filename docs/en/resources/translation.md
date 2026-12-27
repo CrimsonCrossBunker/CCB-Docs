@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 61ecc9a9bda96ae9bd37ec8cce863c537cfd22b0588a3d9b8c116306003f7a23
+translation_source_fingerprint: 7f23affd2dcaedbe2f2060ac29e9b147bc10584953a37bbb8178383506e9a9ee
 prerequisites:
 - cpp.localization
 depends_on: []
@@ -79,22 +79,22 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Translation Build & Pipeline Reference
 
-This page documents CCB's production pipeline for extracting, splitting, merging, and compiling translation assets into `.mo` files. For contributor and translator instructions (Crowdin entry point, the 21-file `.pot` breakdown, and the PR translation policy), see the [Localization & Crowdin Guide](../contributing/localization.md).
+This page is for maintainers and build-script contributors who need to understand how CCB extracts, splits, merges, and compiles translation catalogs into `.mo` files. If you want to translate game text directly (Crowdin link, the 21-file `.pot` layout, and PR translation rules), go to the [Localization & Crowdin Guide](../contributing/localization.md).
 
-> **Important**: Legacy Transifex (`.tx/config`) is retired. The sole translation platform is [Crowdin](https://crowdin.com/project/cataclysm-cleanwater-bomb), synced via [CrimsonCrossBunker/CCB-Translations](https://github.com/CrimsonCrossBunker/CCB-Translations).
+> **Important**: Legacy Transifex (`.tx/config`) is retired. The sole translation platform is [Crowdin](https://crowdin.com/project/cataclysm-cleanwater-bomb), synced through [CrimsonCrossBunker/CCB-Translations](https://github.com/CrimsonCrossBunker/CCB-Translations).
 
 ## Source-to-Runtime Pipeline
 
-1. C++ strings use standard gettext helpers (`_()`, `pgettext()`, `n_gettext()`, `to_translation()`, etc.); Lua Platform v1 strings use `ccb.content.text(...)` / `plural_text(...)` or `ccb.services.translate(...)` / `translate_plural(...)` (extracted statically by `tools/lua_api/extract_translations.py`).
-2. `CCB-Translations`'s `sync-sources-to-crowdin.yml` runs twice daily against the main repo: `./lang/update_pot.sh` → `lang/validate_pot.py` → `lang/split_pot.py split --strip-line-numbers`, uploading the 21 `.pot` templates incrementally to Crowdin.
-3. `CCB-Translations`'s `sync-translations-from-crowdin.yml` pulls 25 locales every 6 hours, validates each file with `msgfmt -c`, updates `translations/`, and regenerates `PROGRESS.md`.
-4. The main repo's `.github/workflows/build-translations.yml` runs with **zero secrets**: it shallow-clones `CCB-Translations`, executes:
+1. **Mark translatable strings**: C++ code uses standard gettext helpers (`_()`, `pgettext()`, `n_gettext()`, `to_translation()`, etc.). Lua scripts use `ccb.content.text(...)` / `plural_text(...)` or `ccb.services.translate(...)` / `translate_plural(...)`, extracted statically by `tools/lua_api/extract_translations.py`.
+2. **Upload source templates**: `CCB-Translations`'s `sync-sources-to-crowdin.yml` runs twice daily against the main repo: `./lang/update_pot.sh`, `lang/validate_pot.py`, and `lang/split_pot.py split --strip-line-numbers`, uploading the 21 `.pot` templates incrementally to Crowdin.
+3. **Pull finished translations**: `CCB-Translations`'s `sync-translations-from-crowdin.yml` pulls 25 locales every 6 hours, validates every file with `msgfmt -c`, updates `translations/`, and regenerates `PROGRESS.md`.
+4. **Merge and compile**: The main repo's `.github/workflows/build-translations.yml` needs **zero secrets**. It shallow-clones `CCB-Translations` and runs:
    - `python3 lang/split_pot.py merge ccb-translations --output-po-dir lang/po --min-locales 20`
    - `./lang/discard_invalid_po.sh`
    - `./lang/update_stats.sh`
    - `./lang/compile_mo.sh all`
-   and uploads the `translations` artifact (`lang/po`, `lang/mo`, and `src/lang_stats.inc`).
-5. Platform builds consume that artifact; `src/translations.*` selects and caches the active locale at runtime.
+   It then uploads the `translations` artifact containing `lang/po`, `lang/mo`, and `src/lang_stats.inc`.
+5. **Package and load at runtime**: Platform builds consume that artifact, and the implementation declared in `src/domains/systems/translations.h` selects and caches the active locale at runtime.
 
 ## Local Checks
 
@@ -107,8 +107,8 @@ python3 lang/validate_pot.py lang/po/cataclysm-dda.pot
 make -C lang -j2
 ```
 
-> Main-repo `.github/workflows/detect-translation-file-changes.yml` rejects undeclared `lang/po/*.po` / `*.pot` edits; see [PR translation policy](../contributing/localization.md).
+> The main repo's `.github/workflows/detect-translation-file-changes.yml` rejects undeclared `lang/po/*.po` or `*.pot` edits; see the [Localization & Crowdin Guide](../contributing/localization.md).
 
 ## Attribution & Security
 
-Preserve translator credits and provenance. All Crowdin credentials stay solely inside `CCB-Translations` repository secrets; the main repo holds zero translation secrets or deploy keys. Never mask an upstream sync failure by shipping empty or stale artifacts.
+Preserve translator credits and provenance. All Crowdin credentials stay strictly inside `CCB-Translations` repository secrets; the main repo holds no translation secrets or deploy keys. Never mask an upstream sync failure by shipping empty or stale files.

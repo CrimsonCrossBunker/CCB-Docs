@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 46cfeebfa2caac6df6a0ef0af629025f693f6971b846141fd231feabbf0c0359
+translation_source_fingerprint: d6309fecde87415dc1750fe79de812f70e877b43dbcb86c8339a0af6bdb23be4
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -113,10 +113,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 从当前存档作用域（`world` 或 `character`）读取一个已保存的键值。
 
 - **参数**
-  - `key`（`string`，**必填**）：键名（建议带 Mod 前缀，例如 `"my_mod.count"`）。
-  - `fallback`（`boolean|integer|number|string|NullValue|TripointCoord|any[]`，可选）：可选默认值；键不存在时返回该值（不填则返回 `nil`）。
+    - `key`（`string`，**必填**）：键名（建议带 Mod 前缀，例如 `"my_mod.count"`）。
+    - `fallback`（`boolean|integer|number|string|NullValue|TripointCoord|any[]`，可选）：可选默认值；键不存在时返回该值（不填则返回 `nil`）。
 - **返回值**
-  - 返回保存的值，或 `fallback` / `nil`。
+    - 返回保存的值，或 `fallback` / `nil`。
 - **常见用法**（读取保存值并提供默认值）
 
   ```lua
@@ -130,10 +130,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按分页方式列出当前作用域中已保存的键名。
 
 - **参数**
-  - `after_key`（`string`，可选）：可选游标；传上一页返回的 `next_after` 继续翻页。
-  - `requested_limit`（`integer`，可选）：可选的单页最多返回键数。
+    - `after_key`（`string`，可选）：可选游标；传上一页返回的 `next_after` 继续翻页。
+    - `requested_limit`（`integer`，可选）：可选的单页最多返回键数。
 - **返回值**
-  - 返回 `CcbPlatformStateKeyPage` 分页表。
+    - 返回 `CcbPlatformStateKeyPage` 分页表。
 - **常见用法**（分页列出当前作用域的所有键名）
 
   ```lua
@@ -150,10 +150,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 往当前存档作用域写入或删除一个键值（注意不要存入 `GameHandle` 或函数）。
 
 - **参数**
-  - `key`（`string`，**必填**）：键名（最多 256 字节）。
-  - `value`（`boolean|integer|number|string|NullValue|TripointCoord|any[]|nil`，**必填**）：支持数字、布尔、字符串、绝对坐标、稠密数组或 `services.types.null`；传 `nil` 会删除该键。
+    - `key`（`string`，**必填**）：键名（最多 256 字节）。
+    - `value`（`boolean|integer|number|string|NullValue|TripointCoord|any[]|nil`，**必填**）：支持数字、布尔、字符串、绝对坐标、稠密数组或 `services.types.null`；传 `nil` 会删除该键。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 - **常见用法**（写入一个可跨存档保存的计数器）
 
   ```lua
@@ -196,15 +196,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 预约一个跨存档的延时定时任务，在指定回合后执行一次指定回调。
 
 - **参数**
-  - `turns`（`integer`，**必填**）：延迟的回合数。
-  - `handler_id`（`string`，**必填**）：已登记的回调名称。
-  - `payload`（`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的自定义参数表（仅限可保存类型）。
-  - `payload_version`（`integer`，可选）：可选的数据版本号（配合读档迁移使用）。
-  - `scope`（`'character'|'world'`，可选）：可选作用域：`'character'` 或 `'world'`。
-  - `actor`（`GameHandle`，可选）：可选的目标对象 `GameHandle`（如主角）。
-  - `participants`（`table<string, GameHandle>`，可选）：可选的其他参与实体映射表。
+    - `turns`（`integer`，**必填**）：延迟的回合数。
+    - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `payload`（`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的自定义参数表（仅限可保存类型）。
+    - `payload_version`（`integer`，可选）：可选的数据版本号（配合读档迁移使用）。
+    - `scope`（`'character'|'world'`，可选）：可选作用域：`'character'` 或 `'world'`。
+    - `actor`（`GameHandle`，可选）：可选的目标对象 `GameHandle`（如主角）。
+    - `participants`（`table<string, GameHandle>`，可选）：可选的其他参与实体映射表。
 - **返回值**
-  - 返回任务整数 ID `task_id`，可用于取消或查询。
+    - 返回任务整数 ID `task_id`，可用于取消或查询。
 - **常见用法**（10 回合后执行一次定时任务）
 
   ```lua
@@ -221,10 +221,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 快捷方法：若干回合后针对当前主角触发一次回调（不带自定义数据）。
 
 - **参数**
-  - `turns`（`integer`，**必填**）：延迟的回合数。
-  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `turns`（`integer`，**必填**）：延迟的回合数。
+    - `handler_id`（`string`，**必填**）：已登记的回调名称。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:CcbPlatformTasks.after_character_turn -->
 #### `ccb.tasks.after_character_turn(character, turns, handler_id, data)` {#ccbplatformtasks-after_character_turn}
@@ -232,12 +232,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 快捷方法：若干回合后针对指定角色触发一次回调，并可附带简单数据。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
-  - `turns`（`integer`，**必填**）：延迟的回合数。
-  - `handler_id`（`string`，**必填**）：已登记的回调名称。
-  - `data`（`table<string,boolean|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的简单键值表。
+    - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
+    - `turns`（`integer`，**必填**）：延迟的回合数。
+    - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `data`（`table<string,boolean|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的简单键值表。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:CcbPlatformTasks.cancel -->
 #### `ccb.tasks.cancel(task_id)` {#ccbplatformtasks-cancel}
@@ -245,9 +245,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 根据任务 ID 取消尚未执行完的定时任务。
 
 - **参数**
-  - `task_id`（`integer`，**必填**）：由 `after` 或 `every` 返回的任务编号。
+    - `task_id`（`integer`，**必填**）：由 `after` 或 `every` 返回的任务编号。
 - **返回值**
-  - 成功找到并取消返回 `true`，否则返回 `false`。
+    - 成功找到并取消返回 `true`，否则返回 `false`。
 - **常见用法**（取消已预约的定时任务）
 
   ```lua
@@ -261,10 +261,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 快捷方法：只有当主角还没有同名待执行任务时，才预约一次定时任务。
 
 - **参数**
-  - `turns`（`integer`，**必填**）：延迟的回合数。
-  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `turns`（`integer`，**必填**）：延迟的回合数。
+    - `handler_id`（`string`，**必填**）：已登记的回调名称。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:CcbPlatformTasks.every -->
 #### `ccb.tasks.every(interval_turns, handler_id, payload, payload_version, scope, actor, participants)` {#ccbplatformtasks-every}
@@ -272,15 +272,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 预约一个跨存档的周期性定时任务，每隔指定回合重复执行一次。
 
 - **参数**
-  - `interval_turns`（`integer`，**必填**）：每次执行间隔的回合数。
-  - `handler_id`（`string`，**必填**）：已登记的回调名称。
-  - `payload`（`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的自定义参数表。
-  - `payload_version`（`integer`，可选）：可选的数据版本号。
-  - `scope`（`'character'|'world'`，可选）：可选作用域：`'character'` 或 `'world'`。
-  - `actor`（`GameHandle`，可选）：可选的目标对象 `GameHandle`。
-  - `participants`（`table<string, GameHandle>`，可选）：可选的其他参与实体映射表。
+    - `interval_turns`（`integer`，**必填**）：每次执行间隔的回合数。
+    - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `payload`（`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的自定义参数表。
+    - `payload_version`（`integer`，可选）：可选的数据版本号。
+    - `scope`（`'character'|'world'`，可选）：可选作用域：`'character'` 或 `'world'`。
+    - `actor`（`GameHandle`，可选）：可选的目标对象 `GameHandle`。
+    - `participants`（`table<string, GameHandle>`，可选）：可选的其他参与实体映射表。
 - **返回值**
-  - 返回任务整数 ID `task_id`。
+    - 返回任务整数 ID `task_id`。
 - **常见用法**（每隔 30 回合重复执行）
 
   ```lua
@@ -294,9 +294,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按任务 ID 读取单个定时任务的当前状态与剩余回合。
 
 - **参数**
-  - `id`（`integer`，**必填**）：任务整数编号。
+    - `id`（`integer`，**必填**）：任务整数编号。
 - **返回值**
-  - 存在时返回 `CcbPlatformTaskSnapshot`，不存在时返回 `nil`。
+    - 存在时返回 `CcbPlatformTaskSnapshot`，不存在时返回 `nil`。
 
 <!-- ccb-lua-function:CcbPlatformTasks.has_avatar_turn -->
 #### `ccb.tasks.has_avatar_turn(handler_id)` {#ccbplatformtasks-has_avatar_turn}
@@ -304,9 +304,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查当前主角是否已经排着同名的定时任务。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `handler_id`（`string`，**必填**）：已登记的回调名称。
 - **返回值**
-  - 已有排队任务返回 `true`，否则返回 `false`。
+    - 已有排队任务返回 `true`，否则返回 `false`。
 
 <!-- ccb-lua-function:CcbPlatformTasks.has_character_turn -->
 #### `ccb.tasks.has_character_turn(character, handler_id)` {#ccbplatformtasks-has_character_turn}
@@ -314,10 +314,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查指定角色是否已经排着同名的定时任务。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
-  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+    - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
+    - `handler_id`（`string`，**必填**）：已登记的回调名称。
 - **返回值**
-  - 存在返回 `true`，否则返回 `false`。
+    - 存在返回 `true`，否则返回 `false`。
 
 <!-- ccb-lua-function:CcbPlatformTasks.list -->
 #### `ccb.tasks.list(handler_id, scope, requested_limit)` {#ccbplatformtasks-list}
@@ -325,11 +325,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按条件分页查看当前排队的定时任务。
 
 - **参数**
-  - `handler_id`（`string`，可选）：可选，仅筛选某个回调名。
-  - `scope`（`string`，可选）：可选，仅筛选 `'world'` 或 `'character'`。
-  - `requested_limit`（`integer`，可选）：可选的单页返回上限。
+    - `handler_id`（`string`，可选）：可选，仅筛选某个回调名。
+    - `scope`（`string`，可选）：可选，仅筛选 `'world'` 或 `'character'`。
+    - `requested_limit`（`integer`，可选）：可选的单页返回上限。
 - **返回值**
-  - 返回 `CcbPlatformTaskPage` 分页表。
+    - 返回 `CcbPlatformTaskPage` 分页表。
 
 <!-- ccb-lua-function:CcbPlatformTasks.next -->
 #### `ccb.tasks.next(handler_id, scope)` {#ccbplatformtasks-next}
@@ -337,10 +337,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 查找某个回调名下一次即将到期的定时任务。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：要查询的回调名称。
-  - `scope`（`string`，可选）：可选作用域筛选。
+    - `handler_id`（`string`，**必填**）：要查询的回调名称。
+    - `scope`（`string`，可选）：可选作用域筛选。
 - **返回值**
-  - 存在时返回 `CcbPlatformTaskSnapshot`，否则返回 `nil`。
+    - 存在时返回 `CcbPlatformTaskSnapshot`，否则返回 `nil`。
 
 ### PlatformTaskPayload
 
@@ -472,10 +472,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开一个可自定义绘制的简易交互窗口，每帧调用 `draw(ctx)`。
 
 - **参数**
-  - `options`（`PlatformCanvasOptions`，**必填**）：窗口配置（标题 `title`、宽高 `width`/`height`、帧率等）。
-  - `draw`（`fun(context: PlatformCanvasContext)`，**必填**）：绘制回调 `function(ctx)`，在里面调用 `ctx:rect`、`ctx:text`、`ctx:button` 等。
+    - `options`（`PlatformCanvasOptions`，**必填**）：窗口配置（标题 `title`、宽高 `width`/`height`、帧率等）。
+    - `draw`（`fun(context: PlatformCanvasContext)`，**必填**）：绘制回调 `function(ctx)`，在里面调用 `ctx:rect`、`ctx:text`、`ctx:button` 等。
 - **返回值**
-  - 窗口正常开启并结束时返回 `true`，无法打开时返回 `false`。
+    - 窗口正常开启并结束时返回 `true`，无法打开时返回 `false`。
 - **常见用法**（打开一个带关闭按钮的简易画布）
 
   ```lua
@@ -494,10 +494,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出一个选项菜单让玩家点选，支持联机和回放。
 
 - **参数**
-  - `prompt`（`string`，**必填**）：显示在菜单顶部的提示语。
-  - `entries`（`PlatformChoice[]`，**必填**）：选项数组（每项为 `PlatformChoice`，含 `id` 和 `label`）。
+    - `prompt`（`string`，**必填**）：显示在菜单顶部的提示语。
+    - `entries`（`PlatformChoice[]`，**必填**）：选项数组（每项为 `PlatformChoice`，含 `id` 和 `label`）。
 - **返回值**
-  - 玩家选中时返回该项的 `id` 字符串；取消时返回 `nil`。
+    - 玩家选中时返回该项的 `id` 字符串；取消时返回 `nil`。
 - **常见用法**（弹出让玩家二选一的菜单）
 
   ```lua
@@ -515,9 +515,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出一个“是/否”确认框。
 
 - **参数**
-  - `question`（`string`，**必填**）：询问玩家的问题文字。
+    - `question`（`string`，**必填**）：询问玩家的问题文字。
 - **返回值**
-  - 选“是”返回 `true`，否则返回 `false`。
+    - 选“是”返回 `true`，否则返回 `false`。
 - **常见用法**（弹出是/否确认框）
 
   ```lua
@@ -533,10 +533,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出一个文本输入框，让玩家输入文字或数字。
 
 - **参数**
-  - `prompt`（`string`，**必填**）：输入框提示标题。
-  - `options`（`PlatformTextInputOptions`，可选）：可选配置（默认文字、提示说明、长度上限和仅限数字）。
+    - `prompt`（`string`，**必填**）：输入框提示标题。
+    - `options`（`PlatformTextInputOptions`，可选）：可选配置（默认文字、提示说明、长度上限和仅限数字）。
 - **返回值**
-  - 玩家确认时返回输入的字符串；取消时返回 `nil`。
+    - 玩家确认时返回输入的字符串；取消时返回 `nil`。
 - **常见用法**（弹出文本输入框）
 
   ```lua
@@ -551,9 +551,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出一段消息提醒窗口（带默认确认）。
 
 - **参数**
-  - `message`（`string`，**必填**）：要展示的提示文本。
+    - `message`（`string`，**必填**）：要展示的提示文本。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:CcbPlatformPresentation.notice_any_key -->
 #### `ccb.presentation.notice_any_key(message)` {#ccbplatformpresentation-notice_any_key}
@@ -561,9 +561,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 弹出消息并等待玩家按任意键关闭。
 
 - **参数**
-  - `message`（`string`，**必填**）：要展示的提示文本。
+    - `message`（`string`，**必填**）：要展示的提示文本。
 - **返回值**
-  - 返回底层弹窗响应。
+    - 返回底层弹窗响应。
 
 <!-- ccb-lua-function:CcbPlatformPresentation.notice_large -->
 #### `ccb.presentation.notice_large(message)` {#ccbplatformpresentation-notice_large}
@@ -571,9 +571,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 用大号窗口显示较长的多行提示文本。
 
 - **参数**
-  - `message`（`string`，**必填**）：要展示的长文本。
+    - `message`（`string`，**必填**）：要展示的长文本。
 - **返回值**
-  - 返回底层弹窗响应。
+    - 返回底层弹窗响应。
 
 <!-- ccb-lua-function:CcbPlatformPresentation.notice_top -->
 #### `ccb.presentation.notice_top(message)` {#ccbplatformpresentation-notice_top}
@@ -581,9 +581,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在屏幕顶部位置显示一条提示弹窗。
 
 - **参数**
-  - `message`（`string`，**必填**）：要展示的提示文本。
+    - `message`（`string`，**必填**）：要展示的提示文本。
 - **返回值**
-  - 返回底层弹窗响应。
+    - 返回底层弹窗响应。
 
 <!-- ccb-lua-function:CcbPlatformPresentation.play_sound -->
 #### `ccb.presentation.play_sound(file, volume)` {#ccbplatformpresentation-play_sound}
@@ -591,10 +591,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 通过表现层直接播放一段音效文件。
 
 - **参数**
-  - `file`（`string`，**必填**）：音效文件路径或 ID。
-  - `volume`（`integer`，可选）：可选音量整数。
+    - `file`（`string`，**必填**）：音效文件路径或 ID。
+    - `volume`（`integer`，可选）：可选音量整数。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 ### PlatformCanvasOptions
 
@@ -638,15 +638,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 绘制一个可点击按钮，并返回玩家本帧是否点到了它。
 
 - **参数**
-  - `id`（`string`，**必填**）：按钮唯一标识。
-  - `label`（`string`，**必填**）：按钮上显示的文字。
-  - `x`（`number`，**必填**）：左上角横坐标。
-  - `y`（`number`，**必填**）：左上角纵坐标。
-  - `width`（`number`，**必填**）：按钮宽度。
-  - `height`（`number`，**必填**）：按钮高度。
-  - `request_focus`（`boolean`，可选）：是否把焦点默认放到该按钮上。
+    - `id`（`string`，**必填**）：按钮唯一标识。
+    - `label`（`string`，**必填**）：按钮上显示的文字。
+    - `x`（`number`，**必填**）：左上角横坐标。
+    - `y`（`number`，**必填**）：左上角纵坐标。
+    - `width`（`number`，**必填**）：按钮宽度。
+    - `height`（`number`，**必填**）：按钮高度。
+    - `request_focus`（`boolean`，可选）：是否把焦点默认放到该按钮上。
 - **返回值**
-  - 玩家本帧点击了该按钮时返回 `true`，否则返回 `false`。
+    - 玩家本帧点击了该按钮时返回 `true`，否则返回 `false`。
 
 <!-- ccb-lua-function:PlatformCanvasContext.close -->
 #### `PlatformCanvasContext:close()` {#platformcanvascontext-close}
@@ -654,9 +654,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 请求关闭当前画布窗口。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:PlatformCanvasContext.is_open -->
 #### `PlatformCanvasContext:is_open()` {#platformcanvascontext-is_open}
@@ -664,9 +664,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断当前画布窗口是否仍然打开着。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 打开中返回 `true`，已关闭返回 `false`。
+    - 打开中返回 `true`，已关闭返回 `false`。
 
 <!-- ccb-lua-function:PlatformCanvasContext.key_down -->
 #### `PlatformCanvasContext:key_down(key)` {#platformcanvascontext-key_down}
@@ -674,9 +674,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断指定按键此刻是否正处于按住状态。
 
 - **参数**
-  - `key`（`string`，**必填**）：按键名称（例如 `"escape"`、`"up"`）。
+    - `key`（`string`，**必填**）：按键名称（例如 `"escape"`、`"up"`）。
 - **返回值**
-  - 按住中返回 `true`，否则返回 `false`。
+    - 按住中返回 `true`，否则返回 `false`。
 
 <!-- ccb-lua-function:PlatformCanvasContext.key_pressed -->
 #### `PlatformCanvasContext:key_pressed(key)` {#platformcanvascontext-key_pressed}
@@ -684,9 +684,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断指定按键是否在当前这一帧刚刚按下。
 
 - **参数**
-  - `key`（`string`，**必填**）：按键名称。
+    - `key`（`string`，**必填**）：按键名称。
 - **返回值**
-  - 本帧刚按下返回 `true`，否则返回 `false`。
+    - 本帧刚按下返回 `true`，否则返回 `false`。
 
 <!-- ccb-lua-function:PlatformCanvasContext.mouse -->
 #### `PlatformCanvasContext:mouse()` {#platformcanvascontext-mouse}
@@ -694,9 +694,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取鼠标在画布内的坐标与按键状态。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回鼠标状态表（含 `x`、`y` 等字段）。
+    - 返回鼠标状态表（含 `x`、`y` 等字段）。
 
 <!-- ccb-lua-function:PlatformCanvasContext.rect -->
 #### `PlatformCanvasContext:rect(x, y, width, height, r, g, b, a)` {#platformcanvascontext-rect}
@@ -704,16 +704,16 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在画布上画一个纯色填充矩形。
 
 - **参数**
-  - `x`（`number`，**必填**）：左上角横坐标。
-  - `y`（`number`，**必填**）：左上角纵坐标。
-  - `width`（`number`，**必填**）：矩形宽度。
-  - `height`（`number`，**必填**）：矩形高度。
-  - `r`（`number`，**必填**）：红色分量（0–255）。
-  - `g`（`number`，**必填**）：绿色分量（0–255）。
-  - `b`（`number`，**必填**）：蓝色分量（0–255）。
-  - `a`（`number`，**必填**）：不透明度（0–255）。
+    - `x`（`number`，**必填**）：左上角横坐标。
+    - `y`（`number`，**必填**）：左上角纵坐标。
+    - `width`（`number`，**必填**）：矩形宽度。
+    - `height`（`number`，**必填**）：矩形高度。
+    - `r`（`number`，**必填**）：红色分量（0–255）。
+    - `g`（`number`，**必填**）：绿色分量（0–255）。
+    - `b`（`number`，**必填**）：蓝色分量（0–255）。
+    - `a`（`number`，**必填**）：不透明度（0–255）。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:PlatformCanvasContext.sprite -->
 #### `PlatformCanvasContext:sprite(id, x, y, width, height)` {#platformcanvascontext-sprite}
@@ -721,13 +721,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在画布指定区域绘制一张贴图精灵。
 
 - **参数**
-  - `id`（`string`，**必填**）：贴图 ID。
-  - `x`（`number`，**必填**）：左上角横坐标。
-  - `y`（`number`，**必填**）：左上角纵坐标。
-  - `width`（`number`，**必填**）：绘制宽度。
-  - `height`（`number`，**必填**）：绘制高度。
+    - `id`（`string`，**必填**）：贴图 ID。
+    - `x`（`number`，**必填**）：左上角横坐标。
+    - `y`（`number`，**必填**）：左上角纵坐标。
+    - `width`（`number`，**必填**）：绘制宽度。
+    - `height`（`number`，**必填**）：绘制高度。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:PlatformCanvasContext.text -->
 #### `PlatformCanvasContext:text(x, y, value, r, g, b, a)` {#platformcanvascontext-text}
@@ -735,15 +735,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在画布指定坐标绘制一段文字。
 
 - **参数**
-  - `x`（`number`，**必填**）：横坐标。
-  - `y`（`number`，**必填**）：纵坐标。
-  - `value`（`string`，**必填**）：要绘制的文字内容。
-  - `r`（`number`，**必填**）：红色分量（0–255）。
-  - `g`（`number`，**必填**）：绿色分量（0–255）。
-  - `b`（`number`，**必填**）：蓝色分量（0–255）。
-  - `a`（`number`，**必填**）：不透明度（0–255）。
+    - `x`（`number`，**必填**）：横坐标。
+    - `y`（`number`，**必填**）：纵坐标。
+    - `value`（`string`，**必填**）：要绘制的文字内容。
+    - `r`（`number`，**必填**）：红色分量（0–255）。
+    - `g`（`number`，**必填**）：绿色分量（0–255）。
+    - `b`（`number`，**必填**）：蓝色分量（0–255）。
+    - `a`（`number`，**必填**）：不透明度（0–255）。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 ### PlatformChoice
 

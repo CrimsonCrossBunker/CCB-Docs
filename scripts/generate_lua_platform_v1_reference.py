@@ -2891,9 +2891,9 @@ def render_function_cards(
                     is_hook_sdk=is_hook_sdk,
                 )
                 if language == "zh_CN":
-                    lines.append(f"  - `{param.name}`（`{param.type_str}`，{req_label}）：{pdesc}")
+                    lines.append(f"    - `{param.name}`（`{param.type_str}`，{req_label}）：{pdesc}")
                 else:
-                    lines.append(f"  - `{param.name}` (`{param.type_str}`, {req_label}): {pdesc}")
+                    lines.append(f"    - `{param.name}` (`{param.type_str}`, {req_label}): {pdesc}")
         elif fn.raw_params:
             for raw_p in [p.strip() for p in fn.raw_params.split(",") if p.strip()]:
                 pdesc = resolve_param_desc(
@@ -2906,11 +2906,11 @@ def render_function_cards(
                     is_hook_sdk=is_hook_sdk,
                 )
                 if language == "zh_CN":
-                    lines.append(f"  - `{raw_p}`（**{strings['required']}**）：{pdesc}")
+                    lines.append(f"    - `{raw_p}`（**{strings['required']}**）：{pdesc}")
                 else:
-                    lines.append(f"  - `{raw_p}` (**{strings['required']}**): {pdesc}")
+                    lines.append(f"    - `{raw_p}` (**{strings['required']}**): {pdesc}")
         else:
-            lines.append(f"  - {strings['no_params']}")
+            lines.append(f"    - {strings['no_params']}")
 
         lines.append(f"- **{strings['returns_label']}**")
         section = "hook_functions" if is_hook_sdk else "functions"
@@ -2918,25 +2918,25 @@ def render_function_cards(
         g_returns = g_entry.get("returns_zh") if isinstance(g_entry, dict) else None
         if isinstance(g_returns, list) and g_returns:
             for item in g_returns:
-                lines.append(f"  - {escape_prose(str(item))}")
+                lines.append(f"    - {escape_prose(str(item))}")
         elif not fn.returns or (len(fn.returns) == 1 and fn.returns[0].type_str == "nil"
                                 and not fn.returns[0].rest):
-            lines.append(f"  - {strings['no_return']}")
+            lines.append(f"    - {strings['no_return']}")
         else:
             for ret in fn.returns:
                 if language == "zh_CN":
                     if ret.type_str == "CcbResult":
                         lines.append(
-                            "  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，"
+                            "    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，"
                             "成功读 `value`，失败看 `error`。"
                         )
                     else:
-                        lines.append(f"  - `{ret.type_str}`：{field_type_hint_zh(ret.type_str)}。")
+                        lines.append(f"    - `{ret.type_str}`：{field_type_hint_zh(ret.type_str)}。")
                 else:
                     if ret.rest:
-                        lines.append(f"  - `{ret.type_str}`: {escape_prose(ret.rest)}")
+                        lines.append(f"    - `{ret.type_str}`: {escape_prose(ret.rest)}")
                     else:
-                        lines.append(f"  - `{ret.type_str}`")
+                        lines.append(f"    - `{ret.type_str}`")
 
         snippet = snippets.get(key)
         if isinstance(snippet, dict) and snippet.get("code"):

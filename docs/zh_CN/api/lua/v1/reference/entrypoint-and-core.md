@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 87a35415c8feb459b829b53a3a88cc6b944ababc34a3e8dbc5833e656afdf71f
+translation_source_fingerprint: 6d7f9d0be01b8d5d8c1ccbd7dd0723a1f80620fa1771682b88476af10d674b31
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -435,9 +435,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 获取当前玩家主角的临时引用编号（`GameHandle`）。使用前务必检查 `:is_valid()`。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回主角的 `GameHandle`；无有效主角时返回无效句柄。
+    - 返回主角的 `GameHandle`；无有效主角时返回无效句柄。
 - **常见用法**（获取主角并先检查是否有效）
 
   ```lua

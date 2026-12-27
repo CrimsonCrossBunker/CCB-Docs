@@ -1380,7 +1380,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6d80d4e7757cce5e0e68b42a6de74315f357ae49ee3bd8972419fc6adca4fe6d",
+      "translation_source_fingerprint": "65cefe25f66120c9326520d410e99b3f229d1fcc7515031f21e0eafd8f9bc65f",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1448,7 +1448,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6d80d4e7757cce5e0e68b42a6de74315f357ae49ee3bd8972419fc6adca4fe6d",
+      "translation_source_fingerprint": "65cefe25f66120c9326520d410e99b3f229d1fcc7515031f21e0eafd8f9bc65f",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1747,7 +1747,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "1dc0371c882e161f4dfa7b3f32bf5c91652267143f0e105131e308f0693f87c4",
+      "translation_source_fingerprint": "d8f8ba65c8fe82e85ee6039d68f62174298133c746efbaf1a8b4f2f18727f113",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1806,7 +1806,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "1dc0371c882e161f4dfa7b3f32bf5c91652267143f0e105131e308f0693f87c4",
+      "translation_source_fingerprint": "d8f8ba65c8fe82e85ee6039d68f62174298133c746efbaf1a8b4f2f18727f113",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2001,7 +2001,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "767020682977cc1985202dd7efac6801498e0d2d8c30f1feb37708ff202fa61b",
+      "translation_source_fingerprint": "56b56bcae70e99eccccbec395e6d4f453bd71efe9d689629cb5a82d698e7af96",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2060,7 +2060,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "767020682977cc1985202dd7efac6801498e0d2d8c30f1feb37708ff202fa61b",
+      "translation_source_fingerprint": "56b56bcae70e99eccccbec395e6d4f453bd71efe9d689629cb5a82d698e7af96",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2119,7 +2119,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "87a35415c8feb459b829b53a3a88cc6b944ababc34a3e8dbc5833e656afdf71f",
+      "translation_source_fingerprint": "6d7f9d0be01b8d5d8c1ccbd7dd0723a1f80620fa1771682b88476af10d674b31",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2178,7 +2178,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "87a35415c8feb459b829b53a3a88cc6b944ababc34a3e8dbc5833e656afdf71f",
+      "translation_source_fingerprint": "6d7f9d0be01b8d5d8c1ccbd7dd0723a1f80620fa1771682b88476af10d674b31",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2375,7 +2375,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "5dafe2eb64a6f973884c7ea271864937044f972cd1dc075efd263ae48d6ec87a",
+      "translation_source_fingerprint": "dc569406e059af9c88ad5dd4cb59e1386ba556f6092e9aa7d6bacfc120a2cd75",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2434,7 +2434,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "5dafe2eb64a6f973884c7ea271864937044f972cd1dc075efd263ae48d6ec87a",
+      "translation_source_fingerprint": "dc569406e059af9c88ad5dd4cb59e1386ba556f6092e9aa7d6bacfc120a2cd75",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2493,7 +2493,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f6f165b076551a8801880b45703bf87ccb4ce22155089603c63f0f22b776ea55",
+      "translation_source_fingerprint": "98e575cb41147b0c0de408f623e7642ad79735121d74908eab4cf4b219be7b4e",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2552,7 +2552,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f6f165b076551a8801880b45703bf87ccb4ce22155089603c63f0f22b776ea55",
+      "translation_source_fingerprint": "98e575cb41147b0c0de408f623e7642ad79735121d74908eab4cf4b219be7b4e",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2755,7 +2755,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "46cfeebfa2caac6df6a0ef0af629025f693f6971b846141fd231feabbf0c0359",
+      "translation_source_fingerprint": "d6309fecde87415dc1750fe79de812f70e877b43dbcb86c8339a0af6bdb23be4",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2814,7 +2814,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "46cfeebfa2caac6df6a0ef0af629025f693f6971b846141fd231feabbf0c0359",
+      "translation_source_fingerprint": "d6309fecde87415dc1750fe79de812f70e877b43dbcb86c8339a0af6bdb23be4",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2871,17 +2871,17 @@
         "mount_lua_script_hook_registry"
       ],
       "source_queries": [],
-      "source_fingerprint": "7d1ad0a86a1b59e1187f823d72e5d3e9ed167ace49459d806c471baf85996a9d",
+      "source_fingerprint": "6c84727ab2aadd125ec2f1b3330259debe6937d97658f5b6fe5b7d7268e31ea4",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b0d643abb6aa47548287b529c7f9495da2be54e8da03b0739fd441f23210648d",
+      "translation_source_fingerprint": "f1e1ffd1f134d1f838a44f655375d6e4f215a92df13d511272a8df9a8c4cf957",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -2940,17 +2940,17 @@
         "mount_lua_script_hook_registry"
       ],
       "source_queries": [],
-      "source_fingerprint": "7d1ad0a86a1b59e1187f823d72e5d3e9ed167ace49459d806c471baf85996a9d",
+      "source_fingerprint": "6c84727ab2aadd125ec2f1b3330259debe6937d97658f5b6fe5b7d7268e31ea4",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b0d643abb6aa47548287b529c7f9495da2be54e8da03b0739fd441f23210648d",
+      "translation_source_fingerprint": "f1e1ffd1f134d1f838a44f655375d6e4f215a92df13d511272a8df9a8c4cf957",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -3012,17 +3012,17 @@
         "struct PlayerSessionState"
       ],
       "source_queries": [],
-      "source_fingerprint": "2c9297553bef9cbda952442522f3705ba2c35fe05647d9aaede854b90926248b",
+      "source_fingerprint": "fcc6218b9627bae41871ad546fdf3fc8ff8793d4e8cf10d94868d16ef517ef5b",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "37baa930dad6b167d10cb185bf94bab61f555c7462e926ec9bbf36315c8a6566",
+      "translation_source_fingerprint": "219319b3a2260cae5f97e160ab6f6a2c4a07b742f1538db094cfe640bec0399a",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -3082,17 +3082,17 @@
         "struct PlayerSessionState"
       ],
       "source_queries": [],
-      "source_fingerprint": "2c9297553bef9cbda952442522f3705ba2c35fe05647d9aaede854b90926248b",
+      "source_fingerprint": "fcc6218b9627bae41871ad546fdf3fc8ff8793d4e8cf10d94868d16ef517ef5b",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "37baa930dad6b167d10cb185bf94bab61f555c7462e926ec9bbf36315c8a6566",
+      "translation_source_fingerprint": "219319b3a2260cae5f97e160ab6f6a2c4a07b742f1538db094cfe640bec0399a",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -3147,17 +3147,17 @@
       "source_queries": [
         "kind: project_map"
       ],
-      "source_fingerprint": "14fd68d0fcfeab830a4a28806e69d3e8ef69222ae5721e90713476f25572caf8",
+      "source_fingerprint": "6ce0bedc0d74c10d3ebce2b65dbd7652fcc2a39acc15aed705071d85c0e2f057",
       "authority": "docs-explanation",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b99e62bdf41cb0e72865dd70da663dd751e540bba182cc0b2591ef71b1b36b75",
+      "translation_source_fingerprint": "c094b3e80d5301a270de8f8c626f436526cf639a3ff8a3ab292c4de688d8ab29",
       "prerequisites": [
         "home"
       ],
@@ -3217,17 +3217,17 @@
       "source_queries": [
         "kind: project_map"
       ],
-      "source_fingerprint": "14fd68d0fcfeab830a4a28806e69d3e8ef69222ae5721e90713476f25572caf8",
+      "source_fingerprint": "6ce0bedc0d74c10d3ebce2b65dbd7652fcc2a39acc15aed705071d85c0e2f057",
       "authority": "docs-explanation",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b99e62bdf41cb0e72865dd70da663dd751e540bba182cc0b2591ef71b1b36b75",
+      "translation_source_fingerprint": "c094b3e80d5301a270de8f8c626f436526cf639a3ff8a3ab292c4de688d8ab29",
       "prerequisites": [
         "home"
       ],
@@ -3283,17 +3283,17 @@
         "kind: project_map",
         "kind: test_matrix"
       ],
-      "source_fingerprint": "f02de46d381a4e928c79605d5afa99933d4ab3c3bb3f5e99878ea0893dc1f0ec",
+      "source_fingerprint": "9af7f6cb1b7ed6017fcdf63c5fec7ad9f076118b4455b0c5e89bfefa8e943ee1",
       "authority": "docs-explanation",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ed1c9a9a36bff476f984dd150ce33ed5b03103627634277ca7c2cfe632618c9e",
+      "translation_source_fingerprint": "bdf567583c0f7176a9b73de5d9baf47c3f4ef7567866b54a252806f6044ec2d2",
       "prerequisites": [
         "home"
       ],
@@ -3346,17 +3346,17 @@
         "kind: project_map",
         "kind: test_matrix"
       ],
-      "source_fingerprint": "f02de46d381a4e928c79605d5afa99933d4ab3c3bb3f5e99878ea0893dc1f0ec",
+      "source_fingerprint": "9af7f6cb1b7ed6017fcdf63c5fec7ad9f076118b4455b0c5e89bfefa8e943ee1",
       "authority": "docs-explanation",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ed1c9a9a36bff476f984dd150ce33ed5b03103627634277ca7c2cfe632618c9e",
+      "translation_source_fingerprint": "bdf567583c0f7176a9b73de5d9baf47c3f4ef7567866b54a252806f6044ec2d2",
       "prerequisites": [
         "home"
       ],
@@ -3409,17 +3409,17 @@
       "source_queries": [
         "kind: project_map"
       ],
-      "source_fingerprint": "42e12beaa0a874b6fb0f646f19940bd19ea1a448d636279ad8dada9a2815b99c",
+      "source_fingerprint": "d8e2981955a69e427296a1983f2f0987d53882fc0e972edd5ae10fd1a43a59f4",
       "authority": "docs-explanation",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b1f7f17dc74a58e3a02530df7b083311096d42649b6a087f46b1a1dfd7be2d9e",
+      "translation_source_fingerprint": "4c57557e5fcf00cdcaf1b704bc4d665481454e6a34583941c99b876c887bba35",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -3474,17 +3474,17 @@
       "source_queries": [
         "kind: project_map"
       ],
-      "source_fingerprint": "42e12beaa0a874b6fb0f646f19940bd19ea1a448d636279ad8dada9a2815b99c",
+      "source_fingerprint": "d8e2981955a69e427296a1983f2f0987d53882fc0e972edd5ae10fd1a43a59f4",
       "authority": "docs-explanation",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b1f7f17dc74a58e3a02530df7b083311096d42649b6a087f46b1a1dfd7be2d9e",
+      "translation_source_fingerprint": "4c57557e5fcf00cdcaf1b704bc4d665481454e6a34583941c99b876c887bba35",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -3546,17 +3546,17 @@
         "class game_handle"
       ],
       "source_queries": [],
-      "source_fingerprint": "5e36809fb5c602d9e62f304d627b8f8a2dfa1970aab9bafa3ea1937d1d7a9410",
+      "source_fingerprint": "553ec144e5c542f5db6dc171f20e775d50dfc2dd4afe1b28298ea5b176da34d8",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "68d371102a7958f39e6ef0da5fe4b246512af4da13b6a854a3f7f4d2b91a6d83",
+      "translation_source_fingerprint": "372ff11cadaf39a06813d76a248c2b8d9e44a380a31ca134e57613aa33d97b3a",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -3617,17 +3617,17 @@
         "class game_handle"
       ],
       "source_queries": [],
-      "source_fingerprint": "5e36809fb5c602d9e62f304d627b8f8a2dfa1970aab9bafa3ea1937d1d7a9410",
+      "source_fingerprint": "553ec144e5c542f5db6dc171f20e775d50dfc2dd4afe1b28298ea5b176da34d8",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "68d371102a7958f39e6ef0da5fe4b246512af4da13b6a854a3f7f4d2b91a6d83",
+      "translation_source_fingerprint": "372ff11cadaf39a06813d76a248c2b8d9e44a380a31ca134e57613aa33d97b3a",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -3687,17 +3687,17 @@
       "source_queries": [
         "CATA_ENABLE_LUA_PLATFORM"
       ],
-      "source_fingerprint": "033f1b701a1f254431b382bad8fe0b6f13b3844370fa50e9271bdfd285bb55da",
+      "source_fingerprint": "01edb0fc291c7c970d8344efb5f521184ac047a2c9e9a18534ffc18ff4f48506",
       "authority": "build-config",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "1d5aa950f523a4ac1bccebe75beda897090ab4c2e044d7d28542caf84c8ee2cb",
+      "translation_source_fingerprint": "a3b3dd1432ea291457cebe987e247a5811a9764863aebc9d58a31cd4a020bf88",
       "prerequisites": [
         "architecture.project-map"
       ],
@@ -3765,17 +3765,17 @@
       "source_queries": [
         "CATA_ENABLE_LUA_PLATFORM"
       ],
-      "source_fingerprint": "033f1b701a1f254431b382bad8fe0b6f13b3844370fa50e9271bdfd285bb55da",
+      "source_fingerprint": "01edb0fc291c7c970d8344efb5f521184ac047a2c9e9a18534ffc18ff4f48506",
       "authority": "build-config",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "1d5aa950f523a4ac1bccebe75beda897090ab4c2e044d7d28542caf84c8ee2cb",
+      "translation_source_fingerprint": "a3b3dd1432ea291457cebe987e247a5811a9764863aebc9d58a31cd4a020bf88",
       "prerequisites": [
         "architecture.project-map"
       ],
@@ -4527,17 +4527,17 @@
         "class ChoiceSession"
       ],
       "source_queries": [],
-      "source_fingerprint": "229219f0ad1880522a601385b42cfb5676edf4e05d47fa59b07a1908557d7b7d",
+      "source_fingerprint": "abb27eeae3407ded61ffc27a43e0b0d7e89a34d94fad492821aedc2900dd61ce",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "429a313eb019409f9461a26528c9f51fea3d0d9b044faf346084c75127896d26",
+      "translation_source_fingerprint": "061d6fa4a799cd7df4d7f7d893f94b89ce2945b363a1e326d61d47c00a5b2df6",
       "prerequisites": [
         "cpp.character"
       ],
@@ -4592,17 +4592,17 @@
         "class ChoiceSession"
       ],
       "source_queries": [],
-      "source_fingerprint": "229219f0ad1880522a601385b42cfb5676edf4e05d47fa59b07a1908557d7b7d",
+      "source_fingerprint": "abb27eeae3407ded61ffc27a43e0b0d7e89a34d94fad492821aedc2900dd61ce",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "429a313eb019409f9461a26528c9f51fea3d0d9b044faf346084c75127896d26",
+      "translation_source_fingerprint": "061d6fa4a799cd7df4d7f7d893f94b89ce2945b363a1e326d61d47c00a5b2df6",
       "prerequisites": [
         "cpp.character"
       ],
@@ -4666,7 +4666,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b",
+      "translation_source_fingerprint": "b23538d1c7d06c293d0f51542594b253e001ca9ea5b8e45a65f89df67ca9c48d",
       "prerequisites": [
         "cpp.character"
       ],
@@ -4726,7 +4726,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b",
+      "translation_source_fingerprint": "b23538d1c7d06c293d0f51542594b253e001ca9ea5b8e45a65f89df67ca9c48d",
       "prerequisites": [
         "cpp.character"
       ],
@@ -4778,17 +4778,17 @@
         "struct PlayerSessionState"
       ],
       "source_queries": [],
-      "source_fingerprint": "bc581a68ff5252071c5dc93e0fd0ddffbcad3150e682facf1409bd3f1a51b983",
+      "source_fingerprint": "c7f05d0bb304870aa4b663aec57fb145f0185d4ebab06c586b1e77c43ca289b1",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a7253eaac2c3619a804cc89b62dc98a6a10023acae0171871c033f3f3a61e34e",
+      "translation_source_fingerprint": "a5145c0de9186a2087ac571cc487fefe07b35c3fe1d4033d27483bd9101af637",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -4842,17 +4842,17 @@
         "struct PlayerSessionState"
       ],
       "source_queries": [],
-      "source_fingerprint": "bc581a68ff5252071c5dc93e0fd0ddffbcad3150e682facf1409bd3f1a51b983",
+      "source_fingerprint": "c7f05d0bb304870aa4b663aec57fb145f0185d4ebab06c586b1e77c43ca289b1",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a7253eaac2c3619a804cc89b62dc98a6a10023acae0171871c033f3f3a61e34e",
+      "translation_source_fingerprint": "a5145c0de9186a2087ac571cc487fefe07b35c3fe1d4033d27483bd9101af637",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -4905,17 +4905,17 @@
         "class craft_command"
       ],
       "source_queries": [],
-      "source_fingerprint": "5426d49e76ae61a66d4fe358e6fd3b7a162f30d0944ed3799743bf352a75a3cd",
+      "source_fingerprint": "0c35f6a3e5d2fd131bb1686c17adc347d3d21c0ffe08603374041e76d9d48c3d",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ed2eeb5ef232810914546ef28b0d857eea4fc00c913eec21c96e2947f378c96d",
+      "translation_source_fingerprint": "1d4aaac645408ff725d60f38e4c370f3cb3d9d34b17e20855e1c9f28a60ca949",
       "prerequisites": [
         "cpp.character",
         "cpp.inventory"
@@ -4970,17 +4970,17 @@
         "class craft_command"
       ],
       "source_queries": [],
-      "source_fingerprint": "5426d49e76ae61a66d4fe358e6fd3b7a162f30d0944ed3799743bf352a75a3cd",
+      "source_fingerprint": "0c35f6a3e5d2fd131bb1686c17adc347d3d21c0ffe08603374041e76d9d48c3d",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ed2eeb5ef232810914546ef28b0d857eea4fc00c913eec21c96e2947f378c96d",
+      "translation_source_fingerprint": "1d4aaac645408ff725d60f38e4c370f3cb3d9d34b17e20855e1c9f28a60ca949",
       "prerequisites": [
         "cpp.character",
         "cpp.inventory"
@@ -5053,7 +5053,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8c0130ab6879a953718aacf0153dff5379d47cb9f012993d71f3efd39cfb91cd",
+      "translation_source_fingerprint": "a12c36e7b93f015ac980e6c3f17d536314066b5d2427977a2bc4aa0520921496",
       "prerequisites": [
         "cpp.lua-bridge"
       ],
@@ -5124,7 +5124,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8c0130ab6879a953718aacf0153dff5379d47cb9f012993d71f3efd39cfb91cd",
+      "translation_source_fingerprint": "a12c36e7b93f015ac980e6c3f17d536314066b5d2427977a2bc4aa0520921496",
       "prerequisites": [
         "cpp.lua-bridge"
       ],
@@ -5175,17 +5175,17 @@
         "class Creature : public creature_hooks"
       ],
       "source_queries": [],
-      "source_fingerprint": "3463a889d0b47a2990e519c34f511e70f458f4bf939f83d0187c71fc747ecc27",
+      "source_fingerprint": "3ec11406eeed16ae01e334a9288552fe618fbf135075094aec7442f449209bc1",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "c7f9195cad647cb4bfc40f93015921c7d56cea9bf3eb080d8447606b6fadeb5c",
+      "translation_source_fingerprint": "ac220e29a1b2df02410ed3956a08aa4a19b72dc965a4e5948757c924405e489f",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -5236,17 +5236,17 @@
         "class Creature : public creature_hooks"
       ],
       "source_queries": [],
-      "source_fingerprint": "3463a889d0b47a2990e519c34f511e70f458f4bf939f83d0187c71fc747ecc27",
+      "source_fingerprint": "3ec11406eeed16ae01e334a9288552fe618fbf135075094aec7442f449209bc1",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "c7f9195cad647cb4bfc40f93015921c7d56cea9bf3eb080d8447606b6fadeb5c",
+      "translation_source_fingerprint": "ac220e29a1b2df02410ed3956a08aa4a19b72dc965a4e5948757c924405e489f",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -5298,17 +5298,17 @@
         "class effect_type"
       ],
       "source_queries": [],
-      "source_fingerprint": "8b7f5a62ec7fd51e2771e017bd164975e1de97f74dd39b7a883b10d00289e71a",
+      "source_fingerprint": "d28c75aa510b963ca041583bd2d8939d424592aaf6e75cec7d9c87fb5765f84d",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "068c50a2c8ecd72c1fa95e0cb7a2f0be5d5cac2483899d1c2f01b46b309c35df",
+      "translation_source_fingerprint": "e1bf8e02e93d641c6946706971e6710c80159cdb917b780bbb4aad9560e8b2c3",
       "prerequisites": [
         "cpp.creatures"
       ],
@@ -5361,17 +5361,17 @@
         "class effect_type"
       ],
       "source_queries": [],
-      "source_fingerprint": "8b7f5a62ec7fd51e2771e017bd164975e1de97f74dd39b7a883b10d00289e71a",
+      "source_fingerprint": "d28c75aa510b963ca041583bd2d8939d424592aaf6e75cec7d9c87fb5765f84d",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "068c50a2c8ecd72c1fa95e0cb7a2f0be5d5cac2483899d1c2f01b46b309c35df",
+      "translation_source_fingerprint": "e1bf8e02e93d641c6946706971e6710c80159cdb917b780bbb4aad9560e8b2c3",
       "prerequisites": [
         "cpp.creatures"
       ],
@@ -5425,17 +5425,17 @@
         "class input_context"
       ],
       "source_queries": [],
-      "source_fingerprint": "ac4ae3978ce5847b5f9cab72c507cc60b98a84498ab15dc373407fa0c69753f0",
+      "source_fingerprint": "dd6ac07d635c20910ce698004d15d166657ef2da0199fb38d3cec10dbb4579bc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8dd3f57043bb58a7f9f48c705e29d25ff7868b1b979ab61f614d06cbc476db22",
+      "translation_source_fingerprint": "3b0b9545a2f14337a14023b821ac29cf2a0828a9b1a56db167ba63a74ac527ff",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -5488,17 +5488,17 @@
         "class input_context"
       ],
       "source_queries": [],
-      "source_fingerprint": "ac4ae3978ce5847b5f9cab72c507cc60b98a84498ab15dc373407fa0c69753f0",
+      "source_fingerprint": "dd6ac07d635c20910ce698004d15d166657ef2da0199fb38d3cec10dbb4579bc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8dd3f57043bb58a7f9f48c705e29d25ff7868b1b979ab61f614d06cbc476db22",
+      "translation_source_fingerprint": "3b0b9545a2f14337a14023b821ac29cf2a0828a9b1a56db167ba63a74ac527ff",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -5550,17 +5550,17 @@
         "class inventory : public visitable"
       ],
       "source_queries": [],
-      "source_fingerprint": "2378c805995b807953bb8bd3dd141e23609eb4f28e9b06f615c0ff13d1894564",
+      "source_fingerprint": "140faab470e5f029fa1230f378e0c729f63ccbbd10beafab8ec20ef2ff2752cc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "341a71a792805ba9ca1efa3003d0b1fbb30703d8656ba2c49ab3693ed508f32e",
+      "translation_source_fingerprint": "9a6269113cd0dc68acddb7c9bc2d38d5ade05732a1cf2633b46fe21176bacb25",
       "prerequisites": [
         "cpp.items"
       ],
@@ -5612,17 +5612,17 @@
         "class inventory : public visitable"
       ],
       "source_queries": [],
-      "source_fingerprint": "2378c805995b807953bb8bd3dd141e23609eb4f28e9b06f615c0ff13d1894564",
+      "source_fingerprint": "140faab470e5f029fa1230f378e0c729f63ccbbd10beafab8ec20ef2ff2752cc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "341a71a792805ba9ca1efa3003d0b1fbb30703d8656ba2c49ab3693ed508f32e",
+      "translation_source_fingerprint": "9a6269113cd0dc68acddb7c9bc2d38d5ade05732a1cf2633b46fe21176bacb25",
       "prerequisites": [
         "cpp.items"
       ],
@@ -5675,17 +5675,17 @@
         "class item : public visitable"
       ],
       "source_queries": [],
-      "source_fingerprint": "5cddc19ad11ac0423cce515973304c17c7c56b063b86ed6d632edab1f9a903a1",
+      "source_fingerprint": "e5d92cfca9ebe0e3dd031e64b0269308d260c9634e7415718c9a96ec0f3df8dd",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "712cbd2750e00d32eef0e55fbbf10b111eb929de2b54ee4476337f4dbe6d0003",
+      "translation_source_fingerprint": "d617f8e440aca480a5166781ef7ae0a1e35dbbe7bfb0a9378b1db887f4d7152b",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -5738,17 +5738,17 @@
         "class item : public visitable"
       ],
       "source_queries": [],
-      "source_fingerprint": "5cddc19ad11ac0423cce515973304c17c7c56b063b86ed6d632edab1f9a903a1",
+      "source_fingerprint": "e5d92cfca9ebe0e3dd031e64b0269308d260c9634e7415718c9a96ec0f3df8dd",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "712cbd2750e00d32eef0e55fbbf10b111eb929de2b54ee4476337f4dbe6d0003",
+      "translation_source_fingerprint": "d617f8e440aca480a5166781ef7ae0a1e35dbbe7bfb0a9378b1db887f4d7152b",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -5801,17 +5801,17 @@
         "void set_language( const std::string &lang );"
       ],
       "source_queries": [],
-      "source_fingerprint": "07e1f91c9cf25750629d6e98d12c78fe2bb790a9f47fb92c9c6dee0455fc9012",
+      "source_fingerprint": "34aa81ae81de31adebc1385db154e9d9de14bccb8413986e0a4399ab80b6f7ab",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4af9735d09737ef7d4473fc8cf5e1477fffaee6e4cd65664b120675e4de8e719",
+      "translation_source_fingerprint": "a74f73f0849918bd881d25307078ac5f364c9b0366f6ac0de77e696322581785",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -5866,17 +5866,17 @@
         "void set_language( const std::string &lang );"
       ],
       "source_queries": [],
-      "source_fingerprint": "07e1f91c9cf25750629d6e98d12c78fe2bb790a9f47fb92c9c6dee0455fc9012",
+      "source_fingerprint": "34aa81ae81de31adebc1385db154e9d9de14bccb8413986e0a4399ab80b6f7ab",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4af9735d09737ef7d4473fc8cf5e1477fffaee6e4cd65664b120675e4de8e719",
+      "translation_source_fingerprint": "a74f73f0849918bd881d25307078ac5f364c9b0366f6ac0de77e696322581785",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -5947,17 +5947,17 @@
         "PROPERTIES LANGUAGE C",
         "#define SOL_BUILD_CXX_MODE 1"
       ],
-      "source_fingerprint": "a0d01438bd9421c37cc31054c4efcc50ffe5162bfffab98b175799c2d290c7c3",
+      "source_fingerprint": "e88a62d2c048550b00730a4268177d039909b8d919783aaa7b32779cb9d59907",
       "authority": "api-contract",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e1431f261a4ad9b2299a83e884298287ef638f165ed5a19df6998cad92138237",
+      "translation_source_fingerprint": "cb4d8dca255650f87e27809643399b381196ab24de93824b4d0e912481df403e",
       "prerequisites": [
         "cpp.mod-loading"
       ],
@@ -6028,17 +6028,17 @@
         "PROPERTIES LANGUAGE C",
         "#define SOL_BUILD_CXX_MODE 1"
       ],
-      "source_fingerprint": "a0d01438bd9421c37cc31054c4efcc50ffe5162bfffab98b175799c2d290c7c3",
+      "source_fingerprint": "e88a62d2c048550b00730a4268177d039909b8d919783aaa7b32779cb9d59907",
       "authority": "api-contract",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e1431f261a4ad9b2299a83e884298287ef638f165ed5a19df6998cad92138237",
+      "translation_source_fingerprint": "cb4d8dca255650f87e27809643399b381196ab24de93824b4d0e912481df403e",
       "prerequisites": [
         "cpp.mod-loading"
       ],
@@ -6088,24 +6088,25 @@
         "src/domains/map/map_iterator.h",
         "src/domains/map/finite_water.h",
         "tests/map_test.cpp",
-        "tests/finite_water_test.cpp"
+        "tests/finite_water_test.cpp",
+        "src/domains/map/map_scale_constants.h"
       ],
       "source_symbols": [
         "class map",
         "water_source_kind"
       ],
       "source_queries": [],
-      "source_fingerprint": "03bf8a6ded1e5d855929034a340a3f399754b4444c425090139d0b7f2103f68f",
+      "source_fingerprint": "39a20699e83c7ecffadf9c4085f46e068b6c78d61eed3d30f4250d66acab2cb7",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "eacaafb718c77c5f8febae62176b7436095abc5cfd678d6db4f227a546670b9a",
+      "translation_source_fingerprint": "527110cf881ca1c60a05c84ac4f7062ac6a4ad2240a9f24df56803f0cd9bedcf",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -6153,24 +6154,25 @@
         "src/domains/map/map_iterator.h",
         "src/domains/map/finite_water.h",
         "tests/map_test.cpp",
-        "tests/finite_water_test.cpp"
+        "tests/finite_water_test.cpp",
+        "src/domains/map/map_scale_constants.h"
       ],
       "source_symbols": [
         "class map",
         "water_source_kind"
       ],
       "source_queries": [],
-      "source_fingerprint": "03bf8a6ded1e5d855929034a340a3f399754b4444c425090139d0b7f2103f68f",
+      "source_fingerprint": "39a20699e83c7ecffadf9c4085f46e068b6c78d61eed3d30f4250d66acab2cb7",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "eacaafb718c77c5f8febae62176b7436095abc5cfd678d6db4f227a546670b9a",
+      "translation_source_fingerprint": "527110cf881ca1c60a05c84ac4f7062ac6a4ad2240a9f24df56803f0cd9bedcf",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -6224,17 +6226,17 @@
         "class mapgendata"
       ],
       "source_queries": [],
-      "source_fingerprint": "c8eaf18042e91d53392d9f76dcd2eb9b5696182da82ec7be39a1cc682308e6e7",
+      "source_fingerprint": "908d0eae882053f12c99c96b2e9c52656958848f2de199eaa9d0bf68f37741e8",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "559434b2a8f413e0d5006c81d3590f23f720bd5667ceb342f381e59631f928e1",
+      "translation_source_fingerprint": "ba1fbe45348308f847ec4cab9bcc480982dc67b29fb874776cec8abbc09ca132",
       "prerequisites": [
         "cpp.map",
         "cpp.overmap"
@@ -6290,17 +6292,17 @@
         "class mapgendata"
       ],
       "source_queries": [],
-      "source_fingerprint": "c8eaf18042e91d53392d9f76dcd2eb9b5696182da82ec7be39a1cc682308e6e7",
+      "source_fingerprint": "908d0eae882053f12c99c96b2e9c52656958848f2de199eaa9d0bf68f37741e8",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "559434b2a8f413e0d5006c81d3590f23f720bd5667ceb342f381e59631f928e1",
+      "translation_source_fingerprint": "ba1fbe45348308f847ec4cab9bcc480982dc67b29fb874776cec8abbc09ca132",
       "prerequisites": [
         "cpp.map",
         "cpp.overmap"
@@ -6350,24 +6352,25 @@
         "src/domains/systems/mod_id_compat.h",
         "src/legacy_frontends/worldfactory.cpp",
         "src/scripting/lua_platform/lua_platform_loader.h",
-        "tests/worldfactory_test.cpp"
+        "tests/worldfactory_test.cpp",
+        "src/domains/systems/mod_manager_lua_io.cpp"
       ],
       "source_symbols": [
         "class mod_manager",
         "class ordered_data_session"
       ],
       "source_queries": [],
-      "source_fingerprint": "3a9e10f2b411dcaba416d08339b29b132983564548386946e3409c452c59bc43",
+      "source_fingerprint": "62ed416cd008da95ae87c9fc699ef7fb74fb62afc77b1d0bc1b0c97beec886bc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "bd90ffb606f8c500310ff8f4a9e4fc72798eacc3cdc645e334dea3201ec9d1cf",
+      "translation_source_fingerprint": "2b30d0698807c09ed0945e778c03409bab3453979faf2b09b9e05b27fc013ff5",
       "prerequisites": [],
       "depends_on": [
         "cpp.save"
@@ -6417,24 +6420,25 @@
         "src/domains/systems/mod_id_compat.h",
         "src/legacy_frontends/worldfactory.cpp",
         "src/scripting/lua_platform/lua_platform_loader.h",
-        "tests/worldfactory_test.cpp"
+        "tests/worldfactory_test.cpp",
+        "src/domains/systems/mod_manager_lua_io.cpp"
       ],
       "source_symbols": [
         "class mod_manager",
         "class ordered_data_session"
       ],
       "source_queries": [],
-      "source_fingerprint": "3a9e10f2b411dcaba416d08339b29b132983564548386946e3409c452c59bc43",
+      "source_fingerprint": "62ed416cd008da95ae87c9fc699ef7fb74fb62afc77b1d0bc1b0c97beec886bc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "bd90ffb606f8c500310ff8f4a9e4fc72798eacc3cdc645e334dea3201ec9d1cf",
+      "translation_source_fingerprint": "2b30d0698807c09ed0945e778c03409bab3453979faf2b09b9e05b27fc013ff5",
       "prerequisites": [],
       "depends_on": [
         "cpp.save"
@@ -6482,23 +6486,27 @@
         "src/domains/creatures/monster.h",
         "src/domains/creatures/monster.cpp",
         "src/domains/creatures/monstergenerator.cpp",
-        "tests/monster_test.cpp"
+        "tests/monster_test.cpp",
+        "src/domains/creatures/monster_weather_dormancy.h",
+        "src/domains/creatures/monster_weather_dormancy.cpp",
+        "src/domains/creatures/mtype.h",
+        "src/domains/savegame/savegame_creature_monster.cpp"
       ],
       "source_symbols": [
         "class monster : public Creature"
       ],
       "source_queries": [],
-      "source_fingerprint": "924ec03c2080d77a140a09773a3c07fc5b74aadfc3b91f01c319fa65013a267e",
+      "source_fingerprint": "5f4a38fb53fae743c31343370cf781e0674de9413ed166209c7ea37fa8d65440",
       "authority": "source-and-tests",
-      "verified_commit": "30b15ca42267748e090ab6c88a68eade0b53b10c",
-      "verified_at": "2026-12-11",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f719fe4e0e2471641d17be51067839dfc826a53870ad7cf60e408f048e3756d6",
+      "translation_source_fingerprint": "640ff710e2853344b29581e6eaf423cd8d7798c4aea849c617fae9cc9155ddc6",
       "prerequisites": [
         "cpp.creatures"
       ],
@@ -6544,23 +6552,27 @@
         "src/domains/creatures/monster.h",
         "src/domains/creatures/monster.cpp",
         "src/domains/creatures/monstergenerator.cpp",
-        "tests/monster_test.cpp"
+        "tests/monster_test.cpp",
+        "src/domains/creatures/monster_weather_dormancy.h",
+        "src/domains/creatures/monster_weather_dormancy.cpp",
+        "src/domains/creatures/mtype.h",
+        "src/domains/savegame/savegame_creature_monster.cpp"
       ],
       "source_symbols": [
         "class monster : public Creature"
       ],
       "source_queries": [],
-      "source_fingerprint": "924ec03c2080d77a140a09773a3c07fc5b74aadfc3b91f01c319fa65013a267e",
+      "source_fingerprint": "5f4a38fb53fae743c31343370cf781e0674de9413ed166209c7ea37fa8d65440",
       "authority": "source-and-tests",
-      "verified_commit": "30b15ca42267748e090ab6c88a68eade0b53b10c",
-      "verified_at": "2026-12-11",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f719fe4e0e2471641d17be51067839dfc826a53870ad7cf60e408f048e3756d6",
+      "translation_source_fingerprint": "640ff710e2853344b29581e6eaf423cd8d7798c4aea849c617fae9cc9155ddc6",
       "prerequisites": [
         "cpp.creatures"
       ],
@@ -6612,17 +6624,17 @@
         "struct mutation_branch"
       ],
       "source_queries": [],
-      "source_fingerprint": "0a8f1a89ee8cc79137eeb17c8f5c875afdae3eba7cfe63c4f26314bfaed08316",
+      "source_fingerprint": "5ba755bcefc2f8e25e650ad4da340c0a519fdeffe7741c9d347d4f453d24a6ad",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "969f6519745287053ff5f0060366f708c24fc585aa6265d4cf4ae33bc285c360",
+      "translation_source_fingerprint": "af96ee01e53f963d8dd1609b741ab625a0a4efdad8b2247fb6964ea132eadb5f",
       "prerequisites": [
         "cpp.character"
       ],
@@ -6675,17 +6687,17 @@
         "struct mutation_branch"
       ],
       "source_queries": [],
-      "source_fingerprint": "0a8f1a89ee8cc79137eeb17c8f5c875afdae3eba7cfe63c4f26314bfaed08316",
+      "source_fingerprint": "5ba755bcefc2f8e25e650ad4da340c0a519fdeffe7741c9d347d4f453d24a6ad",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "969f6519745287053ff5f0060366f708c24fc585aa6265d4cf4ae33bc285c360",
+      "translation_source_fingerprint": "af96ee01e53f963d8dd1609b741ab625a0a4efdad8b2247fb6964ea132eadb5f",
       "prerequisites": [
         "cpp.character"
       ],
@@ -6747,17 +6759,17 @@
         "class IScriptHookRegistry"
       ],
       "source_queries": [],
-      "source_fingerprint": "12fdd02f2a392ec68a4306760ffb5426d19ffbe23ec24ad1fe893d31ae5e6b90",
+      "source_fingerprint": "8b856757ead69a228f665a09c7133aca2fc6a2f5a51d0a11d20a7242a36da46e",
       "authority": "api-contract",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "2e5a5a5f046e4140bce7a272fb5ee0b94d3d700aa3a5a8e59151a50923934fbe",
+      "translation_source_fingerprint": "f520c038cf013e971096399c4d58025deab86e068df7fdd505c68be9f48f244c",
       "prerequisites": [
         "architecture.overview",
         "cpp.lua-bridge"
@@ -6819,17 +6831,17 @@
         "class IScriptHookRegistry"
       ],
       "source_queries": [],
-      "source_fingerprint": "12fdd02f2a392ec68a4306760ffb5426d19ffbe23ec24ad1fe893d31ae5e6b90",
+      "source_fingerprint": "8b856757ead69a228f665a09c7133aca2fc6a2f5a51d0a11d20a7242a36da46e",
       "authority": "api-contract",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "2e5a5a5f046e4140bce7a272fb5ee0b94d3d700aa3a5a8e59151a50923934fbe",
+      "translation_source_fingerprint": "f520c038cf013e971096399c4d58025deab86e068df7fdd505c68be9f48f244c",
       "prerequisites": [
         "architecture.overview",
         "cpp.lua-bridge"
@@ -6882,17 +6894,17 @@
         "class overmap"
       ],
       "source_queries": [],
-      "source_fingerprint": "c6fa80968587514a3c97eb6d7d8d4ca80a9dfe31d918623c843030fb3d3ca87a",
+      "source_fingerprint": "3c0c2f34cf70a508e1d57760072be0f2800496ee58deb0c224b20c22c9fc9167",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "7685214c499901c1cd4474d08ee32d15b567817f121468f004aff259f2d18d7b",
+      "translation_source_fingerprint": "db60b5252cd4f10ccacd84ac62a854461930613b56873ee6e9367a99f5e1ee8e",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -6946,17 +6958,17 @@
         "class overmap"
       ],
       "source_queries": [],
-      "source_fingerprint": "c6fa80968587514a3c97eb6d7d8d4ca80a9dfe31d918623c843030fb3d3ca87a",
+      "source_fingerprint": "3c0c2f34cf70a508e1d57760072be0f2800496ee58deb0c224b20c22c9fc9167",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "7685214c499901c1cd4474d08ee32d15b567817f121468f004aff259f2d18d7b",
+      "translation_source_fingerprint": "db60b5252cd4f10ccacd84ac62a854461930613b56873ee6e9367a99f5e1ee8e",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -7003,23 +7015,24 @@
         "src/domains/items/item_pocket.h",
         "src/domains/items/item_pocket.cpp",
         "src/domains/savegame/savegame_json.cpp",
-        "tests/item_pocket_test.cpp"
+        "tests/item_pocket_test.cpp",
+        "src/domains/items/pocket_type.h"
       ],
       "source_symbols": [
         "class item_pocket"
       ],
       "source_queries": [],
-      "source_fingerprint": "2b5e9922b3abe75206541db5f4b05dad591419d90568f88a48eff355afa15144",
+      "source_fingerprint": "2ef5e13dff4b502c33f1b29b15a74dbeef47a9e063b580f359935d584a8a706e",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "cdda0f4310565abaddb678a2be29d53cb01652fa482bad19fa519f3f384ebcdd",
+      "translation_source_fingerprint": "326e53f96488a271b8a1adc6a6ac69a3aedfda525b623e4d348be2bc6fbea864",
       "prerequisites": [
         "cpp.items"
       ],
@@ -7066,23 +7079,24 @@
         "src/domains/items/item_pocket.h",
         "src/domains/items/item_pocket.cpp",
         "src/domains/savegame/savegame_json.cpp",
-        "tests/item_pocket_test.cpp"
+        "tests/item_pocket_test.cpp",
+        "src/domains/items/pocket_type.h"
       ],
       "source_symbols": [
         "class item_pocket"
       ],
       "source_queries": [],
-      "source_fingerprint": "2b5e9922b3abe75206541db5f4b05dad591419d90568f88a48eff355afa15144",
+      "source_fingerprint": "2ef5e13dff4b502c33f1b29b15a74dbeef47a9e063b580f359935d584a8a706e",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "cdda0f4310565abaddb678a2be29d53cb01652fa482bad19fa519f3f384ebcdd",
+      "translation_source_fingerprint": "326e53f96488a271b8a1adc6a6ac69a3aedfda525b623e4d348be2bc6fbea864",
       "prerequisites": [
         "cpp.items"
       ],
@@ -7138,17 +7152,17 @@
         "CHARACTER_COMPONENT_SCHEMA_VERSION"
       ],
       "source_queries": [],
-      "source_fingerprint": "da3b22dff5676de9eb923d29fe6fa489da021ceff82782d751d8f55bdb314a9d",
+      "source_fingerprint": "01f2d6d03a9021d1b729e06f1ca554fb54858498fe5d2311743d12c724eb530d",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e4c4eb93ab9fadd4dc8b9d86e32d66ab0d53b61b44c1df4f37464300b174e9f2",
+      "translation_source_fingerprint": "4e9fa615ab493f15541c107d1eab20bc7d76cc7ffe2948c1f67d381c3b30890c",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -7200,17 +7214,17 @@
         "CHARACTER_COMPONENT_SCHEMA_VERSION"
       ],
       "source_queries": [],
-      "source_fingerprint": "da3b22dff5676de9eb923d29fe6fa489da021ceff82782d751d8f55bdb314a9d",
+      "source_fingerprint": "01f2d6d03a9021d1b729e06f1ca554fb54858498fe5d2311743d12c724eb530d",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e4c4eb93ab9fadd4dc8b9d86e32d66ab0d53b61b44c1df4f37464300b174e9f2",
+      "translation_source_fingerprint": "4e9fa615ab493f15541c107d1eab20bc7d76cc7ffe2948c1f67d381c3b30890c",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -7274,7 +7288,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a376cdd4479fcfbe8bec83cde870e045bd0e0178d79ff408bc63b358b25d1e89",
+      "translation_source_fingerprint": "1227bd7ca8373ade72dd61a08bddaf81ec409947e45dcd11b94d6ae7e49b26d4",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -7338,7 +7352,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a376cdd4479fcfbe8bec83cde870e045bd0e0178d79ff408bc63b358b25d1e89",
+      "translation_source_fingerprint": "1227bd7ca8373ade72dd61a08bddaf81ec409947e45dcd11b94d6ae7e49b26d4",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -7392,17 +7406,17 @@
         "class live_sim_session"
       ],
       "source_queries": [],
-      "source_fingerprint": "2a4b6b6c1685a1610c7e38c11a711feb7ab44bee381d3cb625e167ea923eb924",
+      "source_fingerprint": "42df713e65e8f1d50c1069908a2f01c86f343964a5d6bba3fd87876bdeac96b4",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4ae8ec67aa3f2acf4d39908ebe7869e6674bb1dce0aa9d72d6bd0bf96f880a06",
+      "translation_source_fingerprint": "f4df8feece32591d7955645ab816fa46d835fc86c387a4ee3480aef8f3b3ff45",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -7460,17 +7474,17 @@
         "class live_sim_session"
       ],
       "source_queries": [],
-      "source_fingerprint": "2a4b6b6c1685a1610c7e38c11a711feb7ab44bee381d3cb625e167ea923eb924",
+      "source_fingerprint": "42df713e65e8f1d50c1069908a2f01c86f343964a5d6bba3fd87876bdeac96b4",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4ae8ec67aa3f2acf4d39908ebe7869e6674bb1dce0aa9d72d6bd0bf96f880a06",
+      "translation_source_fingerprint": "f4df8feece32591d7955645ab816fa46d835fc86c387a4ee3480aef8f3b3ff45",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -7540,7 +7554,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "46a03508bdb5cc73e6dc4d5d9d4febde52ef498002216cd40fe499595615c2da",
+      "translation_source_fingerprint": "8462610813bca704840dbdf667819e27b7dc35e84fc946b59e4ef58268a0a6ca",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -7606,7 +7620,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "46a03508bdb5cc73e6dc4d5d9d4febde52ef498002216cd40fe499595615c2da",
+      "translation_source_fingerprint": "8462610813bca704840dbdf667819e27b7dc35e84fc946b59e4ef58268a0a6ca",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -7657,17 +7671,17 @@
         "class vehicle"
       ],
       "source_queries": [],
-      "source_fingerprint": "9e52e4d9e4dc6221844c85481d5ca2302cd0bf4992b77eca6d4ac6ab15d7e5bb",
+      "source_fingerprint": "ef42f51b6c3db52cd12352a4bf9d71e3c0a8d5a16216b38bbcb8d1d407fc0345",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8a5bb836426c6753f69d30a9b7b6de9fe5519e52f413feb930a5215f51ffe51c",
+      "translation_source_fingerprint": "813637a350fa3b83e10bfb8e39c30128800801b217a97033002c54925d0abc4e",
       "prerequisites": [
         "cpp.map",
         "cpp.items"
@@ -7721,17 +7735,17 @@
         "class vehicle"
       ],
       "source_queries": [],
-      "source_fingerprint": "9e52e4d9e4dc6221844c85481d5ca2302cd0bf4992b77eca6d4ac6ab15d7e5bb",
+      "source_fingerprint": "ef42f51b6c3db52cd12352a4bf9d71e3c0a8d5a16216b38bbcb8d1d407fc0345",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8a5bb836426c6753f69d30a9b7b6de9fe5519e52f413feb930a5215f51ffe51c",
+      "translation_source_fingerprint": "813637a350fa3b83e10bfb8e39c30128800801b217a97033002c54925d0abc4e",
       "prerequisites": [
         "cpp.map",
         "cpp.items"
@@ -8448,17 +8462,17 @@
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "7cf4f8f2dfa74210240f7fd70014606f14a4aad2ba4e021a825d2c5bd5acf68b",
+      "source_fingerprint": "cb8e9d5b06c6b17b1c1b0e99ffeb5d87e218bdc3a006891448860a2a01f83817",
       "authority": "governance",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6bc4417f2dbe99f4e09be3de5e30824afdd1c6b4208bc3ed43c8c25ca96dcc91",
+      "translation_source_fingerprint": "100ac91295c996420b9eeb29ed02619988fad8c3680277f3493f8325caf4d248",
       "prerequisites": [
         "contributing.responsible-human"
       ],
@@ -8506,17 +8520,17 @@
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "7cf4f8f2dfa74210240f7fd70014606f14a4aad2ba4e021a825d2c5bd5acf68b",
+      "source_fingerprint": "cb8e9d5b06c6b17b1c1b0e99ffeb5d87e218bdc3a006891448860a2a01f83817",
       "authority": "governance",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6bc4417f2dbe99f4e09be3de5e30824afdd1c6b4208bc3ed43c8c25ca96dcc91",
+      "translation_source_fingerprint": "100ac91295c996420b9eeb29ed02619988fad8c3680277f3493f8325caf4d248",
       "prerequisites": [
         "contributing.responsible-human"
       ],
@@ -8681,23 +8695,22 @@
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
         "CONTRIBUTING.md",
-        "doc/RELEASE_PROCESS.md",
         ".github/workflows/release.yml",
         ".github/workflows/release-android-bundle.yaml"
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "b19c9ca7169d1af81d6ca2cda73103cfe20de0ee8c9ea96a9ab5e5c9c029f94b",
+      "source_fingerprint": "89da7f9720692cc84c3d5f9bdcee07cd2f93831a3973450f9c8d6112516399b5",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b257834293240b817b77b6d8244f0484ff475e9215a6a56f402f0c7f90db9d29",
+      "translation_source_fingerprint": "063bb177f907be9bd2392a30e66d60564dfabc558387e0ca3aa51b765970c43d",
       "prerequisites": [
         "platforms.matrix",
         "validation.testing"
@@ -8742,23 +8755,22 @@
       "last_human_reviewer": "LYHGLYTX",
       "source_paths": [
         "CONTRIBUTING.md",
-        "doc/RELEASE_PROCESS.md",
         ".github/workflows/release.yml",
         ".github/workflows/release-android-bundle.yaml"
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "b19c9ca7169d1af81d6ca2cda73103cfe20de0ee8c9ea96a9ab5e5c9c029f94b",
+      "source_fingerprint": "89da7f9720692cc84c3d5f9bdcee07cd2f93831a3973450f9c8d6112516399b5",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b257834293240b817b77b6d8244f0484ff475e9215a6a56f402f0c7f90db9d29",
+      "translation_source_fingerprint": "063bb177f907be9bd2392a30e66d60564dfabc558387e0ca3aa51b765970c43d",
       "prerequisites": [
         "platforms.matrix",
         "validation.testing"
@@ -8811,17 +8823,17 @@
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "2e1ae46f7aabfd7e1c782a78e9bc409c0cd8037cbe40c57a12119790b4800179",
+      "source_fingerprint": "96512f0a6aa435da8283f78229c63cac9b8d12f72b5622331e8ca95a9a2bc427",
       "authority": "governance",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4cfe5388fb159aa80d7f1ff9b0147cf47288766e60ba85f88cacc1fbafd60b83",
+      "translation_source_fingerprint": "5020453daaafbbaacea38c18351967f23e2cbc5c06aa7338069d1e2db8a419bf",
       "prerequisites": [
         "getting-started.experienced-index"
       ],
@@ -8871,17 +8883,17 @@
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "2e1ae46f7aabfd7e1c782a78e9bc409c0cd8037cbe40c57a12119790b4800179",
+      "source_fingerprint": "96512f0a6aa435da8283f78229c63cac9b8d12f72b5622331e8ca95a9a2bc427",
       "authority": "governance",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4cfe5388fb159aa80d7f1ff9b0147cf47288766e60ba85f88cacc1fbafd60b83",
+      "translation_source_fingerprint": "5020453daaafbbaacea38c18351967f23e2cbc5c06aa7338069d1e2db8a419bf",
       "prerequisites": [
         "getting-started.experienced-index"
       ],
@@ -9956,9 +9968,9 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "src/crash.h",
-        "src/crash.cpp",
-        "src/debug.cpp",
+        "src/domains/systems/crash.h",
+        "src/domains/systems/crash.cpp",
+        "src/domains/systems/debug.cpp",
         ".github/workflows/msvc-full-features.yml"
       ],
       "source_symbols": [
@@ -9967,17 +9979,17 @@
       "source_queries": [
         "BACKTRACE"
       ],
-      "source_fingerprint": "2a40215f0d7b28fc09dedd853eb265a4b909830b9e4ba1a1b00476454cfdcfa7",
+      "source_fingerprint": "656b227f4718ef8a27a4a86af42bdb8974a161ba0e45505c6ae57c673b7f3400",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "43781dcc3af0bd33dc20fa0666466e5efedbe64d5b5ae5a12aded71694b6862d",
+      "translation_source_fingerprint": "75bb2d8de6145bcd1085f77c2f6c94628a8c05632ddb70c2445f80753f060e9a",
       "prerequisites": [
         "validation.debugging",
         "platforms.matrix"
@@ -10018,9 +10030,9 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "src/crash.h",
-        "src/crash.cpp",
-        "src/debug.cpp",
+        "src/domains/systems/crash.h",
+        "src/domains/systems/crash.cpp",
+        "src/domains/systems/debug.cpp",
         ".github/workflows/msvc-full-features.yml"
       ],
       "source_symbols": [
@@ -10029,17 +10041,17 @@
       "source_queries": [
         "BACKTRACE"
       ],
-      "source_fingerprint": "2a40215f0d7b28fc09dedd853eb265a4b909830b9e4ba1a1b00476454cfdcfa7",
+      "source_fingerprint": "656b227f4718ef8a27a4a86af42bdb8974a161ba0e45505c6ae57c673b7f3400",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "43781dcc3af0bd33dc20fa0666466e5efedbe64d5b5ae5a12aded71694b6862d",
+      "translation_source_fingerprint": "75bb2d8de6145bcd1085f77c2f6c94628a8c05632ddb70c2445f80753f060e9a",
       "prerequisites": [
         "validation.debugging",
         "platforms.matrix"
@@ -10087,17 +10099,17 @@
       "source_queries": [
         "Experimental Release"
       ],
-      "source_fingerprint": "9b918f82112a662be47c58bb3000b480f8061242242ffbe820c702729ba5f321",
+      "source_fingerprint": "933c3ed0155a9c157a56a2eb8afee68a6bae92736736b8e0efccf03dcbe611e4",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "aa8a5894a151ee7b33547111c1a67dcc2f76beb3da7f649321cadcbcd3bda7d8",
+      "translation_source_fingerprint": "184a4bb443aa91bb98e7fd12180097c85120765c18b46b4fbdf1412f4eca19e4",
       "prerequisites": [
         "platforms.matrix",
         "validation.testing"
@@ -10151,17 +10163,17 @@
       "source_queries": [
         "Experimental Release"
       ],
-      "source_fingerprint": "9b918f82112a662be47c58bb3000b480f8061242242ffbe820c702729ba5f321",
+      "source_fingerprint": "933c3ed0155a9c157a56a2eb8afee68a6bae92736736b8e0efccf03dcbe611e4",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "aa8a5894a151ee7b33547111c1a67dcc2f76beb3da7f649321cadcbcd3bda7d8",
+      "translation_source_fingerprint": "184a4bb443aa91bb98e7fd12180097c85120765c18b46b4fbdf1412f4eca19e4",
       "prerequisites": [
         "platforms.matrix",
         "validation.testing"
@@ -10207,8 +10219,7 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "doc/c++/PERFORMANCE.md",
-        "src/profiling.h",
+        "src/domains/systems/profiling.h",
         "CMakeLists.txt",
         "tests/cata_catch.h"
       ],
@@ -10218,17 +10229,17 @@
       "source_queries": [
         "option(TRACY"
       ],
-      "source_fingerprint": "dd3d2a998e43239a7273ff9f5d564607c28bf9b08c96eb37890eac1870aa3eff",
+      "source_fingerprint": "9e59c103f8886419dab2299252a510089aef8d406ef067d8a177a145c4badd31",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8cb921c250a51e014a9c075ad0e2ae808c596ca752bfaa6e66a2beea3bd9e545",
+      "translation_source_fingerprint": "ce8fda6b260e4a1f265b16e6f3937a1c87388294201ee94e54de01ddd5b463db",
       "prerequisites": [
         "validation.testing",
         "validation.debugging"
@@ -10271,8 +10282,7 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "doc/c++/PERFORMANCE.md",
-        "src/profiling.h",
+        "src/domains/systems/profiling.h",
         "CMakeLists.txt",
         "tests/cata_catch.h"
       ],
@@ -10282,17 +10292,17 @@
       "source_queries": [
         "option(TRACY"
       ],
-      "source_fingerprint": "dd3d2a998e43239a7273ff9f5d564607c28bf9b08c96eb37890eac1870aa3eff",
+      "source_fingerprint": "9e59c103f8886419dab2299252a510089aef8d406ef067d8a177a145c4badd31",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8cb921c250a51e014a9c075ad0e2ae808c596ca752bfaa6e66a2beea3bd9e545",
+      "translation_source_fingerprint": "ce8fda6b260e4a1f265b16e6f3937a1c87388294201ee94e54de01ddd5b463db",
       "prerequisites": [
         "validation.testing",
         "validation.debugging"
@@ -10354,7 +10364,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8e73ee7a18624c5587638586e4f16ac31f8765fced8cfb51293ca51ea1ceb6ef",
+      "translation_source_fingerprint": "622e271468071ce1e6e6efd8312f46f0eac40b8ab5530edf0241e3a714626f87",
       "prerequisites": [
         "operations.releases",
         "platforms.android"
@@ -10415,7 +10425,7 @@
       "include_in_ai_index": false,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8e73ee7a18624c5587638586e4f16ac31f8765fced8cfb51293ca51ea1ceb6ef",
+      "translation_source_fingerprint": "622e271468071ce1e6e6efd8312f46f0eac40b8ab5530edf0241e3a714626f87",
       "prerequisites": [
         "operations.releases",
         "platforms.android"
@@ -10458,24 +10468,23 @@
       "source_paths": [
         ".github/workflows/release.yml",
         ".github/workflows/release-android-bundle.yaml",
-        "doc/RELEASE_PROCESS.md",
         "build-scripts/generate-release-notes.js"
       ],
       "source_symbols": [],
       "source_queries": [
         "workflow_dispatch"
       ],
-      "source_fingerprint": "32d32af9aa071d1e00b72fc6ee29147b1b8b86e358a627fd841fe6d5e8d5f877",
+      "source_fingerprint": "f6493023d5b9b72bc226f1eba8dd2b8000a74bef09091168a4622f596702c993",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "968e8122bf55cc278a9f3c5c45d8fbeedfea0f436185c719787a5f53e02533fc",
+      "translation_source_fingerprint": "3a455b87acbc8bdcd81934278963c069a3202ee55f7b5f151e15222db858d599",
       "prerequisites": [
         "operations.packaging"
       ],
@@ -10517,24 +10526,23 @@
       "source_paths": [
         ".github/workflows/release.yml",
         ".github/workflows/release-android-bundle.yaml",
-        "doc/RELEASE_PROCESS.md",
         "build-scripts/generate-release-notes.js"
       ],
       "source_symbols": [],
       "source_queries": [
         "workflow_dispatch"
       ],
-      "source_fingerprint": "32d32af9aa071d1e00b72fc6ee29147b1b8b86e358a627fd841fe6d5e8d5f877",
+      "source_fingerprint": "f6493023d5b9b72bc226f1eba8dd2b8000a74bef09091168a4622f596702c993",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "968e8122bf55cc278a9f3c5c45d8fbeedfea0f436185c719787a5f53e02533fc",
+      "translation_source_fingerprint": "3a455b87acbc8bdcd81934278963c069a3202ee55f7b5f151e15222db858d599",
       "prerequisites": [
         "operations.packaging"
       ],
@@ -10588,17 +10596,17 @@
       "source_queries": [
         "assembleDebug"
       ],
-      "source_fingerprint": "2f89f749f203c15dc2918c940f0c1923bfe566f0eaaa848b2709462f8ef74065",
+      "source_fingerprint": "2c86d8192917156d955978555cd6fafd82c84c20312d5128c11295c76067c7ec",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8d05bff99c389df2c85486565e015a054a5ea64cd84279790224aa9d7bd3575f",
+      "translation_source_fingerprint": "6478ca03da14095f3029045c20e85c8081dcaf98af20d3973c01f9dd35f5b46f",
       "prerequisites": [
         "platforms.matrix",
         "build.overview"
@@ -10655,17 +10663,17 @@
       "source_queries": [
         "assembleDebug"
       ],
-      "source_fingerprint": "2f89f749f203c15dc2918c940f0c1923bfe566f0eaaa848b2709462f8ef74065",
+      "source_fingerprint": "2c86d8192917156d955978555cd6fafd82c84c20312d5128c11295c76067c7ec",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8d05bff99c389df2c85486565e015a054a5ea64cd84279790224aa9d7bd3575f",
+      "translation_source_fingerprint": "6478ca03da14095f3029045c20e85c8081dcaf98af20d3973c01f9dd35f5b46f",
       "prerequisites": [
         "platforms.matrix",
         "build.overview"
@@ -10713,7 +10721,6 @@
         "Makefile",
         "CMakePresets.json",
         ".github/workflows/matrix.yml",
-        "doc/c++/COMPILING.md",
         "CMakeLists.txt",
         ".github/actions/setup-sdl3-stack/action.yml"
       ],
@@ -10721,17 +10728,17 @@
       "source_queries": [
         "linux-x64"
       ],
-      "source_fingerprint": "abe5b45a8d3024027e643dd8b0797a20967055098488185be3475fbcb377962e",
+      "source_fingerprint": "c8f86dc64abaf894f32e2bae5b52d35c03ad1a805fa01e4f487e8b0322e4e9dd",
       "authority": "build-config",
-      "verified_commit": "27d8ba1776f0cda979048c562a2379d4393beb80",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d079243182538c5ba80e3da2f1468cedccb3bc50b093938b1434a9db3f563dae",
+      "translation_source_fingerprint": "520a8489587f3f5c53abc96acef4ce1fb422cbbbeae2c19822fac27901b2b397",
       "prerequisites": [
         "platforms.matrix",
         "build.overview"
@@ -10780,7 +10787,6 @@
         "Makefile",
         "CMakePresets.json",
         ".github/workflows/matrix.yml",
-        "doc/c++/COMPILING.md",
         "CMakeLists.txt",
         ".github/actions/setup-sdl3-stack/action.yml"
       ],
@@ -10788,17 +10794,17 @@
       "source_queries": [
         "linux-x64"
       ],
-      "source_fingerprint": "abe5b45a8d3024027e643dd8b0797a20967055098488185be3475fbcb377962e",
+      "source_fingerprint": "c8f86dc64abaf894f32e2bae5b52d35c03ad1a805fa01e4f487e8b0322e4e9dd",
       "authority": "build-config",
-      "verified_commit": "27d8ba1776f0cda979048c562a2379d4393beb80",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d079243182538c5ba80e3da2f1468cedccb3bc50b093938b1434a9db3f563dae",
+      "translation_source_fingerprint": "520a8489587f3f5c53abc96acef4ce1fb422cbbbeae2c19822fac27901b2b397",
       "prerequisites": [
         "platforms.matrix",
         "build.overview"
@@ -10849,23 +10855,22 @@
         "android/app/build.gradle",
         ".github/workflows/matrix.yml",
         ".github/workflows/msvc-full-features.yml",
-        ".github/workflows/sdl3-matrix.yml",
         ".github/workflows/release.yml",
         ".github/actions/setup-sdl3-stack-macos/action.yml"
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "3af89901fb085d31b24e3b4ddf1bf2bbc90275acb78acafff4d1cce77922e6e2",
+      "source_fingerprint": "9f4bf9fe55478cbae1d97f8f4997d52d0076e6475bbeea56b7215ca10610e2ba",
       "authority": "build-config",
-      "verified_commit": "27d8ba1776f0cda979048c562a2379d4393beb80",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "479d980e5f008a8893ca4c1282505d3488c96fd9c25c4412bb29beb7bb85002f",
+      "translation_source_fingerprint": "ceed13f38b845e6646f1e0ad80957fc221d99eae484f4b03ac6b1454679283e6",
       "prerequisites": [
         "build.overview"
       ],
@@ -10913,23 +10918,22 @@
         "android/app/build.gradle",
         ".github/workflows/matrix.yml",
         ".github/workflows/msvc-full-features.yml",
-        ".github/workflows/sdl3-matrix.yml",
         ".github/workflows/release.yml",
         ".github/actions/setup-sdl3-stack-macos/action.yml"
       ],
       "source_symbols": [],
       "source_queries": [],
-      "source_fingerprint": "3af89901fb085d31b24e3b4ddf1bf2bbc90275acb78acafff4d1cce77922e6e2",
+      "source_fingerprint": "9f4bf9fe55478cbae1d97f8f4997d52d0076e6475bbeea56b7215ca10610e2ba",
       "authority": "build-config",
-      "verified_commit": "27d8ba1776f0cda979048c562a2379d4393beb80",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "479d980e5f008a8893ca4c1282505d3488c96fd9c25c4412bb29beb7bb85002f",
+      "translation_source_fingerprint": "ceed13f38b845e6646f1e0ad80957fc221d99eae484f4b03ac6b1454679283e6",
       "prerequisites": [
         "build.overview"
       ],
@@ -10983,17 +10987,17 @@
       "source_queries": [
         "windows-tiles-sounds-x64-msvc"
       ],
-      "source_fingerprint": "b5bd59ffe6061a3c7818da7be3ad88b95755843829de165a1801b5a2650c5ad0",
+      "source_fingerprint": "88ecf49e4e326de378654c9b11ee1cbe0df0581daca2bc50c9633642400575a7",
       "authority": "build-config",
-      "verified_commit": "27d8ba1776f0cda979048c562a2379d4393beb80",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "31d184c23dcb2b97cb3964e24a6ec3ac539cdfa865ecdd4e75f899c004979926",
+      "translation_source_fingerprint": "4ec7c8ed31ee2332758a1e95e9d0b19f28a400455bbcc0e3152b125bc34f499c",
       "prerequisites": [
         "platforms.windows"
       ],
@@ -11047,17 +11051,17 @@
       "source_queries": [
         "windows-tiles-sounds-x64-msvc"
       ],
-      "source_fingerprint": "b5bd59ffe6061a3c7818da7be3ad88b95755843829de165a1801b5a2650c5ad0",
+      "source_fingerprint": "88ecf49e4e326de378654c9b11ee1cbe0df0581daca2bc50c9633642400575a7",
       "authority": "build-config",
-      "verified_commit": "27d8ba1776f0cda979048c562a2379d4393beb80",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "31d184c23dcb2b97cb3964e24a6ec3ac539cdfa865ecdd4e75f899c004979926",
+      "translation_source_fingerprint": "4ec7c8ed31ee2332758a1e95e9d0b19f28a400455bbcc0e3152b125bc34f499c",
       "prerequisites": [
         "platforms.windows"
       ],
@@ -11109,17 +11113,17 @@
       "source_queries": [
         "windows-x64"
       ],
-      "source_fingerprint": "e32aff789fb32745f4430b0bf4cb82ac16c27b1498001f9fb4b77fc0122349f9",
+      "source_fingerprint": "aacb65f09e54e3b2e2d23fbd8f3ad0f5f95a661f3305e24dc4fed1d26e7daf36",
       "authority": "build-config",
-      "verified_commit": "67f0d0e240aef6c127012a5ea945b70bdf473072",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "71eaeba5ecf8d18c0806cebcc65ffab9a902b2ffb78b55c8050d602d99ec2f31",
+      "translation_source_fingerprint": "06c4bb8111f3d5614c9f91dc4e220d6b1872bd0589246e73f2a14a682cf37197",
       "prerequisites": [
         "platforms.windows"
       ],
@@ -11171,17 +11175,17 @@
       "source_queries": [
         "windows-x64"
       ],
-      "source_fingerprint": "e32aff789fb32745f4430b0bf4cb82ac16c27b1498001f9fb4b77fc0122349f9",
+      "source_fingerprint": "aacb65f09e54e3b2e2d23fbd8f3ad0f5f95a661f3305e24dc4fed1d26e7daf36",
       "authority": "build-config",
-      "verified_commit": "67f0d0e240aef6c127012a5ea945b70bdf473072",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "71eaeba5ecf8d18c0806cebcc65ffab9a902b2ffb78b55c8050d602d99ec2f31",
+      "translation_source_fingerprint": "06c4bb8111f3d5614c9f91dc4e220d6b1872bd0589246e73f2a14a682cf37197",
       "prerequisites": [
         "platforms.windows"
       ],
@@ -11224,11 +11228,11 @@
       "review_interval_days": 90,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "src/ui_manager.h",
-        "src/input_context.cpp",
-        "src/sdltiles.h",
+        "src/legacy_frontends/menus/ui_manager.h",
+        "src/legacy_frontends/input/input_context.cpp",
+        "src/legacy_frontends/sdl/sdltiles.h",
         "android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java",
-        "src/sdltiles.cpp",
+        "src/legacy_frontends/sdltiles.cpp",
         "data/lua/LUA_FIRST_PLATFORM.md"
       ],
       "source_symbols": [
@@ -11236,17 +11240,17 @@
         "android_ui_mode::is_new_ui_build()"
       ],
       "source_queries": [],
-      "source_fingerprint": "8ff82f8da6559a83a43ed66a2f15903cfbda4407649fc32625f4c92975cbd4da",
+      "source_fingerprint": "5715d814da90f8e8e0d5af2a27a42679cad3ce0ab0d260f9bea7e22a457c01ed",
       "authority": "source-and-tests",
-      "verified_commit": "27d8ba1776f0cda979048c562a2379d4393beb80",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e85b9ba1dedcdcca998c3e32faf198907e9adc17ffd10f09dbe5c9d43685419b",
+      "translation_source_fingerprint": "ddbc2524aeaeb1be461b63456e158a5f83a49d997beab2557fde3ed3dcdfce12",
       "prerequisites": [
         "cpp.ui",
         "cpp.input"
@@ -11291,11 +11295,11 @@
       "review_interval_days": 90,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "src/ui_manager.h",
-        "src/input_context.cpp",
-        "src/sdltiles.h",
+        "src/legacy_frontends/menus/ui_manager.h",
+        "src/legacy_frontends/input/input_context.cpp",
+        "src/legacy_frontends/sdl/sdltiles.h",
         "android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java",
-        "src/sdltiles.cpp",
+        "src/legacy_frontends/sdltiles.cpp",
         "data/lua/LUA_FIRST_PLATFORM.md"
       ],
       "source_symbols": [
@@ -11303,17 +11307,17 @@
         "android_ui_mode::is_new_ui_build()"
       ],
       "source_queries": [],
-      "source_fingerprint": "8ff82f8da6559a83a43ed66a2f15903cfbda4407649fc32625f4c92975cbd4da",
+      "source_fingerprint": "5715d814da90f8e8e0d5af2a27a42679cad3ce0ab0d260f9bea7e22a457c01ed",
       "authority": "source-and-tests",
-      "verified_commit": "27d8ba1776f0cda979048c562a2379d4393beb80",
-      "verified_at": "2026-11-14",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e85b9ba1dedcdcca998c3e32faf198907e9adc17ffd10f09dbe5c9d43685419b",
+      "translation_source_fingerprint": "ddbc2524aeaeb1be461b63456e158a5f83a49d997beab2557fde3ed3dcdfce12",
       "prerequisites": [
         "cpp.ui",
         "cpp.input"
@@ -11360,24 +11364,23 @@
       "source_paths": [
         "CMakePresets.json",
         ".github/workflows/msvc-full-features.yml",
-        "doc/c++/COMPILING.md",
         "build-scripts/MSVC.cmake"
       ],
       "source_symbols": [],
       "source_queries": [
         "windows-x64"
       ],
-      "source_fingerprint": "2bfa57d79840fe27622bf1d9d9c2fe5a47388ec0797adbb80ddc9a9a070f1e74",
+      "source_fingerprint": "ffbf246786edcda085acda6c36408821cb44a3e885f46ac647452037252ba151",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "0d041a17d3cafee4a5a57d3aa8a5ac7894acc2dba06bcfc7ae00d6c8479fbaa3",
+      "translation_source_fingerprint": "1d3cfa1bc4072ac40999852e6e64dacff93bde03bcdf01b28a828708d4f35429",
       "prerequisites": [
         "platforms.matrix",
         "build.overview"
@@ -11423,24 +11426,23 @@
       "source_paths": [
         "CMakePresets.json",
         ".github/workflows/msvc-full-features.yml",
-        "doc/c++/COMPILING.md",
         "build-scripts/MSVC.cmake"
       ],
       "source_symbols": [],
       "source_queries": [
         "windows-x64"
       ],
-      "source_fingerprint": "2bfa57d79840fe27622bf1d9d9c2fe5a47388ec0797adbb80ddc9a9a070f1e74",
+      "source_fingerprint": "ffbf246786edcda085acda6c36408821cb44a3e885f46ac647452037252ba151",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "0d041a17d3cafee4a5a57d3aa8a5ac7894acc2dba06bcfc7ae00d6c8479fbaa3",
+      "translation_source_fingerprint": "1d3cfa1bc4072ac40999852e6e64dacff93bde03bcdf01b28a828708d4f35429",
       "prerequisites": [
         "platforms.matrix",
         "build.overview"
@@ -11484,24 +11486,23 @@
       "last_human_reviewer": "Pending human review",
       "source_paths": [
         "Makefile",
-        "CMakePresets.json",
-        "doc/c++/COMPILING.md"
+        "CMakePresets.json"
       ],
       "source_symbols": [],
       "source_queries": [
         "linux-x64"
       ],
-      "source_fingerprint": "ada6f04a8e248ee800b02e4f94397dd19e49017d25ea40d794355688e032073a",
+      "source_fingerprint": "9a8abffbdef9f25d50bbef9af6ff6d82e4db81bb331dfdd5f13b4ec4c5c4faf7",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "bd3cce0a4a87fad35d3eeb095329d3985b4384c5faebd8b1d5fb5b16f6d1c728",
+      "translation_source_fingerprint": "d3d8a9a666004ccaad0cd25b3fff36587f75e700fc01597b04e315103e4cfca9",
       "prerequisites": [
         "platforms.linux",
         "platforms.windows"
@@ -11545,24 +11546,23 @@
       "last_human_reviewer": "Pending human review",
       "source_paths": [
         "Makefile",
-        "CMakePresets.json",
-        "doc/c++/COMPILING.md"
+        "CMakePresets.json"
       ],
       "source_symbols": [],
       "source_queries": [
         "linux-x64"
       ],
-      "source_fingerprint": "ada6f04a8e248ee800b02e4f94397dd19e49017d25ea40d794355688e032073a",
+      "source_fingerprint": "9a8abffbdef9f25d50bbef9af6ff6d82e4db81bb331dfdd5f13b4ec4c5c4faf7",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "bd3cce0a4a87fad35d3eeb095329d3985b4384c5faebd8b1d5fb5b16f6d1c728",
+      "translation_source_fingerprint": "d3d8a9a666004ccaad0cd25b3fff36587f75e700fc01597b04e315103e4cfca9",
       "prerequisites": [
         "platforms.linux",
         "platforms.windows"
@@ -11605,9 +11605,8 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "doc/user-guides/FONT_OPTIONS.md",
-        "src/font_loader.cpp",
-        "src/sdl_font.h"
+        "src/legacy_frontends/sdl/font_loader.cpp",
+        "src/legacy_frontends/sdl/sdl_font.h"
       ],
       "source_symbols": [
         "class Font"
@@ -11615,17 +11614,17 @@
       "source_queries": [
         "gui_typeface"
       ],
-      "source_fingerprint": "79981d08415e94a2469b032cd78f03d8ad9b3e66810ecd39e5524ea2d329f1c1",
+      "source_fingerprint": "ef4daa0fad716deaea8cab7b7e468a9816bfc1e7bba269f0a3174f698b0127cf",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "c18db8fdc5eb45476448f63cc406b33e8c880761c6c63150875237d84711e8ef",
+      "translation_source_fingerprint": "615b8ffc5a4106732ba4287e408f8e6db45027fccad4ddd0540b3d97dd19ce01",
       "prerequisites": [
         "platforms.ui"
       ],
@@ -11668,9 +11667,8 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "doc/user-guides/FONT_OPTIONS.md",
-        "src/font_loader.cpp",
-        "src/sdl_font.h"
+        "src/legacy_frontends/sdl/font_loader.cpp",
+        "src/legacy_frontends/sdl/sdl_font.h"
       ],
       "source_symbols": [
         "class Font"
@@ -11678,17 +11676,17 @@
       "source_queries": [
         "gui_typeface"
       ],
-      "source_fingerprint": "79981d08415e94a2469b032cd78f03d8ad9b3e66810ecd39e5524ea2d329f1c1",
+      "source_fingerprint": "ef4daa0fad716deaea8cab7b7e468a9816bfc1e7bba269f0a3174f698b0127cf",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "c18db8fdc5eb45476448f63cc406b33e8c880761c6c63150875237d84711e8ef",
+      "translation_source_fingerprint": "615b8ffc5a4106732ba4287e408f8e6db45027fccad4ddd0540b3d97dd19ce01",
       "prerequisites": [
         "platforms.ui"
       ],
@@ -11733,7 +11731,7 @@
       "source_paths": [
         "tools/build_shaders.py",
         ".github/actions/build-sdl3-shaders/action.yml",
-        "src/cata_shader.cpp",
+        "src/legacy_frontends/sdl/cata_shader.cpp",
         "data/shaders/nightvision.frag"
       ],
       "source_symbols": [
@@ -11742,17 +11740,17 @@
       "source_queries": [
         "spv,dxil,msl"
       ],
-      "source_fingerprint": "50e239f54b8be3024a35dbc60dbec52870146f8f4f0e4f7b8dd0734f4e369f90",
+      "source_fingerprint": "be86ebbf8d947f8f633a380630e5f40d3e60b9345e7c723c3ce92d60e05b5b79",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "72dc5db230f6d2d8cf52b1ab600d4b06adb7fbf711e219044830555c923809d2",
+      "translation_source_fingerprint": "aa756206d579931b560cf6d91dd0d956fba62ee6f76a1e48a089af5792eb2db9",
       "prerequisites": [
         "platforms.ui"
       ],
@@ -11795,7 +11793,7 @@
       "source_paths": [
         "tools/build_shaders.py",
         ".github/actions/build-sdl3-shaders/action.yml",
-        "src/cata_shader.cpp",
+        "src/legacy_frontends/sdl/cata_shader.cpp",
         "data/shaders/nightvision.frag"
       ],
       "source_symbols": [
@@ -11804,17 +11802,17 @@
       "source_queries": [
         "spv,dxil,msl"
       ],
-      "source_fingerprint": "50e239f54b8be3024a35dbc60dbec52870146f8f4f0e4f7b8dd0734f4e369f90",
+      "source_fingerprint": "be86ebbf8d947f8f633a380630e5f40d3e60b9345e7c723c3ce92d60e05b5b79",
       "authority": "build-config",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "72dc5db230f6d2d8cf52b1ab600d4b06adb7fbf711e219044830555c923809d2",
+      "translation_source_fingerprint": "aa756206d579931b560cf6d91dd0d956fba62ee6f76a1e48a089af5792eb2db9",
       "prerequisites": [
         "platforms.ui"
       ],
@@ -11856,29 +11854,28 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "doc/SOUNDPACKS.md",
-        "src/sound_backend.h",
-        "src/sdlsound.h",
-        "src/sounds.h",
+        "src/legacy_frontends/audio/sound_backend.h",
+        "src/legacy_frontends/audio/sdlsound.h",
+        "src/domains/systems/sounds.h",
         "tests/sound_backend_test.cpp"
       ],
       "source_symbols": [
         "namespace sounds"
       ],
       "source_queries": [
-        "soundpack"
+        "sound_backend"
       ],
-      "source_fingerprint": "59e489c2bde0bae0ad6c494826393cec0491a3ab7acc2ac5e2d4b3d8421725ca",
+      "source_fingerprint": "65b5cb8de8462b6a979e1070a494c6678b30c37be6492b4ce316686ef7104c37",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "2fdbeb17854bd1a16140a2ce7e58ee04b53a81f8c6fc01e91d8a1a2f636e41e2",
+      "translation_source_fingerprint": "41e783843b3045d5fd66f7b4bc3c3bdf872a0ba0bd2224ae0ffbf12ad9e3838b",
       "prerequisites": [
         "platforms.ui"
       ],
@@ -11921,29 +11918,28 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "doc/SOUNDPACKS.md",
-        "src/sound_backend.h",
-        "src/sdlsound.h",
-        "src/sounds.h",
+        "src/legacy_frontends/audio/sound_backend.h",
+        "src/legacy_frontends/audio/sdlsound.h",
+        "src/domains/systems/sounds.h",
         "tests/sound_backend_test.cpp"
       ],
       "source_symbols": [
         "namespace sounds"
       ],
       "source_queries": [
-        "soundpack"
+        "sound_backend"
       ],
-      "source_fingerprint": "59e489c2bde0bae0ad6c494826393cec0491a3ab7acc2ac5e2d4b3d8421725ca",
+      "source_fingerprint": "65b5cb8de8462b6a979e1070a494c6678b30c37be6492b4ce316686ef7104c37",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "2fdbeb17854bd1a16140a2ce7e58ee04b53a81f8c6fc01e91d8a1a2f636e41e2",
+      "translation_source_fingerprint": "41e783843b3045d5fd66f7b4bc3c3bdf872a0ba0bd2224ae0ffbf12ad9e3838b",
       "prerequisites": [
         "platforms.ui"
       ],
@@ -11987,28 +11983,27 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "doc/TILESET.md",
         "gfx/tile_config_template.json",
-        "src/sdltiles.h",
+        "src/legacy_frontends/sdl/sdltiles.h",
         ".github/workflows/compose-tilesets.yml"
       ],
       "source_symbols": [
         "void load_tileset()"
       ],
       "source_queries": [
-        "TILESETS"
+        "tile_info"
       ],
-      "source_fingerprint": "adba921f888965b61f7bca7ba55c952001bc463bf0d695c2acb80c6f9630b049",
+      "source_fingerprint": "59f77d2cbdaaf2a8a50b7280ed25fef84bd5ed952b61a08ea69f7ca23c10311e",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8ef227d6eb88eb4e40cfcf30236e4bfbf018727632f65ef1806ea592309dfe41",
+      "translation_source_fingerprint": "afc5ff5351fe944167f76f1dc75ea5a26bacb38ebb2e4c39c58980f4e5b3ec34",
       "prerequisites": [
         "platforms.ui"
       ],
@@ -12051,28 +12046,27 @@
       "review_interval_days": 120,
       "last_human_reviewer": "Pending human review",
       "source_paths": [
-        "doc/TILESET.md",
         "gfx/tile_config_template.json",
-        "src/sdltiles.h",
+        "src/legacy_frontends/sdl/sdltiles.h",
         ".github/workflows/compose-tilesets.yml"
       ],
       "source_symbols": [
         "void load_tileset()"
       ],
       "source_queries": [
-        "TILESETS"
+        "tile_info"
       ],
-      "source_fingerprint": "adba921f888965b61f7bca7ba55c952001bc463bf0d695c2acb80c6f9630b049",
+      "source_fingerprint": "59f77d2cbdaaf2a8a50b7280ed25fef84bd5ed952b61a08ea69f7ca23c10311e",
       "authority": "source-and-tests",
-      "verified_commit": "d32b9cc880a85480840d82cfa05d256c78a16615",
-      "verified_at": "2026-08-02",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8ef227d6eb88eb4e40cfcf30236e4bfbf018727632f65ef1806ea592309dfe41",
+      "translation_source_fingerprint": "afc5ff5351fe944167f76f1dc75ea5a26bacb38ebb2e4c39c58980f4e5b3ec34",
       "prerequisites": [
         "platforms.ui"
       ],
@@ -12139,7 +12133,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "61ecc9a9bda96ae9bd37ec8cce863c537cfd22b0588a3d9b8c116306003f7a23",
+      "translation_source_fingerprint": "7f23affd2dcaedbe2f2060ac29e9b147bc10584953a37bbb8178383506e9a9ee",
       "prerequisites": [
         "cpp.localization"
       ],
@@ -12204,7 +12198,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "61ecc9a9bda96ae9bd37ec8cce863c537cfd22b0588a3d9b8c116306003f7a23",
+      "translation_source_fingerprint": "7f23affd2dcaedbe2f2060ac29e9b147bc10584953a37bbb8178383506e9a9ee",
       "prerequisites": [
         "cpp.localization"
       ],
@@ -12260,17 +12254,17 @@
         "CcbEffectsApi.add"
       ],
       "source_queries": [],
-      "source_fingerprint": "448b82f1a425f6d5445e2d466b5b1ab60b7c59ba88a5ac7f1f98c76afc09da79",
+      "source_fingerprint": "29a0f95db9bf98ccbab0a33256ef6f11fcbd6d26008cb4f2dd1f87d75aaf44f1",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "2d2dfdabab3e6a69c35ec8b374bd05f7d9958b1a5b1d98e302f9c7a96d8cf24b",
+      "translation_source_fingerprint": "1ee3796b1b6231a3d335e37e8ae557415e1d06dbd8964c4edae1ff750c562ba9",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12329,17 +12323,17 @@
         "CcbEffectsApi.add"
       ],
       "source_queries": [],
-      "source_fingerprint": "448b82f1a425f6d5445e2d466b5b1ab60b7c59ba88a5ac7f1f98c76afc09da79",
+      "source_fingerprint": "29a0f95db9bf98ccbab0a33256ef6f11fcbd6d26008cb4f2dd1f87d75aaf44f1",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "2d2dfdabab3e6a69c35ec8b374bd05f7d9958b1a5b1d98e302f9c7a96d8cf24b",
+      "translation_source_fingerprint": "1ee3796b1b6231a3d335e37e8ae557415e1d06dbd8964c4edae1ff750c562ba9",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12397,17 +12391,17 @@
         "struct damage_instance"
       ],
       "source_queries": [],
-      "source_fingerprint": "bf791e3b2c7263dd85c8b820b61045691e1312115b035452ea7fc447cdda8425",
+      "source_fingerprint": "7f0dea75d9c58022debbc0aea9fad1d2b4cc81722e733e616867c263d8639fe7",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "c54cc18e94defcb1f979b0810ffc7a1e36951949b1fb7f645b7e0adcdeb53929",
+      "translation_source_fingerprint": "084d35423bb92a05bdd57ed73848e046555ca8c84e252df1c05af3b38646e8f1",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12464,17 +12458,17 @@
         "struct damage_instance"
       ],
       "source_queries": [],
-      "source_fingerprint": "bf791e3b2c7263dd85c8b820b61045691e1312115b035452ea7fc447cdda8425",
+      "source_fingerprint": "7f0dea75d9c58022debbc0aea9fad1d2b4cc81722e733e616867c263d8639fe7",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "c54cc18e94defcb1f979b0810ffc7a1e36951949b1fb7f645b7e0adcdeb53929",
+      "translation_source_fingerprint": "084d35423bb92a05bdd57ed73848e046555ca8c84e252df1c05af3b38646e8f1",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12531,17 +12525,17 @@
         "CcbItemsApi.snapshot"
       ],
       "source_queries": [],
-      "source_fingerprint": "66a78c05ea6831f65403593f583b166270af2a608d96ebae906a355e160a868f",
+      "source_fingerprint": "e574a96a5ec992dd368cfdd2610ea7011f06348997ba3a25cae349d5327dd201",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "3c5920489ae15be7c24d00860c6ccd910a99a44b4200398ccaf7f958382a9198",
+      "translation_source_fingerprint": "a42ddc7826205974d4f834d9851c2df31210db243e8bf9a4c55eeede93ee20be",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12600,17 +12594,17 @@
         "CcbItemsApi.snapshot"
       ],
       "source_queries": [],
-      "source_fingerprint": "66a78c05ea6831f65403593f583b166270af2a608d96ebae906a355e160a868f",
+      "source_fingerprint": "e574a96a5ec992dd368cfdd2610ea7011f06348997ba3a25cae349d5327dd201",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "3c5920489ae15be7c24d00860c6ccd910a99a44b4200398ccaf7f958382a9198",
+      "translation_source_fingerprint": "a42ddc7826205974d4f834d9851c2df31210db243e8bf9a4c55eeede93ee20be",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12668,17 +12662,17 @@
         "CcbMapApi.tile"
       ],
       "source_queries": [],
-      "source_fingerprint": "9523486e2141f9bc62060cfd90acbea1ad9be3d3a20a7545ab5a06ebcad4c548",
+      "source_fingerprint": "7a7b0ee223364ef5e0a897fc99cfe397fbb3d7c781414460558f7e0bd47cc17f",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "c12b937cf2966b54eb2f5880dfc3a829e0a8a119c7c1a6aa6afb535b4706aa32",
+      "translation_source_fingerprint": "c13a9cd00589f284bd6e53de9911e2c76a6dac9a18c67d5801969fca22ec7977",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12736,17 +12730,17 @@
         "CcbMapApi.tile"
       ],
       "source_queries": [],
-      "source_fingerprint": "9523486e2141f9bc62060cfd90acbea1ad9be3d3a20a7545ab5a06ebcad4c548",
+      "source_fingerprint": "7a7b0ee223364ef5e0a897fc99cfe397fbb3d7c781414460558f7e0bd47cc17f",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "c12b937cf2966b54eb2f5880dfc3a829e0a8a119c7c1a6aa6afb535b4706aa32",
+      "translation_source_fingerprint": "c13a9cd00589f284bd6e53de9911e2c76a6dac9a18c67d5801969fca22ec7977",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12806,17 +12800,17 @@
         "CcbVehiclesApi.fuels"
       ],
       "source_queries": [],
-      "source_fingerprint": "94c9c5da0d4ab1edbf3d65a38abad16e7ba16f7d0f9a856b2790be69aa0eece4",
+      "source_fingerprint": "096a84fef131f9063a9399dec87a54c77650cffee7f38f8c5153e71507c386dc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "496b71597af254c655a1b3308a0d2dde97ef8ed60813faa46960e7ab2868688f",
+      "translation_source_fingerprint": "5b44a07b217ca7d225afbbc1a61cc2057dcafc998abca453898d2badcd95e9f6",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12875,17 +12869,17 @@
         "CcbVehiclesApi.fuels"
       ],
       "source_queries": [],
-      "source_fingerprint": "94c9c5da0d4ab1edbf3d65a38abad16e7ba16f7d0f9a856b2790be69aa0eece4",
+      "source_fingerprint": "096a84fef131f9063a9399dec87a54c77650cffee7f38f8c5153e71507c386dc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "496b71597af254c655a1b3308a0d2dde97ef8ed60813faa46960e7ab2868688f",
+      "translation_source_fingerprint": "5b44a07b217ca7d225afbbc1a61cc2057dcafc998abca453898d2badcd95e9f6",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -12943,17 +12937,17 @@
         "CcbWeatherApi.forecast"
       ],
       "source_queries": [],
-      "source_fingerprint": "02ab2d88f965b580fd8852d10713caef257f94996d76ebd2f4307ad61d5d6704",
+      "source_fingerprint": "22e471382d3eb6ca93e42d38c3998a29f35bcca2834aa9a34790eb9b84175dcc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "050e9b7f3c4b61ae2189e5f34d4f2bfe45a91faff2b01f4124b734bd7a0b33fc",
+      "translation_source_fingerprint": "bd5a1886815264cbe0911a60d1af6edc59500de80b95f132972cce769d2ca418",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -13011,17 +13005,17 @@
         "CcbWeatherApi.forecast"
       ],
       "source_queries": [],
-      "source_fingerprint": "02ab2d88f965b580fd8852d10713caef257f94996d76ebd2f4307ad61d5d6704",
+      "source_fingerprint": "22e471382d3eb6ca93e42d38c3998a29f35bcca2834aa9a34790eb9b84175dcc",
       "authority": "source-and-tests",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "050e9b7f3c4b61ae2189e5f34d4f2bfe45a91faff2b01f4124b734bd7a0b33fc",
+      "translation_source_fingerprint": "bd5a1886815264cbe0911a60d1af6edc59500de80b95f132972cce769d2ca418",
       "prerequisites": [
         "architecture.overview"
       ],
@@ -13074,17 +13068,17 @@
         "execute_headless_simulation"
       ],
       "source_queries": [],
-      "source_fingerprint": "21fd3cb6c989092329140ff24cf9dc6bfa71be08c8224a681bd4590d0adffe3b",
+      "source_fingerprint": "e7ff7621bf71b3272d319032ceb50219bd3b7a644fa13f2c00237f250873107b",
       "authority": "docs-explanation",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a12834366f9abebcbe8dcc42c403bbf17231f907af94714051fd22f9de021742",
+      "translation_source_fingerprint": "7f416420a494e1fa4ed9091c7a72984cf4c972ee5925f9235f94c2dd8e86b6bc",
       "prerequisites": [
         "validation.testing"
       ],
@@ -13134,17 +13128,17 @@
         "execute_headless_simulation"
       ],
       "source_queries": [],
-      "source_fingerprint": "21fd3cb6c989092329140ff24cf9dc6bfa71be08c8224a681bd4590d0adffe3b",
+      "source_fingerprint": "e7ff7621bf71b3272d319032ceb50219bd3b7a644fa13f2c00237f250873107b",
       "authority": "docs-explanation",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a12834366f9abebcbe8dcc42c403bbf17231f907af94714051fd22f9de021742",
+      "translation_source_fingerprint": "7f416420a494e1fa4ed9091c7a72984cf4c972ee5925f9235f94c2dd8e86b6bc",
       "prerequisites": [
         "validation.testing"
       ],
@@ -13199,17 +13193,17 @@
       "source_queries": [
         "kind: test_matrix"
       ],
-      "source_fingerprint": "d5b6a7c5cca01a573b3fb9f8345083ab6616ea049108f0ccfb55f25609151ab1",
+      "source_fingerprint": "3252ed11899a73fecefd4e215995391df3010ff1ed9950e6dabdd676286cb105",
       "authority": "build-config",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "3fd79983aadb84aac83efc4b971b1cb74109cf652470f8f1439b265013779720",
+      "translation_source_fingerprint": "ddf93a917a0f644b86864fefff3998cf0d32dc4c75c1f68bda786b85076ae284",
       "prerequisites": [
         "architecture.project-map"
       ],
@@ -13272,17 +13266,17 @@
       "source_queries": [
         "kind: test_matrix"
       ],
-      "source_fingerprint": "d5b6a7c5cca01a573b3fb9f8345083ab6616ea049108f0ccfb55f25609151ab1",
+      "source_fingerprint": "3252ed11899a73fecefd4e215995391df3010ff1ed9950e6dabdd676286cb105",
       "authority": "build-config",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "3fd79983aadb84aac83efc4b971b1cb74109cf652470f8f1439b265013779720",
+      "translation_source_fingerprint": "ddf93a917a0f644b86864fefff3998cf0d32dc4c75c1f68bda786b85076ae284",
       "prerequisites": [
         "architecture.project-map"
       ],
@@ -13348,17 +13342,17 @@
       "source_queries": [
         "kind: test_matrix"
       ],
-      "source_fingerprint": "30bed79b9bb9ec047a4bbc65de72cc09da96366261198d1ce715fe191cd00edc",
+      "source_fingerprint": "eb23fd46ec44a906e322f3fc1fda58a40edc347e566455370124eb20e651b6b3",
       "authority": "build-config",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "7d6e5a8e85f8b6eedc9742f498cb3ba56279b9f97b238a117de78332cbdc1651",
+      "translation_source_fingerprint": "82312a0e0feb77b6b853477f0779e8a49b0c2b7b61016367f5684982ecc5aded",
       "prerequisites": [
         "validation.quickstart"
       ],
@@ -13422,17 +13416,17 @@
       "source_queries": [
         "kind: test_matrix"
       ],
-      "source_fingerprint": "30bed79b9bb9ec047a4bbc65de72cc09da96366261198d1ce715fe191cd00edc",
+      "source_fingerprint": "eb23fd46ec44a906e322f3fc1fda58a40edc347e566455370124eb20e651b6b3",
       "authority": "build-config",
-      "verified_commit": "3f9787e8f742d65abf6a85a51a6e99ac7bec5f31",
-      "verified_at": "2026-12-07",
+      "verified_commit": "190733344837853438b0954ab27d54926f060802",
+      "verified_at": "2026-12-27",
       "generated": false,
       "generated_by": null,
       "include_in_search": true,
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "7d6e5a8e85f8b6eedc9742f498cb3ba56279b9f97b238a117de78332cbdc1651",
+      "translation_source_fingerprint": "82312a0e0feb77b6b853477f0779e8a49b0c2b7b61016367f5684982ecc5aded",
       "prerequisites": [
         "validation.quickstart"
       ],
@@ -16333,7 +16327,7 @@
       "id": "architecture.core-engine-lifecycle",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
@@ -16344,7 +16338,7 @@
       "id": "architecture.core-engine-lifecycle",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/",
@@ -16355,7 +16349,7 @@
       "id": "architecture.design-principles",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/design-principles/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/design-principles/",
@@ -16366,7 +16360,7 @@
       "id": "architecture.design-principles",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/design-principles/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/design-principles/",
@@ -16377,7 +16371,7 @@
       "id": "architecture.overview",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/overview/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/overview/",
@@ -16388,7 +16382,7 @@
       "id": "architecture.overview",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/overview/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/overview/",
@@ -16399,7 +16393,7 @@
       "id": "architecture.project-map",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/project-map/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/project-map/",
@@ -16410,7 +16404,7 @@
       "id": "architecture.project-map",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/project-map/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/project-map/",
@@ -16421,7 +16415,7 @@
       "id": "architecture.subsystem-map",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/subsystem-map/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystem-map/",
@@ -16432,7 +16426,7 @@
       "id": "architecture.subsystem-map",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystem-map/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystem-map/",
@@ -16443,7 +16437,7 @@
       "id": "architecture.subsystems-deep-dive",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/subsystems-deep-dive/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystems-deep-dive/",
@@ -16454,7 +16448,7 @@
       "id": "architecture.subsystems-deep-dive",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystems-deep-dive/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/architecture/subsystems-deep-dive/",
@@ -16465,7 +16459,7 @@
       "id": "build.overview",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/build/overview/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/build/overview/",
@@ -16476,7 +16470,7 @@
       "id": "build.overview",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/build/overview/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/build/overview/",
@@ -16597,7 +16591,7 @@
       "id": "cpp.activities",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/activities/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/",
@@ -16608,7 +16602,7 @@
       "id": "cpp.activities",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/activities/",
@@ -16619,7 +16613,7 @@
       "id": "cpp.character",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/character/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/character/",
@@ -16630,7 +16624,7 @@
       "id": "cpp.character",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/character/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/character/",
@@ -16641,7 +16635,7 @@
       "id": "cpp.crafting",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/crafting/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/crafting/",
@@ -16652,7 +16646,7 @@
       "id": "cpp.crafting",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/crafting/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/crafting/",
@@ -16663,7 +16657,7 @@
       "id": "cpp.creatures",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/creatures/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/creatures/",
@@ -16674,7 +16668,7 @@
       "id": "cpp.creatures",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/creatures/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/creatures/",
@@ -16685,7 +16679,7 @@
       "id": "cpp.effects",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/effects/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/effects/",
@@ -16696,7 +16690,7 @@
       "id": "cpp.effects",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/effects/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/effects/",
@@ -16707,7 +16701,7 @@
       "id": "cpp.input",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/input/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/input/",
@@ -16718,7 +16712,7 @@
       "id": "cpp.input",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/input/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/input/",
@@ -16729,7 +16723,7 @@
       "id": "cpp.inventory",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/inventory/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/inventory/",
@@ -16740,7 +16734,7 @@
       "id": "cpp.inventory",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/inventory/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/inventory/",
@@ -16751,7 +16745,7 @@
       "id": "cpp.items",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/items/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/items/",
@@ -16762,7 +16756,7 @@
       "id": "cpp.items",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/items/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/items/",
@@ -16773,7 +16767,7 @@
       "id": "cpp.localization",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/localization/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/localization/",
@@ -16784,7 +16778,7 @@
       "id": "cpp.localization",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/localization/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/localization/",
@@ -16795,7 +16789,7 @@
       "id": "cpp.lua-bridge",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/lua-bridge/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/lua-bridge/",
@@ -16806,7 +16800,7 @@
       "id": "cpp.lua-bridge",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/lua-bridge/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/lua-bridge/",
@@ -16817,7 +16811,7 @@
       "id": "cpp.map",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/map/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/map/",
@@ -16828,7 +16822,7 @@
       "id": "cpp.map",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/map/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/map/",
@@ -16839,7 +16833,7 @@
       "id": "cpp.mapgen",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/mapgen/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mapgen/",
@@ -16850,7 +16844,7 @@
       "id": "cpp.mapgen",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mapgen/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mapgen/",
@@ -16861,7 +16855,7 @@
       "id": "cpp.mod-loading",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/mod-loading/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mod-loading/",
@@ -16872,7 +16866,7 @@
       "id": "cpp.mod-loading",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mod-loading/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mod-loading/",
@@ -16883,7 +16877,7 @@
       "id": "cpp.monsters",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/monsters/",
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/monsters/",
@@ -16894,7 +16888,7 @@
       "id": "cpp.monsters",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/monsters/",
-      "last_verified": "2026-12-11",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/monsters/",
@@ -16905,7 +16899,7 @@
       "id": "cpp.mutations",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/mutations/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mutations/",
@@ -16916,7 +16910,7 @@
       "id": "cpp.mutations",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mutations/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/mutations/",
@@ -16927,7 +16921,7 @@
       "id": "cpp.native-binding-guide",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/native-binding-guide/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/native-binding-guide/",
@@ -16938,7 +16932,7 @@
       "id": "cpp.native-binding-guide",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/native-binding-guide/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/native-binding-guide/",
@@ -16949,7 +16943,7 @@
       "id": "cpp.overmap",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/overmap/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/overmap/",
@@ -16960,7 +16954,7 @@
       "id": "cpp.overmap",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/overmap/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/overmap/",
@@ -16971,7 +16965,7 @@
       "id": "cpp.pockets",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/pockets/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/pockets/",
@@ -16982,7 +16976,7 @@
       "id": "cpp.pockets",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/pockets/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/pockets/",
@@ -16993,7 +16987,7 @@
       "id": "cpp.save",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/save/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/save/",
@@ -17004,7 +16998,7 @@
       "id": "cpp.save",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/save/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/save/",
@@ -17015,7 +17009,7 @@
       "id": "cpp.ui",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/ui/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/ui/",
@@ -17026,7 +17020,7 @@
       "id": "cpp.ui",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/ui/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/ui/",
@@ -17037,7 +17031,7 @@
       "id": "cpp.vehicles",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/vehicles/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/vehicles/",
@@ -17048,7 +17042,7 @@
       "id": "cpp.vehicles",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/vehicles/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/cpp/vehicles/",
@@ -17169,7 +17163,7 @@
       "id": "governance.security-license",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/governance/security-license/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/governance/security-license/",
@@ -17180,7 +17174,7 @@
       "id": "governance.security-license",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/governance/security-license/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/governance/security-license/",
@@ -17213,7 +17207,7 @@
       "id": "maintenance.releases",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/releases/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/releases/",
@@ -17224,7 +17218,7 @@
       "id": "maintenance.releases",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/releases/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/releases/",
@@ -17235,7 +17229,7 @@
       "id": "maintenance.upstream-sync",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/maintenance/upstream-sync/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/",
@@ -17246,7 +17240,7 @@
       "id": "maintenance.upstream-sync",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/maintenance/upstream-sync/",
@@ -17411,7 +17405,7 @@
       "id": "operations.crash-reports",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/crash-reports/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/crash-reports/",
@@ -17422,7 +17416,7 @@
       "id": "operations.crash-reports",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/crash-reports/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/crash-reports/",
@@ -17433,7 +17427,7 @@
       "id": "operations.packaging",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/packaging/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/packaging/",
@@ -17444,7 +17438,7 @@
       "id": "operations.packaging",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/packaging/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/packaging/",
@@ -17455,7 +17449,7 @@
       "id": "operations.performance-profiling",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/performance-profiling/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/performance-profiling/",
@@ -17466,7 +17460,7 @@
       "id": "operations.performance-profiling",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/performance-profiling/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/performance-profiling/",
@@ -17477,7 +17471,7 @@
       "id": "operations.releases",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/releases/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/releases/",
@@ -17488,7 +17482,7 @@
       "id": "operations.releases",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/releases/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/operations/releases/",
@@ -17499,7 +17493,7 @@
       "id": "platforms.android",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/android/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/android/",
@@ -17510,7 +17504,7 @@
       "id": "platforms.android",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/android/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/android/",
@@ -17521,7 +17515,7 @@
       "id": "platforms.linux",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/linux/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/linux/",
@@ -17532,7 +17526,7 @@
       "id": "platforms.linux",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/linux/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/linux/",
@@ -17543,7 +17537,7 @@
       "id": "platforms.matrix",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/matrix/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/matrix/",
@@ -17554,7 +17548,7 @@
       "id": "platforms.matrix",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/matrix/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/matrix/",
@@ -17565,7 +17559,7 @@
       "id": "platforms.msvc",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/msvc/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/msvc/",
@@ -17576,7 +17570,7 @@
       "id": "platforms.msvc",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/msvc/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/msvc/",
@@ -17587,7 +17581,7 @@
       "id": "platforms.msys2",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/msys2/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/msys2/",
@@ -17598,7 +17592,7 @@
       "id": "platforms.msys2",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/msys2/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/msys2/",
@@ -17609,7 +17603,7 @@
       "id": "platforms.ui",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/ui/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/ui/",
@@ -17620,7 +17614,7 @@
       "id": "platforms.ui",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/ui/",
-      "last_verified": "2026-11-14",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/ui/",
@@ -17631,7 +17625,7 @@
       "id": "platforms.windows",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/windows/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/windows/",
@@ -17642,7 +17636,7 @@
       "id": "platforms.windows",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/windows/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/windows/",
@@ -17653,7 +17647,7 @@
       "id": "platforms.wsl",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/wsl/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/wsl/",
@@ -17664,7 +17658,7 @@
       "id": "platforms.wsl",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/wsl/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/platforms/wsl/",
@@ -17675,7 +17669,7 @@
       "id": "resources.fonts",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/fonts/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/fonts/",
@@ -17686,7 +17680,7 @@
       "id": "resources.fonts",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/fonts/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/fonts/",
@@ -17697,7 +17691,7 @@
       "id": "resources.shaders",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/shaders/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/shaders/",
@@ -17708,7 +17702,7 @@
       "id": "resources.shaders",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/shaders/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/shaders/",
@@ -17719,7 +17713,7 @@
       "id": "resources.sound",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/sound/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/sound/",
@@ -17730,7 +17724,7 @@
       "id": "resources.sound",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/sound/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/sound/",
@@ -17741,7 +17735,7 @@
       "id": "resources.tiles",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/resources/tiles/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/tiles/",
@@ -17752,7 +17746,7 @@
       "id": "resources.tiles",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/tiles/",
-      "last_verified": "2026-08-02",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/resources/tiles/",
@@ -17785,7 +17779,7 @@
       "id": "subsystems.character",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/character/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/character/",
@@ -17796,7 +17790,7 @@
       "id": "subsystems.character",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/character/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/character/",
@@ -17807,7 +17801,7 @@
       "id": "subsystems.combat",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/combat/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/combat/",
@@ -17818,7 +17812,7 @@
       "id": "subsystems.combat",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/combat/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/combat/",
@@ -17829,7 +17823,7 @@
       "id": "subsystems.items",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/items/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/items/",
@@ -17840,7 +17834,7 @@
       "id": "subsystems.items",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/items/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/items/",
@@ -17851,7 +17845,7 @@
       "id": "subsystems.map",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/map/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/map/",
@@ -17862,7 +17856,7 @@
       "id": "subsystems.map",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/map/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/map/",
@@ -17873,7 +17867,7 @@
       "id": "subsystems.vehicles",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/vehicles/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/vehicles/",
@@ -17884,7 +17878,7 @@
       "id": "subsystems.vehicles",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/vehicles/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/vehicles/",
@@ -17895,7 +17889,7 @@
       "id": "subsystems.water",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/water/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/water/",
@@ -17906,7 +17900,7 @@
       "id": "subsystems.water",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/water/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/water/",
@@ -17917,7 +17911,7 @@
       "id": "validation.debugging",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/debugging/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/validation/debugging/",
@@ -17928,7 +17922,7 @@
       "id": "validation.debugging",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/validation/debugging/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/validation/debugging/",
@@ -17939,7 +17933,7 @@
       "id": "validation.quickstart",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/quickstart/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/validation/quickstart/",
@@ -17950,7 +17944,7 @@
       "id": "validation.quickstart",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/validation/quickstart/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/validation/quickstart/",
@@ -17961,7 +17955,7 @@
       "id": "validation.testing",
       "language": "en",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/validation/testing/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/validation/testing/",
@@ -17972,7 +17966,7 @@
       "id": "validation.testing",
       "language": "zh_CN",
       "url": "https://crimsoncrossbunker.github.io/CCB-Docs/validation/testing/",
-      "last_verified": "2026-12-07",
+      "last_verified": "2026-12-27",
       "status": "active",
       "alternate": {
         "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/validation/testing/",

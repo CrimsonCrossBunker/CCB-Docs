@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 87a35415c8feb459b829b53a3a88cc6b944ababc34a3e8dbc5833e656afdf71f
+translation_source_fingerprint: 6d7f9d0be01b8d5d8c1ccbd7dd0723a1f80620fa1771682b88476af10d674b31
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -435,9 +435,9 @@ Data structure for ccb handles api.
 Perform the avatar operation on `CcbHandlesApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameHandle`
+    - `GameHandle`
 - **Example** (Get the player handle and check validity first)
 
   ```lua

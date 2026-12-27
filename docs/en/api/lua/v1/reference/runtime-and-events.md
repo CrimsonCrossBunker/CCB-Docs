@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5dafe2eb64a6f973884c7ea271864937044f972cd1dc075efd263ae48d6ec87a
+translation_source_fingerprint: dc569406e059af9c88ad5dd4cb59e1386ba556f6092e9aa7d6bacfc120a2cd75
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -107,10 +107,10 @@ Data structure for ccb platform runtime.
 Call the last active Mod's named behavior with the exact live Character. The Character is rebound to the provider's runtime; no Lua userdata is shared between states. Provider lookup follows active Mod order and hot reload on every call. Handler errors propagate. Requires a live runtime callback; missing, stale or non-Character targets fail without selecting another actor.
 
 - **Parameters**
-  - `id` (`string`, **required**): Handler registered with runtime.handler; receives one GameHandle.
-  - `character` (`GameHandle`, **required**): Exact live avatar or NPC owned by the calling runtime.
+    - `id` (`string`, **required**): Handler registered with runtime.handler; receives one GameHandle.
+    - `character` (`GameHandle`, **required**): Exact live avatar or NPC owned by the calling runtime.
 - **Returns**
-  - `nil`: Handler results are ignored.
+    - `nil`: Handler results are ignored.
 
 <!-- ccb-lua-function:CcbPlatformRuntime.call_creature -->
 #### `ccb.runtime.call_creature(id, creature)` {#ccbplatformruntime-call_creature}
@@ -118,10 +118,10 @@ Call the last active Mod's named behavior with the exact live Character. The Cha
 Call the last active Mod's named behavior with an exact live Creature, or an explicit absent actor. Handles are rebound to the provider; missing, stale or non-Creature handles fail without selecting another actor. Nil clears the provider's implicit actor for this callback. Character-only services reject monster actors. Provider lookup follows active Mod order and hot reload. Requires a live runtime callback; errors propagate.
 
 - **Parameters**
-  - `id` (`string`, **required**): Handler registered with runtime.handler; receives one GameHandle or nil.
-  - `creature` (`GameHandle`, optional): Exact live avatar, NPC or monster; nil preserves an absent actor.
+    - `id` (`string`, **required**): Handler registered with runtime.handler; receives one GameHandle or nil.
+    - `creature` (`GameHandle`, optional): Exact live avatar, NPC or monster; nil preserves an absent actor.
 - **Returns**
-  - `nil`: Handler results are ignored.
+    - `nil`: Handler results are ignored.
 
 <!-- ccb-lua-function:CcbPlatformRuntime.call_number -->
 #### `ccb.runtime.call_number(id, ...)` {#ccbplatformruntime-call_number}
@@ -129,10 +129,10 @@ Call the last active Mod's named behavior with an exact live Creature, or an exp
 Calls the last active Mod's named handler with copied numeric arguments. Available inside runtime callbacks, including detached save reconstruction. Provider lookup follows active Mod order on every call and follows hot reload. Errors, missing handlers and nonnumeric or nonfinite results raise an error.
 
 - **Parameters**
-  - `id` (`string`, **required**): Handler registered with runtime.handler.
-  - `...` (`number`, **required**): Finite numeric arguments.
+    - `id` (`string`, **required**): Handler registered with runtime.handler.
+    - `...` (`number`, **required**): Finite numeric arguments.
 - **Returns**
-  - `number`: value Exactly one finite numeric result.
+    - `number`: value Exactly one finite numeric result.
 
 <!-- ccb-lua-function:CcbPlatformRuntime.character_recurring -->
 #### `ccb.runtime.character_recurring(effect_handler, interval_handler)` {#ccbplatformruntime-character_recurring}
@@ -140,10 +140,10 @@ Calls the last active Mod's named handler with copied numeric arguments. Availab
 Register one per-Character recurring policy. The effect handler runs only when the Character-local due turn is reached; the interval handler runs on initial enrollment and after every due effect and must return 1..31536000 integral turns. Due state is stored on each Character and survives save/load.
 
 - **Parameters**
-  - `effect_handler` (`string`, **required**): Registered handler receiving PlatformCharacterRecurringPayload.
-  - `interval_handler` (`string`, **required**): Registered handler receiving PlatformCharacterRecurringPayload and returning integer turns.
+    - `effect_handler` (`string`, **required**): Registered handler receiving PlatformCharacterRecurringPayload.
+    - `interval_handler` (`string`, **required**): Registered handler receiving PlatformCharacterRecurringPayload and returning integer turns.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformRuntime.dialogue_topic -->
 #### `ccb.runtime.dialogue_topic(topic_id, handler_id)` {#ccbplatformruntime-dialogue_topic}
@@ -151,10 +151,10 @@ Register one per-Character recurring policy. The effect handler runs only when t
 Render a low-level Lua-owned topic inside the native NPC dialogue window. The named handler receives CcbPlatformDialogueRenderHook for both phases. A topic id cannot also be registered with ccb.dialogue.register_topic.
 
 - **Parameters**
-  - `topic_id` (`string`, **required**): Native dialogue topic id.
-  - `handler_id` (`string`, **required**): Named Platform handler returning a line or response array.
+    - `topic_id` (`string`, **required**): Native dialogue topic id.
+    - `handler_id` (`string`, **required**): Named Platform handler returning a line or response array.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformRuntime.handler -->
 #### `ccb.runtime.handler(id, callback, payload_version)` {#ccbplatformruntime-handler}
@@ -162,11 +162,11 @@ Render a low-level Lua-owned topic inside the native NPC dialogue window. The na
 Perform the handler operation on `CcbPlatformRuntime`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `callback` (`fun(...: any): any`, **required**): Value for callback.
-  - `payload_version` (`integer`, optional): Value for payload version.
+    - `id` (`string`, **required**): Value for id.
+    - `callback` (`fun(...: any): any`, **required**): Value for callback.
+    - `payload_version` (`integer`, optional): Value for payload version.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Register a named handler)
 
   ```lua
@@ -182,11 +182,11 @@ Perform the handler operation on `CcbPlatformRuntime`.
 Each dispatch snapshots its subscriber order; registrations made by callbacks begin on later dispatches. `on_monster_upgraded` receives CcbMonsterUpgradedHookPayload synchronously after each native upgrade step (including `grow_at_age` and `half_life`), while preserving the monster's native `services.variables`.
 
 - **Parameters**
-  - `hook_name` (`string`, **required**): Native synchronous hook name from the checked hook catalog.
-  - `handler_id` (`string`, **required**): Named Platform handler.
-  - `options` (`CcbNativeHookOptions`, optional): Optional ordering within this hook; handler payload versions are independent.
+    - `hook_name` (`string`, **required**): Native synchronous hook name from the checked hook catalog.
+    - `handler_id` (`string`, **required**): Named Platform handler.
+    - `options` (`CcbNativeHookOptions`, optional): Optional ordering within this hook; handler payload versions are independent.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Register a handler and attach on_avatar_fatal)
 
   ```lua
@@ -205,11 +205,11 @@ Each dispatch snapshots its subscriber order; registrations made by callbacks be
 Register a load-time task migration or silent retirement rule executed before invalid task retirement. Passing nil (or returning nil, false, or { retire = true }) drops obsolete saved tasks silently without player popups.
 
 - **Parameters**
-  - `old_owner` (`string`, **required**): Value for old owner.
-  - `old_handler` (`string`, **required**): Value for old handler.
-  - `fn` (`fun(task: PlatformTaskHandlerRewriteInput): (PlatformTaskHandlerRewriteOutput|boolean|nil)`, optional): Value for fn.
+    - `old_owner` (`string`, **required**): Value for old owner.
+    - `old_handler` (`string`, **required**): Value for old handler.
+    - `fn` (`fun(task: PlatformTaskHandlerRewriteInput): (PlatformTaskHandlerRewriteOutput|boolean|nil)`, optional): Value for fn.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Silently retire a removed legacy task on load)
 
   ```lua
@@ -223,12 +223,12 @@ Register a load-time task migration or silent retirement rule executed before in
 Supply migrations before tasks with different payload versions are processed. Missing handlers or failed payload migrations discard the affected persistent tasks, including on script reload. Detailed reasons go to debug.log; the message log summarizes discarded task counts.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Value for handler id.
-  - `from_version` (`integer`, **required**): Value for from version.
-  - `to_version` (`integer`, **required**): Value for to version.
-  - `callback` (`fun(payload: table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>, migration: PlatformTaskMigration): table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`, **required**): Value for callback.
+    - `handler_id` (`string`, **required**): Value for handler id.
+    - `from_version` (`integer`, **required**): Value for from version.
+    - `to_version` (`integer`, **required**): Value for to version.
+    - `callback` (`fun(payload: table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>, migration: PlatformTaskMigration): table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`, **required**): Value for callback.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformRuntime.on -->
 #### `ccb.runtime.on(event_name, handler_id)` {#ccbplatformruntime-on}
@@ -236,10 +236,10 @@ Supply migrations before tasks with different payload versions are processed. Mi
 Character lifecycle events supply the live actor in `payload.actors.character`. `character_ready` also sets `payload.new_character` and runs once per native initialization or load. Early load notifications are delivered at world readiness. `character_conditions_changed` runs after native trait or bionic changes. `avatar_death` receives PlatformAvatarDeathPayload after rescue hooks, before messages are disabled. It runs once before the death camera, with no live actor handle. `game:befor_installs_cbm` receives CcbPlatformBeforInstallsCbmEvent before installation costs or surgery. Returning false cancels the attempt; true, nil, or no return allows native checks to continue. The first false stops dispatch. Errors and invalid return types are logged and ignored. Other event returns are ignored. The permission is not rechecked during an ongoing operation. `game:character_gender_changed` receives CcbPlatformCharacterGenderChangedEvent synchronously after a net gender change. Handler returns cannot cancel the change or stop other observers. Construction, loading, character creation, and initial multiplayer snapshots do not notify. Later local replica changes notify locally; this subscription does not itself transmit network events.
 
 - **Parameters**
-  - `event_name` (`string`, **required**): `world_ready`, `hooks_frozen`, `before_save`, `after_save`, `shutdown`, `character_ready`, `character_conditions_changed`, `avatar_death`, `game:befor_installs_cbm`, `game:character_gender_changed`, or `game:<event>`.
-  - `handler_id` (`string|fun(payload?: any): any`, **required**): Value for handler id.
+    - `event_name` (`string`, **required**): `world_ready`, `hooks_frozen`, `before_save`, `after_save`, `shutdown`, `character_ready`, `character_conditions_changed`, `avatar_death`, `game:befor_installs_cbm`, `game:character_gender_changed`, or `game:<event>`.
+    - `handler_id` (`string|fun(payload?: any): any`, **required**): Value for handler id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Subscribe to world_ready)
 
   ```lua
@@ -262,10 +262,10 @@ Data structure for ccb platform native events api.
 Strings pass through byte-for-byte; other values use native diag_value serialization: finite numbers, booleans (1/0), absolute map-square TripointCoord, and dense arrays bounded to 512 nodes, 8 nested levels and 8192 bytes per nested string. The entry count must match the registered event's native field count.
 
 - **Parameters**
-  - `type_name` (`string`, **required**): Registered native event type name, 1..128 bytes.
-  - `requested_args` (`any[]`, optional): Dense 1-based values; at most 64 entries. Use services.types.null for an explicit empty value.
+    - `type_name` (`string`, **required**): Registered native event type name, 1..128 bytes.
+    - `requested_args` (`any[]`, optional): Dense 1-based values; at most 64 entries. Use services.types.null for an explicit empty value.
 - **Returns**
-  - `boolean`: True after dispatch, false when the native event arity does not match.
+    - `boolean`: True after dispatch, false when the native event arity does not match.
 
 ### ActivityPolicyPayload
 
@@ -770,11 +770,11 @@ Data structure for ccb hooks native.
 Perform the call by id operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `p` (`table<string, any>`, **required**): Value for p.
-  - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `id` (`string`, **required**): Value for id.
+    - `p` (`table<string, any>`, **required**): Value for p.
+    - `caller_chain` (`string[]`, optional): Value for caller chain.
 - **Returns**
-  - `...`
+    - `...`
 
 <!-- ccb-lua-function:CcbHooksNative.call_slot -->
 #### `CcbHooksNative.call_slot(slot_id, p, caller_chain)` {#ccbhooksnative-call_slot}
@@ -782,11 +782,11 @@ Perform the call by id operation on `CcbHooksNative`.
 Perform the call slot operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `slot_id` (`integer`, **required**): Value for slot id.
-  - `p` (`table<string, any>`, **required**): Value for p.
-  - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `slot_id` (`integer`, **required**): Value for slot id.
+    - `p` (`table<string, any>`, **required**): Value for p.
+    - `caller_chain` (`string[]`, optional): Value for caller chain.
 - **Returns**
-  - `...`
+    - `...`
 
 <!-- ccb-lua-function:CcbHooksNative.emit_by_id -->
 #### `CcbHooksNative.emit_by_id(id, p, caller_chain)` {#ccbhooksnative-emit_by_id}
@@ -794,11 +794,11 @@ Perform the call slot operation on `CcbHooksNative`.
 Perform the emit by id operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `p` (`table<string, any>`, **required**): Value for p.
-  - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `id` (`string`, **required**): Value for id.
+    - `p` (`table<string, any>`, **required**): Value for p.
+    - `caller_chain` (`string[]`, optional): Value for caller chain.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbHooksNative.emit_slot -->
 #### `CcbHooksNative.emit_slot(slot_id, p, caller_chain)` {#ccbhooksnative-emit_slot}
@@ -806,11 +806,11 @@ Perform the emit by id operation on `CcbHooksNative`.
 Perform the emit slot operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `slot_id` (`integer`, **required**): Value for slot id.
-  - `p` (`table<string, any>`, **required**): Value for p.
-  - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `slot_id` (`integer`, **required**): Value for slot id.
+    - `p` (`table<string, any>`, **required**): Value for p.
+    - `caller_chain` (`string[]`, optional): Value for caller chain.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbHooksNative.eval_when_by_id -->
 #### `CcbHooksNative.eval_when_by_id(id, p, caller_chain)` {#ccbhooksnative-eval_when_by_id}
@@ -818,11 +818,11 @@ Perform the emit slot operation on `CcbHooksNative`.
 Perform the eval when by id operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `p` (`table<string, any>`, **required**): Value for p.
-  - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `id` (`string`, **required**): Value for id.
+    - `p` (`table<string, any>`, **required**): Value for p.
+    - `caller_chain` (`string[]`, optional): Value for caller chain.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbHooksNative.eval_when_slot -->
 #### `CcbHooksNative.eval_when_slot(slot_id, p, caller_chain)` {#ccbhooksnative-eval_when_slot}
@@ -830,11 +830,11 @@ Perform the eval when by id operation on `CcbHooksNative`.
 Perform the eval when slot operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `slot_id` (`integer`, **required**): Value for slot id.
-  - `p` (`table<string, any>`, **required**): Value for p.
-  - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `slot_id` (`integer`, **required**): Value for slot id.
+    - `p` (`table<string, any>`, **required**): Value for p.
+    - `caller_chain` (`string[]`, optional): Value for caller chain.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbHooksNative.is_dev_mode -->
 #### `CcbHooksNative.is_dev_mode()` {#ccbhooksnative-is_dev_mode}
@@ -842,9 +842,9 @@ Perform the eval when slot operation on `CcbHooksNative`.
 Perform the is dev mode operation on `CcbHooksNative`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbHooksNative.is_frozen -->
 #### `CcbHooksNative.is_frozen()` {#ccbhooksnative-is_frozen}
@@ -852,9 +852,9 @@ Perform the is dev mode operation on `CcbHooksNative`.
 Perform the is frozen operation on `CcbHooksNative`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbHooksNative.max_depth -->
 #### `CcbHooksNative.max_depth()` {#ccbhooksnative-max_depth}
@@ -862,9 +862,9 @@ Perform the is frozen operation on `CcbHooksNative`.
 Perform the max depth operation on `CcbHooksNative`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:CcbHooksNative.normalize_prefix -->
 #### `CcbHooksNative.normalize_prefix(mod_id)` {#ccbhooksnative-normalize_prefix}
@@ -872,9 +872,9 @@ Perform the max depth operation on `CcbHooksNative`.
 Perform the normalize prefix operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `mod_id` (`string`, **required**): Value for mod id.
+    - `mod_id` (`string`, **required**): Value for mod id.
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:CcbHooksNative.query_by_id -->
 #### `CcbHooksNative.query_by_id(id, p, caller_chain)` {#ccbhooksnative-query_by_id}
@@ -882,11 +882,11 @@ Perform the normalize prefix operation on `CcbHooksNative`.
 Perform the query by id operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `p` (`table<string, any>`, **required**): Value for p.
-  - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `id` (`string`, **required**): Value for id.
+    - `p` (`table<string, any>`, **required**): Value for p.
+    - `caller_chain` (`string[]`, optional): Value for caller chain.
 - **Returns**
-  - `...`
+    - `...`
 
 <!-- ccb-lua-function:CcbHooksNative.query_slot -->
 #### `CcbHooksNative.query_slot(slot_id, p, caller_chain)` {#ccbhooksnative-query_slot}
@@ -894,11 +894,11 @@ Perform the query by id operation on `CcbHooksNative`.
 Perform the query slot operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `slot_id` (`integer`, **required**): Value for slot id.
-  - `p` (`table<string, any>`, **required**): Value for p.
-  - `caller_chain` (`string[]`, optional): Value for caller chain.
+    - `slot_id` (`integer`, **required**): Value for slot id.
+    - `p` (`table<string, any>`, **required**): Value for p.
+    - `caller_chain` (`string[]`, optional): Value for caller chain.
 - **Returns**
-  - `...`
+    - `...`
 
 <!-- ccb-lua-function:CcbHooksNative.register_character_recurring -->
 #### `CcbHooksNative.register_character_recurring(opts)` {#ccbhooksnative-register_character_recurring}
@@ -906,9 +906,9 @@ Perform the query slot operation on `CcbHooksNative`.
 Perform the register character recurring operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `opts` (`CcbNativeHookCharacterRecurringSpec`, **required**): Value for opts.
+    - `opts` (`CcbNativeHookCharacterRecurringSpec`, **required**): Value for opts.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbHooksNative.register_define -->
 #### `CcbHooksNative.register_define(spec)` {#ccbhooksnative-register_define}
@@ -916,9 +916,9 @@ Perform the register character recurring operation on `CcbHooksNative`.
 Perform the register define operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `spec` (`CcbNativeHookDefineSpec`, **required**): Value for spec.
+    - `spec` (`CcbNativeHookDefineSpec`, **required**): Value for spec.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbHooksNative.register_on -->
 #### `CcbHooksNative.register_on(id, fn)` {#ccbhooksnative-register_on}
@@ -926,10 +926,10 @@ Perform the register define operation on `CcbHooksNative`.
 Perform the register on operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `fn` (`fun(p: table<string, any>)`, **required**): Value for fn.
+    - `id` (`string`, **required**): Value for id.
+    - `fn` (`fun(p: table<string, any>)`, **required**): Value for fn.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbHooksNative.register_override -->
 #### `CcbHooksNative.register_override(id, spec)` {#ccbhooksnative-register_override}
@@ -937,10 +937,10 @@ Perform the register on operation on `CcbHooksNative`.
 Perform the register override operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `spec` (`CcbNativeHookOverrideSpec`, **required**): Value for spec.
+    - `id` (`string`, **required**): Value for id.
+    - `spec` (`CcbNativeHookOverrideSpec`, **required**): Value for spec.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbHooksNative.register_wrap -->
 #### `CcbHooksNative.register_wrap(id, fn)` {#ccbhooksnative-register_wrap}
@@ -948,10 +948,10 @@ Perform the register override operation on `CcbHooksNative`.
 Perform the register wrap operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `fn` (`fun(next_fn: fun(p: table<string, any>): ..., p: table<string, any>): ...`, **required**): Value for fn.
+    - `id` (`string`, **required**): Value for id.
+    - `fn` (`fun(next_fn: fun(p: table<string, any>): ..., p: table<string, any>): ...`, **required**): Value for fn.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbHooksNative.schedule_hook_task -->
 #### `CcbHooksNative.schedule_hook_task(turns, hook_id, args, opts)` {#ccbhooksnative-schedule_hook_task}
@@ -959,12 +959,12 @@ Perform the register wrap operation on `CcbHooksNative`.
 Perform the schedule hook task operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `turns` (`integer`, **required**): Value for turns.
-  - `hook_id` (`string`, **required**): Value for hook id.
-  - `args` (`table<string, any>`, optional): Value for args.
-  - `opts` (`CcbNativeHookScheduleOpts`, optional): Value for opts.
+    - `turns` (`integer`, **required**): Value for turns.
+    - `hook_id` (`string`, **required**): Value for hook id.
+    - `args` (`table<string, any>`, optional): Value for args.
+    - `opts` (`CcbNativeHookScheduleOpts`, optional): Value for opts.
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:CcbHooksNative.set_entry_depth_sink -->
 #### `CcbHooksNative.set_entry_depth_sink(sink)` {#ccbhooksnative-set_entry_depth_sink}
@@ -972,9 +972,9 @@ Perform the schedule hook task operation on `CcbHooksNative`.
 Perform the set entry depth sink operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `sink` (`fun(depth: integer, chain?: string[])`, **required**): Value for sink.
+    - `sink` (`fun(depth: integer, chain?: string[])`, **required**): Value for sink.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbHooksNative.slot_of -->
 #### `CcbHooksNative.slot_of(id)` {#ccbhooksnative-slot_of}
@@ -982,9 +982,9 @@ Perform the set entry depth sink operation on `CcbHooksNative`.
 Perform the slot of operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `integer|nil`
+    - `integer|nil`
 
 <!-- ccb-lua-function:CcbHooksNative.throw_depth_error -->
 #### `CcbHooksNative.throw_depth_error(chain, overflow_hook)` {#ccbhooksnative-throw_depth_error}
@@ -992,10 +992,10 @@ Perform the slot of operation on `CcbHooksNative`.
 Perform the throw depth error operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `chain` (`string[]|string`, **required**): Value for chain.
-  - `overflow_hook` (`string`, optional): Value for overflow hook.
+    - `chain` (`string[]|string`, **required**): Value for chain.
+    - `overflow_hook` (`string`, optional): Value for overflow hook.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbHooksNative.with_purity -->
 #### `CcbHooksNative.with_purity(fn)` {#ccbhooksnative-with_purity}
@@ -1003,9 +1003,9 @@ Perform the throw depth error operation on `CcbHooksNative`.
 Perform the with purity operation on `CcbHooksNative`.
 
 - **Parameters**
-  - `fn` (`fun(): ...`, **required**): Value for fn.
+    - `fn` (`fun(): ...`, **required**): Value for fn.
 - **Returns**
-  - `...`
+    - `...`
 
 ### CcbMartialArtPhaseContext
 
@@ -1570,9 +1570,9 @@ Data structure for computer access context.
 Perform the get value operation on `ComputerAccessContext`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Value for key.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - `any`: Detached snapshot; nested empty slots use services.types.null; top-level empty or missing values return nil.
+    - `any`: Detached snapshot; nested empty slots use services.types.null; top-level empty or missing values return nil.
 
 <!-- ccb-lua-function:ComputerAccessContext.message -->
 #### `ComputerAccessContext:message(text)` {#computeraccesscontext-message}
@@ -1580,9 +1580,9 @@ Perform the get value operation on `ComputerAccessContext`.
 Perform the message operation on `ComputerAccessContext`.
 
 - **Parameters**
-  - `text` (`string`, **required**): Value for text.
+    - `text` (`string`, **required**): Value for text.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ComputerAccessContext.remove_value -->
 #### `ComputerAccessContext:remove_value(key)` {#computeraccesscontext-remove_value}
@@ -1590,9 +1590,9 @@ Perform the message operation on `ComputerAccessContext`.
 Perform the remove value operation on `ComputerAccessContext`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Value for key.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ComputerAccessContext.set_value -->
 #### `ComputerAccessContext:set_value(key, value)` {#computeraccesscontext-set_value}
@@ -1600,10 +1600,10 @@ Perform the remove value operation on `ComputerAccessContext`.
 Perform the set value operation on `ComputerAccessContext`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Value for key.
-  - `value` (`any`, **required**): Nil deletes the key; services.types.null stores an explicit empty value, including inside arrays.
+    - `key` (`string`, **required**): Value for key.
+    - `value` (`any`, **required**): Nil deletes the key; services.types.null stores an explicit empty value, including inside arrays.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 ### EmissionProfilePayload
 
@@ -1666,9 +1666,9 @@ Non-copyable borrowed callback context. Every member becomes stale after the ite
 Expand native snippet and dialogue tags with the actual using Character, the item and an id context value.
 
 - **Parameters**
-  - `text` (`string`, **required**): Native text to expand.
+    - `text` (`string`, **required**): Native text to expand.
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:ItemUseContext.message -->
 #### `ItemUseContext:message(text, type)` {#itemusecontext-message}
@@ -1676,10 +1676,10 @@ Expand native snippet and dialogue tags with the actual using Character, the ite
 The message uses the actual using Character's add_msg_if_player path; with no native Character, the call is a no-op before severity parsing.
 
 - **Parameters**
-  - `text` (`string`, **required**): Value for text.
-  - `type` (`CcbPlatformMessageType`, optional): Optional native severity; defaults to neutral.
+    - `text` (`string`, **required**): Value for text.
+    - `type` (`CcbPlatformMessageType`, optional): Optional native severity; defaults to neutral.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ItemUseContext.require_wielded -->
 #### `ItemUseContext:require_wielded()` {#itemusecontext-require_wielded}
@@ -1687,9 +1687,9 @@ The message uses the actual using Character's add_msg_if_player path; with no na
 Check whether the acting Character wields this exact item, showing the native activation message if needed.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ItemUseContext.transform -->
 #### `ItemUseContext:transform(target, active)` {#itemusecontext-transform}
@@ -1697,10 +1697,10 @@ Check whether the acting Character wields this exact item, showing the native ac
 Convert the exact used item with its callback carrier and invalidate its prior item handles.
 
 - **Parameters**
-  - `target` (`GameId`, **required**): GameId&lt;item&gt;
-  - `active` (`boolean`, optional): Defaults to false. Temperature-tracked items remain active.
+    - `target` (`GameId`, **required**): GameId&lt;item&gt;
+    - `active` (`boolean`, optional): Defaults to false. Temperature-tracked items remain active.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 ### MissionPhasePayload
 

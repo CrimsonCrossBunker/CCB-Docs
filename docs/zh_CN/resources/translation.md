@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 61ecc9a9bda96ae9bd37ec8cce863c537cfd22b0588a3d9b8c116306003f7a23
+translation_source_fingerprint: 7f23affd2dcaedbe2f2060ac29e9b147bc10584953a37bbb8178383506e9a9ee
 prerequisites:
 - cpp.localization
 depends_on: []
@@ -79,36 +79,36 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # 翻译构建与流水线参考
 
-本页记录 CCB 生产级翻译资产的提取、拆分、合并与 `.mo` 编译流水线。面向译者与 PR 贡献者的操作指南（含 Crowdin 入口、21 个拆分 `.pot` 明细与 PR 随附翻译政策）请见 [本地化与 Crowdin 指南](../contributing/localization.md)。
+本页面向维护者和构建脚本开发者，说明 CCB 翻译文件从源码提取、拆分、合并到编译成 `.mo` 的自动化流水线。如果你只是想直接帮忙翻译游戏文本（查看 Crowdin 入口、21 个拆分模板明细或提交 PR 时的翻译规则），请前往 [本地化与 Crowdin 指南](../contributing/localization.md)。
 
-> **重要**：CCB 已彻底停用 Transifex（`.tx/config`），唯一翻译平台为 [Crowdin](https://crowdin.com/project/cataclysm-cleanwater-bomb)，同步仓为 [CrimsonCrossBunker/CCB-Translations](https://github.com/CrimsonCrossBunker/CCB-Translations)。
+> **重要**：CCB 已彻底停用旧平台 Transifex（`.tx/config`），唯一翻译平台为 [Crowdin](https://crowdin.com/project/cataclysm-cleanwater-bomb)，同步仓库为 [CrimsonCrossBunker/CCB-Translations](https://github.com/CrimsonCrossBunker/CCB-Translations)。
 
 ## 从源码到运行时
 
-1. C++ 字符串使用标准 gettext 助手（`_()`、`pgettext()`、`n_gettext()`、`to_translation()` 等）；Lua Platform v1 字符串使用 `ccb.content.text(...)` / `plural_text(...)` 或 `ccb.services.translate(...)` / `translate_plural(...)`（由 `tools/lua_api/extract_translations.py` 静态提取）。
-2. `CCB-Translations` 的 `sync-sources-to-crowdin.yml` 每日 2 次从主仓运行 `./lang/update_pot.sh` → `lang/validate_pot.py` → `lang/split_pot.py split --strip-line-numbers`，将 21 个 `.pot` 模板增量上传到 Crowdin。
-3. `CCB-Translations` 的 `sync-translations-from-crowdin.yml` 每 6 小时拉取 25 个语种 `.po`，逐文件通过 `msgfmt -c` 校验后写入 `translations/` 并更新 `PROGRESS.md`。
-4. 主仓的 `.github/workflows/build-translations.yml` **无需任何 Secret**，浅克隆 `CCB-Translations`，执行：
+1. **标记可翻译文本**：C++ 代码使用标准 `gettext` 助手（`_()`、`pgettext()`、`n_gettext()`、`to_translation()` 等）；Lua 脚本使用 `ccb.content.text(...)` / `plural_text(...)` 或 `ccb.services.translate(...)` / `translate_plural(...)`，由 `tools/lua_api/extract_translations.py` 静态提取。
+2. **上传源模板**：`CCB-Translations` 仓的 `sync-sources-to-crowdin.yml` 每天运行 2 次，在主仓上依次执行 `./lang/update_pot.sh`、`lang/validate_pot.py` 和 `lang/split_pot.py split --strip-line-numbers`，将拆分后的 21 个 `.pot` 模板增量上传至 Crowdin。
+3. **拉回译文**：`CCB-Translations` 仓的 `sync-translations-from-crowdin.yml` 每 6 小时拉取 25 个语种的 `.po` 文件，逐个用 `msgfmt -c` 校验语法后写入 `translations/`，并刷新 `PROGRESS.md`。
+4. **合成与编译**：主仓的 `.github/workflows/build-translations.yml` **无需任何密钥**，浅克隆 `CCB-Translations` 后依次执行：
    - `python3 lang/split_pot.py merge ccb-translations --output-po-dir lang/po --min-locales 20`
    - `./lang/discard_invalid_po.sh`
    - `./lang/update_stats.sh`
    - `./lang/compile_mo.sh all`
-   并上传包含 `lang/po`、`lang/mo` 与 `src/lang_stats.inc` 的 `translations` artifact。
-5. 各平台构建消费该 artifact，运行时由 `src/translations.*` 选择并缓存语言。
+   最后把 `lang/po`、`lang/mo` 和 `src/lang_stats.inc` 打包为名为 `translations` 的构建产物上传。
+5. **打包与运行时加载**：各平台构建下载并使用该产物，游戏启动时由 `src/domains/systems/translations.h` 对应的实现负责切换并缓存当前语言。
 
-## 本地验证入口
+## 本地验证命令
 
 ```sh
-# 校验拆分/验证器与完整模板
+# 校验拆分与检查脚本，并检查完整模板
 python3 -m unittest lang/test_split_pot.py lang/test_validate_pot.py
 python3 lang/validate_pot.py lang/po/cataclysm-dda.pot
 
-# 编译本地翻译产物（若已准备好 lang/po）
+# 编译本地翻译产物（需先准备好 lang/po）
 make -C lang -j2
 ```
 
-> 主仓 `.github/workflows/detect-translation-file-changes.yml` 会拦截未经声明的 `lang/po/*.po` / `*.pot` 改动；详见 [PR 随附翻译政策](../contributing/localization.md)。
+> 主仓 `.github/workflows/detect-translation-file-changes.yml` 会拦截未经声明的 `lang/po/*.po` 或 `*.pot` 改动；处理方法见 [本地化与 Crowdin 指南](../contributing/localization.md)。
 
-## 归属与安全
+## 署名与安全边界
 
-保留译者署名与来源信息。所有 Crowdin 凭据仅保存在 `CCB-Translations` 仓库密钥中，主仓不需要任何翻译密钥或 Deploy Key；外部同步失败时不得用空/旧文件静默伪装成功。
+请保留译者署名与来源记录。所有 Crowdin 凭据只保存在 `CCB-Translations` 仓库密钥中，主仓不需要任何翻译密钥或部署密钥；上游同步失败时，绝不能用空文件或过期文件悄悄顶替。

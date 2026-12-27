@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1dc0371c882e161f4dfa7b3f32bf5c91652267143f0e105131e308f0693f87c4
+translation_source_fingerprint: d8f8ba65c8fe82e85ee6039d68f62174298133c746efbaf1a8b4f2f18727f113
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -108,9 +108,9 @@ Data structure for ccb platform content.
 Perform the achievement operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`AchievementDefinitionOptions`, **required**): Value for options.
+    - `options` (`AchievementDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `AchievementDefinition`
+    - `AchievementDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ActivityType -->
 #### `ccb.content.ActivityType(options)` {#ccbplatformcontent-activitytype}
@@ -118,9 +118,9 @@ Perform the achievement operation on `CcbPlatformContent`.
 Perform the activity type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ActivityTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`ActivityTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ActivityTypeDefinition`
+    - `ActivityTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.AddictionType -->
 #### `ccb.content.AddictionType(options)` {#ccbplatformcontent-addictiontype}
@@ -128,9 +128,9 @@ Perform the activity type operation on `CcbPlatformContent`.
 Perform the addiction type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`AddictionTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`AddictionTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `AddictionTypeDefinition`
+    - `AddictionTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.AmmoEffect -->
 #### `ccb.content.AmmoEffect(options)` {#ccbplatformcontent-ammoeffect}
@@ -138,9 +138,9 @@ Perform the addiction type operation on `CcbPlatformContent`.
 Perform the ammo effect operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`AmmoEffectDefinitionOptions`, **required**): Value for options.
+    - `options` (`AmmoEffectDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `AmmoEffectDefinition`
+    - `AmmoEffectDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.AmmunitionType -->
 #### `ccb.content.AmmunitionType(options)` {#ccbplatformcontent-ammunitiontype}
@@ -148,9 +148,9 @@ Perform the ammo effect operation on `CcbPlatformContent`.
 Perform the ammunition type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`AmmunitionTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`AmmunitionTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `AmmunitionTypeDefinition`
+    - `AmmunitionTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Anatomy -->
 #### `ccb.content.Anatomy(options)` {#ccbplatformcontent-anatomy}
@@ -158,9 +158,9 @@ Perform the ammunition type operation on `CcbPlatformContent`.
 Perform the anatomy operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`AnatomyDefinitionOptions`, **required**): Value for options.
+    - `options` (`AnatomyDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `AnatomyDefinition`
+    - `AnatomyDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.AsciiArt -->
 #### `ccb.content.AsciiArt(options)` {#ccbplatformcontent-asciiart}
@@ -168,9 +168,9 @@ Perform the anatomy operation on `CcbPlatformContent`.
 Perform the ascii art operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`AsciiArtDefinitionOptions`, **required**): Value for options.
+    - `options` (`AsciiArtDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `AsciiArtDefinition`
+    - `AsciiArtDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.AttackVector -->
 #### `ccb.content.AttackVector(options)` {#ccbplatformcontent-attackvector}
@@ -178,9 +178,9 @@ Perform the ascii art operation on `CcbPlatformContent`.
 Perform the attack vector operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`AttackVectorDefinitionOptions`, **required**): Value for options.
+    - `options` (`AttackVectorDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `AttackVectorDefinition`
+    - `AttackVectorDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.BashDamageProfile -->
 #### `ccb.content.BashDamageProfile(options)` {#ccbplatformcontent-bashdamageprofile}
@@ -188,9 +188,9 @@ Perform the attack vector operation on `CcbPlatformContent`.
 Perform the bash damage profile operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`BashDamageProfileDefinitionOptions`, **required**): Value for options.
+    - `options` (`BashDamageProfileDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `BashDamageProfileDefinition`
+    - `BashDamageProfileDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Behavior -->
 #### `ccb.content.Behavior(options)` {#ccbplatformcontent-behavior}
@@ -198,9 +198,9 @@ Perform the bash damage profile operation on `CcbPlatformContent`.
 Perform the behavior operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`BehaviorDefinitionOptions`, **required**): Value for options.
+    - `options` (`BehaviorDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `BehaviorDefinition`
+    - `BehaviorDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Bionic -->
 #### `ccb.content.Bionic(options)` {#ccbplatformcontent-bionic}
@@ -208,9 +208,9 @@ Perform the behavior operation on `CcbPlatformContent`.
 Perform the bionic operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`BionicDefinitionOptions`, **required**): Value for options.
+    - `options` (`BionicDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `BionicDefinition`
+    - `BionicDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Blacklist -->
 #### `ccb.content.Blacklist(options)` {#ccbplatformcontent-blacklist}
@@ -218,9 +218,9 @@ Perform the bionic operation on `CcbPlatformContent`.
 Perform the blacklist operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`BlacklistDefinitionOptions`, **required**): Value for options.
+    - `options` (`BlacklistDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `BlacklistDefinition`
+    - `BlacklistDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.BodyGraph -->
 #### `ccb.content.BodyGraph(options)` {#ccbplatformcontent-bodygraph}
@@ -228,9 +228,9 @@ Perform the blacklist operation on `CcbPlatformContent`.
 Perform the body graph operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`BodyGraphDefinitionOptions`, **required**): Value for options.
+    - `options` (`BodyGraphDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `BodyGraphDefinition`
+    - `BodyGraphDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.BodyPart -->
 #### `ccb.content.BodyPart(options)` {#ccbplatformcontent-bodypart}
@@ -238,9 +238,9 @@ Perform the body graph operation on `CcbPlatformContent`.
 Perform the body part operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`BodyPartDefinitionOptions`, **required**): Value for options.
+    - `options` (`BodyPartDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `BodyPartDefinition`
+    - `BodyPartDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ButcheryRequirement -->
 #### `ccb.content.ButcheryRequirement(options)` {#ccbplatformcontent-butcheryrequirement}
@@ -248,9 +248,9 @@ Perform the body part operation on `CcbPlatformContent`.
 Perform the butchery requirement operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ButcheryRequirementDefinitionOptions`, **required**): Value for options.
+    - `options` (`ButcheryRequirementDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ButcheryRequirementDefinition`
+    - `ButcheryRequirementDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.CharacterModifier -->
 #### `ccb.content.CharacterModifier(options)` {#ccbplatformcontent-charactermodifier}
@@ -258,9 +258,9 @@ Perform the butchery requirement operation on `CcbPlatformContent`.
 Perform the character modifier operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CharacterModifierDefinitionOptions`, **required**): Value for options.
+    - `options` (`CharacterModifierDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `CharacterModifierDefinition`
+    - `CharacterModifierDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.City -->
 #### `ccb.content.City(options)` {#ccbplatformcontent-city}
@@ -268,9 +268,9 @@ Perform the character modifier operation on `CcbPlatformContent`.
 Perform the city operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CityDefinitionOptions`, **required**): Value for options.
+    - `options` (`CityDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `CityDefinition`
+    - `CityDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.CityBuilding -->
 #### `ccb.content.CityBuilding(options)` {#ccbplatformcontent-citybuilding}
@@ -278,9 +278,9 @@ Perform the city operation on `CcbPlatformContent`.
 Perform the city building operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.ClimbingAid -->
 #### `ccb.content.ClimbingAid(options)` {#ccbplatformcontent-climbingaid}
@@ -288,9 +288,9 @@ Perform the city building operation on `CcbPlatformContent`.
 Perform the climbing aid operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ClimbingAidDefinitionOptions`, **required**): Value for options.
+    - `options` (`ClimbingAidDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ClimbingAidDefinition`
+    - `ClimbingAidDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ClothingMod -->
 #### `ccb.content.ClothingMod(options)` {#ccbplatformcontent-clothingmod}
@@ -298,9 +298,9 @@ Perform the climbing aid operation on `CcbPlatformContent`.
 Perform the clothing mod operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ClothingModDefinitionOptions`, **required**): Value for options.
+    - `options` (`ClothingModDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ClothingModDefinition`
+    - `ClothingModDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Conduct -->
 #### `ccb.content.Conduct(options)` {#ccbplatformcontent-conduct}
@@ -308,9 +308,9 @@ Perform the clothing mod operation on `CcbPlatformContent`.
 Perform the conduct operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ConductDefinitionOptions`, **required**): Value for options.
+    - `options` (`ConductDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `AchievementDefinition`
+    - `AchievementDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ConnectGroup -->
 #### `ccb.content.ConnectGroup(options)` {#ccbplatformcontent-connectgroup}
@@ -318,9 +318,9 @@ Perform the conduct operation on `CcbPlatformContent`.
 Perform the connect group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ConnectGroupDefinitionOptions`, **required**): Value for options.
+    - `options` (`ConnectGroupDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ConnectGroupDefinition`
+    - `ConnectGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Construction -->
 #### `ccb.content.Construction(options)` {#ccbplatformcontent-construction}
@@ -328,9 +328,9 @@ Perform the connect group operation on `CcbPlatformContent`.
 Perform the construction operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ConstructionDefinitionOptions`, **required**): Value for options.
+    - `options` (`ConstructionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ConstructionDefinition`
+    - `ConstructionDefinition`
 - **Example** (Register a construction blueprint)
 
   ```lua
@@ -352,9 +352,9 @@ Perform the construction operation on `CcbPlatformContent`.
 Perform the construction category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ConstructionCategoryDefinitionOptions`, **required**): Value for options.
+    - `options` (`ConstructionCategoryDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ConstructionCategoryDefinition`
+    - `ConstructionCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ConstructionGroup -->
 #### `ccb.content.ConstructionGroup(options)` {#ccbplatformcontent-constructiongroup}
@@ -362,9 +362,9 @@ Perform the construction category operation on `CcbPlatformContent`.
 Perform the construction group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ConstructionGroupDefinitionOptions`, **required**): Value for options.
+    - `options` (`ConstructionGroupDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ConstructionGroupDefinition`
+    - `ConstructionGroupDefinition`
 - **Example** (Create a shared construction group)
 
   ```lua
@@ -382,9 +382,9 @@ Perform the construction group operation on `CcbPlatformContent`.
 Perform the damage info order operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`DamageInfoOrderDefinitionOptions`, **required**): Value for options.
+    - `options` (`DamageInfoOrderDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `DamageInfoOrderDefinition`
+    - `DamageInfoOrderDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.DamageType -->
 #### `ccb.content.DamageType(options)` {#ccbplatformcontent-damagetype}
@@ -392,9 +392,9 @@ Perform the damage info order operation on `CcbPlatformContent`.
 Perform the damage type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`DamageTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`DamageTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `DamageTypeDefinition`
+    - `DamageTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Dimension -->
 #### `ccb.content.Dimension(options)` {#ccbplatformcontent-dimension}
@@ -402,9 +402,9 @@ Perform the damage type operation on `CcbPlatformContent`.
 Perform the dimension operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`DimensionDefinitionOptions`, **required**): Value for options.
+    - `options` (`DimensionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `DimensionDefinition`
+    - `DimensionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.DimensionRegionLayout -->
 #### `ccb.content.DimensionRegionLayout(options)` {#ccbplatformcontent-dimensionregionlayout}
@@ -412,9 +412,9 @@ Perform the dimension operation on `CcbPlatformContent`.
 Perform the dimension region layout operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`DimensionRegionLayoutDefinitionOptions`, **required**): Value for options.
+    - `options` (`DimensionRegionLayoutDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `DimensionRegionLayoutDefinition`
+    - `DimensionRegionLayoutDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.DiseaseType -->
 #### `ccb.content.DiseaseType(options)` {#ccbplatformcontent-diseasetype}
@@ -422,9 +422,9 @@ Perform the dimension region layout operation on `CcbPlatformContent`.
 Perform the disease type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`DiseaseTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`DiseaseTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `DiseaseTypeDefinition`
+    - `DiseaseTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Dream -->
 #### `ccb.content.Dream(options)` {#ccbplatformcontent-dream}
@@ -432,9 +432,9 @@ Perform the disease type operation on `CcbPlatformContent`.
 Perform the dream operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`DreamDefinitionOptions`, **required**): Value for options.
+    - `options` (`DreamDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `DreamDefinition`
+    - `DreamDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.EffectType -->
 #### `ccb.content.EffectType(options)` {#ccbplatformcontent-effecttype}
@@ -442,9 +442,9 @@ Perform the dream operation on `CcbPlatformContent`.
 Perform the effect type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`EffectTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`EffectTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `EffectTypeDefinition`
+    - `EffectTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Emission -->
 #### `ccb.content.Emission(options)` {#ccbplatformcontent-emission}
@@ -452,9 +452,9 @@ Perform the effect type operation on `CcbPlatformContent`.
 Perform the emission operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`EmissionDefinitionOptions`, **required**): Value for options.
+    - `options` (`EmissionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `EmissionDefinition`
+    - `EmissionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Enchantment -->
 #### `ccb.content.Enchantment(options)` {#ccbplatformcontent-enchantment}
@@ -462,9 +462,9 @@ Perform the emission operation on `CcbPlatformContent`.
 Perform the enchantment operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`EnchantmentDefinitionOptions`, **required**): Value for options.
+    - `options` (`EnchantmentDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `EnchantmentDefinition`
+    - `EnchantmentDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.EndScreen -->
 #### `ccb.content.EndScreen(options)` {#ccbplatformcontent-endscreen}
@@ -472,9 +472,9 @@ Perform the enchantment operation on `CcbPlatformContent`.
 Perform the end screen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`EndScreenDefinitionOptions`, **required**): Value for options.
+    - `options` (`EndScreenDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `EndScreenDefinition`
+    - `EndScreenDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.EventStatistic -->
 #### `ccb.content.EventStatistic(options)` {#ccbplatformcontent-eventstatistic}
@@ -482,9 +482,9 @@ Perform the end screen operation on `CcbPlatformContent`.
 Perform the event statistic operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.EventTransformation -->
 #### `ccb.content.EventTransformation(options)` {#ccbplatformcontent-eventtransformation}
@@ -492,9 +492,9 @@ Perform the event statistic operation on `CcbPlatformContent`.
 Perform the event transformation operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.ExplosionLight -->
 #### `ccb.content.ExplosionLight(options)` {#ccbplatformcontent-explosionlight}
@@ -502,9 +502,9 @@ Perform the event transformation operation on `CcbPlatformContent`.
 Perform the explosion light operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ExplosionLightDefinitionOptions`, **required**): Value for options.
+    - `options` (`ExplosionLightDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ExplosionLightDefinition`
+    - `ExplosionLightDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Faction -->
 #### `ccb.content.Faction(options)` {#ccbplatformcontent-faction}
@@ -512,9 +512,9 @@ Perform the explosion light operation on `CcbPlatformContent`.
 Perform the faction operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`FactionDefinitionOptions`, **required**): Value for options.
+    - `options` (`FactionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `FactionDefinition`
+    - `FactionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.FactionMission -->
 #### `ccb.content.FactionMission(options)` {#ccbplatformcontent-factionmission}
@@ -522,9 +522,9 @@ Perform the faction operation on `CcbPlatformContent`.
 Perform the faction mission operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`FactionMissionDefinitionOptions`, **required**): Value for options.
+    - `options` (`FactionMissionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `FactionMissionDefinition`
+    - `FactionMissionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Fault -->
 #### `ccb.content.Fault(options)` {#ccbplatformcontent-fault}
@@ -532,9 +532,9 @@ Perform the faction mission operation on `CcbPlatformContent`.
 Perform the fault operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`FaultDefinitionOptions`, **required**): Value for options.
+    - `options` (`FaultDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `FaultDefinition`
+    - `FaultDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.FaultFix -->
 #### `ccb.content.FaultFix(options)` {#ccbplatformcontent-faultfix}
@@ -542,9 +542,9 @@ Perform the fault operation on `CcbPlatformContent`.
 Perform the fault fix operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`FaultFixDefinitionOptions`, **required**): Value for options.
+    - `options` (`FaultFixDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `FaultFixDefinition`
+    - `FaultFixDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.FaultGroup -->
 #### `ccb.content.FaultGroup(options)` {#ccbplatformcontent-faultgroup}
@@ -552,9 +552,9 @@ Perform the fault fix operation on `CcbPlatformContent`.
 Perform the fault group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`FaultGroupDefinitionOptions`, **required**): Value for options.
+    - `options` (`FaultGroupDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `FaultGroupDefinition`
+    - `FaultGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.FieldType -->
 #### `ccb.content.FieldType(options)` {#ccbplatformcontent-fieldtype}
@@ -562,9 +562,9 @@ Perform the fault group operation on `CcbPlatformContent`.
 Perform the field type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`FieldTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`FieldTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `FieldTypeDefinition`
+    - `FieldTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ForestBiomeComponent -->
 #### `ccb.content.ForestBiomeComponent(options)` {#ccbplatformcontent-forestbiomecomponent}
@@ -572,9 +572,9 @@ Perform the field type operation on `CcbPlatformContent`.
 Perform the forest biome component operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ForestBiomeComponentDefinitionOptions`, **required**): Value for options.
+    - `options` (`ForestBiomeComponentDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ForestBiomeComponentDefinition`
+    - `ForestBiomeComponentDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ForestBiomeMapgen -->
 #### `ccb.content.ForestBiomeMapgen(options)` {#ccbplatformcontent-forestbiomemapgen}
@@ -582,9 +582,9 @@ Perform the forest biome component operation on `CcbPlatformContent`.
 Perform the forest biome mapgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ForestBiomeMapgenDefinitionOptions`, **required**): Value for options.
+    - `options` (`ForestBiomeMapgenDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`
+    - `ForestBiomeMapgenDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Furniture -->
 #### `ccb.content.Furniture(options)` {#ccbplatformcontent-furniture}
@@ -592,9 +592,9 @@ Perform the forest biome mapgen operation on `CcbPlatformContent`.
 Perform the furniture operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`FurnitureDefinitionOptions`, **required**): Value for options.
+    - `options` (`FurnitureDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `FurnitureDefinition`
+    - `FurnitureDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Gate -->
 #### `ccb.content.Gate(options)` {#ccbplatformcontent-gate}
@@ -602,9 +602,9 @@ Perform the furniture operation on `CcbPlatformContent`.
 Perform the gate operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`GateDefinitionOptions`, **required**): Value for options.
+    - `options` (`GateDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `GateDefinition`
+    - `GateDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Harvest -->
 #### `ccb.content.Harvest(options)` {#ccbplatformcontent-harvest}
@@ -612,9 +612,9 @@ Perform the gate operation on `CcbPlatformContent`.
 Perform the harvest operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`HarvestDefinitionOptions`, **required**): Value for options.
+    - `options` (`HarvestDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `HarvestDefinition`
+    - `HarvestDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.HarvestDropType -->
 #### `ccb.content.HarvestDropType(options)` {#ccbplatformcontent-harvestdroptype}
@@ -622,9 +622,9 @@ Perform the harvest operation on `CcbPlatformContent`.
 Perform the harvest drop type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`HarvestDropTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`HarvestDropTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `HarvestDropTypeDefinition`
+    - `HarvestDropTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.HelpTopic -->
 #### `ccb.content.HelpTopic(options)` {#ccbplatformcontent-helptopic}
@@ -632,9 +632,9 @@ Perform the harvest drop type operation on `CcbPlatformContent`.
 Perform the help topic operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`HelpTopicDefinitionOptions`, **required**): Value for options.
+    - `options` (`HelpTopicDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `HelpTopicDefinition`
+    - `HelpTopicDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.HitRange -->
 #### `ccb.content.HitRange(options)` {#ccbplatformcontent-hitrange}
@@ -642,9 +642,9 @@ Perform the help topic operation on `CcbPlatformContent`.
 Perform the hit range operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`HitRangeDefinitionOptions`, **required**): Value for options.
+    - `options` (`HitRangeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `HitRangeDefinition`
+    - `HitRangeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Item -->
 #### `ccb.content.Item(options)` {#ccbplatformcontent-item}
@@ -652,9 +652,9 @@ Perform the hit range operation on `CcbPlatformContent`.
 Perform the item operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ItemDefinitionOptions`, **required**): Value for options.
+    - `options` (`ItemDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`
+    - `ItemDefinition`
 - **Example** (Create and register a minimal item)
 
   ```lua
@@ -673,9 +673,9 @@ Perform the item operation on `CcbPlatformContent`.
 Perform the item action operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ItemActionDefinitionOptions`, **required**): Value for options.
+    - `options` (`ItemActionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemActionDefinition`
+    - `ItemActionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ItemCategory -->
 #### `ccb.content.ItemCategory(options)` {#ccbplatformcontent-itemcategory}
@@ -683,9 +683,9 @@ Perform the item action operation on `CcbPlatformContent`.
 Perform the item category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ItemCategoryDefinitionOptions`, **required**): Value for options.
+    - `options` (`ItemCategoryDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemCategoryDefinition`
+    - `ItemCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ItemGroup -->
 #### `ccb.content.ItemGroup(options)` {#ccbplatformcontent-itemgroup}
@@ -693,9 +693,9 @@ Perform the item category operation on `CcbPlatformContent`.
 Perform the item group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ItemGroupDefinitionOptions`, **required**): Value for options.
+    - `options` (`ItemGroupDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemGroupDefinition`
+    - `ItemGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ItemMigration -->
 #### `ccb.content.ItemMigration(options)` {#ccbplatformcontent-itemmigration}
@@ -703,9 +703,9 @@ Perform the item group operation on `CcbPlatformContent`.
 Perform the item migration operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ItemMigrationDefinitionOptions`, **required**): Value for options.
+    - `options` (`ItemMigrationDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemMigrationDefinition`
+    - `ItemMigrationDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.JsonFlag -->
 #### `ccb.content.JsonFlag(options)` {#ccbplatformcontent-jsonflag}
@@ -713,9 +713,9 @@ Perform the item migration operation on `CcbPlatformContent`.
 Perform the json flag operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`JsonFlagDefinitionOptions`, **required**): Value for options.
+    - `options` (`JsonFlagDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `JsonFlagDefinition`
+    - `JsonFlagDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.LimbScore -->
 #### `ccb.content.LimbScore(options)` {#ccbplatformcontent-limbscore}
@@ -723,9 +723,9 @@ Perform the json flag operation on `CcbPlatformContent`.
 Perform the limb score operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`LimbScoreDefinitionOptions`, **required**): Value for options.
+    - `options` (`LimbScoreDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `LimbScoreDefinition`
+    - `LimbScoreDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MagicType -->
 #### `ccb.content.MagicType(options)` {#ccbplatformcontent-magictype}
@@ -733,9 +733,9 @@ Perform the limb score operation on `CcbPlatformContent`.
 Perform the magic type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MagicTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`MagicTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MagicTypeDefinition`
+    - `MagicTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MapExtra -->
 #### `ccb.content.MapExtra(options)` {#ccbplatformcontent-mapextra}
@@ -743,9 +743,9 @@ Perform the magic type operation on `CcbPlatformContent`.
 Perform the map extra operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MapExtraDefinitionOptions`, **required**): Value for options.
+    - `options` (`MapExtraDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MapExtraDefinition`
+    - `MapExtraDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MapExtraCollection -->
 #### `ccb.content.MapExtraCollection(options)` {#ccbplatformcontent-mapextracollection}
@@ -753,9 +753,9 @@ Perform the map extra operation on `CcbPlatformContent`.
 Perform the map extra collection operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MapExtraCollectionDefinitionOptions`, **required**): Value for options.
+    - `options` (`MapExtraCollectionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MapExtraCollectionDefinition`
+    - `MapExtraCollectionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MartialArt -->
 #### `ccb.content.MartialArt(options)` {#ccbplatformcontent-martialart}
@@ -763,9 +763,9 @@ Perform the map extra collection operation on `CcbPlatformContent`.
 Perform the martial art operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MartialArtDefinitionOptions`, **required**): Value for options.
+    - `options` (`MartialArtDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MartialArtDefinition`
+    - `MartialArtDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Material -->
 #### `ccb.content.Material(options)` {#ccbplatformcontent-material}
@@ -773,9 +773,9 @@ Perform the martial art operation on `CcbPlatformContent`.
 Perform the material operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MaterialDefinitionOptions`, **required**): Value for options.
+    - `options` (`MaterialDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MaterialDefinition`
+    - `MaterialDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Migration -->
 #### `ccb.content.Migration(options)` {#ccbplatformcontent-migration}
@@ -783,9 +783,9 @@ Perform the material operation on `CcbPlatformContent`.
 Perform the migration operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MigrationDefinitionOptions`, **required**): Value for options.
+    - `options` (`MigrationDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MigrationDefinition`
+    - `MigrationDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Mission -->
 #### `ccb.content.Mission(options)` {#ccbplatformcontent-mission}
@@ -793,9 +793,9 @@ Perform the migration operation on `CcbPlatformContent`.
 Perform the mission operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MissionDefinitionOptions`, **required**): Value for options.
+    - `options` (`MissionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MissionDefinition`
+    - `MissionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Monster -->
 #### `ccb.content.Monster(options)` {#ccbplatformcontent-monster}
@@ -803,9 +803,9 @@ Perform the mission operation on `CcbPlatformContent`.
 Perform the monster operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MonsterDefinitionOptions`, **required**): Value for options.
+    - `options` (`MonsterDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MonsterDefinition`
+    - `MonsterDefinition`
 - **Example** (Create a monster with the builder)
 
   ```lua
@@ -825,9 +825,9 @@ Perform the monster operation on `CcbPlatformContent`.
 Perform the monster adjustment operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MonsterAdjustmentDefinitionOptions`, **required**): Value for options.
+    - `options` (`MonsterAdjustmentDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MonsterAdjustmentDefinition`
+    - `MonsterAdjustmentDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MonsterAttack -->
 #### `ccb.content.MonsterAttack(options)` {#ccbplatformcontent-monsterattack}
@@ -835,9 +835,9 @@ Perform the monster adjustment operation on `CcbPlatformContent`.
 Perform the monster attack operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MonsterAttackDefinitionOptions`, **required**): Value for options.
+    - `options` (`MonsterAttackDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MonsterAttackDefinition`
+    - `MonsterAttackDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MonsterFaction -->
 #### `ccb.content.MonsterFaction(options)` {#ccbplatformcontent-monsterfaction}
@@ -845,9 +845,9 @@ Perform the monster attack operation on `CcbPlatformContent`.
 Perform the monster faction operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MonsterFactionDefinitionOptions`, **required**): Value for options.
+    - `options` (`MonsterFactionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MonsterFactionDefinition`
+    - `MonsterFactionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MonsterFlag -->
 #### `ccb.content.MonsterFlag(options)` {#ccbplatformcontent-monsterflag}
@@ -855,9 +855,9 @@ Perform the monster faction operation on `CcbPlatformContent`.
 Perform the monster flag operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MonsterFlagDefinitionOptions`, **required**): Value for options.
+    - `options` (`MonsterFlagDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MonsterFlagDefinition`
+    - `MonsterFlagDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MonsterGroup -->
 #### `ccb.content.MonsterGroup(options)` {#ccbplatformcontent-monstergroup}
@@ -865,9 +865,9 @@ Perform the monster flag operation on `CcbPlatformContent`.
 Perform the monster group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MonsterGroupDefinitionOptions`, **required**): Value for options.
+    - `options` (`MonsterGroupDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MonsterGroupDefinition`
+    - `MonsterGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MoodFace -->
 #### `ccb.content.MoodFace(options)` {#ccbplatformcontent-moodface}
@@ -875,9 +875,9 @@ Perform the monster group operation on `CcbPlatformContent`.
 Perform the mood face operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MoodFaceDefinitionOptions`, **required**): Value for options.
+    - `options` (`MoodFaceDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MoodFaceDefinition`
+    - `MoodFaceDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MoraleType -->
 #### `ccb.content.MoraleType(options)` {#ccbplatformcontent-moraletype}
@@ -885,9 +885,9 @@ Perform the mood face operation on `CcbPlatformContent`.
 Perform the morale type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MoraleTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`MoraleTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MoraleTypeDefinition`
+    - `MoraleTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MovementMode -->
 #### `ccb.content.MovementMode(options)` {#ccbplatformcontent-movementmode}
@@ -895,9 +895,9 @@ Perform the morale type operation on `CcbPlatformContent`.
 Perform the movement mode operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MovementModeDefinitionOptions`, **required**): Value for options.
+    - `options` (`MovementModeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MovementModeDefinition`
+    - `MovementModeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Mutation -->
 #### `ccb.content.Mutation(options)` {#ccbplatformcontent-mutation}
@@ -905,9 +905,9 @@ Perform the movement mode operation on `CcbPlatformContent`.
 Perform the mutation operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MutationDefinitionOptions`, **required**): Value for options.
+    - `options` (`MutationDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MutationDefinition`
+    - `MutationDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MutationCategory -->
 #### `ccb.content.MutationCategory(options)` {#ccbplatformcontent-mutationcategory}
@@ -915,9 +915,9 @@ Perform the mutation operation on `CcbPlatformContent`.
 Perform the mutation category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MutationCategoryDefinitionOptions`, **required**): Value for options.
+    - `options` (`MutationCategoryDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MutationCategoryDefinition`
+    - `MutationCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.MutationType -->
 #### `ccb.content.MutationType(options)` {#ccbplatformcontent-mutationtype}
@@ -925,9 +925,9 @@ Perform the mutation category operation on `CcbPlatformContent`.
 Perform the mutation type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`MutationTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`MutationTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `MutationTypeDefinition`
+    - `MutationTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.NamedColor -->
 #### `ccb.content.NamedColor(options)` {#ccbplatformcontent-namedcolor}
@@ -935,9 +935,9 @@ Perform the mutation type operation on `CcbPlatformContent`.
 Perform the named color operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`NamedColorDefinitionOptions`, **required**): Value for options.
+    - `options` (`NamedColorDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `NamedColorDefinition`
+    - `NamedColorDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.NestedRecipeCategory -->
 #### `ccb.content.NestedRecipeCategory(options)` {#ccbplatformcontent-nestedrecipecategory}
@@ -945,9 +945,9 @@ Perform the named color operation on `CcbPlatformContent`.
 Perform the nested recipe category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`NestedRecipeCategoryDefinitionOptions`, **required**): Value for options.
+    - `options` (`NestedRecipeCategoryDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `NestedRecipeCategoryDefinition`
+    - `NestedRecipeCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Npc -->
 #### `ccb.content.Npc(options)` {#ccbplatformcontent-npc}
@@ -955,9 +955,9 @@ Perform the nested recipe category operation on `CcbPlatformContent`.
 Perform the npc operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`NpcDefinitionOptions`, **required**): Value for options.
+    - `options` (`NpcDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `NpcDefinition`
+    - `NpcDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.NpcClass -->
 #### `ccb.content.NpcClass(options)` {#ccbplatformcontent-npcclass}
@@ -965,9 +965,9 @@ Perform the npc operation on `CcbPlatformContent`.
 Perform the npc class operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`NpcClassDefinitionOptions`, **required**): Value for options.
+    - `options` (`NpcClassDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `NpcClassDefinition`
+    - `NpcClassDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.OmtPlaceholder -->
 #### `ccb.content.OmtPlaceholder(options)` {#ccbplatformcontent-omtplaceholder}
@@ -975,9 +975,9 @@ Perform the npc class operation on `CcbPlatformContent`.
 Perform the omt placeholder operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OmtPlaceholderDefinitionOptions`, **required**): Value for options.
+    - `options` (`OmtPlaceholderDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `OmtPlaceholderDefinition`
+    - `OmtPlaceholderDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.OptionSlider -->
 #### `ccb.content.OptionSlider(options)` {#ccbplatformcontent-optionslider}
@@ -985,9 +985,9 @@ Perform the omt placeholder operation on `CcbPlatformContent`.
 Perform the option slider operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OptionSliderDefinitionOptions`, **required**): Value for options.
+    - `options` (`OptionSliderDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `OptionSliderDefinition`
+    - `OptionSliderDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.OverlayOrder -->
 #### `ccb.content.OverlayOrder()` {#ccbplatformcontent-overlayorder}
@@ -995,9 +995,9 @@ Perform the option slider operation on `CcbPlatformContent`.
 Perform the overlay order operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `OverlayOrderDefinition`
+    - `OverlayOrderDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapConnection -->
 #### `ccb.content.OvermapConnection(options)` {#ccbplatformcontent-overmapconnection}
@@ -1005,9 +1005,9 @@ Perform the overlay order operation on `CcbPlatformContent`.
 Perform the overmap connection operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OvermapConnectionDefinitionOptions`, **required**): Value for options.
+    - `options` (`OvermapConnectionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `OvermapConnectionDefinition`
+    - `OvermapConnectionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapLandUseCode -->
 #### `ccb.content.OvermapLandUseCode(options)` {#ccbplatformcontent-overmaplandusecode}
@@ -1015,9 +1015,9 @@ Perform the overmap connection operation on `CcbPlatformContent`.
 Perform the overmap land use code operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OvermapLandUseCodeDefinitionOptions`, **required**): Value for options.
+    - `options` (`OvermapLandUseCodeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `OvermapLandUseCodeDefinition`
+    - `OvermapLandUseCodeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapLocation -->
 #### `ccb.content.OvermapLocation(options)` {#ccbplatformcontent-overmaplocation}
@@ -1025,9 +1025,9 @@ Perform the overmap land use code operation on `CcbPlatformContent`.
 Perform the overmap location operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OvermapLocationDefinitionOptions`, **required**): Value for options.
+    - `options` (`OvermapLocationDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `OvermapLocationDefinition`
+    - `OvermapLocationDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapSpecial -->
 #### `ccb.content.OvermapSpecial(options)` {#ccbplatformcontent-overmapspecial}
@@ -1035,9 +1035,9 @@ Perform the overmap location operation on `CcbPlatformContent`.
 Perform the overmap special operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OvermapSpecialDefinitionOptions`, **required**): Value for options.
+    - `options` (`OvermapSpecialDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `OvermapSpecialDefinition`
+    - `OvermapSpecialDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapTerrain -->
 #### `ccb.content.OvermapTerrain(options)` {#ccbplatformcontent-overmapterrain}
@@ -1045,9 +1045,9 @@ Perform the overmap special operation on `CcbPlatformContent`.
 Perform the overmap terrain operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OvermapTerrainDefinitionOptions`, **required**): Value for options.
+    - `options` (`OvermapTerrainDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `OvermapTerrainDefinition`
+    - `OvermapTerrainDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapVision -->
 #### `ccb.content.OvermapVision(options)` {#ccbplatformcontent-overmapvision}
@@ -1055,9 +1055,9 @@ Perform the overmap terrain operation on `CcbPlatformContent`.
 Perform the overmap vision operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OvermapVisionDefinitionOptions`, **required**): Value for options.
+    - `options` (`OvermapVisionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `OvermapVisionDefinition`
+    - `OvermapVisionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.PlantLifecycle -->
 #### `ccb.content.PlantLifecycle(options)` {#ccbplatformcontent-plantlifecycle}
@@ -1065,9 +1065,9 @@ Perform the overmap vision operation on `CcbPlatformContent`.
 Perform the plant lifecycle operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.Playlist -->
 #### `ccb.content.Playlist(options)` {#ccbplatformcontent-playlist}
@@ -1075,9 +1075,9 @@ Perform the plant lifecycle operation on `CcbPlatformContent`.
 Perform the playlist operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`PlaylistDefinitionOptions`, **required**): Value for options.
+    - `options` (`PlaylistDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `PlaylistDefinition`
+    - `PlaylistDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.PostProcessGenerator -->
 #### `ccb.content.PostProcessGenerator(options)` {#ccbplatformcontent-postprocessgenerator}
@@ -1085,9 +1085,9 @@ Perform the playlist operation on `CcbPlatformContent`.
 Perform the post process generator operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.Profession -->
 #### `ccb.content.Profession(options)` {#ccbplatformcontent-profession}
@@ -1095,9 +1095,9 @@ Perform the post process generator operation on `CcbPlatformContent`.
 Perform the profession operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ProfessionDefinitionOptions`, **required**): Value for options.
+    - `options` (`ProfessionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ProfessionDefinition`
+    - `ProfessionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ProfessionGroup -->
 #### `ccb.content.ProfessionGroup(options)` {#ccbplatformcontent-professiongroup}
@@ -1105,9 +1105,9 @@ Perform the profession operation on `CcbPlatformContent`.
 Perform the profession group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ProfessionGroupDefinitionOptions`, **required**): Value for options.
+    - `options` (`ProfessionGroupDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ProfessionGroupDefinition`
+    - `ProfessionGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ProfessionItemBonus -->
 #### `ccb.content.ProfessionItemBonus(options)` {#ccbplatformcontent-professionitembonus}
@@ -1115,9 +1115,9 @@ Perform the profession group operation on `CcbPlatformContent`.
 Perform the profession item bonus operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.ProfessionItemSubstitution -->
 #### `ccb.content.ProfessionItemSubstitution(options)` {#ccbplatformcontent-professionitemsubstitution}
@@ -1125,9 +1125,9 @@ Perform the profession item bonus operation on `CcbPlatformContent`.
 Perform the profession item substitution operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.Proficiency -->
 #### `ccb.content.Proficiency(options)` {#ccbplatformcontent-proficiency}
@@ -1135,9 +1135,9 @@ Perform the profession item substitution operation on `CcbPlatformContent`.
 Perform the proficiency operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ProficiencyDefinitionOptions`, **required**): Value for options.
+    - `options` (`ProficiencyDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ProficiencyDefinition`
+    - `ProficiencyDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ProficiencyCategory -->
 #### `ccb.content.ProficiencyCategory(options)` {#ccbplatformcontent-proficiencycategory}
@@ -1145,9 +1145,9 @@ Perform the proficiency operation on `CcbPlatformContent`.
 Perform the proficiency category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ProficiencyCategoryDefinitionOptions`, **required**): Value for options.
+    - `options` (`ProficiencyCategoryDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ProficiencyCategoryDefinition`
+    - `ProficiencyCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Recipe -->
 #### `ccb.content.Recipe(options)` {#ccbplatformcontent-recipe}
@@ -1155,9 +1155,9 @@ Perform the proficiency category operation on `CcbPlatformContent`.
 Perform the recipe operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RecipeDefinitionOptions`, **required**): Value for options.
+    - `options` (`RecipeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RecipeDefinition`
+    - `RecipeDefinition`
 - **Example** (Create a simple crafting recipe)
 
   ```lua
@@ -1179,9 +1179,9 @@ Perform the recipe operation on `CcbPlatformContent`.
 Perform the recipe category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RecipeCategoryDefinitionOptions`, **required**): Value for options.
+    - `options` (`RecipeCategoryDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RecipeCategoryDefinition`
+    - `RecipeCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RecipeGroup -->
 #### `ccb.content.RecipeGroup(options)` {#ccbplatformcontent-recipegroup}
@@ -1189,9 +1189,9 @@ Perform the recipe category operation on `CcbPlatformContent`.
 Perform the recipe group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RecipeGroupDefinitionOptions`, **required**): Value for options.
+    - `options` (`RecipeGroupDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RecipeGroupDefinition`
+    - `RecipeGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettings -->
 #### `ccb.content.RegionSettings(options)` {#ccbplatformcontent-regionsettings}
@@ -1199,9 +1199,9 @@ Perform the recipe group operation on `CcbPlatformContent`.
 Perform the region settings operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsDefinition`
+    - `RegionSettingsDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsCity -->
 #### `ccb.content.RegionSettingsCity(options)` {#ccbplatformcontent-regionsettingscity}
@@ -1209,9 +1209,9 @@ Perform the region settings operation on `CcbPlatformContent`.
 Perform the region settings city operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsCityDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsCityDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsCityDefinition`
+    - `RegionSettingsCityDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsForest -->
 #### `ccb.content.RegionSettingsForest(options)` {#ccbplatformcontent-regionsettingsforest}
@@ -1219,9 +1219,9 @@ Perform the region settings city operation on `CcbPlatformContent`.
 Perform the region settings forest operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsForestDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsForestDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsForestDefinition`
+    - `RegionSettingsForestDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsForestMapgen -->
 #### `ccb.content.RegionSettingsForestMapgen(options)` {#ccbplatformcontent-regionsettingsforestmapgen}
@@ -1229,9 +1229,9 @@ Perform the region settings forest operation on `CcbPlatformContent`.
 Perform the region settings forest mapgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsForestMapgenDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsForestMapgenDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsForestMapgenDefinition`
+    - `RegionSettingsForestMapgenDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsForestTrail -->
 #### `ccb.content.RegionSettingsForestTrail(options)` {#ccbplatformcontent-regionsettingsforesttrail}
@@ -1239,9 +1239,9 @@ Perform the region settings forest mapgen operation on `CcbPlatformContent`.
 Perform the region settings forest trail operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsForestTrailDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsForestTrailDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`
+    - `RegionSettingsForestTrailDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsHighway -->
 #### `ccb.content.RegionSettingsHighway(options)` {#ccbplatformcontent-regionsettingshighway}
@@ -1249,9 +1249,9 @@ Perform the region settings forest trail operation on `CcbPlatformContent`.
 Perform the region settings highway operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsHighwayDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsHighwayDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`
+    - `RegionSettingsHighwayDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsLake -->
 #### `ccb.content.RegionSettingsLake(options)` {#ccbplatformcontent-regionsettingslake}
@@ -1259,9 +1259,9 @@ Perform the region settings highway operation on `CcbPlatformContent`.
 Perform the region settings lake operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsLakeDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsLakeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsLakeDefinition`
+    - `RegionSettingsLakeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsMapExtras -->
 #### `ccb.content.RegionSettingsMapExtras(options)` {#ccbplatformcontent-regionsettingsmapextras}
@@ -1269,9 +1269,9 @@ Perform the region settings lake operation on `CcbPlatformContent`.
 Perform the region settings map extras operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsMapExtrasDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsMapExtrasDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsMapExtrasDefinition`
+    - `RegionSettingsMapExtrasDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsOcean -->
 #### `ccb.content.RegionSettingsOcean(options)` {#ccbplatformcontent-regionsettingsocean}
@@ -1279,9 +1279,9 @@ Perform the region settings map extras operation on `CcbPlatformContent`.
 Perform the region settings ocean operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsOceanDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsOceanDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsOceanDefinition`
+    - `RegionSettingsOceanDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsRavine -->
 #### `ccb.content.RegionSettingsRavine(options)` {#ccbplatformcontent-regionsettingsravine}
@@ -1289,9 +1289,9 @@ Perform the region settings ocean operation on `CcbPlatformContent`.
 Perform the region settings ravine operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsRavineDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsRavineDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsRavineDefinition`
+    - `RegionSettingsRavineDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsRiver -->
 #### `ccb.content.RegionSettingsRiver(options)` {#ccbplatformcontent-regionsettingsriver}
@@ -1299,9 +1299,9 @@ Perform the region settings ravine operation on `CcbPlatformContent`.
 Perform the region settings river operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsRiverDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsRiverDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsRiverDefinition`
+    - `RegionSettingsRiverDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsTerrainFurniture -->
 #### `ccb.content.RegionSettingsTerrainFurniture(options)` {#ccbplatformcontent-regionsettingsterrainfurniture}
@@ -1309,9 +1309,9 @@ Perform the region settings river operation on `CcbPlatformContent`.
 Perform the region settings terrain furniture operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionSettingsTerrainFurnitureDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionSettingsTerrainFurnitureDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionSettingsTerrainFurnitureDefinition`
+    - `RegionSettingsTerrainFurnitureDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionTerrainFurniture -->
 #### `ccb.content.RegionTerrainFurniture(options)` {#ccbplatformcontent-regionterrainfurniture}
@@ -1319,9 +1319,9 @@ Perform the region settings terrain furniture operation on `CcbPlatformContent`.
 Perform the region terrain furniture operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RegionTerrainFurnitureDefinitionOptions`, **required**): Value for options.
+    - `options` (`RegionTerrainFurnitureDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RegionTerrainFurnitureDefinition`
+    - `RegionTerrainFurnitureDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.RelicProcgen -->
 #### `ccb.content.RelicProcgen(options)` {#ccbplatformcontent-relicprocgen}
@@ -1329,9 +1329,9 @@ Perform the region terrain furniture operation on `CcbPlatformContent`.
 Perform the relic procgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.Requirement -->
 #### `ccb.content.Requirement(options)` {#ccbplatformcontent-requirement}
@@ -1339,9 +1339,9 @@ Perform the relic procgen operation on `CcbPlatformContent`.
 Perform the requirement operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RequirementDefinitionOptions`, **required**): Value for options.
+    - `options` (`RequirementDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RequirementDefinition`
+    - `RequirementDefinition`
 - **Example** (Define a reusable material requirement)
 
   ```lua
@@ -1360,9 +1360,9 @@ Perform the requirement operation on `CcbPlatformContent`.
 Perform the rotatable symbol operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`RotatableSymbolDefinitionOptions`, **required**): Value for options.
+    - `options` (`RotatableSymbolDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `RotatableSymbolDefinition`
+    - `RotatableSymbolDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Scenario -->
 #### `ccb.content.Scenario(options)` {#ccbplatformcontent-scenario}
@@ -1370,9 +1370,9 @@ Perform the rotatable symbol operation on `CcbPlatformContent`.
 Perform the scenario operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ScenarioDefinitionOptions`, **required**): Value for options.
+    - `options` (`ScenarioDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ScenarioDefinition`
+    - `ScenarioDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ScentType -->
 #### `ccb.content.ScentType(options)` {#ccbplatformcontent-scenttype}
@@ -1380,9 +1380,9 @@ Perform the scenario operation on `CcbPlatformContent`.
 Perform the scent type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ScentTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`ScentTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ScentTypeDefinition`
+    - `ScentTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Score -->
 #### `ccb.content.Score(options)` {#ccbplatformcontent-score}
@@ -1390,9 +1390,9 @@ Perform the scent type operation on `CcbPlatformContent`.
 Perform the score operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ScoreDefinitionOptions`, **required**): Value for options.
+    - `options` (`ScoreDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ScoreDefinition`
+    - `ScoreDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ShopkeeperBlacklist -->
 #### `ccb.content.ShopkeeperBlacklist(options)` {#ccbplatformcontent-shopkeeperblacklist}
@@ -1400,9 +1400,9 @@ Perform the score operation on `CcbPlatformContent`.
 Perform the shopkeeper blacklist operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ShopkeeperDefinitionOptions`, **required**): Value for options.
+    - `options` (`ShopkeeperDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ShopkeeperDefinition`
+    - `ShopkeeperDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ShopkeeperConsumptionRates -->
 #### `ccb.content.ShopkeeperConsumptionRates(options)` {#ccbplatformcontent-shopkeeperconsumptionrates}
@@ -1410,9 +1410,9 @@ Perform the shopkeeper blacklist operation on `CcbPlatformContent`.
 Perform the shopkeeper consumption rates operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ShopkeeperDefinitionOptions`, **required**): Value for options.
+    - `options` (`ShopkeeperDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ShopkeeperDefinition`
+    - `ShopkeeperDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ShopkeeperWhitelist -->
 #### `ccb.content.ShopkeeperWhitelist(options)` {#ccbplatformcontent-shopkeeperwhitelist}
@@ -1420,9 +1420,9 @@ Perform the shopkeeper consumption rates operation on `CcbPlatformContent`.
 Perform the shopkeeper whitelist operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ShopkeeperDefinitionOptions`, **required**): Value for options.
+    - `options` (`ShopkeeperDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ShopkeeperDefinition`
+    - `ShopkeeperDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Skill -->
 #### `ccb.content.Skill(options)` {#ccbplatformcontent-skill}
@@ -1430,9 +1430,9 @@ Perform the shopkeeper whitelist operation on `CcbPlatformContent`.
 Perform the skill operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SkillDefinitionOptions`, **required**): Value for options.
+    - `options` (`SkillDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SkillDefinition`
+    - `SkillDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.SkillDisplay -->
 #### `ccb.content.SkillDisplay(options)` {#ccbplatformcontent-skilldisplay}
@@ -1440,9 +1440,9 @@ Perform the skill operation on `CcbPlatformContent`.
 Perform the skill display operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SkillDisplayDefinitionOptions`, **required**): Value for options.
+    - `options` (`SkillDisplayDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SkillDisplayDefinition`
+    - `SkillDisplayDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.SnippetCategory -->
 #### `ccb.content.SnippetCategory(options)` {#ccbplatformcontent-snippetcategory}
@@ -1450,9 +1450,9 @@ Perform the skill display operation on `CcbPlatformContent`.
 Perform the snippet category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SnippetCategoryDefinitionOptions`, **required**): Value for options.
+    - `options` (`SnippetCategoryDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SnippetCategoryDefinition`
+    - `SnippetCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.SoundEffect -->
 #### `ccb.content.SoundEffect(options)` {#ccbplatformcontent-soundeffect}
@@ -1460,9 +1460,9 @@ Perform the snippet category operation on `CcbPlatformContent`.
 Perform the sound effect operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SoundEffectDefinitionOptions`, **required**): Value for options.
+    - `options` (`SoundEffectDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SoundEffectDefinition`
+    - `SoundEffectDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.SoundEffectPreload -->
 #### `ccb.content.SoundEffectPreload(options)` {#ccbplatformcontent-soundeffectpreload}
@@ -1470,9 +1470,9 @@ Perform the sound effect operation on `CcbPlatformContent`.
 Perform the sound effect preload operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SoundEffectPreloadDefinitionOptions`, **required**): Value for options.
+    - `options` (`SoundEffectPreloadDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SoundEffectDefinition`
+    - `SoundEffectDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Species -->
 #### `ccb.content.Species(options)` {#ccbplatformcontent-species}
@@ -1480,9 +1480,9 @@ Perform the sound effect preload operation on `CcbPlatformContent`.
 Perform the species operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SpeciesDefinitionOptions`, **required**): Value for options.
+    - `options` (`SpeciesDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SpeciesDefinition`
+    - `SpeciesDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.SpeechPool -->
 #### `ccb.content.SpeechPool(options)` {#ccbplatformcontent-speechpool}
@@ -1490,9 +1490,9 @@ Perform the species operation on `CcbPlatformContent`.
 Perform the speech pool operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SpeechPoolDefinitionOptions`, **required**): Value for options.
+    - `options` (`SpeechPoolDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SpeechPoolDefinition`
+    - `SpeechPoolDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.SpeedDescription -->
 #### `ccb.content.SpeedDescription(options)` {#ccbplatformcontent-speeddescription}
@@ -1500,9 +1500,9 @@ Perform the speech pool operation on `CcbPlatformContent`.
 Perform the speed description operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SpeedDescriptionDefinitionOptions`, **required**): Value for options.
+    - `options` (`SpeedDescriptionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SpeedDescriptionDefinition`
+    - `SpeedDescriptionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Spell -->
 #### `ccb.content.Spell(options)` {#ccbplatformcontent-spell}
@@ -1510,9 +1510,9 @@ Perform the speed description operation on `CcbPlatformContent`.
 Perform the spell operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SpellDefinitionOptions`, **required**): Value for options.
+    - `options` (`SpellDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SpellDefinition`
+    - `SpellDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.StartLocation -->
 #### `ccb.content.StartLocation(options)` {#ccbplatformcontent-startlocation}
@@ -1520,9 +1520,9 @@ Perform the spell operation on `CcbPlatformContent`.
 Perform the start location operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`StartLocationDefinitionOptions`, **required**): Value for options.
+    - `options` (`StartLocationDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `StartLocationDefinition`
+    - `StartLocationDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.SubBodyPart -->
 #### `ccb.content.SubBodyPart(options)` {#ccbplatformcontent-subbodypart}
@@ -1530,9 +1530,9 @@ Perform the start location operation on `CcbPlatformContent`.
 Perform the sub body part operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`SubBodyPartDefinitionOptions`, **required**): Value for options.
+    - `options` (`SubBodyPartDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `SubBodyPartDefinition`
+    - `SubBodyPartDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Technique -->
 #### `ccb.content.Technique(options)` {#ccbplatformcontent-technique}
@@ -1540,9 +1540,9 @@ Perform the sub body part operation on `CcbPlatformContent`.
 Perform the technique operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`TechniqueDefinitionOptions`, **required**): Value for options.
+    - `options` (`TechniqueDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `TechniqueDefinition`
+    - `TechniqueDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Terrain -->
 #### `ccb.content.Terrain(options)` {#ccbplatformcontent-terrain}
@@ -1550,9 +1550,9 @@ Perform the technique operation on `CcbPlatformContent`.
 Perform the terrain operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`TerrainDefinitionOptions`, **required**): Value for options.
+    - `options` (`TerrainDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `TerrainDefinition`
+    - `TerrainDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.TerrainTransform -->
 #### `ccb.content.TerrainTransform(options)` {#ccbplatformcontent-terraintransform}
@@ -1560,9 +1560,9 @@ Perform the terrain operation on `CcbPlatformContent`.
 Perform the terrain transform operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.ToolQuality -->
 #### `ccb.content.ToolQuality(options)` {#ccbplatformcontent-toolquality}
@@ -1570,9 +1570,9 @@ Perform the terrain transform operation on `CcbPlatformContent`.
 Perform the tool quality operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ToolQualityDefinitionOptions`, **required**): Value for options.
+    - `options` (`ToolQualityDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ToolQualityDefinition`
+    - `ToolQualityDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.TraitGroup -->
 #### `ccb.content.TraitGroup(options)` {#ccbplatformcontent-traitgroup}
@@ -1580,9 +1580,9 @@ Perform the tool quality operation on `CcbPlatformContent`.
 Perform the trait group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`TraitGroupDefinitionOptions`, **required**): Value for options.
+    - `options` (`TraitGroupDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `TraitGroupDefinition`
+    - `TraitGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Trap -->
 #### `ccb.content.Trap(options)` {#ccbplatformcontent-trap}
@@ -1590,9 +1590,9 @@ Perform the trait group operation on `CcbPlatformContent`.
 Perform the trap operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`TrapDefinitionOptions`, **required**): Value for options.
+    - `options` (`TrapDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `TrapDefinition`
+    - `TrapDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Vehicle -->
 #### `ccb.content.Vehicle(options)` {#ccbplatformcontent-vehicle}
@@ -1600,9 +1600,9 @@ Perform the trap operation on `CcbPlatformContent`.
 Perform the vehicle operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`VehicleDefinitionOptions`, **required**): Value for options.
+    - `options` (`VehicleDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `VehicleDefinition`
+    - `VehicleDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.VehicleColorPalette -->
 #### `ccb.content.VehicleColorPalette(options)` {#ccbplatformcontent-vehiclecolorpalette}
@@ -1610,9 +1610,9 @@ Perform the vehicle operation on `CcbPlatformContent`.
 Perform the vehicle color palette operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`VehicleColorPaletteDefinitionOptions`, **required**): Value for options.
+    - `options` (`VehicleColorPaletteDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `VehicleColorPaletteDefinition`
+    - `VehicleColorPaletteDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.VehicleGroup -->
 #### `ccb.content.VehicleGroup(options)` {#ccbplatformcontent-vehiclegroup}
@@ -1620,9 +1620,9 @@ Perform the vehicle color palette operation on `CcbPlatformContent`.
 Perform the vehicle group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`VehicleGroupDefinitionOptions`, **required**): Value for options.
+    - `options` (`VehicleGroupDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `VehicleGroupDefinition`
+    - `VehicleGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.VehiclePart -->
 #### `ccb.content.VehiclePart(options)` {#ccbplatformcontent-vehiclepart}
@@ -1630,9 +1630,9 @@ Perform the vehicle group operation on `CcbPlatformContent`.
 Perform the vehicle part operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`VehiclePartDefinitionOptions`, **required**): Value for options.
+    - `options` (`VehiclePartDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `VehiclePartDefinition`
+    - `VehiclePartDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.VehiclePartCategory -->
 #### `ccb.content.VehiclePartCategory(options)` {#ccbplatformcontent-vehiclepartcategory}
@@ -1640,9 +1640,9 @@ Perform the vehicle part operation on `CcbPlatformContent`.
 Perform the vehicle part category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`VehiclePartCategoryDefinitionOptions`, **required**): Value for options.
+    - `options` (`VehiclePartCategoryDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `VehiclePartCategoryDefinition`
+    - `VehiclePartCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.VehiclePartLocation -->
 #### `ccb.content.VehiclePartLocation(options)` {#ccbplatformcontent-vehiclepartlocation}
@@ -1650,9 +1650,9 @@ Perform the vehicle part category operation on `CcbPlatformContent`.
 Perform the vehicle part location operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`VehiclePartLocationDefinitionOptions`, **required**): Value for options.
+    - `options` (`VehiclePartLocationDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `VehiclePartLocationDefinition`
+    - `VehiclePartLocationDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.VehiclePlacement -->
 #### `ccb.content.VehiclePlacement(options)` {#ccbplatformcontent-vehicleplacement}
@@ -1660,9 +1660,9 @@ Perform the vehicle part location operation on `CcbPlatformContent`.
 Perform the vehicle placement operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.VehicleSpawn -->
 #### `ccb.content.VehicleSpawn(options)` {#ccbplatformcontent-vehiclespawn}
@@ -1670,9 +1670,9 @@ Perform the vehicle placement operation on `CcbPlatformContent`.
 Perform the vehicle spawn operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CcbLuaValue`, **required**): Value for options.
+    - `options` (`CcbLuaValue`, **required**): Value for options.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.Vitamin -->
 #### `ccb.content.Vitamin(options)` {#ccbplatformcontent-vitamin}
@@ -1680,9 +1680,9 @@ Perform the vehicle spawn operation on `CcbPlatformContent`.
 Perform the vitamin operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`VitaminDefinitionOptions`, **required**): Value for options.
+    - `options` (`VitaminDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `VitaminDefinition`
+    - `VitaminDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.WeakpointSet -->
 #### `ccb.content.WeakpointSet(options)` {#ccbplatformcontent-weakpointset}
@@ -1690,9 +1690,9 @@ Perform the vitamin operation on `CcbPlatformContent`.
 Perform the weakpoint set operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`WeakpointSetDefinitionOptions`, **required**): Value for options.
+    - `options` (`WeakpointSetDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `WeakpointSetDefinition`
+    - `WeakpointSetDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.WeaponCategory -->
 #### `ccb.content.WeaponCategory(options)` {#ccbplatformcontent-weaponcategory}
@@ -1700,9 +1700,9 @@ Perform the weakpoint set operation on `CcbPlatformContent`.
 Perform the weapon category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`WeaponCategoryDefinitionOptions`, **required**): Value for options.
+    - `options` (`WeaponCategoryDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `WeaponCategoryDefinition`
+    - `WeaponCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.WeatherGenerator -->
 #### `ccb.content.WeatherGenerator(options)` {#ccbplatformcontent-weathergenerator}
@@ -1710,9 +1710,9 @@ Perform the weapon category operation on `CcbPlatformContent`.
 Perform the weather generator operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`WeatherGeneratorDefinitionOptions`, **required**): Value for options.
+    - `options` (`WeatherGeneratorDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `WeatherGeneratorDefinition`
+    - `WeatherGeneratorDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.WeatherType -->
 #### `ccb.content.WeatherType(options)` {#ccbplatformcontent-weathertype}
@@ -1720,9 +1720,9 @@ Perform the weather generator operation on `CcbPlatformContent`.
 Perform the weather type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`WeatherTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`WeatherTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `WeatherTypeDefinition`
+    - `WeatherTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Widget -->
 #### `ccb.content.Widget(options)` {#ccbplatformcontent-widget}
@@ -1730,9 +1730,9 @@ Perform the weather type operation on `CcbPlatformContent`.
 Perform the widget operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`WidgetDefinitionOptions`, **required**): Value for options.
+    - `options` (`WidgetDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `WidgetDefinition`
+    - `WidgetDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.Wound -->
 #### `ccb.content.Wound(options)` {#ccbplatformcontent-wound}
@@ -1740,9 +1740,9 @@ Perform the widget operation on `CcbPlatformContent`.
 Perform the wound operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`WoundDefinitionOptions`, **required**): Value for options.
+    - `options` (`WoundDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `WoundDefinition`
+    - `WoundDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.WoundFix -->
 #### `ccb.content.WoundFix(options)` {#ccbplatformcontent-woundfix}
@@ -1750,9 +1750,9 @@ Perform the wound operation on `CcbPlatformContent`.
 Perform the wound fix operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`WoundFixDefinitionOptions`, **required**): Value for options.
+    - `options` (`WoundFixDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `WoundFixDefinition`
+    - `WoundFixDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.ZoneType -->
 #### `ccb.content.ZoneType(options)` {#ccbplatformcontent-zonetype}
@@ -1760,9 +1760,9 @@ Perform the wound fix operation on `CcbPlatformContent`.
 Perform the zone type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ZoneTypeDefinitionOptions`, **required**): Value for options.
+    - `options` (`ZoneTypeDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ZoneTypeDefinition`
+    - `ZoneTypeDefinition`
 
 #### `define_*` Static Configs (`.data.lua`) (70)
 
@@ -1772,9 +1772,9 @@ Perform the zone type operation on `CcbPlatformContent`.
 Load a tracked achievement at its position in Mod data order.
 
 - **Parameters**
-  - `options` (`StaticAchievementOptions`, **required**): Value for options.
+    - `options` (`StaticAchievementOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_addiction_type -->
 #### `ccb.content.define_addiction_type(options)` {#ccbplatformcontent-define_addiction_type}
@@ -1782,9 +1782,9 @@ Load a tracked achievement at its position in Mod data order.
 Define a static addiction type during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticAddictionTypeOptions`, **required**): Value for options.
+    - `options` (`StaticAddictionTypeOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_ammunition_type -->
 #### `ccb.content.define_ammunition_type(options)` {#ccbplatformcontent-define_ammunition_type}
@@ -1792,9 +1792,9 @@ Define a static addiction type during ordered data loading.
 Perform the define ammunition type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedAmmunitionTypeOptions`, **required**): Value for options.
+    - `options` (`OrderedAmmunitionTypeOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_ascii_art -->
 #### `ccb.content.define_ascii_art(options)` {#ccbplatformcontent-define_ascii_art}
@@ -1802,9 +1802,9 @@ Perform the define ammunition type operation on `CcbPlatformContent`.
 Define ASCII art in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticAsciiArtOptions`, **required**): Value for options.
+    - `options` (`StaticAsciiArtOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_camp_migration -->
 #### `ccb.content.define_camp_migration(options)` {#ccbplatformcontent-define_camp_migration}
@@ -1812,9 +1812,9 @@ Define ASCII art in file order during ordered data loading.
 Perform the define camp migration operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`CampMigrationOptions`, **required**): Value for options.
+    - `options` (`CampMigrationOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_character_modifier -->
 #### `ccb.content.define_character_modifier(options)` {#ccbplatformcontent-define_character_modifier}
@@ -1822,9 +1822,9 @@ Perform the define camp migration operation on `CcbPlatformContent`.
 Perform the define character modifier operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`NativeCharacterModifierOptions`, **required**): Value for options.
+    - `options` (`NativeCharacterModifierOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_city_building -->
 #### `ccb.content.define_city_building(options)` {#ccbplatformcontent-define_city_building}
@@ -1832,9 +1832,9 @@ Perform the define character modifier operation on `CcbPlatformContent`.
 Define a city building in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticCityBuildingOptions`, **required**): Value for options.
+    - `options` (`StaticCityBuildingOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_climate_station -->
 #### `ccb.content.define_climate_station(options)` {#ccbplatformcontent-define_climate_station}
@@ -1842,9 +1842,9 @@ Define a city building in file order during ordered data loading.
 Perform the define climate station operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ClimateStationOptions`, **required**): Value for options.
+    - `options` (`ClimateStationOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_conduct -->
 #### `ccb.content.define_conduct(options)` {#ccbplatformcontent-define_conduct}
@@ -1852,9 +1852,9 @@ Perform the define climate station operation on `CcbPlatformContent`.
 Load a tracked conduct at its position in Mod data order.
 
 - **Parameters**
-  - `options` (`StaticAchievementOptions`, **required**): Value for options.
+    - `options` (`StaticAchievementOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_construction -->
 #### `ccb.content.define_construction(options)` {#ccbplatformcontent-define_construction}
@@ -1862,9 +1862,9 @@ Load a tracked conduct at its position in Mod data order.
 Define a construction and its inline requirements in ordered data.
 
 - **Parameters**
-  - `options` (`StaticConstructionOptions`, **required**): Value for options.
+    - `options` (`StaticConstructionOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Define a static construction in .data.lua)
 
   ```lua
@@ -1883,9 +1883,9 @@ Define a construction and its inline requirements in ordered data.
 Contribute dialogue in native Mod data order, appending to existing topics with the same id.
 
 - **Parameters**
-  - `options` (`StaticDialogueTopicOptions`, **required**): Value for options.
+    - `options` (`StaticDialogueTopicOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Define a static dialogue topic in .data.lua)
 
   ```lua
@@ -1905,9 +1905,9 @@ Contribute dialogue in native Mod data order, appending to existing topics with 
 Set the initial value and native type of an external option during ordered data loading.
 
 - **Parameters**
-  - `options` (`ExternalOptionDefinitionOptions`, **required**): Value for options.
+    - `options` (`ExternalOptionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_fault -->
 #### `ccb.content.define_fault(options)` {#ccbplatformcontent-define_fault}
@@ -1915,9 +1915,9 @@ Set the initial value and native type of an external option during ordered data 
 Define a fault at its position during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticFaultOptions`, **required**): Value for options.
+    - `options` (`StaticFaultOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_fault_fix -->
 #### `ccb.content.define_fault_fix(options)` {#ccbplatformcontent-define_fault_fix}
@@ -1925,9 +1925,9 @@ Define a fault at its position during ordered data loading.
 Define a repair at its position during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticFaultFixOptions`, **required**): Value for options.
+    - `options` (`StaticFaultFixOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_field_type -->
 #### `ccb.content.define_field_type(options)` {#ccbplatformcontent-define_field_type}
@@ -1935,9 +1935,9 @@ Define a repair at its position during ordered data loading.
 Define a field at its position during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticFieldTypeOptions`, **required**): Value for options.
+    - `options` (`StaticFieldTypeOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_fixed_overmap_special -->
 #### `ccb.content.define_fixed_overmap_special(options)` {#ccbplatformcontent-define_fixed_overmap_special}
@@ -1945,9 +1945,9 @@ Define a field at its position during ordered data loading.
 Define a fixed-layout overmap special in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticFixedOvermapSpecialOptions`, **required**): Value for options.
+    - `options` (`StaticFixedOvermapSpecialOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_forest_biome_component -->
 #### `ccb.content.define_forest_biome_component(options)` {#ccbplatformcontent-define_forest_biome_component}
@@ -1955,9 +1955,9 @@ Define a fixed-layout overmap special in file order during ordered data loading.
 Perform the define forest biome component operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`StaticForestBiomeComponent`, **required**): Value for options.
+    - `options` (`StaticForestBiomeComponent`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_forest_biome_mapgen -->
 #### `ccb.content.define_forest_biome_mapgen(options)` {#ccbplatformcontent-define_forest_biome_mapgen}
@@ -1965,9 +1965,9 @@ Perform the define forest biome component operation on `CcbPlatformContent`.
 Perform the define forest biome mapgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`StaticForestBiomeMapgen`, **required**): Value for options.
+    - `options` (`StaticForestBiomeMapgen`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_furniture -->
 #### `ccb.content.define_furniture(options)` {#ccbplatformcontent-define_furniture}
@@ -1975,9 +1975,9 @@ Perform the define forest biome mapgen operation on `CcbPlatformContent`.
 Define native furniture in ordered data.
 
 - **Parameters**
-  - `options` (`StaticFurnitureOptions`, **required**): Value for options.
+    - `options` (`StaticFurnitureOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_harvest -->
 #### `ccb.content.define_harvest(options)` {#ccbplatformcontent-define_harvest}
@@ -1985,9 +1985,9 @@ Define native furniture in ordered data.
 Define or extend a harvest list in ordered data.
 
 - **Parameters**
-  - `options` (`StaticHarvestOptions`, **required**): Value for options.
+    - `options` (`StaticHarvestOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_item -->
 #### `ccb.content.define_item(options)` {#ccbplatformcontent-define_item}
@@ -1995,9 +1995,9 @@ Define or extend a harvest list in ordered data.
 Register an item in the Mod's ordered data load, preserving native inheritance and finalization.
 
 - **Parameters**
-  - `options` (`StaticItemOptions`, **required**): Value for options.
+    - `options` (`StaticItemOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Define a static item in .data.lua)
 
   ```lua
@@ -2018,9 +2018,9 @@ Register an item in the Mod's ordered data load, preserving native inheritance a
 Define an item action name at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`ItemActionDefinitionOptions`, **required**): Value for options.
+    - `options` (`ItemActionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_magic_type -->
 #### `ccb.content.define_magic_type(options)` {#ccbplatformcontent-define_magic_type}
@@ -2028,9 +2028,9 @@ Define an item action name at its ordered position during native content loading
 Perform the define magic type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedMagicType`, **required**): Value for options.
+    - `options` (`OrderedMagicType`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_map_extra -->
 #### `ccb.content.define_map_extra(options)` {#ccbplatformcontent-define_map_extra}
@@ -2038,9 +2038,9 @@ Perform the define magic type operation on `CcbPlatformContent`.
 Perform the define map extra operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedMapExtraOptions`, **required**): Value for options.
+    - `options` (`OrderedMapExtraOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_map_extra_collection -->
 #### `ccb.content.define_map_extra_collection(options)` {#ccbplatformcontent-define_map_extra_collection}
@@ -2048,9 +2048,9 @@ Perform the define map extra operation on `CcbPlatformContent`.
 Perform the define map extra collection operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedMapExtraCollectionOptions`, **required**): Value for options.
+    - `options` (`OrderedMapExtraCollectionOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mapgen -->
 #### `ccb.content.define_mapgen(options)` {#ccbplatformcontent-define_mapgen}
@@ -2058,9 +2058,9 @@ Perform the define map extra collection operation on `CcbPlatformContent`.
 Register mapgen during the Mod's ordered data load.
 
 - **Parameters**
-  - `options` (`StaticMapgenDefinitionOptions`, **required**): Value for options.
+    - `options` (`StaticMapgenDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mapgen_palette -->
 #### `ccb.content.define_mapgen_palette(options)` {#ccbplatformcontent-define_mapgen_palette}
@@ -2068,9 +2068,9 @@ Register mapgen during the Mod's ordered data load.
 Register a palette during the Mod's ordered data load.
 
 - **Parameters**
-  - `options` (`StaticMapgenPaletteOptions`, **required**): Value for options.
+    - `options` (`StaticMapgenPaletteOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_martial_art -->
 #### `ccb.content.define_martial_art(options)` {#ccbplatformcontent-define_martial_art}
@@ -2078,9 +2078,9 @@ Register a palette during the Mod's ordered data load.
 Load a martial art style in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticMartialArtOptions`, **required**): Value for options.
+    - `options` (`StaticMartialArtOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mission -->
 #### `ccb.content.define_mission(options)` {#ccbplatformcontent-define_mission}
@@ -2088,9 +2088,9 @@ Load a martial art style in file order during ordered data loading.
 Load a mission type at its position in native content order.
 
 - **Parameters**
-  - `options` (`StaticMissionOptions`, **required**): Value for options.
+    - `options` (`StaticMissionOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mod_migration -->
 #### `ccb.content.define_mod_migration(options)` {#ccbplatformcontent-define_mod_migration}
@@ -2098,9 +2098,9 @@ Load a mission type at its position in native content order.
 Perform the define mod migration operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`ModMigrationDefinitionOptions`, **required**): Value for options.
+    - `options` (`ModMigrationDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_monster -->
 #### `ccb.content.define_monster(options)` {#ccbplatformcontent-define_monster}
@@ -2108,9 +2108,9 @@ Perform the define mod migration operation on `CcbPlatformContent`.
 Register a monster during ordered Mod data loading, using native inheritance and finalization.
 
 - **Parameters**
-  - `options` (`StaticMonsterOptions`, **required**): Value for options.
+    - `options` (`StaticMonsterOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Define a static monster in .data.lua)
 
   ```lua
@@ -2130,9 +2130,9 @@ Register a monster during ordered Mod data loading, using native inheritance and
 Register a monster attack in file order so later monster definitions can clone and override it.
 
 - **Parameters**
-  - `options` (`StaticMonsterAttackOverride`, **required**): Value for options.
+    - `options` (`StaticMonsterAttackOverride`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_monster_faction -->
 #### `ccb.content.define_monster_faction(options)` {#ccbplatformcontent-define_monster_faction}
@@ -2140,9 +2140,9 @@ Register a monster attack in file order so later monster definitions can clone a
 Define a monster faction in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticMonsterFactionOptions`, **required**): Value for options.
+    - `options` (`StaticMonsterFactionOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mutable_overmap_special -->
 #### `ccb.content.define_mutable_overmap_special(options)` {#ccbplatformcontent-define_mutable_overmap_special}
@@ -2150,9 +2150,9 @@ Define a monster faction in file order during ordered data loading.
 Define a mutable overmap special in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticMutableOvermapSpecialOptions`, **required**): Value for options.
+    - `options` (`StaticMutableOvermapSpecialOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mutation -->
 #### `ccb.content.define_mutation(options)` {#ccbplatformcontent-define_mutation}
@@ -2160,9 +2160,9 @@ Define a mutable overmap special in file order during ordered data loading.
 Register a mutation during ordered Mod data loading, preserving native inheritance.
 
 - **Parameters**
-  - `options` (`StaticMutationOptions`, **required**): Value for options.
+    - `options` (`StaticMutationOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mutation_type -->
 #### `ccb.content.define_mutation_type(options)` {#ccbplatformcontent-define_mutation_type}
@@ -2170,9 +2170,9 @@ Register a mutation during ordered Mod data loading, preserving native inheritan
 Define a mutation type in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticMutationTypeOptions`, **required**): Value for options.
+    - `options` (`StaticMutationTypeOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_npc -->
 #### `ccb.content.define_npc(options)` {#ccbplatformcontent-define_npc}
@@ -2180,9 +2180,9 @@ Define a mutation type in file order during ordered data loading.
 Define an NPC template at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`StaticNpcOptions`, **required**): Value for options.
+    - `options` (`StaticNpcOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_npc_class -->
 #### `ccb.content.define_npc_class(options)` {#ccbplatformcontent-define_npc_class}
@@ -2190,9 +2190,9 @@ Define an NPC template at its ordered position during native content loading.
 Define an NPC class at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`StaticNpcClassOptions`, **required**): Value for options.
+    - `options` (`StaticNpcClassOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_overmap_terrain -->
 #### `ccb.content.define_overmap_terrain(options)` {#ccbplatformcontent-define_overmap_terrain}
@@ -2200,9 +2200,9 @@ Define an NPC class at its ordered position during native content loading.
 Define an overmap terrain or inheritance template at the Mod's native data load position.
 
 - **Parameters**
-  - `options` (`StaticOvermapTerrainOptions`, **required**): Value for options.
+    - `options` (`StaticOvermapTerrainOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_pet_slot -->
 #### `ccb.content.define_pet_slot(options)` {#ccbplatformcontent-define_pet_slot}
@@ -2210,9 +2210,9 @@ Define an overmap terrain or inheritance template at the Mod's native data load 
 Define a pet equipment slot in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticPetSlotOptions`, **required**): Value for options.
+    - `options` (`StaticPetSlotOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_profession -->
 #### `ccb.content.define_profession(options)` {#ccbplatformcontent-define_profession}
@@ -2220,9 +2220,9 @@ Define a pet equipment slot in file order during ordered data loading.
 Define a profession or hobby at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`StaticProfessionOptions`, **required**): Value for options.
+    - `options` (`StaticProfessionOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_proficiency -->
 #### `ccb.content.define_proficiency(options)` {#ccbplatformcontent-define_proficiency}
@@ -2230,9 +2230,9 @@ Define a profession or hobby at its ordered position during native content loadi
 Define a proficiency at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`StaticProficiencyOptions`, **required**): Value for options.
+    - `options` (`StaticProficiencyOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_proficiency_category -->
 #### `ccb.content.define_proficiency_category(options)` {#ccbplatformcontent-define_proficiency_category}
@@ -2240,9 +2240,9 @@ Define a proficiency at its ordered position during native content loading.
 Define a proficiency category at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`StaticProficiencyCategoryOptions`, **required**): Value for options.
+    - `options` (`StaticProficiencyCategoryOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_recipe_category -->
 #### `ccb.content.define_recipe_category(options)` {#ccbplatformcontent-define_recipe_category}
@@ -2250,9 +2250,9 @@ Define a proficiency category at its ordered position during native content load
 Define or extend a crafting recipe category during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticRecipeCategoryOptions`, **required**): Value for options.
+    - `options` (`StaticRecipeCategoryOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_forest -->
 #### `ccb.content.define_region_settings_forest(options)` {#ccbplatformcontent-define_region_settings_forest}
@@ -2260,9 +2260,9 @@ Define or extend a crafting recipe category during ordered data loading.
 Perform the define region settings forest operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionSettingsForest`, **required**): Value for options.
+    - `options` (`OrderedRegionSettingsForest`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_forest_mapgen -->
 #### `ccb.content.define_region_settings_forest_mapgen(options)` {#ccbplatformcontent-define_region_settings_forest_mapgen}
@@ -2270,9 +2270,9 @@ Perform the define region settings forest operation on `CcbPlatformContent`.
 Perform the define region settings forest mapgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionSettingsForestMapgen`, **required**): Value for options.
+    - `options` (`OrderedRegionSettingsForestMapgen`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_forest_trail -->
 #### `ccb.content.define_region_settings_forest_trail(options)` {#ccbplatformcontent-define_region_settings_forest_trail}
@@ -2280,9 +2280,9 @@ Perform the define region settings forest mapgen operation on `CcbPlatformConten
 Perform the define region settings forest trail operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionSettingsForestTrail`, **required**): Value for options.
+    - `options` (`OrderedRegionSettingsForestTrail`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_lake -->
 #### `ccb.content.define_region_settings_lake(options)` {#ccbplatformcontent-define_region_settings_lake}
@@ -2290,9 +2290,9 @@ Perform the define region settings forest trail operation on `CcbPlatformContent
 Perform the define region settings lake operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionSettingsLake`, **required**): Value for options.
+    - `options` (`OrderedRegionSettingsLake`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_map_extras -->
 #### `ccb.content.define_region_settings_map_extras(options)` {#ccbplatformcontent-define_region_settings_map_extras}
@@ -2300,9 +2300,9 @@ Perform the define region settings lake operation on `CcbPlatformContent`.
 Perform the define region settings map extras operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionSettingsMapExtras`, **required**): Value for options.
+    - `options` (`OrderedRegionSettingsMapExtras`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_ocean -->
 #### `ccb.content.define_region_settings_ocean(options)` {#ccbplatformcontent-define_region_settings_ocean}
@@ -2310,9 +2310,9 @@ Perform the define region settings map extras operation on `CcbPlatformContent`.
 Perform the define region settings ocean operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionSettingsOcean`, **required**): Value for options.
+    - `options` (`OrderedRegionSettingsOcean`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_ravine -->
 #### `ccb.content.define_region_settings_ravine(options)` {#ccbplatformcontent-define_region_settings_ravine}
@@ -2320,9 +2320,9 @@ Perform the define region settings ocean operation on `CcbPlatformContent`.
 Perform the define region settings ravine operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionSettingsRavine`, **required**): Value for options.
+    - `options` (`OrderedRegionSettingsRavine`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_river -->
 #### `ccb.content.define_region_settings_river(options)` {#ccbplatformcontent-define_region_settings_river}
@@ -2330,9 +2330,9 @@ Perform the define region settings ravine operation on `CcbPlatformContent`.
 Perform the define region settings river operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionSettingsRiver`, **required**): Value for options.
+    - `options` (`OrderedRegionSettingsRiver`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_terrain_furniture -->
 #### `ccb.content.define_region_settings_terrain_furniture(options)` {#ccbplatformcontent-define_region_settings_terrain_furniture}
@@ -2340,9 +2340,9 @@ Perform the define region settings river operation on `CcbPlatformContent`.
 Perform the define region settings terrain furniture operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionSettingsTerrainFurniture`, **required**): Value for options.
+    - `options` (`OrderedRegionSettingsTerrainFurniture`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_terrain_furniture -->
 #### `ccb.content.define_region_terrain_furniture(options)` {#ccbplatformcontent-define_region_terrain_furniture}
@@ -2350,9 +2350,9 @@ Perform the define region settings terrain furniture operation on `CcbPlatformCo
 Perform the define region terrain furniture operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedRegionTerrainFurniture`, **required**): Value for options.
+    - `options` (`OrderedRegionTerrainFurniture`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_riding_config -->
 #### `ccb.content.define_riding_config(options)` {#ccbplatformcontent-define_riding_config}
@@ -2360,9 +2360,9 @@ Perform the define region terrain furniture operation on `CcbPlatformContent`.
 Configure mounted riding balance and proficiency parameters during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticRidingConfigOptions`, **required**): Value for options.
+    - `options` (`StaticRidingConfigOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_scenario -->
 #### `ccb.content.define_scenario(options)` {#ccbplatformcontent-define_scenario}
@@ -2370,9 +2370,9 @@ Configure mounted riding balance and proficiency parameters during ordered data 
 Load a scenario at its original position among core or Mod definitions.
 
 - **Parameters**
-  - `options` (`StaticScenarioOptions`, **required**): Value for options.
+    - `options` (`StaticScenarioOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_spell -->
 #### `ccb.content.define_spell(options)` {#ccbplatformcontent-define_spell}
@@ -2380,9 +2380,9 @@ Load a scenario at its original position among core or Mod definitions.
 Define a spell with a native effect at its ordered position during content loading.
 
 - **Parameters**
-  - `options` (`StaticSpellOptions`, **required**): Value for options.
+    - `options` (`StaticSpellOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_start_location -->
 #### `ccb.content.define_start_location(options)` {#ccbplatformcontent-define_start_location}
@@ -2390,9 +2390,9 @@ Define a spell with a native effect at its ordered position during content loadi
 Define a start location at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`StaticStartLocationOptions`, **required**): Value for options.
+    - `options` (`StaticStartLocationOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_technique -->
 #### `ccb.content.define_technique(options)` {#ccbplatformcontent-define_technique}
@@ -2400,9 +2400,9 @@ Define a start location at its ordered position during native content loading.
 Load a martial technique with native rules at this definition's position in Mod data order.
 
 - **Parameters**
-  - `options` (`StaticTechniqueOptions`, **required**): Value for options.
+    - `options` (`StaticTechniqueOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_ter_furn_migration -->
 #### `ccb.content.define_ter_furn_migration(options)` {#ccbplatformcontent-define_ter_furn_migration}
@@ -2410,9 +2410,9 @@ Load a martial technique with native rules at this definition's position in Mod 
 Define a terrain or furniture migration mapping during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticTerFurnMigrationOptions`, **required**): Value for options.
+    - `options` (`StaticTerFurnMigrationOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_terrain -->
 #### `ccb.content.define_terrain(options)` {#ccbplatformcontent-define_terrain}
@@ -2420,9 +2420,9 @@ Define a terrain or furniture migration mapping during ordered data loading.
 Define native terrain in ordered data.
 
 - **Parameters**
-  - `options` (`StaticTerrainOptions`, **required**): Value for options.
+    - `options` (`StaticTerrainOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_trait_group -->
 #### `ccb.content.define_trait_group(options)` {#ccbplatformcontent-define_trait_group}
@@ -2430,9 +2430,9 @@ Define native terrain in ordered data.
 Append a trait group definition in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticTraitGroupOptions`, **required**): Value for options.
+    - `options` (`StaticTraitGroupOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_trait_migration -->
 #### `ccb.content.define_trait_migration(options)` {#ccbplatformcontent-define_trait_migration}
@@ -2440,9 +2440,9 @@ Append a trait group definition in file order during ordered data loading.
 Perform the define trait migration operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`TraitMigrationOptions`, **required**): Value for options.
+    - `options` (`TraitMigrationOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_trap -->
 #### `ccb.content.define_trap(options)` {#ccbplatformcontent-define_trap}
@@ -2450,9 +2450,9 @@ Perform the define trait migration operation on `CcbPlatformContent`.
 Define a trap at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`StaticTrapOptions`, **required**): Value for options.
+    - `options` (`StaticTrapOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_vehicle -->
 #### `ccb.content.define_vehicle(options)` {#ccbplatformcontent-define_vehicle}
@@ -2460,9 +2460,9 @@ Define a trap at its ordered position during native content loading.
 Define a vehicle prototype at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`StaticVehicleOptions`, **required**): Value for options.
+    - `options` (`StaticVehicleOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_vehicle_group -->
 #### `ccb.content.define_vehicle_group(options)` {#ccbplatformcontent-define_vehicle_group}
@@ -2470,9 +2470,9 @@ Define a vehicle prototype at its ordered position during native content loading
 Append weighted vehicle entries in file order during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticVehicleGroupOptions`, **required**): Value for options.
+    - `options` (`StaticVehicleGroupOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_vehicle_part -->
 #### `ccb.content.define_vehicle_part(options)` {#ccbplatformcontent-define_vehicle_part}
@@ -2480,9 +2480,9 @@ Append weighted vehicle entries in file order during ordered data loading.
 Define a vehicle part at its ordered position during native content loading.
 
 - **Parameters**
-  - `options` (`StaticVehiclePartOptions`, **required**): Value for options.
+    - `options` (`StaticVehiclePartOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_vehicle_part_location -->
 #### `ccb.content.define_vehicle_part_location(options)` {#ccbplatformcontent-define_vehicle_part_location}
@@ -2490,9 +2490,9 @@ Define a vehicle part at its ordered position during native content loading.
 Perform the define vehicle part location operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`OrderedVehiclePartLocationOptions`, **required**): Value for options.
+    - `options` (`OrderedVehiclePartLocationOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_weakpoint_set -->
 #### `ccb.content.define_weakpoint_set(options)` {#ccbplatformcontent-define_weakpoint_set}
@@ -2500,9 +2500,9 @@ Perform the define vehicle part location operation on `CcbPlatformContent`.
 Define a weakpoint set at its position during ordered data loading.
 
 - **Parameters**
-  - `options` (`StaticWeakpointSetOptions`, **required**): Value for options.
+    - `options` (`StaticWeakpointSetOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.define_widget -->
 #### `ccb.content.define_widget(options)` {#ccbplatformcontent-define_widget}
@@ -2510,9 +2510,9 @@ Define a weakpoint set at its position during ordered data loading.
 Define a widget with display variables and conditional clauses in ordered data.
 
 - **Parameters**
-  - `options` (`StaticWidgetOptions`, **required**): Value for options.
+    - `options` (`StaticWidgetOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 #### `edit_*` Edit Existing Content (121)
 
@@ -2522,9 +2522,9 @@ Define a widget with display variables and conditional clauses in ordered data.
 Perform the edit activity type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Activity-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Activity-type id staged earlier by this Mod.
 - **Returns**
-  - `ActivityTypeDefinition`
+    - `ActivityTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_addiction_type -->
 #### `ccb.content.edit_addiction_type(id)` {#ccbplatformcontent-edit_addiction_type}
@@ -2532,9 +2532,9 @@ Perform the edit activity type operation on `CcbPlatformContent`.
 Perform the edit addiction type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Addiction-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Addiction-type id staged earlier by this Mod.
 - **Returns**
-  - `AddictionTypeDefinition`
+    - `AddictionTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_ammo_effect -->
 #### `ccb.content.edit_ammo_effect(id)` {#ccbplatformcontent-edit_ammo_effect}
@@ -2542,9 +2542,9 @@ Perform the edit addiction type operation on `CcbPlatformContent`.
 Perform the edit ammo effect operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Ammunition-effect id staged earlier by this Mod.
+    - `id` (`string`, **required**): Ammunition-effect id staged earlier by this Mod.
 - **Returns**
-  - `AmmoEffectDefinition`
+    - `AmmoEffectDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_ammunition_type -->
 #### `ccb.content.edit_ammunition_type(id)` {#ccbplatformcontent-edit_ammunition_type}
@@ -2552,9 +2552,9 @@ Perform the edit ammo effect operation on `CcbPlatformContent`.
 Perform the edit ammunition type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Ammunition-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Ammunition-type id staged earlier by this Mod.
 - **Returns**
-  - `AmmunitionTypeDefinition`
+    - `AmmunitionTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_anatomy -->
 #### `ccb.content.edit_anatomy(id)` {#ccbplatformcontent-edit_anatomy}
@@ -2562,9 +2562,9 @@ Perform the edit ammunition type operation on `CcbPlatformContent`.
 Perform the edit anatomy operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Anatomy id staged earlier by this Mod.
+    - `id` (`string`, **required**): Anatomy id staged earlier by this Mod.
 - **Returns**
-  - `AnatomyDefinition`
+    - `AnatomyDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_ascii_art -->
 #### `ccb.content.edit_ascii_art(id)` {#ccbplatformcontent-edit_ascii_art}
@@ -2572,9 +2572,9 @@ Perform the edit anatomy operation on `CcbPlatformContent`.
 Perform the edit ascii art operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): ASCII-art id staged earlier by this Mod.
+    - `id` (`string`, **required**): ASCII-art id staged earlier by this Mod.
 - **Returns**
-  - `AsciiArtDefinition`
+    - `AsciiArtDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_attack_vector -->
 #### `ccb.content.edit_attack_vector(id)` {#ccbplatformcontent-edit_attack_vector}
@@ -2582,9 +2582,9 @@ Perform the edit ascii art operation on `CcbPlatformContent`.
 Perform the edit attack vector operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Attack-vector id staged earlier by this Mod.
+    - `id` (`string`, **required**): Attack-vector id staged earlier by this Mod.
 - **Returns**
-  - `AttackVectorDefinition`
+    - `AttackVectorDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_bash_damage_profile -->
 #### `ccb.content.edit_bash_damage_profile(id)` {#ccbplatformcontent-edit_bash_damage_profile}
@@ -2592,9 +2592,9 @@ Perform the edit attack vector operation on `CcbPlatformContent`.
 Perform the edit bash damage profile operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Bash-damage profile id staged earlier by this Mod.
+    - `id` (`string`, **required**): Bash-damage profile id staged earlier by this Mod.
 - **Returns**
-  - `BashDamageProfileDefinition`
+    - `BashDamageProfileDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_behavior -->
 #### `ccb.content.edit_behavior(id)` {#ccbplatformcontent-edit_behavior}
@@ -2602,9 +2602,9 @@ Perform the edit bash damage profile operation on `CcbPlatformContent`.
 Perform the edit behavior operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Behavior id staged earlier by this Mod.
+    - `id` (`string`, **required**): Behavior id staged earlier by this Mod.
 - **Returns**
-  - `BehaviorDefinition`
+    - `BehaviorDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_bionic -->
 #### `ccb.content.edit_bionic(id)` {#ccbplatformcontent-edit_bionic}
@@ -2612,9 +2612,9 @@ Perform the edit behavior operation on `CcbPlatformContent`.
 Perform the edit bionic operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_body_graph -->
 #### `ccb.content.edit_body_graph(id)` {#ccbplatformcontent-edit_body_graph}
@@ -2622,9 +2622,9 @@ Perform the edit bionic operation on `CcbPlatformContent`.
 Perform the edit body graph operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): BodyGraph id staged earlier by this Mod.
+    - `id` (`string`, **required**): BodyGraph id staged earlier by this Mod.
 - **Returns**
-  - `BodyGraphDefinition`
+    - `BodyGraphDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_body_part -->
 #### `ccb.content.edit_body_part(id)` {#ccbplatformcontent-edit_body_part}
@@ -2632,9 +2632,9 @@ Perform the edit body graph operation on `CcbPlatformContent`.
 Perform the edit body part operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): BodyPart id staged earlier by this Mod.
+    - `id` (`string`, **required**): BodyPart id staged earlier by this Mod.
 - **Returns**
-  - `BodyPartDefinition`
+    - `BodyPartDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_character_modifier -->
 #### `ccb.content.edit_character_modifier(id)` {#ccbplatformcontent-edit_character_modifier}
@@ -2642,9 +2642,9 @@ Perform the edit body part operation on `CcbPlatformContent`.
 Perform the edit character modifier operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Character-modifier id staged earlier by this Mod.
+    - `id` (`string`, **required**): Character-modifier id staged earlier by this Mod.
 - **Returns**
-  - `CharacterModifierDefinition`
+    - `CharacterModifierDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_city -->
 #### `ccb.content.edit_city(id)` {#ccbplatformcontent-edit_city}
@@ -2652,9 +2652,9 @@ Perform the edit character modifier operation on `CcbPlatformContent`.
 Perform the edit city operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): City id staged earlier by this Mod.
+    - `id` (`string`, **required**): City id staged earlier by this Mod.
 - **Returns**
-  - `CityDefinition`
+    - `CityDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_climbing_aid -->
 #### `ccb.content.edit_climbing_aid(id)` {#ccbplatformcontent-edit_climbing_aid}
@@ -2662,9 +2662,9 @@ Perform the edit city operation on `CcbPlatformContent`.
 Perform the edit climbing aid operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Climbing-aid id staged earlier by this Mod.
+    - `id` (`string`, **required**): Climbing-aid id staged earlier by this Mod.
 - **Returns**
-  - `ClimbingAidDefinition`
+    - `ClimbingAidDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_clothing_mod -->
 #### `ccb.content.edit_clothing_mod(id)` {#ccbplatformcontent-edit_clothing_mod}
@@ -2672,9 +2672,9 @@ Perform the edit climbing aid operation on `CcbPlatformContent`.
 Perform the edit clothing mod operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Clothing-modification id staged earlier by this Mod.
+    - `id` (`string`, **required**): Clothing-modification id staged earlier by this Mod.
 - **Returns**
-  - `ClothingModDefinition`
+    - `ClothingModDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_connect_group -->
 #### `ccb.content.edit_connect_group(id)` {#ccbplatformcontent-edit_connect_group}
@@ -2682,9 +2682,9 @@ Perform the edit clothing mod operation on `CcbPlatformContent`.
 Perform the edit connect group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Connect-group id staged earlier by this Mod.
+    - `id` (`string`, **required**): Connect-group id staged earlier by this Mod.
 - **Returns**
-  - `ConnectGroupDefinition`
+    - `ConnectGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_construction_category -->
 #### `ccb.content.edit_construction_category(id)` {#ccbplatformcontent-edit_construction_category}
@@ -2692,9 +2692,9 @@ Perform the edit connect group operation on `CcbPlatformContent`.
 Perform the edit construction category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Construction-category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Construction-category id staged earlier by this Mod.
 - **Returns**
-  - `ConstructionCategoryDefinition`
+    - `ConstructionCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_construction_group -->
 #### `ccb.content.edit_construction_group(id)` {#ccbplatformcontent-edit_construction_group}
@@ -2702,9 +2702,9 @@ Perform the edit construction category operation on `CcbPlatformContent`.
 Perform the edit construction group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Construction-group id staged earlier by this Mod.
+    - `id` (`string`, **required**): Construction-group id staged earlier by this Mod.
 - **Returns**
-  - `ConstructionGroupDefinition`
+    - `ConstructionGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_damage_info_order -->
 #### `ccb.content.edit_damage_info_order(id)` {#ccbplatformcontent-edit_damage_info_order}
@@ -2712,9 +2712,9 @@ Perform the edit construction group operation on `CcbPlatformContent`.
 Perform the edit damage info order operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Damage-info order id staged earlier by this Mod.
+    - `id` (`string`, **required**): Damage-info order id staged earlier by this Mod.
 - **Returns**
-  - `DamageInfoOrderDefinition`
+    - `DamageInfoOrderDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_damage_type -->
 #### `ccb.content.edit_damage_type(id)` {#ccbplatformcontent-edit_damage_type}
@@ -2722,9 +2722,9 @@ Perform the edit damage info order operation on `CcbPlatformContent`.
 Perform the edit damage type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Damage type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Damage type id staged earlier by this Mod.
 - **Returns**
-  - `DamageTypeDefinition`
+    - `DamageTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_dimension -->
 #### `ccb.content.edit_dimension(id)` {#ccbplatformcontent-edit_dimension}
@@ -2732,9 +2732,9 @@ Perform the edit damage type operation on `CcbPlatformContent`.
 Perform the edit dimension operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Dimension id staged earlier by this Mod.
+    - `id` (`string`, **required**): Dimension id staged earlier by this Mod.
 - **Returns**
-  - `DimensionDefinition`
+    - `DimensionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_dimension_region_layout -->
 #### `ccb.content.edit_dimension_region_layout(id)` {#ccbplatformcontent-edit_dimension_region_layout}
@@ -2742,9 +2742,9 @@ Perform the edit dimension operation on `CcbPlatformContent`.
 Perform the edit dimension region layout operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Dimension-region-layout id staged earlier by this Mod.
+    - `id` (`string`, **required**): Dimension-region-layout id staged earlier by this Mod.
 - **Returns**
-  - `DimensionRegionLayoutDefinition`
+    - `DimensionRegionLayoutDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_disease_type -->
 #### `ccb.content.edit_disease_type(id)` {#ccbplatformcontent-edit_disease_type}
@@ -2752,9 +2752,9 @@ Perform the edit dimension region layout operation on `CcbPlatformContent`.
 Perform the edit disease type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Disease-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Disease-type id staged earlier by this Mod.
 - **Returns**
-  - `DiseaseTypeDefinition`
+    - `DiseaseTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_effect_type -->
 #### `ccb.content.edit_effect_type(id)` {#ccbplatformcontent-edit_effect_type}
@@ -2762,9 +2762,9 @@ Perform the edit disease type operation on `CcbPlatformContent`.
 Perform the edit effect type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): EffectType id staged earlier by this Mod.
+    - `id` (`string`, **required**): EffectType id staged earlier by this Mod.
 - **Returns**
-  - `EffectTypeDefinition`
+    - `EffectTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_emission -->
 #### `ccb.content.edit_emission(id)` {#ccbplatformcontent-edit_emission}
@@ -2772,9 +2772,9 @@ Perform the edit effect type operation on `CcbPlatformContent`.
 Perform the edit emission operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Emission id staged earlier by this Mod.
+    - `id` (`string`, **required**): Emission id staged earlier by this Mod.
 - **Returns**
-  - `EmissionDefinition`
+    - `EmissionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_enchantment -->
 #### `ccb.content.edit_enchantment(id)` {#ccbplatformcontent-edit_enchantment}
@@ -2782,9 +2782,9 @@ Perform the edit emission operation on `CcbPlatformContent`.
 Perform the edit enchantment operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_end_screen -->
 #### `ccb.content.edit_end_screen(id)` {#ccbplatformcontent-edit_end_screen}
@@ -2792,9 +2792,9 @@ Perform the edit enchantment operation on `CcbPlatformContent`.
 Perform the edit end screen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): End-screen id staged earlier by this Mod.
+    - `id` (`string`, **required**): End-screen id staged earlier by this Mod.
 - **Returns**
-  - `EndScreenDefinition`
+    - `EndScreenDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_event_statistic -->
 #### `ccb.content.edit_event_statistic(id)` {#ccbplatformcontent-edit_event_statistic}
@@ -2802,9 +2802,9 @@ Perform the edit end screen operation on `CcbPlatformContent`.
 Perform the edit event statistic operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_event_transformation -->
 #### `ccb.content.edit_event_transformation(id)` {#ccbplatformcontent-edit_event_transformation}
@@ -2812,9 +2812,9 @@ Perform the edit event statistic operation on `CcbPlatformContent`.
 Perform the edit event transformation operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_explosion_light -->
 #### `ccb.content.edit_explosion_light(id)` {#ccbplatformcontent-edit_explosion_light}
@@ -2822,9 +2822,9 @@ Perform the edit event transformation operation on `CcbPlatformContent`.
 Perform the edit explosion light operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Explosion-light id staged earlier by this Mod.
+    - `id` (`string`, **required**): Explosion-light id staged earlier by this Mod.
 - **Returns**
-  - `ExplosionLightDefinition`
+    - `ExplosionLightDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_faction_mission -->
 #### `ccb.content.edit_faction_mission(id)` {#ccbplatformcontent-edit_faction_mission}
@@ -2832,9 +2832,9 @@ Perform the edit explosion light operation on `CcbPlatformContent`.
 Perform the edit faction mission operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Faction-mission id staged earlier by this Mod.
+    - `id` (`string`, **required**): Faction-mission id staged earlier by this Mod.
 - **Returns**
-  - `FactionMissionDefinition`
+    - `FactionMissionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_fault_group -->
 #### `ccb.content.edit_fault_group(id)` {#ccbplatformcontent-edit_fault_group}
@@ -2842,9 +2842,9 @@ Perform the edit faction mission operation on `CcbPlatformContent`.
 Perform the edit fault group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Fault-group id staged earlier by this Mod.
+    - `id` (`string`, **required**): Fault-group id staged earlier by this Mod.
 - **Returns**
-  - `FaultGroupDefinition`
+    - `FaultGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_field_type -->
 #### `ccb.content.edit_field_type(id)` {#ccbplatformcontent-edit_field_type}
@@ -2852,9 +2852,9 @@ Perform the edit fault group operation on `CcbPlatformContent`.
 Perform the edit field type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): FieldType id staged earlier by this Mod.
+    - `id` (`string`, **required**): FieldType id staged earlier by this Mod.
 - **Returns**
-  - `FieldTypeDefinition`
+    - `FieldTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_forest_biome_component -->
 #### `ccb.content.edit_forest_biome_component(id)` {#ccbplatformcontent-edit_forest_biome_component}
@@ -2862,9 +2862,9 @@ Perform the edit field type operation on `CcbPlatformContent`.
 Perform the edit forest biome component operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Forest-biome-component id staged earlier by this Mod.
+    - `id` (`string`, **required**): Forest-biome-component id staged earlier by this Mod.
 - **Returns**
-  - `ForestBiomeComponentDefinition`
+    - `ForestBiomeComponentDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_forest_biome_mapgen -->
 #### `ccb.content.edit_forest_biome_mapgen(id)` {#ccbplatformcontent-edit_forest_biome_mapgen}
@@ -2872,9 +2872,9 @@ Perform the edit forest biome component operation on `CcbPlatformContent`.
 Perform the edit forest biome mapgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Forest-biome-mapgen id staged earlier by this Mod.
+    - `id` (`string`, **required**): Forest-biome-mapgen id staged earlier by this Mod.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`
+    - `ForestBiomeMapgenDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_harvest -->
 #### `ccb.content.edit_harvest(id)` {#ccbplatformcontent-edit_harvest}
@@ -2882,9 +2882,9 @@ Perform the edit forest biome mapgen operation on `CcbPlatformContent`.
 Perform the edit harvest operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Harvest-list id staged earlier by this Mod.
+    - `id` (`string`, **required**): Harvest-list id staged earlier by this Mod.
 - **Returns**
-  - `HarvestDefinition`
+    - `HarvestDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_harvest_drop_type -->
 #### `ccb.content.edit_harvest_drop_type(id)` {#ccbplatformcontent-edit_harvest_drop_type}
@@ -2892,9 +2892,9 @@ Perform the edit harvest operation on `CcbPlatformContent`.
 Perform the edit harvest drop type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Harvest-drop type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Harvest-drop type id staged earlier by this Mod.
 - **Returns**
-  - `HarvestDropTypeDefinition`
+    - `HarvestDropTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_help_topic -->
 #### `ccb.content.edit_help_topic(id)` {#ccbplatformcontent-edit_help_topic}
@@ -2902,9 +2902,9 @@ Perform the edit harvest drop type operation on `CcbPlatformContent`.
 Perform the edit help topic operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Help-topic id staged earlier by this Mod.
+    - `id` (`string`, **required**): Help-topic id staged earlier by this Mod.
 - **Returns**
-  - `HelpTopicDefinition`
+    - `HelpTopicDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_item -->
 #### `ccb.content.edit_item(id)` {#ccbplatformcontent-edit_item}
@@ -2912,9 +2912,9 @@ Perform the edit help topic operation on `CcbPlatformContent`.
 Perform the edit item operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Item id staged earlier by this Mod in the current candidate.
+    - `id` (`string`, **required**): Item id staged earlier by this Mod in the current candidate.
 - **Returns**
-  - `ItemDefinition`
+    - `ItemDefinition`
 - **Example** (Edit an existing item without replacing it)
 
   ```lua
@@ -2930,9 +2930,9 @@ Perform the edit item operation on `CcbPlatformContent`.
 Perform the edit item category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Item-category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Item-category id staged earlier by this Mod.
 - **Returns**
-  - `ItemCategoryDefinition`
+    - `ItemCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_item_group -->
 #### `ccb.content.edit_item_group(id)` {#ccbplatformcontent-edit_item_group}
@@ -2940,9 +2940,9 @@ Perform the edit item category operation on `CcbPlatformContent`.
 Perform the edit item group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): ItemGroup id staged earlier by this Mod.
+    - `id` (`string`, **required**): ItemGroup id staged earlier by this Mod.
 - **Returns**
-  - `ItemGroupDefinition`
+    - `ItemGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_json_flag -->
 #### `ccb.content.edit_json_flag(id)` {#ccbplatformcontent-edit_json_flag}
@@ -2950,9 +2950,9 @@ Perform the edit item group operation on `CcbPlatformContent`.
 Perform the edit json flag operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): JSON flag id staged earlier by this Mod.
+    - `id` (`string`, **required**): JSON flag id staged earlier by this Mod.
 - **Returns**
-  - `JsonFlagDefinition`
+    - `JsonFlagDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_limb_score -->
 #### `ccb.content.edit_limb_score(id)` {#ccbplatformcontent-edit_limb_score}
@@ -2960,9 +2960,9 @@ Perform the edit json flag operation on `CcbPlatformContent`.
 Perform the edit limb score operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Limb-score id staged earlier by this Mod.
+    - `id` (`string`, **required**): Limb-score id staged earlier by this Mod.
 - **Returns**
-  - `LimbScoreDefinition`
+    - `LimbScoreDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_magic_type -->
 #### `ccb.content.edit_magic_type(id)` {#ccbplatformcontent-edit_magic_type}
@@ -2970,9 +2970,9 @@ Perform the edit limb score operation on `CcbPlatformContent`.
 Perform the edit magic type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Magic-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Magic-type id staged earlier by this Mod.
 - **Returns**
-  - `MagicTypeDefinition`
+    - `MagicTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_map_extra_collection -->
 #### `ccb.content.edit_map_extra_collection(id)` {#ccbplatformcontent-edit_map_extra_collection}
@@ -2980,9 +2980,9 @@ Perform the edit magic type operation on `CcbPlatformContent`.
 Perform the edit map extra collection operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Map-extra collection id staged earlier by this Mod.
+    - `id` (`string`, **required**): Map-extra collection id staged earlier by this Mod.
 - **Returns**
-  - `MapExtraCollectionDefinition`
+    - `MapExtraCollectionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_martial_art -->
 #### `ccb.content.edit_martial_art(id)` {#ccbplatformcontent-edit_martial_art}
@@ -2990,9 +2990,9 @@ Perform the edit map extra collection operation on `CcbPlatformContent`.
 Perform the edit martial art operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Martial-art id staged earlier by this Mod.
+    - `id` (`string`, **required**): Martial-art id staged earlier by this Mod.
 - **Returns**
-  - `MartialArtDefinition`
+    - `MartialArtDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_material -->
 #### `ccb.content.edit_material(id)` {#ccbplatformcontent-edit_material}
@@ -3000,9 +3000,9 @@ Perform the edit martial art operation on `CcbPlatformContent`.
 Perform the edit material operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Material id staged earlier by this Mod.
+    - `id` (`string`, **required**): Material id staged earlier by this Mod.
 - **Returns**
-  - `MaterialDefinition`
+    - `MaterialDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mission -->
 #### `ccb.content.edit_mission(id)` {#ccbplatformcontent-edit_mission}
@@ -3010,9 +3010,9 @@ Perform the edit material operation on `CcbPlatformContent`.
 Perform the edit mission operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_monster -->
 #### `ccb.content.edit_monster(id)` {#ccbplatformcontent-edit_monster}
@@ -3020,9 +3020,9 @@ Perform the edit mission operation on `CcbPlatformContent`.
 Perform the edit monster operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Monster id staged earlier by this Mod.
+    - `id` (`string`, **required**): Monster id staged earlier by this Mod.
 - **Returns**
-  - `MonsterDefinition`
+    - `MonsterDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_monster_attack -->
 #### `ccb.content.edit_monster_attack(id)` {#ccbplatformcontent-edit_monster_attack}
@@ -3030,9 +3030,9 @@ Perform the edit monster operation on `CcbPlatformContent`.
 Perform the edit monster attack operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): MonsterAttack id staged earlier by this Mod.
+    - `id` (`string`, **required**): MonsterAttack id staged earlier by this Mod.
 - **Returns**
-  - `MonsterAttackDefinition`
+    - `MonsterAttackDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_monster_faction -->
 #### `ccb.content.edit_monster_faction(id)` {#ccbplatformcontent-edit_monster_faction}
@@ -3040,9 +3040,9 @@ Perform the edit monster attack operation on `CcbPlatformContent`.
 Perform the edit monster faction operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Monster-faction id staged earlier by this Mod.
+    - `id` (`string`, **required**): Monster-faction id staged earlier by this Mod.
 - **Returns**
-  - `MonsterFactionDefinition`
+    - `MonsterFactionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_monster_flag -->
 #### `ccb.content.edit_monster_flag(id)` {#ccbplatformcontent-edit_monster_flag}
@@ -3050,9 +3050,9 @@ Perform the edit monster faction operation on `CcbPlatformContent`.
 Perform the edit monster flag operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Monster-flag id staged earlier by this Mod.
+    - `id` (`string`, **required**): Monster-flag id staged earlier by this Mod.
 - **Returns**
-  - `MonsterFlagDefinition`
+    - `MonsterFlagDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mood_face -->
 #### `ccb.content.edit_mood_face(id)` {#ccbplatformcontent-edit_mood_face}
@@ -3060,9 +3060,9 @@ Perform the edit monster flag operation on `CcbPlatformContent`.
 Perform the edit mood face operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Mood-face id staged earlier by this Mod.
+    - `id` (`string`, **required**): Mood-face id staged earlier by this Mod.
 - **Returns**
-  - `MoodFaceDefinition`
+    - `MoodFaceDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_morale_type -->
 #### `ccb.content.edit_morale_type(id)` {#ccbplatformcontent-edit_morale_type}
@@ -3070,9 +3070,9 @@ Perform the edit mood face operation on `CcbPlatformContent`.
 Perform the edit morale type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Morale-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Morale-type id staged earlier by this Mod.
 - **Returns**
-  - `MoraleTypeDefinition`
+    - `MoraleTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_movement_mode -->
 #### `ccb.content.edit_movement_mode(id)` {#ccbplatformcontent-edit_movement_mode}
@@ -3080,9 +3080,9 @@ Perform the edit morale type operation on `CcbPlatformContent`.
 Perform the edit movement mode operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Movement-mode id staged earlier by this Mod.
+    - `id` (`string`, **required**): Movement-mode id staged earlier by this Mod.
 - **Returns**
-  - `MovementModeDefinition`
+    - `MovementModeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mutation -->
 #### `ccb.content.edit_mutation(id)` {#ccbplatformcontent-edit_mutation}
@@ -3090,9 +3090,9 @@ Perform the edit movement mode operation on `CcbPlatformContent`.
 Perform the edit mutation operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mutation_category -->
 #### `ccb.content.edit_mutation_category(id)` {#ccbplatformcontent-edit_mutation_category}
@@ -3100,9 +3100,9 @@ Perform the edit mutation operation on `CcbPlatformContent`.
 Perform the edit mutation category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Mutation-category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Mutation-category id staged earlier by this Mod.
 - **Returns**
-  - `MutationCategoryDefinition`
+    - `MutationCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mutation_type -->
 #### `ccb.content.edit_mutation_type(id)` {#ccbplatformcontent-edit_mutation_type}
@@ -3110,9 +3110,9 @@ Perform the edit mutation category operation on `CcbPlatformContent`.
 Perform the edit mutation type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Mutation-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Mutation-type id staged earlier by this Mod.
 - **Returns**
-  - `MutationTypeDefinition`
+    - `MutationTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_named_color -->
 #### `ccb.content.edit_named_color(name)` {#ccbplatformcontent-edit_named_color}
@@ -3120,9 +3120,9 @@ Perform the edit mutation type operation on `CcbPlatformContent`.
 Perform the edit named color operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `name` (`string`, **required**): Named-color identity staged earlier by this Mod.
+    - `name` (`string`, **required**): Named-color identity staged earlier by this Mod.
 - **Returns**
-  - `NamedColorDefinition`
+    - `NamedColorDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_nested_recipe_category -->
 #### `ccb.content.edit_nested_recipe_category(id)` {#ccbplatformcontent-edit_nested_recipe_category}
@@ -3130,9 +3130,9 @@ Perform the edit named color operation on `CcbPlatformContent`.
 Perform the edit nested recipe category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Nested recipe-category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Nested recipe-category id staged earlier by this Mod.
 - **Returns**
-  - `NestedRecipeCategoryDefinition`
+    - `NestedRecipeCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_omt_placeholder -->
 #### `ccb.content.edit_omt_placeholder(id)` {#ccbplatformcontent-edit_omt_placeholder}
@@ -3140,9 +3140,9 @@ Perform the edit nested recipe category operation on `CcbPlatformContent`.
 Perform the edit omt placeholder operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Overmap-terrain-placeholder id staged earlier by this Mod.
+    - `id` (`string`, **required**): Overmap-terrain-placeholder id staged earlier by this Mod.
 - **Returns**
-  - `OmtPlaceholderDefinition`
+    - `OmtPlaceholderDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_option_slider -->
 #### `ccb.content.edit_option_slider(id)` {#ccbplatformcontent-edit_option_slider}
@@ -3150,9 +3150,9 @@ Perform the edit omt placeholder operation on `CcbPlatformContent`.
 Perform the edit option slider operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Option-slider id staged earlier by this Mod.
+    - `id` (`string`, **required**): Option-slider id staged earlier by this Mod.
 - **Returns**
-  - `OptionSliderDefinition`
+    - `OptionSliderDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_overlay_order -->
 #### `ccb.content.edit_overlay_order()` {#ccbplatformcontent-edit_overlay_order}
@@ -3160,9 +3160,9 @@ Perform the edit option slider operation on `CcbPlatformContent`.
 Perform the edit overlay order operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `OverlayOrderDefinition`: Clone of the global overlay-order singleton staged earlier by this Mod.
+    - `OverlayOrderDefinition`: Clone of the global overlay-order singleton staged earlier by this Mod.
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_overmap_land_use_code -->
 #### `ccb.content.edit_overmap_land_use_code(id)` {#ccbplatformcontent-edit_overmap_land_use_code}
@@ -3170,9 +3170,9 @@ Perform the edit overlay order operation on `CcbPlatformContent`.
 Perform the edit overmap land use code operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Overmap land-use id staged earlier by this Mod.
+    - `id` (`string`, **required**): Overmap land-use id staged earlier by this Mod.
 - **Returns**
-  - `OvermapLandUseCodeDefinition`
+    - `OvermapLandUseCodeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_overmap_location -->
 #### `ccb.content.edit_overmap_location(id)` {#ccbplatformcontent-edit_overmap_location}
@@ -3180,9 +3180,9 @@ Perform the edit overmap land use code operation on `CcbPlatformContent`.
 Perform the edit overmap location operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Overmap-location id staged earlier by this Mod.
+    - `id` (`string`, **required**): Overmap-location id staged earlier by this Mod.
 - **Returns**
-  - `OvermapLocationDefinition`
+    - `OvermapLocationDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_overmap_vision -->
 #### `ccb.content.edit_overmap_vision(id)` {#ccbplatformcontent-edit_overmap_vision}
@@ -3190,9 +3190,9 @@ Perform the edit overmap location operation on `CcbPlatformContent`.
 Perform the edit overmap vision operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Overmap-vision id staged earlier by this Mod.
+    - `id` (`string`, **required**): Overmap-vision id staged earlier by this Mod.
 - **Returns**
-  - `OvermapVisionDefinition`
+    - `OvermapVisionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_playlist -->
 #### `ccb.content.edit_playlist(id)` {#ccbplatformcontent-edit_playlist}
@@ -3200,9 +3200,9 @@ Perform the edit overmap vision operation on `CcbPlatformContent`.
 Perform the edit playlist operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Playlist id staged earlier by this Mod.
+    - `id` (`string`, **required**): Playlist id staged earlier by this Mod.
 - **Returns**
-  - `PlaylistDefinition`
+    - `PlaylistDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_post_process_generator -->
 #### `ccb.content.edit_post_process_generator(id)` {#ccbplatformcontent-edit_post_process_generator}
@@ -3210,9 +3210,9 @@ Perform the edit playlist operation on `CcbPlatformContent`.
 Perform the edit post process generator operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_profession -->
 #### `ccb.content.edit_profession(id)` {#ccbplatformcontent-edit_profession}
@@ -3220,9 +3220,9 @@ Perform the edit post process generator operation on `CcbPlatformContent`.
 Perform the edit profession operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_profession_group -->
 #### `ccb.content.edit_profession_group(id)` {#ccbplatformcontent-edit_profession_group}
@@ -3230,9 +3230,9 @@ Perform the edit profession operation on `CcbPlatformContent`.
 Perform the edit profession group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Profession-group id staged earlier by this Mod.
+    - `id` (`string`, **required**): Profession-group id staged earlier by this Mod.
 - **Returns**
-  - `ProfessionGroupDefinition`
+    - `ProfessionGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_profession_item_bonus -->
 #### `ccb.content.edit_profession_item_bonus(id)` {#ccbplatformcontent-edit_profession_item_bonus}
@@ -3240,9 +3240,9 @@ Perform the edit profession group operation on `CcbPlatformContent`.
 Perform the edit profession item bonus operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_profession_item_substitution -->
 #### `ccb.content.edit_profession_item_substitution(id)` {#ccbplatformcontent-edit_profession_item_substitution}
@@ -3250,9 +3250,9 @@ Perform the edit profession item bonus operation on `CcbPlatformContent`.
 Perform the edit profession item substitution operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_proficiency -->
 #### `ccb.content.edit_proficiency(id)` {#ccbplatformcontent-edit_proficiency}
@@ -3260,9 +3260,9 @@ Perform the edit profession item substitution operation on `CcbPlatformContent`.
 Perform the edit proficiency operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Proficiency id staged earlier by this Mod.
+    - `id` (`string`, **required**): Proficiency id staged earlier by this Mod.
 - **Returns**
-  - `ProficiencyDefinition`
+    - `ProficiencyDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_proficiency_category -->
 #### `ccb.content.edit_proficiency_category(id)` {#ccbplatformcontent-edit_proficiency_category}
@@ -3270,9 +3270,9 @@ Perform the edit proficiency operation on `CcbPlatformContent`.
 Perform the edit proficiency category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Proficiency-category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Proficiency-category id staged earlier by this Mod.
 - **Returns**
-  - `ProficiencyCategoryDefinition`
+    - `ProficiencyCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_recipe -->
 #### `ccb.content.edit_recipe(id)` {#ccbplatformcontent-edit_recipe}
@@ -3280,9 +3280,9 @@ Perform the edit proficiency category operation on `CcbPlatformContent`.
 Perform the edit recipe operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Recipe id staged earlier by this Mod in the current candidate.
+    - `id` (`string`, **required**): Recipe id staged earlier by this Mod in the current candidate.
 - **Returns**
-  - `RecipeDefinition`
+    - `RecipeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_recipe_category -->
 #### `ccb.content.edit_recipe_category(id)` {#ccbplatformcontent-edit_recipe_category}
@@ -3290,9 +3290,9 @@ Perform the edit recipe operation on `CcbPlatformContent`.
 Perform the edit recipe category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Recipe-category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Recipe-category id staged earlier by this Mod.
 - **Returns**
-  - `RecipeCategoryDefinition`
+    - `RecipeCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_recipe_group -->
 #### `ccb.content.edit_recipe_group(id)` {#ccbplatformcontent-edit_recipe_group}
@@ -3300,9 +3300,9 @@ Perform the edit recipe category operation on `CcbPlatformContent`.
 Perform the edit recipe group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Recipe-group id staged earlier by this Mod.
+    - `id` (`string`, **required**): Recipe-group id staged earlier by this Mod.
 - **Returns**
-  - `RecipeGroupDefinition`
+    - `RecipeGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings -->
 #### `ccb.content.edit_region_settings(id)` {#ccbplatformcontent-edit_region_settings}
@@ -3310,9 +3310,9 @@ Perform the edit recipe group operation on `CcbPlatformContent`.
 Perform the edit region settings operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsDefinition`
+    - `RegionSettingsDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_city -->
 #### `ccb.content.edit_region_settings_city(id)` {#ccbplatformcontent-edit_region_settings_city}
@@ -3320,9 +3320,9 @@ Perform the edit region settings operation on `CcbPlatformContent`.
 Perform the edit region settings city operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-city id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-city id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsCityDefinition`
+    - `RegionSettingsCityDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_forest -->
 #### `ccb.content.edit_region_settings_forest(id)` {#ccbplatformcontent-edit_region_settings_forest}
@@ -3330,9 +3330,9 @@ Perform the edit region settings city operation on `CcbPlatformContent`.
 Perform the edit region settings forest operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-forest id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-forest id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsForestDefinition`
+    - `RegionSettingsForestDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_forest_mapgen -->
 #### `ccb.content.edit_region_settings_forest_mapgen(id)` {#ccbplatformcontent-edit_region_settings_forest_mapgen}
@@ -3340,9 +3340,9 @@ Perform the edit region settings forest operation on `CcbPlatformContent`.
 Perform the edit region settings forest mapgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-forest-mapgen id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-forest-mapgen id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsForestMapgenDefinition`
+    - `RegionSettingsForestMapgenDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_forest_trail -->
 #### `ccb.content.edit_region_settings_forest_trail(id)` {#ccbplatformcontent-edit_region_settings_forest_trail}
@@ -3350,9 +3350,9 @@ Perform the edit region settings forest mapgen operation on `CcbPlatformContent`
 Perform the edit region settings forest trail operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-forest-trail id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-forest-trail id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`
+    - `RegionSettingsForestTrailDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_highway -->
 #### `ccb.content.edit_region_settings_highway(id)` {#ccbplatformcontent-edit_region_settings_highway}
@@ -3360,9 +3360,9 @@ Perform the edit region settings forest trail operation on `CcbPlatformContent`.
 Perform the edit region settings highway operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-highway id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-highway id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`
+    - `RegionSettingsHighwayDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_lake -->
 #### `ccb.content.edit_region_settings_lake(id)` {#ccbplatformcontent-edit_region_settings_lake}
@@ -3370,9 +3370,9 @@ Perform the edit region settings highway operation on `CcbPlatformContent`.
 Perform the edit region settings lake operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-lake id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-lake id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsLakeDefinition`
+    - `RegionSettingsLakeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_map_extras -->
 #### `ccb.content.edit_region_settings_map_extras(id)` {#ccbplatformcontent-edit_region_settings_map_extras}
@@ -3380,9 +3380,9 @@ Perform the edit region settings lake operation on `CcbPlatformContent`.
 Perform the edit region settings map extras operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-map-extras id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-map-extras id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsMapExtrasDefinition`
+    - `RegionSettingsMapExtrasDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_ocean -->
 #### `ccb.content.edit_region_settings_ocean(id)` {#ccbplatformcontent-edit_region_settings_ocean}
@@ -3390,9 +3390,9 @@ Perform the edit region settings map extras operation on `CcbPlatformContent`.
 Perform the edit region settings ocean operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-ocean id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-ocean id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsOceanDefinition`
+    - `RegionSettingsOceanDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_ravine -->
 #### `ccb.content.edit_region_settings_ravine(id)` {#ccbplatformcontent-edit_region_settings_ravine}
@@ -3400,9 +3400,9 @@ Perform the edit region settings ocean operation on `CcbPlatformContent`.
 Perform the edit region settings ravine operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-ravine id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-ravine id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsRavineDefinition`
+    - `RegionSettingsRavineDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_river -->
 #### `ccb.content.edit_region_settings_river(id)` {#ccbplatformcontent-edit_region_settings_river}
@@ -3410,9 +3410,9 @@ Perform the edit region settings ravine operation on `CcbPlatformContent`.
 Perform the edit region settings river operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-river id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-river id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsRiverDefinition`
+    - `RegionSettingsRiverDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_terrain_furniture -->
 #### `ccb.content.edit_region_settings_terrain_furniture(id)` {#ccbplatformcontent-edit_region_settings_terrain_furniture}
@@ -3420,9 +3420,9 @@ Perform the edit region settings river operation on `CcbPlatformContent`.
 Perform the edit region settings terrain furniture operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-settings-terrain-furniture id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-settings-terrain-furniture id staged earlier by this Mod.
 - **Returns**
-  - `RegionSettingsTerrainFurnitureDefinition`
+    - `RegionSettingsTerrainFurnitureDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_terrain_furniture -->
 #### `ccb.content.edit_region_terrain_furniture(id)` {#ccbplatformcontent-edit_region_terrain_furniture}
@@ -3430,9 +3430,9 @@ Perform the edit region settings terrain furniture operation on `CcbPlatformCont
 Perform the edit region terrain furniture operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Region-terrain-furniture id staged earlier by this Mod.
+    - `id` (`string`, **required**): Region-terrain-furniture id staged earlier by this Mod.
 - **Returns**
-  - `RegionTerrainFurnitureDefinition`
+    - `RegionTerrainFurnitureDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_relic_procgen -->
 #### `ccb.content.edit_relic_procgen(id)` {#ccbplatformcontent-edit_relic_procgen}
@@ -3440,9 +3440,9 @@ Perform the edit region terrain furniture operation on `CcbPlatformContent`.
 Perform the edit relic procgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_requirement -->
 #### `ccb.content.edit_requirement(id)` {#ccbplatformcontent-edit_requirement}
@@ -3450,9 +3450,9 @@ Perform the edit relic procgen operation on `CcbPlatformContent`.
 Perform the edit requirement operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Reusable requirement id staged earlier by this Mod.
+    - `id` (`string`, **required**): Reusable requirement id staged earlier by this Mod.
 - **Returns**
-  - `RequirementDefinition`
+    - `RequirementDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_rotatable_symbol -->
 #### `ccb.content.edit_rotatable_symbol(key)` {#ccbplatformcontent-edit_rotatable_symbol}
@@ -3460,9 +3460,9 @@ Perform the edit requirement operation on `CcbPlatformContent`.
 Perform the edit rotatable symbol operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `key` (`string`, **required**): First glyph of a rotatable-symbol group staged earlier by this Mod.
+    - `key` (`string`, **required**): First glyph of a rotatable-symbol group staged earlier by this Mod.
 - **Returns**
-  - `RotatableSymbolDefinition`
+    - `RotatableSymbolDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_scent_type -->
 #### `ccb.content.edit_scent_type(id)` {#ccbplatformcontent-edit_scent_type}
@@ -3470,9 +3470,9 @@ Perform the edit rotatable symbol operation on `CcbPlatformContent`.
 Perform the edit scent type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Scent-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Scent-type id staged earlier by this Mod.
 - **Returns**
-  - `ScentTypeDefinition`
+    - `ScentTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_score -->
 #### `ccb.content.edit_score(id)` {#ccbplatformcontent-edit_score}
@@ -3480,9 +3480,9 @@ Perform the edit scent type operation on `CcbPlatformContent`.
 Perform the edit score operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Score id staged earlier by this Mod.
+    - `id` (`string`, **required**): Score id staged earlier by this Mod.
 - **Returns**
-  - `ScoreDefinition`
+    - `ScoreDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_skill -->
 #### `ccb.content.edit_skill(id)` {#ccbplatformcontent-edit_skill}
@@ -3490,9 +3490,9 @@ Perform the edit score operation on `CcbPlatformContent`.
 Perform the edit skill operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Skill id staged earlier by this Mod.
+    - `id` (`string`, **required**): Skill id staged earlier by this Mod.
 - **Returns**
-  - `SkillDefinition`
+    - `SkillDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_skill_display -->
 #### `ccb.content.edit_skill_display(id)` {#ccbplatformcontent-edit_skill_display}
@@ -3500,9 +3500,9 @@ Perform the edit skill operation on `CcbPlatformContent`.
 Perform the edit skill display operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Skill display-category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Skill display-category id staged earlier by this Mod.
 - **Returns**
-  - `SkillDisplayDefinition`
+    - `SkillDisplayDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_snippet_category -->
 #### `ccb.content.edit_snippet_category(id)` {#ccbplatformcontent-edit_snippet_category}
@@ -3510,9 +3510,9 @@ Perform the edit skill display operation on `CcbPlatformContent`.
 Perform the edit snippet category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Snippet-category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Snippet-category id staged earlier by this Mod.
 - **Returns**
-  - `SnippetCategoryDefinition`
+    - `SnippetCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_species -->
 #### `ccb.content.edit_species(id)` {#ccbplatformcontent-edit_species}
@@ -3520,9 +3520,9 @@ Perform the edit snippet category operation on `CcbPlatformContent`.
 Perform the edit species operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Species id staged earlier by this Mod.
+    - `id` (`string`, **required**): Species id staged earlier by this Mod.
 - **Returns**
-  - `SpeciesDefinition`
+    - `SpeciesDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_speech_pool -->
 #### `ccb.content.edit_speech_pool(id)` {#ccbplatformcontent-edit_speech_pool}
@@ -3530,9 +3530,9 @@ Perform the edit species operation on `CcbPlatformContent`.
 Perform the edit speech pool operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Speech-pool id staged earlier by this Mod.
+    - `id` (`string`, **required**): Speech-pool id staged earlier by this Mod.
 - **Returns**
-  - `SpeechPoolDefinition`
+    - `SpeechPoolDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_speed_description -->
 #### `ccb.content.edit_speed_description(id)` {#ccbplatformcontent-edit_speed_description}
@@ -3540,9 +3540,9 @@ Perform the edit speech pool operation on `CcbPlatformContent`.
 Perform the edit speed description operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Speed-description id staged earlier by this Mod.
+    - `id` (`string`, **required**): Speed-description id staged earlier by this Mod.
 - **Returns**
-  - `SpeedDescriptionDefinition`
+    - `SpeedDescriptionDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_spell -->
 #### `ccb.content.edit_spell(id)` {#ccbplatformcontent-edit_spell}
@@ -3550,9 +3550,9 @@ Perform the edit speed description operation on `CcbPlatformContent`.
 Perform the edit spell operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_start_location -->
 #### `ccb.content.edit_start_location(id)` {#ccbplatformcontent-edit_start_location}
@@ -3560,9 +3560,9 @@ Perform the edit spell operation on `CcbPlatformContent`.
 Perform the edit start location operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Start-location id staged earlier by this Mod.
+    - `id` (`string`, **required**): Start-location id staged earlier by this Mod.
 - **Returns**
-  - `StartLocationDefinition`
+    - `StartLocationDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_sub_body_part -->
 #### `ccb.content.edit_sub_body_part(id)` {#ccbplatformcontent-edit_sub_body_part}
@@ -3570,9 +3570,9 @@ Perform the edit start location operation on `CcbPlatformContent`.
 Perform the edit sub body part operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): SubBodyPart id staged earlier by this Mod.
+    - `id` (`string`, **required**): SubBodyPart id staged earlier by this Mod.
 - **Returns**
-  - `SubBodyPartDefinition`
+    - `SubBodyPartDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_technique -->
 #### `ccb.content.edit_technique(id)` {#ccbplatformcontent-edit_technique}
@@ -3580,9 +3580,9 @@ Perform the edit sub body part operation on `CcbPlatformContent`.
 Perform the edit technique operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Technique id staged earlier by this Mod.
+    - `id` (`string`, **required**): Technique id staged earlier by this Mod.
 - **Returns**
-  - `TechniqueDefinition`
+    - `TechniqueDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_terrain_transform -->
 #### `ccb.content.edit_terrain_transform(id)` {#ccbplatformcontent-edit_terrain_transform}
@@ -3590,9 +3590,9 @@ Perform the edit technique operation on `CcbPlatformContent`.
 Perform the edit terrain transform operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_tool_quality -->
 #### `ccb.content.edit_tool_quality(id)` {#ccbplatformcontent-edit_tool_quality}
@@ -3600,9 +3600,9 @@ Perform the edit terrain transform operation on `CcbPlatformContent`.
 Perform the edit tool quality operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Tool-quality id staged earlier by this Mod.
+    - `id` (`string`, **required**): Tool-quality id staged earlier by this Mod.
 - **Returns**
-  - `ToolQualityDefinition`
+    - `ToolQualityDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_group -->
 #### `ccb.content.edit_vehicle_group(id)` {#ccbplatformcontent-edit_vehicle_group}
@@ -3610,9 +3610,9 @@ Perform the edit tool quality operation on `CcbPlatformContent`.
 Perform the edit vehicle group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Vehicle-group id staged earlier by this Mod.
+    - `id` (`string`, **required**): Vehicle-group id staged earlier by this Mod.
 - **Returns**
-  - `VehicleGroupDefinition`
+    - `VehicleGroupDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_part_category -->
 #### `ccb.content.edit_vehicle_part_category(id)` {#ccbplatformcontent-edit_vehicle_part_category}
@@ -3620,9 +3620,9 @@ Perform the edit vehicle group operation on `CcbPlatformContent`.
 Perform the edit vehicle part category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Vehicle-part category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Vehicle-part category id staged earlier by this Mod.
 - **Returns**
-  - `VehiclePartCategoryDefinition`
+    - `VehiclePartCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_part_location -->
 #### `ccb.content.edit_vehicle_part_location(id)` {#ccbplatformcontent-edit_vehicle_part_location}
@@ -3630,9 +3630,9 @@ Perform the edit vehicle part category operation on `CcbPlatformContent`.
 Perform the edit vehicle part location operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Vehicle-part location id staged earlier by this Mod.
+    - `id` (`string`, **required**): Vehicle-part location id staged earlier by this Mod.
 - **Returns**
-  - `VehiclePartLocationDefinition`
+    - `VehiclePartLocationDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_placement -->
 #### `ccb.content.edit_vehicle_placement(id)` {#ccbplatformcontent-edit_vehicle_placement}
@@ -3640,9 +3640,9 @@ Perform the edit vehicle part location operation on `CcbPlatformContent`.
 Perform the edit vehicle placement operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_spawn -->
 #### `ccb.content.edit_vehicle_spawn(id)` {#ccbplatformcontent-edit_vehicle_spawn}
@@ -3650,9 +3650,9 @@ Perform the edit vehicle placement operation on `CcbPlatformContent`.
 Perform the edit vehicle spawn operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vitamin -->
 #### `ccb.content.edit_vitamin(id)` {#ccbplatformcontent-edit_vitamin}
@@ -3660,9 +3660,9 @@ Perform the edit vehicle spawn operation on `CcbPlatformContent`.
 Perform the edit vitamin operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Vitamin id staged earlier by this Mod.
+    - `id` (`string`, **required**): Vitamin id staged earlier by this Mod.
 - **Returns**
-  - `VitaminDefinition`
+    - `VitaminDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_weakpoint_set -->
 #### `ccb.content.edit_weakpoint_set(id)` {#ccbplatformcontent-edit_weakpoint_set}
@@ -3670,9 +3670,9 @@ Perform the edit vitamin operation on `CcbPlatformContent`.
 Perform the edit weakpoint set operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): WeakpointSet id staged earlier by this Mod.
+    - `id` (`string`, **required**): WeakpointSet id staged earlier by this Mod.
 - **Returns**
-  - `WeakpointSetDefinition`
+    - `WeakpointSetDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_weapon_category -->
 #### `ccb.content.edit_weapon_category(id)` {#ccbplatformcontent-edit_weapon_category}
@@ -3680,9 +3680,9 @@ Perform the edit weakpoint set operation on `CcbPlatformContent`.
 Perform the edit weapon category operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Weapon-category id staged earlier by this Mod.
+    - `id` (`string`, **required**): Weapon-category id staged earlier by this Mod.
 - **Returns**
-  - `WeaponCategoryDefinition`
+    - `WeaponCategoryDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_weather_type -->
 #### `ccb.content.edit_weather_type(id)` {#ccbplatformcontent-edit_weather_type}
@@ -3690,9 +3690,9 @@ Perform the edit weapon category operation on `CcbPlatformContent`.
 Perform the edit weather type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Weather-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Weather-type id staged earlier by this Mod.
 - **Returns**
-  - `WeatherTypeDefinition`
+    - `WeatherTypeDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_widget -->
 #### `ccb.content.edit_widget(id)` {#ccbplatformcontent-edit_widget}
@@ -3700,9 +3700,9 @@ Perform the edit weather type operation on `CcbPlatformContent`.
 Perform the edit widget operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_wound -->
 #### `ccb.content.edit_wound(id)` {#ccbplatformcontent-edit_wound}
@@ -3710,9 +3710,9 @@ Perform the edit widget operation on `CcbPlatformContent`.
 Perform the edit wound operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Wound id staged earlier by this Mod.
+    - `id` (`string`, **required**): Wound id staged earlier by this Mod.
 - **Returns**
-  - `WoundDefinition`
+    - `WoundDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_wound_fix -->
 #### `ccb.content.edit_wound_fix(id)` {#ccbplatformcontent-edit_wound_fix}
@@ -3720,9 +3720,9 @@ Perform the edit wound operation on `CcbPlatformContent`.
 Perform the edit wound fix operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Wound-fix id staged earlier by this Mod.
+    - `id` (`string`, **required**): Wound-fix id staged earlier by this Mod.
 - **Returns**
-  - `WoundFixDefinition`
+    - `WoundFixDefinition`
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_zone_type -->
 #### `ccb.content.edit_zone_type(id)` {#ccbplatformcontent-edit_zone_type}
@@ -3730,9 +3730,9 @@ Perform the edit wound fix operation on `CcbPlatformContent`.
 Perform the edit zone type operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Zone-type id staged earlier by this Mod.
+    - `id` (`string`, **required**): Zone-type id staged earlier by this Mod.
 - **Returns**
-  - `ZoneTypeDefinition`
+    - `ZoneTypeDefinition`
 
 #### `upsert_*` Update or Create (10)
 
@@ -3742,9 +3742,9 @@ Perform the edit zone type operation on `CcbPlatformContent`.
 Registers an ammunition type in Mod load order, preserving fields from later JSON overlays.
 
 - **Parameters**
-  - `definition` (`AmmunitionTypeDefinition`, **required**): Value for definition.
+    - `definition` (`AmmunitionTypeDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_construction_group -->
 #### `ccb.content.upsert_construction_group(definition)` {#ccbplatformcontent-upsert_construction_group}
@@ -3752,9 +3752,9 @@ Registers an ammunition type in Mod load order, preserving fields from later JSO
 Register a construction group shared by optional Mods at this Mod's load position.
 
 - **Parameters**
-  - `definition` (`ConstructionGroupDefinition`, **required**): Value for definition.
+    - `definition` (`ConstructionGroupDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_effect_type -->
 #### `ccb.content.upsert_effect_type(definition)` {#ccbplatformcontent-upsert_effect_type}
@@ -3762,9 +3762,9 @@ Register a construction group shared by optional Mods at this Mod's load positio
 Register an effect type that may also be defined by another Mod. The last registered definition in native Mod load order takes effect.
 
 - **Parameters**
-  - `definition` (`EffectTypeDefinition`, **required**): Value for definition.
+    - `definition` (`EffectTypeDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_emission -->
 #### `ccb.content.upsert_emission(definition)` {#ccbplatformcontent-upsert_emission}
@@ -3772,9 +3772,9 @@ Register an effect type that may also be defined by another Mod. The last regist
 Register an emission shared by optional Mods at this Mod's load position.
 
 - **Parameters**
-  - `definition` (`EmissionDefinition`, **required**): Value for definition.
+    - `definition` (`EmissionDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_enchantment -->
 #### `ccb.content.upsert_enchantment(definition)` {#ccbplatformcontent-upsert_enchantment}
@@ -3782,9 +3782,9 @@ Register an emission shared by optional Mods at this Mod's load position.
 Add or replace an enchantment in active Mod load order.
 
 - **Parameters**
-  - `definition` (`EnchantmentDefinition`, **required**): Value for definition.
+    - `definition` (`EnchantmentDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_item -->
 #### `ccb.content.upsert_item(definition)` {#ccbplatformcontent-upsert_item}
@@ -3792,9 +3792,9 @@ Add or replace an enchantment in active Mod load order.
 Register a complete item or template at this Mod's load position, replacing the existing definition if present.
 
 - **Parameters**
-  - `definition` (`ItemDefinition`, **required**): Value for definition.
+    - `definition` (`ItemDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_item_group -->
 #### `ccb.content.upsert_item_group(definition)` {#ccbplatformcontent-upsert_item_group}
@@ -3802,9 +3802,9 @@ Register a complete item or template at this Mod's load position, replacing the 
 Perform the upsert item group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `definition` (`ItemGroupDefinition`, **required**): Complete group definition. Adds it when absent or replaces it at the owning Mod's load position when present.
+    - `definition` (`ItemGroupDefinition`, **required**): Complete group definition. Adds it when absent or replaces it at the owning Mod's load position when present.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_json_flag -->
 #### `ccb.content.upsert_json_flag(definition)` {#ccbplatformcontent-upsert_json_flag}
@@ -3812,9 +3812,9 @@ Perform the upsert item group operation on `CcbPlatformContent`.
 Registers a shared flag, replacing an earlier Mod's definition if present.
 
 - **Parameters**
-  - `definition` (`JsonFlagDefinition`, **required**): Value for definition.
+    - `definition` (`JsonFlagDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_spell -->
 #### `ccb.content.upsert_spell(definition)` {#ccbplatformcontent-upsert_spell}
@@ -3822,9 +3822,9 @@ Registers a shared flag, replacing an earlier Mod's definition if present.
 Add a spell or replace a definition from the same or an earlier source in Mod load order.
 
 - **Parameters**
-  - `definition` (`SpellDefinition`, **required**): Value for definition.
+    - `definition` (`SpellDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_uncraft -->
 #### `ccb.content.upsert_uncraft(definition)` {#ccbplatformcontent-upsert_uncraft}
@@ -3832,9 +3832,9 @@ Add a spell or replace a definition from the same or an earlier source in Mod lo
 Registers a disassembly definition even if another loaded Mod already defines the result. Nonempty inline requirements replace the matching groups from the previous definition.
 
 - **Parameters**
-  - `definition` (`RecipeDefinition`, **required**): A recipe with `uncraft = true`.
+    - `definition` (`RecipeDefinition`, **required**): A recipe with `uncraft = true`.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 #### Translation & Helper Functions (22)
 
@@ -3844,9 +3844,9 @@ Registers a disassembly definition even if another loaded Mod already defines th
 Perform the add operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `definition` (`PlatformContentDefinition`, **required**): Value for definition.
+    - `definition` (`PlatformContentDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.add_nested_mapgen -->
 #### `ccb.content.add_nested_mapgen(options)` {#ccbplatformcontent-add_nested_mapgen}
@@ -3854,9 +3854,9 @@ Perform the add operation on `CcbPlatformContent`.
 Perform the add nested mapgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`NestedMapgenOptions`, **required**): Value for options.
+    - `options` (`NestedMapgenOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.add_update_mapgen -->
 #### `ccb.content.add_update_mapgen(options)` {#ccbplatformcontent-add_update_mapgen}
@@ -3864,9 +3864,9 @@ Perform the add nested mapgen operation on `CcbPlatformContent`.
 Perform the add update mapgen operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `options` (`UpdateMapgenOptions`, **required**): Value for options.
+    - `options` (`UpdateMapgenOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.append_speech_pool -->
 #### `ccb.content.append_speech_pool(definition)` {#ccbplatformcontent-append_speech_pool}
@@ -3874,9 +3874,9 @@ Perform the add update mapgen operation on `CcbPlatformContent`.
 Appends lines in Mod load order, retaining repeated lines as separate entries.
 
 - **Parameters**
-  - `definition` (`SpeechPoolDefinition`, **required**): Value for definition.
+    - `definition` (`SpeechPoolDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.bind_monster_death -->
 #### `ccb.content.bind_monster_death(monster_id, handler_id)` {#ccbplatformcontent-bind_monster_death}
@@ -3884,10 +3884,10 @@ Appends lines in Mod load order, retaining repeated lines as separate entries.
 Bind an existing monster's Lua death callback without redefining its native stats, attacks, or corpse rules.
 
 - **Parameters**
-  - `monster_id` (`string`, **required**): Native or same-transaction Monster id.
-  - `handler_id` (`string`, **required**): Named handler receiving a CcbMonsterDefinitionDeathPayload.
+    - `monster_id` (`string`, **required**): Native or same-transaction Monster id.
+    - `handler_id` (`string`, **required**): Named handler receiving a CcbMonsterDefinitionDeathPayload.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.edit -->
 #### `ccb.content.edit(definition)` {#ccbplatformcontent-edit}
@@ -3895,9 +3895,9 @@ Bind an existing monster's Lua death callback without redefining its native stat
 Perform the edit operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `definition` (`PlatformContentDefinition`, **required**): Clone of a definition staged earlier by this Mod.
+    - `definition` (`PlatformContentDefinition`, **required**): Clone of a definition staged earlier by this Mod.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.extend_item_group -->
 #### `ccb.content.extend_item_group(definition)` {#ccbplatformcontent-extend_item_group}
@@ -3905,9 +3905,9 @@ Perform the edit operation on `CcbPlatformContent`.
 Perform the extend item group operation on `CcbPlatformContent`.
 
 - **Parameters**
-  - `definition` (`ItemGroupDefinition`, **required**): Entry-only patch for an existing group of the same kind; preserves prior entries and rolls back transactionally.
+    - `definition` (`ItemGroupDefinition`, **required**): Entry-only patch for an existing group of the same kind; preserves prior entries and rolls back transactionally.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.extend_monster_group -->
 #### `ccb.content.extend_monster_group(definition)` {#ccbplatformcontent-extend_monster_group}
@@ -3915,9 +3915,9 @@ Perform the extend item group operation on `CcbPlatformContent`.
 Append entries to an existing group at the owning Mod's load position. An explicit default replaces the earlier default.
 
 - **Parameters**
-  - `definition` (`MonsterGroupDefinition`, **required**): Value for definition.
+    - `definition` (`MonsterGroupDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.extend_overmap_special_flags -->
 #### `ccb.content.extend_overmap_special_flags(id, flags)` {#ccbplatformcontent-extend_overmap_special_flags}
@@ -3925,10 +3925,10 @@ Append entries to an existing group at the owning Mod's load position. An explic
 At bootstrap, append flags to a native special or one staged by this Mod.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing overmap special ID.
-  - `flags` (`string[]`, **required**): Non-empty list of flags to append.
+    - `id` (`string`, **required**): Existing overmap special ID.
+    - `flags` (`string[]`, **required**): Non-empty list of flags to append.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.extend_sidebar -->
 #### `ccb.content.extend_sidebar(id, children)` {#ccbplatformcontent-extend_sidebar}
@@ -3936,10 +3936,10 @@ At bootstrap, append flags to a native special or one staged by this Mod.
 Append widgets to a sidebar at the owning Mod's load position.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `children` (`string[]`, **required**): Value for children.
+    - `id` (`string`, **required**): Value for id.
+    - `children` (`string[]`, **required**): Value for children.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.gendered_line -->
 #### `ccb.content.gendered_line(text, participants)` {#ccbplatformcontent-gendered_line}
@@ -3947,10 +3947,10 @@ Append widgets to a sidebar at the owning Mod's load position.
 Record literal gendered dialogue text for native translation at display time.
 
 - **Parameters**
-  - `text` (`string`, **required**): Value for text.
-  - `participants` (`StaticDialogueParticipant[]`, **required**): Value for participants.
+    - `text` (`string`, **required**): Value for text.
+    - `participants` (`StaticDialogueParticipant[]`, **required**): Value for participants.
 - **Returns**
-  - `StaticDialogueGenderedLine`
+    - `StaticDialogueGenderedLine`
 
 <!-- ccb-lua-function:CcbPlatformContent.is_mod_active -->
 #### `ccb.content.is_mod_active(mod_id)` {#ccbplatformcontent-is_mod_active}
@@ -3958,9 +3958,9 @@ Record literal gendered dialogue text for native translation at display time.
 Check a selected Mod by its stable ID, including data-only Mods. Available during entry loading. A script reload uses the same selection as the loaded world.
 
 - **Parameters**
-  - `mod_id` (`string`, **required**): Value for mod id.
+    - `mod_id` (`string`, **required**): Value for mod id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformContent.merge_requirement -->
 #### `ccb.content.merge_requirement(definition, alternatives)` {#ccbplatformcontent-merge_requirement}
@@ -3968,10 +3968,10 @@ Check a selected Mod by its stable ID, including data-only Mods. Available durin
 Define or change a crafting requirement in Mod load order. Supplied component, tool and quality lists replace the corresponding groups. Omitted lists leave their groups intact. The optional second builder adds choices by group position and has no id or name.
 
 - **Parameters**
-  - `definition` (`RequirementDefinition`, **required**): Value for definition.
-  - `alternatives` (`RequirementDefinition`, optional): Value for alternatives.
+    - `definition` (`RequirementDefinition`, **required**): Value for definition.
+    - `alternatives` (`RequirementDefinition`, optional): Value for alternatives.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.patch_overmap_terrain -->
 #### `ccb.content.patch_overmap_terrain(options)` {#ccbplatformcontent-patch_overmap_terrain}
@@ -3979,9 +3979,9 @@ Define or change a crafting requirement in Mod load order. Supplied component, t
 Apply an inherited terrain patch at the Mod's native data load position.
 
 - **Parameters**
-  - `options` (`OvermapTerrainPatchOptions`, **required**): Value for options.
+    - `options` (`OvermapTerrainPatchOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.patch_profession -->
 #### `ccb.content.patch_profession(id, options)` {#ccbplatformcontent-patch_profession}
@@ -3989,10 +3989,10 @@ Apply an inherited terrain patch at the Mod's native data load position.
 Update the requested fields of the existing profession.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `options` (`ProfessionPatchOptions`, **required**): Value for options.
+    - `id` (`string`, **required**): Value for id.
+    - `options` (`ProfessionPatchOptions`, **required**): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.plural_text -->
 #### `ccb.content.plural_text(singular, plural, context)` {#ccbplatformcontent-plural_text}
@@ -4000,11 +4000,11 @@ Update the requested fields of the existing profession.
 Mark singular/plural static content text. Translation is deferred until native display.
 
 - **Parameters**
-  - `singular` (`string`, **required**): Nonempty source text without NUL.
-  - `plural` (`string`, **required**): Nonempty plural source text without NUL.
-  - `context` (`string`, optional): Translation context without NUL.
+    - `singular` (`string`, **required**): Nonempty source text without NUL.
+    - `plural` (`string`, **required**): Nonempty plural source text without NUL.
+    - `context` (`string`, optional): Translation context without NUL.
 - **Returns**
-  - `LocalizedText`
+    - `LocalizedText`
 - **Example** (Create singular/plural translatable text)
 
   ```lua
@@ -4018,9 +4018,9 @@ Mark singular/plural static content text. Translation is deferred until native d
 Scenario blacklists replace the earlier list at the owning Mod's load position.
 
 - **Parameters**
-  - `definition` (`PlatformContentDefinition`, **required**): Value for definition.
+    - `definition` (`PlatformContentDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.retire_recipe -->
 #### `ccb.content.retire_recipe(id, result)` {#ccbplatformcontent-retire_recipe}
@@ -4028,10 +4028,10 @@ Scenario blacklists replace the earlier list at the owning Mod's load position.
 Retire a recipe in normal Mod load order. Retains its ID and result for native lookup.
 
 - **Parameters**
-  - `id` (`string`, **required**): Stable recipe ID.
-  - `result` (`string`, **required**): Result item ID associated with the retired recipe.
+    - `id` (`string`, **required**): Stable recipe ID.
+    - `result` (`string`, **required**): Result item ID associated with the retired recipe.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.set_martial_art_handler -->
 #### `ccb.content.set_martial_art_handler(id, phase, handler_id)` {#ccbplatformcontent-set_martial_art_handler}
@@ -4039,11 +4039,11 @@ Retire a recipe in normal Mod load order. Retains its ID and result for native l
 Set one lifecycle callback on an already loaded style from an ordered data file. After native effects for the phase, invoke the named handler from this Mod's runtime.
 
 - **Parameters**
-  - `id` (`string`, **required**): Stable style ID.
-  - `phase` (`CcbMartialArtPhase`, **required**): Value for phase.
-  - `handler_id` (`string`, **required**): Named handler receiving CcbMartialArtPhaseContext.
+    - `id` (`string`, **required**): Stable style ID.
+    - `phase` (`CcbMartialArtPhase`, **required**): Value for phase.
+    - `handler_id` (`string`, **required**): Named handler receiving CcbMartialArtPhaseContext.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformContent.text -->
 #### `ccb.content.text(text, context)` {#ccbplatformcontent-text}
@@ -4051,10 +4051,10 @@ Set one lifecycle callback on an already loaded style from an ordered data file.
 Mark static content text for deferred translation, including after language changes.
 
 - **Parameters**
-  - `text` (`string`, **required**): Nonempty source text without NUL.
-  - `context` (`string`, optional): Translation context without NUL.
+    - `text` (`string`, **required**): Nonempty source text without NUL.
+    - `context` (`string`, optional): Translation context without NUL.
 - **Returns**
-  - `LocalizedText`
+    - `LocalizedText`
 - **Example** (Create translatable text)
 
   ```lua
@@ -4068,11 +4068,11 @@ Mark static content text for deferred translation, including after language chan
 Create a native translation value whose source forms are omitted from catalog extraction.
 
 - **Parameters**
-  - `singular` (`string`, **required**): Value for singular.
-  - `plural` (`string`, optional): Value for plural.
-  - `context` (`string`, optional): Value for context.
+    - `singular` (`string`, **required**): Value for singular.
+    - `plural` (`string`, optional): Value for plural.
+    - `context` (`string`, optional): Value for context.
 - **Returns**
-  - `LocalizedText`
+    - `LocalizedText`
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert -->
 #### `ccb.content.upsert(definition)` {#ccbplatformcontent-upsert}
@@ -4080,9 +4080,9 @@ Create a native translation value whose source forms are omitted from catalog ex
 Registers a definition at this Mod's load position, adding it when absent or replacing an earlier definition when present.
 
 - **Parameters**
-  - `definition` (`PlatformContentDefinition`, **required**): Value for definition.
+    - `definition` (`PlatformContentDefinition`, **required**): Value for definition.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 ### ScriptMapgenContext
 
@@ -4099,9 +4099,9 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 Perform the above operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.add_computer_chat_topic -->
 #### `ScriptMapgenContext:add_computer_chat_topic(x, y, topic_id)` {#scriptmapgencontext-add_computer_chat_topic}
@@ -4109,11 +4109,11 @@ Perform the above operation on `ScriptMapgenContext`.
 Perform the add computer chat topic operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `topic_id` (`string`, **required**): Value for topic id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `topic_id` (`string`, **required**): Value for topic id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.add_computer_failure -->
 #### `ScriptMapgenContext:add_computer_failure(x, y, failure)` {#scriptmapgencontext-add_computer_failure}
@@ -4121,11 +4121,11 @@ Perform the add computer chat topic operation on `ScriptMapgenContext`.
 Perform the add computer failure operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `failure` (`string`, **required**): Value for failure.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `failure` (`string`, **required**): Value for failure.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.add_computer_option -->
 #### `ScriptMapgenContext:add_computer_option(x, y, name, action, security)` {#scriptmapgencontext-add_computer_option}
@@ -4133,13 +4133,13 @@ Perform the add computer failure operation on `ScriptMapgenContext`.
 Perform the add computer option operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `name` (`string`, **required**): Value for name.
-  - `action` (`string`, **required**): Value for action.
-  - `security` (`integer`, **required**): Value for security.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `name` (`string`, **required**): Value for name.
+    - `action` (`string`, **required**): Value for action.
+    - `security` (`integer`, **required**): Value for security.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.add_field -->
 #### `ScriptMapgenContext:add_field(x, y, field_id, intensity, age_turns)` {#scriptmapgencontext-add_field}
@@ -4147,13 +4147,13 @@ Perform the add computer option operation on `ScriptMapgenContext`.
 Perform the add field operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `field_id` (`string`, **required**): Value for field id.
-  - `intensity` (`integer`, **required**): Value for intensity.
-  - `age_turns` (`integer`, **required**): Value for age turns.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `field_id` (`string`, **required**): Value for field id.
+    - `intensity` (`integer`, **required**): Value for intensity.
+    - `age_turns` (`integer`, **required**): Value for age turns.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.below -->
 #### `ScriptMapgenContext:below()` {#scriptmapgencontext-below}
@@ -4161,9 +4161,9 @@ Perform the add field operation on `ScriptMapgenContext`.
 Perform the below operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.east -->
 #### `ScriptMapgenContext:east()` {#scriptmapgencontext-east}
@@ -4171,9 +4171,9 @@ Perform the below operation on `ScriptMapgenContext`.
 Perform the east operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.fill_groundcover -->
 #### `ScriptMapgenContext:fill_groundcover()` {#scriptmapgencontext-fill_groundcover}
@@ -4181,9 +4181,9 @@ Perform the east operation on `ScriptMapgenContext`.
 Perform the fill groundcover operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.furniture_at -->
 #### `ScriptMapgenContext:furniture_at(x, y)` {#scriptmapgencontext-furniture_at}
@@ -4191,10 +4191,10 @@ Perform the fill groundcover operation on `ScriptMapgenContext`.
 Perform the furniture at operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `GameId|nil`
+    - `GameId|nil`
 
 <!-- ccb-lua-function:ScriptMapgenContext.get_direction -->
 #### `ScriptMapgenContext:get_direction(index)` {#scriptmapgencontext-get_direction}
@@ -4202,9 +4202,9 @@ Perform the furniture at operation on `ScriptMapgenContext`.
 Perform the get direction operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `index` (`integer`, **required**): Value for index.
+    - `index` (`integer`, **required**): Value for index.
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:ScriptMapgenContext.get_nesw -->
 #### `ScriptMapgenContext:get_nesw(index)` {#scriptmapgencontext-get_nesw}
@@ -4212,9 +4212,9 @@ Perform the get direction operation on `ScriptMapgenContext`.
 Perform the get nesw operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `index` (`integer`, **required**): Value for index.
+    - `index` (`integer`, **required**): Value for index.
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.get_rot_suffix -->
 #### `ScriptMapgenContext:get_rot_suffix()` {#scriptmapgencontext-get_rot_suffix}
@@ -4222,9 +4222,9 @@ Perform the get nesw operation on `ScriptMapgenContext`.
 Perform the get rot suffix operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:ScriptMapgenContext.get_rotation -->
 #### `ScriptMapgenContext:get_rotation()` {#scriptmapgencontext-get_rotation}
@@ -4232,9 +4232,9 @@ Perform the get rot suffix operation on `ScriptMapgenContext`.
 Perform the get rotation operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:ScriptMapgenContext.id -->
 #### `ScriptMapgenContext:id()` {#scriptmapgencontext-id}
@@ -4242,9 +4242,9 @@ Perform the get rotation operation on `ScriptMapgenContext`.
 Perform the id operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.make_rubble -->
 #### `ScriptMapgenContext:make_rubble(x, y, furniture_id, items, floor_terrain_id, overwrite)` {#scriptmapgencontext-make_rubble}
@@ -4252,14 +4252,14 @@ Perform the id operation on `ScriptMapgenContext`.
 Perform the make rubble operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `furniture_id` (`string`, **required**): Value for furniture id.
-  - `items` (`boolean`, **required**): Value for items.
-  - `floor_terrain_id` (`string`, **required**): Value for floor terrain id.
-  - `overwrite` (`boolean`, **required**): Value for overwrite.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `furniture_id` (`string`, **required**): Value for furniture id.
+    - `items` (`boolean`, **required**): Value for items.
+    - `floor_terrain_id` (`string`, **required**): Value for floor terrain id.
+    - `overwrite` (`boolean`, **required**): Value for overwrite.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.neast -->
 #### `ScriptMapgenContext:neast()` {#scriptmapgencontext-neast}
@@ -4267,9 +4267,9 @@ Perform the make rubble operation on `ScriptMapgenContext`.
 Perform the neast operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.north -->
 #### `ScriptMapgenContext:north()` {#scriptmapgencontext-north}
@@ -4277,9 +4277,9 @@ Perform the neast operation on `ScriptMapgenContext`.
 Perform the north operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.nwest -->
 #### `ScriptMapgenContext:nwest()` {#scriptmapgencontext-nwest}
@@ -4287,9 +4287,9 @@ Perform the north operation on `ScriptMapgenContext`.
 Perform the nwest operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.operations_remaining -->
 #### `ScriptMapgenContext:operations_remaining()` {#scriptmapgencontext-operations_remaining}
@@ -4297,9 +4297,9 @@ Perform the nwest operation on `ScriptMapgenContext`.
 Perform the operations remaining operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:ScriptMapgenContext.operations_used -->
 #### `ScriptMapgenContext:operations_used()` {#scriptmapgencontext-operations_used}
@@ -4307,9 +4307,9 @@ Perform the operations remaining operation on `ScriptMapgenContext`.
 Perform the operations used operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_computer -->
 #### `ScriptMapgenContext:place_computer(x, y, name, security, access_denied, mission_target)` {#scriptmapgencontext-place_computer}
@@ -4317,14 +4317,14 @@ Perform the operations used operation on `ScriptMapgenContext`.
 Perform the place computer operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `name` (`string`, **required**): Value for name.
-  - `security` (`integer`, **required**): Value for security.
-  - `access_denied` (`string`, **required**): Value for access denied.
-  - `mission_target` (`boolean`, **required**): Value for mission target.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `name` (`string`, **required**): Value for name.
+    - `security` (`integer`, **required**): Value for security.
+    - `access_denied` (`string`, **required**): Value for access denied.
+    - `mission_target` (`boolean`, **required**): Value for mission target.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_corpse -->
 #### `ScriptMapgenContext:place_corpse(x, y, monster_id, age_days)` {#scriptmapgencontext-place_corpse}
@@ -4332,12 +4332,12 @@ Perform the place computer operation on `ScriptMapgenContext`.
 Perform the place corpse operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `monster_id` (`string`, **required**): Value for monster id.
-  - `age_days` (`integer`, **required**): Value for age days.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `monster_id` (`string`, **required**): Value for monster id.
+    - `age_days` (`integer`, **required**): Value for age days.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_corpse_from_group -->
 #### `ScriptMapgenContext:place_corpse_from_group(x, y, group_id, age_days)` {#scriptmapgencontext-place_corpse_from_group}
@@ -4345,12 +4345,12 @@ Perform the place corpse operation on `ScriptMapgenContext`.
 Perform the place corpse from group operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `group_id` (`string`, **required**): Value for group id.
-  - `age_days` (`integer`, **required**): Value for age days.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `group_id` (`string`, **required**): Value for group id.
+    - `age_days` (`integer`, **required**): Value for age days.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_gas_pump -->
 #### `ScriptMapgenContext:place_gas_pump(x, y, charges, fuel_id)` {#scriptmapgencontext-place_gas_pump}
@@ -4358,12 +4358,12 @@ Perform the place corpse from group operation on `ScriptMapgenContext`.
 Perform the place gas pump operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `charges` (`integer`, **required**): Value for charges.
-  - `fuel_id` (`string`, **required**): Value for fuel id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `charges` (`integer`, **required**): Value for charges.
+    - `fuel_id` (`string`, **required**): Value for fuel id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_item -->
 #### `ScriptMapgenContext:place_item(x, y, item_id, quantity, charges, faction_id)` {#scriptmapgencontext-place_item}
@@ -4371,14 +4371,14 @@ Perform the place gas pump operation on `ScriptMapgenContext`.
 Perform the place item operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `item_id` (`string`, **required**): Value for item id.
-  - `quantity` (`integer`, **required**): Value for quantity.
-  - `charges` (`integer`, **required**): Value for charges.
-  - `faction_id` (`string`, **required**): Value for faction id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `item_id` (`string`, **required**): Value for item id.
+    - `quantity` (`integer`, **required**): Value for quantity.
+    - `charges` (`integer`, **required**): Value for charges.
+    - `faction_id` (`string`, **required**): Value for faction id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_item_group -->
 #### `ScriptMapgenContext:place_item_group(x1, y1, x2, y2, group_id, chance, faction_id)` {#scriptmapgencontext-place_item_group}
@@ -4386,15 +4386,15 @@ Perform the place item operation on `ScriptMapgenContext`.
 Perform the place item group operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x1` (`integer`, **required**): Value for x1.
-  - `y1` (`integer`, **required**): Value for y1.
-  - `x2` (`integer`, **required**): Value for x2.
-  - `y2` (`integer`, **required**): Value for y2.
-  - `group_id` (`string`, **required**): Value for group id.
-  - `chance` (`integer`, **required**): Value for chance.
-  - `faction_id` (`string`, **required**): Value for faction id.
+    - `x1` (`integer`, **required**): Value for x1.
+    - `y1` (`integer`, **required**): Value for y1.
+    - `x2` (`integer`, **required**): Value for x2.
+    - `y2` (`integer`, **required**): Value for y2.
+    - `group_id` (`string`, **required**): Value for group id.
+    - `chance` (`integer`, **required**): Value for chance.
+    - `faction_id` (`string`, **required**): Value for faction id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_liquid -->
 #### `ScriptMapgenContext:place_liquid(x, y, item_id, charges)` {#scriptmapgencontext-place_liquid}
@@ -4402,12 +4402,12 @@ Perform the place item group operation on `ScriptMapgenContext`.
 Perform the place liquid operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `item_id` (`string`, **required**): Value for item id.
-  - `charges` (`integer`, **required**): Value for charges.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `item_id` (`string`, **required**): Value for item id.
+    - `charges` (`integer`, **required**): Value for charges.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_monster -->
 #### `ScriptMapgenContext:place_monster(x, y, monster_id, count, friendly, name, mission_target)` {#scriptmapgencontext-place_monster}
@@ -4415,15 +4415,15 @@ Perform the place liquid operation on `ScriptMapgenContext`.
 Perform the place monster operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `monster_id` (`string`, **required**): Value for monster id.
-  - `count` (`integer`, **required**): Value for count.
-  - `friendly` (`boolean`, **required**): Value for friendly.
-  - `name` (`string`, **required**): Value for name.
-  - `mission_target` (`boolean`, **required**): Value for mission target.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `monster_id` (`string`, **required**): Value for monster id.
+    - `count` (`integer`, **required**): Value for count.
+    - `friendly` (`boolean`, **required**): Value for friendly.
+    - `name` (`string`, **required**): Value for name.
+    - `mission_target` (`boolean`, **required**): Value for mission target.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_monster_group -->
 #### `ScriptMapgenContext:place_monster_group(x1, y1, x2, y2, group_id, chance, density, individual, friendly, name, mission_target)` {#scriptmapgencontext-place_monster_group}
@@ -4431,19 +4431,19 @@ Perform the place monster operation on `ScriptMapgenContext`.
 Perform the place monster group operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x1` (`integer`, **required**): Value for x1.
-  - `y1` (`integer`, **required**): Value for y1.
-  - `x2` (`integer`, **required**): Value for x2.
-  - `y2` (`integer`, **required**): Value for y2.
-  - `group_id` (`string`, **required**): Value for group id.
-  - `chance` (`integer`, **required**): Value for chance.
-  - `density` (`number`, **required**): Value for density.
-  - `individual` (`boolean`, **required**): Value for individual.
-  - `friendly` (`boolean`, **required**): Value for friendly.
-  - `name` (`string`, **required**): Value for name.
-  - `mission_target` (`boolean`, **required**): Value for mission target.
+    - `x1` (`integer`, **required**): Value for x1.
+    - `y1` (`integer`, **required**): Value for y1.
+    - `x2` (`integer`, **required**): Value for x2.
+    - `y2` (`integer`, **required**): Value for y2.
+    - `group_id` (`string`, **required**): Value for group id.
+    - `chance` (`integer`, **required**): Value for chance.
+    - `density` (`number`, **required**): Value for density.
+    - `individual` (`boolean`, **required**): Value for individual.
+    - `friendly` (`boolean`, **required**): Value for friendly.
+    - `name` (`string`, **required**): Value for name.
+    - `mission_target` (`boolean`, **required**): Value for mission target.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_sealed_item -->
 #### `ScriptMapgenContext:place_sealed_item(x, y, furniture_id, item_id, quantity, charges, item_group_name, item_group_chance, faction_id)` {#scriptmapgencontext-place_sealed_item}
@@ -4451,17 +4451,17 @@ Perform the place monster group operation on `ScriptMapgenContext`.
 Perform the place sealed item operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `furniture_id` (`string`, **required**): Value for furniture id.
-  - `item_id` (`string`, **required**): Value for item id.
-  - `quantity` (`integer`, **required**): Value for quantity.
-  - `charges` (`integer`, **required**): Value for charges.
-  - `item_group_name` (`string`, **required**): Value for item group name.
-  - `item_group_chance` (`integer`, **required**): Value for item group chance.
-  - `faction_id` (`string`, **required**): Value for faction id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `furniture_id` (`string`, **required**): Value for furniture id.
+    - `item_id` (`string`, **required**): Value for item id.
+    - `quantity` (`integer`, **required**): Value for quantity.
+    - `charges` (`integer`, **required**): Value for charges.
+    - `item_group_name` (`string`, **required**): Value for item group name.
+    - `item_group_chance` (`integer`, **required**): Value for item group chance.
+    - `faction_id` (`string`, **required**): Value for faction id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_sign -->
 #### `ScriptMapgenContext:place_sign(x, y, text, furniture_id)` {#scriptmapgencontext-place_sign}
@@ -4469,12 +4469,12 @@ Perform the place sealed item operation on `ScriptMapgenContext`.
 Perform the place sign operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `text` (`string`, **required**): Value for text.
-  - `furniture_id` (`string`, **required**): Value for furniture id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `text` (`string`, **required**): Value for text.
+    - `furniture_id` (`string`, **required**): Value for furniture id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_toilet -->
 #### `ScriptMapgenContext:place_toilet(x, y, charges)` {#scriptmapgencontext-place_toilet}
@@ -4482,11 +4482,11 @@ Perform the place sign operation on `ScriptMapgenContext`.
 Perform the place toilet operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `charges` (`integer`, **required**): Value for charges.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `charges` (`integer`, **required**): Value for charges.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_vending_machine -->
 #### `ScriptMapgenContext:place_vending_machine(x, y, item_group_id, reinforced, lootable, powered, networked)` {#scriptmapgencontext-place_vending_machine}
@@ -4494,15 +4494,15 @@ Perform the place toilet operation on `ScriptMapgenContext`.
 Perform the place vending machine operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `item_group_id` (`string`, **required**): Value for item group id.
-  - `reinforced` (`boolean`, **required**): Value for reinforced.
-  - `lootable` (`boolean`, **required**): Value for lootable.
-  - `powered` (`boolean`, **required**): Value for powered.
-  - `networked` (`boolean`, **required**): Value for networked.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `item_group_id` (`string`, **required**): Value for item group id.
+    - `reinforced` (`boolean`, **required**): Value for reinforced.
+    - `lootable` (`boolean`, **required**): Value for lootable.
+    - `powered` (`boolean`, **required**): Value for powered.
+    - `networked` (`boolean`, **required**): Value for networked.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.queue_npc -->
 #### `ScriptMapgenContext:queue_npc(x, y, template_id, unique_id)` {#scriptmapgencontext-queue_npc}
@@ -4510,12 +4510,12 @@ Perform the place vending machine operation on `ScriptMapgenContext`.
 Stage a native static NPC; published only after this map callback commits. At most 128 NPC requests per context. Existing unique IDs are skipped at publication. Callback failure discards all requests; this method does not return a live NPC handle. Native publication errors are logged without rolling back the already committed map.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Local x, 0..23.
-  - `y` (`integer`, **required**): Local y, 0..23.
-  - `template_id` (`string`, **required**): Existing NPC template ID.
-  - `unique_id` (`string`, **required**): Empty, or a unique ID of at most 256 non-NUL bytes.
+    - `x` (`integer`, **required**): Local x, 0..23.
+    - `y` (`integer`, **required**): Local y, 0..23.
+    - `template_id` (`string`, **required**): Existing NPC template ID.
+    - `unique_id` (`string`, **required**): Empty, or a unique ID of at most 256 non-NUL bytes.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.queue_point -->
 #### `ScriptMapgenContext:queue_point(name, x, y)` {#scriptmapgencontext-queue_point}
@@ -4523,11 +4523,11 @@ Stage a native static NPC; published only after this map callback commits. At mo
 Perform the queue point operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `name` (`string`, **required**): Value for name.
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `name` (`string`, **required**): Value for name.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.queue_zone -->
 #### `ScriptMapgenContext:queue_zone(x1, y1, x2, y2, zone_type, faction, name, filter)` {#scriptmapgencontext-queue_zone}
@@ -4535,16 +4535,16 @@ Perform the queue point operation on `ScriptMapgenContext`.
 Stage a global zone; published before queued NPCs, only after the map callback commits. At most 128 zone requests per context; no vehicle binding or personal zones. Native publication errors are logged without rolling back the already committed map.
 
 - **Parameters**
-  - `x1` (`integer`, **required**): Local start x, 0..23.
-  - `y1` (`integer`, **required**): Local start y, 0..23.
-  - `x2` (`integer`, **required**): Local end x, x1..23.
-  - `y2` (`integer`, **required**): Local end y, y1..23.
-  - `zone_type` (`string`, **required**): Existing zone type ID.
-  - `faction` (`string`, **required**): Existing faction ID.
-  - `name` (`string`, **required**): At most 4096 non-NUL bytes.
-  - `filter` (`string`, **required**): Empty, or at most 4096 non-NUL bytes for a custom loot zone.
+    - `x1` (`integer`, **required**): Local start x, 0..23.
+    - `y1` (`integer`, **required**): Local start y, 0..23.
+    - `x2` (`integer`, **required**): Local end x, x1..23.
+    - `y2` (`integer`, **required**): Local end y, y1..23.
+    - `zone_type` (`string`, **required**): Existing zone type ID.
+    - `faction` (`string`, **required**): Existing faction ID.
+    - `name` (`string`, **required**): At most 4096 non-NUL bytes.
+    - `filter` (`string`, **required**): Empty, or at most 4096 non-NUL bytes for a custom loot zone.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.random_chance -->
 #### `ScriptMapgenContext:random_chance(numerator, denominator)` {#scriptmapgencontext-random_chance}
@@ -4552,10 +4552,10 @@ Stage a global zone; published before queued NPCs, only after the map callback c
 Perform the random chance operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `numerator` (`integer`, **required**): Value for numerator.
-  - `denominator` (`integer`, **required**): Value for denominator.
+    - `numerator` (`integer`, **required**): Value for numerator.
+    - `denominator` (`integer`, **required**): Value for denominator.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.random_int -->
 #### `ScriptMapgenContext:random_int(minimum, maximum)` {#scriptmapgencontext-random_int}
@@ -4563,10 +4563,10 @@ Perform the random chance operation on `ScriptMapgenContext`.
 Perform the random int operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `minimum` (`integer`, **required**): Value for minimum.
-  - `maximum` (`integer`, **required**): Value for maximum.
+    - `minimum` (`integer`, **required**): Value for minimum.
+    - `maximum` (`integer`, **required**): Value for maximum.
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:ScriptMapgenContext.remove_field -->
 #### `ScriptMapgenContext:remove_field(x, y, field_id)` {#scriptmapgencontext-remove_field}
@@ -4574,11 +4574,11 @@ Perform the random int operation on `ScriptMapgenContext`.
 Perform the remove field operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `field_id` (`string`, **required**): Value for field id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `field_id` (`string`, **required**): Value for field id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.reset -->
 #### `ScriptMapgenContext:reset(terrain_id)` {#scriptmapgencontext-reset}
@@ -4586,9 +4586,9 @@ Perform the remove field operation on `ScriptMapgenContext`.
 Perform the reset operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `terrain_id` (`string`, **required**): Value for terrain id.
+    - `terrain_id` (`string`, **required**): Value for terrain id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.seast -->
 #### `ScriptMapgenContext:seast()` {#scriptmapgencontext-seast}
@@ -4596,9 +4596,9 @@ Perform the reset operation on `ScriptMapgenContext`.
 Perform the seast operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_computer_access_handler -->
 #### `ScriptMapgenContext:set_computer_access_handler(x, y, handler_id)` {#scriptmapgencontext-set_computer_access_handler}
@@ -4606,11 +4606,11 @@ Perform the seast operation on `ScriptMapgenContext`.
 Perform the set computer access handler operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `handler_id` (`string`, **required**): Value for handler id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `handler_id` (`string`, **required**): Value for handler id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_dir -->
 #### `ScriptMapgenContext:set_dir(index, value)` {#scriptmapgencontext-set_dir}
@@ -4618,10 +4618,10 @@ Perform the set computer access handler operation on `ScriptMapgenContext`.
 Perform the set dir operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `index` (`integer`, **required**): Value for index.
-  - `value` (`integer`, **required**): Value for value.
+    - `index` (`integer`, **required**): Value for index.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_furniture -->
 #### `ScriptMapgenContext:set_furniture(x, y, id)` {#scriptmapgencontext-set_furniture}
@@ -4629,11 +4629,11 @@ Perform the set dir operation on `ScriptMapgenContext`.
 Perform the set furniture operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `id` (`GameId|nil`, **required**): Value for id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `id` (`GameId|nil`, **required**): Value for id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_furniture_id -->
 #### `ScriptMapgenContext:set_furniture_id(x, y, id)` {#scriptmapgencontext-set_furniture_id}
@@ -4641,11 +4641,11 @@ Perform the set furniture operation on `ScriptMapgenContext`.
 Perform the set furniture id operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `id` (`string`, **required**): Value for id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_graffiti -->
 #### `ScriptMapgenContext:set_graffiti(x, y, text)` {#scriptmapgencontext-set_graffiti}
@@ -4653,11 +4653,11 @@ Perform the set furniture id operation on `ScriptMapgenContext`.
 Perform the set graffiti operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `text` (`string`, **required**): Value for text.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `text` (`string`, **required**): Value for text.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_item_faction -->
 #### `ScriptMapgenContext:set_item_faction(x1, y1, x2, y2, faction)` {#scriptmapgencontext-set_item_faction}
@@ -4665,13 +4665,13 @@ Perform the set graffiti operation on `ScriptMapgenContext`.
 Assign ownership to ground items and their contents within the current OMT. Does not change vehicles, vehicle cargo, NPCs, furniture or terrain. Uses the submap transaction, so callback failure restores prior ownership. Consumes one operation per tile and per top-level item, reserved before any change.
 
 - **Parameters**
-  - `x1` (`integer`, **required**): Local start x, 0..23.
-  - `y1` (`integer`, **required**): Local start y, 0..23.
-  - `x2` (`integer`, **required**): Local end x, x1..23.
-  - `y2` (`integer`, **required**): Local end y, y1..23.
-  - `faction` (`string`, **required**): Existing non-empty faction ID.
+    - `x1` (`integer`, **required**): Local start x, 0..23.
+    - `y1` (`integer`, **required**): Local start y, 0..23.
+    - `x2` (`integer`, **required**): Local end x, x1..23.
+    - `y2` (`integer`, **required**): Local end y, y1..23.
+    - `faction` (`string`, **required**): Existing non-empty faction ID.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_terrain -->
 #### `ScriptMapgenContext:set_terrain(x, y, id)` {#scriptmapgencontext-set_terrain}
@@ -4679,11 +4679,11 @@ Assign ownership to ground items and their contents within the current OMT. Does
 Perform the set terrain operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `id` (`GameId`, **required**): Value for id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `id` (`GameId`, **required**): Value for id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_terrain_id -->
 #### `ScriptMapgenContext:set_terrain_id(x, y, id)` {#scriptmapgencontext-set_terrain_id}
@@ -4691,11 +4691,11 @@ Perform the set terrain operation on `ScriptMapgenContext`.
 Perform the set terrain id operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `id` (`string`, **required**): Value for id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_trap -->
 #### `ScriptMapgenContext:set_trap(x, y, id)` {#scriptmapgencontext-set_trap}
@@ -4703,11 +4703,11 @@ Perform the set terrain id operation on `ScriptMapgenContext`.
 Perform the set trap operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `id` (`GameId|nil`, **required**): Value for id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `id` (`GameId|nil`, **required**): Value for id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_trap_id -->
 #### `ScriptMapgenContext:set_trap_id(x, y, id)` {#scriptmapgencontext-set_trap_id}
@@ -4715,11 +4715,11 @@ Perform the set trap operation on `ScriptMapgenContext`.
 Perform the set trap id operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `id` (`string`, **required**): Value for id.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.south -->
 #### `ScriptMapgenContext:south()` {#scriptmapgencontext-south}
@@ -4727,9 +4727,9 @@ Perform the set trap id operation on `ScriptMapgenContext`.
 Perform the south operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.swest -->
 #### `ScriptMapgenContext:swest()` {#scriptmapgencontext-swest}
@@ -4737,9 +4737,9 @@ Perform the south operation on `ScriptMapgenContext`.
 Perform the swest operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.terrain_at -->
 #### `ScriptMapgenContext:terrain_at(x, y)` {#scriptmapgencontext-terrain_at}
@@ -4747,10 +4747,10 @@ Perform the swest operation on `ScriptMapgenContext`.
 Perform the terrain at operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.trap_at -->
 #### `ScriptMapgenContext:trap_at(x, y)` {#scriptmapgencontext-trap_at}
@@ -4758,10 +4758,10 @@ Perform the terrain at operation on `ScriptMapgenContext`.
 Perform the trap at operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `GameId|nil`
+    - `GameId|nil`
 
 <!-- ccb-lua-function:ScriptMapgenContext.valid -->
 #### `ScriptMapgenContext:valid()` {#scriptmapgencontext-valid}
@@ -4769,9 +4769,9 @@ Perform the trap at operation on `ScriptMapgenContext`.
 Perform the valid operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:ScriptMapgenContext.west -->
 #### `ScriptMapgenContext:west()` {#scriptmapgencontext-west}
@@ -4779,9 +4779,9 @@ Perform the valid operation on `ScriptMapgenContext`.
 Perform the west operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameId`
+    - `GameId`
 
 <!-- ccb-lua-function:ScriptMapgenContext.zlevel -->
 #### `ScriptMapgenContext:zlevel()` {#scriptmapgencontext-zlevel}
@@ -4789,9 +4789,9 @@ Perform the west operation on `ScriptMapgenContext`.
 Perform the zlevel operation on `ScriptMapgenContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`
+    - `integer`
 
 ### MapgenPatch
 
@@ -4808,12 +4808,12 @@ Data structure for mapgen patch.
 Clear items in an inclusive local rectangle. Uses native mapgen collision checks.
 
 - **Parameters**
-  - `x1` (`integer`, **required**): Value for x1.
-  - `y1` (`integer`, **required**): Value for y1.
-  - `x2` (`integer`, **required**): Value for x2.
-  - `y2` (`integer`, **required**): Value for y2.
+    - `x1` (`integer`, **required**): Value for x1.
+    - `y1` (`integer`, **required**): Value for y1.
+    - `x2` (`integer`, **required**): Value for x2.
+    - `y2` (`integer`, **required**): Value for y2.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.erase_before_terrain -->
 #### `MapgenPatch:erase_before_terrain()` {#mapgenpatch-erase_before_terrain}
@@ -4821,9 +4821,9 @@ Clear items in an inclusive local rectangle. Uses native mapgen collision checks
 Erase furniture, traps and items on squares where this patch places terrain.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.furniture -->
 #### `MapgenPatch:furniture(x, y, id)` {#mapgenpatch-furniture}
@@ -4831,11 +4831,11 @@ Erase furniture, traps and items on squares where this patch places terrain.
 Perform the furniture operation on `MapgenPatch`.
 
 - **Parameters**
-  - `x` (`MapgenPatchRange`, **required**): OMT-local x coordinate or inclusive range.
-  - `y` (`MapgenPatchRange`, **required**): OMT-local y coordinate or inclusive range.
-  - `id` (`string|MapgenPatchChoices`, **required**): Native furniture ID or weighted choices.
+    - `x` (`MapgenPatchRange`, **required**): OMT-local x coordinate or inclusive range.
+    - `y` (`MapgenPatchRange`, **required**): OMT-local y coordinate or inclusive range.
+    - `id` (`string|MapgenPatchChoices`, **required**): Native furniture ID or weighted choices.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.keep_orientation -->
 #### `MapgenPatch:keep_orientation()` {#mapgenpatch-keep_orientation}
@@ -4843,9 +4843,9 @@ Perform the furniture operation on `MapgenPatch`.
 Apply local coordinates in the OMT's fixed orientation.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.place_item_group -->
 #### `MapgenPatch:place_item_group(group, x, y, options)` {#mapgenpatch-place_item_group}
@@ -4853,12 +4853,12 @@ Apply local coordinates in the OMT's fixed orientation.
 Sample a native item group within this inclusive local rectangle.
 
 - **Parameters**
-  - `group` (`string`, **required**): Native item group ID.
-  - `x` (`MapgenPatchRange`, **required**): Value for x.
-  - `y` (`MapgenPatchRange`, **required**): Value for y.
-  - `options` (`MapgenPatchItemGroupOptions`, optional): Value for options.
+    - `group` (`string`, **required**): Native item group ID.
+    - `x` (`MapgenPatchRange`, **required**): Value for x.
+    - `y` (`MapgenPatchRange`, **required**): Value for y.
+    - `options` (`MapgenPatchItemGroupOptions`, optional): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.preserve_tile_contents -->
 #### `MapgenPatch:preserve_tile_contents()` {#mapgenpatch-preserve_tile_contents}
@@ -4866,9 +4866,9 @@ Sample a native item group within this inclusive local rectangle.
 Keep existing furniture, traps and items when placing terrain.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.remove_npc -->
 #### `MapgenPatch:remove_npc(template, unique_id)` {#mapgenpatch-remove_npc}
@@ -4876,10 +4876,10 @@ Keep existing furniture, traps and items when placing terrain.
 Remove live NPCs in the updated OMT matching both identities.
 
 - **Parameters**
-  - `template` (`string`, **required**): Native NPC template ID.
-  - `unique_id` (`string`, **required**): Native unique NPC id.
+    - `template` (`string`, **required**): Native NPC template ID.
+    - `unique_id` (`string`, **required**): Native unique NPC id.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.set_faction_owner -->
 #### `MapgenPatch:set_faction_owner(faction, x, y)` {#mapgenpatch-set_faction_owner}
@@ -4887,11 +4887,11 @@ Remove live NPCs in the updated OMT matching both identities.
 Assign native faction ownership to items and vehicles in an inclusive local rectangle.
 
 - **Parameters**
-  - `faction` (`string`, **required**): Native faction ID.
-  - `x` (`MapgenPatchRange`, **required**): Value for x.
-  - `y` (`MapgenPatchRange`, **required**): Value for y.
+    - `faction` (`string`, **required**): Native faction ID.
+    - `x` (`MapgenPatchRange`, **required**): Value for x.
+    - `y` (`MapgenPatchRange`, **required**): Value for y.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.spawn_group -->
 #### `MapgenPatch:spawn_group(group, x, y, options)` {#mapgenpatch-spawn_group}
@@ -4899,12 +4899,12 @@ Assign native faction ownership to items and vehicles in an inclusive local rect
 Perform the spawn group operation on `MapgenPatch`.
 
 - **Parameters**
-  - `group` (`string`, **required**): Native monster-group ID. Uses native single-monster mapgen selection and density rules.
-  - `x` (`MapgenPatchRange`, **required**): Value for x.
-  - `y` (`MapgenPatchRange`, **required**): Value for y.
-  - `options` (`MapgenPatchMonsterOptions`, optional): Value for options.
+    - `group` (`string`, **required**): Native monster-group ID. Uses native single-monster mapgen selection and density rules.
+    - `x` (`MapgenPatchRange`, **required**): Value for x.
+    - `y` (`MapgenPatchRange`, **required**): Value for y.
+    - `options` (`MapgenPatchMonsterOptions`, optional): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.spawn_monster -->
 #### `MapgenPatch:spawn_monster(monster, x, y, options)` {#mapgenpatch-spawn_monster}
@@ -4912,12 +4912,12 @@ Perform the spawn group operation on `MapgenPatch`.
 Perform the spawn monster operation on `MapgenPatch`.
 
 - **Parameters**
-  - `monster` (`string`, **required**): Native monster type ID.
-  - `x` (`MapgenPatchRange`, **required**): Value for x.
-  - `y` (`MapgenPatchRange`, **required**): Value for y.
-  - `options` (`MapgenPatchMonsterSpawnOptions`, optional): Value for options.
+    - `monster` (`string`, **required**): Native monster type ID.
+    - `x` (`MapgenPatchRange`, **required**): Value for x.
+    - `y` (`MapgenPatchRange`, **required**): Value for y.
+    - `options` (`MapgenPatchMonsterSpawnOptions`, optional): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.spawn_npc -->
 #### `MapgenPatch:spawn_npc(template, x, y, options)` {#mapgenpatch-spawn_npc}
@@ -4925,12 +4925,12 @@ Perform the spawn monster operation on `MapgenPatch`.
 Perform the spawn npc operation on `MapgenPatch`.
 
 - **Parameters**
-  - `template` (`string`, **required**): Native NPC template ID.
-  - `x` (`MapgenPatchRange`, **required**): Value for x.
-  - `y` (`MapgenPatchRange`, **required**): Value for y.
-  - `options` (`MapgenPatchNpcOptions`, optional): Value for options.
+    - `template` (`string`, **required**): Native NPC template ID.
+    - `x` (`MapgenPatchRange`, **required**): Value for x.
+    - `y` (`MapgenPatchRange`, **required**): Value for y.
+    - `options` (`MapgenPatchNpcOptions`, optional): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.stamp -->
 #### `MapgenPatch:stamp(layout, x, y, options)` {#mapgenpatch-stamp}
@@ -4938,12 +4938,12 @@ Perform the spawn npc operation on `MapgenPatch`.
 Place a snapshot of another patch in the native nested placement phase.
 
 - **Parameters**
-  - `layout` (`MapgenPatch`, **required**): Value for layout.
-  - `x` (`MapgenPatchRange`, **required**): Value for x.
-  - `y` (`MapgenPatchRange`, **required**): Value for y.
-  - `options` (`MapgenPatchStampOptions`, optional): Value for options.
+    - `layout` (`MapgenPatch`, **required**): Value for layout.
+    - `x` (`MapgenPatchRange`, **required**): Value for x.
+    - `y` (`MapgenPatchRange`, **required**): Value for y.
+    - `options` (`MapgenPatchStampOptions`, optional): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.stamp_named -->
 #### `MapgenPatch:stamp_named(id, x, y, z)` {#mapgenpatch-stamp_named}
@@ -4951,12 +4951,12 @@ Place a snapshot of another patch in the native nested placement phase.
 Choose a registered nested mapgen before sampling its native variants.
 
 - **Parameters**
-  - `id` (`string|MapgenPatchChoices`, **required**): Native nested IDs; `null` skips placement.
-  - `x` (`MapgenPatchRange`, **required**): Value for x.
-  - `y` (`MapgenPatchRange`, **required**): Value for y.
-  - `z` (`integer`, optional): Z-level offset. Defaults to zero.
+    - `id` (`string|MapgenPatchChoices`, **required**): Native nested IDs; `null` skips placement.
+    - `x` (`MapgenPatchRange`, **required**): Value for x.
+    - `y` (`MapgenPatchRange`, **required**): Value for y.
+    - `z` (`integer`, optional): Z-level offset. Defaults to zero.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:MapgenPatch.terrain -->
 #### `MapgenPatch:terrain(x, y, id)` {#mapgenpatch-terrain}
@@ -4964,11 +4964,11 @@ Choose a registered nested mapgen before sampling its native variants.
 Perform the terrain operation on `MapgenPatch`.
 
 - **Parameters**
-  - `x` (`MapgenPatchRange`, **required**): OMT-local x coordinate or inclusive range.
-  - `y` (`MapgenPatchRange`, **required**): OMT-local y coordinate or inclusive range.
-  - `id` (`string|MapgenPatchChoices`, **required**): Native terrain ID or weighted choices.
+    - `x` (`MapgenPatchRange`, **required**): OMT-local x coordinate or inclusive range.
+    - `y` (`MapgenPatchRange`, **required**): OMT-local y coordinate or inclusive range.
+    - `id` (`string|MapgenPatchChoices`, **required**): Native terrain ID or weighted choices.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 ### AchievementDefinition
 
@@ -4991,9 +4991,9 @@ Data structure for achievement definition.
 Perform the hidden by operation on `AchievementDefinition`.
 
 - **Parameters**
-  - `achievement_id` (`string`, **required**): Achievement id hidden while this one is visible.
+    - `achievement_id` (`string`, **required**): Achievement id hidden while this one is visible.
 - **Returns**
-  - `AchievementDefinition`: self
+    - `AchievementDefinition`: self
 
 ### AchievementDefinitionOptions
 
@@ -5032,9 +5032,9 @@ Data structure for activity type definition.
 Perform the ignore operation on `ActivityTypeDefinition`.
 
 - **Parameters**
-  - `distraction` (`'noise'|'pain'|'attacked'|'hostile_spotted_far'|'hostile_spotted_near'|'talked_to'|'asthma'|'motion_alarm'|'weather_change'|'portal_storm_popup'|'eoc'|'dangerous_field'|'hunger'|'thirst'|'temperature'|'mutation'|'oxygen'|'withdrawal'|'craft_step_complete'`, **required**): Value for distraction.
+    - `distraction` (`'noise'|'pain'|'attacked'|'hostile_spotted_far'|'hostile_spotted_near'|'talked_to'|'asthma'|'motion_alarm'|'weather_change'|'portal_storm_popup'|'eoc'|'dangerous_field'|'hunger'|'thirst'|'temperature'|'mutation'|'oxygen'|'withdrawal'|'craft_step_complete'`, **required**): Value for distraction.
 - **Returns**
-  - `ActivityTypeDefinition`: self
+    - `ActivityTypeDefinition`: self
 
 <!-- ccb-lua-function:ActivityTypeDefinition.on_finish -->
 #### `ActivityTypeDefinition:on_finish(handler_id)` {#activitytypedefinition-on_finish}
@@ -5042,9 +5042,9 @@ Perform the ignore operation on `ActivityTypeDefinition`.
 Perform the on finish operation on `ActivityTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it may return nil or ActivityPolicyResult.
+    - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it may return nil or ActivityPolicyResult.
 - **Returns**
-  - `ActivityTypeDefinition`: self
+    - `ActivityTypeDefinition`: self
 
 <!-- ccb-lua-function:ActivityTypeDefinition.on_turn -->
 #### `ActivityTypeDefinition:on_turn(handler_id)` {#activitytypedefinition-on_turn}
@@ -5052,9 +5052,9 @@ Perform the on finish operation on `ActivityTypeDefinition`.
 Perform the on turn operation on `ActivityTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it may return nil or ActivityPolicyResult.
+    - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it may return nil or ActivityPolicyResult.
 - **Returns**
-  - `ActivityTypeDefinition`: self
+    - `ActivityTypeDefinition`: self
 
 ### ActivityTypeDefinitionOptions
 
@@ -5102,9 +5102,9 @@ Data structure for addiction type definition.
 Perform the tick policy operation on `AddictionTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it must return whether the tick produced an observable effect.
+    - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it must return whether the tick produced an observable effect.
 - **Returns**
-  - `AddictionTypeDefinition`: self
+    - `AddictionTypeDefinition`: self
 
 ### AddictionTypeDefinitionOptions
 
@@ -5146,9 +5146,9 @@ Data structure for ammo effect definition.
 Perform the area effect operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - `options` (`AmmoAreaEffectOptions`, **required**): Value for options.
+    - `options` (`AmmoAreaEffectOptions`, **required**): Value for options.
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.cast_spells_on_miss -->
 #### `AmmoEffectDefinition:cast_spells_on_miss(enabled)` {#ammoeffectdefinition-cast_spells_on_miss}
@@ -5156,9 +5156,9 @@ Perform the area effect operation on `AmmoEffectDefinition`.
 Perform the cast spells on miss operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - `enabled` (`boolean`, optional): Defaults to true.
+    - `enabled` (`boolean`, optional): Defaults to true.
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.emp -->
 #### `AmmoEffectDefinition:emp()` {#ammoeffectdefinition-emp}
@@ -5166,9 +5166,9 @@ Perform the cast spells on miss operation on `AmmoEffectDefinition`.
 Perform the emp operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.explosion -->
 #### `AmmoEffectDefinition:explosion(options)` {#ammoeffectdefinition-explosion}
@@ -5176,9 +5176,9 @@ Perform the emp operation on `AmmoEffectDefinition`.
 Perform the explosion operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - `options` (`AmmoExplosionOptions`, **required**): Value for options.
+    - `options` (`AmmoExplosionOptions`, **required**): Value for options.
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.field_burst -->
 #### `AmmoEffectDefinition:field_burst(options)` {#ammoeffectdefinition-field_burst}
@@ -5186,9 +5186,9 @@ Perform the explosion operation on `AmmoEffectDefinition`.
 Perform the field burst operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - `options` (`AmmoFieldBurstOptions`, **required**): Value for options.
+    - `options` (`AmmoFieldBurstOptions`, **required**): Value for options.
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.flashbang -->
 #### `AmmoEffectDefinition:flashbang()` {#ammoeffectdefinition-flashbang}
@@ -5196,9 +5196,9 @@ Perform the field burst operation on `AmmoEffectDefinition`.
 Perform the flashbang operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.foamcrete -->
 #### `AmmoEffectDefinition:foamcrete()` {#ammoeffectdefinition-foamcrete}
@@ -5206,9 +5206,9 @@ Perform the flashbang operation on `AmmoEffectDefinition`.
 Perform the foamcrete operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.impact_policy -->
 #### `AmmoEffectDefinition:impact_policy(handler_id)` {#ammoeffectdefinition-impact_policy}
@@ -5216,9 +5216,9 @@ Perform the foamcrete operation on `AmmoEffectDefinition`.
 Perform the impact policy operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler.
+    - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler.
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.on_hit -->
 #### `AmmoEffectDefinition:on_hit(options)` {#ammoeffectdefinition-on_hit}
@@ -5226,9 +5226,9 @@ Perform the impact policy operation on `AmmoEffectDefinition`.
 Perform the on hit operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - `options` (`AmmoOnHitOptions`, **required**): Value for options.
+    - `options` (`AmmoOnHitOptions`, **required**): Value for options.
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.shrapnel -->
 #### `AmmoEffectDefinition:shrapnel(options)` {#ammoeffectdefinition-shrapnel}
@@ -5236,9 +5236,9 @@ Perform the on hit operation on `AmmoEffectDefinition`.
 Perform the shrapnel operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - `options` (`AmmoShrapnelOptions`, **required**): Must follow explosion().
+    - `options` (`AmmoShrapnelOptions`, **required**): Must follow explosion().
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.spell -->
 #### `AmmoEffectDefinition:spell(spell_id, options)` {#ammoeffectdefinition-spell}
@@ -5246,10 +5246,10 @@ Perform the shrapnel operation on `AmmoEffectDefinition`.
 Perform the spell operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - `spell_id` (`string`, **required**): Native spell id.
-  - `options` (`AmmoSpellOptions`, optional): Value for options.
+    - `spell_id` (`string`, **required**): Native spell id.
+    - `options` (`AmmoSpellOptions`, optional): Value for options.
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 <!-- ccb-lua-function:AmmoEffectDefinition.trail -->
 #### `AmmoEffectDefinition:trail(options)` {#ammoeffectdefinition-trail}
@@ -5257,9 +5257,9 @@ Perform the spell operation on `AmmoEffectDefinition`.
 Perform the trail operation on `AmmoEffectDefinition`.
 
 - **Parameters**
-  - `options` (`AmmoTrailOptions`, **required**): Value for options.
+    - `options` (`AmmoTrailOptions`, **required**): Value for options.
 - **Returns**
-  - `AmmoEffectDefinition`: self
+    - `AmmoEffectDefinition`: self
 
 ### AmmoEffectDefinitionOptions
 
@@ -5324,9 +5324,9 @@ Data structure for anatomy definition.
 Perform the part operation on `AnatomyDefinition`.
 
 - **Parameters**
-  - `body_part_id` (`string`, **required**): Existing or same-transaction BodyPart id.
+    - `body_part_id` (`string`, **required**): Existing or same-transaction BodyPart id.
 - **Returns**
-  - `AnatomyDefinition`: self
+    - `AnatomyDefinition`: self
 
 ### AnatomyDefinitionOptions
 
@@ -5395,9 +5395,9 @@ Data structure for ascii art definition.
 Perform the line operation on `AsciiArtDefinition`.
 
 - **Parameters**
-  - `text` (`string`, **required**): One display line, at most 41 terminal cells after color tags are removed.
+    - `text` (`string`, **required**): One display line, at most 41 terminal cells after color tags are removed.
 - **Returns**
-  - `AsciiArtDefinition`: self
+    - `AsciiArtDefinition`: self
 
 ### AsciiArtDefinitionOptions
 
@@ -5433,9 +5433,9 @@ Data structure for attack vector definition.
 Perform the contact operation on `AttackVectorDefinition`.
 
 - **Parameters**
-  - `sub_body_part_id` (`string`, **required**): Native SubBodyPart id used as the contact surface.
+    - `sub_body_part_id` (`string`, **required**): Native SubBodyPart id used as the contact surface.
 - **Returns**
-  - `AttackVectorDefinition`: self
+    - `AttackVectorDefinition`: self
 
 <!-- ccb-lua-function:AttackVectorDefinition.forbids_flag -->
 #### `AttackVectorDefinition:forbids_flag(flag_id)` {#attackvectordefinition-forbids_flag}
@@ -5443,9 +5443,9 @@ Perform the contact operation on `AttackVectorDefinition`.
 Perform the forbids flag operation on `AttackVectorDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native character/body-part flag forbidden on an eligible limb.
+    - `flag_id` (`string`, **required**): Native character/body-part flag forbidden on an eligible limb.
 - **Returns**
-  - `AttackVectorDefinition`: self
+    - `AttackVectorDefinition`: self
 
 <!-- ccb-lua-function:AttackVectorDefinition.limb -->
 #### `AttackVectorDefinition:limb(body_part_id)` {#attackvectordefinition-limb}
@@ -5453,9 +5453,9 @@ Perform the forbids flag operation on `AttackVectorDefinition`.
 Perform the limb operation on `AttackVectorDefinition`.
 
 - **Parameters**
-  - `body_part_id` (`string`, **required**): Native BodyPart id eligible to deliver the attack.
+    - `body_part_id` (`string`, **required**): Native BodyPart id eligible to deliver the attack.
 - **Returns**
-  - `AttackVectorDefinition`: self
+    - `AttackVectorDefinition`: self
 
 <!-- ccb-lua-function:AttackVectorDefinition.requires_flag -->
 #### `AttackVectorDefinition:requires_flag(flag_id)` {#attackvectordefinition-requires_flag}
@@ -5463,9 +5463,9 @@ Perform the limb operation on `AttackVectorDefinition`.
 Perform the requires flag operation on `AttackVectorDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native character/body-part flag required on an eligible limb.
+    - `flag_id` (`string`, **required**): Native character/body-part flag required on an eligible limb.
 - **Returns**
-  - `AttackVectorDefinition`: self
+    - `AttackVectorDefinition`: self
 
 <!-- ccb-lua-function:AttackVectorDefinition.requires_limb -->
 #### `AttackVectorDefinition:requires_limb(kind, count)` {#attackvectordefinition-requires_limb}
@@ -5473,10 +5473,10 @@ Perform the requires flag operation on `AttackVectorDefinition`.
 Perform the requires limb operation on `AttackVectorDefinition`.
 
 - **Parameters**
-  - `kind` (`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`, **required**): Value for kind.
-  - `count` (`integer`, **required**): Positive required number of healthy limbs of this anatomical kind.
+    - `kind` (`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`, **required**): Value for kind.
+    - `count` (`integer`, **required**): Positive required number of healthy limbs of this anatomical kind.
 - **Returns**
-  - `AttackVectorDefinition`: self
+    - `AttackVectorDefinition`: self
 
 ### AttackVectorDefinitionOptions
 
@@ -5517,10 +5517,10 @@ Data structure for bash damage profile definition.
 Perform the factor operation on `BashDamageProfileDefinition`.
 
 - **Parameters**
-  - `damage_type_id` (`string`, **required**): Native DamageType id.
-  - `multiplier` (`number`, **required**): Finite non-negative susceptibility multiplier.
+    - `damage_type_id` (`string`, **required**): Native DamageType id.
+    - `multiplier` (`number`, **required**): Finite non-negative susceptibility multiplier.
 - **Returns**
-  - `BashDamageProfileDefinition`: self
+    - `BashDamageProfileDefinition`: self
 
 ### BashDamageProfileDefinitionOptions
 
@@ -5556,9 +5556,9 @@ Data structure for behavior definition.
 Perform the child operation on `BehaviorDefinition`.
 
 - **Parameters**
-  - `behavior_id` (`string`, **required**): Existing or same-transaction child behavior id.
+    - `behavior_id` (`string`, **required**): Existing or same-transaction child behavior id.
 - **Returns**
-  - `BehaviorDefinition`: self
+    - `BehaviorDefinition`: self
 
 <!-- ccb-lua-function:BehaviorDefinition.score -->
 #### `BehaviorDefinition:score(handler_id, argument)` {#behaviordefinition-score}
@@ -5566,10 +5566,10 @@ Perform the child operation on `BehaviorDefinition`.
 Perform the score operation on `BehaviorDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named callback receiving BehaviorPolicyPayload and returning one finite native-range number.
-  - `argument` (`string`, optional): Bounded opaque argument passed to the callback.
+    - `handler_id` (`string`, **required**): Named callback receiving BehaviorPolicyPayload and returning one finite native-range number.
+    - `argument` (`string`, optional): Bounded opaque argument passed to the callback.
 - **Returns**
-  - `BehaviorDefinition`: self
+    - `BehaviorDefinition`: self
 
 <!-- ccb-lua-function:BehaviorDefinition.score_native -->
 #### `BehaviorDefinition:score_native(predicate_id, argument)` {#behaviordefinition-score_native}
@@ -5577,10 +5577,10 @@ Perform the score operation on `BehaviorDefinition`.
 Perform the score native operation on `BehaviorDefinition`.
 
 - **Parameters**
-  - `predicate_id` (`string`, **required**): Registered native behavior score predicate.
-  - `argument` (`string`, optional): Bounded native predicate argument.
+    - `predicate_id` (`string`, **required**): Registered native behavior score predicate.
+    - `argument` (`string`, optional): Bounded native predicate argument.
 - **Returns**
-  - `BehaviorDefinition`: self
+    - `BehaviorDefinition`: self
 
 <!-- ccb-lua-function:BehaviorDefinition.when -->
 #### `BehaviorDefinition:when(handler_id, argument, inverted)` {#behaviordefinition-when}
@@ -5588,11 +5588,11 @@ Perform the score native operation on `BehaviorDefinition`.
 Perform the when operation on `BehaviorDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named callback receiving BehaviorPolicyPayload and returning one boolean.
-  - `argument` (`string`, optional): Bounded opaque argument passed to the callback.
-  - `inverted` (`boolean`, optional): Invert the callback result before traversal.
+    - `handler_id` (`string`, **required**): Named callback receiving BehaviorPolicyPayload and returning one boolean.
+    - `argument` (`string`, optional): Bounded opaque argument passed to the callback.
+    - `inverted` (`boolean`, optional): Invert the callback result before traversal.
 - **Returns**
-  - `BehaviorDefinition`: self
+    - `BehaviorDefinition`: self
 
 <!-- ccb-lua-function:BehaviorDefinition.when_native -->
 #### `BehaviorDefinition:when_native(predicate_id, argument, inverted)` {#behaviordefinition-when_native}
@@ -5600,11 +5600,11 @@ Perform the when operation on `BehaviorDefinition`.
 Perform the when native operation on `BehaviorDefinition`.
 
 - **Parameters**
-  - `predicate_id` (`string`, **required**): Registered native behavior predicate.
-  - `argument` (`string`, optional): Bounded native predicate argument.
-  - `inverted` (`boolean`, optional): Invert the predicate result before traversal.
+    - `predicate_id` (`string`, **required**): Registered native behavior predicate.
+    - `argument` (`string`, optional): Bounded native predicate argument.
+    - `inverted` (`boolean`, optional): Invert the predicate result before traversal.
 - **Returns**
-  - `BehaviorDefinition`: self
+    - `BehaviorDefinition`: self
 
 ### BehaviorDefinitionOptions
 
@@ -5688,9 +5688,9 @@ Data structure for blacklist definition.
 Add a native category to a monster blacklist or whitelist.
 
 - **Parameters**
-  - `category_id` (`string`, **required**): Value for category id.
+    - `category_id` (`string`, **required**): Value for category id.
 - **Returns**
-  - `BlacklistDefinition`: self
+    - `BlacklistDefinition`: self
 
 <!-- ccb-lua-function:BlacklistDefinition.entry -->
 #### `BlacklistDefinition:entry(entry_id)` {#blacklistdefinition-entry}
@@ -5698,9 +5698,9 @@ Add a native category to a monster blacklist or whitelist.
 Perform the entry operation on `BlacklistDefinition`.
 
 - **Parameters**
-  - `entry_id` (`string`, **required**): Native id added to the blacklist or whitelist.
+    - `entry_id` (`string`, **required**): Native id added to the blacklist or whitelist.
 - **Returns**
-  - `BlacklistDefinition`: self
+    - `BlacklistDefinition`: self
 
 <!-- ccb-lua-function:BlacklistDefinition.species -->
 #### `BlacklistDefinition:species(species_id)` {#blacklistdefinition-species}
@@ -5708,9 +5708,9 @@ Perform the entry operation on `BlacklistDefinition`.
 Add a native species to a monster blacklist or whitelist.
 
 - **Parameters**
-  - `species_id` (`string`, **required**): Value for species id.
+    - `species_id` (`string`, **required**): Value for species id.
 - **Returns**
-  - `BlacklistDefinition`: self
+    - `BlacklistDefinition`: self
 
 ### BlacklistDefinitionOptions
 
@@ -5748,10 +5748,10 @@ Data structure for body graph definition.
 Perform the part operation on `BodyGraphDefinition`.
 
 - **Parameters**
-  - `symbol` (`string`, **required**): Unique one-cell graph symbol.
-  - `options` (`BodyGraphPartOptions`, **required**): Value for options.
+    - `symbol` (`string`, **required**): Unique one-cell graph symbol.
+    - `options` (`BodyGraphPartOptions`, **required**): Value for options.
 - **Returns**
-  - `BodyGraphDefinition`: self
+    - `BodyGraphDefinition`: self
 
 <!-- ccb-lua-function:BodyGraphDefinition.row -->
 #### `BodyGraphDefinition:row(row, fill_row)` {#bodygraphdefinition-row}
@@ -5759,10 +5759,10 @@ Perform the part operation on `BodyGraphDefinition`.
 Perform the row operation on `BodyGraphDefinition`.
 
 - **Parameters**
-  - `row` (`string`, **required**): One through 40 display cells; all rows use one width.
-  - `fill_row` (`string`, optional): Optional fill row of the same width; supply it for every row or none.
+    - `row` (`string`, **required**): One through 40 display cells; all rows use one width.
+    - `fill_row` (`string`, optional): Optional fill row of the same width; supply it for every row or none.
 - **Returns**
-  - `BodyGraphDefinition`: self
+    - `BodyGraphDefinition`: self
 
 ### BodyGraphDefinitionOptions
 
@@ -5811,10 +5811,10 @@ Data structure for body part definition.
 Perform the armor operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `amount` (`number`, **required**): Value for amount.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `amount` (`number`, **required**): Value for amount.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.conditional_flag -->
 #### `BodyPartDefinition:conditional_flag(id)` {#bodypartdefinition-conditional_flag}
@@ -5822,9 +5822,9 @@ Perform the armor operation on `BodyPartDefinition`.
 Perform the conditional flag operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Conditional character flag.
+    - `id` (`string`, **required**): Conditional character flag.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.flag -->
 #### `BodyPartDefinition:flag(flag_id)` {#bodypartdefinition-flag}
@@ -5832,9 +5832,9 @@ Perform the conditional flag operation on `BodyPartDefinition`.
 Perform the flag operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Existing or same-transaction JsonFlag id.
+    - `flag_id` (`string`, **required**): Existing or same-transaction JsonFlag id.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.hit_effect -->
 #### `BodyPartDefinition:hit_effect(definition)` {#bodypartdefinition-hit_effect}
@@ -5842,9 +5842,9 @@ Perform the flag operation on `BodyPartDefinition`.
 Perform the hit effect operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `definition` (`BodyPartHitEffect`, **required**): Value for definition.
+    - `definition` (`BodyPartHitEffect`, **required**): Value for definition.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.limb_score -->
 #### `BodyPartDefinition:limb_score(limb_score_id, score, maximum)` {#bodypartdefinition-limb_score}
@@ -5852,11 +5852,11 @@ Perform the hit effect operation on `BodyPartDefinition`.
 Perform the limb score operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `limb_score_id` (`string`, **required**): Existing or same-transaction LimbScore id.
-  - `score` (`number`, **required**): Value for score.
-  - `maximum` (`number`, optional): Value for maximum.
+    - `limb_score_id` (`string`, **required**): Existing or same-transaction LimbScore id.
+    - `score` (`number`, **required**): Value for score.
+    - `maximum` (`number`, optional): Value for maximum.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.limb_type -->
 #### `BodyPartDefinition:limb_type(kind, weight)` {#bodypartdefinition-limb_type}
@@ -5864,10 +5864,10 @@ Perform the limb score operation on `BodyPartDefinition`.
 Perform the limb type operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `kind` (`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`, **required**): Value for kind.
-  - `weight` (`number`, optional): Finite non-negative weight.
+    - `kind` (`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`, **required**): Value for kind.
+    - `weight` (`number`, optional): Finite non-negative weight.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.quality -->
 #### `BodyPartDefinition:quality(quality_id, level, disable_fraction)` {#bodypartdefinition-quality}
@@ -5875,11 +5875,11 @@ Perform the limb type operation on `BodyPartDefinition`.
 Perform the quality operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `quality_id` (`string`, **required**): Existing or same-transaction ToolQuality id.
-  - `level` (`integer`, **required**): Value for level.
-  - `disable_fraction` (`number`, optional): Fraction from zero through one.
+    - `quality_id` (`string`, **required**): Existing or same-transaction ToolQuality id.
+    - `level` (`integer`, **required**): Value for level.
+    - `disable_fraction` (`number`, optional): Fraction from zero through one.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.sub_part -->
 #### `BodyPartDefinition:sub_part(id)` {#bodypartdefinition-sub_part}
@@ -5887,9 +5887,9 @@ Perform the quality operation on `BodyPartDefinition`.
 Perform the sub part operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction SubBodyPart id.
+    - `id` (`string`, **required**): Existing or same-transaction SubBodyPart id.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.technique -->
 #### `BodyPartDefinition:technique(id)` {#bodypartdefinition-technique}
@@ -5897,9 +5897,9 @@ Perform the sub part operation on `BodyPartDefinition`.
 Perform the technique operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Limb-specific attack technique.
+    - `id` (`string`, **required**): Limb-specific attack technique.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.unarmed_damage -->
 #### `BodyPartDefinition:unarmed_damage(damage_type, amount, armor_penetration)` {#bodypartdefinition-unarmed_damage}
@@ -5907,11 +5907,11 @@ Perform the technique operation on `BodyPartDefinition`.
 Perform the unarmed damage operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `amount` (`number`, **required**): Value for amount.
-  - `armor_penetration` (`number`, optional): Value for armor penetration.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `amount` (`number`, **required**): Value for amount.
+    - `armor_penetration` (`number`, optional): Value for armor penetration.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 <!-- ccb-lua-function:BodyPartDefinition.weight_encumbrance -->
 #### `BodyPartDefinition:weight_encumbrance(weight_mg, encumbrance)` {#bodypartdefinition-weight_encumbrance}
@@ -5919,10 +5919,10 @@ Perform the unarmed damage operation on `BodyPartDefinition`.
 Perform the weight encumbrance operation on `BodyPartDefinition`.
 
 - **Parameters**
-  - `weight_mg` (`integer`, **required**): Load threshold in milligrams.
-  - `encumbrance` (`integer`, **required**): Encumbrance at this weight.
+    - `weight_mg` (`integer`, **required**): Load threshold in milligrams.
+    - `encumbrance` (`integer`, **required**): Encumbrance at this weight.
 - **Returns**
-  - `BodyPartDefinition`: self
+    - `BodyPartDefinition`: self
 
 ### BodyPartDefinitionOptions
 
@@ -6030,12 +6030,12 @@ Data structure for butchery requirement definition.
 Perform the requirement operation on `ButcheryRequirementDefinition`.
 
 - **Parameters**
-  - `speed` (`number`, **required**): Finite non-negative speed bonus for this row.
-  - `size` (`string`, **required**): Creature-size name: TINY, SMALL, MEDIUM, LARGE, or HUGE.
-  - `butcher` (`string`, **required**): Butcher-type name: BLEED, QUICK, FULL, FIELD_DRESS, SKIN, QUARTER, DISMEMBER, or DISSECT.
-  - `requirement_id` (`string`, **required**): Native requirement id the row resolves to.
+    - `speed` (`number`, **required**): Finite non-negative speed bonus for this row.
+    - `size` (`string`, **required**): Creature-size name: TINY, SMALL, MEDIUM, LARGE, or HUGE.
+    - `butcher` (`string`, **required**): Butcher-type name: BLEED, QUICK, FULL, FIELD_DRESS, SKIN, QUARTER, DISMEMBER, or DISSECT.
+    - `requirement_id` (`string`, **required**): Native requirement id the row resolves to.
 - **Returns**
-  - `ButcheryRequirementDefinition`: self
+    - `ButcheryRequirementDefinition`: self
 
 ### ButcheryRequirementDefinitionOptions
 
@@ -6071,9 +6071,9 @@ Data structure for character modifier definition.
 Perform the evaluate with operation on `CharacterModifierDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it must return one finite native-range number.
+    - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it must return one finite native-range number.
 - **Returns**
-  - `CharacterModifierDefinition`: self
+    - `CharacterModifierDefinition`: self
 
 ### CharacterModifierDefinitionOptions
 
@@ -6111,9 +6111,9 @@ Data structure for city definition.
 Perform the database id operation on `CityDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `CityDefinition`: self
+    - `CityDefinition`: self
 
 <!-- ccb-lua-function:CityDefinition.name -->
 #### `CityDefinition:name(value)` {#citydefinition-name}
@@ -6121,9 +6121,9 @@ Perform the database id operation on `CityDefinition`.
 Perform the name operation on `CityDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `CityDefinition`: self
+    - `CityDefinition`: self
 
 <!-- ccb-lua-function:CityDefinition.population -->
 #### `CityDefinition:population(value)` {#citydefinition-population}
@@ -6131,9 +6131,9 @@ Perform the name operation on `CityDefinition`.
 Perform the population operation on `CityDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Non-negative population.
+    - `value` (`integer`, **required**): Non-negative population.
 - **Returns**
-  - `CityDefinition`: self
+    - `CityDefinition`: self
 
 <!-- ccb-lua-function:CityDefinition.pos -->
 #### `CityDefinition:pos(x, y)` {#citydefinition-pos}
@@ -6141,10 +6141,10 @@ Perform the population operation on `CityDefinition`.
 Perform the pos operation on `CityDefinition`.
 
 - **Parameters**
-  - `x` (`integer|integer[]|{x: integer, y: integer}`, **required**): Value for x.
-  - `y` (`integer`, optional): Value for y.
+    - `x` (`integer|integer[]|{x: integer, y: integer}`, **required**): Value for x.
+    - `y` (`integer`, optional): Value for y.
 - **Returns**
-  - `CityDefinition`: self
+    - `CityDefinition`: self
 
 <!-- ccb-lua-function:CityDefinition.pos_om -->
 #### `CityDefinition:pos_om(x, y)` {#citydefinition-pos_om}
@@ -6152,10 +6152,10 @@ Perform the pos operation on `CityDefinition`.
 Perform the pos om operation on `CityDefinition`.
 
 - **Parameters**
-  - `x` (`integer|integer[]|{x: integer, y: integer}`, **required**): Value for x.
-  - `y` (`integer`, optional): Value for y.
+    - `x` (`integer|integer[]|{x: integer, y: integer}`, **required**): Value for x.
+    - `y` (`integer`, optional): Value for y.
 - **Returns**
-  - `CityDefinition`: self
+    - `CityDefinition`: self
 
 <!-- ccb-lua-function:CityDefinition.size -->
 #### `CityDefinition:size(value)` {#citydefinition-size}
@@ -6163,9 +6163,9 @@ Perform the pos om operation on `CityDefinition`.
 Perform the size operation on `CityDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Size >= -1.
+    - `value` (`integer`, **required**): Size >= -1.
 - **Returns**
-  - `CityDefinition`: self
+    - `CityDefinition`: self
 
 ### CityDefinitionOptions
 
@@ -6207,9 +6207,9 @@ Data structure for climbing aid definition.
 Perform the available when operation on `ClimbingAidDefinition`.
 
 - **Parameters**
-  - `options` (`ClimbingAidAvailabilityOptions`, **required**): Value for options.
+    - `options` (`ClimbingAidAvailabilityOptions`, **required**): Value for options.
 - **Returns**
-  - `ClimbingAidDefinition`: self
+    - `ClimbingAidDefinition`: self
 
 <!-- ccb-lua-function:ClimbingAidDefinition.cost -->
 #### `ClimbingAidDefinition:cost(options)` {#climbingaiddefinition-cost}
@@ -6217,9 +6217,9 @@ Perform the available when operation on `ClimbingAidDefinition`.
 Perform the cost operation on `ClimbingAidDefinition`.
 
 - **Parameters**
-  - `options` (`ClimbingAidCostOptions`, **required**): Value for options.
+    - `options` (`ClimbingAidCostOptions`, **required**): Value for options.
 - **Returns**
-  - `ClimbingAidDefinition`: self
+    - `ClimbingAidDefinition`: self
 
 <!-- ccb-lua-function:ClimbingAidDefinition.deploy -->
 #### `ClimbingAidDefinition:deploy(furniture_id)` {#climbingaiddefinition-deploy}
@@ -6227,9 +6227,9 @@ Perform the cost operation on `ClimbingAidDefinition`.
 Perform the deploy operation on `ClimbingAidDefinition`.
 
 - **Parameters**
-  - `furniture_id` (`string`, **required**): Native furniture id deployed below the climber.
+    - `furniture_id` (`string`, **required**): Native furniture id deployed below the climber.
 - **Returns**
-  - `ClimbingAidDefinition`: self
+    - `ClimbingAidDefinition`: self
 
 <!-- ccb-lua-function:ClimbingAidDefinition.descent -->
 #### `ClimbingAidDefinition:descent(options)` {#climbingaiddefinition-descent}
@@ -6237,9 +6237,9 @@ Perform the deploy operation on `ClimbingAidDefinition`.
 Perform the descent operation on `ClimbingAidDefinition`.
 
 - **Parameters**
-  - `options` (`ClimbingAidDescentOptions`, **required**): Value for options.
+    - `options` (`ClimbingAidDescentOptions`, **required**): Value for options.
 - **Returns**
-  - `ClimbingAidDefinition`: self
+    - `ClimbingAidDefinition`: self
 
 ### ClimbingAidDefinitionOptions
 
@@ -6276,9 +6276,9 @@ Data structure for clothing mod definition.
 Perform the modifier operation on `ClothingModDefinition`.
 
 - **Parameters**
-  - `options` (`ClothingModifierOptions`, **required**): Value for options.
+    - `options` (`ClothingModifierOptions`, **required**): Value for options.
 - **Returns**
-  - `ClothingModDefinition`: self
+    - `ClothingModDefinition`: self
 
 ### ClothingModDefinitionOptions
 
@@ -6408,9 +6408,9 @@ Data structure for construction definition.
 Perform the post flag operation on `ConstructionDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native flag applied after the construction.
+    - `flag_id` (`string`, **required**): Native flag applied after the construction.
 - **Returns**
-  - `ConstructionDefinition`: self
+    - `ConstructionDefinition`: self
 
 <!-- ccb-lua-function:ConstructionDefinition.pre_flag -->
 #### `ConstructionDefinition:pre_flag(flag_id, force_terrain)` {#constructiondefinition-pre_flag}
@@ -6418,10 +6418,10 @@ Perform the post flag operation on `ConstructionDefinition`.
 Perform the pre flag operation on `ConstructionDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native flag required before the construction.
-  - `force_terrain` (`boolean`, optional): Whether the flag forces the terrain check.
+    - `flag_id` (`string`, **required**): Native flag required before the construction.
+    - `force_terrain` (`boolean`, optional): Whether the flag forces the terrain check.
 - **Returns**
-  - `ConstructionDefinition`: self
+    - `ConstructionDefinition`: self
 
 <!-- ccb-lua-function:ConstructionDefinition.pre_terrain -->
 #### `ConstructionDefinition:pre_terrain(terrain_id)` {#constructiondefinition-pre_terrain}
@@ -6429,9 +6429,9 @@ Perform the pre flag operation on `ConstructionDefinition`.
 Perform the pre terrain operation on `ConstructionDefinition`.
 
 - **Parameters**
-  - `terrain_id` (`string`, **required**): Terrain or furniture id required before the construction.
+    - `terrain_id` (`string`, **required**): Terrain or furniture id required before the construction.
 - **Returns**
-  - `ConstructionDefinition`: self
+    - `ConstructionDefinition`: self
 
 <!-- ccb-lua-function:ConstructionDefinition.precheck -->
 #### `ConstructionDefinition:precheck(name)` {#constructiondefinition-precheck}
@@ -6439,9 +6439,9 @@ Perform the pre terrain operation on `ConstructionDefinition`.
 Perform the precheck operation on `ConstructionDefinition`.
 
 - **Parameters**
-  - `name` (`string`, **required**): Built-in construction placement check, such as "check_empty".
+    - `name` (`string`, **required**): Built-in construction placement check, such as "check_empty".
 - **Returns**
-  - `ConstructionDefinition`: self
+    - `ConstructionDefinition`: self
 
 <!-- ccb-lua-function:ConstructionDefinition.requires_skill -->
 #### `ConstructionDefinition:requires_skill(skill_id, level)` {#constructiondefinition-requires_skill}
@@ -6449,10 +6449,10 @@ Perform the precheck operation on `ConstructionDefinition`.
 Perform the requires skill operation on `ConstructionDefinition`.
 
 - **Parameters**
-  - `skill_id` (`string`, **required**): Native skill id.
-  - `level` (`integer`, **required**): Non-negative minimum skill level.
+    - `skill_id` (`string`, **required**): Native skill id.
+    - `level` (`integer`, **required**): Non-negative minimum skill level.
 - **Returns**
-  - `ConstructionDefinition`: self
+    - `ConstructionDefinition`: self
 
 <!-- ccb-lua-function:ConstructionDefinition.using_requirement -->
 #### `ConstructionDefinition:using_requirement(requirement_id, multiplier)` {#constructiondefinition-using_requirement}
@@ -6460,10 +6460,10 @@ Perform the requires skill operation on `ConstructionDefinition`.
 Perform the using requirement operation on `ConstructionDefinition`.
 
 - **Parameters**
-  - `requirement_id` (`string`, **required**): Native requirement id consumed by the construction.
-  - `multiplier` (`integer`, **required**): Positive requirement multiplier.
+    - `requirement_id` (`string`, **required**): Native requirement id consumed by the construction.
+    - `multiplier` (`integer`, **required**): Positive requirement multiplier.
 - **Returns**
-  - `ConstructionDefinition`: self
+    - `ConstructionDefinition`: self
 
 ### ConstructionDefinitionOptions
 
@@ -6534,11 +6534,11 @@ Data structure for damage info order definition.
 Perform the section operation on `DamageInfoOrderDefinition`.
 
 - **Parameters**
-  - `section` (`'bionic'|'protection'|'pet_protection'|'melee'|'ablative'`, **required**): Value for section.
-  - `order` (`integer`, **required**): Sort order for this presentation section.
-  - `show_type` (`boolean`, **required**): Whether the damage type appears in this section.
+    - `section` (`'bionic'|'protection'|'pet_protection'|'melee'|'ablative'`, **required**): Value for section.
+    - `order` (`integer`, **required**): Sort order for this presentation section.
+    - `show_type` (`boolean`, **required**): Whether the damage type appears in this section.
 - **Returns**
-  - `DamageInfoOrderDefinition`: self
+    - `DamageInfoOrderDefinition`: self
 
 ### DamageInfoOrderDefinitionOptions
 
@@ -6576,10 +6576,10 @@ Data structure for damage type definition.
 Perform the derived operation on `DamageTypeDefinition`.
 
 - **Parameters**
-  - `damage_type_id` (`string`, **required**): Value for damage type id.
-  - `factor` (`number`, **required**): Value for factor.
+    - `damage_type_id` (`string`, **required**): Value for damage type id.
+    - `factor` (`number`, **required**): Value for factor.
 - **Returns**
-  - `DamageTypeDefinition`: self
+    - `DamageTypeDefinition`: self
 
 <!-- ccb-lua-function:DamageTypeDefinition.immune_character_flag -->
 #### `DamageTypeDefinition:immune_character_flag(flag)` {#damagetypedefinition-immune_character_flag}
@@ -6587,9 +6587,9 @@ Perform the derived operation on `DamageTypeDefinition`.
 Perform the immune character flag operation on `DamageTypeDefinition`.
 
 - **Parameters**
-  - `flag` (`string`, **required**): Value for flag.
+    - `flag` (`string`, **required**): Value for flag.
 - **Returns**
-  - `DamageTypeDefinition`: self
+    - `DamageTypeDefinition`: self
 
 <!-- ccb-lua-function:DamageTypeDefinition.immune_monster_flag -->
 #### `DamageTypeDefinition:immune_monster_flag(flag)` {#damagetypedefinition-immune_monster_flag}
@@ -6597,9 +6597,9 @@ Perform the immune character flag operation on `DamageTypeDefinition`.
 Perform the immune monster flag operation on `DamageTypeDefinition`.
 
 - **Parameters**
-  - `flag` (`string`, **required**): Value for flag.
+    - `flag` (`string`, **required**): Value for flag.
 - **Returns**
-  - `DamageTypeDefinition`: self
+    - `DamageTypeDefinition`: self
 
 <!-- ccb-lua-function:DamageTypeDefinition.on_damage -->
 #### `DamageTypeDefinition:on_damage(handler_id)` {#damagetypedefinition-on_damage}
@@ -6607,9 +6607,9 @@ Perform the immune monster flag operation on `DamageTypeDefinition`.
 Perform the on damage operation on `DamageTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler receiving PlatformDamageTypePayload.
+    - `handler_id` (`string`, **required**): Named handler receiving PlatformDamageTypePayload.
 - **Returns**
-  - `DamageTypeDefinition`: self
+    - `DamageTypeDefinition`: self
 
 <!-- ccb-lua-function:DamageTypeDefinition.on_hit -->
 #### `DamageTypeDefinition:on_hit(handler_id)` {#damagetypedefinition-on_hit}
@@ -6617,9 +6617,9 @@ Perform the on damage operation on `DamageTypeDefinition`.
 Perform the on hit operation on `DamageTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler receiving PlatformDamageTypePayload.
+    - `handler_id` (`string`, **required**): Named handler receiving PlatformDamageTypePayload.
 - **Returns**
-  - `DamageTypeDefinition`: self
+    - `DamageTypeDefinition`: self
 
 ### DamageTypeDefinitionOptions
 
@@ -6670,9 +6670,9 @@ Data structure for dimension definition.
 Perform the region layout operation on `DimensionDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Dimension region-layout id.
+    - `value` (`string`, **required**): Dimension region-layout id.
 - **Returns**
-  - `DimensionDefinition`: self
+    - `DimensionDefinition`: self
 
 ### DimensionDefinitionOptions
 
@@ -6709,9 +6709,9 @@ Data structure for dimension region layout definition.
 Perform the generation mode operation on `DimensionRegionLayoutDefinition`.
 
 - **Parameters**
-  - `value` (`"UNIFORM"`, **required**): Value for value.
+    - `value` (`"UNIFORM"`, **required**): Value for value.
 - **Returns**
-  - `DimensionRegionLayoutDefinition`: self
+    - `DimensionRegionLayoutDefinition`: self
 
 <!-- ccb-lua-function:DimensionRegionLayoutDefinition.uniform_region -->
 #### `DimensionRegionLayoutDefinition:uniform_region(value)` {#dimensionregionlayoutdefinition-uniform_region}
@@ -6719,9 +6719,9 @@ Perform the generation mode operation on `DimensionRegionLayoutDefinition`.
 Perform the uniform region operation on `DimensionRegionLayoutDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Region-settings id.
+    - `value` (`string`, **required**): Region-settings id.
 - **Returns**
-  - `DimensionRegionLayoutDefinition`: self
+    - `DimensionRegionLayoutDefinition`: self
 
 ### DimensionRegionLayoutDefinitionOptions
 
@@ -6759,9 +6759,9 @@ Data structure for disease type definition.
 Perform the affected body part operation on `DiseaseTypeDefinition`.
 
 - **Parameters**
-  - `body_part_id` (`string`, **required**): Native body-part id affected by the disease.
+    - `body_part_id` (`string`, **required**): Native body-part id affected by the disease.
 - **Returns**
-  - `DiseaseTypeDefinition`: self
+    - `DiseaseTypeDefinition`: self
 
 ### DiseaseTypeDefinitionOptions
 
@@ -6797,9 +6797,9 @@ Data structure for dream definition.
 Perform the message operation on `DreamDefinition`.
 
 - **Parameters**
-  - `text` (`string`, **required**): Dream message text.
+    - `text` (`string`, **required**): Dream message text.
 - **Returns**
-  - `DreamDefinition`: self
+    - `DreamDefinition`: self
 
 ### DreamDefinitionOptions
 
@@ -6836,10 +6836,10 @@ Data structure for effect type definition.
 Append an application message starting at intensity one. This series takes precedence over the single constructor message.
 
 - **Parameters**
-  - `text` (`string|LocalizedText`, **required**): Value for text.
-  - `rating` (`'neutral'|'good'|'bad'|'mixed'`, **required**): Value for rating.
+    - `text` (`string|LocalizedText`, **required**): Value for text.
+    - `rating` (`'neutral'|'good'|'bad'|'mixed'`, **required**): Value for rating.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.blocks_effect -->
 #### `EffectTypeDefinition:blocks_effect(id)` {#effecttypedefinition-blocks_effect}
@@ -6847,9 +6847,9 @@ Append an application message starting at intensity one. This series takes prece
 Perform the blocks effect operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction EffectType id.
+    - `id` (`string`, **required**): Existing or same-transaction EffectType id.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.blocks_optional_effect -->
 #### `EffectTypeDefinition:blocks_optional_effect(id)` {#effecttypedefinition-blocks_optional_effect}
@@ -6857,9 +6857,9 @@ Perform the blocks effect operation on `EffectTypeDefinition`.
 Suppress the effect if it is supplied by an enabled Mod.
 
 - **Parameters**
-  - `id` (`string`, **required**): Native effect id.
+    - `id` (`string`, **required**): Native effect id.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.death_chance -->
 #### `EffectTypeDefinition:death_chance(options)` {#effecttypedefinition-death_chance}
@@ -6867,9 +6867,9 @@ Suppress the effect if it is supplied by an enabled Mod.
 Perform the death chance operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `options` (`EffectDeathChanceOptions`, **required**): Appends to the normal series and optionally the separate resisted series. Higher intensities repeat the last entry. With an empty resisted series, resistance skips the roll.
+    - `options` (`EffectDeathChanceOptions`, **required**): Appends to the normal series and optionally the separate resisted series. Higher intensities repeat the last entry. With an empty resisted series, resistance skips the roll.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.decay_message -->
 #### `EffectTypeDefinition:decay_message(text, rating)` {#effecttypedefinition-decay_message}
@@ -6877,10 +6877,10 @@ Perform the death chance operation on `EffectTypeDefinition`.
 Append the message for falling to this intensity, starting at intensity one.
 
 - **Parameters**
-  - `text` (`string|LocalizedText`, **required**): Value for text.
-  - `rating` (`'neutral'|'good'|'bad'|'mixed'`, **required**): Value for rating.
+    - `text` (`string|LocalizedText`, **required**): Value for text.
+    - `rating` (`'neutral'|'good'|'bad'|'mixed'`, **required**): Value for rating.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.description -->
 #### `EffectTypeDefinition:description(text)` {#effecttypedefinition-description}
@@ -6888,9 +6888,9 @@ Append the message for falling to this intensity, starting at intensity one.
 Perform the description operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `text` (`string|LocalizedText`, **required**): Value for text.
+    - `text` (`string|LocalizedText`, **required**): Value for text.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.enchantment -->
 #### `EffectTypeDefinition:enchantment(id)` {#effecttypedefinition-enchantment}
@@ -6898,9 +6898,9 @@ Perform the description operation on `EffectTypeDefinition`.
 Append an enchantment in authored order; repeated references remain repeated.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction Enchantment id.
+    - `id` (`string`, **required**): Existing or same-transaction Enchantment id.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.flag -->
 #### `EffectTypeDefinition:flag(id)` {#effecttypedefinition-flag}
@@ -6908,9 +6908,9 @@ Append an enchantment in authored order; repeated references remain repeated.
 Perform the flag operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.immune_bodypart_flag -->
 #### `EffectTypeDefinition:immune_bodypart_flag(id)` {#effecttypedefinition-immune_bodypart_flag}
@@ -6918,9 +6918,9 @@ Perform the flag operation on `EffectTypeDefinition`.
 Perform the immune bodypart flag operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.immune_character_flag -->
 #### `EffectTypeDefinition:immune_character_flag(id)` {#effecttypedefinition-immune_character_flag}
@@ -6928,9 +6928,9 @@ Perform the immune bodypart flag operation on `EffectTypeDefinition`.
 Perform the immune character flag operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.limb_score -->
 #### `EffectTypeDefinition:limb_score(score_id, options)` {#effecttypedefinition-limb_score}
@@ -6938,10 +6938,10 @@ Perform the immune character flag operation on `EffectTypeDefinition`.
 Append a native limb score modifier. The effect flags select local or global application.
 
 - **Parameters**
-  - `score_id` (`string`, **required**): Existing or same-transaction LimbScore id.
-  - `options` (`EffectLimbScoreOptions`, **required**): Value for options.
+    - `score_id` (`string`, **required**): Existing or same-transaction LimbScore id.
+    - `options` (`EffectLimbScoreOptions`, **required**): Value for options.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.miss_message -->
 #### `EffectTypeDefinition:miss_message(text, weight)` {#effecttypedefinition-miss_message}
@@ -6949,10 +6949,10 @@ Append a native limb score modifier. The effect flags select local or global app
 Append a weighted reason for a melee miss.
 
 - **Parameters**
-  - `text` (`string|LocalizedText`, **required**): Value for text.
-  - `weight` (`integer`, **required**): Nonnegative native weight.
+    - `text` (`string|LocalizedText`, **required**): Value for text.
+    - `weight` (`integer`, **required**): Nonnegative native weight.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.modifier -->
 #### `EffectTypeDefinition:modifier(kind, action, options)` {#effecttypedefinition-modifier}
@@ -6960,11 +6960,11 @@ Append a weighted reason for a melee miss.
 Perform the modifier operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `kind` (`'pain'|'cough'|'hurt'|'strength'|'dexterity'|'perception'|'intelligence'|'speed'|'health'|'health_modifier'|'sleepiness'|'painkiller'|'radiation'|'vomiting'|'healing'|'healing_head'|'healing_torso'|'dodge'|'hit'|'bash'|'cut'|'stamina'|'stimulant'|'perspiration'|'hunger'|'thirst'|'focus'|'sensitivity'|'blood_pressure'|'heart_rate'|'respiratory_rate'|'sleep'|'size'`, **required**): Value for kind.
-  - `action` (`'amount'|'minimum'|'maximum'|'minimum_value'|'maximum_value'|'chance_numerator'|'chance_denominator'|'tick'`, **required**): Stats and healing accept amount only. Cough and vomiting accept chance and tick. Value bounds follow the native modifier kind.
-  - `options` (`EffectModifierOptions`, **required**): Finite native modifier values; setting the same kind/action replaces its previous value.
+    - `kind` (`'pain'|'cough'|'hurt'|'strength'|'dexterity'|'perception'|'intelligence'|'speed'|'health'|'health_modifier'|'sleepiness'|'painkiller'|'radiation'|'vomiting'|'healing'|'healing_head'|'healing_torso'|'dodge'|'hit'|'bash'|'cut'|'stamina'|'stimulant'|'perspiration'|'hunger'|'thirst'|'focus'|'sensitivity'|'blood_pressure'|'heart_rate'|'respiratory_rate'|'sleep'|'size'`, **required**): Value for kind.
+    - `action` (`'amount'|'minimum'|'maximum'|'minimum_value'|'maximum_value'|'chance_numerator'|'chance_denominator'|'tick'`, **required**): Stats and healing accept amount only. Cough and vomiting accept chance and tick. Value bounds follow the native modifier kind.
+    - `options` (`EffectModifierOptions`, **required**): Finite native modifier values; setting the same kind/action replaces its previous value.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.monster_death_chance -->
 #### `EffectTypeDefinition:monster_death_chance(numerator, denominator)` {#effecttypedefinition-monster_death_chance}
@@ -6972,10 +6972,10 @@ Perform the modifier operation on `EffectTypeDefinition`.
 Append a monster-only death chance starting at intensity one. Higher intensities repeat the last entry. A resisted effect or a Character skips the roll. Use a separate effect for general death chances.
 
 - **Parameters**
-  - `numerator` (`integer`, **required**): Native chance numerator.
-  - `denominator` (`integer`, **required**): Positive native probability denominator.
+    - `numerator` (`integer`, **required**): Native chance numerator.
+    - `denominator` (`integer`, **required**): Positive native probability denominator.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.name -->
 #### `EffectTypeDefinition:name(text)` {#effecttypedefinition-name}
@@ -6983,9 +6983,9 @@ Append a monster-only death chance starting at intensity one. Higher intensities
 Perform the name operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `text` (`string|LocalizedText`, **required**): Value for text.
+    - `text` (`string|LocalizedText`, **required**): Value for text.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.on_hit_effect_duration -->
 #### `EffectTypeDefinition:on_hit_effect_duration(effect_id, multiplier, same_body_part)` {#effecttypedefinition-on_hit_effect_duration}
@@ -6993,11 +6993,11 @@ Perform the name operation on `EffectTypeDefinition`.
 Scale the duration of a matching effect applied by native hit processing.
 
 - **Parameters**
-  - `effect_id` (`string`, **required**): Existing or same-transaction EffectType id.
-  - `multiplier` (`number`, **required**): Finite native multiplier. Multiple active sources multiply together.
-  - `same_body_part` (`boolean`, optional): Require the source effect to be on the affected body part. Defaults to false.
+    - `effect_id` (`string`, **required**): Existing or same-transaction EffectType id.
+    - `multiplier` (`number`, **required**): Finite native multiplier. Multiple active sources multiply together.
+    - `same_body_part` (`boolean`, optional): Require the source effect to be on the affected body part. Defaults to false.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.reduced_description -->
 #### `EffectTypeDefinition:reduced_description(text)` {#effecttypedefinition-reduced_description}
@@ -7005,9 +7005,9 @@ Scale the duration of a matching effect applied by native hit processing.
 Perform the reduced description operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `text` (`string|LocalizedText`, **required**): Value for text.
+    - `text` (`string|LocalizedText`, **required**): Value for text.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.removes_effect -->
 #### `EffectTypeDefinition:removes_effect(id)` {#effecttypedefinition-removes_effect}
@@ -7015,9 +7015,9 @@ Perform the reduced description operation on `EffectTypeDefinition`.
 Append an effect to remove during native processing, in authored order.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction EffectType id.
+    - `id` (`string`, **required**): Existing or same-transaction EffectType id.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.removes_optional_effect -->
 #### `EffectTypeDefinition:removes_optional_effect(id)` {#effecttypedefinition-removes_optional_effect}
@@ -7025,9 +7025,9 @@ Append an effect to remove during native processing, in authored order.
 Append an effect to remove when it exists, including when another enabled Mod supplies it.
 
 - **Parameters**
-  - `id` (`string`, **required**): Native effect id. An absent effect has no removal action.
+    - `id` (`string`, **required**): Native effect id. An absent effect has no removal action.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.resist_effect -->
 #### `EffectTypeDefinition:resist_effect(id)` {#effecttypedefinition-resist_effect}
@@ -7035,9 +7035,9 @@ Append an effect to remove when it exists, including when another enabled Mod su
 Perform the resist effect operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction EffectType id.
+    - `id` (`string`, **required**): Existing or same-transaction EffectType id.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.resist_optional_effect -->
 #### `EffectTypeDefinition:resist_optional_effect(id)` {#effecttypedefinition-resist_optional_effect}
@@ -7045,9 +7045,9 @@ Perform the resist effect operation on `EffectTypeDefinition`.
 Use resistance values when the target has this effect. An absent effect does not grant resistance.
 
 - **Parameters**
-  - `id` (`string`, **required**): Native effect id, including an id supplied by another enabled Mod.
+    - `id` (`string`, **required**): Native effect id, including an id supplied by another enabled Mod.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.resist_trait -->
 #### `EffectTypeDefinition:resist_trait(id)` {#effecttypedefinition-resist_trait}
@@ -7055,9 +7055,9 @@ Use resistance values when the target has this effect. An absent effect does not
 Perform the resist trait operation on `EffectTypeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 <!-- ccb-lua-function:EffectTypeDefinition.vitamin -->
 #### `EffectTypeDefinition:vitamin(vitamin_id, options)` {#effecttypedefinition-vitamin}
@@ -7065,10 +7065,10 @@ Perform the resist trait operation on `EffectTypeDefinition`.
 Append one native vitamin modifier. Multiple modifiers for the same vitamin run in authored order.
 
 - **Parameters**
-  - `vitamin_id` (`string`, **required**): Existing or same-transaction Vitamin id.
-  - `options` (`EffectVitaminOptions`, **required**): Value for options.
+    - `vitamin_id` (`string`, **required**): Existing or same-transaction Vitamin id.
+    - `options` (`EffectVitaminOptions`, **required**): Value for options.
 - **Returns**
-  - `EffectTypeDefinition`: self
+    - `EffectTypeDefinition`: self
 
 ### EffectTypeDefinitionOptions
 
@@ -7132,9 +7132,9 @@ Data structure for emission definition.
 Perform the profile operation on `EmissionDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler receiving EmissionProfilePayload and returning one complete EmissionProfile table or nil for the fallback.
+    - `handler_id` (`string`, **required**): Named handler receiving EmissionProfilePayload and returning one complete EmissionProfile table or nil for the fallback.
 - **Returns**
-  - `EmissionDefinition`: self
+    - `EmissionDefinition`: self
 
 ### EmissionDefinitionOptions
 
@@ -7223,9 +7223,9 @@ Data structure for end screen definition.
 Perform the condition operation on `EndScreenDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it must return one boolean.
+    - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it must return one boolean.
 - **Returns**
-  - `EndScreenDefinition`: self
+    - `EndScreenDefinition`: self
 
 <!-- ccb-lua-function:EndScreenDefinition.info -->
 #### `EndScreenDefinition:info(column, row, text)` {#endscreendefinition-info}
@@ -7233,11 +7233,11 @@ Perform the condition operation on `EndScreenDefinition`.
 Perform the info operation on `EndScreenDefinition`.
 
 - **Parameters**
-  - `column` (`integer`, **required**): Text column in the ASCII-art layout.
-  - `row` (`integer`, **required**): Text row in the ASCII-art layout.
-  - `text` (`string`, **required**): Player-facing information template.
+    - `column` (`integer`, **required**): Text column in the ASCII-art layout.
+    - `row` (`integer`, **required**): Text row in the ASCII-art layout.
+    - `text` (`string`, **required**): Player-facing information template.
 - **Returns**
-  - `EndScreenDefinition`: self
+    - `EndScreenDefinition`: self
 
 ### EndScreenDefinitionOptions
 
@@ -7311,9 +7311,9 @@ Data structure for explosion light definition.
 Perform the duration operation on `ExplosionLightDefinition`.
 
 - **Parameters**
-  - `options` (`ExplosionLightDurationOptions`, **required**): Value for options.
+    - `options` (`ExplosionLightDurationOptions`, **required**): Value for options.
 - **Returns**
-  - `ExplosionLightDefinition`: self
+    - `ExplosionLightDefinition`: self
 
 <!-- ccb-lua-function:ExplosionLightDefinition.screen_shake -->
 #### `ExplosionLightDefinition:screen_shake(magnitude, duration_ms)` {#explosionlightdefinition-screen_shake}
@@ -7321,10 +7321,10 @@ Perform the duration operation on `ExplosionLightDefinition`.
 Perform the screen shake operation on `ExplosionLightDefinition`.
 
 - **Parameters**
-  - `magnitude` (`number`, **required**): Non-negative peak screen displacement.
-  - `duration_ms` (`number`, **required**): Non-negative shake duration.
+    - `magnitude` (`number`, **required**): Non-negative peak screen displacement.
+    - `duration_ms` (`number`, **required**): Non-negative shake duration.
 - **Returns**
-  - `ExplosionLightDefinition`: self
+    - `ExplosionLightDefinition`: self
 
 <!-- ccb-lua-function:ExplosionLightDefinition.shockwave -->
 #### `ExplosionLightDefinition:shockwave(options)` {#explosionlightdefinition-shockwave}
@@ -7332,9 +7332,9 @@ Perform the screen shake operation on `ExplosionLightDefinition`.
 Perform the shockwave operation on `ExplosionLightDefinition`.
 
 - **Parameters**
-  - `options` (`ExplosionLightShockwaveOptions`, **required**): Value for options.
+    - `options` (`ExplosionLightShockwaveOptions`, **required**): Value for options.
 - **Returns**
-  - `ExplosionLightDefinition`: self
+    - `ExplosionLightDefinition`: self
 
 <!-- ccb-lua-function:ExplosionLightDefinition.stop -->
 #### `ExplosionLightDefinition:stop(red, green, blue, alpha)` {#explosionlightdefinition-stop}
@@ -7342,12 +7342,12 @@ Perform the shockwave operation on `ExplosionLightDefinition`.
 Perform the stop operation on `ExplosionLightDefinition`.
 
 - **Parameters**
-  - `red` (`integer`, **required**): Color component from zero through 255.
-  - `green` (`integer`, **required**): Color component from zero through 255.
-  - `blue` (`integer`, **required**): Color component from zero through 255.
-  - `alpha` (`integer`, **required**): Translucent opacity from zero through 255.
+    - `red` (`integer`, **required**): Color component from zero through 255.
+    - `green` (`integer`, **required**): Color component from zero through 255.
+    - `blue` (`integer`, **required**): Color component from zero through 255.
+    - `alpha` (`integer`, **required**): Translucent opacity from zero through 255.
 - **Returns**
-  - `ExplosionLightDefinition`: self
+    - `ExplosionLightDefinition`: self
 
 <!-- ccb-lua-function:ExplosionLightDefinition.waves -->
 #### `ExplosionLightDefinition:waves(options)` {#explosionlightdefinition-waves}
@@ -7355,9 +7355,9 @@ Perform the stop operation on `ExplosionLightDefinition`.
 Perform the waves operation on `ExplosionLightDefinition`.
 
 - **Parameters**
-  - `options` (`ExplosionLightWaveOptions`, **required**): Value for options.
+    - `options` (`ExplosionLightWaveOptions`, **required**): Value for options.
 - **Returns**
-  - `ExplosionLightDefinition`: self
+    - `ExplosionLightDefinition`: self
 
 ### ExplosionLightDefinitionOptions
 
@@ -7452,9 +7452,9 @@ Data structure for faction mission definition.
 Perform the activity operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.add_effect -->
 #### `FactionMissionDefinition:add_effect(value)` {#factionmissiondefinition-add_effect}
@@ -7462,9 +7462,9 @@ Perform the activity operation on `FactionMissionDefinition`.
 Perform the add effect operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.add_items_possibility -->
 #### `FactionMissionDefinition:add_items_possibility(value)` {#factionmissiondefinition-add_items_possibility}
@@ -7472,9 +7472,9 @@ Perform the add effect operation on `FactionMissionDefinition`.
 Perform the add items possibility operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.desc -->
 #### `FactionMissionDefinition:desc(value)` {#factionmissiondefinition-desc}
@@ -7482,9 +7482,9 @@ Perform the add items possibility operation on `FactionMissionDefinition`.
 Perform the desc operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.description -->
 #### `FactionMissionDefinition:description(value)` {#factionmissiondefinition-description}
@@ -7492,9 +7492,9 @@ Perform the desc operation on `FactionMissionDefinition`.
 Perform the description operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.difficulty -->
 #### `FactionMissionDefinition:difficulty(value)` {#factionmissiondefinition-difficulty}
@@ -7502,9 +7502,9 @@ Perform the description operation on `FactionMissionDefinition`.
 Perform the difficulty operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.effect -->
 #### `FactionMissionDefinition:effect(value)` {#factionmissiondefinition-effect}
@@ -7512,9 +7512,9 @@ Perform the difficulty operation on `FactionMissionDefinition`.
 Perform the effect operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.effects -->
 #### `FactionMissionDefinition:effects(table)` {#factionmissiondefinition-effects}
@@ -7522,9 +7522,9 @@ Perform the effect operation on `FactionMissionDefinition`.
 Perform the effects operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `table` (`(string|LocalizedText)[]`, **required**): Value for table.
+    - `table` (`(string|LocalizedText)[]`, **required**): Value for table.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.footer -->
 #### `FactionMissionDefinition:footer(value)` {#factionmissiondefinition-footer}
@@ -7532,9 +7532,9 @@ Perform the effects operation on `FactionMissionDefinition`.
 Perform the footer operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.items_label -->
 #### `FactionMissionDefinition:items_label(value)` {#factionmissiondefinition-items_label}
@@ -7542,9 +7542,9 @@ Perform the footer operation on `FactionMissionDefinition`.
 Perform the items label operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.items_possibilities -->
 #### `FactionMissionDefinition:items_possibilities(table)` {#factionmissiondefinition-items_possibilities}
@@ -7552,9 +7552,9 @@ Perform the items label operation on `FactionMissionDefinition`.
 Perform the items possibilities operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `table` (`(string|LocalizedText)[]`, **required**): Value for table.
+    - `table` (`(string|LocalizedText)[]`, **required**): Value for table.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.items_possibility -->
 #### `FactionMissionDefinition:items_possibility(value)` {#factionmissiondefinition-items_possibility}
@@ -7562,9 +7562,9 @@ Perform the items possibilities operation on `FactionMissionDefinition`.
 Perform the items possibility operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.name -->
 #### `FactionMissionDefinition:name(value)` {#factionmissiondefinition-name}
@@ -7572,9 +7572,9 @@ Perform the items possibility operation on `FactionMissionDefinition`.
 Perform the name operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.positions -->
 #### `FactionMissionDefinition:positions(value)` {#factionmissiondefinition-positions}
@@ -7582,9 +7582,9 @@ Perform the name operation on `FactionMissionDefinition`.
 Perform the positions operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.risk -->
 #### `FactionMissionDefinition:risk(value)` {#factionmissiondefinition-risk}
@@ -7592,9 +7592,9 @@ Perform the positions operation on `FactionMissionDefinition`.
 Perform the risk operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.skill -->
 #### `FactionMissionDefinition:skill(value)` {#factionmissiondefinition-skill}
@@ -7602,9 +7602,9 @@ Perform the risk operation on `FactionMissionDefinition`.
 Perform the skill operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 <!-- ccb-lua-function:FactionMissionDefinition.time -->
 #### `FactionMissionDefinition:time(value)` {#factionmissiondefinition-time}
@@ -7612,9 +7612,9 @@ Perform the skill operation on `FactionMissionDefinition`.
 Perform the time operation on `FactionMissionDefinition`.
 
 - **Parameters**
-  - `value` (`string|LocalizedText`, **required**): Value for value.
+    - `value` (`string|LocalizedText`, **required**): Value for value.
 - **Returns**
-  - `FactionMissionDefinition`: self
+    - `FactionMissionDefinition`: self
 
 ### FactionMissionDefinitionOptions
 
@@ -7663,9 +7663,9 @@ Data structure for fault definition.
 Perform the block fault operation on `FaultDefinition`.
 
 - **Parameters**
-  - `fault_id` (`string`, **required**): Fault id blocked by this fault.
+    - `fault_id` (`string`, **required**): Fault id blocked by this fault.
 - **Returns**
-  - `FaultDefinition`: self
+    - `FaultDefinition`: self
 
 <!-- ccb-lua-function:FaultDefinition.fix -->
 #### `FaultDefinition:fix(fix_id)` {#faultdefinition-fix}
@@ -7673,9 +7673,9 @@ Perform the block fault operation on `FaultDefinition`.
 Perform the fix operation on `FaultDefinition`.
 
 - **Parameters**
-  - `fix_id` (`string`, **required**): Fault-fix id usable on this fault.
+    - `fix_id` (`string`, **required**): Fault-fix id usable on this fault.
 - **Returns**
-  - `FaultDefinition`: self
+    - `FaultDefinition`: self
 
 <!-- ccb-lua-function:FaultDefinition.flag -->
 #### `FaultDefinition:flag(flag_id)` {#faultdefinition-flag}
@@ -7683,9 +7683,9 @@ Perform the fix operation on `FaultDefinition`.
 Perform the flag operation on `FaultDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native fault flag id.
+    - `flag_id` (`string`, **required**): Native fault flag id.
 - **Returns**
-  - `FaultDefinition`: self
+    - `FaultDefinition`: self
 
 ### FaultDefinitionOptions
 
@@ -7737,9 +7737,9 @@ Data structure for fault fix definition.
 Perform the adds fault operation on `FaultFixDefinition`.
 
 - **Parameters**
-  - `fault_id` (`string`, **required**): Fault id added by the fix.
+    - `fault_id` (`string`, **required**): Fault id added by the fix.
 - **Returns**
-  - `FaultFixDefinition`: self
+    - `FaultFixDefinition`: self
 
 <!-- ccb-lua-function:FaultFixDefinition.removes_fault -->
 #### `FaultFixDefinition:removes_fault(fault_id)` {#faultfixdefinition-removes_fault}
@@ -7747,9 +7747,9 @@ Perform the adds fault operation on `FaultFixDefinition`.
 Perform the removes fault operation on `FaultFixDefinition`.
 
 - **Parameters**
-  - `fault_id` (`string`, **required**): Fault id removed by the fix.
+    - `fault_id` (`string`, **required**): Fault id removed by the fix.
 - **Returns**
-  - `FaultFixDefinition`: self
+    - `FaultFixDefinition`: self
 
 <!-- ccb-lua-function:FaultFixDefinition.requires_skill -->
 #### `FaultFixDefinition:requires_skill(skill_id, level)` {#faultfixdefinition-requires_skill}
@@ -7757,10 +7757,10 @@ Perform the removes fault operation on `FaultFixDefinition`.
 Perform the requires skill operation on `FaultFixDefinition`.
 
 - **Parameters**
-  - `skill_id` (`string`, **required**): Native skill id.
-  - `level` (`integer`, **required**): Non-negative minimum skill level.
+    - `skill_id` (`string`, **required**): Native skill id.
+    - `level` (`integer`, **required**): Non-negative minimum skill level.
 - **Returns**
-  - `FaultFixDefinition`: self
+    - `FaultFixDefinition`: self
 
 ### FaultFixDefinitionOptions
 
@@ -7801,10 +7801,10 @@ Data structure for fault group definition.
 Perform the fault operation on `FaultGroupDefinition`.
 
 - **Parameters**
-  - `fault_id` (`string`, **required**): Native fault id.
-  - `weight` (`integer`, **required**): Positive selection weight.
+    - `fault_id` (`string`, **required**): Native fault id.
+    - `weight` (`integer`, **required**): Positive selection weight.
 - **Returns**
-  - `FaultGroupDefinition`: self
+    - `FaultGroupDefinition`: self
 
 ### FaultGroupDefinitionOptions
 
@@ -7840,9 +7840,9 @@ Data structure for field type definition.
 Perform the block monster operation on `FieldTypeDefinition`.
 
 - **Parameters**
-  - `monster_id` (`string`, **required**): Existing or same-transaction Monster id.
+    - `monster_id` (`string`, **required**): Existing or same-transaction Monster id.
 - **Returns**
-  - `FieldTypeDefinition`: self
+    - `FieldTypeDefinition`: self
 
 <!-- ccb-lua-function:FieldTypeDefinition.effect -->
 #### `FieldTypeDefinition:effect(one_based_intensity, options)` {#fieldtypedefinition-effect}
@@ -7850,10 +7850,10 @@ Perform the block monster operation on `FieldTypeDefinition`.
 Perform the effect operation on `FieldTypeDefinition`.
 
 - **Parameters**
-  - `one_based_intensity` (`integer`, **required**): Value for one based intensity.
-  - `options` (`FieldEffectOptions`, **required**): Value for options.
+    - `one_based_intensity` (`integer`, **required**): Value for one based intensity.
+    - `options` (`FieldEffectOptions`, **required**): Value for options.
 - **Returns**
-  - `FieldTypeDefinition`: self
+    - `FieldTypeDefinition`: self
 
 <!-- ccb-lua-function:FieldTypeDefinition.immune_monster -->
 #### `FieldTypeDefinition:immune_monster(monster_id)` {#fieldtypedefinition-immune_monster}
@@ -7861,9 +7861,9 @@ Perform the effect operation on `FieldTypeDefinition`.
 Perform the immune monster operation on `FieldTypeDefinition`.
 
 - **Parameters**
-  - `monster_id` (`string`, **required**): Existing or same-transaction Monster id.
+    - `monster_id` (`string`, **required**): Existing or same-transaction Monster id.
 - **Returns**
-  - `FieldTypeDefinition`: self
+    - `FieldTypeDefinition`: self
 
 <!-- ccb-lua-function:FieldTypeDefinition.intensity -->
 #### `FieldTypeDefinition:intensity(options)` {#fieldtypedefinition-intensity}
@@ -7871,9 +7871,9 @@ Perform the immune monster operation on `FieldTypeDefinition`.
 Perform the intensity operation on `FieldTypeDefinition`.
 
 - **Parameters**
-  - `options` (`FieldIntensityOptions`, **required**): Value for options.
+    - `options` (`FieldIntensityOptions`, **required**): Value for options.
 - **Returns**
-  - `FieldTypeDefinition`: self
+    - `FieldTypeDefinition`: self
 
 ### FieldTypeDefinitionOptions
 
@@ -7933,10 +7933,10 @@ Data structure for forest biome component definition.
 Perform the add type operation on `ForestBiomeComponentDefinition`.
 
 - **Parameters**
-  - `ter_furn_id` (`string`, **required**): Terrain, furniture, or region terrain furniture id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `ter_furn_id` (`string`, **required**): Terrain, furniture, or region terrain furniture id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `ForestBiomeComponentDefinition`: self
+    - `ForestBiomeComponentDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeComponentDefinition.chance -->
 #### `ForestBiomeComponentDefinition:chance(value)` {#forestbiomecomponentdefinition-chance}
@@ -7944,9 +7944,9 @@ Perform the add type operation on `ForestBiomeComponentDefinition`.
 Perform the chance operation on `ForestBiomeComponentDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeComponentDefinition`: self
+    - `ForestBiomeComponentDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeComponentDefinition.sequence -->
 #### `ForestBiomeComponentDefinition:sequence(value)` {#forestbiomecomponentdefinition-sequence}
@@ -7954,9 +7954,9 @@ Perform the chance operation on `ForestBiomeComponentDefinition`.
 Perform the sequence operation on `ForestBiomeComponentDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeComponentDefinition`: self
+    - `ForestBiomeComponentDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeComponentDefinition.type -->
 #### `ForestBiomeComponentDefinition:type(ter_furn_id, weight)` {#forestbiomecomponentdefinition-type}
@@ -7964,10 +7964,10 @@ Perform the sequence operation on `ForestBiomeComponentDefinition`.
 Perform the type operation on `ForestBiomeComponentDefinition`.
 
 - **Parameters**
-  - `ter_furn_id` (`string`, **required**): Terrain, furniture, or region terrain furniture id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `ter_furn_id` (`string`, **required**): Terrain, furniture, or region terrain furniture id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `ForestBiomeComponentDefinition`: self
+    - `ForestBiomeComponentDefinition`: self
 
 ### ForestBiomeComponentDefinitionOptions
 
@@ -8006,9 +8006,9 @@ Data structure for forest biome mapgen definition.
 Perform the add component operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.add_groundcover -->
 #### `ForestBiomeMapgenDefinition:add_groundcover(ter_id, weight)` {#forestbiomemapgendefinition-add_groundcover}
@@ -8016,10 +8016,10 @@ Perform the add component operation on `ForestBiomeMapgenDefinition`.
 Perform the add groundcover operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `ter_id` (`string`, **required**): Value for ter id.
-  - `weight` (`integer`, **required**): Value for weight.
+    - `ter_id` (`string`, **required**): Value for ter id.
+    - `weight` (`integer`, **required**): Value for weight.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.add_terrain -->
 #### `ForestBiomeMapgenDefinition:add_terrain(value)` {#forestbiomemapgendefinition-add_terrain}
@@ -8027,9 +8027,9 @@ Perform the add groundcover operation on `ForestBiomeMapgenDefinition`.
 Perform the add terrain operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.add_terrain_furniture -->
 #### `ForestBiomeMapgenDefinition:add_terrain_furniture(ter_id, chance, furniture_table)` {#forestbiomemapgendefinition-add_terrain_furniture}
@@ -8037,11 +8037,11 @@ Perform the add terrain operation on `ForestBiomeMapgenDefinition`.
 Perform the add terrain furniture operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `ter_id` (`string`, **required**): Value for ter id.
-  - `chance` (`integer`, **required**): Value for chance.
-  - `furniture_table` (`PlatformWeightedEntry[]`, **required**): Value for furniture table.
+    - `ter_id` (`string`, **required**): Value for ter id.
+    - `chance` (`integer`, **required**): Value for chance.
+    - `furniture_table` (`PlatformWeightedEntry[]`, **required**): Value for furniture table.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.component -->
 #### `ForestBiomeMapgenDefinition:component(value)` {#forestbiomemapgendefinition-component}
@@ -8049,9 +8049,9 @@ Perform the add terrain furniture operation on `ForestBiomeMapgenDefinition`.
 Perform the component operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.components -->
 #### `ForestBiomeMapgenDefinition:components(table)` {#forestbiomemapgendefinition-components}
@@ -8059,9 +8059,9 @@ Perform the component operation on `ForestBiomeMapgenDefinition`.
 Perform the components operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `table` (`string[]`, **required**): Value for table.
+    - `table` (`string[]`, **required**): Value for table.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.groundcover -->
 #### `ForestBiomeMapgenDefinition:groundcover(ter_id, weight)` {#forestbiomemapgendefinition-groundcover}
@@ -8069,10 +8069,10 @@ Perform the components operation on `ForestBiomeMapgenDefinition`.
 Perform the groundcover operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `ter_id` (`string|PlatformWeightedEntry[]`, **required**): Value for ter id.
-  - `weight` (`integer`, optional): Value for weight.
+    - `ter_id` (`string|PlatformWeightedEntry[]`, **required**): Value for ter id.
+    - `weight` (`integer`, optional): Value for weight.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.item_group -->
 #### `ForestBiomeMapgenDefinition:item_group(value)` {#forestbiomemapgendefinition-item_group}
@@ -8080,9 +8080,9 @@ Perform the groundcover operation on `ForestBiomeMapgenDefinition`.
 Perform the item group operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.item_group_chance -->
 #### `ForestBiomeMapgenDefinition:item_group_chance(value)` {#forestbiomemapgendefinition-item_group_chance}
@@ -8090,9 +8090,9 @@ Perform the item group operation on `ForestBiomeMapgenDefinition`.
 Perform the item group chance operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.item_spawn_iterations -->
 #### `ForestBiomeMapgenDefinition:item_spawn_iterations(value)` {#forestbiomemapgendefinition-item_spawn_iterations}
@@ -8100,9 +8100,9 @@ Perform the item group chance operation on `ForestBiomeMapgenDefinition`.
 Perform the item spawn iterations operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.sparseness_adjacency_factor -->
 #### `ForestBiomeMapgenDefinition:sparseness_adjacency_factor(value)` {#forestbiomemapgendefinition-sparseness_adjacency_factor}
@@ -8110,9 +8110,9 @@ Perform the item spawn iterations operation on `ForestBiomeMapgenDefinition`.
 Perform the sparseness adjacency factor operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.terrain -->
 #### `ForestBiomeMapgenDefinition:terrain(value)` {#forestbiomemapgendefinition-terrain}
@@ -8120,9 +8120,9 @@ Perform the sparseness adjacency factor operation on `ForestBiomeMapgenDefinitio
 Perform the terrain operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.terrain_furniture -->
 #### `ForestBiomeMapgenDefinition:terrain_furniture(ter_id, chance, furniture_table)` {#forestbiomemapgendefinition-terrain_furniture}
@@ -8130,11 +8130,11 @@ Perform the terrain operation on `ForestBiomeMapgenDefinition`.
 Perform the terrain furniture operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `ter_id` (`string|table<string, {chance: integer, furniture: PlatformWeightedEntry[]}>`, **required**): Value for ter id.
-  - `chance` (`integer`, optional): Value for chance.
-  - `furniture_table` (`PlatformWeightedEntry[]`, optional): Value for furniture table.
+    - `ter_id` (`string|table<string, {chance: integer, furniture: PlatformWeightedEntry[]}>`, **required**): Value for ter id.
+    - `chance` (`integer`, optional): Value for chance.
+    - `furniture_table` (`PlatformWeightedEntry[]`, optional): Value for furniture table.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.terrains -->
 #### `ForestBiomeMapgenDefinition:terrains(table)` {#forestbiomemapgendefinition-terrains}
@@ -8142,9 +8142,9 @@ Perform the terrain furniture operation on `ForestBiomeMapgenDefinition`.
 Perform the terrains operation on `ForestBiomeMapgenDefinition`.
 
 - **Parameters**
-  - `table` (`string[]`, **required**): Value for table.
+    - `table` (`string[]`, **required**): Value for table.
 - **Returns**
-  - `ForestBiomeMapgenDefinition`: self
+    - `ForestBiomeMapgenDefinition`: self
 
 ### ForestBiomeMapgenDefinitionOptions
 
@@ -8188,9 +8188,9 @@ Data structure for furniture definition.
 Perform the flag operation on `FurnitureDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native furniture flag id.
+    - `flag_id` (`string`, **required**): Native furniture flag id.
 - **Returns**
-  - `FurnitureDefinition`: self
+    - `FurnitureDefinition`: self
 
 <!-- ccb-lua-function:FurnitureDefinition.on_examine -->
 #### `FurnitureDefinition:on_examine(handler_id)` {#furnituredefinition-on_examine}
@@ -8198,9 +8198,9 @@ Perform the flag operation on `FurnitureDefinition`.
 Perform the on examine operation on `FurnitureDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Value for handler id.
+    - `handler_id` (`string`, **required**): Value for handler id.
 - **Returns**
-  - `FurnitureDefinition`: self
+    - `FurnitureDefinition`: self
 
 ### FurnitureDefinitionOptions
 
@@ -8260,9 +8260,9 @@ Data structure for gate definition.
 Perform the wall operation on `GateDefinition`.
 
 - **Parameters**
-  - `terrain_id` (`string`, **required**): Terrain id usable as a gate wall section.
+    - `terrain_id` (`string`, **required**): Terrain id usable as a gate wall section.
 - **Returns**
-  - `GateDefinition`: self
+    - `GateDefinition`: self
 
 ### GateDefinitionOptions
 
@@ -8306,9 +8306,9 @@ Data structure for harvest definition.
 Perform the drop operation on `HarvestDefinition`.
 
 - **Parameters**
-  - `options` (`HarvestDropOptions`, **required**): Value for options.
+    - `options` (`HarvestDropOptions`, **required**): Value for options.
 - **Returns**
-  - `HarvestDefinition`: self
+    - `HarvestDefinition`: self
 
 <!-- ccb-lua-function:HarvestDefinition.item_fault -->
 #### `HarvestDefinition:item_fault(output, fault_id)` {#harvestdefinition-item_fault}
@@ -8316,10 +8316,10 @@ Perform the drop operation on `HarvestDefinition`.
 Perform the item fault operation on `HarvestDefinition`.
 
 - **Parameters**
-  - `output` (`string`, **required**): Output id staged earlier on this harvest definition.
-  - `fault_id` (`string`, **required**): Existing native item-fault id.
+    - `output` (`string`, **required**): Output id staged earlier on this harvest definition.
+    - `fault_id` (`string`, **required**): Existing native item-fault id.
 - **Returns**
-  - `HarvestDefinition`: self
+    - `HarvestDefinition`: self
 
 <!-- ccb-lua-function:HarvestDefinition.item_flag -->
 #### `HarvestDefinition:item_flag(output, flag_id)` {#harvestdefinition-item_flag}
@@ -8327,10 +8327,10 @@ Perform the item fault operation on `HarvestDefinition`.
 Perform the item flag operation on `HarvestDefinition`.
 
 - **Parameters**
-  - `output` (`string`, **required**): Output id staged earlier on this harvest definition.
-  - `flag_id` (`string`, **required**): Existing or same-transaction native item flag id.
+    - `output` (`string`, **required**): Output id staged earlier on this harvest definition.
+    - `flag_id` (`string`, **required**): Existing or same-transaction native item flag id.
 - **Returns**
-  - `HarvestDefinition`: self
+    - `HarvestDefinition`: self
 
 ### HarvestDefinitionOptions
 
@@ -8369,9 +8369,9 @@ Data structure for harvest drop type definition.
 Perform the skill operation on `HarvestDropTypeDefinition`.
 
 - **Parameters**
-  - `skill_id` (`string`, **required**): Native skill used by harvest rolls; the implicit default is `survival` when none are added.
+    - `skill_id` (`string`, **required**): Native skill used by harvest rolls; the implicit default is `survival` when none are added.
 - **Returns**
-  - `HarvestDropTypeDefinition`: self
+    - `HarvestDropTypeDefinition`: self
 
 ### HarvestDropTypeDefinitionOptions
 
@@ -8415,9 +8415,9 @@ Data structure for help topic definition.
 Perform the paragraph operation on `HelpTopicDefinition`.
 
 - **Parameters**
-  - `text` (`string|LocalizedText`, **required**): Player-facing paragraph; native help tokens remain available and plural text is rejected.
+    - `text` (`string|LocalizedText`, **required**): Player-facing paragraph; native help tokens remain available and plural text is rejected.
 - **Returns**
-  - `HelpTopicDefinition`: self
+    - `HelpTopicDefinition`: self
 
 ### HelpTopicDefinitionOptions
 
@@ -8527,11 +8527,11 @@ Data structure for item category definition.
 Perform the priority zone operation on `ItemCategoryDefinition`.
 
 - **Parameters**
-  - `zone_id` (`string`, **required**): Value for zone id.
-  - `flags` (`string[]`, **required**): Dense list of item flags; may be empty when `filthy` is true.
-  - `filthy` (`boolean`, optional): Whether the rule matches filthy items.
+    - `zone_id` (`string`, **required**): Value for zone id.
+    - `flags` (`string[]`, **required**): Dense list of item flags; may be empty when `filthy` is true.
+    - `filthy` (`boolean`, optional): Whether the rule matches filthy items.
 - **Returns**
-  - `ItemCategoryDefinition`: self
+    - `ItemCategoryDefinition`: self
 
 ### ItemCategoryDefinitionOptions
 
@@ -8572,9 +8572,9 @@ Data structure for item definition.
 Activate an item through the native drug action, including tolerance modifiers and charge consumption.
 
 - **Parameters**
-  - `options` (`ItemActivationEffectsOptions`, **required**): Value for options.
+    - `options` (`ItemActivationEffectsOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.adjust_measurements -->
 #### `ItemDefinition:adjust_measurements(changes)` {#itemdefinition-adjust_measurements}
@@ -8582,9 +8582,9 @@ Activate an item through the native drug action, including tolerance modifiers a
 Adjust the inherited or explicitly set measurements before material substitutions. Scaled values truncate to native integer units.
 
 - **Parameters**
-  - `changes` (`ItemMeasurementChanges`, **required**): Value for changes.
+    - `changes` (`ItemMeasurementChanges`, **required**): Value for changes.
 - **Returns**
-  - `ItemDefinition`
+    - `ItemDefinition`
 
 <!-- ccb-lua-function:ItemDefinition.adjust_melee_damage -->
 #### `ItemDefinition:adjust_melee_damage(changes)` {#itemdefinition-adjust_melee_damage}
@@ -8592,9 +8592,9 @@ Adjust the inherited or explicitly set measurements before material substitution
 Apply damage multipliers and then bonuses using native melee rounding, after any explicit melee damage.
 
 - **Parameters**
-  - `changes` (`ItemMeleeDamageChanges`, **required**): Value for changes.
+    - `changes` (`ItemMeleeDamageChanges`, **required**): Value for changes.
 - **Returns**
-  - `ItemDefinition`
+    - `ItemDefinition`
 
 <!-- ccb-lua-function:ItemDefinition.adjust_quality -->
 #### `ItemDefinition:adjust_quality(id, level_offset)` {#itemdefinition-adjust_quality}
@@ -8602,10 +8602,10 @@ Apply damage multipliers and then bonuses using native melee rounding, after any
 Adjust an existing quality level, preserving its native speed multiplier.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing staged or inherited quality ID.
-  - `level_offset` (`integer`, **required**): Signed level adjustment in the native integer range.
+    - `id` (`string`, **required**): Existing staged or inherited quality ID.
+    - `level_offset` (`integer`, **required**): Signed level adjustment in the native integer range.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.ammo_pocket -->
 #### `ItemDefinition:ammo_pocket(ammo_type, capacity)` {#itemdefinition-ammo_pocket}
@@ -8613,10 +8613,10 @@ Adjust an existing quality level, preserving its native speed multiplier.
 Accumulate an ammunition type and positive native signed-int capacity into one appended rigid ammunition-storage pocket. This leaves the item's native magazine subtype unchanged.
 
 - **Parameters**
-  - `ammo_type` (`string`, **required**): Existing or same-transaction ammunition-type ID.
-  - `capacity` (`integer`, **required**): Positive native signed-int capacity.
+    - `ammo_type` (`string`, **required**): Existing or same-transaction ammunition-type ID.
+    - `capacity` (`integer`, **required**): Positive native signed-int capacity.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.ammunition -->
 #### `ItemDefinition:ammunition(options)` {#itemdefinition-ammunition}
@@ -8624,9 +8624,9 @@ Accumulate an ammunition type and positive native signed-int capacity into one a
 Create or update the native ammunition slot, preserving all unspecified inherited ballistics and effects.
 
 - **Parameters**
-  - `options` (`ItemAmmunitionDefinitionOptions`, **required**): Value for options.
+    - `options` (`ItemAmmunitionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.armor -->
 #### `ItemDefinition:armor(options)` {#itemdefinition-armor}
@@ -8634,9 +8634,9 @@ Create or update the native ammunition slot, preserving all unspecified inherite
 Ensure the item has a native armor slot. Missing armor receives native defaults with no covered body parts; unspecified inherited armor data remains intact.
 
 - **Parameters**
-  - `options` (`ArmorDefinitionOptions`, optional): Value for options.
+    - `options` (`ArmorDefinitionOptions`, optional): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 - **Example** (Enable armor properties on an item)
 
   ```lua
@@ -8649,9 +8649,9 @@ Ensure the item has a native armor slot. Missing armor receives native defaults 
 Append one native armor portion, ensuring an armor slot exists. Native finalization derives layers, sub-part aggregation and material properties.
 
 - **Parameters**
-  - `options` (`ArmorPortionDefinitionOptions`, **required**): Value for options.
+    - `options` (`ArmorPortionDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 - **Example** (Configure torso armor protection)
 
   ```lua
@@ -8669,9 +8669,9 @@ Append one native armor portion, ensuring an armor slot exists. Native finalizat
 Attach the native linkage action that assembles and loads the selected ammunition belt.
 
 - **Parameters**
-  - `belt` (`string`, **required**): Resulting belt item id.
+    - `belt` (`string`, **required**): Resulting belt item id.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.book -->
 #### `ItemDefinition:book(options)` {#itemdefinition-book}
@@ -8679,9 +8679,9 @@ Attach the native linkage action that assembles and loads the selected ammunitio
 Perform the book operation on `ItemDefinition`.
 
 - **Parameters**
-  - `options` (`BookDefinitionOptions`, **required**): Value for options.
+    - `options` (`BookDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.capture_creature -->
 #### `ItemDefinition:capture_creature(max_size)` {#itemdefinition-capture_creature}
@@ -8689,9 +8689,9 @@ Perform the book operation on `ItemDefinition`.
 Install the native capture and release action with a maximum creature size.
 
 - **Parameters**
-  - `max_size` (`'TINY'|'SMALL'|'MEDIUM'|'LARGE'|'HUGE'`, **required**): Value for max size.
+    - `max_size` (`'TINY'|'SMALL'|'MEDIUM'|'LARGE'|'HUGE'`, **required**): Value for max size.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.cast_spell -->
 #### `ItemDefinition:cast_spell(options)` {#itemdefinition-cast_spell}
@@ -8699,9 +8699,9 @@ Install the native capture and release action with a maximum creature size.
 Attach the native spell activation action.
 
 - **Parameters**
-  - `options` (`ItemSpellUseOptions`, **required**): Value for options.
+    - `options` (`ItemSpellUseOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.cast_spell_on_expiry -->
 #### `ItemDefinition:cast_spell_on_expiry(options)` {#itemdefinition-cast_spell_on_expiry}
@@ -8709,9 +8709,9 @@ Attach the native spell activation action.
 Cast a spell through the native expiry action when the active countdown ends.
 
 - **Parameters**
-  - `options` (`ItemSpellUseOptions`, **required**): Value for options.
+    - `options` (`ItemSpellUseOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.clear_flags -->
 #### `ItemDefinition:clear_flags()` {#itemdefinition-clear_flags}
@@ -8719,9 +8719,9 @@ Cast a spell through the native expiry action when the active countdown ends.
 Clear inherited and staged item flags. Add replacement flags with flag.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.clear_melee_damage -->
 #### `ItemDefinition:clear_melee_damage()` {#itemdefinition-clear_melee_damage}
@@ -8729,9 +8729,9 @@ Clear inherited and staged item flags. Add replacement flags with flag.
 Clear inherited and staged melee damage. Add replacement values with melee_damage.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.clear_mounted_charge -->
 #### `ItemDefinition:clear_mounted_charge()` {#itemdefinition-clear_mounted_charge}
@@ -8739,9 +8739,9 @@ Clear inherited and staged melee damage. Add replacement values with melee_damag
 Remove an inherited mounted charge profile.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `ItemDefinition`
+    - `ItemDefinition`
 
 <!-- ccb-lua-function:ItemDefinition.clear_tick_actions -->
 #### `ItemDefinition:clear_tick_actions()` {#itemdefinition-clear_tick_actions}
@@ -8749,9 +8749,9 @@ Remove an inherited mounted charge profile.
 Remove inherited and staged active-processing actions. Activation, expiry and consumption actions are independent.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.clear_use_actions -->
 #### `ItemDefinition:clear_use_actions()` {#itemdefinition-clear_use_actions}
@@ -8759,9 +8759,9 @@ Remove inherited and staged active-processing actions. Activation, expiry and co
 Remove inherited activation actions and reset staged callbacks, transformations, messages, treatment, spell use, cable linking, capture, deployment, fire starting, trap placement, instrument activation, belt assembly, native_use, reveal_map, deploy_appliance, teach_spells and martial_arts_manual. Call on_use afterwards to install a replacement action. Consumption hooks are independent.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.comestible -->
 #### `ItemDefinition:comestible(options)` {#itemdefinition-comestible}
@@ -8769,9 +8769,9 @@ Remove inherited activation actions and reset staged callbacks, transformations,
 Perform the comestible operation on `ItemDefinition`.
 
 - **Parameters**
-  - `options` (`ComestibleDefinitionOptions`, **required**): Value for options.
+    - `options` (`ComestibleDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.conditional_names -->
 #### `ItemDefinition:conditional_names(rules)` {#itemdefinition-conditional_names}
@@ -8779,9 +8779,9 @@ Perform the comestible operation on `ItemDefinition`.
 Replace inherited conditional names. The native item name applies the supplied rules in order.
 
 - **Parameters**
-  - `rules` (`ItemConditionalName[]`, **required**): Value for rules.
+    - `rules` (`ItemConditionalName[]`, **required**): Value for rules.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.container_pocket -->
 #### `ItemDefinition:container_pocket(options)` {#itemdefinition-container_pocket}
@@ -8789,9 +8789,9 @@ Replace inherited conditional names. The native item name applies the supplied r
 Append an ordinary native storage pocket. Existing pockets keep their order.
 
 - **Parameters**
-  - `options` (`ItemContainerPocketOptions`, **required**): Value for options.
+    - `options` (`ItemContainerPocketOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 - **Example** (Add a watertight container pocket)
 
   ```lua
@@ -8810,9 +8810,9 @@ Append an ordinary native storage pocket. Existing pockets keep their order.
 Install native appliance deployment using the given appliance base item.
 
 - **Parameters**
-  - `base_item` (`string`, **required**): Item ID used by the native appliance deployment action.
+    - `base_item` (`string`, **required**): Item ID used by the native appliance deployment action.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.deploy_furniture -->
 #### `ItemDefinition:deploy_furniture(furniture_id)` {#itemdefinition-deploy_furniture}
@@ -8820,9 +8820,9 @@ Install native appliance deployment using the given appliance base item.
 Install the native furniture deployment action, including its target choice and placement checks.
 
 - **Parameters**
-  - `furniture_id` (`string`, **required**): Native furniture id.
+    - `furniture_id` (`string`, **required**): Native furniture id.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.deploy_monster -->
 #### `ItemDefinition:deploy_monster(options)` {#itemdefinition-deploy_monster}
@@ -8830,9 +8830,9 @@ Install the native furniture deployment action, including its target choice and 
 Install the native item deployment action with its normal placement and programming checks.
 
 - **Parameters**
-  - `options` (`ItemMonsterDeploymentOptions`, **required**): Value for options.
+    - `options` (`ItemMonsterDeploymentOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.fault -->
 #### `ItemDefinition:fault(id, weight)` {#itemdefinition-fault}
@@ -8840,10 +8840,10 @@ Install the native item deployment action with its normal placement and programm
 Append a possible native fault to the item.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `weight` (`integer`, **required**): Value for weight.
+    - `id` (`string`, **required**): Value for id.
+    - `weight` (`integer`, **required**): Value for weight.
 - **Returns**
-  - `ItemDefinition`
+    - `ItemDefinition`
 
 <!-- ccb-lua-function:ItemDefinition.fault_group -->
 #### `ItemDefinition:fault_group(id, options)` {#itemdefinition-fault_group}
@@ -8851,10 +8851,10 @@ Append a possible native fault to the item.
 Append faults from a native fault group.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `options` (`ItemFaultGroupOptions`, **required**): Value for options.
+    - `id` (`string`, **required**): Value for id.
+    - `options` (`ItemFaultGroupOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`
+    - `ItemDefinition`
 
 <!-- ccb-lua-function:ItemDefinition.file_storage_pocket -->
 #### `ItemDefinition:file_storage_pocket(options)` {#itemdefinition-file_storage_pocket}
@@ -8862,9 +8862,9 @@ Append faults from a native fault group.
 Append a native electronic file storage pocket in call order.
 
 - **Parameters**
-  - `options` (`ItemFileStoragePocketOptions`, **required**): Value for options.
+    - `options` (`ItemFileStoragePocketOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 - **Example** (Add an electronic storage pocket)
 
   ```lua
@@ -8882,9 +8882,9 @@ Append a native electronic file storage pocket in call order.
 Install the native fire-starting action and its targeting flow.
 
 - **Parameters**
-  - `options` (`ItemFirestarterOptions`, **required**): Value for options.
+    - `options` (`ItemFirestarterOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.flag -->
 #### `ItemDefinition:flag(id)` {#itemdefinition-flag}
@@ -8892,9 +8892,9 @@ Install the native fire-starting action and its targeting flow.
 Perform the flag operation on `ItemDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.heal -->
 #### `ItemDefinition:heal(options)` {#itemdefinition-heal}
@@ -8902,9 +8902,9 @@ Perform the flag operation on `ItemDefinition`.
 Install native first-aid targeting, skill scaling and item consumption.
 
 - **Parameters**
-  - `options` (`ItemHealingOptions`, **required**): Value for options.
+    - `options` (`ItemHealingOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.link_cable -->
 #### `ItemDefinition:link_cable(options)` {#itemdefinition-link_cable}
@@ -8912,9 +8912,9 @@ Install native first-aid targeting, skill scaling and item consumption.
 Install the native cable action and its endpoint selection.
 
 - **Parameters**
-  - `options` (`ItemCableLinkOptions`, **required**): Value for options.
+    - `options` (`ItemCableLinkOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.magazine_ammo -->
 #### `ItemDefinition:magazine_ammo(ammo_type, capacity)` {#itemdefinition-magazine_ammo}
@@ -8922,10 +8922,10 @@ Install the native cable action and its endpoint selection.
 Perform the magazine ammo operation on `ItemDefinition`.
 
 - **Parameters**
-  - `ammo_type` (`string`, **required**): Value for ammo type.
-  - `capacity` (`integer`, **required**): Value for capacity.
+    - `ammo_type` (`string`, **required**): Value for ammo type.
+    - `capacity` (`integer`, **required**): Value for capacity.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.magazine_capacity -->
 #### `ItemDefinition:magazine_capacity(capacity)` {#itemdefinition-magazine_capacity}
@@ -8933,9 +8933,9 @@ Perform the magazine ammo operation on `ItemDefinition`.
 Perform the magazine capacity operation on `ItemDefinition`.
 
 - **Parameters**
-  - `capacity` (`integer`, **required**): Positive legacy magazine capacity, independent of per-ammo pocket restrictions.
+    - `capacity` (`integer`, **required**): Positive legacy magazine capacity, independent of per-ammo pocket restrictions.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.magazine_pocket -->
 #### `ItemDefinition:magazine_pocket(options)` {#itemdefinition-magazine_pocket}
@@ -8943,9 +8943,9 @@ Perform the magazine capacity operation on `ItemDefinition`.
 Append a native ammunition magazine pocket in call order.
 
 - **Parameters**
-  - `options` (`ItemMagazinePocketOptions`, **required**): Value for options.
+    - `options` (`ItemMagazinePocketOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 - **Example** (Add a magazine pocket)
 
   ```lua
@@ -8962,9 +8962,9 @@ Append a native ammunition magazine pocket in call order.
 Append one native magazine-well pocket. Existing pockets remain in their original order.
 
 - **Parameters**
-  - `options` (`MagazineWellDefinitionOptions`, **required**): Value for options.
+    - `options` (`MagazineWellDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.martial_arts_manual -->
 #### `ItemDefinition:martial_arts_manual()` {#itemdefinition-martial_arts_manual}
@@ -8972,9 +8972,9 @@ Append one native magazine-well pocket. Existing pockets remain in their origina
 Install the native martial-arts learning action. The book supplies the style.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.mass_grams -->
 #### `ItemDefinition:mass_grams(grams)` {#itemdefinition-mass_grams}
@@ -8982,9 +8982,9 @@ Install the native martial-arts learning action. The book supplies the style.
 Perform the mass grams operation on `ItemDefinition`.
 
 - **Parameters**
-  - `grams` (`integer`, **required**): Value for grams.
+    - `grams` (`integer`, **required**): Value for grams.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.mass_milligrams -->
 #### `ItemDefinition:mass_milligrams(milligrams)` {#itemdefinition-mass_milligrams}
@@ -8992,9 +8992,9 @@ Perform the mass grams operation on `ItemDefinition`.
 Perform the mass milligrams operation on `ItemDefinition`.
 
 - **Parameters**
-  - `milligrams` (`integer`, **required**): Non-negative native signed-64-bit mass. Replaces any previously staged gram mass.
+    - `milligrams` (`integer`, **required**): Non-negative native signed-64-bit mass. Replaces any previously staged gram mass.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.material -->
 #### `ItemDefinition:material(id, portions)` {#itemdefinition-material}
@@ -9002,10 +9002,10 @@ Perform the mass milligrams operation on `ItemDefinition`.
 Perform the material operation on `ItemDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `portions` (`integer`, **required**): Value for portions.
+    - `id` (`string`, **required**): Value for id.
+    - `portions` (`integer`, **required**): Value for portions.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.melee_damage -->
 #### `ItemDefinition:melee_damage(damage_type, amount)` {#itemdefinition-melee_damage}
@@ -9013,10 +9013,10 @@ Perform the material operation on `ItemDefinition`.
 Perform the melee damage operation on `ItemDefinition`.
 
 - **Parameters**
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `amount` (`number`, **required**): Value for amount.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `amount` (`number`, **required**): Value for amount.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.message_on_use -->
 #### `ItemDefinition:message_on_use(options)` {#itemdefinition-message_on_use}
@@ -9024,9 +9024,9 @@ Perform the melee damage operation on `ItemDefinition`.
 Install the native message action, which displays text without consuming charges.
 
 - **Parameters**
-  - `options` (`ItemUseMessageOptions`, **required**): Value for options.
+    - `options` (`ItemUseMessageOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.mounted_charge -->
 #### `ItemDefinition:mounted_charge(options)` {#itemdefinition-mounted_charge}
@@ -9034,9 +9034,9 @@ Install the native message action, which displays text without consuming charges
 Set the native mounted charge profile.
 
 - **Parameters**
-  - `options` (`ItemMountedChargeOptions`, **required**): Value for options.
+    - `options` (`ItemMountedChargeOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`
+    - `ItemDefinition`
 
 <!-- ccb-lua-function:ItemDefinition.music_on_tick -->
 #### `ItemDefinition:music_on_tick(options)` {#itemdefinition-music_on_tick}
@@ -9044,9 +9044,9 @@ Set the native mounted charge profile.
 Play music through native active-item processing.
 
 - **Parameters**
-  - `options` (`ItemTickMusicOptions`, **required**): Value for options.
+    - `options` (`ItemTickMusicOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.native_on_expiry -->
 #### `ItemDefinition:native_on_expiry(action)` {#itemdefinition-native_on_expiry}
@@ -9054,9 +9054,9 @@ Play music through native active-item processing.
 Set a single parameterless native action to run when the active countdown expires.
 
 - **Parameters**
-  - `action` (`string`, **required**): Registered native action ID.
+    - `action` (`string`, **required**): Registered native action ID.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.native_on_tick -->
 #### `ItemDefinition:native_on_tick(action)` {#itemdefinition-native_on_tick}
@@ -9064,9 +9064,9 @@ Set a single parameterless native action to run when the active countdown expire
 Install a parameterless native action for active item processing.
 
 - **Parameters**
-  - `action` (`string`, **required**): Registered native action ID.
+    - `action` (`string`, **required**): Registered native action ID.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.native_use -->
 #### `ItemDefinition:native_use(action)` {#itemdefinition-native_use}
@@ -9074,9 +9074,9 @@ Install a parameterless native action for active item processing.
 Attach a registered native item action that requires no per-item configuration.
 
 - **Parameters**
-  - `action` (`string`, **required**): Native action ID.
+    - `action` (`string`, **required**): Native action ID.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.on_consume -->
 #### `ItemDefinition:on_consume(handler_id, label)` {#itemdefinition-on_consume}
@@ -9084,10 +9084,10 @@ Attach a registered native item action that requires no per-item configuration.
 Perform the on consume operation on `ItemDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Value for handler id.
-  - `label` (`string`, optional): Value for label.
+    - `handler_id` (`string`, **required**): Value for handler id.
+    - `label` (`string`, optional): Value for label.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.on_tick -->
 #### `ItemDefinition:on_tick(handler_id)` {#itemdefinition-on_tick}
@@ -9095,9 +9095,9 @@ Perform the on consume operation on `ItemDefinition`.
 Append one named Lua callback to the item's native active-processing actions. The callback has the same item/character/position payload as on_use; character is nil for an uncarried item. It runs only when native processing ticks the active item, including on the map. Return nil or zero for ordinary ticking; a positive native return retains the engine's charge/destruction policy.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Registered handler id.
+    - `handler_id` (`string`, **required**): Registered handler id.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.on_use -->
 #### `ItemDefinition:on_use(handler_id, label, description, options)` {#itemdefinition-on_use}
@@ -9105,12 +9105,12 @@ Append one named Lua callback to the item's native active-processing actions. Th
 Perform the on use operation on `ItemDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Value for handler id.
-  - `label` (`string|LocalizedText`, optional): Action menu label; content.text stays dynamically translated, plain strings remain literal, and omission defaults to handler_id.
-  - `description` (`string|LocalizedText`, optional): Action description shown in item info.
-  - `options` (`ItemUseActionOptions`, optional): Value for options.
+    - `handler_id` (`string`, **required**): Value for handler id.
+    - `label` (`string|LocalizedText`, optional): Action menu label; content.text stays dynamically translated, plain strings remain literal, and omission defaults to handler_id.
+    - `description` (`string|LocalizedText`, optional): Action description shown in item info.
+    - `options` (`ItemUseActionOptions`, optional): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 - **Example** (Bind an on-use handler to an item)
 
   ```lua
@@ -9123,9 +9123,9 @@ Perform the on use operation on `ItemDefinition`.
 Append a passive native enchantment, preserving item-instance behavior and inherited passives.
 
 - **Parameters**
-  - `enchantment_id` (`string`, **required**): Existing or same-transaction enchantment id.
+    - `enchantment_id` (`string`, **required**): Existing or same-transaction enchantment id.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.place_trap -->
 #### `ItemDefinition:place_trap(options)` {#itemdefinition-place_trap}
@@ -9133,9 +9133,9 @@ Append a passive native enchantment, preserving item-instance behavior and inher
 Install the native trap placement action with its ordinary restrictions.
 
 - **Parameters**
-  - `options` (`ItemTrapPlacementOptions`, **required**): Value for options.
+    - `options` (`ItemTrapPlacementOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.play_instrument -->
 #### `ItemDefinition:play_instrument()` {#itemdefinition-play_instrument}
@@ -9143,9 +9143,9 @@ Install the native trap placement action with its ordinary restrictions.
 Install the native action that starts or stops playing the instrument.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.price_cents -->
 #### `ItemDefinition:price_cents(cents)` {#itemdefinition-price_cents}
@@ -9153,9 +9153,9 @@ Install the native action that starts or stops playing the instrument.
 Perform the price cents operation on `ItemDefinition`.
 
 - **Parameters**
-  - `cents` (`integer`, **required**): Value for cents.
+    - `cents` (`integer`, **required**): Value for cents.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.price_postapoc_cents -->
 #### `ItemDefinition:price_postapoc_cents(cents)` {#itemdefinition-price_postapoc_cents}
@@ -9163,9 +9163,9 @@ Perform the price cents operation on `ItemDefinition`.
 Perform the price postapoc cents operation on `ItemDefinition`.
 
 - **Parameters**
-  - `cents` (`integer`, **required**): Value for cents.
+    - `cents` (`integer`, **required**): Value for cents.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.quality -->
 #### `ItemDefinition:quality(id, level, speed)` {#itemdefinition-quality}
@@ -9173,11 +9173,11 @@ Perform the price postapoc cents operation on `ItemDefinition`.
 Perform the quality operation on `ItemDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `level` (`integer`, **required**): Value for level.
-  - `speed` (`number`, optional): Positive native quality speed multiplier. Defaults to one.
+    - `id` (`string`, **required**): Value for id.
+    - `level` (`integer`, **required**): Value for level.
+    - `speed` (`number`, optional): Positive native quality speed multiplier. Defaults to one.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 - **Example** (Give an item CUT level 3 tool quality)
 
   ```lua
@@ -9191,10 +9191,10 @@ Perform the quality operation on `ItemDefinition`.
 Substitute a material and adjust mass using the two material densities. Multiple substitutions apply in call order.
 
 - **Parameters**
-  - `original` (`string`, **required**): Value for original.
-  - `replacement` (`string`, **required**): Value for replacement.
+    - `original` (`string`, **required**): Value for original.
+    - `replacement` (`string`, **required**): Value for replacement.
 - **Returns**
-  - `ItemDefinition`
+    - `ItemDefinition`
 
 <!-- ccb-lua-function:ItemDefinition.reveal_map -->
 #### `ItemDefinition:reveal_map(options)` {#itemdefinition-reveal_map}
@@ -9202,9 +9202,9 @@ Substitute a material and adjust mass using the two material densities. Multiple
 Install the native map use action with its ordinary vision and prior-use rules.
 
 - **Parameters**
-  - `options` (`ItemMapRevealOptions`, **required**): Value for options.
+    - `options` (`ItemMapRevealOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.sound_on_tick -->
 #### `ItemDefinition:sound_on_tick(options)` {#itemdefinition-sound_on_tick}
@@ -9212,9 +9212,9 @@ Install the native map use action with its ordinary vision and prior-use rules.
 Emit a native sound while this item is active.
 
 - **Parameters**
-  - `options` (`ItemTickSoundOptions`, **required**): Value for options.
+    - `options` (`ItemTickSoundOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.teach_spells -->
 #### `ItemDefinition:teach_spells(spells)` {#itemdefinition-teach_spells}
@@ -9222,9 +9222,9 @@ Emit a native sound while this item is active.
 Install the native spell-learning action with the supplied spell menu order.
 
 - **Parameters**
-  - `spells` (`string[]`, **required**): Native spell IDs.
+    - `spells` (`string[]`, **required**): Native spell IDs.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.throw_correction -->
 #### `ItemDefinition:throw_correction(options)` {#itemdefinition-throw_correction}
@@ -9232,9 +9232,9 @@ Install the native spell-learning action with the supplied spell menu order.
 Set a complete throwing correction for compatible projectiles while this item is wielded. Pass nil to clear an inherited profile.
 
 - **Parameters**
-  - `options` (`ItemThrowCorrection`, optional): Value for options.
+    - `options` (`ItemThrowCorrection`, optional): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.throwing_damage -->
 #### `ItemDefinition:throwing_damage(entries)` {#itemdefinition-throwing_damage}
@@ -9242,9 +9242,9 @@ Set a complete throwing correction for compatible projectiles while this item is
 Replace the native throwing damage profile. An empty list restores native default derivation.
 
 - **Parameters**
-  - `entries` (`ItemDamageEntry[]`, **required**): Ordered damage entries. Native rules combine repeated types.
+    - `entries` (`ItemDamageEntry[]`, **required**): Ordered damage entries. Native rules combine repeated types.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.tool -->
 #### `ItemDefinition:tool(options)` {#itemdefinition-tool}
@@ -9252,9 +9252,9 @@ Replace the native throwing damage profile. An empty list restores native defaul
 Ensure the native tool slot exists; unspecified settings remain inherited or use native defaults for a new tool.
 
 - **Parameters**
-  - `options` (`ToolDefinitionOptions`, optional): Value for options.
+    - `options` (`ToolDefinitionOptions`, optional): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.transform_into -->
 #### `ItemDefinition:transform_into(result)` {#itemdefinition-transform_into}
@@ -9262,9 +9262,9 @@ Ensure the native tool slot exists; unspecified settings remain inherited or use
 Set a fixed native result for automatic deactivation, expiry and tool depletion.
 
 - **Parameters**
-  - `result` (`ItemTransformationOptions`, **required**): Value for result.
+    - `result` (`ItemTransformationOptions`, **required**): Value for result.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.transform_on_tick -->
 #### `ItemDefinition:transform_on_tick(options)` {#itemdefinition-transform_on_tick}
@@ -9272,9 +9272,9 @@ Set a fixed native result for automatic deactivation, expiry and tool depletion.
 Use the native transform action during active item processing.
 
 - **Parameters**
-  - `options` (`ItemUseTransformationOptions`, **required**): Native transform options without an interactive timer or minimum age.
+    - `options` (`ItemUseTransformationOptions`, **required**): Native transform options without an interactive timer or minimum age.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.transform_on_use -->
 #### `ItemDefinition:transform_on_use(options)` {#itemdefinition-transform_on_use}
@@ -9282,9 +9282,9 @@ Use the native transform action during active item processing.
 Attach the native transformation action and its activation requirements.
 
 - **Parameters**
-  - `options` (`ItemUseTransformationOptions`, **required**): Value for options.
+    - `options` (`ItemUseTransformationOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.variants -->
 #### `ItemDefinition:variants(variants)` {#itemdefinition-variants}
@@ -9292,9 +9292,9 @@ Attach the native transformation action and its activation requirements.
 Replace the inherited variant list, preserving the order of the supplied entries.
 
 - **Parameters**
-  - `variants` (`ItemVariantDefinitionOptions[]`, **required**): Value for variants.
+    - `variants` (`ItemVariantDefinitionOptions[]`, **required**): Value for variants.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.vitamin -->
 #### `ItemDefinition:vitamin(vitamin_id, amount)` {#itemdefinition-vitamin}
@@ -9302,10 +9302,10 @@ Replace the inherited variant list, preserving the order of the supplied entries
 Perform the vitamin operation on `ItemDefinition`.
 
 - **Parameters**
-  - `vitamin_id` (`string`, **required**): Existing or same-transaction vitamin id.
-  - `amount` (`integer`, **required**): Vitamin units per serving.
+    - `vitamin_id` (`string`, **required**): Existing or same-transaction vitamin id.
+    - `amount` (`integer`, **required**): Vitamin units per serving.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 <!-- ccb-lua-function:ItemDefinition.volume_ml -->
 #### `ItemDefinition:volume_ml(milliliters)` {#itemdefinition-volume_ml}
@@ -9313,9 +9313,9 @@ Perform the vitamin operation on `ItemDefinition`.
 Perform the volume ml operation on `ItemDefinition`.
 
 - **Parameters**
-  - `milliliters` (`integer`, **required**): Value for milliliters.
+    - `milliliters` (`integer`, **required**): Value for milliliters.
 - **Returns**
-  - `ItemDefinition`: self
+    - `ItemDefinition`: self
 
 ### ItemDefinitionOptions
 
@@ -9398,9 +9398,9 @@ Data structure for item group definition.
 Perform the entry operation on `ItemGroupDefinition`.
 
 - **Parameters**
-  - `options` (`ItemGroupEntryOptions`, **required**): Value for options.
+    - `options` (`ItemGroupEntryOptions`, **required**): Value for options.
 - **Returns**
-  - `ItemGroupDefinition`: self
+    - `ItemGroupDefinition`: self
 
 <!-- ccb-lua-function:ItemGroupDefinition.group -->
 #### `ItemGroupDefinition:group(group_id, probability)` {#itemgroupdefinition-group}
@@ -9408,10 +9408,10 @@ Perform the entry operation on `ItemGroupDefinition`.
 Perform the group operation on `ItemGroupDefinition`.
 
 - **Parameters**
-  - `group_id` (`string`, **required**): Existing or same-transaction ItemGroup id.
-  - `probability` (`integer`, optional): Positive distribution weight or collection percentage.
+    - `group_id` (`string`, **required**): Existing or same-transaction ItemGroup id.
+    - `probability` (`integer`, optional): Positive distribution weight or collection percentage.
 - **Returns**
-  - `ItemGroupDefinition`: self
+    - `ItemGroupDefinition`: self
 
 <!-- ccb-lua-function:ItemGroupDefinition.item -->
 #### `ItemGroupDefinition:item(item_id, probability, variant)` {#itemgroupdefinition-item}
@@ -9419,11 +9419,11 @@ Perform the group operation on `ItemGroupDefinition`.
 Perform the item operation on `ItemGroupDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Existing or same-transaction Item id.
-  - `probability` (`integer`, optional): Positive distribution weight or collection percentage.
-  - `variant` (`string`, optional): Native item variant id.
+    - `item_id` (`string`, **required**): Existing or same-transaction Item id.
+    - `probability` (`integer`, optional): Positive distribution weight or collection percentage.
+    - `variant` (`string`, optional): Native item variant id.
 - **Returns**
-  - `ItemGroupDefinition`: self
+    - `ItemGroupDefinition`: self
 
 ### ItemGroupDefinitionOptions
 
@@ -9515,9 +9515,9 @@ Data structure for json flag definition.
 Perform the conflicts with operation on `JsonFlagDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Value for flag id.
+    - `flag_id` (`string`, **required**): Value for flag id.
 - **Returns**
-  - `JsonFlagDefinition`: self
+    - `JsonFlagDefinition`: self
 
 ### JsonFlagDefinitionOptions
 
@@ -9604,9 +9604,9 @@ Data structure for magic type definition.
 Perform the cannot cast when operation on `MagicTypeDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Character flag that prevents casting spells of this type.
+    - `flag_id` (`string`, **required**): Character flag that prevents casting spells of this type.
 - **Returns**
-  - `MagicTypeDefinition`: self
+    - `MagicTypeDefinition`: self
 
 <!-- ccb-lua-function:MagicTypeDefinition.casting_experience -->
 #### `MagicTypeDefinition:casting_experience(handler_id)` {#magictypedefinition-casting_experience}
@@ -9614,9 +9614,9 @@ Perform the cannot cast when operation on `MagicTypeDefinition`.
 Perform the casting experience operation on `MagicTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler returning non-negative casting experience from `{ magic_type_id, spell_id, phase, input, caster }`.
+    - `handler_id` (`string`, **required**): Named handler returning non-negative casting experience from `{ magic_type_id, spell_id, phase, input, caster }`.
 - **Returns**
-  - `MagicTypeDefinition`: self
+    - `MagicTypeDefinition`: self
 
 <!-- ccb-lua-function:MagicTypeDefinition.failure_chance -->
 #### `MagicTypeDefinition:failure_chance(handler_id)` {#magictypedefinition-failure_chance}
@@ -9624,9 +9624,9 @@ Perform the casting experience operation on `MagicTypeDefinition`.
 Perform the failure chance operation on `MagicTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler returning a failure chance from zero through one from `{ magic_type_id, spell_id, phase, input, caster }`.
+    - `handler_id` (`string`, **required**): Named handler returning a failure chance from zero through one from `{ magic_type_id, spell_id, phase, input, caster }`.
 - **Returns**
-  - `MagicTypeDefinition`: self
+    - `MagicTypeDefinition`: self
 
 <!-- ccb-lua-function:MagicTypeDefinition.failure_cost -->
 #### `MagicTypeDefinition:failure_cost(handler_id)` {#magictypedefinition-failure_cost}
@@ -9634,9 +9634,9 @@ Perform the failure chance operation on `MagicTypeDefinition`.
 Perform the failure cost operation on `MagicTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler returning a non-negative failed-cast cost fraction from `{ magic_type_id, spell_id, phase, input, caster }`.
+    - `handler_id` (`string`, **required**): Named handler returning a non-negative failed-cast cost fraction from `{ magic_type_id, spell_id, phase, input, caster }`.
 - **Returns**
-  - `MagicTypeDefinition`: self
+    - `MagicTypeDefinition`: self
 
 <!-- ccb-lua-function:MagicTypeDefinition.failure_experience -->
 #### `MagicTypeDefinition:failure_experience(handler_id)` {#magictypedefinition-failure_experience}
@@ -9644,9 +9644,9 @@ Perform the failure cost operation on `MagicTypeDefinition`.
 Perform the failure experience operation on `MagicTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler returning a non-negative failed-cast experience fraction from `{ magic_type_id, spell_id, phase, input, caster }`.
+    - `handler_id` (`string`, **required**): Named handler returning a non-negative failed-cast experience fraction from `{ magic_type_id, spell_id, phase, input, caster }`.
 - **Returns**
-  - `MagicTypeDefinition`: self
+    - `MagicTypeDefinition`: self
 
 <!-- ccb-lua-function:MagicTypeDefinition.on_failure -->
 #### `MagicTypeDefinition:on_failure(handler_id)` {#magictypedefinition-on_failure}
@@ -9654,9 +9654,9 @@ Perform the failure experience operation on `MagicTypeDefinition`.
 Perform the on failure operation on `MagicTypeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named side-effect handler receiving `{ magic_type_id, spell_id, caster }` after a cast fails.
+    - `handler_id` (`string`, **required**): Named side-effect handler receiving `{ magic_type_id, spell_id, caster }` after a cast fails.
 - **Returns**
-  - `MagicTypeDefinition`: self
+    - `MagicTypeDefinition`: self
 
 <!-- ccb-lua-function:MagicTypeDefinition.progression -->
 #### `MagicTypeDefinition:progression(level_for_experience_handler, experience_for_level_handler)` {#magictypedefinition-progression}
@@ -9664,10 +9664,10 @@ Perform the on failure operation on `MagicTypeDefinition`.
 Perform the progression operation on `MagicTypeDefinition`.
 
 - **Parameters**
-  - `level_for_experience_handler` (`string`, **required**): Named handler receiving `{ magic_type_id, spell_id, phase, input, experience, caster }` and returning a non-negative level.
-  - `experience_for_level_handler` (`string`, **required**): Named handler receiving `{ magic_type_id, spell_id, phase, input, level, caster }` and returning non-negative required experience.
+    - `level_for_experience_handler` (`string`, **required**): Named handler receiving `{ magic_type_id, spell_id, phase, input, experience, caster }` and returning a non-negative level.
+    - `experience_for_level_handler` (`string`, **required**): Named handler receiving `{ magic_type_id, spell_id, phase, input, level, caster }` and returning non-negative required experience.
 - **Returns**
-  - `MagicTypeDefinition`: self
+    - `MagicTypeDefinition`: self
 
 ### MagicTypeDefinitionOptions
 
@@ -9710,10 +9710,10 @@ Data structure for map extra collection definition.
 Perform the extra operation on `MapExtraCollectionDefinition`.
 
 - **Parameters**
-  - `map_extra_id` (`string`, **required**): Native map-extra id.
-  - `weight` (`integer`, **required**): Positive selection weight.
+    - `map_extra_id` (`string`, **required**): Native map-extra id.
+    - `weight` (`integer`, **required**): Positive selection weight.
 - **Returns**
-  - `MapExtraCollectionDefinition`: self
+    - `MapExtraCollectionDefinition`: self
 
 ### MapExtraCollectionDefinitionOptions
 
@@ -9750,9 +9750,9 @@ Data structure for map extra definition.
 Perform the flag operation on `MapExtraDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native map-extra flag id.
+    - `flag_id` (`string`, **required**): Native map-extra flag id.
 - **Returns**
-  - `MapExtraDefinition`: self
+    - `MapExtraDefinition`: self
 
 ### MapExtraDefinitionOptions
 
@@ -9867,10 +9867,10 @@ Data structure for martial art definition.
 Perform the autolearn operation on `MartialArtDefinition`.
 
 - **Parameters**
-  - `skill_id` (`string`, **required**): Native skill id.
-  - `level` (`integer`, **required**): Non-negative skill level at which the style is auto-learned.
+    - `skill_id` (`string`, **required**): Native skill id.
+    - `level` (`integer`, **required**): Non-negative skill level at which the style is auto-learned.
 - **Returns**
-  - `MartialArtDefinition`: self
+    - `MartialArtDefinition`: self
 
 <!-- ccb-lua-function:MartialArtDefinition.on -->
 #### `MartialArtDefinition:on(phase, handler_id)` {#martialartdefinition-on}
@@ -9878,10 +9878,10 @@ Perform the autolearn operation on `MartialArtDefinition`.
 Perform the on operation on `MartialArtDefinition`.
 
 - **Parameters**
-  - `phase` (`CcbMartialArtPhase`, **required**): Value for phase.
-  - `handler_id` (`string`, **required**): Named handler receiving CcbMartialArtPhaseContext.
+    - `phase` (`CcbMartialArtPhase`, **required**): Value for phase.
+    - `handler_id` (`string`, **required**): Named handler receiving CcbMartialArtPhaseContext.
 - **Returns**
-  - `MartialArtDefinition`: self
+    - `MartialArtDefinition`: self
 
 <!-- ccb-lua-function:MartialArtDefinition.technique -->
 #### `MartialArtDefinition:technique(technique_id)` {#martialartdefinition-technique}
@@ -9889,9 +9889,9 @@ Perform the on operation on `MartialArtDefinition`.
 Perform the technique operation on `MartialArtDefinition`.
 
 - **Parameters**
-  - `technique_id` (`string`, **required**): Native technique id available to the style.
+    - `technique_id` (`string`, **required**): Native technique id available to the style.
 - **Returns**
-  - `MartialArtDefinition`: self
+    - `MartialArtDefinition`: self
 
 <!-- ccb-lua-function:MartialArtDefinition.weapon -->
 #### `MartialArtDefinition:weapon(item_id)` {#martialartdefinition-weapon}
@@ -9899,9 +9899,9 @@ Perform the technique operation on `MartialArtDefinition`.
 Perform the weapon operation on `MartialArtDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Native item id usable as a style weapon.
+    - `item_id` (`string`, **required**): Native item id usable as a style weapon.
 - **Returns**
-  - `MartialArtDefinition`: self
+    - `MartialArtDefinition`: self
 
 <!-- ccb-lua-function:MartialArtDefinition.weapon_category -->
 #### `MartialArtDefinition:weapon_category(category_id)` {#martialartdefinition-weapon_category}
@@ -9909,9 +9909,9 @@ Perform the weapon operation on `MartialArtDefinition`.
 Perform the weapon category operation on `MartialArtDefinition`.
 
 - **Parameters**
-  - `category_id` (`string`, **required**): Native weapon-category id usable with the style.
+    - `category_id` (`string`, **required**): Native weapon-category id usable with the style.
 - **Returns**
-  - `MartialArtDefinition`: self
+    - `MartialArtDefinition`: self
 
 ### MartialArtDefinitionOptions
 
@@ -9964,14 +9964,14 @@ Data structure for material definition.
 Perform the burn operation on `MaterialDefinition`.
 
 - **Parameters**
-  - `intensity` (`integer`, **required**): One-based fire intensity.
-  - `immune` (`boolean`, **required**): Value for immune.
-  - `volume_ml_per_turn` (`integer`, **required**): Value for volume ml per turn.
-  - `fuel` (`number`, **required**): Value for fuel.
-  - `smoke` (`number`, **required**): Value for smoke.
-  - `burned` (`number`, **required**): Value for burned.
+    - `intensity` (`integer`, **required**): One-based fire intensity.
+    - `immune` (`boolean`, **required**): Value for immune.
+    - `volume_ml_per_turn` (`integer`, **required**): Value for volume ml per turn.
+    - `fuel` (`number`, **required**): Value for fuel.
+    - `smoke` (`number`, **required**): Value for smoke.
+    - `burned` (`number`, **required**): Value for burned.
 - **Returns**
-  - `MaterialDefinition`: self
+    - `MaterialDefinition`: self
 
 <!-- ccb-lua-function:MaterialDefinition.burn_product -->
 #### `MaterialDefinition:burn_product(item_id, efficiency)` {#materialdefinition-burn_product}
@@ -9979,10 +9979,10 @@ Perform the burn operation on `MaterialDefinition`.
 Perform the burn product operation on `MaterialDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Value for item id.
-  - `efficiency` (`number`, **required**): Value for efficiency.
+    - `item_id` (`string`, **required**): Value for item id.
+    - `efficiency` (`number`, **required**): Value for efficiency.
 - **Returns**
-  - `MaterialDefinition`: self
+    - `MaterialDefinition`: self
 
 <!-- ccb-lua-function:MaterialDefinition.damage_adjective -->
 #### `MaterialDefinition:damage_adjective(level, text)` {#materialdefinition-damage_adjective}
@@ -9990,10 +9990,10 @@ Perform the burn product operation on `MaterialDefinition`.
 Perform the damage adjective operation on `MaterialDefinition`.
 
 - **Parameters**
-  - `level` (`integer`, **required**): One-based damage adjective level.
-  - `text` (`string|LocalizedText`, **required**): Damage adjective; plural text is rejected.
+    - `level` (`integer`, **required**): One-based damage adjective level.
+    - `text` (`string|LocalizedText`, **required**): Damage adjective; plural text is rejected.
 - **Returns**
-  - `MaterialDefinition`: self
+    - `MaterialDefinition`: self
 
 <!-- ccb-lua-function:MaterialDefinition.fuel -->
 #### `MaterialDefinition:fuel(energy_kilojoules, pump_terrain, perpetual)` {#materialdefinition-fuel}
@@ -10001,11 +10001,11 @@ Perform the damage adjective operation on `MaterialDefinition`.
 Perform the fuel operation on `MaterialDefinition`.
 
 - **Parameters**
-  - `energy_kilojoules` (`integer`, **required**): Value for energy kilojoules.
-  - `pump_terrain` (`string`, optional): Value for pump terrain.
-  - `perpetual` (`boolean`, optional): Value for perpetual.
+    - `energy_kilojoules` (`integer`, **required**): Value for energy kilojoules.
+    - `pump_terrain` (`string`, optional): Value for pump terrain.
+    - `perpetual` (`boolean`, optional): Value for perpetual.
 - **Returns**
-  - `MaterialDefinition`: self
+    - `MaterialDefinition`: self
 
 <!-- ccb-lua-function:MaterialDefinition.fuel_explosion -->
 #### `MaterialDefinition:fuel_explosion(chance_hot, chance_cold, factor, fiery, size_factor)` {#materialdefinition-fuel_explosion}
@@ -10013,13 +10013,13 @@ Perform the fuel operation on `MaterialDefinition`.
 Perform the fuel explosion operation on `MaterialDefinition`.
 
 - **Parameters**
-  - `chance_hot` (`integer`, **required**): Value for chance hot.
-  - `chance_cold` (`integer`, **required**): Value for chance cold.
-  - `factor` (`number`, **required**): Value for factor.
-  - `fiery` (`boolean`, **required**): Value for fiery.
-  - `size_factor` (`number`, **required**): Value for size factor.
+    - `chance_hot` (`integer`, **required**): Value for chance hot.
+    - `chance_cold` (`integer`, **required**): Value for chance cold.
+    - `factor` (`number`, **required**): Value for factor.
+    - `fiery` (`boolean`, **required**): Value for fiery.
+    - `size_factor` (`number`, **required**): Value for size factor.
 - **Returns**
-  - `MaterialDefinition`: self
+    - `MaterialDefinition`: self
 
 <!-- ccb-lua-function:MaterialDefinition.resistance -->
 #### `MaterialDefinition:resistance(damage_type_id, amount)` {#materialdefinition-resistance}
@@ -10027,10 +10027,10 @@ Perform the fuel explosion operation on `MaterialDefinition`.
 Perform the resistance operation on `MaterialDefinition`.
 
 - **Parameters**
-  - `damage_type_id` (`string`, **required**): Value for damage type id.
-  - `amount` (`number`, **required**): Value for amount.
+    - `damage_type_id` (`string`, **required**): Value for damage type id.
+    - `amount` (`number`, **required**): Value for amount.
 - **Returns**
-  - `MaterialDefinition`: self
+    - `MaterialDefinition`: self
 
 <!-- ccb-lua-function:MaterialDefinition.vitamin -->
 #### `MaterialDefinition:vitamin(vitamin_id, amount)` {#materialdefinition-vitamin}
@@ -10038,10 +10038,10 @@ Perform the resistance operation on `MaterialDefinition`.
 Perform the vitamin operation on `MaterialDefinition`.
 
 - **Parameters**
-  - `vitamin_id` (`string`, **required**): Value for vitamin id.
-  - `amount` (`number`, **required**): Value for amount.
+    - `vitamin_id` (`string`, **required**): Value for vitamin id.
+    - `amount` (`number`, **required**): Value for amount.
 - **Returns**
-  - `MaterialDefinition`: self
+    - `MaterialDefinition`: self
 
 ### MaterialDefinitionOptions
 
@@ -10126,9 +10126,9 @@ Data structure for mission definition.
 Perform the fail with operation on `MissionDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Registered handler receiving MissionPhasePayload when the mission fails.
+    - `handler_id` (`string`, **required**): Registered handler receiving MissionPhasePayload when the mission fails.
 - **Returns**
-  - `MissionDefinition`: self
+    - `MissionDefinition`: self
 
 <!-- ccb-lua-function:MissionDefinition.finish_with -->
 #### `MissionDefinition:finish_with(handler_id)` {#missiondefinition-finish_with}
@@ -10136,9 +10136,9 @@ Perform the fail with operation on `MissionDefinition`.
 Perform the finish with operation on `MissionDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Registered handler receiving MissionPhasePayload when the mission succeeds.
+    - `handler_id` (`string`, **required**): Registered handler receiving MissionPhasePayload when the mission succeeds.
 - **Returns**
-  - `MissionDefinition`: self
+    - `MissionDefinition`: self
 
 <!-- ccb-lua-function:MissionDefinition.reward -->
 #### `MissionDefinition:reward(value, item, quantity_variable)` {#missiondefinition-reward}
@@ -10146,11 +10146,11 @@ Perform the finish with operation on `MissionDefinition`.
 Declare reward metadata for the mission UI and queries. The completion handler grants the item.
 
 - **Parameters**
-  - `value` (`number`, **required**): Quantity, or the default quantity when the variable is absent.
-  - `item` (`string`, **required**): Native reward item id.
-  - `quantity_variable` (`string`, optional): Exact world variable key used as the reward count.
+    - `value` (`number`, **required**): Quantity, or the default quantity when the variable is absent.
+    - `item` (`string`, **required**): Native reward item id.
+    - `quantity_variable` (`string`, optional): Exact world variable key used as the reward count.
 - **Returns**
-  - `MissionDefinition`: self
+    - `MissionDefinition`: self
 
 <!-- ccb-lua-function:MissionDefinition.start_with -->
 #### `MissionDefinition:start_with(handler_id)` {#missiondefinition-start_with}
@@ -10158,9 +10158,9 @@ Declare reward metadata for the mission UI and queries. The completion handler g
 Perform the start with operation on `MissionDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Registered handler receiving MissionPhasePayload when the mission starts.
+    - `handler_id` (`string`, **required**): Registered handler receiving MissionPhasePayload when the mission starts.
 - **Returns**
-  - `MissionDefinition`: self
+    - `MissionDefinition`: self
 
 ### MissionDefinitionOptions
 
@@ -10245,9 +10245,9 @@ Data structure for monster attack definition.
 Configure a native melee attack with engine targeting and damage resolution.
 
 - **Parameters**
-  - `options` (`MonsterMeleeAttackOptions`, **required**): Value for options.
+    - `options` (`MonsterMeleeAttackOptions`, **required**): Value for options.
 - **Returns**
-  - `MonsterAttackDefinition`: self
+    - `MonsterAttackDefinition`: self
 
 <!-- ccb-lua-function:MonsterAttackDefinition.on_hit -->
 #### `MonsterAttackDefinition:on_hit(handler_id)` {#monsterattackdefinition-on_hit}
@@ -10255,9 +10255,9 @@ Configure a native melee attack with engine targeting and damage resolution.
 Register a named callback for a resolved native melee hit, including hits that dealt zero damage.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Handler receiving MonsterAttackResultPayload.
+    - `handler_id` (`string`, **required**): Handler receiving MonsterAttackResultPayload.
 - **Returns**
-  - `MonsterAttackDefinition`: self
+    - `MonsterAttackDefinition`: self
 
 <!-- ccb-lua-function:MonsterAttackDefinition.policy -->
 #### `MonsterAttackDefinition:policy(handler_id)` {#monsterattackdefinition-policy}
@@ -10265,9 +10265,9 @@ Register a named callback for a resolved native melee hit, including hits that d
 Perform the policy operation on `MonsterAttackDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler receiving MonsterAttackPolicyPayload and returning one boolean.
+    - `handler_id` (`string`, **required**): Named handler receiving MonsterAttackPolicyPayload and returning one boolean.
 - **Returns**
-  - `MonsterAttackDefinition`: self
+    - `MonsterAttackDefinition`: self
 
 ### MonsterAttackDefinitionOptions
 
@@ -10322,9 +10322,9 @@ Data structure for monster definition.
 Perform the anger trigger operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
+    - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.armor -->
 #### `MonsterDefinition:armor(damage_type, amount)` {#monsterdefinition-armor}
@@ -10332,10 +10332,10 @@ Perform the anger trigger operation on `MonsterDefinition`.
 Perform the armor operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `amount` (`number`, **required**): Value for amount.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `amount` (`number`, **required**): Value for amount.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.attack -->
 #### `MonsterDefinition:attack(attack_id, cooldown)` {#monsterdefinition-attack}
@@ -10343,10 +10343,10 @@ Perform the armor operation on `MonsterDefinition`.
 Perform the attack operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `attack_id` (`string`, **required**): Existing or same-transaction MonsterAttack id.
-  - `cooldown` (`number`, optional): Optional finite non-negative cooldown override.
+    - `attack_id` (`string`, **required**): Existing or same-transaction MonsterAttack id.
+    - `cooldown` (`number`, optional): Optional finite non-negative cooldown override.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.category -->
 #### `MonsterDefinition:category(category)` {#monsterdefinition-category}
@@ -10354,9 +10354,9 @@ Perform the attack operation on `MonsterDefinition`.
 Perform the category operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `category` (`string`, **required**): Value for category.
+    - `category` (`string`, **required**): Value for category.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.emission -->
 #### `MonsterDefinition:emission(emission_id, interval_turns)` {#monsterdefinition-emission}
@@ -10364,10 +10364,10 @@ Perform the category operation on `MonsterDefinition`.
 Perform the emission operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `emission_id` (`string`, **required**): Existing or same-transaction Emission id.
-  - `interval_turns` (`integer`, **required**): Positive interval.
+    - `emission_id` (`string`, **required**): Existing or same-transaction Emission id.
+    - `interval_turns` (`integer`, **required**): Positive interval.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.fear_trigger -->
 #### `MonsterDefinition:fear_trigger(trigger)` {#monsterdefinition-fear_trigger}
@@ -10375,9 +10375,9 @@ Perform the emission operation on `MonsterDefinition`.
 Perform the fear trigger operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
+    - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.flag -->
 #### `MonsterDefinition:flag(flag_id)` {#monsterdefinition-flag}
@@ -10385,9 +10385,9 @@ Perform the fear trigger operation on `MonsterDefinition`.
 Perform the flag operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Existing or same-transaction MonsterFlag id; `GEN_DORMANT` is not transaction-safe.
+    - `flag_id` (`string`, **required**): Existing or same-transaction MonsterFlag id; `GEN_DORMANT` is not transaction-safe.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.goal -->
 #### `MonsterDefinition:goal(behavior_id)` {#monsterdefinition-goal}
@@ -10395,9 +10395,9 @@ Perform the flag operation on `MonsterDefinition`.
 Perform the goal operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `behavior_id` (`string`, **required**): Existing or same-transaction Behavior id.
+    - `behavior_id` (`string`, **required**): Existing or same-transaction Behavior id.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.ignore_scent -->
 #### `MonsterDefinition:ignore_scent(scent_id)` {#monsterdefinition-ignore_scent}
@@ -10405,9 +10405,9 @@ Perform the goal operation on `MonsterDefinition`.
 Perform the ignore scent operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `scent_id` (`string`, **required**): Existing or same-transaction ScentType id.
+    - `scent_id` (`string`, **required**): Existing or same-transaction ScentType id.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.material -->
 #### `MonsterDefinition:material(material_id, portions)` {#monsterdefinition-material}
@@ -10415,10 +10415,10 @@ Perform the ignore scent operation on `MonsterDefinition`.
 Perform the material operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `material_id` (`string`, **required**): Existing or same-transaction Material id.
-  - `portions` (`integer`, optional): Positive material portions.
+    - `material_id` (`string`, **required**): Existing or same-transaction Material id.
+    - `portions` (`integer`, optional): Positive material portions.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.melee_damage -->
 #### `MonsterDefinition:melee_damage(damage_type, amount, armor_penetration)` {#monsterdefinition-melee_damage}
@@ -10426,11 +10426,11 @@ Perform the material operation on `MonsterDefinition`.
 Perform the melee damage operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `amount` (`number`, **required**): Value for amount.
-  - `armor_penetration` (`number`, optional): Value for armor penetration.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `amount` (`number`, **required**): Value for amount.
+    - `armor_penetration` (`number`, optional): Value for armor penetration.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.on_attack -->
 #### `MonsterDefinition:on_attack(handler_id)` {#monsterdefinition-on_attack}
@@ -10438,9 +10438,9 @@ Perform the melee damage operation on `MonsterDefinition`.
 Perform the on attack operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Value for handler id.
+    - `handler_id` (`string`, **required**): Value for handler id.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.on_death -->
 #### `MonsterDefinition:on_death(handler_id)` {#monsterdefinition-on_death}
@@ -10448,9 +10448,9 @@ Perform the on attack operation on `MonsterDefinition`.
 Perform the on death operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Handler receiving a CcbMonsterDefinitionDeathPayload.
+    - `handler_id` (`string`, **required**): Handler receiving a CcbMonsterDefinitionDeathPayload.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.placate_trigger -->
 #### `MonsterDefinition:placate_trigger(trigger)` {#monsterdefinition-placate_trigger}
@@ -10458,9 +10458,9 @@ Perform the on death operation on `MonsterDefinition`.
 Perform the placate trigger operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
+    - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.regeneration_modifier -->
 #### `MonsterDefinition:regeneration_modifier(effect_id, amount)` {#monsterdefinition-regeneration_modifier}
@@ -10468,10 +10468,10 @@ Perform the placate trigger operation on `MonsterDefinition`.
 Perform the regeneration modifier operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `effect_id` (`string`, **required**): Existing or same-transaction EffectType id.
-  - `amount` (`integer`, **required**): Native regeneration modifier.
+    - `effect_id` (`string`, **required**): Existing or same-transaction EffectType id.
+    - `amount` (`integer`, **required**): Native regeneration modifier.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.species -->
 #### `MonsterDefinition:species(species_id)` {#monsterdefinition-species}
@@ -10479,9 +10479,9 @@ Perform the regeneration modifier operation on `MonsterDefinition`.
 Perform the species operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `species_id` (`string`, **required**): Existing or same-transaction Species id.
+    - `species_id` (`string`, **required**): Existing or same-transaction Species id.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.starting_ammo -->
 #### `MonsterDefinition:starting_ammo(item_id, amount)` {#monsterdefinition-starting_ammo}
@@ -10489,10 +10489,10 @@ Perform the species operation on `MonsterDefinition`.
 Perform the starting ammo operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Existing or same-transaction Item id.
-  - `amount` (`integer`, **required**): Positive starting quantity.
+    - `item_id` (`string`, **required**): Existing or same-transaction Item id.
+    - `amount` (`integer`, **required**): Positive starting quantity.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.track_scent -->
 #### `MonsterDefinition:track_scent(scent_id)` {#monsterdefinition-track_scent}
@@ -10500,9 +10500,9 @@ Perform the starting ammo operation on `MonsterDefinition`.
 Perform the track scent operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `scent_id` (`string`, **required**): Existing or same-transaction ScentType id.
+    - `scent_id` (`string`, **required**): Existing or same-transaction ScentType id.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.weakpoint_family -->
 #### `MonsterDefinition:weakpoint_family(proficiency, options)` {#monsterdefinition-weakpoint_family}
@@ -10510,10 +10510,10 @@ Perform the track scent operation on `MonsterDefinition`.
 Perform the weakpoint family operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `proficiency` (`string`, **required**): Existing or same-transaction Proficiency id.
-  - `options` (`MonsterWeakpointFamilyOptions`, optional): Value for options.
+    - `proficiency` (`string`, **required**): Existing or same-transaction Proficiency id.
+    - `options` (`MonsterWeakpointFamilyOptions`, optional): Value for options.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 <!-- ccb-lua-function:MonsterDefinition.weakpoint_set -->
 #### `MonsterDefinition:weakpoint_set(set_id)` {#monsterdefinition-weakpoint_set}
@@ -10521,9 +10521,9 @@ Perform the weakpoint family operation on `MonsterDefinition`.
 Perform the weakpoint set operation on `MonsterDefinition`.
 
 - **Parameters**
-  - `set_id` (`string`, **required**): Existing or same-transaction WeakpointSet id.
+    - `set_id` (`string`, **required**): Existing or same-transaction WeakpointSet id.
 - **Returns**
-  - `MonsterDefinition`: self
+    - `MonsterDefinition`: self
 
 ### MonsterDefinitionOptions
 
@@ -10602,10 +10602,10 @@ Data structure for monster faction definition.
 Perform the attitude operation on `MonsterFactionDefinition`.
 
 - **Parameters**
-  - `kind` (`'by_mood'|'neutral'|'friendly'|'hate'`, **required**): Direct relation kind.
-  - `target` (`string`, **required**): Native MonsterFaction id receiving the relation.
+    - `kind` (`'by_mood'|'neutral'|'friendly'|'hate'`, **required**): Direct relation kind.
+    - `target` (`string`, **required**): Native MonsterFaction id receiving the relation.
 - **Returns**
-  - `MonsterFactionDefinition`: self
+    - `MonsterFactionDefinition`: self
 
 ### MonsterFactionDefinitionOptions
 
@@ -10668,14 +10668,14 @@ Data structure for monster group definition.
 Perform the group operation on `MonsterGroupDefinition`.
 
 - **Parameters**
-  - `group_id` (`string`, **required**): Native monster-group id referenced by this entry.
-  - `weight` (`integer`, **required**): Non-negative spawn weight.
-  - `cost_multiplier` (`integer`, **required**): Non-negative spawn cost multiplier.
-  - `pack_minimum` (`integer`, **required**): Minimum pack size (0..pack_maximum).
-  - `pack_maximum` (`integer`, **required**): Maximum pack size.
-  - `options` (`MonsterGroupSpawnOptions`, optional): Value for options.
+    - `group_id` (`string`, **required**): Native monster-group id referenced by this entry.
+    - `weight` (`integer`, **required**): Non-negative spawn weight.
+    - `cost_multiplier` (`integer`, **required**): Non-negative spawn cost multiplier.
+    - `pack_minimum` (`integer`, **required**): Minimum pack size (0..pack_maximum).
+    - `pack_maximum` (`integer`, **required**): Maximum pack size.
+    - `options` (`MonsterGroupSpawnOptions`, optional): Value for options.
 - **Returns**
-  - `MonsterGroupDefinition`: self
+    - `MonsterGroupDefinition`: self
 
 <!-- ccb-lua-function:MonsterGroupDefinition.monster -->
 #### `MonsterGroupDefinition:monster(monster_id, weight, cost_multiplier, pack_minimum, pack_maximum, options)` {#monstergroupdefinition-monster}
@@ -10683,14 +10683,14 @@ Perform the group operation on `MonsterGroupDefinition`.
 Perform the monster operation on `MonsterGroupDefinition`.
 
 - **Parameters**
-  - `monster_id` (`string`, **required**): Native monster id for this entry.
-  - `weight` (`integer`, **required**): Non-negative spawn weight.
-  - `cost_multiplier` (`integer`, **required**): Non-negative spawn cost multiplier.
-  - `pack_minimum` (`integer`, **required**): Minimum pack size (0..pack_maximum).
-  - `pack_maximum` (`integer`, **required**): Maximum pack size.
-  - `options` (`MonsterGroupSpawnOptions`, optional): Value for options.
+    - `monster_id` (`string`, **required**): Native monster id for this entry.
+    - `weight` (`integer`, **required**): Non-negative spawn weight.
+    - `cost_multiplier` (`integer`, **required**): Non-negative spawn cost multiplier.
+    - `pack_minimum` (`integer`, **required**): Minimum pack size (0..pack_maximum).
+    - `pack_maximum` (`integer`, **required**): Maximum pack size.
+    - `options` (`MonsterGroupSpawnOptions`, optional): Value for options.
 - **Returns**
-  - `MonsterGroupDefinition`: self
+    - `MonsterGroupDefinition`: self
 
 ### MonsterGroupDefinitionOptions
 
@@ -10730,10 +10730,10 @@ Data structure for mood face definition.
 Perform the value operation on `MoodFaceDefinition`.
 
 - **Parameters**
-  - `score` (`integer`, **required**): Morale threshold, within the native integer range.
-  - `face` (`string`, **required**): Player-facing face markup used at or above the threshold.
+    - `score` (`integer`, **required**): Morale threshold, within the native integer range.
+    - `face` (`string`, **required**): Player-facing face markup used at or above the threshold.
 - **Returns**
-  - `MoodFaceDefinition`: self
+    - `MoodFaceDefinition`: self
 
 ### MoodFaceDefinitionOptions
 
@@ -10798,10 +10798,10 @@ Data structure for movement mode definition.
 Perform the messages operation on `MovementModeDefinition`.
 
 - **Parameters**
-  - `steed` (`'none'|'animal'|'mech'`, **required**): Value for steed.
-  - `options` (`MovementModeMessageOptions`, **required**): Value for options.
+    - `steed` (`'none'|'animal'|'mech'`, **required**): Value for steed.
+    - `options` (`MovementModeMessageOptions`, **required**): Value for options.
 - **Returns**
-  - `MovementModeDefinition`: self
+    - `MovementModeDefinition`: self
 
 ### MovementModeDefinitionOptions
 
@@ -10995,10 +10995,10 @@ Data structure for nested recipe category definition.
 Perform the recipe operation on `NestedRecipeCategoryDefinition`.
 
 - **Parameters**
-  - `recipe_id` (`string`, **required**): Native, same-transaction recipe, or nested-category id.
-  - `optional` (`boolean`, optional): Allow the member to be absent after loading the active Mods. Defaults to false.
+    - `recipe_id` (`string`, **required**): Native, same-transaction recipe, or nested-category id.
+    - `optional` (`boolean`, optional): Allow the member to be absent after loading the active Mods. Defaults to false.
 - **Returns**
-  - `NestedRecipeCategoryDefinition`: self
+    - `NestedRecipeCategoryDefinition`: self
 
 <!-- ccb-lua-function:NestedRecipeCategoryDefinition.requires_skill -->
 #### `NestedRecipeCategoryDefinition:requires_skill(skill, level)` {#nestedrecipecategorydefinition-requires_skill}
@@ -11006,10 +11006,10 @@ Perform the recipe operation on `NestedRecipeCategoryDefinition`.
 Perform the requires skill operation on `NestedRecipeCategoryDefinition`.
 
 - **Parameters**
-  - `skill` (`string`, **required**): Native skill id.
-  - `level` (`integer`, **required**): Minimum level used until a member supplies secondary requirements.
+    - `skill` (`string`, **required**): Native skill id.
+    - `level` (`integer`, **required**): Minimum level used until a member supplies secondary requirements.
 - **Returns**
-  - `NestedRecipeCategoryDefinition`: self
+    - `NestedRecipeCategoryDefinition`: self
 
 ### NestedRecipeCategoryDefinitionOptions
 
@@ -11137,9 +11137,9 @@ Data structure for omt placeholder definition.
 Perform the grid operation on `OmtPlaceholderDefinition`.
 
 - **Parameters**
-  - `values` (`string[]`, **required**): Exactly 24 strings of 24 binary cells (`0` or `1`).
+    - `values` (`string[]`, **required**): Exactly 24 strings of 24 binary cells (`0` or `1`).
 - **Returns**
-  - `OmtPlaceholderDefinition`: self
+    - `OmtPlaceholderDefinition`: self
 
 ### OmtPlaceholderDefinitionOptions
 
@@ -11176,9 +11176,9 @@ Data structure for option slider definition.
 Perform the context operation on `OptionSliderDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `OptionSliderDefinition`: self
+    - `OptionSliderDefinition`: self
 
 <!-- ccb-lua-function:OptionSliderDefinition.default_level -->
 #### `OptionSliderDefinition:default_level(value)` {#optionsliderdefinition-default_level}
@@ -11186,9 +11186,9 @@ Perform the context operation on `OptionSliderDefinition`.
 Perform the default level operation on `OptionSliderDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `OptionSliderDefinition`: self
+    - `OptionSliderDefinition`: self
 
 <!-- ccb-lua-function:OptionSliderDefinition.level -->
 #### `OptionSliderDefinition:level(value)` {#optionsliderdefinition-level}
@@ -11196,9 +11196,9 @@ Perform the default level operation on `OptionSliderDefinition`.
 Perform the level operation on `OptionSliderDefinition`.
 
 - **Parameters**
-  - `value` (`OptionSliderLevel`, **required**): Adds or replaces the matching numeric level.
+    - `value` (`OptionSliderLevel`, **required**): Adds or replaces the matching numeric level.
 - **Returns**
-  - `OptionSliderDefinition`: self
+    - `OptionSliderDefinition`: self
 
 <!-- ccb-lua-function:OptionSliderDefinition.levels -->
 #### `OptionSliderDefinition:levels(values)` {#optionsliderdefinition-levels}
@@ -11206,9 +11206,9 @@ Perform the level operation on `OptionSliderDefinition`.
 Perform the levels operation on `OptionSliderDefinition`.
 
 - **Parameters**
-  - `values` (`OptionSliderLevel[]`, **required**): Value for values.
+    - `values` (`OptionSliderLevel[]`, **required**): Value for values.
 - **Returns**
-  - `OptionSliderDefinition`: self
+    - `OptionSliderDefinition`: self
 
 <!-- ccb-lua-function:OptionSliderDefinition.name -->
 #### `OptionSliderDefinition:name(value)` {#optionsliderdefinition-name}
@@ -11216,9 +11216,9 @@ Perform the levels operation on `OptionSliderDefinition`.
 Perform the name operation on `OptionSliderDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `OptionSliderDefinition`: self
+    - `OptionSliderDefinition`: self
 
 ### OptionSliderDefinitionOptions
 
@@ -11576,10 +11576,10 @@ Data structure for overlay order definition.
 Perform the mutation operation on `OverlayOrderDefinition`.
 
 - **Parameters**
-  - `mutation_id` (`string`, **required**): Stable mutation or overlay id.
-  - `order` (`integer`, **required**): Signed native display order; lower values render first.
+    - `mutation_id` (`string`, **required**): Stable mutation or overlay id.
+    - `order` (`integer`, **required**): Signed native display order; lower values render first.
 - **Returns**
-  - `OverlayOrderDefinition`: self
+    - `OverlayOrderDefinition`: self
 
 ### OvermapConnectionDefinition
 
@@ -11602,13 +11602,13 @@ Data structure for overmap connection definition.
 Perform the subtype operation on `OvermapConnectionDefinition`.
 
 - **Parameters**
-  - `terrain` (`string`, **required**): Native oter-type terrain id for this subtype.
-  - `basic_cost` (`integer`, **required**): Non-negative base pathing cost.
-  - `locations` (`string[]`, **required**): Dense array of overmap-location ids allowed for this subtype.
-  - `orthogonal` (`boolean`, **required**): Whether the subtype only connects orthogonally.
-  - `perpendicular_crossing` (`boolean`, **required**): Whether the subtype supports perpendicular crossings.
+    - `terrain` (`string`, **required**): Native oter-type terrain id for this subtype.
+    - `basic_cost` (`integer`, **required**): Non-negative base pathing cost.
+    - `locations` (`string[]`, **required**): Dense array of overmap-location ids allowed for this subtype.
+    - `orthogonal` (`boolean`, **required**): Whether the subtype only connects orthogonally.
+    - `perpendicular_crossing` (`boolean`, **required**): Whether the subtype supports perpendicular crossings.
 - **Returns**
-  - `OvermapConnectionDefinition`: self
+    - `OvermapConnectionDefinition`: self
 
 ### OvermapConnectionDefinitionOptions
 
@@ -11675,9 +11675,9 @@ Data structure for overmap location definition.
 Perform the terrain operation on `OvermapLocationDefinition`.
 
 - **Parameters**
-  - `terrain_type_id` (`string`, **required**): Native overmap terrain-type id accepted by this location.
+    - `terrain_type_id` (`string`, **required**): Native overmap terrain-type id accepted by this location.
 - **Returns**
-  - `OvermapLocationDefinition`: self
+    - `OvermapLocationDefinition`: self
 
 <!-- ccb-lua-function:OvermapLocationDefinition.terrain_flag -->
 #### `OvermapLocationDefinition:terrain_flag(flag)` {#overmaplocationdefinition-terrain_flag}
@@ -11685,9 +11685,9 @@ Perform the terrain operation on `OvermapLocationDefinition`.
 Perform the terrain flag operation on `OvermapLocationDefinition`.
 
 - **Parameters**
-  - `flag` (`string`, **required**): Native overmap-terrain flag accepted by this location.
+    - `flag` (`string`, **required**): Native overmap-terrain flag accepted by this location.
 - **Returns**
-  - `OvermapLocationDefinition`: self
+    - `OvermapLocationDefinition`: self
 
 ### OvermapLocationDefinitionOptions
 
@@ -11821,9 +11821,9 @@ Data structure for overmap vision definition.
 Perform the appearance operation on `OvermapVisionDefinition`.
 
 - **Parameters**
-  - `options` (`OvermapVisionAppearanceOptions`, **required**): Value for options.
+    - `options` (`OvermapVisionAppearanceOptions`, **required**): Value for options.
 - **Returns**
-  - `OvermapVisionDefinition`: self
+    - `OvermapVisionDefinition`: self
 
 <!-- ccb-lua-function:OvermapVisionDefinition.blend_adjacent -->
 #### `OvermapVisionDefinition:blend_adjacent()` {#overmapvisiondefinition-blend_adjacent}
@@ -11831,9 +11831,9 @@ Perform the appearance operation on `OvermapVisionDefinition`.
 Perform the blend adjacent operation on `OvermapVisionDefinition`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `OvermapVisionDefinition`: self
+    - `OvermapVisionDefinition`: self
 
 ### OvermapVisionDefinitionOptions
 
@@ -11883,10 +11883,10 @@ Data structure for playlist definition.
 Perform the track operation on `PlaylistDefinition`.
 
 - **Parameters**
-  - `relative_file` (`string`, **required**): Track path relative to the active soundpack; absolute and parent-traversing paths are rejected.
-  - `volume` (`integer`, optional): Native volume from 0 through 128; defaults to 100.
+    - `relative_file` (`string`, **required**): Track path relative to the active soundpack; absolute and parent-traversing paths are rejected.
+    - `volume` (`integer`, optional): Native volume from 0 through 128; defaults to 100.
 - **Returns**
-  - `PlaylistDefinition`: self
+    - `PlaylistDefinition`: self
 
 ### PlaylistDefinitionOptions
 
@@ -11987,9 +11987,9 @@ Data structure for profession group definition.
 Perform the profession operation on `ProfessionGroupDefinition`.
 
 - **Parameters**
-  - `profession_id` (`string`, **required**): Native profession id included once in this group.
+    - `profession_id` (`string`, **required**): Native profession id included once in this group.
 - **Returns**
-  - `ProfessionGroupDefinition`: self
+    - `ProfessionGroupDefinition`: self
 
 ### ProfessionGroupDefinitionOptions
 
@@ -12081,11 +12081,11 @@ Data structure for proficiency definition.
 Perform the bonus operation on `ProficiencyDefinition`.
 
 - **Parameters**
-  - `category` (`string`, **required**): Native bonus category.
-  - `attribute` (`'strength'|'dexterity'|'intelligence'|'perception'|'stamina'`, **required**): Value for attribute.
-  - `value` (`number`, **required**): Value for value.
+    - `category` (`string`, **required**): Native bonus category.
+    - `attribute` (`'strength'|'dexterity'|'intelligence'|'perception'|'stamina'`, **required**): Value for attribute.
+    - `value` (`number`, **required**): Value for value.
 - **Returns**
-  - `ProficiencyDefinition`: self
+    - `ProficiencyDefinition`: self
 
 <!-- ccb-lua-function:ProficiencyDefinition.requires -->
 #### `ProficiencyDefinition:requires(proficiency_id)` {#proficiencydefinition-requires}
@@ -12093,9 +12093,9 @@ Perform the bonus operation on `ProficiencyDefinition`.
 Perform the requires operation on `ProficiencyDefinition`.
 
 - **Parameters**
-  - `proficiency_id` (`string`, **required**): Value for proficiency id.
+    - `proficiency_id` (`string`, **required**): Value for proficiency id.
 - **Returns**
-  - `ProficiencyDefinition`: self
+    - `ProficiencyDefinition`: self
 
 ### ProficiencyDefinitionOptions
 
@@ -12142,9 +12142,9 @@ Data structure for recipe category definition.
 Perform the subcategory operation on `RecipeCategoryDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): `CSC_ALL` or a subcategory id matching this category.
+    - `id` (`string`, **required**): `CSC_ALL` or a subcategory id matching this category.
 - **Returns**
-  - `RecipeCategoryDefinition`: self
+    - `RecipeCategoryDefinition`: self
 
 ### RecipeCategoryDefinitionOptions
 
@@ -12184,10 +12184,10 @@ Data structure for recipe definition.
 Perform the batch discount operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `maximum_percent` (`number`, **required**): Maximum crafting time discount in percent.
-  - `at_batch` (`integer`, **required**): Batch size at which the discount curve reaches its target.
+    - `maximum_percent` (`number`, **required**): Maximum crafting time discount in percent.
+    - `at_batch` (`integer`, **required**): Batch size at which the discount curve reaches its target.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.batch_setup -->
 #### `RecipeDefinition:batch_setup(setup_moves, max_batch)` {#recipedefinition-batch_setup}
@@ -12195,10 +12195,10 @@ Perform the batch discount operation on `RecipeDefinition`.
 Perform the batch setup operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `setup_moves` (`integer`, **required**): Work in moves shared across a batch.
-  - `max_batch` (`integer`, optional): Maximum number of units that share one setup.
+    - `setup_moves` (`integer`, **required**): Work in moves shared across a batch.
+    - `max_batch` (`integer`, optional): Maximum number of units that share one setup.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.book -->
 #### `RecipeDefinition:book(item_id, skill_level, options)` {#recipedefinition-book}
@@ -12206,11 +12206,11 @@ Perform the batch setup operation on `RecipeDefinition`.
 Perform the book operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Existing book item id.
-  - `skill_level` (`integer`, optional): Required primary skill level. Omit to use the native book and recipe levels.
-  - `options` (`RecipeBookOptions`, optional): Value for options.
+    - `item_id` (`string`, **required**): Existing book item id.
+    - `skill_level` (`integer`, optional): Required primary skill level. Omit to use the native book and recipe levels.
+    - `options` (`RecipeBookOptions`, optional): Value for options.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.byproduct -->
 #### `RecipeDefinition:byproduct(item_id, count)` {#recipedefinition-byproduct}
@@ -12218,10 +12218,10 @@ Perform the book operation on `RecipeDefinition`.
 Perform the byproduct operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Item produced alongside the result.
-  - `count` (`integer`, **required**): Positive byproduct count per craft.
+    - `item_id` (`string`, **required**): Item produced alongside the result.
+    - `count` (`integer`, **required**): Positive byproduct count per craft.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.byproducts_from_group -->
 #### `RecipeDefinition:byproducts_from_group(item_group_id)` {#recipedefinition-byproducts_from_group}
@@ -12229,9 +12229,9 @@ Perform the byproduct operation on `RecipeDefinition`.
 Perform the byproducts from group operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `item_group_id` (`string`, **required**): Native item group to roll for each crafted unit.
+    - `item_group_id` (`string`, **required**): Native item group to roll for each crafted unit.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.camp_blueprint -->
 #### `RecipeDefinition:camp_blueprint(options)` {#recipedefinition-camp_blueprint}
@@ -12239,9 +12239,9 @@ Perform the byproducts from group operation on `RecipeDefinition`.
 Attach a native camp construction blueprint to a recipe. The result token is automatically provided and excluded.
 
 - **Parameters**
-  - `options` (`CampBlueprintOptions`, **required**): Value for options.
+    - `options` (`CampBlueprintOptions`, **required**): Value for options.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.component -->
 #### `RecipeDefinition:component(id, count, requirement, recoverable)` {#recipedefinition-component}
@@ -12249,12 +12249,12 @@ Attach a native camp construction blueprint to a recipe. The result token is aut
 Perform the component operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `count` (`integer`, **required**): Value for count.
-  - `requirement` (`boolean`, optional): Treat `id` as a native Requirement id.
-  - `recoverable` (`boolean`, optional): Whether disassembly can recover this component; defaults to true.
+    - `id` (`string`, **required**): Value for id.
+    - `count` (`integer`, **required**): Value for count.
+    - `requirement` (`boolean`, optional): Treat `id` as a native Requirement id.
+    - `recoverable` (`boolean`, optional): Whether disassembly can recover this component; defaults to true.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.component_any -->
 #### `RecipeDefinition:component_any(choices)` {#recipedefinition-component_any}
@@ -12262,9 +12262,9 @@ Perform the component operation on `RecipeDefinition`.
 Perform the component any operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `choices` (`RecipeComponentAlternative[]`, **required**): Dense one-based array with at most 128 entries.
+    - `choices` (`RecipeComponentAlternative[]`, **required**): Dense one-based array with at most 128 entries.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 - **Example** (Allow any alternative component)
 
   ```lua
@@ -12280,9 +12280,9 @@ Perform the component any operation on `RecipeDefinition`.
 Perform the duration moves operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `moves` (`integer`, **required**): Non-negative base duration in moves.
+    - `moves` (`integer`, **required**): Non-negative base duration in moves.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.learn_automatically -->
 #### `RecipeDefinition:learn_automatically(skill_id, level)` {#recipedefinition-learn_automatically}
@@ -12290,10 +12290,10 @@ Perform the duration moves operation on `RecipeDefinition`.
 Perform the learn automatically operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `skill_id` (`string`, **required**): Native skill required for automatic learning.
-  - `level` (`integer`, **required**): Minimum skill level.
+    - `skill_id` (`string`, **required**): Native skill required for automatic learning.
+    - `level` (`integer`, **required**): Minimum skill level.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.learn_by_disassembly -->
 #### `RecipeDefinition:learn_by_disassembly(skill_id, level)` {#recipedefinition-learn_by_disassembly}
@@ -12301,10 +12301,10 @@ Perform the learn automatically operation on `RecipeDefinition`.
 Perform the learn by disassembly operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `skill_id` (`string`, **required**): Native skill required to learn the crafting recipe through disassembly.
-  - `level` (`integer`, **required**): Minimum skill level.
+    - `skill_id` (`string`, **required**): Native skill required to learn the crafting recipe through disassembly.
+    - `level` (`integer`, **required**): Minimum skill level.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.on_complete -->
 #### `RecipeDefinition:on_complete(handler_id)` {#recipedefinition-on_complete}
@@ -12312,9 +12312,9 @@ Perform the learn by disassembly operation on `RecipeDefinition`.
 Perform the on complete operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Value for handler id.
+    - `handler_id` (`string`, **required**): Value for handler id.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.proficiency -->
 #### `RecipeDefinition:proficiency(proficiency_id, options)` {#recipedefinition-proficiency}
@@ -12322,10 +12322,10 @@ Perform the on complete operation on `RecipeDefinition`.
 Perform the proficiency operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `proficiency_id` (`string`, **required**): Existing proficiency id.
-  - `options` (`RecipeProficiencyOptions`, optional): Value for options.
+    - `proficiency_id` (`string`, **required**): Existing proficiency id.
+    - `options` (`RecipeProficiencyOptions`, optional): Value for options.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.quality -->
 #### `RecipeDefinition:quality(id, level, count)` {#recipedefinition-quality}
@@ -12333,11 +12333,11 @@ Perform the proficiency operation on `RecipeDefinition`.
 Perform the quality operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Native tool quality id.
-  - `level` (`integer`, **required**): Positive native signed-int required quality level.
-  - `count` (`integer`, **required**): Positive native signed-int number of tools providing the quality.
+    - `id` (`string`, **required**): Native tool quality id.
+    - `level` (`integer`, **required**): Positive native signed-int required quality level.
+    - `count` (`integer`, **required**): Positive native signed-int number of tools providing the quality.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.quality_any -->
 #### `RecipeDefinition:quality_any(choices)` {#recipedefinition-quality_any}
@@ -12345,9 +12345,9 @@ Perform the quality operation on `RecipeDefinition`.
 Perform the quality any operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `choices` (`RequirementQualityAlternative[]`, **required**): Dense one-based array of interchangeable qualities.
+    - `choices` (`RequirementQualityAlternative[]`, **required**): Dense one-based array of interchangeable qualities.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.remove_result_flag -->
 #### `RecipeDefinition:remove_result_flag(flag_id)` {#recipedefinition-remove_result_flag}
@@ -12355,9 +12355,9 @@ Perform the quality any operation on `RecipeDefinition`.
 Perform the remove result flag operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native item flag to remove from the crafted result.
+    - `flag_id` (`string`, **required**): Native item flag to remove from the crafted result.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.requirement -->
 #### `RecipeDefinition:requirement(requirement_id, multiplier)` {#recipedefinition-requirement}
@@ -12365,10 +12365,10 @@ Perform the remove result flag operation on `RecipeDefinition`.
 Perform the requirement operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `requirement_id` (`string`, **required**): Native Requirement id.
-  - `multiplier` (`integer`, **required**): Positive multiplier.
+    - `requirement_id` (`string`, **required**): Native Requirement id.
+    - `multiplier` (`integer`, **required**): Positive multiplier.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.requires_skill -->
 #### `RecipeDefinition:requires_skill(id, level)` {#recipedefinition-requires_skill}
@@ -12376,10 +12376,10 @@ Perform the requirement operation on `RecipeDefinition`.
 Perform the requires skill operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `level` (`integer`, **required**): Value for level.
+    - `id` (`string`, **required**): Value for id.
+    - `level` (`integer`, **required**): Value for level.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.requires_stat -->
 #### `RecipeDefinition:requires_stat(name, minimum)` {#recipedefinition-requires_stat}
@@ -12387,10 +12387,10 @@ Perform the requires skill operation on `RecipeDefinition`.
 Require the crafter to meet a native primary-stat minimum to start crafting.
 
 - **Parameters**
-  - `name` (`"strength"|"dexterity"|"intelligence"|"perception"`, **required**): Value for name.
-  - `minimum` (`integer`, **required**): Native non-negative stat value. Zero clears the requirement.
+    - `name` (`"strength"|"dexterity"|"intelligence"|"perception"`, **required**): Value for name.
+    - `minimum` (`integer`, **required**): Native non-negative stat value. Zero clears the requirement.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.result_charges -->
 #### `RecipeDefinition:result_charges(charges)` {#recipedefinition-result_charges}
@@ -12398,9 +12398,9 @@ Require the crafter to meet a native primary-stat minimum to start crafting.
 Perform the result charges operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `charges` (`integer`, **required**): Positive number of result charges/servings.
+    - `charges` (`integer`, **required**): Positive number of result charges/servings.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.step -->
 #### `RecipeDefinition:step(options)` {#recipedefinition-step}
@@ -12408,9 +12408,9 @@ Perform the result charges operation on `RecipeDefinition`.
 Append one native crafting stage. Root components and shared requirements remain on the recipe. The native crafter derives the total duration and exertion from the stages.
 
 - **Parameters**
-  - `options` (`RecipeStepOptions`, **required**): Value for options.
+    - `options` (`RecipeStepOptions`, **required**): Value for options.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.tool -->
 #### `RecipeDefinition:tool(id, count, requirement)` {#recipedefinition-tool}
@@ -12418,11 +12418,11 @@ Append one native crafting stage. Root components and shared requirements remain
 Perform the tool operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `count` (`integer`, **required**): Positive number of tool instances; tools are not consumed.
-  - `requirement` (`boolean`, optional): Treat `id` as a native Requirement id.
+    - `id` (`string`, **required**): Value for id.
+    - `count` (`integer`, **required**): Positive number of tool instances; tools are not consumed.
+    - `requirement` (`boolean`, optional): Treat `id` as a native Requirement id.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 <!-- ccb-lua-function:RecipeDefinition.tool_any -->
 #### `RecipeDefinition:tool_any(choices)` {#recipedefinition-tool_any}
@@ -12430,9 +12430,9 @@ Perform the tool operation on `RecipeDefinition`.
 Perform the tool any operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `choices` (`RecipeToolAlternative[]`, **required**): Dense one-based array with at most 128 entries.
+    - `choices` (`RecipeToolAlternative[]`, **required**): Dense one-based array with at most 128 entries.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 - **Example** (Allow any alternative tool)
 
   ```lua
@@ -12448,11 +12448,11 @@ Perform the tool any operation on `RecipeDefinition`.
 Perform the tool charges operation on `RecipeDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `charges` (`integer`, **required**): Positive charges consumed by crafting.
-  - `requirement` (`boolean`, optional): Treat `id` as a native Requirement id.
+    - `id` (`string`, **required**): Value for id.
+    - `charges` (`integer`, **required**): Positive charges consumed by crafting.
+    - `requirement` (`boolean`, optional): Treat `id` as a native Requirement id.
 - **Returns**
-  - `RecipeDefinition`: self
+    - `RecipeDefinition`: self
 
 ### RecipeDefinitionOptions
 
@@ -12515,10 +12515,10 @@ Data structure for recipe group definition.
 Perform the recipe operation on `RecipeGroupDefinition`.
 
 - **Parameters**
-  - `recipe_id` (`string`, **required**): Value for recipe id.
-  - `description` (`string|LocalizedText`, **required**): Player-facing action description; plural text is rejected.
+    - `recipe_id` (`string`, **required**): Value for recipe id.
+    - `description` (`string|LocalizedText`, **required**): Player-facing action description; plural text is rejected.
 - **Returns**
-  - `RecipeGroupDefinition`: self
+    - `RecipeGroupDefinition`: self
 
 <!-- ccb-lua-function:RecipeGroupDefinition.terrain -->
 #### `RecipeGroupDefinition:terrain(recipe_id, overmap_terrain, match_type)` {#recipegroupdefinition-terrain}
@@ -12526,11 +12526,11 @@ Perform the recipe operation on `RecipeGroupDefinition`.
 Perform the terrain operation on `RecipeGroupDefinition`.
 
 - **Parameters**
-  - `recipe_id` (`string`, **required**): Recipe entry added earlier to this group.
-  - `overmap_terrain` (`string`, **required**): Overmap terrain matcher or `ANY`.
-  - `match_type` (`'EXACT'|'TYPE'|'SUBTYPE'|'PREFIX'|'CONTAINS'`, **required**): Value for match type.
+    - `recipe_id` (`string`, **required**): Recipe entry added earlier to this group.
+    - `overmap_terrain` (`string`, **required**): Overmap terrain matcher or `ANY`.
+    - `match_type` (`'EXACT'|'TYPE'|'SUBTYPE'|'PREFIX'|'CONTAINS'`, **required**): Value for match type.
 - **Returns**
-  - `RecipeGroupDefinition`: self
+    - `RecipeGroupDefinition`: self
 
 <!-- ccb-lua-function:RecipeGroupDefinition.terrain_parameter -->
 #### `RecipeGroupDefinition:terrain_parameter(recipe_id, parameter, values)` {#recipegroupdefinition-terrain_parameter}
@@ -12538,11 +12538,11 @@ Perform the terrain operation on `RecipeGroupDefinition`.
 Perform the terrain parameter operation on `RecipeGroupDefinition`.
 
 - **Parameters**
-  - `recipe_id` (`string`, **required**): Recipe whose most recently added terrain receives the parameter.
-  - `parameter` (`string`, **required**): Mapgen parameter name.
-  - `values` (`string[]`, **required**): Dense accepted-value list.
+    - `recipe_id` (`string`, **required**): Recipe whose most recently added terrain receives the parameter.
+    - `parameter` (`string`, **required**): Mapgen parameter name.
+    - `values` (`string[]`, **required**): Dense accepted-value list.
 - **Returns**
-  - `RecipeGroupDefinition`: self
+    - `RecipeGroupDefinition`: self
 
 ### RecipeGroupDefinitionOptions
 
@@ -12579,10 +12579,10 @@ Data structure for region settings city definition.
 Perform the add house operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Value for special id.
-  - `weight` (`integer`, **required**): Value for weight.
+    - `special_id` (`string`, **required**): Value for special id.
+    - `weight` (`integer`, **required**): Value for weight.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.add_park -->
 #### `RegionSettingsCityDefinition:add_park(special_id, weight)` {#regionsettingscitydefinition-add_park}
@@ -12590,10 +12590,10 @@ Perform the add house operation on `RegionSettingsCityDefinition`.
 Perform the add park operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Value for special id.
-  - `weight` (`integer`, **required**): Value for weight.
+    - `special_id` (`string`, **required**): Value for special id.
+    - `weight` (`integer`, **required**): Value for weight.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.add_shop -->
 #### `RegionSettingsCityDefinition:add_shop(special_id, weight)` {#regionsettingscitydefinition-add_shop}
@@ -12601,10 +12601,10 @@ Perform the add park operation on `RegionSettingsCityDefinition`.
 Perform the add shop operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Value for special id.
-  - `weight` (`integer`, **required**): Value for weight.
+    - `special_id` (`string`, **required**): Value for special id.
+    - `weight` (`integer`, **required**): Value for weight.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.city_size -->
 #### `RegionSettingsCityDefinition:city_size(value)` {#regionsettingscitydefinition-city_size}
@@ -12612,9 +12612,9 @@ Perform the add shop operation on `RegionSettingsCityDefinition`.
 Perform the city size operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.city_spacing -->
 #### `RegionSettingsCityDefinition:city_spacing(value)` {#regionsettingscitydefinition-city_spacing}
@@ -12622,9 +12622,9 @@ Perform the city size operation on `RegionSettingsCityDefinition`.
 Perform the city spacing operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.house -->
 #### `RegionSettingsCityDefinition:house(special_id, weight)` {#regionsettingscitydefinition-house}
@@ -12632,10 +12632,10 @@ Perform the city spacing operation on `RegionSettingsCityDefinition`.
 Perform the house operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Value for special id.
-  - `weight` (`integer`, **required**): Value for weight.
+    - `special_id` (`string`, **required**): Value for special id.
+    - `weight` (`integer`, **required**): Value for weight.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.houses -->
 #### `RegionSettingsCityDefinition:houses(table)` {#regionsettingscitydefinition-houses}
@@ -12643,9 +12643,9 @@ Perform the house operation on `RegionSettingsCityDefinition`.
 Perform the houses operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `table` (`PlatformWeightedEntry[]`, **required**): Value for table.
+    - `table` (`PlatformWeightedEntry[]`, **required**): Value for table.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.is_megacity -->
 #### `RegionSettingsCityDefinition:is_megacity(value)` {#regionsettingscitydefinition-is_megacity}
@@ -12653,9 +12653,9 @@ Perform the houses operation on `RegionSettingsCityDefinition`.
 Perform the is megacity operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `value` (`boolean`, **required**): Value for value.
+    - `value` (`boolean`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.name_snippet -->
 #### `RegionSettingsCityDefinition:name_snippet(value)` {#regionsettingscitydefinition-name_snippet}
@@ -12663,9 +12663,9 @@ Perform the is megacity operation on `RegionSettingsCityDefinition`.
 Perform the name snippet operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.park -->
 #### `RegionSettingsCityDefinition:park(special_id, weight)` {#regionsettingscitydefinition-park}
@@ -12673,10 +12673,10 @@ Perform the name snippet operation on `RegionSettingsCityDefinition`.
 Perform the park operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Value for special id.
-  - `weight` (`integer`, **required**): Value for weight.
+    - `special_id` (`string`, **required**): Value for special id.
+    - `weight` (`integer`, **required**): Value for weight.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.park_radius -->
 #### `RegionSettingsCityDefinition:park_radius(value)` {#regionsettingscitydefinition-park_radius}
@@ -12684,9 +12684,9 @@ Perform the park operation on `RegionSettingsCityDefinition`.
 Perform the park radius operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.park_sigma -->
 #### `RegionSettingsCityDefinition:park_sigma(value)` {#regionsettingscitydefinition-park_sigma}
@@ -12694,9 +12694,9 @@ Perform the park radius operation on `RegionSettingsCityDefinition`.
 Perform the park sigma operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.parks -->
 #### `RegionSettingsCityDefinition:parks(table)` {#regionsettingscitydefinition-parks}
@@ -12704,9 +12704,9 @@ Perform the park sigma operation on `RegionSettingsCityDefinition`.
 Perform the parks operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `table` (`PlatformWeightedEntry[]`, **required**): Value for table.
+    - `table` (`PlatformWeightedEntry[]`, **required**): Value for table.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.shop -->
 #### `RegionSettingsCityDefinition:shop(special_id, weight)` {#regionsettingscitydefinition-shop}
@@ -12714,10 +12714,10 @@ Perform the parks operation on `RegionSettingsCityDefinition`.
 Perform the shop operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Value for special id.
-  - `weight` (`integer`, **required**): Value for weight.
+    - `special_id` (`string`, **required**): Value for special id.
+    - `weight` (`integer`, **required**): Value for weight.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.shop_radius -->
 #### `RegionSettingsCityDefinition:shop_radius(value)` {#regionsettingscitydefinition-shop_radius}
@@ -12725,9 +12725,9 @@ Perform the shop operation on `RegionSettingsCityDefinition`.
 Perform the shop radius operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.shop_sigma -->
 #### `RegionSettingsCityDefinition:shop_sigma(value)` {#regionsettingscitydefinition-shop_sigma}
@@ -12735,9 +12735,9 @@ Perform the shop radius operation on `RegionSettingsCityDefinition`.
 Perform the shop sigma operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.shops -->
 #### `RegionSettingsCityDefinition:shops(table)` {#regionsettingscitydefinition-shops}
@@ -12745,9 +12745,9 @@ Perform the shop sigma operation on `RegionSettingsCityDefinition`.
 Perform the shops operation on `RegionSettingsCityDefinition`.
 
 - **Parameters**
-  - `table` (`PlatformWeightedEntry[]`, **required**): Value for table.
+    - `table` (`PlatformWeightedEntry[]`, **required**): Value for table.
 - **Returns**
-  - `RegionSettingsCityDefinition`: self
+    - `RegionSettingsCityDefinition`: self
 
 ### RegionSettingsCityDefinitionOptions
 
@@ -12798,9 +12798,9 @@ Data structure for region settings definition.
 Perform the cities operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.default_groundcover -->
 #### `RegionSettingsDefinition:default_groundcover(values)` {#regionsettingsdefinition-default_groundcover}
@@ -12808,9 +12808,9 @@ Perform the cities operation on `RegionSettingsDefinition`.
 Perform the default groundcover operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `values` (`PlatformWeightedEntry[]`, **required**): Value for values.
+    - `values` (`PlatformWeightedEntry[]`, **required**): Value for values.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.default_oter -->
 #### `RegionSettingsDefinition:default_oter(values)` {#regionsettingsdefinition-default_oter}
@@ -12818,9 +12818,9 @@ Perform the default groundcover operation on `RegionSettingsDefinition`.
 Perform the default oter operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `values` (`string[]`, **required**): Exactly 21 overmap terrain ids ordered from highest z-level to lowest.
+    - `values` (`string[]`, **required**): Exactly 21 overmap terrain ids ordered from highest z-level to lowest.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.feature_blacklisted -->
 #### `RegionSettingsDefinition:feature_blacklisted(flag)` {#regionsettingsdefinition-feature_blacklisted}
@@ -12828,9 +12828,9 @@ Perform the default oter operation on `RegionSettingsDefinition`.
 Perform the feature blacklisted operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `flag` (`string`, **required**): Value for flag.
+    - `flag` (`string`, **required**): Value for flag.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.feature_whitelisted -->
 #### `RegionSettingsDefinition:feature_whitelisted(flag)` {#regionsettingsdefinition-feature_whitelisted}
@@ -12838,9 +12838,9 @@ Perform the feature blacklisted operation on `RegionSettingsDefinition`.
 Perform the feature whitelisted operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `flag` (`string`, **required**): Value for flag.
+    - `flag` (`string`, **required**): Value for flag.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.forest_composition -->
 #### `RegionSettingsDefinition:forest_composition(value)` {#regionsettingsdefinition-forest_composition}
@@ -12848,9 +12848,9 @@ Perform the feature whitelisted operation on `RegionSettingsDefinition`.
 Perform the forest composition operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.forest_trails -->
 #### `RegionSettingsDefinition:forest_trails(value)` {#regionsettingsdefinition-forest_trails}
@@ -12858,9 +12858,9 @@ Perform the forest composition operation on `RegionSettingsDefinition`.
 Perform the forest trails operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string|false`, **required**): Use false to disable the inherited setting.
+    - `value` (`string|false`, **required**): Use false to disable the inherited setting.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.forests -->
 #### `RegionSettingsDefinition:forests(value)` {#regionsettingsdefinition-forests}
@@ -12868,9 +12868,9 @@ Perform the forest trails operation on `RegionSettingsDefinition`.
 Perform the forests operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string|false`, **required**): Use false to disable the inherited setting.
+    - `value` (`string|false`, **required**): Use false to disable the inherited setting.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.groundcover -->
 #### `RegionSettingsDefinition:groundcover(terrain_id, weight)` {#regionsettingsdefinition-groundcover}
@@ -12878,10 +12878,10 @@ Perform the forests operation on `RegionSettingsDefinition`.
 Perform the groundcover operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `terrain_id` (`string`, **required**): Value for terrain id.
-  - `weight` (`integer`, **required**): Value for weight.
+    - `terrain_id` (`string`, **required**): Value for terrain id.
+    - `weight` (`integer`, **required**): Value for weight.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.highways -->
 #### `RegionSettingsDefinition:highways(value)` {#regionsettingsdefinition-highways}
@@ -12889,9 +12889,9 @@ Perform the groundcover operation on `RegionSettingsDefinition`.
 Perform the highways operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string|false`, **required**): Use false to disable the inherited setting.
+    - `value` (`string|false`, **required**): Use false to disable the inherited setting.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.inter_city_road_connection -->
 #### `RegionSettingsDefinition:inter_city_road_connection(value)` {#regionsettingsdefinition-inter_city_road_connection}
@@ -12899,9 +12899,9 @@ Perform the highways operation on `RegionSettingsDefinition`.
 Perform the inter city road connection operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.intra_city_road_connection -->
 #### `RegionSettingsDefinition:intra_city_road_connection(value)` {#regionsettingsdefinition-intra_city_road_connection}
@@ -12909,9 +12909,9 @@ Perform the inter city road connection operation on `RegionSettingsDefinition`.
 Perform the intra city road connection operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.lakes -->
 #### `RegionSettingsDefinition:lakes(value)` {#regionsettingsdefinition-lakes}
@@ -12919,9 +12919,9 @@ Perform the intra city road connection operation on `RegionSettingsDefinition`.
 Perform the lakes operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string|false`, **required**): Use false to disable the inherited setting.
+    - `value` (`string|false`, **required**): Use false to disable the inherited setting.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.map_extras -->
 #### `RegionSettingsDefinition:map_extras(value)` {#regionsettingsdefinition-map_extras}
@@ -12929,9 +12929,9 @@ Perform the lakes operation on `RegionSettingsDefinition`.
 Perform the map extras operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.max_urbanity -->
 #### `RegionSettingsDefinition:max_urbanity(value)` {#regionsettingsdefinition-max_urbanity}
@@ -12939,9 +12939,9 @@ Perform the map extras operation on `RegionSettingsDefinition`.
 Perform the max urbanity operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`number`, **required**): Value for value.
+    - `value` (`number`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.neighbor_connections -->
 #### `RegionSettingsDefinition:neighbor_connections(value)` {#regionsettingsdefinition-neighbor_connections}
@@ -12949,9 +12949,9 @@ Perform the max urbanity operation on `RegionSettingsDefinition`.
 Perform the neighbor connections operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`boolean`, **required**): Value for value.
+    - `value` (`boolean`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.ocean -->
 #### `RegionSettingsDefinition:ocean(value)` {#regionsettingsdefinition-ocean}
@@ -12959,9 +12959,9 @@ Perform the neighbor connections operation on `RegionSettingsDefinition`.
 Perform the ocean operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string|false`, **required**): Use false to disable the inherited setting.
+    - `value` (`string|false`, **required**): Use false to disable the inherited setting.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_railroads -->
 #### `RegionSettingsDefinition:place_railroads(value)` {#regionsettingsdefinition-place_railroads}
@@ -12969,9 +12969,9 @@ Perform the ocean operation on `RegionSettingsDefinition`.
 Perform the place railroads operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`boolean`, **required**): Value for value.
+    - `value` (`boolean`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_railroads_before_roads -->
 #### `RegionSettingsDefinition:place_railroads_before_roads(value)` {#regionsettingsdefinition-place_railroads_before_roads}
@@ -12979,9 +12979,9 @@ Perform the place railroads operation on `RegionSettingsDefinition`.
 Perform the place railroads before roads operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`boolean`, **required**): Value for value.
+    - `value` (`boolean`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_roads -->
 #### `RegionSettingsDefinition:place_roads(value)` {#regionsettingsdefinition-place_roads}
@@ -12989,9 +12989,9 @@ Perform the place railroads before roads operation on `RegionSettingsDefinition`
 Perform the place roads operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`boolean`, **required**): Value for value.
+    - `value` (`boolean`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_specials -->
 #### `RegionSettingsDefinition:place_specials(value)` {#regionsettingsdefinition-place_specials}
@@ -12999,9 +12999,9 @@ Perform the place roads operation on `RegionSettingsDefinition`.
 Perform the place specials operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`boolean`, **required**): Value for value.
+    - `value` (`boolean`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_swamps -->
 #### `RegionSettingsDefinition:place_swamps(value)` {#regionsettingsdefinition-place_swamps}
@@ -13009,9 +13009,9 @@ Perform the place specials operation on `RegionSettingsDefinition`.
 Perform the place swamps operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`boolean`, **required**): Value for value.
+    - `value` (`boolean`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.rail_connection -->
 #### `RegionSettingsDefinition:rail_connection(value)` {#regionsettingsdefinition-rail_connection}
@@ -13019,9 +13019,9 @@ Perform the place swamps operation on `RegionSettingsDefinition`.
 Perform the rail connection operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.ravines -->
 #### `RegionSettingsDefinition:ravines(value)` {#regionsettingsdefinition-ravines}
@@ -13029,9 +13029,9 @@ Perform the rail connection operation on `RegionSettingsDefinition`.
 Perform the ravines operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string|false`, **required**): Use false to disable the inherited setting.
+    - `value` (`string|false`, **required**): Use false to disable the inherited setting.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.rivers -->
 #### `RegionSettingsDefinition:rivers(value)` {#regionsettingsdefinition-rivers}
@@ -13039,9 +13039,9 @@ Perform the ravines operation on `RegionSettingsDefinition`.
 Perform the rivers operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string|false`, **required**): Use false to disable the inherited setting.
+    - `value` (`string|false`, **required**): Use false to disable the inherited setting.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.sewer_connection -->
 #### `RegionSettingsDefinition:sewer_connection(value)` {#regionsettingsdefinition-sewer_connection}
@@ -13049,9 +13049,9 @@ Perform the rivers operation on `RegionSettingsDefinition`.
 Perform the sewer connection operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.subway_connection -->
 #### `RegionSettingsDefinition:subway_connection(value)` {#regionsettingsdefinition-subway_connection}
@@ -13059,9 +13059,9 @@ Perform the sewer connection operation on `RegionSettingsDefinition`.
 Perform the subway connection operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.terrain_furniture -->
 #### `RegionSettingsDefinition:terrain_furniture(value)` {#regionsettingsdefinition-terrain_furniture}
@@ -13069,9 +13069,9 @@ Perform the subway connection operation on `RegionSettingsDefinition`.
 Perform the terrain furniture operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.trail_connection -->
 #### `RegionSettingsDefinition:trail_connection(value)` {#regionsettingsdefinition-trail_connection}
@@ -13079,9 +13079,9 @@ Perform the terrain furniture operation on `RegionSettingsDefinition`.
 Perform the trail connection operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.urbanity_increase -->
 #### `RegionSettingsDefinition:urbanity_increase(values)` {#regionsettingsdefinition-urbanity_increase}
@@ -13089,9 +13089,9 @@ Perform the trail connection operation on `RegionSettingsDefinition`.
 Perform the urbanity increase operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `values` (`number[]`, **required**): Exactly four north/east/south/west increases.
+    - `values` (`number[]`, **required**): Exactly four north/east/south/west increases.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsDefinition.weather -->
 #### `RegionSettingsDefinition:weather(value)` {#regionsettingsdefinition-weather}
@@ -13099,9 +13099,9 @@ Perform the urbanity increase operation on `RegionSettingsDefinition`.
 Perform the weather operation on `RegionSettingsDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsDefinition`: self
+    - `RegionSettingsDefinition`: self
 
 ### RegionSettingsDefinitionOptions
 
@@ -13163,9 +13163,9 @@ Data structure for region settings forest definition.
 Perform the forest threshold increase operation on `RegionSettingsForestDefinition`.
 
 - **Parameters**
-  - `increase` (`number[]`, **required**): Value for increase.
+    - `increase` (`number[]`, **required**): Value for increase.
 - **Returns**
-  - `RegionSettingsForestDefinition`: self
+    - `RegionSettingsForestDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.forest_threshold_limit -->
 #### `RegionSettingsForestDefinition:forest_threshold_limit(limit)` {#regionsettingsforestdefinition-forest_threshold_limit}
@@ -13173,9 +13173,9 @@ Perform the forest threshold increase operation on `RegionSettingsForestDefiniti
 Perform the forest threshold limit operation on `RegionSettingsForestDefinition`.
 
 - **Parameters**
-  - `limit` (`number`, **required**): Value for limit.
+    - `limit` (`number`, **required**): Value for limit.
 - **Returns**
-  - `RegionSettingsForestDefinition`: self
+    - `RegionSettingsForestDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.noise_threshold_forest -->
 #### `RegionSettingsForestDefinition:noise_threshold_forest(threshold)` {#regionsettingsforestdefinition-noise_threshold_forest}
@@ -13183,9 +13183,9 @@ Perform the forest threshold limit operation on `RegionSettingsForestDefinition`
 Perform the noise threshold forest operation on `RegionSettingsForestDefinition`.
 
 - **Parameters**
-  - `threshold` (`number`, **required**): Value for threshold.
+    - `threshold` (`number`, **required**): Value for threshold.
 - **Returns**
-  - `RegionSettingsForestDefinition`: self
+    - `RegionSettingsForestDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.noise_threshold_forest_thick -->
 #### `RegionSettingsForestDefinition:noise_threshold_forest_thick(threshold)` {#regionsettingsforestdefinition-noise_threshold_forest_thick}
@@ -13193,9 +13193,9 @@ Perform the noise threshold forest operation on `RegionSettingsForestDefinition`
 Perform the noise threshold forest thick operation on `RegionSettingsForestDefinition`.
 
 - **Parameters**
-  - `threshold` (`number`, **required**): Value for threshold.
+    - `threshold` (`number`, **required**): Value for threshold.
 - **Returns**
-  - `RegionSettingsForestDefinition`: self
+    - `RegionSettingsForestDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.noise_threshold_swamp_adjacent_water -->
 #### `RegionSettingsForestDefinition:noise_threshold_swamp_adjacent_water(threshold)` {#regionsettingsforestdefinition-noise_threshold_swamp_adjacent_water}
@@ -13203,9 +13203,9 @@ Perform the noise threshold forest thick operation on `RegionSettingsForestDefin
 Perform the noise threshold swamp adjacent water operation on `RegionSettingsForestDefinition`.
 
 - **Parameters**
-  - `threshold` (`number`, **required**): Value for threshold.
+    - `threshold` (`number`, **required**): Value for threshold.
 - **Returns**
-  - `RegionSettingsForestDefinition`: self
+    - `RegionSettingsForestDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.noise_threshold_swamp_isolated -->
 #### `RegionSettingsForestDefinition:noise_threshold_swamp_isolated(threshold)` {#regionsettingsforestdefinition-noise_threshold_swamp_isolated}
@@ -13213,9 +13213,9 @@ Perform the noise threshold swamp adjacent water operation on `RegionSettingsFor
 Perform the noise threshold swamp isolated operation on `RegionSettingsForestDefinition`.
 
 - **Parameters**
-  - `threshold` (`number`, **required**): Value for threshold.
+    - `threshold` (`number`, **required**): Value for threshold.
 - **Returns**
-  - `RegionSettingsForestDefinition`: self
+    - `RegionSettingsForestDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.river_floodplain_buffer_distance_max -->
 #### `RegionSettingsForestDefinition:river_floodplain_buffer_distance_max(distance)` {#regionsettingsforestdefinition-river_floodplain_buffer_distance_max}
@@ -13223,9 +13223,9 @@ Perform the noise threshold swamp isolated operation on `RegionSettingsForestDef
 Perform the river floodplain buffer distance max operation on `RegionSettingsForestDefinition`.
 
 - **Parameters**
-  - `distance` (`integer`, **required**): Value for distance.
+    - `distance` (`integer`, **required**): Value for distance.
 - **Returns**
-  - `RegionSettingsForestDefinition`: self
+    - `RegionSettingsForestDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.river_floodplain_buffer_distance_min -->
 #### `RegionSettingsForestDefinition:river_floodplain_buffer_distance_min(distance)` {#regionsettingsforestdefinition-river_floodplain_buffer_distance_min}
@@ -13233,9 +13233,9 @@ Perform the river floodplain buffer distance max operation on `RegionSettingsFor
 Perform the river floodplain buffer distance min operation on `RegionSettingsForestDefinition`.
 
 - **Parameters**
-  - `distance` (`integer`, **required**): Value for distance.
+    - `distance` (`integer`, **required**): Value for distance.
 - **Returns**
-  - `RegionSettingsForestDefinition`: self
+    - `RegionSettingsForestDefinition`: self
 
 ### RegionSettingsForestDefinitionOptions
 
@@ -13280,9 +13280,9 @@ Data structure for region settings forest mapgen definition.
 Perform the biome operation on `RegionSettingsForestMapgenDefinition`.
 
 - **Parameters**
-  - `biome_id` (`string`, **required**): Value for biome id.
+    - `biome_id` (`string`, **required**): Value for biome id.
 - **Returns**
-  - `RegionSettingsForestMapgenDefinition`: self
+    - `RegionSettingsForestMapgenDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestMapgenDefinition.biomes -->
 #### `RegionSettingsForestMapgenDefinition:biomes(biomes)` {#regionsettingsforestmapgendefinition-biomes}
@@ -13290,9 +13290,9 @@ Perform the biome operation on `RegionSettingsForestMapgenDefinition`.
 Perform the biomes operation on `RegionSettingsForestMapgenDefinition`.
 
 - **Parameters**
-  - `biomes` (`string[]`, **required**): Value for biomes.
+    - `biomes` (`string[]`, **required**): Value for biomes.
 - **Returns**
-  - `RegionSettingsForestMapgenDefinition`: self
+    - `RegionSettingsForestMapgenDefinition`: self
 
 ### RegionSettingsForestMapgenDefinitionOptions
 
@@ -13329,10 +13329,10 @@ Data structure for region settings forest trail definition.
 Perform the add trailhead operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Overmap special id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `special_id` (`string`, **required**): Overmap special id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.border_point_chance -->
 #### `RegionSettingsForestTrailDefinition:border_point_chance(value)` {#regionsettingsforesttraildefinition-border_point_chance}
@@ -13340,9 +13340,9 @@ Perform the add trailhead operation on `RegionSettingsForestTrailDefinition`.
 Perform the border point chance operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.chance -->
 #### `RegionSettingsForestTrailDefinition:chance(value)` {#regionsettingsforesttraildefinition-chance}
@@ -13350,9 +13350,9 @@ Perform the border point chance operation on `RegionSettingsForestTrailDefinitio
 Perform the chance operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.minimum_forest_size -->
 #### `RegionSettingsForestTrailDefinition:minimum_forest_size(value)` {#regionsettingsforesttraildefinition-minimum_forest_size}
@@ -13360,9 +13360,9 @@ Perform the chance operation on `RegionSettingsForestTrailDefinition`.
 Perform the minimum forest size operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.random_point_max -->
 #### `RegionSettingsForestTrailDefinition:random_point_max(value)` {#regionsettingsforesttraildefinition-random_point_max}
@@ -13370,9 +13370,9 @@ Perform the minimum forest size operation on `RegionSettingsForestTrailDefinitio
 Perform the random point max operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.random_point_min -->
 #### `RegionSettingsForestTrailDefinition:random_point_min(value)` {#regionsettingsforesttraildefinition-random_point_min}
@@ -13380,9 +13380,9 @@ Perform the random point max operation on `RegionSettingsForestTrailDefinition`.
 Perform the random point min operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.random_point_size_scalar -->
 #### `RegionSettingsForestTrailDefinition:random_point_size_scalar(value)` {#regionsettingsforesttraildefinition-random_point_size_scalar}
@@ -13390,9 +13390,9 @@ Perform the random point min operation on `RegionSettingsForestTrailDefinition`.
 Perform the random point size scalar operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.trailhead -->
 #### `RegionSettingsForestTrailDefinition:trailhead(special_id, weight)` {#regionsettingsforesttraildefinition-trailhead}
@@ -13400,10 +13400,10 @@ Perform the random point size scalar operation on `RegionSettingsForestTrailDefi
 Perform the trailhead operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Overmap special id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `special_id` (`string`, **required**): Overmap special id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.trailhead_chance -->
 #### `RegionSettingsForestTrailDefinition:trailhead_chance(value)` {#regionsettingsforesttraildefinition-trailhead_chance}
@@ -13411,9 +13411,9 @@ Perform the trailhead operation on `RegionSettingsForestTrailDefinition`.
 Perform the trailhead chance operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.trailhead_road_distance -->
 #### `RegionSettingsForestTrailDefinition:trailhead_road_distance(value)` {#regionsettingsforesttraildefinition-trailhead_road_distance}
@@ -13421,9 +13421,9 @@ Perform the trailhead chance operation on `RegionSettingsForestTrailDefinition`.
 Perform the trailhead road distance operation on `RegionSettingsForestTrailDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsForestTrailDefinition`: self
+    - `RegionSettingsForestTrailDefinition`: self
 
 ### RegionSettingsForestTrailDefinitionOptions
 
@@ -13468,10 +13468,10 @@ Data structure for region settings highway definition.
 Perform the bend operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Overmap special id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `special_id` (`string`, **required**): Overmap special id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.clockwise_slant_special -->
 #### `RegionSettingsHighwayDefinition:clockwise_slant_special(value)` {#regionsettingshighwaydefinition-clockwise_slant_special}
@@ -13479,9 +13479,9 @@ Perform the bend operation on `RegionSettingsHighwayDefinition`.
 Perform the clockwise slant special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.counterclockwise_slant_special -->
 #### `RegionSettingsHighwayDefinition:counterclockwise_slant_special(value)` {#regionsettingshighwaydefinition-counterclockwise_slant_special}
@@ -13489,9 +13489,9 @@ Perform the clockwise slant special operation on `RegionSettingsHighwayDefinitio
 Perform the counterclockwise slant special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_bend_special -->
 #### `RegionSettingsHighwayDefinition:fallback_bend_special(value)` {#regionsettingshighwaydefinition-fallback_bend_special}
@@ -13499,9 +13499,9 @@ Perform the counterclockwise slant special operation on `RegionSettingsHighwayDe
 Perform the fallback bend special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_four_way_intersection_special -->
 #### `RegionSettingsHighwayDefinition:fallback_four_way_intersection_special(value)` {#regionsettingshighwaydefinition-fallback_four_way_intersection_special}
@@ -13509,9 +13509,9 @@ Perform the fallback bend special operation on `RegionSettingsHighwayDefinition`
 Perform the fallback four way intersection special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_onramp_special -->
 #### `RegionSettingsHighwayDefinition:fallback_onramp_special(value)` {#regionsettingshighwaydefinition-fallback_onramp_special}
@@ -13519,9 +13519,9 @@ Perform the fallback four way intersection special operation on `RegionSettingsH
 Perform the fallback onramp special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_supports -->
 #### `RegionSettingsHighwayDefinition:fallback_supports(value)` {#regionsettingshighwaydefinition-fallback_supports}
@@ -13529,9 +13529,9 @@ Perform the fallback onramp special operation on `RegionSettingsHighwayDefinitio
 Perform the fallback supports operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_three_way_intersection_special -->
 #### `RegionSettingsHighwayDefinition:fallback_three_way_intersection_special(value)` {#regionsettingshighwaydefinition-fallback_three_way_intersection_special}
@@ -13539,9 +13539,9 @@ Perform the fallback supports operation on `RegionSettingsHighwayDefinition`.
 Perform the fallback three way intersection special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.four_way_intersection -->
 #### `RegionSettingsHighwayDefinition:four_way_intersection(special_id, weight)` {#regionsettingshighwaydefinition-four_way_intersection}
@@ -13549,10 +13549,10 @@ Perform the fallback three way intersection special operation on `RegionSettings
 Perform the four way intersection operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Overmap special id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `special_id` (`string`, **required**): Overmap special id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.interchange -->
 #### `RegionSettingsHighwayDefinition:interchange(special_id, weight)` {#regionsettingshighwaydefinition-interchange}
@@ -13560,10 +13560,10 @@ Perform the four way intersection operation on `RegionSettingsHighwayDefinition`
 Perform the interchange operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Overmap special id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `special_id` (`string`, **required**): Overmap special id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.reserved_terrain_id -->
 #### `RegionSettingsHighwayDefinition:reserved_terrain_id(value)` {#regionsettingshighwaydefinition-reserved_terrain_id}
@@ -13571,9 +13571,9 @@ Perform the interchange operation on `RegionSettingsHighwayDefinition`.
 Perform the reserved terrain id operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.reserved_terrain_water_id -->
 #### `RegionSettingsHighwayDefinition:reserved_terrain_water_id(value)` {#regionsettingshighwaydefinition-reserved_terrain_water_id}
@@ -13581,9 +13581,9 @@ Perform the reserved terrain id operation on `RegionSettingsHighwayDefinition`.
 Perform the reserved terrain water id operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.road_connection -->
 #### `RegionSettingsHighwayDefinition:road_connection(special_id, weight)` {#regionsettingshighwaydefinition-road_connection}
@@ -13591,10 +13591,10 @@ Perform the reserved terrain water id operation on `RegionSettingsHighwayDefinit
 Perform the road connection operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Overmap special id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `special_id` (`string`, **required**): Overmap special id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_bridge_special -->
 #### `RegionSettingsHighwayDefinition:segment_bridge_special(value)` {#regionsettingshighwaydefinition-segment_bridge_special}
@@ -13602,9 +13602,9 @@ Perform the road connection operation on `RegionSettingsHighwayDefinition`.
 Perform the segment bridge special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_bridge_supports_special -->
 #### `RegionSettingsHighwayDefinition:segment_bridge_supports_special(value)` {#regionsettingshighwaydefinition-segment_bridge_supports_special}
@@ -13612,9 +13612,9 @@ Perform the segment bridge special operation on `RegionSettingsHighwayDefinition
 Perform the segment bridge supports special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_flat_special -->
 #### `RegionSettingsHighwayDefinition:segment_flat_special(value)` {#regionsettingshighwaydefinition-segment_flat_special}
@@ -13622,9 +13622,9 @@ Perform the segment bridge supports special operation on `RegionSettingsHighwayD
 Perform the segment flat special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_overpass_special -->
 #### `RegionSettingsHighwayDefinition:segment_overpass_special(value)` {#regionsettingshighwaydefinition-segment_overpass_special}
@@ -13632,9 +13632,9 @@ Perform the segment flat special operation on `RegionSettingsHighwayDefinition`.
 Perform the segment overpass special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_ramp_special -->
 #### `RegionSettingsHighwayDefinition:segment_ramp_special(value)` {#regionsettingshighwaydefinition-segment_ramp_special}
@@ -13642,9 +13642,9 @@ Perform the segment overpass special operation on `RegionSettingsHighwayDefiniti
 Perform the segment ramp special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_road_bridge_special -->
 #### `RegionSettingsHighwayDefinition:segment_road_bridge_special(value)` {#regionsettingshighwaydefinition-segment_road_bridge_special}
@@ -13652,9 +13652,9 @@ Perform the segment ramp special operation on `RegionSettingsHighwayDefinition`.
 Perform the segment road bridge special operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.straightness_chance -->
 #### `RegionSettingsHighwayDefinition:straightness_chance(value)` {#regionsettingshighwaydefinition-straightness_chance}
@@ -13662,9 +13662,9 @@ Perform the segment road bridge special operation on `RegionSettingsHighwayDefin
 Perform the straightness chance operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`number`, **required**): Value for value.
+    - `value` (`number`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.three_way_intersection -->
 #### `RegionSettingsHighwayDefinition:three_way_intersection(special_id, weight)` {#regionsettingshighwaydefinition-three_way_intersection}
@@ -13672,10 +13672,10 @@ Perform the straightness chance operation on `RegionSettingsHighwayDefinition`.
 Perform the three way intersection operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `special_id` (`string`, **required**): Overmap special id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `special_id` (`string`, **required**): Overmap special id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.width_of_segments -->
 #### `RegionSettingsHighwayDefinition:width_of_segments(value)` {#regionsettingshighwaydefinition-width_of_segments}
@@ -13683,9 +13683,9 @@ Perform the three way intersection operation on `RegionSettingsHighwayDefinition
 Perform the width of segments operation on `RegionSettingsHighwayDefinition`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Value for value.
+    - `value` (`integer`, **required**): Value for value.
 - **Returns**
-  - `RegionSettingsHighwayDefinition`: self
+    - `RegionSettingsHighwayDefinition`: self
 
 ### RegionSettingsHighwayDefinitionOptions
 
@@ -13743,9 +13743,9 @@ Data structure for region settings lake definition.
 Perform the bed ter operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `terrain` (`string`, **required**): Value for terrain.
+    - `terrain` (`string`, **required**): Value for terrain.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.interior_ter -->
 #### `RegionSettingsLakeDefinition:interior_ter(terrain)` {#regionsettingslakedefinition-interior_ter}
@@ -13753,9 +13753,9 @@ Perform the bed ter operation on `RegionSettingsLakeDefinition`.
 Perform the interior ter operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `terrain` (`string`, **required**): Value for terrain.
+    - `terrain` (`string`, **required**): Value for terrain.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.invert_lakes -->
 #### `RegionSettingsLakeDefinition:invert_lakes(invert)` {#regionsettingslakedefinition-invert_lakes}
@@ -13763,9 +13763,9 @@ Perform the interior ter operation on `RegionSettingsLakeDefinition`.
 Perform the invert lakes operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `invert` (`boolean`, **required**): Value for invert.
+    - `invert` (`boolean`, **required**): Value for invert.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.lake_depth -->
 #### `RegionSettingsLakeDefinition:lake_depth(depth)` {#regionsettingslakedefinition-lake_depth}
@@ -13773,9 +13773,9 @@ Perform the invert lakes operation on `RegionSettingsLakeDefinition`.
 Perform the lake depth operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `depth` (`integer`, **required**): Value for depth.
+    - `depth` (`integer`, **required**): Value for depth.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.lake_size_min -->
 #### `RegionSettingsLakeDefinition:lake_size_min(size)` {#regionsettingslakedefinition-lake_size_min}
@@ -13783,9 +13783,9 @@ Perform the lake depth operation on `RegionSettingsLakeDefinition`.
 Perform the lake size min operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `size` (`integer`, **required**): Value for size.
+    - `size` (`integer`, **required**): Value for size.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.noise_threshold_lake -->
 #### `RegionSettingsLakeDefinition:noise_threshold_lake(threshold)` {#regionsettingslakedefinition-noise_threshold_lake}
@@ -13793,9 +13793,9 @@ Perform the lake size min operation on `RegionSettingsLakeDefinition`.
 Perform the noise threshold lake operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `threshold` (`number`, **required**): Value for threshold.
+    - `threshold` (`number`, **required**): Value for threshold.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.shore_extendable_alias -->
 #### `RegionSettingsLakeDefinition:shore_extendable_alias(options_or_terrain, alias, match_type)` {#regionsettingslakedefinition-shore_extendable_alias}
@@ -13803,11 +13803,11 @@ Perform the noise threshold lake operation on `RegionSettingsLakeDefinition`.
 Perform the shore extendable alias operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `options_or_terrain` (`RegionSettingsLakeAliasOptions|string`, **required**): Alias options, or the source overmap terrain for the positional form.
-  - `alias` (`string`, optional): Required alias terrain when using the positional form.
-  - `match_type` (`'exact'|'type'|'subtype'|'prefix'|'contains'`, optional): Optional positional match type; legacy uppercase spellings are accepted.
+    - `options_or_terrain` (`RegionSettingsLakeAliasOptions|string`, **required**): Alias options, or the source overmap terrain for the positional form.
+    - `alias` (`string`, optional): Required alias terrain when using the positional form.
+    - `match_type` (`'exact'|'type'|'subtype'|'prefix'|'contains'`, optional): Optional positional match type; legacy uppercase spellings are accepted.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.shore_extendable_terrain -->
 #### `RegionSettingsLakeDefinition:shore_extendable_terrain(terrain)` {#regionsettingslakedefinition-shore_extendable_terrain}
@@ -13815,9 +13815,9 @@ Perform the shore extendable alias operation on `RegionSettingsLakeDefinition`.
 Perform the shore extendable terrain operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `terrain` (`string`, **required**): Value for terrain.
+    - `terrain` (`string`, **required**): Value for terrain.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.shore_ter -->
 #### `RegionSettingsLakeDefinition:shore_ter(terrain)` {#regionsettingslakedefinition-shore_ter}
@@ -13825,9 +13825,9 @@ Perform the shore extendable terrain operation on `RegionSettingsLakeDefinition`
 Perform the shore ter operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `terrain` (`string`, **required**): Value for terrain.
+    - `terrain` (`string`, **required**): Value for terrain.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.surface_ter -->
 #### `RegionSettingsLakeDefinition:surface_ter(terrain)` {#regionsettingslakedefinition-surface_ter}
@@ -13835,9 +13835,9 @@ Perform the shore ter operation on `RegionSettingsLakeDefinition`.
 Perform the surface ter operation on `RegionSettingsLakeDefinition`.
 
 - **Parameters**
-  - `terrain` (`string`, **required**): Value for terrain.
+    - `terrain` (`string`, **required**): Value for terrain.
 - **Returns**
-  - `RegionSettingsLakeDefinition`: self
+    - `RegionSettingsLakeDefinition`: self
 
 ### RegionSettingsLakeDefinitionOptions
 
@@ -13887,9 +13887,9 @@ Data structure for region settings map extras definition.
 Perform the extra operation on `RegionSettingsMapExtrasDefinition`.
 
 - **Parameters**
-  - `extra_id` (`string`, **required**): Value for extra id.
+    - `extra_id` (`string`, **required**): Value for extra id.
 - **Returns**
-  - `RegionSettingsMapExtrasDefinition`: self
+    - `RegionSettingsMapExtrasDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsMapExtrasDefinition.extras -->
 #### `RegionSettingsMapExtrasDefinition:extras(extras)` {#regionsettingsmapextrasdefinition-extras}
@@ -13897,9 +13897,9 @@ Perform the extra operation on `RegionSettingsMapExtrasDefinition`.
 Perform the extras operation on `RegionSettingsMapExtrasDefinition`.
 
 - **Parameters**
-  - `extras` (`string[]`, **required**): Value for extras.
+    - `extras` (`string[]`, **required**): Value for extras.
 - **Returns**
-  - `RegionSettingsMapExtrasDefinition`: self
+    - `RegionSettingsMapExtrasDefinition`: self
 
 ### RegionSettingsMapExtrasDefinitionOptions
 
@@ -13936,9 +13936,9 @@ Data structure for region settings ocean definition.
 Perform the noise threshold ocean operation on `RegionSettingsOceanDefinition`.
 
 - **Parameters**
-  - `threshold` (`number`, **required**): Value for threshold.
+    - `threshold` (`number`, **required**): Value for threshold.
 - **Returns**
-  - `RegionSettingsOceanDefinition`: self
+    - `RegionSettingsOceanDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_depth -->
 #### `RegionSettingsOceanDefinition:ocean_depth(depth)` {#regionsettingsoceandefinition-ocean_depth}
@@ -13946,9 +13946,9 @@ Perform the noise threshold ocean operation on `RegionSettingsOceanDefinition`.
 Perform the ocean depth operation on `RegionSettingsOceanDefinition`.
 
 - **Parameters**
-  - `depth` (`integer`, **required**): Value for depth.
+    - `depth` (`integer`, **required**): Value for depth.
 - **Returns**
-  - `RegionSettingsOceanDefinition`: self
+    - `RegionSettingsOceanDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_size_min -->
 #### `RegionSettingsOceanDefinition:ocean_size_min(size)` {#regionsettingsoceandefinition-ocean_size_min}
@@ -13956,9 +13956,9 @@ Perform the ocean depth operation on `RegionSettingsOceanDefinition`.
 Perform the ocean size min operation on `RegionSettingsOceanDefinition`.
 
 - **Parameters**
-  - `size` (`integer`, **required**): Value for size.
+    - `size` (`integer`, **required**): Value for size.
 - **Returns**
-  - `RegionSettingsOceanDefinition`: self
+    - `RegionSettingsOceanDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_start_east -->
 #### `RegionSettingsOceanDefinition:ocean_start_east(distance)` {#regionsettingsoceandefinition-ocean_start_east}
@@ -13966,9 +13966,9 @@ Perform the ocean size min operation on `RegionSettingsOceanDefinition`.
 Perform the ocean start east operation on `RegionSettingsOceanDefinition`.
 
 - **Parameters**
-  - `distance` (`integer|nil`, **required**): Pass nil to clear the optional distance.
+    - `distance` (`integer|nil`, **required**): Pass nil to clear the optional distance.
 - **Returns**
-  - `RegionSettingsOceanDefinition`: self
+    - `RegionSettingsOceanDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_start_north -->
 #### `RegionSettingsOceanDefinition:ocean_start_north(distance)` {#regionsettingsoceandefinition-ocean_start_north}
@@ -13976,9 +13976,9 @@ Perform the ocean start east operation on `RegionSettingsOceanDefinition`.
 Perform the ocean start north operation on `RegionSettingsOceanDefinition`.
 
 - **Parameters**
-  - `distance` (`integer|nil`, **required**): Pass nil to clear the optional distance.
+    - `distance` (`integer|nil`, **required**): Pass nil to clear the optional distance.
 - **Returns**
-  - `RegionSettingsOceanDefinition`: self
+    - `RegionSettingsOceanDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_start_south -->
 #### `RegionSettingsOceanDefinition:ocean_start_south(distance)` {#regionsettingsoceandefinition-ocean_start_south}
@@ -13986,9 +13986,9 @@ Perform the ocean start north operation on `RegionSettingsOceanDefinition`.
 Perform the ocean start south operation on `RegionSettingsOceanDefinition`.
 
 - **Parameters**
-  - `distance` (`integer|nil`, **required**): Pass nil to clear the optional distance.
+    - `distance` (`integer|nil`, **required**): Pass nil to clear the optional distance.
 - **Returns**
-  - `RegionSettingsOceanDefinition`: self
+    - `RegionSettingsOceanDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_start_west -->
 #### `RegionSettingsOceanDefinition:ocean_start_west(distance)` {#regionsettingsoceandefinition-ocean_start_west}
@@ -13996,9 +13996,9 @@ Perform the ocean start south operation on `RegionSettingsOceanDefinition`.
 Perform the ocean start west operation on `RegionSettingsOceanDefinition`.
 
 - **Parameters**
-  - `distance` (`integer|nil`, **required**): Pass nil to clear the optional distance.
+    - `distance` (`integer|nil`, **required**): Pass nil to clear the optional distance.
 - **Returns**
-  - `RegionSettingsOceanDefinition`: self
+    - `RegionSettingsOceanDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.sandy_beach_width -->
 #### `RegionSettingsOceanDefinition:sandy_beach_width(width)` {#regionsettingsoceandefinition-sandy_beach_width}
@@ -14006,9 +14006,9 @@ Perform the ocean start west operation on `RegionSettingsOceanDefinition`.
 Perform the sandy beach width operation on `RegionSettingsOceanDefinition`.
 
 - **Parameters**
-  - `width` (`integer`, **required**): Value for width.
+    - `width` (`integer`, **required**): Value for width.
 - **Returns**
-  - `RegionSettingsOceanDefinition`: self
+    - `RegionSettingsOceanDefinition`: self
 
 ### RegionSettingsOceanDefinitionOptions
 
@@ -14052,9 +14052,9 @@ Data structure for region settings ravine definition.
 Perform the num ravines operation on `RegionSettingsRavineDefinition`.
 
 - **Parameters**
-  - `count` (`integer`, **required**): Value for count.
+    - `count` (`integer`, **required**): Value for count.
 - **Returns**
-  - `RegionSettingsRavineDefinition`: self
+    - `RegionSettingsRavineDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsRavineDefinition.ravine_depth -->
 #### `RegionSettingsRavineDefinition:ravine_depth(depth)` {#regionsettingsravinedefinition-ravine_depth}
@@ -14062,9 +14062,9 @@ Perform the num ravines operation on `RegionSettingsRavineDefinition`.
 Perform the ravine depth operation on `RegionSettingsRavineDefinition`.
 
 - **Parameters**
-  - `depth` (`integer`, **required**): Value for depth.
+    - `depth` (`integer`, **required**): Value for depth.
 - **Returns**
-  - `RegionSettingsRavineDefinition`: self
+    - `RegionSettingsRavineDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsRavineDefinition.ravine_range -->
 #### `RegionSettingsRavineDefinition:ravine_range(range)` {#regionsettingsravinedefinition-ravine_range}
@@ -14072,9 +14072,9 @@ Perform the ravine depth operation on `RegionSettingsRavineDefinition`.
 Perform the ravine range operation on `RegionSettingsRavineDefinition`.
 
 - **Parameters**
-  - `range` (`integer`, **required**): Value for range.
+    - `range` (`integer`, **required**): Value for range.
 - **Returns**
-  - `RegionSettingsRavineDefinition`: self
+    - `RegionSettingsRavineDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsRavineDefinition.ravine_width -->
 #### `RegionSettingsRavineDefinition:ravine_width(width)` {#regionsettingsravinedefinition-ravine_width}
@@ -14082,9 +14082,9 @@ Perform the ravine range operation on `RegionSettingsRavineDefinition`.
 Perform the ravine width operation on `RegionSettingsRavineDefinition`.
 
 - **Parameters**
-  - `width` (`integer`, **required**): Value for width.
+    - `width` (`integer`, **required**): Value for width.
 - **Returns**
-  - `RegionSettingsRavineDefinition`: self
+    - `RegionSettingsRavineDefinition`: self
 
 ### RegionSettingsRavineDefinitionOptions
 
@@ -14124,9 +14124,9 @@ Data structure for region settings river definition.
 Perform the river branch chance operation on `RegionSettingsRiverDefinition`.
 
 - **Parameters**
-  - `chance` (`number`, **required**): Value for chance.
+    - `chance` (`number`, **required**): Value for chance.
 - **Returns**
-  - `RegionSettingsRiverDefinition`: self
+    - `RegionSettingsRiverDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsRiverDefinition.river_branch_remerge_chance -->
 #### `RegionSettingsRiverDefinition:river_branch_remerge_chance(chance)` {#regionsettingsriverdefinition-river_branch_remerge_chance}
@@ -14134,9 +14134,9 @@ Perform the river branch chance operation on `RegionSettingsRiverDefinition`.
 Perform the river branch remerge chance operation on `RegionSettingsRiverDefinition`.
 
 - **Parameters**
-  - `chance` (`number`, **required**): Value for chance.
+    - `chance` (`number`, **required**): Value for chance.
 - **Returns**
-  - `RegionSettingsRiverDefinition`: self
+    - `RegionSettingsRiverDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsRiverDefinition.river_branch_scale_decrease -->
 #### `RegionSettingsRiverDefinition:river_branch_scale_decrease(decrease)` {#regionsettingsriverdefinition-river_branch_scale_decrease}
@@ -14144,9 +14144,9 @@ Perform the river branch remerge chance operation on `RegionSettingsRiverDefinit
 Perform the river branch scale decrease operation on `RegionSettingsRiverDefinition`.
 
 - **Parameters**
-  - `decrease` (`number`, **required**): Value for decrease.
+    - `decrease` (`number`, **required**): Value for decrease.
 - **Returns**
-  - `RegionSettingsRiverDefinition`: self
+    - `RegionSettingsRiverDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsRiverDefinition.river_frequency -->
 #### `RegionSettingsRiverDefinition:river_frequency(frequency)` {#regionsettingsriverdefinition-river_frequency}
@@ -14154,9 +14154,9 @@ Perform the river branch scale decrease operation on `RegionSettingsRiverDefinit
 Perform the river frequency operation on `RegionSettingsRiverDefinition`.
 
 - **Parameters**
-  - `frequency` (`number`, **required**): Value for frequency.
+    - `frequency` (`number`, **required**): Value for frequency.
 - **Returns**
-  - `RegionSettingsRiverDefinition`: self
+    - `RegionSettingsRiverDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsRiverDefinition.river_scale -->
 #### `RegionSettingsRiverDefinition:river_scale(scale)` {#regionsettingsriverdefinition-river_scale}
@@ -14164,9 +14164,9 @@ Perform the river frequency operation on `RegionSettingsRiverDefinition`.
 Perform the river scale operation on `RegionSettingsRiverDefinition`.
 
 - **Parameters**
-  - `scale` (`integer`, **required**): Value for scale.
+    - `scale` (`integer`, **required**): Value for scale.
 - **Returns**
-  - `RegionSettingsRiverDefinition`: self
+    - `RegionSettingsRiverDefinition`: self
 
 ### RegionSettingsRiverDefinitionOptions
 
@@ -14207,9 +14207,9 @@ Data structure for region settings terrain furniture definition.
 Perform the ter furn operation on `RegionSettingsTerrainFurnitureDefinition`.
 
 - **Parameters**
-  - `ter_furn` (`string[]`, **required**): Value for ter furn.
+    - `ter_furn` (`string[]`, **required**): Value for ter furn.
 - **Returns**
-  - `RegionSettingsTerrainFurnitureDefinition`: self
+    - `RegionSettingsTerrainFurnitureDefinition`: self
 
 <!-- ccb-lua-function:RegionSettingsTerrainFurnitureDefinition.terrain_furniture -->
 #### `RegionSettingsTerrainFurnitureDefinition:terrain_furniture(tf_id)` {#regionsettingsterrainfurnituredefinition-terrain_furniture}
@@ -14217,9 +14217,9 @@ Perform the ter furn operation on `RegionSettingsTerrainFurnitureDefinition`.
 Perform the terrain furniture operation on `RegionSettingsTerrainFurnitureDefinition`.
 
 - **Parameters**
-  - `tf_id` (`string`, **required**): Value for tf id.
+    - `tf_id` (`string`, **required**): Value for tf id.
 - **Returns**
-  - `RegionSettingsTerrainFurnitureDefinition`: self
+    - `RegionSettingsTerrainFurnitureDefinition`: self
 
 ### RegionSettingsTerrainFurnitureDefinitionOptions
 
@@ -14256,9 +14256,9 @@ Data structure for region terrain furniture definition.
 Perform the furn id operation on `RegionTerrainFurnitureDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionTerrainFurnitureDefinition`: self
+    - `RegionTerrainFurnitureDefinition`: self
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.replace_furniture -->
 #### `RegionTerrainFurnitureDefinition:replace_furniture(furniture_id, weight)` {#regionterrainfurnituredefinition-replace_furniture}
@@ -14266,10 +14266,10 @@ Perform the furn id operation on `RegionTerrainFurnitureDefinition`.
 Perform the replace furniture operation on `RegionTerrainFurnitureDefinition`.
 
 - **Parameters**
-  - `furniture_id` (`string`, **required**): Furniture id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `furniture_id` (`string`, **required**): Furniture id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionTerrainFurnitureDefinition`: self
+    - `RegionTerrainFurnitureDefinition`: self
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.replace_terrain -->
 #### `RegionTerrainFurnitureDefinition:replace_terrain(terrain_id, weight)` {#regionterrainfurnituredefinition-replace_terrain}
@@ -14277,10 +14277,10 @@ Perform the replace furniture operation on `RegionTerrainFurnitureDefinition`.
 Perform the replace terrain operation on `RegionTerrainFurnitureDefinition`.
 
 - **Parameters**
-  - `terrain_id` (`string`, **required**): Terrain id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `terrain_id` (`string`, **required**): Terrain id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionTerrainFurnitureDefinition`: self
+    - `RegionTerrainFurnitureDefinition`: self
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.replace_with_furniture -->
 #### `RegionTerrainFurnitureDefinition:replace_with_furniture(furniture_id, weight)` {#regionterrainfurnituredefinition-replace_with_furniture}
@@ -14288,10 +14288,10 @@ Perform the replace terrain operation on `RegionTerrainFurnitureDefinition`.
 Perform the replace with furniture operation on `RegionTerrainFurnitureDefinition`.
 
 - **Parameters**
-  - `furniture_id` (`string`, **required**): Furniture id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `furniture_id` (`string`, **required**): Furniture id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionTerrainFurnitureDefinition`: self
+    - `RegionTerrainFurnitureDefinition`: self
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.replace_with_terrain -->
 #### `RegionTerrainFurnitureDefinition:replace_with_terrain(terrain_id, weight)` {#regionterrainfurnituredefinition-replace_with_terrain}
@@ -14299,10 +14299,10 @@ Perform the replace with furniture operation on `RegionTerrainFurnitureDefinitio
 Perform the replace with terrain operation on `RegionTerrainFurnitureDefinition`.
 
 - **Parameters**
-  - `terrain_id` (`string`, **required**): Terrain id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `terrain_id` (`string`, **required**): Terrain id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `RegionTerrainFurnitureDefinition`: self
+    - `RegionTerrainFurnitureDefinition`: self
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.ter_id -->
 #### `RegionTerrainFurnitureDefinition:ter_id(value)` {#regionterrainfurnituredefinition-ter_id}
@@ -14310,9 +14310,9 @@ Perform the replace with terrain operation on `RegionTerrainFurnitureDefinition`
 Perform the ter id operation on `RegionTerrainFurnitureDefinition`.
 
 - **Parameters**
-  - `value` (`string`, **required**): Value for value.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - `RegionTerrainFurnitureDefinition`: self
+    - `RegionTerrainFurnitureDefinition`: self
 
 ### RegionTerrainFurnitureDefinitionOptions
 
@@ -14373,11 +14373,11 @@ Data structure for requirement definition.
 Perform the component operation on `RequirementDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Value for item id.
-  - `count` (`integer`, **required**): Value for count.
-  - `requirement` (`boolean`, optional): Treat `item_id` as another native Requirement id.
+    - `item_id` (`string`, **required**): Value for item id.
+    - `count` (`integer`, **required**): Value for count.
+    - `requirement` (`boolean`, optional): Treat `item_id` as another native Requirement id.
 - **Returns**
-  - `RequirementDefinition`: self
+    - `RequirementDefinition`: self
 
 <!-- ccb-lua-function:RequirementDefinition.component_any -->
 #### `RequirementDefinition:component_any(choices)` {#requirementdefinition-component_any}
@@ -14385,9 +14385,9 @@ Perform the component operation on `RequirementDefinition`.
 Perform the component any operation on `RequirementDefinition`.
 
 - **Parameters**
-  - `choices` (`RequirementAlternative[]`, **required**): Nonempty dense one-based array.
+    - `choices` (`RequirementAlternative[]`, **required**): Nonempty dense one-based array.
 - **Returns**
-  - `RequirementDefinition`: self
+    - `RequirementDefinition`: self
 
 <!-- ccb-lua-function:RequirementDefinition.quality -->
 #### `RequirementDefinition:quality(quality_id, level, count)` {#requirementdefinition-quality}
@@ -14395,11 +14395,11 @@ Perform the component any operation on `RequirementDefinition`.
 Perform the quality operation on `RequirementDefinition`.
 
 - **Parameters**
-  - `quality_id` (`string`, **required**): Value for quality id.
-  - `level` (`integer`, **required**): Value for level.
-  - `count` (`integer`, **required**): Value for count.
+    - `quality_id` (`string`, **required**): Value for quality id.
+    - `level` (`integer`, **required**): Value for level.
+    - `count` (`integer`, **required**): Value for count.
 - **Returns**
-  - `RequirementDefinition`: self
+    - `RequirementDefinition`: self
 
 <!-- ccb-lua-function:RequirementDefinition.quality_any -->
 #### `RequirementDefinition:quality_any(choices)` {#requirementdefinition-quality_any}
@@ -14407,9 +14407,9 @@ Perform the quality operation on `RequirementDefinition`.
 Perform the quality any operation on `RequirementDefinition`.
 
 - **Parameters**
-  - `choices` (`RequirementQualityAlternative[]`, **required**): Nonempty dense one-based array.
+    - `choices` (`RequirementQualityAlternative[]`, **required**): Nonempty dense one-based array.
 - **Returns**
-  - `RequirementDefinition`: self
+    - `RequirementDefinition`: self
 
 <!-- ccb-lua-function:RequirementDefinition.tool -->
 #### `RequirementDefinition:tool(item_id, count, requirement)` {#requirementdefinition-tool}
@@ -14417,11 +14417,11 @@ Perform the quality any operation on `RequirementDefinition`.
 Perform the tool operation on `RequirementDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Value for item id.
-  - `count` (`integer`, **required**): Positive non-consuming instance count.
-  - `requirement` (`boolean`, optional): Treat `item_id` as another native Requirement id.
+    - `item_id` (`string`, **required**): Value for item id.
+    - `count` (`integer`, **required**): Positive non-consuming instance count.
+    - `requirement` (`boolean`, optional): Treat `item_id` as another native Requirement id.
 - **Returns**
-  - `RequirementDefinition`: self
+    - `RequirementDefinition`: self
 
 <!-- ccb-lua-function:RequirementDefinition.tool_any -->
 #### `RequirementDefinition:tool_any(choices)` {#requirementdefinition-tool_any}
@@ -14429,9 +14429,9 @@ Perform the tool operation on `RequirementDefinition`.
 Perform the tool any operation on `RequirementDefinition`.
 
 - **Parameters**
-  - `choices` (`RecipeToolAlternative[]`, **required**): Nonempty dense one-based array.
+    - `choices` (`RecipeToolAlternative[]`, **required**): Nonempty dense one-based array.
 - **Returns**
-  - `RequirementDefinition`: self
+    - `RequirementDefinition`: self
 
 <!-- ccb-lua-function:RequirementDefinition.tool_charges -->
 #### `RequirementDefinition:tool_charges(item_id, charges, requirement)` {#requirementdefinition-tool_charges}
@@ -14439,11 +14439,11 @@ Perform the tool any operation on `RequirementDefinition`.
 Perform the tool charges operation on `RequirementDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Value for item id.
-  - `charges` (`integer`, **required**): Positive charge count consumed.
-  - `requirement` (`boolean`, optional): Treat `item_id` as another native Requirement id.
+    - `item_id` (`string`, **required**): Value for item id.
+    - `charges` (`integer`, **required**): Positive charge count consumed.
+    - `requirement` (`boolean`, optional): Treat `item_id` as another native Requirement id.
 - **Returns**
-  - `RequirementDefinition`: self
+    - `RequirementDefinition`: self
 
 ### RequirementDefinitionOptions
 
@@ -14506,9 +14506,9 @@ Data structure for scenario definition.
 Perform the allowed trait operation on `ScenarioDefinition`.
 
 - **Parameters**
-  - `trait_id` (`string`, **required**): Native trait id allowed for this scenario.
+    - `trait_id` (`string`, **required**): Native trait id allowed for this scenario.
 - **Returns**
-  - `ScenarioDefinition`: self
+    - `ScenarioDefinition`: self
 
 <!-- ccb-lua-function:ScenarioDefinition.flag -->
 #### `ScenarioDefinition:flag(name)` {#scenariodefinition-flag}
@@ -14516,9 +14516,9 @@ Perform the allowed trait operation on `ScenarioDefinition`.
 Perform the flag operation on `ScenarioDefinition`.
 
 - **Parameters**
-  - `name` (`string`, **required**): Scenario flag name.
+    - `name` (`string`, **required**): Scenario flag name.
 - **Returns**
-  - `ScenarioDefinition`: self
+    - `ScenarioDefinition`: self
 
 <!-- ccb-lua-function:ScenarioDefinition.forbidden_trait -->
 #### `ScenarioDefinition:forbidden_trait(trait_id)` {#scenariodefinition-forbidden_trait}
@@ -14526,9 +14526,9 @@ Perform the flag operation on `ScenarioDefinition`.
 Perform the forbidden trait operation on `ScenarioDefinition`.
 
 - **Parameters**
-  - `trait_id` (`string`, **required**): Native trait id forbidden by this scenario.
+    - `trait_id` (`string`, **required**): Native trait id forbidden by this scenario.
 - **Returns**
-  - `ScenarioDefinition`: self
+    - `ScenarioDefinition`: self
 
 <!-- ccb-lua-function:ScenarioDefinition.forced_trait -->
 #### `ScenarioDefinition:forced_trait(trait_id)` {#scenariodefinition-forced_trait}
@@ -14536,9 +14536,9 @@ Perform the forbidden trait operation on `ScenarioDefinition`.
 Perform the forced trait operation on `ScenarioDefinition`.
 
 - **Parameters**
-  - `trait_id` (`string`, **required**): Native trait id forced by this scenario.
+    - `trait_id` (`string`, **required**): Native trait id forced by this scenario.
 - **Returns**
-  - `ScenarioDefinition`: self
+    - `ScenarioDefinition`: self
 
 <!-- ccb-lua-function:ScenarioDefinition.location -->
 #### `ScenarioDefinition:location(location_id)` {#scenariodefinition-location}
@@ -14546,9 +14546,9 @@ Perform the forced trait operation on `ScenarioDefinition`.
 Perform the location operation on `ScenarioDefinition`.
 
 - **Parameters**
-  - `location_id` (`string`, **required**): Native start-location id.
+    - `location_id` (`string`, **required**): Native start-location id.
 - **Returns**
-  - `ScenarioDefinition`: self
+    - `ScenarioDefinition`: self
 
 <!-- ccb-lua-function:ScenarioDefinition.on_start -->
 #### `ScenarioDefinition:on_start(handler_id)` {#scenariodefinition-on_start}
@@ -14556,9 +14556,9 @@ Perform the location operation on `ScenarioDefinition`.
 Perform the on start operation on `ScenarioDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Value for handler id.
+    - `handler_id` (`string`, **required**): Value for handler id.
 - **Returns**
-  - `ScenarioDefinition`: self
+    - `ScenarioDefinition`: self
 
 <!-- ccb-lua-function:ScenarioDefinition.profession -->
 #### `ScenarioDefinition:profession(profession_id)` {#scenariodefinition-profession}
@@ -14566,9 +14566,9 @@ Perform the on start operation on `ScenarioDefinition`.
 Perform the profession operation on `ScenarioDefinition`.
 
 - **Parameters**
-  - `profession_id` (`string`, **required**): Native profession id.
+    - `profession_id` (`string`, **required**): Native profession id.
 - **Returns**
-  - `ScenarioDefinition`: self
+    - `ScenarioDefinition`: self
 
 <!-- ccb-lua-function:ScenarioDefinition.requirement -->
 #### `ScenarioDefinition:requirement(achievement_id)` {#scenariodefinition-requirement}
@@ -14576,9 +14576,9 @@ Perform the profession operation on `ScenarioDefinition`.
 Perform the requirement operation on `ScenarioDefinition`.
 
 - **Parameters**
-  - `achievement_id` (`string`, **required**): Native achievement id required to unlock the scenario.
+    - `achievement_id` (`string`, **required**): Native achievement id required to unlock the scenario.
 - **Returns**
-  - `ScenarioDefinition`: self
+    - `ScenarioDefinition`: self
 
 ### ScenarioDefinitionOptions
 
@@ -14637,9 +14637,9 @@ Data structure for scent type definition.
 Perform the receptive species operation on `ScentTypeDefinition`.
 
 - **Parameters**
-  - `species_id` (`string`, **required**): Native monster-species id that can perceive this scent.
+    - `species_id` (`string`, **required**): Native monster-species id that can perceive this scent.
 - **Returns**
-  - `ScentTypeDefinition`: self
+    - `ScentTypeDefinition`: self
 
 ### ScentTypeDefinitionOptions
 
@@ -14703,14 +14703,14 @@ Data structure for shopkeeper definition.
 Perform the entry operation on `ShopkeeperDefinition`.
 
 - **Parameters**
-  - `item` (`string`, **required**): Item id matched by this entry.
-  - `category` (`string`, **required**): Item-category id matched by this entry.
-  - `item_group` (`string`, **required**): Item-group id matched by this entry.
-  - `message` (`string|LocalizedText`, **required**): Message shown when the entry matches.
-  - `rate` (`integer`, optional): Optional consumption rate override for ShopkeeperConsumptionRates entries.
-  - `condition_handler` (`string`, optional): Optional predicate receiving CcbNpcShopConditionContext.
+    - `item` (`string`, **required**): Item id matched by this entry.
+    - `category` (`string`, **required**): Item-category id matched by this entry.
+    - `item_group` (`string`, **required**): Item-group id matched by this entry.
+    - `message` (`string|LocalizedText`, **required**): Message shown when the entry matches.
+    - `rate` (`integer`, optional): Optional consumption rate override for ShopkeeperConsumptionRates entries.
+    - `condition_handler` (`string`, optional): Optional predicate receiving CcbNpcShopConditionContext.
 - **Returns**
-  - `ShopkeeperDefinition`: self
+    - `ShopkeeperDefinition`: self
 
 ### ShopkeeperDefinitionOptions
 
@@ -14750,11 +14750,11 @@ Data structure for skill definition.
 Perform the attack time operation on `SkillDefinition`.
 
 - **Parameters**
-  - `minimum` (`integer`, **required**): Non-negative absolute minimum attack time.
-  - `base` (`integer`, **required**): Base attack time, no lower than minimum.
-  - `reduction_per_level` (`integer`, **required**): Non-negative reduction per level.
+    - `minimum` (`integer`, **required**): Non-negative absolute minimum attack time.
+    - `base` (`integer`, **required**): Base attack time, no lower than minimum.
+    - `reduction_per_level` (`integer`, **required**): Non-negative reduction per level.
 - **Returns**
-  - `SkillDefinition`: self
+    - `SkillDefinition`: self
 
 <!-- ccb-lua-function:SkillDefinition.companion_practice -->
 #### `SkillDefinition:companion_practice(practice_id, weight)` {#skilldefinition-companion_practice}
@@ -14762,10 +14762,10 @@ Perform the attack time operation on `SkillDefinition`.
 Perform the companion practice operation on `SkillDefinition`.
 
 - **Parameters**
-  - `practice_id` (`string`, **required**): Companion-practice category.
-  - `weight` (`integer`, **required**): Native weighting value.
+    - `practice_id` (`string`, **required**): Companion-practice category.
+    - `weight` (`integer`, **required**): Native weighting value.
 - **Returns**
-  - `SkillDefinition`: self
+    - `SkillDefinition`: self
 
 <!-- ccb-lua-function:SkillDefinition.companion_rank_factors -->
 #### `SkillDefinition:companion_rank_factors(combat, survival, industry)` {#skilldefinition-companion_rank_factors}
@@ -14773,11 +14773,11 @@ Perform the companion practice operation on `SkillDefinition`.
 Perform the companion rank factors operation on `SkillDefinition`.
 
 - **Parameters**
-  - `combat` (`integer`, **required**): Value for combat.
-  - `survival` (`integer`, **required**): Value for survival.
-  - `industry` (`integer`, **required**): Value for industry.
+    - `combat` (`integer`, **required**): Value for combat.
+    - `survival` (`integer`, **required**): Value for survival.
+    - `industry` (`integer`, **required**): Value for industry.
 - **Returns**
-  - `SkillDefinition`: self
+    - `SkillDefinition`: self
 
 <!-- ccb-lua-function:SkillDefinition.level_description -->
 #### `SkillDefinition:level_description(level, theory, practice)` {#skilldefinition-level_description}
@@ -14785,11 +14785,11 @@ Perform the companion rank factors operation on `SkillDefinition`.
 matching the legacy independent theory/practice maps.
 
 - **Parameters**
-  - `level` (`integer`, **required**): Level from zero through the native skill maximum.
-  - `theory` (`string|LocalizedText`, **required**): Theory-level description; plural text is rejected.
-  - `practice` (`string|LocalizedText`, optional): Practical-level description; plural text is rejected. Omitted means theory-only,
+    - `level` (`integer`, **required**): Level from zero through the native skill maximum.
+    - `theory` (`string|LocalizedText`, **required**): Theory-level description; plural text is rejected.
+    - `practice` (`string|LocalizedText`, optional): Practical-level description; plural text is rejected. Omitted means theory-only,
 - **Returns**
-  - `SkillDefinition`: self
+    - `SkillDefinition`: self
 
 <!-- ccb-lua-function:SkillDefinition.level_description_practice -->
 #### `SkillDefinition:level_description_practice(level, practice)` {#skilldefinition-level_description_practice}
@@ -14797,10 +14797,10 @@ matching the legacy independent theory/practice maps.
 Perform the level description practice operation on `SkillDefinition`.
 
 - **Parameters**
-  - `level` (`integer`, **required**): Level from zero through the native skill maximum.
-  - `practice` (`string|LocalizedText`, **required**): Practical-level description for a practice-only level; plural text is rejected.
+    - `level` (`integer`, **required**): Level from zero through the native skill maximum.
+    - `practice` (`string|LocalizedText`, **required**): Practical-level description for a practice-only level; plural text is rejected.
 - **Returns**
-  - `SkillDefinition`: self
+    - `SkillDefinition`: self
 
 <!-- ccb-lua-function:SkillDefinition.requires_all_trait -->
 #### `SkillDefinition:requires_all_trait(trait_id)` {#skilldefinition-requires_all_trait}
@@ -14808,9 +14808,9 @@ Perform the level description practice operation on `SkillDefinition`.
 Perform the requires all trait operation on `SkillDefinition`.
 
 - **Parameters**
-  - `trait_id` (`string`, **required**): Trait that must be present.
+    - `trait_id` (`string`, **required**): Trait that must be present.
 - **Returns**
-  - `SkillDefinition`: self
+    - `SkillDefinition`: self
 
 <!-- ccb-lua-function:SkillDefinition.requires_any_trait -->
 #### `SkillDefinition:requires_any_trait(trait_id)` {#skilldefinition-requires_any_trait}
@@ -14818,9 +14818,9 @@ Perform the requires all trait operation on `SkillDefinition`.
 Perform the requires any trait operation on `SkillDefinition`.
 
 - **Parameters**
-  - `trait_id` (`string`, **required**): One alternative trait that permits use.
+    - `trait_id` (`string`, **required**): One alternative trait that permits use.
 - **Returns**
-  - `SkillDefinition`: self
+    - `SkillDefinition`: self
 
 <!-- ccb-lua-function:SkillDefinition.tag -->
 #### `SkillDefinition:tag(tag)` {#skilldefinition-tag}
@@ -14828,9 +14828,9 @@ Perform the requires any trait operation on `SkillDefinition`.
 Perform the tag operation on `SkillDefinition`.
 
 - **Parameters**
-  - `tag` (`string`, **required**): Native skill tag such as `combat_skill` or `contextual_skill`.
+    - `tag` (`string`, **required**): Native skill tag such as `combat_skill` or `contextual_skill`.
 - **Returns**
-  - `SkillDefinition`: self
+    - `SkillDefinition`: self
 
 ### SkillDefinitionOptions
 
@@ -14900,9 +14900,9 @@ Data structure for snippet category definition.
 Perform the entry operation on `SnippetCategoryDefinition`.
 
 - **Parameters**
-  - `options` (`SnippetEntryOptions`, **required**): Value for options.
+    - `options` (`SnippetEntryOptions`, **required**): Value for options.
 - **Returns**
-  - `SnippetCategoryDefinition`: self
+    - `SnippetCategoryDefinition`: self
 
 <!-- ccb-lua-function:SnippetCategoryDefinition.text -->
 #### `SnippetCategoryDefinition:text(text, weight)` {#snippetcategorydefinition-text}
@@ -14910,10 +14910,10 @@ Perform the entry operation on `SnippetCategoryDefinition`.
 Perform the text operation on `SnippetCategoryDefinition`.
 
 - **Parameters**
-  - `text` (`string|LocalizedText`, **required**): Player-facing anonymous snippet text. An explicit empty string participates in selection; plural text is rejected.
-  - `weight` (`integer`, optional): Positive selection weight; defaults to 1.
+    - `text` (`string|LocalizedText`, **required**): Player-facing anonymous snippet text. An explicit empty string participates in selection; plural text is rejected.
+    - `weight` (`integer`, optional): Positive selection weight; defaults to 1.
 - **Returns**
-  - `SnippetCategoryDefinition`: self
+    - `SnippetCategoryDefinition`: self
 
 ### SnippetCategoryDefinitionOptions
 
@@ -14949,9 +14949,9 @@ Data structure for sound effect definition.
 Perform the file operation on `SoundEffectDefinition`.
 
 - **Parameters**
-  - `relative_file` (`string`, **required**): Sound file relative to the active soundpack; absolute and parent-traversing paths are rejected.
+    - `relative_file` (`string`, **required**): Sound file relative to the active soundpack; absolute and parent-traversing paths are rejected.
 - **Returns**
-  - `SoundEffectDefinition`: self
+    - `SoundEffectDefinition`: self
 
 ### SoundEffectDefinitionOptions
 
@@ -15011,9 +15011,9 @@ Data structure for species definition.
 Perform the anger operation on `SpeciesDefinition`.
 
 - **Parameters**
-  - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
+    - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
 - **Returns**
-  - `SpeciesDefinition`: self
+    - `SpeciesDefinition`: self
 
 <!-- ccb-lua-function:SpeciesDefinition.fear -->
 #### `SpeciesDefinition:fear(trigger)` {#speciesdefinition-fear}
@@ -15021,9 +15021,9 @@ Perform the anger operation on `SpeciesDefinition`.
 Perform the fear operation on `SpeciesDefinition`.
 
 - **Parameters**
-  - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
+    - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
 - **Returns**
-  - `SpeciesDefinition`: self
+    - `SpeciesDefinition`: self
 
 <!-- ccb-lua-function:SpeciesDefinition.flag -->
 #### `SpeciesDefinition:flag(flag_id)` {#speciesdefinition-flag}
@@ -15031,9 +15031,9 @@ Perform the fear operation on `SpeciesDefinition`.
 Perform the flag operation on `SpeciesDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native MonsterFlag id inherited by every monster in the species.
+    - `flag_id` (`string`, **required**): Native MonsterFlag id inherited by every monster in the species.
 - **Returns**
-  - `SpeciesDefinition`: self
+    - `SpeciesDefinition`: self
 
 <!-- ccb-lua-function:SpeciesDefinition.placate -->
 #### `SpeciesDefinition:placate(trigger)` {#speciesdefinition-placate}
@@ -15041,9 +15041,9 @@ Perform the flag operation on `SpeciesDefinition`.
 Perform the placate operation on `SpeciesDefinition`.
 
 - **Parameters**
-  - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
+    - `trigger` (`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`, **required**): Value for trigger.
 - **Returns**
-  - `SpeciesDefinition`: self
+    - `SpeciesDefinition`: self
 
 ### SpeciesDefinitionOptions
 
@@ -15082,10 +15082,10 @@ Data structure for speech pool definition.
 Perform the line operation on `SpeechPoolDefinition`.
 
 - **Parameters**
-  - `sound` (`string|LocalizedText`, **required**): Player-facing speech text or sound description; plural text is rejected.
-  - `volume` (`integer`, **required**): Signed native sound volume.
+    - `sound` (`string|LocalizedText`, **required**): Player-facing speech text or sound description; plural text is rejected.
+    - `volume` (`integer`, **required**): Signed native sound volume.
 - **Returns**
-  - `SpeechPoolDefinition`: self
+    - `SpeechPoolDefinition`: self
 
 ### SpeechPoolDefinitionOptions
 
@@ -15121,10 +15121,10 @@ Data structure for speed description definition.
 Perform the value operation on `SpeedDescriptionDefinition`.
 
 - **Parameters**
-  - `threshold` (`number`, **required**): Finite non-negative relative-speed threshold.
-  - `descriptions` (`string[]`, **required**): Dense non-empty list of alternative player-facing descriptions.
+    - `threshold` (`number`, **required**): Finite non-negative relative-speed threshold.
+    - `descriptions` (`string[]`, **required**): Dense non-empty list of alternative player-facing descriptions.
 - **Returns**
-  - `SpeedDescriptionDefinition`: self
+    - `SpeedDescriptionDefinition`: self
 
 ### SpeedDescriptionDefinitionOptions
 
@@ -15210,10 +15210,10 @@ Data structure for start location definition.
 Perform the city distance operation on `StartLocationDefinition`.
 
 - **Parameters**
-  - `minimum` (`integer`, **required**): Non-negative minimum distance from a city edge.
-  - `maximum` (`integer`, **required**): Maximum distance no smaller than minimum.
+    - `minimum` (`integer`, **required**): Non-negative minimum distance from a city edge.
+    - `maximum` (`integer`, **required**): Maximum distance no smaller than minimum.
 - **Returns**
-  - `StartLocationDefinition`: self
+    - `StartLocationDefinition`: self
 
 <!-- ccb-lua-function:StartLocationDefinition.city_size -->
 #### `StartLocationDefinition:city_size(minimum, maximum)` {#startlocationdefinition-city_size}
@@ -15221,10 +15221,10 @@ Perform the city distance operation on `StartLocationDefinition`.
 Perform the city size operation on `StartLocationDefinition`.
 
 - **Parameters**
-  - `minimum` (`integer`, **required**): Non-negative minimum city size.
-  - `maximum` (`integer`, **required**): Maximum city size no smaller than minimum.
+    - `minimum` (`integer`, **required**): Non-negative minimum city size.
+    - `maximum` (`integer`, **required**): Maximum city size no smaller than minimum.
 - **Returns**
-  - `StartLocationDefinition`: self
+    - `StartLocationDefinition`: self
 
 <!-- ccb-lua-function:StartLocationDefinition.flag -->
 #### `StartLocationDefinition:flag(flag_id)` {#startlocationdefinition-flag}
@@ -15232,9 +15232,9 @@ Perform the city size operation on `StartLocationDefinition`.
 Perform the flag operation on `StartLocationDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native start-placement flag.
+    - `flag_id` (`string`, **required**): Native start-placement flag.
 - **Returns**
-  - `StartLocationDefinition`: self
+    - `StartLocationDefinition`: self
 
 <!-- ccb-lua-function:StartLocationDefinition.terrain -->
 #### `StartLocationDefinition:terrain(terrain_id, options)` {#startlocationdefinition-terrain}
@@ -15242,10 +15242,10 @@ Perform the flag operation on `StartLocationDefinition`.
 Perform the terrain operation on `StartLocationDefinition`.
 
 - **Parameters**
-  - `terrain_id` (`string`, **required**): Native overmap terrain or type selector.
-  - `options` (`StartLocationTerrainOptions`, optional): Value for options.
+    - `terrain_id` (`string`, **required**): Native overmap terrain or type selector.
+    - `options` (`StartLocationTerrainOptions`, optional): Value for options.
 - **Returns**
-  - `StartLocationDefinition`: self
+    - `StartLocationDefinition`: self
 
 <!-- ccb-lua-function:StartLocationDefinition.z_levels -->
 #### `StartLocationDefinition:z_levels(minimum, maximum)` {#startlocationdefinition-z_levels}
@@ -15253,10 +15253,10 @@ Perform the terrain operation on `StartLocationDefinition`.
 Perform the z levels operation on `StartLocationDefinition`.
 
 - **Parameters**
-  - `minimum` (`integer`, **required**): Minimum native overmap z level.
-  - `maximum` (`integer`, **required**): Maximum native overmap z level.
+    - `minimum` (`integer`, **required**): Minimum native overmap z level.
+    - `maximum` (`integer`, **required**): Maximum native overmap z level.
 - **Returns**
-  - `StartLocationDefinition`: self
+    - `StartLocationDefinition`: self
 
 ### StartLocationDefinitionOptions
 
@@ -15325,9 +15325,9 @@ Data structure for sub body part definition.
 Perform the location under operation on `SubBodyPartDefinition`.
 
 - **Parameters**
-  - `sub_body_part_id` (`string`, **required**): Existing or same-transaction lower location.
+    - `sub_body_part_id` (`string`, **required**): Existing or same-transaction lower location.
 - **Returns**
-  - `SubBodyPartDefinition`: self
+    - `SubBodyPartDefinition`: self
 
 <!-- ccb-lua-function:SubBodyPartDefinition.unarmed_damage -->
 #### `SubBodyPartDefinition:unarmed_damage(damage_type, amount)` {#subbodypartdefinition-unarmed_damage}
@@ -15335,10 +15335,10 @@ Perform the location under operation on `SubBodyPartDefinition`.
 Perform the unarmed damage operation on `SubBodyPartDefinition`.
 
 - **Parameters**
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `amount` (`number`, **required**): Value for amount.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `amount` (`number`, **required**): Value for amount.
 - **Returns**
-  - `SubBodyPartDefinition`: self
+    - `SubBodyPartDefinition`: self
 
 ### SubBodyPartDefinitionOptions
 
@@ -15383,9 +15383,9 @@ Data structure for technique definition.
 Perform the accuracy bonus operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `bonus` (`number`, **required**): Finite accuracy adjustment in [-20, 20].
+    - `bonus` (`number`, **required**): Finite accuracy adjustment in [-20, 20].
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.active_when -->
 #### `TechniqueDefinition:active_when(handler_id)` {#techniquedefinition-active_when}
@@ -15393,9 +15393,9 @@ Perform the accuracy bonus operation on `TechniqueDefinition`.
 Perform the active when operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named Lua handler that receives a CcbTechniqueConditionPayload and returns one boolean.
+    - `handler_id` (`string`, **required**): Named Lua handler that receives a CcbTechniqueConditionPayload and returns one boolean.
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.attack_vector -->
 #### `TechniqueDefinition:attack_vector(attack_vector_id)` {#techniquedefinition-attack_vector}
@@ -15403,9 +15403,9 @@ Perform the active when operation on `TechniqueDefinition`.
 Perform the attack vector operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `attack_vector_id` (`string`, **required**): Native attack-vector id.
+    - `attack_vector_id` (`string`, **required**): Native attack-vector id.
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.charge_damage -->
 #### `TechniqueDefinition:charge_damage(handler_id)` {#techniquedefinition-charge_damage}
@@ -15413,9 +15413,9 @@ Perform the attack vector operation on `TechniqueDefinition`.
 Perform the charge damage operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler receiving CcbMountedChargeDamagePayload and returning one finite number. Invoked before the native mounted-charge melee attack, only after movement with positive mount speed. Other attacks do not invoke it.
+    - `handler_id` (`string`, **required**): Named handler receiving CcbMountedChargeDamagePayload and returning one finite number. Invoked before the native mounted-charge melee attack, only after movement with positive mount speed. Other attacks do not invoke it.
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.cooldown_duration -->
 #### `TechniqueDefinition:cooldown_duration(handler_id)` {#techniquedefinition-cooldown_duration}
@@ -15423,9 +15423,9 @@ Perform the charge damage operation on `TechniqueDefinition`.
 Perform the cooldown duration operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Value for handler id.
+    - `handler_id` (`string`, **required**): Value for handler id.
 - **Returns**
-  - `TechniqueDefinition`
+    - `TechniqueDefinition`
 
 <!-- ccb-lua-function:TechniqueDefinition.damage_multiplier -->
 #### `TechniqueDefinition:damage_multiplier(damage_type, multiplier)` {#techniquedefinition-damage_multiplier}
@@ -15433,10 +15433,10 @@ Perform the cooldown duration operation on `TechniqueDefinition`.
 Perform the damage multiplier operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `damage_type` (`string`, **required**): Native damage type id.
-  - `multiplier` (`number`, **required**): Finite value in (0, 10]; replaces the previous multiplier for this damage type.
+    - `damage_type` (`string`, **required**): Native damage type id.
+    - `multiplier` (`number`, **required**): Finite value in (0, 10]; replaces the previous multiplier for this damage type.
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.flag -->
 #### `TechniqueDefinition:flag(flag_id)` {#techniquedefinition-flag}
@@ -15444,9 +15444,9 @@ Perform the damage multiplier operation on `TechniqueDefinition`.
 Perform the flag operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native technique flag id.
+    - `flag_id` (`string`, **required**): Native technique flag id.
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.move_cost_multiplier -->
 #### `TechniqueDefinition:move_cost_multiplier(multiplier)` {#techniquedefinition-move_cost_multiplier}
@@ -15454,9 +15454,9 @@ Perform the flag operation on `TechniqueDefinition`.
 Perform the move cost multiplier operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `multiplier` (`number`, **required**): Finite value in (0, 10].
+    - `multiplier` (`number`, **required**): Finite value in (0, 10].
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.on_apply -->
 #### `TechniqueDefinition:on_apply(handler_id)` {#techniquedefinition-on_apply}
@@ -15464,9 +15464,9 @@ Perform the move cost multiplier operation on `TechniqueDefinition`.
 Perform the on apply operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler receiving CcbTechniqueApplicationContext.
+    - `handler_id` (`string`, **required**): Named handler receiving CcbTechniqueApplicationContext.
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.requires_skill -->
 #### `TechniqueDefinition:requires_skill(skill_id, level)` {#techniquedefinition-requires_skill}
@@ -15474,10 +15474,10 @@ Perform the on apply operation on `TechniqueDefinition`.
 Perform the requires skill operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `skill_id` (`string`, **required**): Native skill id.
-  - `level` (`integer`, **required**): Non-negative minimum skill level.
+    - `skill_id` (`string`, **required**): Native skill id.
+    - `level` (`integer`, **required**): Non-negative minimum skill level.
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.style -->
 #### `TechniqueDefinition:style(style_id)` {#techniquedefinition-style}
@@ -15485,9 +15485,9 @@ Perform the requires skill operation on `TechniqueDefinition`.
 Perform the style operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `style_id` (`string`, **required**): Existing or locally staged martial-art style. Appends this technique without replacing style buffs or requirements; rolls back with the content transaction.
+    - `style_id` (`string`, **required**): Existing or locally staged martial-art style. Appends this technique without replacing style buffs or requirements; rolls back with the content transaction.
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 <!-- ccb-lua-function:TechniqueDefinition.weapon_category -->
 #### `TechniqueDefinition:weapon_category(category_id)` {#techniquedefinition-weapon_category}
@@ -15495,9 +15495,9 @@ Perform the style operation on `TechniqueDefinition`.
 Perform the weapon category operation on `TechniqueDefinition`.
 
 - **Parameters**
-  - `category_id` (`string`, **required**): Native weapon category; multiple categories are alternatives.
+    - `category_id` (`string`, **required**): Native weapon category; multiple categories are alternatives.
 - **Returns**
-  - `TechniqueDefinition`: self
+    - `TechniqueDefinition`: self
 
 ### TechniqueDefinitionOptions
 
@@ -15576,9 +15576,9 @@ Data structure for terrain definition.
 Perform the flag operation on `TerrainDefinition`.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native terrain flag id.
+    - `flag_id` (`string`, **required**): Native terrain flag id.
 - **Returns**
-  - `TerrainDefinition`: self
+    - `TerrainDefinition`: self
 
 <!-- ccb-lua-function:TerrainDefinition.on_examine -->
 #### `TerrainDefinition:on_examine(handler_id)` {#terraindefinition-on_examine}
@@ -15586,9 +15586,9 @@ Perform the flag operation on `TerrainDefinition`.
 Perform the on examine operation on `TerrainDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Value for handler id.
+    - `handler_id` (`string`, **required**): Value for handler id.
 - **Returns**
-  - `TerrainDefinition`: self
+    - `TerrainDefinition`: self
 
 ### TerrainDefinitionOptions
 
@@ -15687,10 +15687,10 @@ Data structure for tool quality definition.
 Perform the usage operation on `ToolQualityDefinition`.
 
 - **Parameters**
-  - `level` (`integer`, **required**): Non-negative quality level.
-  - `text` (`string`, **required**): Player-facing usage description.
+    - `level` (`integer`, **required**): Non-negative quality level.
+    - `text` (`string`, **required**): Player-facing usage description.
 - **Returns**
-  - `ToolQualityDefinition`: self
+    - `ToolQualityDefinition`: self
 
 ### ToolQualityDefinitionOptions
 
@@ -15727,10 +15727,10 @@ Data structure for trait group definition.
 Perform the group operation on `TraitGroupDefinition`.
 
 - **Parameters**
-  - `group_id` (`string`, **required**): Existing trait-group id.
-  - `weight` (`integer`, **required**): Positive weight.
+    - `group_id` (`string`, **required**): Existing trait-group id.
+    - `weight` (`integer`, **required**): Positive weight.
 - **Returns**
-  - `TraitGroupDefinition`: self
+    - `TraitGroupDefinition`: self
 
 <!-- ccb-lua-function:TraitGroupDefinition.trait -->
 #### `TraitGroupDefinition:trait(trait_id, weight, variant)` {#traitgroupdefinition-trait}
@@ -15738,11 +15738,11 @@ Perform the group operation on `TraitGroupDefinition`.
 Perform the trait operation on `TraitGroupDefinition`.
 
 - **Parameters**
-  - `trait_id` (`string`, **required**): Native trait id weighted by this group.
-  - `weight` (`integer`, **required**): Positive weight.
-  - `variant` (`string`, optional): Native mutation variant id.
+    - `trait_id` (`string`, **required**): Native trait id weighted by this group.
+    - `weight` (`integer`, **required**): Positive weight.
+    - `variant` (`string`, optional): Native mutation variant id.
 - **Returns**
-  - `TraitGroupDefinition`: self
+    - `TraitGroupDefinition`: self
 
 ### TraitGroupDefinitionOptions
 
@@ -15778,11 +15778,11 @@ Data structure for trap definition.
 Perform the drop operation on `TrapDefinition`.
 
 - **Parameters**
-  - `item_id` (`string`, **required**): Native item id dropped by disassembly.
-  - `quantity` (`integer`, optional): Positive quantity; defaults to 1.
-  - `charges` (`integer`, optional): Positive charges; defaults to 1.
+    - `item_id` (`string`, **required**): Native item id dropped by disassembly.
+    - `quantity` (`integer`, optional): Positive quantity; defaults to 1.
+    - `charges` (`integer`, optional): Positive charges; defaults to 1.
 - **Returns**
-  - `TrapDefinition`: self
+    - `TrapDefinition`: self
 
 <!-- ccb-lua-function:TrapDefinition.flag -->
 #### `TrapDefinition:flag(flag_id)` {#trapdefinition-flag}
@@ -15790,9 +15790,9 @@ Perform the drop operation on `TrapDefinition`.
 CONSUME_ON_TRIGGER removes the trap after a handled Lua trigger or a successful native action.
 
 - **Parameters**
-  - `flag_id` (`string`, **required**): Native trap flag id.
+    - `flag_id` (`string`, **required**): Native trap flag id.
 - **Returns**
-  - `TrapDefinition`: self
+    - `TrapDefinition`: self
 
 <!-- ccb-lua-function:TrapDefinition.on_trigger -->
 #### `TrapDefinition:on_trigger(handler_id)` {#trapdefinition-on_trigger}
@@ -15800,9 +15800,9 @@ CONSUME_ON_TRIGGER removes the trap after a handled Lua trigger or a successful 
 Perform the on trigger operation on `TrapDefinition`.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named handler receiving CcbTrapTriggerContext. Return true to continue with the native action, or false/nil to mark the trigger as handled.
+    - `handler_id` (`string`, **required**): Named handler receiving CcbTrapTriggerContext. Return true to continue with the native action, or false/nil to mark the trigger as handled.
 - **Returns**
-  - `TrapDefinition`: self
+    - `TrapDefinition`: self
 
 ### TrapDefinitionOptions
 
@@ -15858,10 +15858,10 @@ Data structure for vehicle color palette definition.
 Perform the group operation on `VehicleColorPaletteDefinition`.
 
 - **Parameters**
-  - `fuzzy_ids` (`string[]`, **required**): Dense array of fuzzy part-id prefixes mapped to this color group.
-  - `colors` (`table[]`, **required**): Dense array of { color_name, positive_weight } pairs for this group.
+    - `fuzzy_ids` (`string[]`, **required**): Dense array of fuzzy part-id prefixes mapped to this color group.
+    - `colors` (`table[]`, **required**): Dense array of { color_name, positive_weight } pairs for this group.
 - **Returns**
-  - `VehicleColorPaletteDefinition`: self
+    - `VehicleColorPaletteDefinition`: self
 
 ### VehicleColorPaletteDefinitionOptions
 
@@ -15937,10 +15937,10 @@ Data structure for vehicle group definition.
 Perform the vehicle operation on `VehicleGroupDefinition`.
 
 - **Parameters**
-  - `vehicle_id` (`string`, **required**): Native vehicle prototype id.
-  - `weight` (`integer`, **required**): Positive selection weight.
+    - `vehicle_id` (`string`, **required**): Native vehicle prototype id.
+    - `weight` (`integer`, **required**): Positive selection weight.
 - **Returns**
-  - `VehicleGroupDefinition`: self
+    - `VehicleGroupDefinition`: self
 
 ### VehicleGroupDefinitionOptions
 
@@ -16142,10 +16142,10 @@ Data structure for vitamin definition.
 Perform the decays into operation on `VitaminDefinition`.
 
 - **Parameters**
-  - `vitamin_id` (`string`, **required**): Value for vitamin id.
-  - `rate` (`integer`, **required**): Signed native proportion added to the other vitamin during consumption.
+    - `vitamin_id` (`string`, **required**): Value for vitamin id.
+    - `rate` (`integer`, **required**): Signed native proportion added to the other vitamin during consumption.
 - **Returns**
-  - `VitaminDefinition`: self
+    - `VitaminDefinition`: self
 
 <!-- ccb-lua-function:VitaminDefinition.deficiency_range -->
 #### `VitaminDefinition:deficiency_range(start, finish)` {#vitamindefinition-deficiency_range}
@@ -16153,10 +16153,10 @@ Perform the decays into operation on `VitaminDefinition`.
 Perform the deficiency range operation on `VitaminDefinition`.
 
 - **Parameters**
-  - `start` (`integer`, **required**): Value for start.
-  - `finish` (`integer`, **required**): Value for finish.
+    - `start` (`integer`, **required**): Value for start.
+    - `finish` (`integer`, **required**): Value for finish.
 - **Returns**
-  - `VitaminDefinition`: self
+    - `VitaminDefinition`: self
 
 <!-- ccb-lua-function:VitaminDefinition.excess_range -->
 #### `VitaminDefinition:excess_range(start, finish)` {#vitamindefinition-excess_range}
@@ -16164,10 +16164,10 @@ Perform the deficiency range operation on `VitaminDefinition`.
 Perform the excess range operation on `VitaminDefinition`.
 
 - **Parameters**
-  - `start` (`integer`, **required**): Value for start.
-  - `finish` (`integer`, **required**): Value for finish.
+    - `start` (`integer`, **required**): Value for start.
+    - `finish` (`integer`, **required**): Value for finish.
 - **Returns**
-  - `VitaminDefinition`: self
+    - `VitaminDefinition`: self
 
 <!-- ccb-lua-function:VitaminDefinition.flag -->
 #### `VitaminDefinition:flag(flag)` {#vitamindefinition-flag}
@@ -16175,9 +16175,9 @@ Perform the excess range operation on `VitaminDefinition`.
 Perform the flag operation on `VitaminDefinition`.
 
 - **Parameters**
-  - `flag` (`string`, **required**): Value for flag.
+    - `flag` (`string`, **required**): Value for flag.
 - **Returns**
-  - `VitaminDefinition`: self
+    - `VitaminDefinition`: self
 
 <!-- ccb-lua-function:VitaminDefinition.weight_micrograms -->
 #### `VitaminDefinition:weight_micrograms(micrograms)` {#vitamindefinition-weight_micrograms}
@@ -16185,9 +16185,9 @@ Perform the flag operation on `VitaminDefinition`.
 Perform the weight micrograms operation on `VitaminDefinition`.
 
 - **Parameters**
-  - `micrograms` (`integer`, **required**): Positive mass per unit.
+    - `micrograms` (`integer`, **required**): Positive mass per unit.
 - **Returns**
-  - `VitaminDefinition`: self
+    - `VitaminDefinition`: self
 
 ### VitaminDefinitionOptions
 
@@ -16247,11 +16247,11 @@ Data structure for weakpoint set definition.
 Perform the armor multiplier operation on `WeakpointSetDefinition`.
 
 - **Parameters**
-  - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `value` (`number`, **required**): Value for value.
+    - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `value` (`number`, **required**): Value for value.
 - **Returns**
-  - `WeakpointSetDefinition`: self
+    - `WeakpointSetDefinition`: self
 
 <!-- ccb-lua-function:WeakpointSetDefinition.armor_penalty -->
 #### `WeakpointSetDefinition:armor_penalty(weakpoint_id, damage_type, value)` {#weakpointsetdefinition-armor_penalty}
@@ -16259,11 +16259,11 @@ Perform the armor multiplier operation on `WeakpointSetDefinition`.
 Perform the armor penalty operation on `WeakpointSetDefinition`.
 
 - **Parameters**
-  - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `value` (`number`, **required**): Value for value.
+    - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `value` (`number`, **required**): Value for value.
 - **Returns**
-  - `WeakpointSetDefinition`: self
+    - `WeakpointSetDefinition`: self
 
 <!-- ccb-lua-function:WeakpointSetDefinition.critical_multiplier -->
 #### `WeakpointSetDefinition:critical_multiplier(weakpoint_id, damage_type, value)` {#weakpointsetdefinition-critical_multiplier}
@@ -16271,11 +16271,11 @@ Perform the armor penalty operation on `WeakpointSetDefinition`.
 Perform the critical multiplier operation on `WeakpointSetDefinition`.
 
 - **Parameters**
-  - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `value` (`number`, **required**): Value for value.
+    - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `value` (`number`, **required**): Value for value.
 - **Returns**
-  - `WeakpointSetDefinition`: self
+    - `WeakpointSetDefinition`: self
 
 <!-- ccb-lua-function:WeakpointSetDefinition.damage_multiplier -->
 #### `WeakpointSetDefinition:damage_multiplier(weakpoint_id, damage_type, value)` {#weakpointsetdefinition-damage_multiplier}
@@ -16283,11 +16283,11 @@ Perform the critical multiplier operation on `WeakpointSetDefinition`.
 Perform the damage multiplier operation on `WeakpointSetDefinition`.
 
 - **Parameters**
-  - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
-  - `damage_type` (`string`, **required**): Value for damage type.
-  - `value` (`number`, **required**): Value for value.
+    - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
+    - `damage_type` (`string`, **required**): Value for damage type.
+    - `value` (`number`, **required**): Value for value.
 - **Returns**
-  - `WeakpointSetDefinition`: self
+    - `WeakpointSetDefinition`: self
 
 <!-- ccb-lua-function:WeakpointSetDefinition.effect -->
 #### `WeakpointSetDefinition:effect(weakpoint_id, options)` {#weakpointsetdefinition-effect}
@@ -16295,10 +16295,10 @@ Perform the damage multiplier operation on `WeakpointSetDefinition`.
 Perform the effect operation on `WeakpointSetDefinition`.
 
 - **Parameters**
-  - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
-  - `options` (`WeakpointEffectOptions`, **required**): Value for options.
+    - `weakpoint_id` (`string`, **required**): Value for weakpoint id.
+    - `options` (`WeakpointEffectOptions`, **required**): Value for options.
 - **Returns**
-  - `WeakpointSetDefinition`: self
+    - `WeakpointSetDefinition`: self
 
 <!-- ccb-lua-function:WeakpointSetDefinition.weakpoint -->
 #### `WeakpointSetDefinition:weakpoint(options)` {#weakpointsetdefinition-weakpoint}
@@ -16306,9 +16306,9 @@ Perform the effect operation on `WeakpointSetDefinition`.
 Perform the weakpoint operation on `WeakpointSetDefinition`.
 
 - **Parameters**
-  - `options` (`WeakpointDefinitionOptions`, **required**): Value for options.
+    - `options` (`WeakpointDefinitionOptions`, **required**): Value for options.
 - **Returns**
-  - `WeakpointSetDefinition`: self
+    - `WeakpointSetDefinition`: self
 
 ### WeakpointSetDefinitionOptions
 
@@ -16344,9 +16344,9 @@ Data structure for weapon category definition.
 Perform the proficiency operation on `WeaponCategoryDefinition`.
 
 - **Parameters**
-  - `proficiency_id` (`string`, **required**): Value for proficiency id.
+    - `proficiency_id` (`string`, **required**): Value for proficiency id.
 - **Returns**
-  - `WeaponCategoryDefinition`: self
+    - `WeaponCategoryDefinition`: self
 
 ### WeaponCategoryDefinitionOptions
 
@@ -16383,9 +16383,9 @@ Data structure for weather generator definition.
 Perform the blacklisted weather operation on `WeatherGeneratorDefinition`.
 
 - **Parameters**
-  - `weather_id` (`string`, **required**): Weather type id excluded from this generator.
+    - `weather_id` (`string`, **required**): Weather type id excluded from this generator.
 - **Returns**
-  - `WeatherGeneratorDefinition`: self
+    - `WeatherGeneratorDefinition`: self
 
 <!-- ccb-lua-function:WeatherGeneratorDefinition.clear_blacklist -->
 #### `WeatherGeneratorDefinition:clear_blacklist()` {#weathergeneratordefinition-clear_blacklist}
@@ -16393,9 +16393,9 @@ Perform the blacklisted weather operation on `WeatherGeneratorDefinition`.
 Replace the inherited blacklist with an empty list; subsequent blacklisted_weather calls append.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `WeatherGeneratorDefinition`: self
+    - `WeatherGeneratorDefinition`: self
 
 <!-- ccb-lua-function:WeatherGeneratorDefinition.clear_whitelist -->
 #### `WeatherGeneratorDefinition:clear_whitelist()` {#weathergeneratordefinition-clear_whitelist}
@@ -16403,9 +16403,9 @@ Replace the inherited blacklist with an empty list; subsequent blacklisted_weath
 Replace the inherited whitelist with an empty list; subsequent whitelisted_weather calls append.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `WeatherGeneratorDefinition`: self
+    - `WeatherGeneratorDefinition`: self
 
 <!-- ccb-lua-function:WeatherGeneratorDefinition.whitelisted_weather -->
 #### `WeatherGeneratorDefinition:whitelisted_weather(weather_id)` {#weathergeneratordefinition-whitelisted_weather}
@@ -16413,9 +16413,9 @@ Replace the inherited whitelist with an empty list; subsequent whitelisted_weath
 Perform the whitelisted weather operation on `WeatherGeneratorDefinition`.
 
 - **Parameters**
-  - `weather_id` (`string`, **required**): Weather type id forced into this generator.
+    - `weather_id` (`string`, **required**): Weather type id forced into this generator.
 - **Returns**
-  - `WeatherGeneratorDefinition`: self
+    - `WeatherGeneratorDefinition`: self
 
 ### WeatherGeneratorDefinitionOptions
 
@@ -16467,9 +16467,9 @@ Data structure for weather type definition.
 Perform the animation operation on `WeatherTypeDefinition`.
 
 - **Parameters**
-  - `options` (`WeatherAnimationOptions`, **required**): Value for options.
+    - `options` (`WeatherAnimationOptions`, **required**): Value for options.
 - **Returns**
-  - `WeatherTypeDefinition`: self
+    - `WeatherTypeDefinition`: self
 
 <!-- ccb-lua-function:WeatherTypeDefinition.condition -->
 #### `WeatherTypeDefinition:condition(handler_id)` {#weathertypedefinition-condition}
@@ -16477,9 +16477,9 @@ Perform the animation operation on `WeatherTypeDefinition`.
 Without a condition callback the weather is unconditional.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it must return one boolean.
+    - `handler_id` (`string`, **required**): Named callback registered with ccb.runtime.handler; it must return one boolean.
 - **Returns**
-  - `WeatherTypeDefinition`: self
+    - `WeatherTypeDefinition`: self
 
 <!-- ccb-lua-function:WeatherTypeDefinition.debug_actions -->
 #### `WeatherTypeDefinition:debug_actions(options)` {#weathertypedefinition-debug_actions}
@@ -16487,9 +16487,9 @@ Without a condition callback the weather is unconditional.
 Runs only for explicit selections in the debug weather menu, in leave-then-enter order. Normal weather changes do not invoke these actions. Callback errors are reported without falling through to legacy actions.
 
 - **Parameters**
-  - `options` (`WeatherDebugActionsOptions`, **required**): Value for options.
+    - `options` (`WeatherDebugActionsOptions`, **required**): Value for options.
 - **Returns**
-  - `WeatherTypeDefinition`: self
+    - `WeatherTypeDefinition`: self
 
 <!-- ccb-lua-function:WeatherTypeDefinition.duration -->
 #### `WeatherTypeDefinition:duration(minimum_turns, maximum_turns)` {#weathertypedefinition-duration}
@@ -16497,10 +16497,10 @@ Runs only for explicit selections in the debug weather menu, in leave-then-enter
 Perform the duration operation on `WeatherTypeDefinition`.
 
 - **Parameters**
-  - `minimum_turns` (`integer`, **required**): Positive minimum duration in game turns.
-  - `maximum_turns` (`integer`, **required**): Maximum duration no shorter than the minimum.
+    - `minimum_turns` (`integer`, **required**): Positive minimum duration in game turns.
+    - `maximum_turns` (`integer`, **required**): Maximum duration no shorter than the minimum.
 - **Returns**
-  - `WeatherTypeDefinition`: self
+    - `WeatherTypeDefinition`: self
 
 <!-- ccb-lua-function:WeatherTypeDefinition.passive_effect -->
 #### `WeatherTypeDefinition:passive_effect(options)` {#weathertypedefinition-passive_effect}
@@ -16508,9 +16508,9 @@ Perform the duration operation on `WeatherTypeDefinition`.
 Perform the passive effect operation on `WeatherTypeDefinition`.
 
 - **Parameters**
-  - `options` (`WeatherPassiveEffectOptions`, **required**): Value for options.
+    - `options` (`WeatherPassiveEffectOptions`, **required**): Value for options.
 - **Returns**
-  - `WeatherTypeDefinition`: self
+    - `WeatherTypeDefinition`: self
 
 <!-- ccb-lua-function:WeatherTypeDefinition.requires -->
 #### `WeatherTypeDefinition:requires(weather_id)` {#weathertypedefinition-requires}
@@ -16518,9 +16518,9 @@ Perform the passive effect operation on `WeatherTypeDefinition`.
 Perform the requires operation on `WeatherTypeDefinition`.
 
 - **Parameters**
-  - `weather_id` (`string`, **required**): Native or same-transaction prerequisite weather id.
+    - `weather_id` (`string`, **required**): Native or same-transaction prerequisite weather id.
 - **Returns**
-  - `WeatherTypeDefinition`: self
+    - `WeatherTypeDefinition`: self
 
 <!-- ccb-lua-function:WeatherTypeDefinition.tint -->
 #### `WeatherTypeDefinition:tint(options)` {#weathertypedefinition-tint}
@@ -16528,9 +16528,9 @@ Perform the requires operation on `WeatherTypeDefinition`.
 Perform the tint operation on `WeatherTypeDefinition`.
 
 - **Parameters**
-  - `options` (`WeatherTintOptions`, **required**): Value for options.
+    - `options` (`WeatherTintOptions`, **required**): Value for options.
 - **Returns**
-  - `WeatherTypeDefinition`: self
+    - `WeatherTypeDefinition`: self
 
 ### WeatherTypeDefinitionOptions
 
@@ -16648,9 +16648,9 @@ Data structure for wound definition.
 Perform the damage type operation on `WoundDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction DamageType id; each id may be added once.
+    - `id` (`string`, **required**): Existing or same-transaction DamageType id; each id may be added once.
 - **Returns**
-  - `WoundDefinition`: self
+    - `WoundDefinition`: self
 
 <!-- ccb-lua-function:WoundDefinition.forbid_body_part_type -->
 #### `WoundDefinition:forbid_body_part_type(kind)` {#wounddefinition-forbid_body_part_type}
@@ -16658,9 +16658,9 @@ Perform the damage type operation on `WoundDefinition`.
 Forbid this body-part type during natural damage-selection candidate filtering.
 
 - **Parameters**
-  - `kind` (`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`, **required**): Value for kind.
+    - `kind` (`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`, **required**): Value for kind.
 - **Returns**
-  - `WoundDefinition`: self
+    - `WoundDefinition`: self
 
 <!-- ccb-lua-function:WoundDefinition.limb_score -->
 #### `WoundDefinition:limb_score(id, penalty)` {#wounddefinition-limb_score}
@@ -16668,10 +16668,10 @@ Forbid this body-part type during natural damage-selection candidate filtering.
 Perform the limb score operation on `WoundDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction LimbScore id.
-  - `penalty` (`number`, **required**): Finite penalty from zero through one.
+    - `id` (`string`, **required**): Existing or same-transaction LimbScore id.
+    - `penalty` (`number`, **required**): Finite penalty from zero through one.
 - **Returns**
-  - `WoundDefinition`: self
+    - `WoundDefinition`: self
 
 <!-- ccb-lua-function:WoundDefinition.progression -->
 #### `WoundDefinition:progression(id, chance)` {#wounddefinition-progression}
@@ -16679,10 +16679,10 @@ Perform the limb score operation on `WoundDefinition`.
 Perform the progression operation on `WoundDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction non-self Wound id.
-  - `chance` (`integer`, **required**): Progression chance from zero through 100.
+    - `id` (`string`, **required**): Existing or same-transaction non-self Wound id.
+    - `chance` (`integer`, **required**): Progression chance from zero through 100.
 - **Returns**
-  - `WoundDefinition`: self
+    - `WoundDefinition`: self
 
 <!-- ccb-lua-function:WoundDefinition.require_body_part_type -->
 #### `WoundDefinition:require_body_part_type(kind)` {#wounddefinition-require_body_part_type}
@@ -16690,9 +16690,9 @@ Perform the progression operation on `WoundDefinition`.
 Require this body-part type during natural damage-selection candidate filtering.
 
 - **Parameters**
-  - `kind` (`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`, **required**): Value for kind.
+    - `kind` (`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`, **required**): Value for kind.
 - **Returns**
-  - `WoundDefinition`: self
+    - `WoundDefinition`: self
 
 ### WoundDefinitionOptions
 
@@ -16744,9 +16744,9 @@ Data structure for wound fix definition.
 Perform the adds operation on `WoundFixDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction Wound id added by the treatment.
+    - `id` (`string`, **required**): Existing or same-transaction Wound id added by the treatment.
 - **Returns**
-  - `WoundFixDefinition`: self
+    - `WoundFixDefinition`: self
 
 <!-- ccb-lua-function:WoundFixDefinition.proficiency -->
 #### `WoundFixDefinition:proficiency(id, multiplier, mandatory)` {#woundfixdefinition-proficiency}
@@ -16754,11 +16754,11 @@ Perform the adds operation on `WoundFixDefinition`.
 Perform the proficiency operation on `WoundFixDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction Proficiency id.
-  - `multiplier` (`number`, **required**): Positive finite treatment-time multiplier that remains positive as a native float.
-  - `mandatory` (`boolean`, **required**): Whether the proficiency is required to perform the treatment.
+    - `id` (`string`, **required**): Existing or same-transaction Proficiency id.
+    - `multiplier` (`number`, **required**): Positive finite treatment-time multiplier that remains positive as a native float.
+    - `mandatory` (`boolean`, **required**): Whether the proficiency is required to perform the treatment.
 - **Returns**
-  - `WoundFixDefinition`: self
+    - `WoundFixDefinition`: self
 
 <!-- ccb-lua-function:WoundFixDefinition.removes -->
 #### `WoundFixDefinition:removes(id)` {#woundfixdefinition-removes}
@@ -16766,9 +16766,9 @@ Perform the proficiency operation on `WoundFixDefinition`.
 Perform the removes operation on `WoundFixDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction Wound id removed by the treatment; at least one removal is required.
+    - `id` (`string`, **required**): Existing or same-transaction Wound id removed by the treatment; at least one removal is required.
 - **Returns**
-  - `WoundFixDefinition`: self
+    - `WoundFixDefinition`: self
 
 <!-- ccb-lua-function:WoundFixDefinition.requires -->
 #### `WoundFixDefinition:requires(id, count)` {#woundfixdefinition-requires}
@@ -16776,10 +16776,10 @@ Perform the removes operation on `WoundFixDefinition`.
 Perform the requires operation on `WoundFixDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction Requirement id.
-  - `count` (`integer`, **required**): Positive native requirement multiplier; multiplied and subsequently consolidated component/tool counts must fit signed native integers.
+    - `id` (`string`, **required**): Existing or same-transaction Requirement id.
+    - `count` (`integer`, **required**): Positive native requirement multiplier; multiplied and subsequently consolidated component/tool counts must fit signed native integers.
 - **Returns**
-  - `WoundFixDefinition`: self
+    - `WoundFixDefinition`: self
 
 <!-- ccb-lua-function:WoundFixDefinition.skill -->
 #### `WoundFixDefinition:skill(id, level)` {#woundfixdefinition-skill}
@@ -16787,10 +16787,10 @@ Perform the requires operation on `WoundFixDefinition`.
 Perform the skill operation on `WoundFixDefinition`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or same-transaction Skill id.
-  - `level` (`integer`, **required**): Required level from zero through the native skill maximum.
+    - `id` (`string`, **required**): Existing or same-transaction Skill id.
+    - `level` (`integer`, **required**): Required level from zero through the native skill maximum.
 - **Returns**
-  - `WoundFixDefinition`: self
+    - `WoundFixDefinition`: self
 
 ### WoundFixDefinitionOptions
 

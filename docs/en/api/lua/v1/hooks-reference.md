@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6d80d4e7757cce5e0e68b42a6de74315f357ae49ee3bd8972419fc6adca4fe6d
+translation_source_fingerprint: 65cefe25f66120c9326520d410e99b3f229d1fcc7515031f21e0eafd8f9bc65f
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -232,9 +232,9 @@ Data structure for ccb hooks sdk.
 Define a Mod-owned Native Hook during Mod loading (before `hooks_frozen`).
 
 - **Parameters**
-  - `spec` (`CcbHookDefineOptions`, **required**): Value for spec.
+    - `spec` (`CcbHookDefineOptions`, **required**): Value for spec.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Define a cross-Mod action hook)
 
   ```lua
@@ -254,10 +254,10 @@ Define a Mod-owned Native Hook during Mod loading (before `hooks_frozen`).
 Override `when` and/or `run` on an existing Hook during Mod loading.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `spec` (`CcbHookOverrideOptions`, **required**): Value for spec.
+    - `id` (`string`, **required**): Value for id.
+    - `spec` (`CcbHookOverrideOptions`, **required**): Value for spec.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-hook-function:ccb_hooks.wrap -->
 #### `ccb_hooks.wrap(id, fn)` {#ccb_hooks-wrap}
@@ -265,10 +265,10 @@ Override `when` and/or `run` on an existing Hook during Mod loading.
 Wrap an `action` or `query` Hook with `function(next, p) ... end` during Mod loading.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `fn` (`fun(next_fn: fun(p?: table<string, any>): ..., p: table<string, any>): ...`, **required**): Value for fn.
+    - `id` (`string`, **required**): Value for id.
+    - `fn` (`fun(next_fn: fun(p?: table<string, any>): ..., p: table<string, any>): ...`, **required**): Value for fn.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Wrap an existing hook)
 
   ```lua
@@ -284,10 +284,10 @@ Wrap an `action` or `query` Hook with `function(next, p) ... end` during Mod loa
 Subscribe a listener `function(p)` to an `event` Hook during Mod loading.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `fn` (`fun(p: table<string, any>)`, **required**): Value for fn.
+    - `id` (`string`, **required**): Value for id.
+    - `fn` (`fun(p: table<string, any>)`, **required**): Value for fn.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Listen to an event hook)
 
   ```lua
@@ -303,11 +303,11 @@ Subscribe a listener `function(p)` to an `event` Hook during Mod loading.
 Dispatch an `action` Hook (never short-circuits on `when`; delegates `query` hooks to `hooks.query`).
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `p` (`table<string, any>`, optional): Value for p.
-  - `opts` (`CcbHookCallOptions`, optional): Value for opts.
+    - `id` (`string`, **required**): Value for id.
+    - `p` (`table<string, any>`, optional): Value for p.
+    - `opts` (`CcbHookCallOptions`, optional): Value for opts.
 - **Returns**
-  - `...`
+    - `...`
 - **Example** (Call an action hook optionally)
 
   ```lua
@@ -321,11 +321,11 @@ Dispatch an `action` Hook (never short-circuits on `when`; delegates `query` hoo
 Evaluate a `query` Hook or an `action` Hook's `when` predicate inside native purity checks.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `p` (`table<string, any>`, optional): Value for p.
-  - `opts` (`CcbHookCallOptions`, optional): Value for opts.
+    - `id` (`string`, **required**): Value for id.
+    - `p` (`table<string, any>`, optional): Value for p.
+    - `opts` (`CcbHookCallOptions`, optional): Value for opts.
 - **Returns**
-  - `...`
+    - `...`
 
 <!-- ccb-hook-function:ccb_hooks.emit -->
 #### `ccb_hooks.emit(id, p)` {#ccb_hooks-emit}
@@ -333,10 +333,10 @@ Evaluate a `query` Hook or an `action` Hook's `when` predicate inside native pur
 Emit an `event` Hook synchronously to all ordered listeners.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
-  - `p` (`table<string, any>`, optional): Value for p.
+    - `id` (`string`, **required**): Value for id.
+    - `p` (`table<string, any>`, optional): Value for p.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-hook-function:ccb_hooks.schedule -->
 #### `ccb_hooks.schedule(turns, hook_id, args, opts)` {#ccb_hooks-schedule}
@@ -344,12 +344,12 @@ Emit an `event` Hook synchronously to all ordered listeners.
 Schedule a Hook via persistent `__ccb_hook_task` (supports cross-mod Hook targets).
 
 - **Parameters**
-  - `turns` (`integer`, **required**): Value for turns.
-  - `hook_id` (`string`, **required**): Value for hook id.
-  - `args` (`table<string, any>`, optional): Value for args.
-  - `opts` (`CcbHookScheduleOptions`, optional): Value for opts.
+    - `turns` (`integer`, **required**): Value for turns.
+    - `hook_id` (`string`, **required**): Value for hook id.
+    - `args` (`table<string, any>`, optional): Value for args.
+    - `opts` (`CcbHookScheduleOptions`, optional): Value for opts.
 - **Returns**
-  - `integer`
+    - `integer`
 - **Example** (Schedule a hook 5 turns later)
 
   ```lua
@@ -363,9 +363,9 @@ Schedule a Hook via persistent `__ccb_hook_task` (supports cross-mod Hook target
 Register a persistent recurring Hook schedule (`world` or `character` scope).
 
 - **Parameters**
-  - `spec` (`CcbHookEveryOptions`, **required**): Value for spec.
+    - `spec` (`CcbHookEveryOptions`, **required**): Value for spec.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-hook-function:ccb_hooks.provider_info -->
 #### `ccb_hooks.provider_info(id)` {#ccb_hooks-provider_info}
@@ -373,9 +373,9 @@ Register a persistent recurring Hook schedule (`world` or `character` scope).
 Return resolved provider metadata populated at `hooks_frozen`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `CcbHookProviderInfo|nil`
+    - `CcbHookProviderInfo|nil`
 
 <a id="engine-script-hooks"></a>
 

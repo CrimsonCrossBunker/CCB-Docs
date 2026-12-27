@@ -21,22 +21,21 @@ source_paths:
 - android/app/build.gradle
 - .github/workflows/matrix.yml
 - .github/workflows/msvc-full-features.yml
-- .github/workflows/sdl3-matrix.yml
 - .github/workflows/release.yml
 - .github/actions/setup-sdl3-stack-macos/action.yml
 source_symbols: []
 source_queries: []
-source_fingerprint: 3af89901fb085d31b24e3b4ddf1bf2bbc90275acb78acafff4d1cce77922e6e2
+source_fingerprint: 9f4bf9fe55478cbae1d97f8f4997d52d0076e6475bbeea56b7215ca10610e2ba
 authority: build-config
-verified_commit: 27d8ba1776f0cda979048c562a2379d4393beb80
-verified_at: '2026-11-14'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 479d980e5f008a8893ca4c1282505d3488c96fd9c25c4412bb29beb7bb85002f
+translation_source_fingerprint: ceed13f38b845e6646f1e0ad80957fc221d99eae484f4b03ac6b1454679283e6
 prerequisites:
 - build.overview
 depends_on: []
@@ -60,60 +59,67 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/matrix/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/matrix/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/27d8ba1776f0cda979048c562a2379d4393beb80
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/Makefile
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/Makefile
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
 - path: android/app/build.gradle
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/android/app/build.gradle
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/android/app/build.gradle
 - path: .github/workflows/matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/workflows/matrix.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/matrix.yml
 - path: .github/workflows/msvc-full-features.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/workflows/msvc-full-features.yml
-- path: .github/workflows/sdl3-matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/workflows/sdl3-matrix.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/msvc-full-features.yml
 - path: .github/workflows/release.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/workflows/release.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/release.yml
 - path: .github/actions/setup-sdl3-stack-macos/action.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/actions/setup-sdl3-stack-macos/action.yml
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.matrix%29%3A+&body=Document+ID%3A+platforms.matrix%0ALanguage%3A+zh_CN%0AVerified+commit%3A+27d8ba1776f0cda979048c562a2379d4393beb80%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/actions/setup-sdl3-stack-macos/action.yml
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.matrix%29%3A+&body=Document+ID%3A+platforms.matrix%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 平台矩阵
+# 平台矩阵：不同系统怎么选预设与看构建覆盖
 
-CCB 支持多种构建环境，但验证结论只对明确的工具链与功能组合成立。Linux 构建成功
-不能替代 Windows、MSVC 或 Android 的证据。
+每个平台用到的依赖包、命令行环境、链接方式和打包流程都不一样。先在下面的表里找准你的系统，再跳进对应的详细页面；记住：**某一个平台编过，不能替代其他平台的实测验收**。
 
-| 平台 | 维护中的入口 | 关键边界 | 最小有效证据 |
+## 1. 各平台入口一览
+
+| 平台 | 推荐首选入口 | 和其他平台主要差在哪 | 常见验证方式 |
 | --- | --- | --- | --- |
-| Linux | Make 或 `linux-x64` CMake preset | 图形构建要求 SDL3 >= 3.4.0 | 配置/构建与聚焦测试 |
-| WSL | WSL 内的 Linux 工具链 | 文件系统与图形集成不同于原生 Linux | 注明 WSL 版本和源码所在文件系统 |
-| Windows MSYS2 | Windows MSYS2 CMake presets | 包名、shell 引号和 DLL 打包不同 | 在 MSYS2 中完成 preset 配置/构建 |
-| Windows MSVC | vcpkg/MSVC 流程和 MSVC CI | 编译器诊断与依赖模型不同 | MSVC workflow 或等价本地构建 |
-| Android | Gradle wrapper 与 native CMake | Android 使用 SDL3，产物按 ABI 区分 | Gradle 测试；APK/AAB 注明 variant 和 ABI |
+| [Linux](linux.md) | `dev-headless` / `dev-fast` / `linux-tiles-sounds-x64` | 依赖和自动化覆盖最全（`matrix.yml` 跑 Clang 18） | 预设编译 + 第 1–3 层测试 |
+| macOS | `macos-dev-fast`（通用二进制打包见 `release.yml`） | 使用 Clang、通用架构与 `.dmg` 签名打包 | 预设编译 + 按目标架构实测 |
+| [Windows MSYS2](msys2.md) | `windows-dev-fast` / `windows-tiles-sounds-x64` | 用 UCRT64 环境、MinGW 运行库和静态链接 | 在 UCRT64 终端里配置与编译 |
+| [Windows MSVC](msvc.md) | `windows-tiles-sounds-x64-msvc` / `clang-cl` | 接入 Visual Studio 2022 与 `vcpkg`（`msvc-full-features.yml`） | MSVC 自动化任务或本地等价构建 |
+| [WSL](wsl.md) | Linux 预设（如 `dev-headless` / `dev-fast`） | 运行在 Windows 上但产出 Linux 程序 | 只验证 Linux 逻辑，不顶替原生 Windows |
+| [Android](android.md) | `android/gradlew` + `android/app/jni/CMakeLists.txt` | Gradle + NDK 按 ABI 打包，自动化只验 arm64 构建 | `./gradlew test` 与指定 ABI 打包 |
 
-不要照抄旧的 preset 名称，应先查看当前仓库：
+先用一条命令看当前仓库真实支持哪些预设（别直接抄旧教程里的名字）：
 
 ```sh
 # validation: cmake-configure
 cmake --list-presets
 ```
 
-## 功能组合
+Android 改动可以先在 `android/` 下跑纯 JVM 单元测试：
 
-Tiles、sound、本地化、tests、Lua Platform v1、编译器和构建类型都是平台身份的一部分，
-PR 中必须记录。所有图形路径统一使用 SDL3，常规 Linux/macOS 矩阵和 MSVC 工作流
-直接验证此后端，不需要可选仓库变量。Release 保留十个安装包：Windows 2、Linux 3、
-macOS 2、Android 3。手动 matrix/MSVC 的 `package_artifacts=true` 可验证并上传安装包，
-不会发布 Release；`run_tests` 单独控制宽范围原生测试。
+```sh
+# validation: android-unit
+cd android && ./gradlew test
+```
 
-## 本页没有声称什么
+## 2. 自动化矩阵与发布包现状
 
-本页记录 verified commit 中 Make、CMake presets、Gradle 与 CI 提供的入口，不声称
-文档构建期间真实跑过每个矩阵单元。发布维护者必须以发布 commit 的默认分支检查和
-产物为准。
+核对主仓库 `.github/workflows/` 的当前配置：
 
-具体命令见[构建 CCB](../build/overview.md)，风险扩展规则见
-[测试策略](../validation/testing.md)。
+- **日常构建矩阵（`matrix.yml`）**：包含 **Linux 图形+音效+SDL3+Lua（Clang 18，含原生测试）** 与 **Android arm64-v8a（仅构建）**。
+- **Windows 自动构建（`msvc-full-features.yml`）**：使用 Visual Studio 2022 + `vcpkg` 静态依赖 + SDL3。
+- **发布流水线（`release.yml`）**：当前矩阵产出 **6 个平台安装包**——Windows x64（无声/含声 `.zip` 共 2 个）、Linux x64（无声/含声 `.tar.gz` 共 2 个）、macOS 通用版（`.dmg` 1 个）、Android arm64（`.apk` 1 个），另附翻译压缩包；Android Google Play `.aab` 包由独立的 `release-android-bundle.yaml` 手动触发。
+- **图形后端唯一标准**：所有图形版本统一使用 **SDL3（>= 3.4.0）**；SDL2 已移除，纯终端 `CURSES` / `ImTui` 已冻结退役。
+
+## 3. 提交跨平台报告时别忘了写什么
+
+图形版/无界面版、音效、本地化、测试开关、Lua Platform v1、编译器版本和构建类型都属于“平台身份”。在手动触发 `matrix.yml` 或 `msvc-full-features.yml` 时，`package_artifacts=true` 会生成并上传测试包（不会正式发版），`run_tests` 单独控制是否跑宽范围原生测试。
+
+本页只列出仓库里真实存在的构建入口，**不代表文档构建时已实测所有矩阵单元**。发版必须以发布提交的默认分支检查和实际安装包为准。
+
+更多命令见[构建 CCB](../build/overview.md)，测试分层见[三层测试金字塔](../validation/testing.md)。

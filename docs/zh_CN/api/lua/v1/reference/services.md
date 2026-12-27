@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f6f165b076551a8801880b45703bf87ccb4ce22155089603c63f0f22b776ea55
+translation_source_fingerprint: 98e575cb41147b0c0de408f623e7642ad79735121d74908eab4cf4b219be7b4e
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -254,10 +254,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「活动」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.bionics_snapshot -->
 #### `ccb.services.bionics_snapshot(character, limit)` {#ccbplatformservices-bionics_snapshot}
@@ -265,10 +265,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「仿生插件」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.character_snapshot -->
 #### `ccb.services.character_snapshot(character)` {#ccbplatformservices-character_snapshot}
@@ -276,9 +276,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 一次读取角色的基础状态快照（名称、血量等）。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
+    - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
 - **返回值**
-  - 返回 `CcbResult`，`ok == true` 时从 `value` 读取快照。
+    - 返回 `CcbResult`，`ok == true` 时从 `value` 读取快照。
 
 <!-- ccb-lua-function:CcbPlatformServices.current_tile_snapshot -->
 #### `ccb.services.current_tile_snapshot(character, field_limit)` {#ccbplatformservices-current_tile_snapshot}
@@ -286,10 +286,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「当前方格」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `field_limit`（`integer`，可选）：数值配置：「场上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `field_limit`（`integer`，可选）：数值配置：「场上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.diagnostic -->
 #### `ccb.services.diagnostic(text)` {#ccbplatformservices-diagnostic}
@@ -297,9 +297,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 向游戏调试日志写入一条开发者诊断消息（不会改动游戏状态）。
 
 - **参数**
-  - `text`（`string`，**必填**）：要记录的诊断文本。
+    - `text`（`string`，**必填**）：要记录的诊断文本。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:CcbPlatformServices.effects_snapshot -->
 #### `ccb.services.effects_snapshot(character, limit)` {#ccbplatformservices-effects_snapshot}
@@ -307,10 +307,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「状态效果」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.equipment_snapshot -->
 #### `ccb.services.equipment_snapshot(character, limit)` {#ccbplatformservices-equipment_snapshot}
@@ -318,10 +318,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「装备」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.format -->
 #### `ccb.services.format(text, arguments)` {#ccbplatformservices-format}
@@ -329,10 +329,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 使用游戏原生占位符语法（支持 `%1$s` 等位置参数）拼接文本。
 
 - **参数**
-  - `text`（`string`，**必填**）：带占位符的模板字符串（可先经 `translate` 翻译）。
-  - `arguments`（`(string|number|boolean)[]`，**必填**）：按顺序填入占位符的值数组（字符串、数字或布尔值）。
+    - `text`（`string`，**必填**）：带占位符的模板字符串（可先经 `translate` 翻译）。
+    - `arguments`（`(string|number|boolean)[]`，**必填**）：按顺序填入占位符的值数组（字符串、数字或布尔值）。
 - **返回值**
-  - 返回格式化后的字符串。
+    - 返回格式化后的字符串。
 
 <!-- ccb-lua-function:CcbPlatformServices.inventory_snapshot -->
 #### `ccb.services.inventory_snapshot(character, limit)` {#ccbplatformservices-inventory_snapshot}
@@ -340,11 +340,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 一次读取角色背包里的物品摘要列表。
 
 - **参数**
-  - `limit`（`integer`，可选）：可选的最大返回条数上限。
-  - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
-  - `limit`（`integer`，可选）：可选的最大返回条数上限。
+    - `limit`（`integer`，可选）：可选的最大返回条数上限。
+    - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
+    - `limit`（`integer`，可选）：可选的最大返回条数上限。
 - **返回值**
-  - 返回 `CcbResult`，`ok == true` 时从 `value` 读取物品清单。
+    - 返回 `CcbResult`，`ok == true` 时从 `value` 读取物品清单。
 
 <!-- ccb-lua-function:CcbPlatformServices.item_contents_snapshot -->
 #### `ccb.services.item_contents_snapshot(character, item_handle, offset, limit)` {#ccbplatformservices-item_contents_snapshot}
@@ -352,12 +352,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「物品内容」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
-  - `offset`（`integer`，可选）：数值配置：「偏移」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
+    - `offset`（`integer`，可选）：数值配置：「偏移」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.message -->
 #### `ccb.services.message(text)` {#ccbplatformservices-message}
@@ -365,9 +365,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在游戏底部消息栏显示一条普通提示文字。
 
 - **参数**
-  - `text`（**必填**）：要显示的字符串内容。
+    - `text`（**必填**）：要显示的字符串内容。
 - **返回值**
-  - 无返回值（仅写入消息栏）。
+    - 无返回值（仅写入消息栏）。
 - **常见用法**（向消息栏发一条提示）
 
   ```lua
@@ -381,10 +381,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「任务」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.movement_modes_snapshot -->
 #### `ccb.services.movement_modes_snapshot(character)` {#ccbplatformservices-movement_modes_snapshot}
@@ -392,9 +392,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「移动模式」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.mutations_snapshot -->
 #### `ccb.services.mutations_snapshot(character, limit)` {#ccbplatformservices-mutations_snapshot}
@@ -402,10 +402,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「突变」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.nearby_creatures_snapshot -->
 #### `ccb.services.nearby_creatures_snapshot(character, radius, limit)` {#ccbplatformservices-nearby_creatures_snapshot}
@@ -413,11 +413,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「附近生物」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `radius`（`integer`，可选）：数值配置：「半径」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `radius`（`integer`，可选）：数值配置：「半径」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.skills_snapshot -->
 #### `ccb.services.skills_snapshot(character, limit)` {#ccbplatformservices-skills_snapshot}
@@ -425,10 +425,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「技能」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformServices.time_snapshot -->
 #### `ccb.services.time_snapshot()` {#ccbplatformservices-time_snapshot}
@@ -436,9 +436,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前时间、日出日落和午夜节点快照。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回 `CcbTimeSnapshot` 表。
+    - 返回 `CcbTimeSnapshot` 表。
 
 <!-- ccb-lua-function:CcbPlatformServices.translate -->
 #### `ccb.services.translate(text, context)` {#ccbplatformservices-translate}
@@ -446,10 +446,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 把源文本交给当前语言的翻译系统查找译文。
 
 - **参数**
-  - `text`（`string`，**必填**）：源语言文本。
-  - `context`（`string`，可选）：可选的翻译语境提示。
+    - `text`（`string`，**必填**）：源语言文本。
+    - `context`（`string`，可选）：可选的翻译语境提示。
 - **返回值**
-  - 返回翻译后的字符串（没有译文时返回原文）。
+    - 返回翻译后的字符串（没有译文时返回原文）。
 - **常见用法**（翻译并带占位符格式化文本）
 
   ```lua
@@ -463,12 +463,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按数量 `count` 选择合适的单复数译文。
 
 - **参数**
-  - `singular`（`string`，**必填**）：单数源文本。
-  - `plural`（`string`，**必填**）：复数源文本。
-  - `count`（`integer`，**必填**）：决定单复数的数量整数。
-  - `context`（`string`，可选）：可选的翻译语境提示。
+    - `singular`（`string`，**必填**）：单数源文本。
+    - `plural`（`string`，**必填**）：复数源文本。
+    - `count`（`integer`，**必填**）：决定单复数的数量整数。
+    - `context`（`string`，可选）：可选的翻译语境提示。
 - **返回值**
-  - 返回翻译后的字符串。
+    - 返回翻译后的字符串。
 
 <!-- ccb-lua-function:CcbPlatformServices.turn -->
 #### `ccb.services.turn()` {#ccbplatformservices-turn}
@@ -476,9 +476,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取游戏当前经过的总回合数。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回当前回合整数。
+    - 返回当前回合整数。
 - **常见用法**（读取当前回合数）
 
   ```lua
@@ -492,9 +492,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 以原生整数口径读取当前总回合数（一般日常脚本直接用 `turn()` 即可）。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回当前回合整数。
+    - 返回当前回合整数。
 
 <!-- ccb-lua-function:CcbPlatformServices.weather_snapshot -->
 #### `ccb.services.weather_snapshot()` {#ccbplatformservices-weather_snapshot}
@@ -502,9 +502,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前天气、温度与风力风向快照。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回 `CcbWeatherSnapshot` 表。
+    - 返回 `CcbWeatherSnapshot` 表。
 
 ### CampBlueprintNeeds
 
@@ -650,9 +650,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbAchievementsApi.definitions -->
 #### `CcbAchievementsApi.definitions(options)` {#ccbachievementsapi-definitions}
@@ -660,9 +660,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbAchievementQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbAchievementQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbAchievementsApi.get -->
 #### `CcbAchievementsApi.get(id)` {#ccbachievementsapi-get}
@@ -670,9 +670,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbAchievementsApi.list -->
 #### `CcbAchievementsApi.list(options)` {#ccbachievementsapi-list}
@@ -680,9 +680,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `options`（`CcbAchievementQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbAchievementQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbAchievementsApi.report -->
 #### `CcbAchievementsApi.report(id, completion)` {#ccbachievementsapi-report}
@@ -690,10 +690,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「report」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `completion`（`string`，**必填**）：文本或 ID：「completion」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `completion`（`string`，**必填**）：文本或 ID：「completion」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbAchievementsApi.reset -->
 #### `CcbAchievementsApi.reset(id)` {#ccbachievementsapi-reset}
@@ -701,9 +701,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「重置」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbAchievementsApi.set_enabled -->
 #### `CcbAchievementsApi.set_enabled(enabled)` {#ccbachievementsapi-set_enabled}
@@ -711,9 +711,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「已启用」。
 
 - **参数**
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbAddictionQueryOptions
 
@@ -759,9 +759,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbAddictionsApi.definitions -->
 #### `CcbAddictionsApi.definitions(options)` {#ccbaddictionsapi-definitions}
@@ -769,9 +769,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbAddictionQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbAddictionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbAddictionsApi.expose -->
 #### `CcbAddictionsApi.expose(character, id, strength)` {#ccbaddictionsapi-expose}
@@ -779,11 +779,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「expose」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `strength`（`integer`，**必填**）：数值配置：「强度」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `strength`（`integer`，**必填**）：数值配置：「强度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbAddictionsApi.get -->
 #### `CcbAddictionsApi.get(character, id)` {#ccbaddictionsapi-get}
@@ -791,10 +791,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbAddictionsApi.list -->
 #### `CcbAddictionsApi.list(character, options)` {#ccbaddictionsapi-list}
@@ -802,10 +802,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbAddictionQueryOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbAddictionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbAddictionsApi.remove -->
 #### `CcbAddictionsApi.remove(character, id)` {#ccbaddictionsapi-remove}
@@ -813,10 +813,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbAddictionsApi.run_effect -->
 #### `CcbAddictionsApi.run_effect(character, id)` {#ccbaddictionsapi-run_effect}
@@ -824,10 +824,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「运行状态效果」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbAddictionsApi.set -->
 #### `CcbAddictionsApi.set(character, id, adjustments)` {#ccbaddictionsapi-set}
@@ -835,11 +835,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「设置」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `adjustments`（`CcbAddictionSetAdjustments`，**必填**）：字段：「调整」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `adjustments`（`CcbAddictionSetAdjustments`，**必填**）：字段：「调整」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbAvatarTeleportOptions
 
@@ -945,9 +945,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `bionic`（`GameId`，**必填**）：强类型游戏 ID：「仿生插件」。
+    - `bionic`（`GameId`，**必填**）：强类型游戏 ID：「仿生插件」。
 - **返回值**
-  - `CcbBionicDefinition`：字段。
+    - `CcbBionicDefinition`：字段。
 
 <!-- ccb-lua-function:CcbBionicsApi.grant -->
 #### `CcbBionicsApi.grant(character, bionic)` {#ccbbionicsapi-grant}
@@ -955,10 +955,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「授予」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `bionic`（`GameId`，**必填**）：强类型游戏 ID：「仿生插件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `bionic`（`GameId`，**必填**）：强类型游戏 ID：「仿生插件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbBionicsApi.has -->
 #### `CcbBionicsApi.has(character, bionic)` {#ccbbionicsapi-has}
@@ -966,10 +966,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「是否拥有」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `bionic`（`GameId`，**必填**）：强类型游戏 ID：「仿生插件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `bionic`（`GameId`，**必填**）：强类型游戏 ID：「仿生插件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbBionicsApi.remove_type -->
 #### `CcbBionicsApi.remove_type(character, bionic)` {#ccbbionicsapi-remove_type}
@@ -977,10 +977,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「类型」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `bionic`（`GameId`，**必填**）：强类型游戏 ID：「仿生插件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `bionic`（`GameId`，**必填**）：强类型游戏 ID：「仿生插件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbBionicsApi.summary -->
 #### `CcbBionicsApi.summary(character)` {#ccbbionicsapi-summary}
@@ -988,9 +988,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「summary」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbBodyPartIdResult
 
@@ -1134,13 +1134,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「创建」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `type`（`string`，**必填**）：文本或 ID：「类型」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `type`（`string`，**必填**）：文本或 ID：「类型」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampExpansionsApi.get -->
 #### `CcbCampExpansionsApi.get(camp, manager, token)` {#ccbcampexpansionsapi-get}
@@ -1148,11 +1148,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `token`（`CampExpansionToken`，**必填**）：字段：「令牌」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `token`（`CampExpansionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampExpansionsApi.list -->
 #### `CcbCampExpansionsApi.list(camp, manager, options)` {#ccbcampexpansionsapi-list}
@@ -1160,11 +1160,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `options`（`CcbCampExpansionPageOptions`，可选）：字段：「选项」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `options`（`CcbCampExpansionPageOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampExpansionsApi.remove -->
 #### `CcbCampExpansionsApi.remove(camp, manager, token)` {#ccbcampexpansionsapi-remove}
@@ -1172,11 +1172,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `token`（`CampExpansionToken`，**必填**）：字段：「令牌」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `token`（`CampExpansionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbCampFoodApi
 
@@ -1193,11 +1193,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「添加」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampFoodApi.consume -->
 #### `CcbCampFoodApi.consume(camp, manager, kcal)` {#ccbcampfoodapi-consume}
@@ -1205,11 +1205,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「消耗」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbCampFoodMutation
 
@@ -1259,11 +1259,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「存储方格」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `options`（`table<string, integer>`，可选）：映射配置表：「选项」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `options`（`table<string, integer>`，可选）：映射配置表：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbCampListOptions
 
@@ -1513,12 +1513,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「添加」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `resource_id`（`GameId`，**必填**）：强类型游戏 ID：「resource ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `resource_id`（`GameId`，**必填**）：强类型游戏 ID：「resource ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampResourcesApi.adjust -->
 #### `CcbCampResourcesApi.adjust(camp, manager, changes)` {#ccbcampresourcesapi-adjust}
@@ -1526,11 +1526,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「调整」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `changes`（`CcbCampResourceChange[]`，**必填**）：列表数组：「变更内容」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `changes`（`CcbCampResourceChange[]`，**必填**）：列表数组：「变更内容」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampResourcesApi.consume -->
 #### `CcbCampResourcesApi.consume(camp, manager, resource_id, amount)` {#ccbcampresourcesapi-consume}
@@ -1538,12 +1538,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「消耗」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `resource_id`（`GameId`，**必填**）：强类型游戏 ID：「resource ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `resource_id`（`GameId`，**必填**）：强类型游戏 ID：「resource ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampResourcesApi.snapshot -->
 #### `CcbCampResourcesApi.snapshot(camp, manager, options)` {#ccbcampresourcesapi-snapshot}
@@ -1551,11 +1551,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `options`（`table<string, integer>`，可选）：映射配置表：「选项」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `options`（`table<string, integer>`，可选）：映射配置表：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbCampSnapshot
 
@@ -1701,12 +1701,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「取消」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampTasksApi.claim -->
 #### `CcbCampTasksApi.claim(camp, manager, worker, token, destination_holder)` {#ccbcamptasksapi-claim}
@@ -1714,13 +1714,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「claim」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
-  - `destination_holder`（`CcbCampRecipeHolder`，**必填**）：字段：「目标位置持有者」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
+    - `destination_holder`（`CcbCampRecipeHolder`，**必填**）：字段：「目标位置持有者」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampTasksApi.complete -->
 #### `CcbCampTasksApi.complete(camp, manager, worker, token)` {#ccbcamptasksapi-complete}
@@ -1728,12 +1728,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「完成」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampTasksApi.create -->
 #### `CcbCampTasksApi.create(camp, manager, worker, kind, descriptor)` {#ccbcamptasksapi-create}
@@ -1741,13 +1741,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「创建」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `kind`（`CcbCampTaskKind`，**必填**）：字段：「类型」。
-  - `descriptor`（`CcbCampResourceWorkDescriptor|CcbCampRecipeWorkDescriptor|CcbCampUpgradeWorkDescriptor`，可选）：选项取值：「描述表」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `kind`（`CcbCampTaskKind`，**必填**）：字段：「类型」。
+    - `descriptor`（`CcbCampResourceWorkDescriptor|CcbCampRecipeWorkDescriptor|CcbCampUpgradeWorkDescriptor`，可选）：选项取值：「描述表」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampTasksApi.get -->
 #### `CcbCampTasksApi.get(camp, manager, worker, token)` {#ccbcamptasksapi-get}
@@ -1755,12 +1755,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampTasksApi.page -->
 #### `CcbCampTasksApi.page(camp, manager, worker, options)` {#ccbcamptasksapi-page}
@@ -1768,12 +1768,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分页」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `options`（`table<string, integer>`，可选）：映射配置表：「选项」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `options`（`table<string, integer>`，可选）：映射配置表：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampTasksApi.recall -->
 #### `CcbCampTasksApi.recall(camp, manager, worker, token)` {#ccbcamptasksapi-recall}
@@ -1781,12 +1781,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「recall」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampTasksApi.resolve -->
 #### `CcbCampTasksApi.resolve(camp, manager, worker, token, destination_holder)` {#ccbcamptasksapi-resolve}
@@ -1794,13 +1794,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「resolve」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
-  - `destination_holder`（`CcbCampRecipeHolder`，可选）：字段：「目标位置持有者」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
+    - `destination_holder`（`CcbCampRecipeHolder`，可选）：字段：「目标位置持有者」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampTasksApi.retry -->
 #### `CcbCampTasksApi.retry(camp, manager, worker, token, destination_holder)` {#ccbcamptasksapi-retry}
@@ -1808,13 +1808,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「retry」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
-  - `destination_holder`（`CcbCampRecipeHolder`，**必填**）：字段：「目标位置持有者」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
+    - `destination_holder`（`CcbCampRecipeHolder`，**必填**）：字段：「目标位置持有者」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampTasksApi.start -->
 #### `CcbCampTasksApi.start(camp, manager, worker, token, requests_or_duration, duration_turns)` {#ccbcamptasksapi-start}
@@ -1822,14 +1822,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「开始」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
-  - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
-  - `requests_or_duration`（`CcbCampRecipeItemRequest[]|integer`，可选）：选项取值：「requests or 时长」。
-  - `duration_turns`（`integer`，可选）：数值配置：「时长回合数」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `token`（`CampTaskToken`，**必填**）：字段：「令牌」。
+    - `requests_or_duration`（`CcbCampRecipeItemRequest[]|integer`，可选）：选项取值：「requests or 时长」。
+    - `duration_turns`（`integer`，可选）：数值配置：「时长回合数」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbCampUpgradeCoreTarget
 
@@ -1975,11 +1975,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分配 worker」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampsApi.create -->
 #### `CcbCampsApi.create(owner_faction, manager, omt_position, name, options)` {#ccbcampsapi-create}
@@ -1987,13 +1987,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「创建」操作。
 
 - **参数**
-  - `owner_faction`（`GameId`，**必填**）：强类型游戏 ID：「所属方派系」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `omt_position`（`TripointCoord`，**必填**）：三维地图坐标：「omt 坐标」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
-  - `options`（`CcbCampCreateOptions`，**必填**）：字段：「选项」。
+    - `owner_faction`（`GameId`，**必填**）：强类型游戏 ID：「所属方派系」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `omt_position`（`TripointCoord`，**必填**）：三维地图坐标：「omt 坐标」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `options`（`CcbCampCreateOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampsApi.get -->
 #### `CcbCampsApi.get(camp, manager)` {#ccbcampsapi-get}
@@ -2001,10 +2001,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampsApi.has_player_owned_camp -->
 #### `CcbCampsApi.has_player_owned_camp()` {#ccbcampsapi-has_player_owned_camp}
@@ -2012,9 +2012,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「玩家 owned 营地」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampsApi.list -->
 #### `CcbCampsApi.list(center, options)` {#ccbcampsapi-list}
@@ -2022,10 +2022,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
-  - `options`（`CcbCampListOptions`，可选）：字段：「选项」。
+    - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
+    - `options`（`CcbCampListOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampsApi.recall_worker -->
 #### `CcbCampsApi.recall_worker(camp, manager, worker)` {#ccbcampsapi-recall_worker}
@@ -2033,11 +2033,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「recall worker」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `worker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「worker」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampsApi.remove -->
 #### `CcbCampsApi.remove(camp, manager)` {#ccbcampsapi-remove}
@@ -2045,10 +2045,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampsApi.rename -->
 #### `CcbCampsApi.rename(camp, manager, name)` {#ccbcampsapi-rename}
@@ -2056,11 +2056,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「rename」操作。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampsApi.set_board_position -->
 #### `CcbCampsApi.set_board_position(camp, manager, position)` {#ccbcampsapi-set_board_position}
@@ -2068,11 +2068,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「board 坐标」。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCampsApi.set_owner -->
 #### `CcbCampsApi.set_owner(camp, manager, owner)` {#ccbcampsapi-set_owner}
@@ -2080,11 +2080,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「所属方」。
 
 - **参数**
-  - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
-  - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
-  - `owner`（`GameId`，**必填**）：强类型游戏 ID：「所属方」。
+    - `camp`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「营地」。
+    - `manager`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「manager」。
+    - `owner`（`GameId`，**必填**）：强类型游戏 ID：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbCharacterActivityStateSnapshot
 
@@ -2792,10 +2792,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「派系信任度」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.add_memorial -->
 #### `CcbCharactersApi.add_memorial(character, male, female)` {#ccbcharactersapi-add_memorial}
@@ -2803,11 +2803,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「纪念记录」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `male`（`string`，**必填**）：文本或 ID：「male」。
-  - `female`（`string`，**必填**）：文本或 ID：「female」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `male`（`string`，**必填**）：文本或 ID：「male」。
+    - `female`（`string`，**必填**）：文本或 ID：「female」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.add_msg_if_player -->
 #### `CcbCharactersApi.add_msg_if_player(character, translated_format, argument)` {#ccbcharactersapi-add_msg_if_player}
@@ -2815,11 +2815,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「消息如果玩家」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `translated_format`（`string`，**必填**）：文本或 ID：「已翻译格式化」。
-  - `argument`（`string`，**必填**）：文本或 ID：「参数」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `translated_format`（`string`，**必填**）：文本或 ID：「已翻译格式化」。
+    - `argument`（`string`，**必填**）：文本或 ID：「参数」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.add_wet -->
 #### `CcbCharactersApi.add_wet(character, amount)` {#ccbcharactersapi-add_wet}
@@ -2827,10 +2827,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「潮湿」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.adjust -->
 #### `CcbCharactersApi.adjust(character, adjustments)` {#ccbcharactersapi-adjust}
@@ -2838,10 +2838,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「调整」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `adjustments`（`CcbCharacterAdjustments`，**必填**）：字段：「调整」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `adjustments`（`CcbCharacterAdjustments`，**必填**）：字段：「调整」。
 - **返回值**
-  - `CcbCharacterAdjustmentResult`：字段。
+    - `CcbCharacterAdjustmentResult`：字段。
 
 <!-- ccb-lua-function:CcbCharactersApi.armor -->
 #### `CcbCharactersApi.armor(character, damage_type, body_part)` {#ccbcharactersapi-armor}
@@ -2849,11 +2849,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「护甲」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `damage_type`（`GameId`，**必填**）：强类型游戏 ID：「伤害类型」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `damage_type`（`GameId`，**必填**）：强类型游戏 ID：「伤害类型」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.attack -->
 #### `CcbCharactersApi.attack(attacker, target, technique, options)` {#ccbcharactersapi-attack}
@@ -2861,12 +2861,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「攻击」操作。
 
 - **参数**
-  - `attacker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「攻击者」。
-  - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
-  - `technique`（`string`，**必填**）：文本或 ID：「招式」。
-  - `options`（`CcbCharacterAttackOptions`，可选）：字段：「选项」。
+    - `attacker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「攻击者」。
+    - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
+    - `technique`（`string`，**必填**）：文本或 ID：「招式」。
+    - `options`（`CcbCharacterAttackOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.avatar -->
 #### `CcbCharactersApi.avatar()` {#ccbcharactersapi-avatar}
@@ -2874,9 +2874,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 获取当前玩家主角的 `GameHandle`（等价于 `ccb.services.handles.avatar()`）。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回主角句柄。
+    - 返回主角句柄。
 
 <!-- ccb-lua-function:CcbCharactersApi.body_parts -->
 #### `CcbCharactersApi.body_parts(character)` {#ccbcharactersapi-body_parts}
@@ -2884,9 +2884,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「身体部件」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbBodyPartsResult`：字段。
+    - `CcbBodyPartsResult`：字段。
 
 <!-- ccb-lua-function:CcbCharactersApi.by_id -->
 #### `CcbCharactersApi.by_id(id)` {#ccbcharactersapi-by_id}
@@ -2894,9 +2894,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「按 ID」操作。
 
 - **参数**
-  - `id`（`integer`，**必填**）：数值配置：「ID」。
+    - `id`（`integer`，**必填**）：数值配置：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.can_see_location -->
 #### `CcbCharactersApi.can_see_location(observer, position)` {#ccbcharactersapi-can_see_location}
@@ -2904,10 +2904,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否可以「看见位置」。
 
 - **参数**
-  - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.cast_spell -->
 #### `CcbCharactersApi.cast_spell(character, spell, options)` {#ccbcharactersapi-cast_spell}
@@ -2915,11 +2915,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「施放法术」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
-  - `options`（`CcbCharacterCastSpellOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
+    - `options`（`CcbCharacterCastSpellOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.choose_body_part -->
 #### `CcbCharactersApi.choose_body_part(character, options)` {#ccbcharactersapi-choose_body_part}
@@ -2927,10 +2927,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择身体部件」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbCharacterBodyPartChoiceOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbCharacterBodyPartChoiceOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.choose_technique -->
 #### `CcbCharactersApi.choose_technique(attacker, target, options)` {#ccbcharactersapi-choose_technique}
@@ -2938,11 +2938,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择招式」操作。
 
 - **参数**
-  - `attacker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「攻击者」。
-  - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
-  - `options`（`CcbTechniqueChoiceOptions`，可选）：字段：「选项」。
+    - `attacker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「攻击者」。
+    - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
+    - `options`（`CcbTechniqueChoiceOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbTechniqueChoiceResult`：字段。
+    - `CcbTechniqueChoiceResult`：字段。
 
 <!-- ccb-lua-function:CcbCharactersApi.consumption_count -->
 #### `CcbCharactersApi.consumption_count(character, item, window)` {#ccbcharactersapi-consumption_count}
@@ -2950,11 +2950,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「consumption 数量」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item`（`GameId`，可选）：强类型游戏 ID：「物品」。
-  - `window`（`TimeDuration`，可选）：时长对象：「window」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item`（`GameId`，可选）：强类型游戏 ID：「物品」。
+    - `window`（`TimeDuration`，可选）：时长对象：「window」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.count_nearby -->
 #### `CcbCharactersApi.count_nearby(origin, observer, options)` {#ccbcharactersapi-count_nearby}
@@ -2962,11 +2962,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 统计「附近」数量。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `observer`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「观察者」。
-  - `options`（`CcbCharacterCountNearbyOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `observer`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「观察者」。
+    - `options`（`CcbCharacterCountNearbyOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.coverage -->
 #### `CcbCharactersApi.coverage(character, body_part)` {#ccbcharactersapi-coverage}
@@ -2974,10 +2974,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「覆盖率」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.damage -->
 #### `CcbCharactersApi.damage(character, damage_type, amount, options)` {#ccbcharactersapi-damage}
@@ -2985,12 +2985,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 对角色造成指定伤害类型和数值的伤害。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
-  - `damage_type`（`GameId`，**必填**）：伤害类型 `GameId`（用 `services.types.id` 构造）。
-  - `amount`（`number`，**必填**）：伤害数值。
-  - `options`（`CcbCharacterDamageOptions`，可选）：可选附加参数（指定部位、无视护甲等）。
+    - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
+    - `damage_type`（`GameId`，**必填**）：伤害类型 `GameId`（用 `services.types.id` 构造）。
+    - `amount`（`number`，**必填**）：伤害数值。
+    - `options`（`CcbCharacterDamageOptions`，可选）：可选附加参数（指定部位、无视护甲等）。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 
 <!-- ccb-lua-function:CcbCharactersApi.die -->
 #### `CcbCharactersApi.die(character, options)` {#ccbcharactersapi-die}
@@ -2998,10 +2998,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「死亡」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbCharacterDieOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbCharacterDieOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.drop_weapon -->
 #### `CcbCharactersApi.drop_weapon(character)` {#ccbcharactersapi-drop_weapon}
@@ -3009,9 +3009,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「丢弃武器」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.emit -->
 #### `CcbCharactersApi.emit(character, emission, chance)` {#ccbcharactersapi-emit}
@@ -3019,11 +3019,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「释放」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `emission`（`string`，**必填**）：文本或 ID：「释放物」。
-  - `chance`（`number`，可选）：数值配置：「概率」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `emission`（`string`，**必填**）：文本或 ID：「释放物」。
+    - `chance`（`number`，可选）：数值配置：「概率」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.enchantment_value -->
 #### `CcbCharactersApi.enchantment_value(character, key, base)` {#ccbcharactersapi-enchantment_value}
@@ -3031,11 +3031,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「附魔值」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `base`（`number`，可选）：数值配置：「基础」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `base`（`number`，可选）：数值配置：「基础」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.explosion -->
 #### `CcbCharactersApi.explosion(character, options)` {#ccbcharactersapi-explosion}
@@ -3043,10 +3043,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「爆炸」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbCharacterExplosionOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbCharacterExplosionOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.get_gender -->
 #### `CcbCharactersApi.get_gender(character)` {#ccbcharactersapi-get_gender}
@@ -3054,9 +3054,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「gender」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbCharacterGenderResult`：字段。
+    - `CcbCharacterGenderResult`：字段。
 
 <!-- ccb-lua-function:CcbCharactersApi.has_flag -->
 #### `CcbCharactersApi.has_flag(character, flag)` {#ccbcharactersapi-has_flag}
@@ -3064,10 +3064,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「标记」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.has_part_temp -->
 #### `CcbCharactersApi.has_part_temp(character, body_part, minimum)` {#ccbcharactersapi-has_part_temp}
@@ -3075,11 +3075,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「部件温度」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
-  - `minimum`（`number`，**必填**）：数值配置：「最小」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `minimum`（`number`，**必填**）：数值配置：「最小」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.has_profession -->
 #### `CcbCharactersApi.has_profession(character, profession_id)` {#ccbcharactersapi-has_profession}
@@ -3087,10 +3087,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「职业」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `profession_id`（`string`，**必填**）：文本或 ID：「职业 ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `profession_id`（`string`，**必填**）：文本或 ID：「职业 ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.heal -->
 #### `CcbCharactersApi.heal(character, body_part, amount)` {#ccbcharactersapi-heal}
@@ -3098,11 +3098,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「治疗」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbHealingResult`：字段。
+    - `CcbHealingResult`：字段。
 
 <!-- ccb-lua-function:CcbCharactersApi.heal_all -->
 #### `CcbCharactersApi.heal_all(character, amount)` {#ccbcharactersapi-heal_all}
@@ -3110,10 +3110,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给角色的所有身体部位统一回复指定血量。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
-  - `amount`（`integer`，**必填**）：回复血量整数。
+    - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
+    - `amount`（`integer`，**必填**）：回复血量整数。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 - **常见用法**（给角色全身回复 10 点血）
 
   ```lua
@@ -3130,10 +3130,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生命值」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.hp_group -->
 #### `CcbCharactersApi.hp_group(character, group)` {#ccbcharactersapi-hp_group}
@@ -3141,10 +3141,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生命值分组」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `group`（`'ALL'|'ALL_MAJOR'|'ALL_MINOR'`，**必填**）：选项取值：「分组」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `group`（`'ALL'|'ALL_MAJOR'|'ALL_MINOR'`，**必填**）：选项取值：「分组」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.hp_max -->
 #### `CcbCharactersApi.hp_max(character, body_part)` {#ccbcharactersapi-hp_max}
@@ -3152,10 +3152,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生命值最大」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.hurt_all -->
 #### `CcbCharactersApi.hurt_all(character, amount)` {#ccbcharactersapi-hurt_all}
@@ -3163,10 +3163,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「hurt all」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.intimidation -->
 #### `CcbCharactersApi.intimidation(character)` {#ccbcharactersapi-intimidation}
@@ -3174,9 +3174,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「intimidation」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.is_alive -->
 #### `CcbCharactersApi.is_alive(character)` {#ccbcharactersapi-is_alive}
@@ -3184,9 +3184,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「alive」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.is_in_vehicle -->
 #### `CcbCharactersApi.is_in_vehicle(character)` {#ccbcharactersapi-is_in_vehicle}
@@ -3194,9 +3194,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「内载具」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.is_safe -->
 #### `CcbCharactersApi.is_safe(character)` {#ccbcharactersapi-is_safe}
@@ -3204,9 +3204,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「安全」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.is_underwater -->
 #### `CcbCharactersApi.is_underwater(character)` {#ccbcharactersapi-is_underwater}
@@ -3214,9 +3214,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「underwater」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.kill_experience -->
 #### `CcbCharactersApi.kill_experience(character)` {#ccbcharactersapi-kill_experience}
@@ -3224,9 +3224,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「击杀 experience」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.knockback -->
 #### `CcbCharactersApi.knockback(creature, options)` {#ccbcharactersapi-knockback}
@@ -3234,10 +3234,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「knockback」操作。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `options`（`CcbCharacterKnockbackOptions`，可选）：字段：「选项」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `options`（`CcbCharacterKnockbackOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.limb_score -->
 #### `CcbCharactersApi.limb_score(character, score, body_part_type)` {#ccbcharactersapi-limb_score}
@@ -3245,11 +3245,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「limb 得分」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `score`（`GameId`，**必填**）：强类型游戏 ID：「得分」。
-  - `body_part_type`（`string`，可选）：文本或 ID：「身体部件类型」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `score`（`GameId`，**必填**）：强类型游戏 ID：「得分」。
+    - `body_part_type`（`string`，可选）：文本或 ID：「身体部件类型」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.modify_attributes -->
 #### `CcbCharactersApi.modify_attributes(character, deltas)` {#ccbcharactersapi-modify_attributes}
@@ -3257,10 +3257,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「属性」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `deltas`（`CcbCharacterAttributeMutation`，**必填**）：字段：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `deltas`（`CcbCharacterAttributeMutation`，**必填**）：字段：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.modify_kill_xp -->
 #### `CcbCharactersApi.modify_kill_xp(character, delta)` {#ccbcharactersapi-modify_kill_xp}
@@ -3268,10 +3268,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「击杀 xp」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.nearby -->
 #### `CcbCharactersApi.nearby(observer, options)` {#ccbcharactersapi-nearby}
@@ -3279,10 +3279,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「附近」操作。
 
 - **参数**
-  - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
-  - `options`（`CcbCharacterNearbyOptions`，可选）：字段：「选项」。
+    - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
+    - `options`（`CcbCharacterNearbyOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbCharacterNearbyPage|CcbResult`：选项取值。
+    - `CcbCharacterNearbyPage|CcbResult`：选项取值。
 
 <!-- ccb-lua-function:CcbCharactersApi.open_topic -->
 #### `CcbCharactersApi.open_topic(character, topic)` {#ccbcharactersapi-open_topic}
@@ -3290,10 +3290,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开对话主题」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `topic`（`string`，**必填**）：文本或 ID：「对话主题」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `topic`（`string`，**必填**）：文本或 ID：「对话主题」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.pick_body_part -->
 #### `CcbCharactersApi.pick_body_part(character, options)` {#ccbcharactersapi-pick_body_part}
@@ -3301,10 +3301,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「pick 身体部件」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbCharacterBodyPartPickOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbCharacterBodyPartPickOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.prevent_death -->
 #### `CcbCharactersApi.prevent_death(character)` {#ccbcharactersapi-prevent_death}
@@ -3312,9 +3312,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「prevent 死亡」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.random_body_part -->
 #### `CcbCharactersApi.random_body_part(character, main_parts_only)` {#ccbcharactersapi-random_body_part}
@@ -3322,10 +3322,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「随机身体部件」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `main_parts_only`（`boolean`，可选）：布尔开关：「main 部件仅」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `main_parts_only`（`boolean`，可选）：布尔开关：「main 部件仅」。
 - **返回值**
-  - `CcbBodyPartIdResult`：字段。
+    - `CcbBodyPartIdResult`：字段。
 
 <!-- ccb-lua-function:CcbCharactersApi.ranged_attack -->
 #### `CcbCharactersApi.ranged_attack(attacker, target)` {#ccbcharactersapi-ranged_attack}
@@ -3333,10 +3333,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「ranged 攻击」操作。
 
 - **参数**
-  - `attacker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「攻击者」。
-  - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
+    - `attacker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「攻击者」。
+    - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.recalculate_enchantments -->
 #### `CcbCharactersApi.recalculate_enchantments(character)` {#ccbcharactersapi-recalculate_enchantments}
@@ -3344,9 +3344,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「recalculate enchantments」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.set_attributes -->
 #### `CcbCharactersApi.set_attributes(character, values)` {#ccbcharactersapi-set_attributes}
@@ -3354,10 +3354,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「属性」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `values`（`CcbCharacterAttributeMutation`，**必填**）：字段：「数值」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `values`（`CcbCharacterAttributeMutation`，**必填**）：字段：「数值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.set_demographics -->
 #### `CcbCharactersApi.set_demographics(character, updates)` {#ccbcharactersapi-set_demographics}
@@ -3365,10 +3365,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「demographics」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `updates`（`CcbCharacterDemographicsUpdate`，**必填**）：字段：「updates」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `updates`（`CcbCharacterDemographicsUpdate`，**必填**）：字段：「updates」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.set_faction_relationship -->
 #### `CcbCharactersApi.set_faction_relationship(source, target, relationship, enabled)` {#ccbcharactersapi-set_faction_relationship}
@@ -3376,12 +3376,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「派系 relationship」。
 
 - **参数**
-  - `source`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「来源」。
-  - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
-  - `relationship`（`string`，**必填**）：文本或 ID：「relationship」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `source`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「来源」。
+    - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
+    - `relationship`（`string`，**必填**）：文本或 ID：「relationship」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.set_gender -->
 #### `CcbCharactersApi.set_gender(character, gender)` {#ccbcharactersapi-set_gender}
@@ -3389,10 +3389,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「gender」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `gender`（`CcbCharacterGender`，**必填**）：字段：「gender」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `gender`（`CcbCharacterGender`，**必填**）：字段：「gender」。
 - **返回值**
-  - `CcbCharacterSetGenderResult`：字段。
+    - `CcbCharacterSetGenderResult`：字段。
 
 <!-- ccb-lua-function:CcbCharactersApi.set_hp -->
 #### `CcbCharactersApi.set_hp(character, body_part, hp, native_fallback)` {#ccbcharactersapi-set_hp}
@@ -3400,12 +3400,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「生命值」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
-  - `hp`（`integer`，**必填**）：数值配置：「生命值」。
-  - `native_fallback`（`boolean`，可选）：布尔开关：「原生默认值」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `hp`（`integer`，**必填**）：数值配置：「生命值」。
+    - `native_fallback`（`boolean`，可选）：布尔开关：「原生默认值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.set_hp_group -->
 #### `CcbCharactersApi.set_hp_group(character, group, hp)` {#ccbcharactersapi-set_hp_group}
@@ -3413,11 +3413,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「生命值分组」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `group`（`'ALL'|'ALL_MAJOR'|'ALL_MINOR'`，**必填**）：选项取值：「分组」。
-  - `hp`（`integer`，**必填**）：数值配置：「生命值」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `group`（`'ALL'|'ALL_MAJOR'|'ALL_MINOR'`，**必填**）：选项取值：「分组」。
+    - `hp`（`integer`，**必填**）：数值配置：「生命值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.set_kill_xp -->
 #### `CcbCharactersApi.set_kill_xp(character, value)` {#ccbcharactersapi-set_kill_xp}
@@ -3425,10 +3425,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「击杀 xp」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.set_movement_mode -->
 #### `CcbCharactersApi.set_movement_mode(character, mode)` {#ccbcharactersapi-set_movement_mode}
@@ -3436,10 +3436,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「移动模式」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mode`（`GameId`，**必填**）：强类型游戏 ID：「模式」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mode`（`GameId`，**必填**）：强类型游戏 ID：「模式」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCharactersApi.snapshot -->
 #### `CcbCharactersApi.snapshot(character, body_part_limit)` {#ccbcharactersapi-snapshot}
@@ -3447,10 +3447,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取角色的血量、部位与核心属性快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
-  - `body_part_limit`（`integer`，可选）：可选的身体部位返回数量上限。
+    - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
+    - `body_part_limit`（`integer`，可选）：可选的身体部位返回数量上限。
 - **返回值**
-  - 返回 `CcbResult`，成功时 `value` 为角色快照表。
+    - 返回 `CcbResult`，成功时 `value` 为角色快照表。
 - **常见用法**（安全读取角色状态快照）
 
   ```lua
@@ -3469,10 +3469,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「training offers」操作。
 
 - **参数**
-  - `trainer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「trainer」。
-  - `student`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「student」。
+    - `trainer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「trainer」。
+    - `student`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「student」。
 - **返回值**
-  - `CcbCharacterTrainingOffersResult`：字段。
+    - `CcbCharacterTrainingOffersResult`：字段。
 
 ### CcbColorGradingMask
 
@@ -3504,9 +3504,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 ### CcbCoordsApi
 
@@ -3529,11 +3529,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「矩形区域」操作。
 
 - **参数**
-  - `from`（`TripointCoord`，**必填**）：三维地图坐标：「起始」。
-  - `to`（`TripointCoord`，**必填**）：三维地图坐标：「到」。
-  - `max_points`（`integer`，**必填**）：数值配置：「最大点列表」。
+    - `from`（`TripointCoord`，**必填**）：三维地图坐标：「起始」。
+    - `to`（`TripointCoord`，**必填**）：三维地图坐标：「到」。
+    - `max_points`（`integer`，**必填**）：数值配置：「最大点列表」。
 - **返回值**
-  - `TripointCoord[]`：列表数组。
+    - `TripointCoord[]`：列表数组。
 
 <!-- ccb-lua-function:CcbCoordsApi.kinds -->
 #### `CcbCoordsApi.kinds()` {#ccbcoordsapi-kinds}
@@ -3541,9 +3541,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型列表」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 <!-- ccb-lua-function:CcbCoordsApi.line -->
 #### `CcbCoordsApi.line(from, to, max_points)` {#ccbcoordsapi-line}
@@ -3551,11 +3551,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「连线」操作。
 
 - **参数**
-  - `from`（`PointCoord|TripointCoord`，**必填**）：选项取值：「起始」。
-  - `to`（`PointCoord|TripointCoord`，**必填**）：选项取值：「到」。
-  - `max_points`（`integer`，**必填**）：数值配置：「最大点列表」。
+    - `from`（`PointCoord|TripointCoord`，**必填**）：选项取值：「起始」。
+    - `to`（`PointCoord|TripointCoord`，**必填**）：选项取值：「到」。
+    - `max_points`（`integer`，**必填**）：数值配置：「最大点列表」。
 - **返回值**
-  - `(PointCoord|TripointCoord)[]`：列表数组。
+    - `(PointCoord|TripointCoord)[]`：列表数组。
 
 <!-- ccb-lua-function:CcbCoordsApi.point -->
 #### `CcbCoordsApi.point(origin, scale, x, y)` {#ccbcoordsapi-point}
@@ -3563,12 +3563,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点」操作。
 
 - **参数**
-  - `origin`（`string`，**必填**）：文本或 ID：「原点」。
-  - `scale`（`string`，**必填**）：文本或 ID：「比例尺」。
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `origin`（`string`，**必填**）：文本或 ID：「原点」。
+    - `scale`（`string`，**必填**）：文本或 ID：「比例尺」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_ms -->
 #### `CcbCoordsApi.point_abs_ms(x, y)` {#ccbcoordsapi-point_abs_ms}
@@ -3576,10 +3576,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点绝对 ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_om -->
 #### `CcbCoordsApi.point_abs_om(x, y)` {#ccbcoordsapi-point_abs_om}
@@ -3587,10 +3587,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点绝对 om」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_omt -->
 #### `CcbCoordsApi.point_abs_omt(x, y)` {#ccbcoordsapi-point_abs_omt}
@@ -3598,10 +3598,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点绝对 omt」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_seg -->
 #### `CcbCoordsApi.point_abs_seg(x, y)` {#ccbcoordsapi-point_abs_seg}
@@ -3609,10 +3609,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点绝对 seg」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_sm -->
 #### `CcbCoordsApi.point_abs_sm(x, y)` {#ccbcoordsapi-point_abs_sm}
@@ -3620,10 +3620,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点绝对 sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_bub_ms -->
 #### `CcbCoordsApi.point_bub_ms(x, y)` {#ccbcoordsapi-point_bub_ms}
@@ -3631,10 +3631,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 bub ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_bub_sm -->
 #### `CcbCoordsApi.point_bub_sm(x, y)` {#ccbcoordsapi-point_bub_sm}
@@ -3642,10 +3642,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 bub sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_om_ms -->
 #### `CcbCoordsApi.point_om_ms(x, y)` {#ccbcoordsapi-point_om_ms}
@@ -3653,10 +3653,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 om ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_om_omt -->
 #### `CcbCoordsApi.point_om_omt(x, y)` {#ccbcoordsapi-point_om_omt}
@@ -3664,10 +3664,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 om omt」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_om_sm -->
 #### `CcbCoordsApi.point_om_sm(x, y)` {#ccbcoordsapi-point_om_sm}
@@ -3675,10 +3675,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 om sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_omt_ms -->
 #### `CcbCoordsApi.point_omt_ms(x, y)` {#ccbcoordsapi-point_omt_ms}
@@ -3686,10 +3686,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 omt ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_omt_sm -->
 #### `CcbCoordsApi.point_omt_sm(x, y)` {#ccbcoordsapi-point_omt_sm}
@@ -3697,10 +3697,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 omt sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_ms -->
 #### `CcbCoordsApi.point_rel_ms(x, y)` {#ccbcoordsapi-point_rel_ms}
@@ -3708,10 +3708,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 rel ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_om -->
 #### `CcbCoordsApi.point_rel_om(x, y)` {#ccbcoordsapi-point_rel_om}
@@ -3719,10 +3719,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 rel om」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_omt -->
 #### `CcbCoordsApi.point_rel_omt(x, y)` {#ccbcoordsapi-point_rel_omt}
@@ -3730,10 +3730,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 rel omt」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_seg -->
 #### `CcbCoordsApi.point_rel_seg(x, y)` {#ccbcoordsapi-point_rel_seg}
@@ -3741,10 +3741,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 rel seg」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_sm -->
 #### `CcbCoordsApi.point_rel_sm(x, y)` {#ccbcoordsapi-point_rel_sm}
@@ -3752,10 +3752,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 rel sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.point_sm_ms -->
 #### `CcbCoordsApi.point_sm_ms(x, y)` {#ccbcoordsapi-point_sm_ms}
@@ -3763,10 +3763,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点 sm ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `PointCoord`：二维地图坐标。
+    - `PointCoord`：二维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.project_combine -->
 #### `CcbCoordsApi.project_combine(coarse, remainder)` {#ccbcoordsapi-project_combine}
@@ -3774,10 +3774,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「投影合并」操作。
 
 - **参数**
-  - `coarse`（`PointCoord|TripointCoord`，**必填**）：选项取值：「coarse」。
-  - `remainder`（`PointCoord|TripointCoord`，**必填**）：选项取值：「remainder」。
+    - `coarse`（`PointCoord|TripointCoord`，**必填**）：选项取值：「coarse」。
+    - `remainder`（`PointCoord|TripointCoord`，**必填**）：选项取值：「remainder」。
 - **返回值**
-  - `PointCoord|TripointCoord`：选项取值。
+    - `PointCoord|TripointCoord`：选项取值。
 
 <!-- ccb-lua-function:CcbCoordsApi.project_remain -->
 #### `CcbCoordsApi.project_remain(value, scale)` {#ccbcoordsapi-project_remain}
@@ -3785,10 +3785,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「投影余数」操作。
 
 - **参数**
-  - `value`（`PointCoord|TripointCoord`，**必填**）：选项取值：「值」。
-  - `scale`（`string`，**必填**）：文本或 ID：「比例尺」。
+    - `value`（`PointCoord|TripointCoord`，**必填**）：选项取值：「值」。
+    - `scale`（`string`，**必填**）：文本或 ID：「比例尺」。
 - **返回值**
-  - `PointCoord|TripointCoord`：选项取值。
+    - `PointCoord|TripointCoord`：选项取值。
 
 <!-- ccb-lua-function:CcbCoordsApi.project_to -->
 #### `CcbCoordsApi.project_to(value, scale)` {#ccbcoordsapi-project_to}
@@ -3796,10 +3796,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「投影到」操作。
 
 - **参数**
-  - `value`（`PointCoord|TripointCoord`，**必填**）：选项取值：「值」。
-  - `scale`（`string`，**必填**）：文本或 ID：「比例尺」。
+    - `value`（`PointCoord|TripointCoord`，**必填**）：选项取值：「值」。
+    - `scale`（`string`，**必填**）：文本或 ID：「比例尺」。
 - **返回值**
-  - `PointCoord|TripointCoord`：选项取值。
+    - `PointCoord|TripointCoord`：选项取值。
 
 <!-- ccb-lua-function:CcbCoordsApi.rectangle -->
 #### `CcbCoordsApi.rectangle(from, to, max_points)` {#ccbcoordsapi-rectangle}
@@ -3807,11 +3807,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「rectangle」操作。
 
 - **参数**
-  - `from`（`PointCoord`，**必填**）：二维地图坐标：「起始」。
-  - `to`（`PointCoord`，**必填**）：二维地图坐标：「到」。
-  - `max_points`（`integer`，**必填**）：数值配置：「最大点列表」。
+    - `from`（`PointCoord`，**必填**）：二维地图坐标：「起始」。
+    - `to`（`PointCoord`，**必填**）：二维地图坐标：「到」。
+    - `max_points`（`integer`，**必填**）：数值配置：「最大点列表」。
 - **返回值**
-  - `PointCoord[]`：列表数组。
+    - `PointCoord[]`：列表数组。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint -->
 #### `CcbCoordsApi.tripoint(origin, scale, x, y, z)` {#ccbcoordsapi-tripoint}
@@ -3819,13 +3819,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标」操作。
 
 - **参数**
-  - `origin`（`string`，**必填**）：文本或 ID：「原点」。
-  - `scale`（`string`，**必填**）：文本或 ID：「比例尺」。
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `origin`（`string`，**必填**）：文本或 ID：「原点」。
+    - `scale`（`string`，**必填**）：文本或 ID：「比例尺」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_ms -->
 #### `CcbCoordsApi.tripoint_abs_ms(x, y, z)` {#ccbcoordsapi-tripoint_abs_ms}
@@ -3833,11 +3833,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标绝对 ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_om -->
 #### `CcbCoordsApi.tripoint_abs_om(x, y, z)` {#ccbcoordsapi-tripoint_abs_om}
@@ -3845,11 +3845,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标绝对 om」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_omt -->
 #### `CcbCoordsApi.tripoint_abs_omt(x, y, z)` {#ccbcoordsapi-tripoint_abs_omt}
@@ -3857,11 +3857,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标绝对 omt」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_seg -->
 #### `CcbCoordsApi.tripoint_abs_seg(x, y, z)` {#ccbcoordsapi-tripoint_abs_seg}
@@ -3869,11 +3869,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标绝对 seg」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_sm -->
 #### `CcbCoordsApi.tripoint_abs_sm(x, y, z)` {#ccbcoordsapi-tripoint_abs_sm}
@@ -3881,11 +3881,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标绝对 sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_bub_ms -->
 #### `CcbCoordsApi.tripoint_bub_ms(x, y, z)` {#ccbcoordsapi-tripoint_bub_ms}
@@ -3893,11 +3893,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 bub ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_bub_sm -->
 #### `CcbCoordsApi.tripoint_bub_sm(x, y, z)` {#ccbcoordsapi-tripoint_bub_sm}
@@ -3905,11 +3905,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 bub sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_om_ms -->
 #### `CcbCoordsApi.tripoint_om_ms(x, y, z)` {#ccbcoordsapi-tripoint_om_ms}
@@ -3917,11 +3917,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 om ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_om_omt -->
 #### `CcbCoordsApi.tripoint_om_omt(x, y, z)` {#ccbcoordsapi-tripoint_om_omt}
@@ -3929,11 +3929,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 om omt」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_om_sm -->
 #### `CcbCoordsApi.tripoint_om_sm(x, y, z)` {#ccbcoordsapi-tripoint_om_sm}
@@ -3941,11 +3941,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 om sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_omt_ms -->
 #### `CcbCoordsApi.tripoint_omt_ms(x, y, z)` {#ccbcoordsapi-tripoint_omt_ms}
@@ -3953,11 +3953,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 omt ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_omt_sm -->
 #### `CcbCoordsApi.tripoint_omt_sm(x, y, z)` {#ccbcoordsapi-tripoint_omt_sm}
@@ -3965,11 +3965,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 omt sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_ms -->
 #### `CcbCoordsApi.tripoint_rel_ms(x, y, z)` {#ccbcoordsapi-tripoint_rel_ms}
@@ -3977,11 +3977,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 rel ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_om -->
 #### `CcbCoordsApi.tripoint_rel_om(x, y, z)` {#ccbcoordsapi-tripoint_rel_om}
@@ -3989,11 +3989,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 rel om」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_omt -->
 #### `CcbCoordsApi.tripoint_rel_omt(x, y, z)` {#ccbcoordsapi-tripoint_rel_omt}
@@ -4001,11 +4001,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 rel omt」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_seg -->
 #### `CcbCoordsApi.tripoint_rel_seg(x, y, z)` {#ccbcoordsapi-tripoint_rel_seg}
@@ -4013,11 +4013,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 rel seg」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_sm -->
 #### `CcbCoordsApi.tripoint_rel_sm(x, y, z)` {#ccbcoordsapi-tripoint_rel_sm}
@@ -4025,11 +4025,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 rel sm」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_sm_ms -->
 #### `CcbCoordsApi.tripoint_sm_ms(x, y, z)` {#ccbcoordsapi-tripoint_sm_ms}
@@ -4037,11 +4037,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「三维坐标 sm ms」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `z`（`integer`，**必填**）：数值配置：「z」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `z`（`integer`，**必填**）：数值配置：「z」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 ### CcbCraftingApi
 
@@ -4058,12 +4058,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「开始」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `recipe`（`GameId`，**必填**）：强类型游戏 ID：「配方」。
-  - `batch`（`integer`，可选）：数值配置：「批量」。
-  - `continue_while_possible`（`boolean`，可选）：布尔开关：「continue while possible」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `recipe`（`GameId`，**必填**）：强类型游戏 ID：「配方」。
+    - `batch`（`integer`，可选）：数值配置：「批量」。
+    - `continue_while_possible`（`boolean`，可选）：布尔开关：「continue while possible」。
 - **返回值**
-  - `CcbCraftingStartResult`：字段。
+    - `CcbCraftingStartResult`：字段。
 
 ### CcbCraftingStartResult
 
@@ -4251,10 +4251,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「at」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `allow_hallucination`（`boolean`，可选）：布尔开关：「允许幻觉」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `allow_hallucination`（`boolean`，可选）：布尔开关：「允许幻觉」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.avatar -->
 #### `CcbCreaturesApi.avatar()` {#ccbcreaturesapi-avatar}
@@ -4262,9 +4262,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「主角」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameHandle`：临时引用编号（`GameHandle`）。
+    - `GameHandle`：临时引用编号（`GameHandle`）。
 
 <!-- ccb-lua-function:CcbCreaturesApi.can_see -->
 #### `CcbCreaturesApi.can_see(observer, target)` {#ccbcreaturesapi-can_see}
@@ -4272,10 +4272,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否可以「看见」。
 
 - **参数**
-  - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
-  - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
+    - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
+    - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.damage -->
 #### `CcbCreaturesApi.damage(target, damage_type, amount, options)` {#ccbcreaturesapi-damage}
@@ -4283,12 +4283,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 对任意生物（玩家、NPC 或怪物）造成伤害。
 
 - **参数**
-  - `target`（`GameHandle`，**必填**）：目标生物 `GameHandle`。
-  - `damage_type`（`GameId`，**必填**）：伤害类型 `GameId`。
-  - `amount`（`number`，**必填**）：伤害数值。
-  - `options`（`CcbCreatureDamageOptions`，可选）：可选参数。
+    - `target`（`GameHandle`，**必填**）：目标生物 `GameHandle`。
+    - `damage_type`（`GameId`，**必填**）：伤害类型 `GameId`。
+    - `amount`（`number`，**必填**）：伤害数值。
+    - `options`（`CcbCreatureDamageOptions`，可选）：可选参数。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.get_color_grading_mask -->
 #### `CcbCreaturesApi.get_color_grading_mask(handle)` {#ccbcreaturesapi-get_color_grading_mask}
@@ -4296,9 +4296,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「颜色分级遮罩」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_body_type -->
 #### `CcbCreaturesApi.has_body_type(creature, body_type)` {#ccbcreaturesapi-has_body_type}
@@ -4306,10 +4306,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「身体类型」。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `body_type`（`string`，**必填**）：文本或 ID：「身体类型」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `body_type`（`string`，**必填**）：文本或 ID：「身体类型」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_flag -->
 #### `CcbCreaturesApi.has_flag(creature, flag)` {#ccbcreaturesapi-has_flag}
@@ -4317,10 +4317,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「标记」。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_flag_text -->
 #### `CcbCreaturesApi.has_flag_text(creature, flag)` {#ccbcreaturesapi-has_flag_text}
@@ -4328,10 +4328,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「标记文本」。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_line_of_sight -->
 #### `CcbCreaturesApi.has_line_of_sight(observer, target)` {#ccbcreaturesapi-has_line_of_sight}
@@ -4339,10 +4339,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「连线的视线」。
 
 - **参数**
-  - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
-  - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
+    - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
+    - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_species -->
 #### `CcbCreaturesApi.has_species(creature, species)` {#ccbcreaturesapi-has_species}
@@ -4350,10 +4350,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「物种」。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `species`（`GameId`，**必填**）：强类型游戏 ID：「物种」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `species`（`GameId`，**必填**）：强类型游戏 ID：「物种」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.heal -->
 #### `CcbCreaturesApi.heal(target, body_part, amount)` {#ccbcreaturesapi-heal}
@@ -4361,11 +4361,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「治疗」操作。
 
 - **参数**
-  - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbHealingResult`：字段。
+    - `CcbHealingResult`：字段。
 
 <!-- ccb-lua-function:CcbCreaturesApi.nearby -->
 #### `CcbCreaturesApi.nearby(observer, options)` {#ccbcreaturesapi-nearby}
@@ -4373,10 +4373,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 查询某只生物周围一定半径内的其他生物列表。
 
 - **参数**
-  - `observer`（`GameHandle`，**必填**）：作为中心点的生物 `GameHandle`。
-  - `options`（`CcbCreatureNearbyOptions`，可选）：筛选条件（`radius`、`kind` 等）。
+    - `observer`（`GameHandle`，**必填**）：作为中心点的生物 `GameHandle`。
+    - `options`（`CcbCreatureNearbyOptions`，可选）：筛选条件（`radius`、`kind` 等）。
 - **返回值**
-  - 注意：成功时直接返回含 `items` 的列表表；仅出错时返回 `{ ok = false, error = ... }`。
+    - 注意：成功时直接返回含 `items` 的列表表；仅出错时返回 `{ ok = false, error = ... }`。
 - **常见用法**（查找主角周围 12 格内的怪物）
 
   ```lua
@@ -4396,9 +4396,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「玩家是否能看见」操作。
 
 - **参数**
-  - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
+    - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.set_color_grading_mask -->
 #### `CcbCreaturesApi.set_color_grading_mask(handle, mask)` {#ccbcreaturesapi-set_color_grading_mask}
@@ -4406,10 +4406,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「颜色分级遮罩」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `mask`（`CcbColorGradingMask`，可选）：字段：「遮罩」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `mask`（`CcbColorGradingMask`，可选）：字段：「遮罩」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.snapshot -->
 #### `CcbCreaturesApi.snapshot(handle)` {#ccbcreaturesapi-snapshot}
@@ -4417,9 +4417,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbCreaturesApi.visible_monsters -->
 #### `CcbCreaturesApi.visible_monsters(observer, direction)` {#ccbcreaturesapi-visible_monsters}
@@ -4427,10 +4427,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「可见怪物」操作。
 
 - **参数**
-  - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
-  - `direction`（`string`，**必填**）：文本或 ID：「方向」。
+    - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
+    - `direction`（`string`，**必填**）：文本或 ID：「方向」。
 - **返回值**
-  - `CcbVisibleMonsterSummary|CcbResult`：选项取值。
+    - `CcbVisibleMonsterSummary|CcbResult`：选项取值。
 
 <!-- ccb-lua-function:CcbCreaturesApi.volume_ml -->
 #### `CcbCreaturesApi.volume_ml(creature)` {#ccbcreaturesapi-volume_ml}
@@ -4438,9 +4438,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「体积毫升」操作。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbDamageResult
 
@@ -4616,12 +4616,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给角色或怪物添加一个状态效果（Buff 或负面效果）。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：目标生物 `GameHandle`。
-  - `effect`（`GameId`，**必填**）：效果类型 `GameId`。
-  - `duration`（`TimeDuration`，**必填**）：持续时间 `TimeDuration`（可用 `services.time.duration_from_turns` 生成）。
-  - `options`（`CcbEffectAddOptions`，可选）：可选配置（如 `intensity` 强度、部位 `body_part`）。
+    - `creature`（`GameHandle`，**必填**）：目标生物 `GameHandle`。
+    - `effect`（`GameId`，**必填**）：效果类型 `GameId`。
+    - `duration`（`TimeDuration`，**必填**）：持续时间 `TimeDuration`（可用 `services.time.duration_from_turns` 生成）。
+    - `options`（`CcbEffectAddOptions`，可选）：可选配置（如 `intensity` 强度、部位 `body_part`）。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 - **常见用法**（给主角加一个持续 30 回合的状态效果）
 
   ```lua
@@ -4639,12 +4639,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「强度」。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
-  - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbEffectsApi.exact_intensity -->
 #### `CcbEffectsApi.exact_intensity(creature, effect, body_part)` {#ccbeffectsapi-exact_intensity}
@@ -4652,11 +4652,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「精确强度」操作。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
-  - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
+    - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbEffectsApi.get -->
 #### `CcbEffectsApi.get(creature, effect, body_part)` {#ccbeffectsapi-get}
@@ -4664,11 +4664,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
-  - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
+    - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbEffectSnapshotResult`：字段。
+    - `CcbEffectSnapshotResult`：字段。
 
 <!-- ccb-lua-function:CcbEffectsApi.has -->
 #### `CcbEffectsApi.has(creature, effect, body_part, intensity)` {#ccbeffectsapi-has}
@@ -4676,12 +4676,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断目标生物当前是否带着指定状态效果（可限定部位和最低强度）。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：目标生物 `GameHandle`。
-  - `effect`（`GameId`，**必填**）：效果类型 `GameId`。
-  - `body_part`（`GameId`，可选）：可选部位筛选。
-  - `intensity`（`number`，可选）：可选最低强度。
+    - `creature`（`GameHandle`，**必填**）：目标生物 `GameHandle`。
+    - `effect`（`GameId`，**必填**）：效果类型 `GameId`。
+    - `body_part`（`GameId`，可选）：可选部位筛选。
+    - `intensity`（`number`，可选）：可选最低强度。
 - **返回值**
-  - 返回 `CcbResult`（`value` 为布尔值）。
+    - 返回 `CcbResult`（`value` 为布尔值）。
 
 <!-- ccb-lua-function:CcbEffectsApi.list -->
 #### `CcbEffectsApi.list(creature, limit)` {#ccbeffectsapi-list}
@@ -4689,10 +4689,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbEffectsApi.remove -->
 #### `CcbEffectsApi.remove(creature, effect, body_part)` {#ccbeffectsapi-remove}
@@ -4700,11 +4700,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除目标生物身上的指定状态效果。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：目标生物 `GameHandle`。
-  - `effect`（`GameId`，**必填**）：效果类型 `GameId`。
-  - `body_part`（`GameId`，可选）：可选部位筛选。
+    - `creature`（`GameHandle`，**必填**）：目标生物 `GameHandle`。
+    - `effect`（`GameId`，**必填**）：效果类型 `GameId`。
+    - `body_part`（`GameId`，可选）：可选部位筛选。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 
 <!-- ccb-lua-function:CcbEffectsApi.remove_with_pain_delta -->
 #### `CcbEffectsApi.remove_with_pain_delta(character, effect, delta, options)` {#ccbeffectsapi-remove_with_pain_delta}
@@ -4712,12 +4712,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「带疼痛变化量」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
-  - `options`（`CcbEffectRemovePainDeltaOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `options`（`CcbEffectRemovePainDeltaOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbEffectsApi.update -->
 #### `CcbEffectsApi.update(creature, effect, options)` {#ccbeffectsapi-update}
@@ -4725,11 +4725,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「更新」操作。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
-  - `options`（`CcbEffectUpdateOptions`，**必填**）：字段：「选项」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `effect`（`GameId`，**必填**）：强类型游戏 ID：「状态效果」。
+    - `options`（`CcbEffectUpdateOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbEnumsApi
 
@@ -4746,9 +4746,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「describe」操作。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbEnumsApi.has -->
 #### `CcbEnumsApi.has(kind, name)` {#ccbenumsapi-has}
@@ -4756,10 +4756,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「是否拥有」操作。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbEnumsApi.kinds -->
 #### `CcbEnumsApi.kinds()` {#ccbenumsapi-kinds}
@@ -4767,9 +4767,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型列表」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 <!-- ccb-lua-function:CcbEnumsApi.value -->
 #### `CcbEnumsApi.value(kind, name)` {#ccbenumsapi-value}
@@ -4777,10 +4777,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「值」操作。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `GameEnum`：字段。
+    - `GameEnum`：字段。
 
 <!-- ccb-lua-function:CcbEnumsApi.values -->
 #### `CcbEnumsApi.values(kind, offset, limit)` {#ccbenumsapi-values}
@@ -4788,11 +4788,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「数值」操作。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
-  - `offset`（`integer`，可选）：数值配置：「偏移」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `offset`（`integer`，可选）：数值配置：「偏移」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 ### CcbEnvironmentModelVector
 
@@ -4824,10 +4824,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「ionosphere」操作。
 
 - **参数**
-  - `altitude_km`（`number`，**必填**）：数值配置：「高度 km」。
-  - `solar_elevation_deg`（`number`，**必填**）：数值配置：「solar 仰角 deg」。
+    - `altitude_km`（`number`，**必填**）：数值配置：「高度 km」。
+    - `solar_elevation_deg`（`number`，**必填**）：数值配置：「solar 仰角 deg」。
 - **返回值**
-  - `CcbIonosphereSample`：字段。
+    - `CcbIonosphereSample`：字段。
 
 <!-- ccb-lua-function:CcbEnvironmentModelsApi.near_earth_orbit -->
 #### `CcbEnvironmentModelsApi.near_earth_orbit(elements, elapsed_s)` {#ccbenvironmentmodelsapi-near_earth_orbit}
@@ -4835,10 +4835,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「near earth orbit」操作。
 
 - **参数**
-  - `elements`（`CcbNearEarthOrbitElements`，**必填**）：字段：「elements」。
-  - `elapsed_s`（`number`，**必填**）：数值配置：「已过 s」。
+    - `elements`（`CcbNearEarthOrbitElements`，**必填**）：字段：「elements」。
+    - `elapsed_s`（`number`，**必填**）：数值配置：「已过 s」。
 - **返回值**
-  - `CcbNearEarthOrbitState`：字段。
+    - `CcbNearEarthOrbitState`：字段。
 
 <!-- ccb-lua-function:CcbEnvironmentModelsApi.troposphere -->
 #### `CcbEnvironmentModelsApi.troposphere(altitude_m, reference)` {#ccbenvironmentmodelsapi-troposphere}
@@ -4846,10 +4846,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「troposphere」操作。
 
 - **参数**
-  - `altitude_m`（`number`，**必填**）：数值配置：「高度 m」。
-  - `reference`（`CcbTroposphereReference`，可选）：字段：「reference」。
+    - `altitude_m`（`number`，**必填**）：数值配置：「高度 m」。
+    - `reference`（`CcbTroposphereReference`，可选）：字段：「reference」。
 - **返回值**
-  - `CcbTroposphereSample`：字段。
+    - `CcbTroposphereSample`：字段。
 
 ### CcbEquipmentApi
 
@@ -4866,9 +4866,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「收起当前武器」操作。
 
 - **参数**
-  - `actor`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `actor`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbEquipmentStowResult`：字段。
+    - `CcbEquipmentStowResult`：字段。
 
 <!-- ccb-lua-function:CcbEquipmentApi.unequip -->
 #### `CcbEquipmentApi.unequip(actor, item, destination_holder)` {#ccbequipmentapi-unequip}
@@ -4876,11 +4876,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「卸下」操作。
 
 - **参数**
-  - `actor`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
-  - `destination_holder`（`CcbItemHolder`，**必填**）：字段：「目标位置持有者」。
+    - `actor`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
+    - `destination_holder`（`CcbItemHolder`，**必填**）：字段：「目标位置持有者」。
 - **返回值**
-  - `CcbEquipmentResult`：字段。
+    - `CcbEquipmentResult`：字段。
 
 <!-- ccb-lua-function:CcbEquipmentApi.wear -->
 #### `CcbEquipmentApi.wear(actor, item, source_holder, displaced_destination)` {#ccbequipmentapi-wear}
@@ -4888,12 +4888,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「穿戴」操作。
 
 - **参数**
-  - `actor`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
-  - `source_holder`（`CcbItemHolder`，**必填**）：字段：「来源持有者」。
-  - `displaced_destination`（`CcbItemHolder`，**必填**）：字段：「displaced 目标位置」。
+    - `actor`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
+    - `source_holder`（`CcbItemHolder`，**必填**）：字段：「来源持有者」。
+    - `displaced_destination`（`CcbItemHolder`，**必填**）：字段：「displaced 目标位置」。
 - **返回值**
-  - `CcbEquipmentResult`：字段。
+    - `CcbEquipmentResult`：字段。
 
 <!-- ccb-lua-function:CcbEquipmentApi.wield -->
 #### `CcbEquipmentApi.wield(actor, item, source_holder, displaced_destination)` {#ccbequipmentapi-wield}
@@ -4901,12 +4901,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 让角色手持指定物品作为武器。
 
 - **参数**
-  - `actor`（`GameHandle`，**必填**）：角色 `GameHandle`。
-  - `item`（`GameHandle`，**必填**）：要手持的物品 `GameHandle`。
-  - `source_holder`（`CcbItemHolder`，**必填**）：可选的原持有者句柄。
-  - `displaced_destination`（`CcbItemHolder`，**必填**）：可选的替换下来原武器的去处。
+    - `actor`（`GameHandle`，**必填**）：角色 `GameHandle`。
+    - `item`（`GameHandle`，**必填**）：要手持的物品 `GameHandle`。
+    - `source_holder`（`CcbItemHolder`，**必填**）：可选的原持有者句柄。
+    - `displaced_destination`（`CcbItemHolder`，**必填**）：可选的替换下来原武器的去处。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 
 ### CcbEquipmentDisplacedItem
 
@@ -5158,10 +5158,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「食物」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `options`（`CcbFactionQueryOptions`，可选）：字段：「选项」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `options`（`CcbFactionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.for_character -->
 #### `CcbFactionsApi.for_character(character)` {#ccbfactionsapi-for_character}
@@ -5169,9 +5169,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「对应角色」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.get -->
 #### `CcbFactionsApi.get(id)` {#ccbfactionsapi-get}
@@ -5179,9 +5179,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.list -->
 #### `CcbFactionsApi.list(options)` {#ccbfactionsapi-list}
@@ -5189,9 +5189,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `options`（`CcbFactionQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbFactionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.members -->
 #### `CcbFactionsApi.members(id, options)` {#ccbfactionsapi-members}
@@ -5199,10 +5199,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「成员」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `options`（`CcbFactionQueryOptions`，可选）：字段：「选项」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `options`（`CcbFactionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.modify_food -->
 #### `CcbFactionsApi.modify_food(id, kcal)` {#ccbfactionsapi-modify_food}
@@ -5210,10 +5210,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「食物」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.modify_reputation -->
 #### `CcbFactionsApi.modify_reputation(id, deltas)` {#ccbfactionsapi-modify_reputation}
@@ -5221,10 +5221,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「reputation」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `deltas`（`table<string, integer>`，**必填**）：映射配置表：「变化量」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `deltas`（`table<string, integer>`，**必填**）：映射配置表：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.modify_resources -->
 #### `CcbFactionsApi.modify_resources(id, deltas)` {#ccbfactionsapi-modify_resources}
@@ -5232,10 +5232,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「resources」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `deltas`（`table<string, integer>`，**必填**）：映射配置表：「变化量」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `deltas`（`table<string, integer>`，**必填**）：映射配置表：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.relationship -->
 #### `CcbFactionsApi.relationship(id, target)` {#ccbfactionsapi-relationship}
@@ -5243,10 +5243,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「relationship」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `target`（`GameId`，**必填**）：强类型游戏 ID：「目标」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `target`（`GameId`，**必填**）：强类型游戏 ID：「目标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.relationships -->
 #### `CcbFactionsApi.relationships(id, options)` {#ccbfactionsapi-relationships}
@@ -5254,10 +5254,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「relationships」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `options`（`CcbFactionQueryOptions`，可选）：字段：「选项」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `options`（`CcbFactionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.rename -->
 #### `CcbFactionsApi.rename(id, name)` {#ccbfactionsapi-rename}
@@ -5265,10 +5265,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「rename」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.set_known -->
 #### `CcbFactionsApi.set_known(id, known)` {#ccbfactionsapi-set_known}
@@ -5276,10 +5276,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「已知」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `known`（`boolean`，**必填**）：布尔开关：「已知」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `known`（`boolean`，**必填**）：布尔开关：「已知」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.set_policy -->
 #### `CcbFactionsApi.set_policy(id, options)` {#ccbfactionsapi-set_policy}
@@ -5287,10 +5287,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「策略」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `options`（`CcbFactionPolicyOptions`，**必填**）：字段：「选项」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `options`（`CcbFactionPolicyOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.set_relationship -->
 #### `CcbFactionsApi.set_relationship(id, target, options)` {#ccbfactionsapi-set_relationship}
@@ -5298,11 +5298,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「relationship」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `target`（`GameId`，**必填**）：强类型游戏 ID：「目标」。
-  - `options`（`CcbFactionRelationshipOptions`，**必填**）：字段：「选项」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `target`（`GameId`，**必填**）：强类型游戏 ID：「目标」。
+    - `options`（`CcbFactionRelationshipOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFactionsApi.set_reputation -->
 #### `CcbFactionsApi.set_reputation(id, values)` {#ccbfactionsapi-set_reputation}
@@ -5310,10 +5310,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「reputation」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `values`（`table<string, integer>`，**必填**）：映射配置表：「数值」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `values`（`table<string, integer>`，**必填**）：映射配置表：「数值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbFakeSpellOptions
 
@@ -5347,9 +5347,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「添加」操作。
 
 - **参数**
-  - `npc`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC」。
+    - `npc`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFollowersApi.list -->
 #### `CcbFollowersApi.list()` {#ccbfollowersapi-list}
@@ -5357,9 +5357,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbFollowersApi.remove -->
 #### `CcbFollowersApi.remove(npc)` {#ccbfollowersapi-remove}
@@ -5367,9 +5367,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `npc`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC」。
+    - `npc`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbGameplayOptionSnapshot
 
@@ -5979,11 +5979,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「警戒实体」操作。
 
 - **参数**
-  - `token`（`HordeEntityToken`，**必填**）：字段：「令牌」。
-  - `destination`（`TripointCoord`，**必填**）：三维地图坐标：「目标位置」。
-  - `intensity`（`integer`，**必填**）：数值配置：「强度」。
+    - `token`（`HordeEntityToken`，**必填**）：字段：「令牌」。
+    - `destination`（`TripointCoord`，**必填**）：三维地图坐标：「目标位置」。
+    - `intensity`（`integer`，**必填**）：数值配置：「强度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbHordesApi.broadcast_signal -->
 #### `CcbHordesApi.broadcast_signal(center, signal_power)` {#ccbhordesapi-broadcast_signal}
@@ -5991,10 +5991,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「broadcast signal」操作。
 
 - **参数**
-  - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
-  - `signal_power`（`integer`，**必填**）：数值配置：「signal 威力」。
+    - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
+    - `signal_power`（`integer`，**必填**）：数值配置：「signal 威力」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbHordesApi.contains -->
 #### `CcbHordesApi.contains(group, monster)` {#ccbhordesapi-contains}
@@ -6002,10 +6002,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「包含」操作。
 
 - **参数**
-  - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
-  - `monster`（`GameId`，**必填**）：强类型游戏 ID：「怪物」。
+    - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
+    - `monster`（`GameId`，**必填**）：强类型游戏 ID：「怪物」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbHordesApi.definition -->
 #### `CcbHordesApi.definition(id, options)` {#ccbhordesapi-definition}
@@ -6013,10 +6013,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `options`（`CcbHordePageOptions`，可选）：字段：「选项」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `options`（`CcbHordePageOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbHordeDefinition`：字段。
+    - `CcbHordeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbHordesApi.definitions -->
 #### `CcbHordesApi.definitions(options)` {#ccbhordesapi-definitions}
@@ -6024,9 +6024,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbHordePageOptions`，可选）：字段：「选项」。
+    - `options`（`CcbHordePageOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbHordeDefinitionPage`：字段。
+    - `CcbHordeDefinitionPage`：字段。
 
 <!-- ccb-lua-function:CcbHordesApi.entities -->
 #### `CcbHordesApi.entities(center, options)` {#ccbhordesapi-entities}
@@ -6034,10 +6034,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「entities」操作。
 
 - **参数**
-  - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
-  - `options`（`CcbHordeEntityQueryOptions`，可选）：字段：「选项」。
+    - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
+    - `options`（`CcbHordeEntityQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbHordeEntityPage`：字段。
+    - `CcbHordeEntityPage`：字段。
 
 <!-- ccb-lua-function:CcbHordesApi.entity -->
 #### `CcbHordesApi.entity(token)` {#ccbhordesapi-entity}
@@ -6045,9 +6045,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「实体」操作。
 
 - **参数**
-  - `token`（`HordeEntityToken`，**必填**）：字段：「令牌」。
+    - `token`（`HordeEntityToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbHordesApi.legacy_group -->
 #### `CcbHordesApi.legacy_group(token)` {#ccbhordesapi-legacy_group}
@@ -6055,9 +6055,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「旧版分组」操作。
 
 - **参数**
-  - `token`（`LegacyHordeToken`，**必填**）：字段：「令牌」。
+    - `token`（`LegacyHordeToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbHordesApi.legacy_groups -->
 #### `CcbHordesApi.legacy_groups(center, options)` {#ccbhordesapi-legacy_groups}
@@ -6065,10 +6065,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「旧版分组」操作。
 
 - **参数**
-  - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
-  - `options`（`CcbHordeLegacyQueryOptions`，可选）：字段：「选项」。
+    - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
+    - `options`（`CcbHordeLegacyQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbHordeLegacyGroupPage`：字段。
+    - `CcbHordeLegacyGroupPage`：字段。
 
 <!-- ccb-lua-function:CcbHordesApi.limits -->
 #### `CcbHordesApi.limits()` {#ccbhordesapi-limits}
@@ -6076,9 +6076,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「上限」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbHordeLimits`：字段。
+    - `CcbHordeLimits`：字段。
 
 <!-- ccb-lua-function:CcbHordesApi.monsters -->
 #### `CcbHordesApi.monsters(id, recursive, options)` {#ccbhordesapi-monsters}
@@ -6086,11 +6086,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「怪物」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `recursive`（`boolean`，可选）：布尔开关：「recursive」。
-  - `options`（`CcbHordeMonsterQuery`，可选）：字段：「选项」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `recursive`（`boolean`，可选）：布尔开关：「recursive」。
+    - `options`（`CcbHordeMonsterQuery`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbHordeMonsterPage`：字段。
+    - `CcbHordeMonsterPage`：字段。
 
 <!-- ccb-lua-function:CcbHordesApi.remove_entity -->
 #### `CcbHordesApi.remove_entity(token)` {#ccbhordesapi-remove_entity}
@@ -6098,9 +6098,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「实体」。
 
 - **参数**
-  - `token`（`HordeEntityToken`，**必填**）：字段：「令牌」。
+    - `token`（`HordeEntityToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbHordesApi.remove_legacy_group -->
 #### `CcbHordesApi.remove_legacy_group(token)` {#ccbhordesapi-remove_legacy_group}
@@ -6108,9 +6108,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「旧版分组」。
 
 - **参数**
-  - `token`（`LegacyHordeToken`，**必填**）：字段：「令牌」。
+    - `token`（`LegacyHordeToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbHordesApi.spawn_entity -->
 #### `CcbHordesApi.spawn_entity(position, monster)` {#ccbhordesapi-spawn_entity}
@@ -6118,10 +6118,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成实体」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `monster`（`GameId`，**必填**）：强类型游戏 ID：「怪物」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `monster`（`GameId`，**必填**）：强类型游戏 ID：「怪物」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbHordesApi.spawn_legacy_group -->
 #### `CcbHordesApi.spawn_legacy_group(options)` {#ccbhordesapi-spawn_legacy_group}
@@ -6129,9 +6129,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成旧版分组」操作。
 
 - **参数**
-  - `options`（`CcbHordeLegacyGroupOptions`，**必填**）：字段：「选项」。
+    - `options`（`CcbHordeLegacyGroupOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbHordesApi.summary -->
 #### `CcbHordesApi.summary(position)` {#ccbhordesapi-summary}
@@ -6139,9 +6139,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「summary」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbHordeSummary`：字段。
+    - `CcbHordeSummary`：字段。
 
 <!-- ccb-lua-function:CcbHordesApi.update_legacy_group -->
 #### `CcbHordesApi.update_legacy_group(token, options)` {#ccbhordesapi-update_legacy_group}
@@ -6149,10 +6149,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「更新旧版分组」操作。
 
 - **参数**
-  - `token`（`LegacyHordeToken`，**必填**）：字段：「令牌」。
-  - `options`（`CcbHordeLegacyGroupUpdateOptions`，**必填**）：字段：「选项」。
+    - `token`（`LegacyHordeToken`，**必填**）：字段：「令牌」。
+    - `options`（`CcbHordeLegacyGroupUpdateOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbInventoryApi
 
@@ -6169,9 +6169,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「携带的物品」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.category_count -->
 #### `CcbInventoryApi.category_count(character, category)` {#ccbinventoryapi-category_count}
@@ -6179,10 +6179,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分类数量」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `category`（`GameId`，**必填**）：强类型游戏 ID：「分类」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `category`（`GameId`，**必填**）：强类型游戏 ID：「分类」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.choose -->
 #### `CcbInventoryApi.choose(character, candidates, title)` {#ccbinventoryapi-choose}
@@ -6190,11 +6190,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `candidates`（`GameHandle[]`，**必填**）：列表数组：「候选」。
-  - `title`（`string`，可选）：文本或 ID：「标题」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `candidates`（`GameHandle[]`，**必填**）：列表数组：「候选」。
+    - `title`（`string`，可选）：文本或 ID：「标题」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.choose_many -->
 #### `CcbInventoryApi.choose_many(character, candidates, title)` {#ccbinventoryapi-choose_many}
@@ -6202,11 +6202,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择 many」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `candidates`（`GameHandle[]`，**必填**）：列表数组：「候选」。
-  - `title`（`string`，可选）：文本或 ID：「标题」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `candidates`（`GameHandle[]`，**必填**）：列表数组：「候选」。
+    - `title`（`string`，可选）：文本或 ID：「标题」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.choose_many_map -->
 #### `CcbInventoryApi.choose_many_map(character, candidates, options)` {#ccbinventoryapi-choose_many_map}
@@ -6214,11 +6214,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择 many 地图」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `candidates`（`GameHandle[]`，**必填**）：列表数组：「候选」。
-  - `options`（`CcbInventoryChoiceOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `candidates`（`GameHandle[]`，**必填**）：列表数组：「候选」。
+    - `options`（`CcbInventoryChoiceOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.choose_map -->
 #### `CcbInventoryApi.choose_map(character, candidates, options)` {#ccbinventoryapi-choose_map}
@@ -6226,11 +6226,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择地图」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `candidates`（`GameHandle[]`，**必填**）：列表数组：「候选」。
-  - `options`（`CcbInventoryChoiceOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `candidates`（`GameHandle[]`，**必填**）：列表数组：「候选」。
+    - `options`（`CcbInventoryChoiceOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.consume -->
 #### `CcbInventoryApi.consume(character, item_type, count, charges)` {#ccbinventoryapi-consume}
@@ -6238,12 +6238,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「消耗」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `count`（`integer`，可选）：数值配置：「数量」。
-  - `charges`（`integer`，可选）：数值配置：「充能次数」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `count`（`integer`，可选）：数值配置：「数量」。
+    - `charges`（`integer`，可选）：数值配置：「充能次数」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.consume_by_type -->
 #### `CcbInventoryApi.consume_by_type(character, item_type, count, charges)` {#ccbinventoryapi-consume_by_type}
@@ -6251,12 +6251,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「消耗按类型」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.consume_dialogue_sum -->
 #### `CcbInventoryApi.consume_dialogue_sum(alpha, beta, participant, entries)` {#ccbinventoryapi-consume_dialogue_sum}
@@ -6264,12 +6264,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「消耗对话合计」操作。
 
 - **参数**
-  - `alpha`（`GameHandle|nil`，**必填**）：选项取值：「alpha」。
-  - `beta`（`GameHandle|nil`，**必填**）：选项取值：「beta」。
-  - `participant`（`CcbInventoryDialogueParticipant`，**必填**）：字段：「参与者」。
-  - `entries`（`CcbInventoryConsumeSumEntry[]`，**必填**）：列表数组：「条目」。
+    - `alpha`（`GameHandle|nil`，**必填**）：选项取值：「alpha」。
+    - `beta`（`GameHandle|nil`，**必填**）：选项取值：「beta」。
+    - `participant`（`CcbInventoryDialogueParticipant`，**必填**）：字段：「参与者」。
+    - `entries`（`CcbInventoryConsumeSumEntry[]`，**必填**）：列表数组：「条目」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.consume_sum -->
 #### `CcbInventoryApi.consume_sum(character, entries)` {#ccbinventoryapi-consume_sum}
@@ -6277,10 +6277,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「消耗合计」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `entries`（`table`，**必填**）：映射配置表：「条目」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `entries`（`table`，**必填**）：映射配置表：「条目」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.contains -->
 #### `CcbInventoryApi.contains(character, item)` {#ccbinventoryapi-contains}
@@ -6288,10 +6288,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「包含」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.give -->
 #### `CcbInventoryApi.give(character, item_type, quantity, options)` {#ccbinventoryapi-give}
@@ -6299,12 +6299,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「给予」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `quantity`（`integer`，**必填**）：数值配置：「数量」。
-  - `options`（`CcbInventoryGiveOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `quantity`（`integer`，**必填**）：数值配置：「数量」。
+    - `options`（`CcbInventoryGiveOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.give_group -->
 #### `CcbInventoryApi.give_group(character, group, options)` {#ccbinventoryapi-give_group}
@@ -6312,11 +6312,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「给予分组」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
-  - `options`（`CcbInventoryGiveOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
+    - `options`（`CcbInventoryGiveOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.hand_in -->
 #### `CcbInventoryApi.hand_in(character, recipient, item_type, count, charges)` {#ccbinventoryapi-hand_in}
@@ -6324,13 +6324,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「hand 内」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `recipient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「recipient」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `count`（`integer`，可选）：数值配置：「数量」。
-  - `charges`（`integer`，可选）：数值配置：「充能次数」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `recipient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「recipient」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `count`（`integer`，可选）：数值配置：「数量」。
+    - `charges`（`integer`，可选）：数值配置：「充能次数」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.has_item_flag -->
 #### `CcbInventoryApi.has_item_flag(character, flag)` {#ccbinventoryapi-has_item_flag}
@@ -6338,10 +6338,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「物品标记」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.has_item_type_flag -->
 #### `CcbInventoryApi.has_item_type_flag(character, flag)` {#ccbinventoryapi-has_item_type_flag}
@@ -6349,10 +6349,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「物品类型标记」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.has_items -->
 #### `CcbInventoryApi.has_items(character, item_type, count, charges)` {#ccbinventoryapi-has_items}
@@ -6360,12 +6360,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「物品」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.has_items_sum -->
 #### `CcbInventoryApi.has_items_sum(character, entries)` {#ccbinventoryapi-has_items_sum}
@@ -6373,10 +6373,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「物品合计」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `entries`（`CcbInventorySumEntry[]`，**必填**）：列表数组：「条目」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `entries`（`CcbInventorySumEntry[]`，**必填**）：列表数组：「条目」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.has_software -->
 #### `CcbInventoryApi.has_software(character, software, minimum_charges, device)` {#ccbinventoryapi-has_software}
@@ -6384,12 +6384,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「software」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `software`（`GameId`，**必填**）：强类型游戏 ID：「software」。
-  - `minimum_charges`（`integer`，可选）：数值配置：「最小充能次数」。
-  - `device`（`GameId`，可选）：强类型游戏 ID：「device」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `software`（`GameId`，**必填**）：强类型游戏 ID：「software」。
+    - `minimum_charges`（`integer`，可选）：数值配置：「最小充能次数」。
+    - `device`（`GameId`，可选）：强类型游戏 ID：「device」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.has_stolen_from -->
 #### `CcbInventoryApi.has_stolen_from(holder, owner)` {#ccbinventoryapi-has_stolen_from}
@@ -6397,10 +6397,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「stolen 起始」。
 
 - **参数**
-  - `holder`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「持有者」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `holder`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「持有者」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.has_type -->
 #### `CcbInventoryApi.has_type(character, item_type)` {#ccbinventoryapi-has_type}
@@ -6408,10 +6408,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「类型」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.has_worn_flag -->
 #### `CcbInventoryApi.has_worn_flag(character, flag, body_part)` {#ccbinventoryapi-has_worn_flag}
@@ -6419,11 +6419,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「worn 标记」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
-  - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.is_wearing -->
 #### `CcbInventoryApi.is_wearing(character, item_type)` {#ccbinventoryapi-is_wearing}
@@ -6431,10 +6431,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断角色当前是否穿着指定类型的装备。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
-  - `item_type`（`GameId`，**必填**）：物品类型 `GameId`。
+    - `character`（`GameHandle`，**必填**）：角色 `GameHandle`。
+    - `item_type`（`GameId`，**必填**）：物品类型 `GameId`。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 
 <!-- ccb-lua-function:CcbInventoryApi.item_radiation -->
 #### `CcbInventoryApi.item_radiation(character, flag, aggregate)` {#ccbinventoryapi-item_radiation}
@@ -6442,11 +6442,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「物品辐射」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
-  - `aggregate`（`'first'|'last'|'min'|'max'|'sum'|'average'`，可选）：选项取值：「aggregate」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `aggregate`（`'first'|'last'|'min'|'max'|'sum'|'average'`，可选）：选项取值：「aggregate」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.items_of_type -->
 #### `CcbInventoryApi.items_of_type(character, item_type, shuffle)` {#ccbinventoryapi-items_of_type}
@@ -6454,11 +6454,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「物品的类型」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `shuffle`（`boolean`，可选）：布尔开关：「shuffle」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `shuffle`（`boolean`，可选）：布尔开关：「shuffle」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.items_with_flag -->
 #### `CcbInventoryApi.items_with_flag(character, flag)` {#ccbinventoryapi-items_with_flag}
@@ -6466,10 +6466,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「物品带标记」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.receive_group -->
 #### `CcbInventoryApi.receive_group(character, group, options)` {#ccbinventoryapi-receive_group}
@@ -6477,11 +6477,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「receive 分组」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
-  - `options`（`CcbInventoryReceiptOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
+    - `options`（`CcbInventoryReceiptOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.receive_item -->
 #### `CcbInventoryApi.receive_item(character, item_type, quantity, options)` {#ccbinventoryapi-receive_item}
@@ -6489,12 +6489,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「receive 物品」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `quantity`（`integer`，**必填**）：数值配置：「数量」。
-  - `options`（`CcbInventoryReceiptOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `quantity`（`integer`，**必填**）：数值配置：「数量」。
+    - `options`（`CcbInventoryReceiptOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.remove_type -->
 #### `CcbInventoryApi.remove_type(character, item_type)` {#ccbinventoryapi-remove_type}
@@ -6502,10 +6502,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「类型」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.resources -->
 #### `CcbInventoryApi.resources(character, item_type, quantity)` {#ccbinventoryapi-resources}
@@ -6513,11 +6513,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「resources」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `quantity`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `quantity`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.transfer_by_type -->
 #### `CcbInventoryApi.transfer_by_type(character, recipient, item_type, count)` {#ccbinventoryapi-transfer_by_type}
@@ -6525,12 +6525,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「转移按类型」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `recipient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「recipient」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `recipient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「recipient」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.weapon_state -->
 #### `CcbInventoryApi.weapon_state(character)` {#ccbinventoryapi-weapon_state}
@@ -6538,9 +6538,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「武器状态」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.wielded_matches -->
 #### `CcbInventoryApi.wielded_matches(character, criterion)` {#ccbinventoryapi-wielded_matches}
@@ -6548,10 +6548,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「手持的 matches」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `criterion`（`GameId`，**必填**）：强类型游戏 ID：「criterion」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `criterion`（`GameId`，**必填**）：强类型游戏 ID：「criterion」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbInventoryApi.worn_items -->
 #### `CcbInventoryApi.worn_items(character)` {#ccbinventoryapi-worn_items}
@@ -6559,9 +6559,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「worn 物品」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbInventoryChoiceOptions
 
@@ -6763,10 +6763,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「生成 rate」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `rate`（`number`，**必填**）：数值配置：「rate」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `rate`（`number`，**必填**）：数值配置：「rate」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemCategoriesApi.set_spawn_rates -->
 #### `CcbItemCategoriesApi.set_spawn_rates(updates)` {#ccbitemcategoriesapi-set_spawn_rates}
@@ -6774,9 +6774,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「生成 rates」。
 
 - **参数**
-  - `updates`（`CcbItemCategorySpawnRateOptions[]`，**必填**）：列表数组：「updates」。
+    - `updates`（`CcbItemCategorySpawnRateOptions[]`，**必填**）：列表数组：「updates」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemCategoriesApi.spawn_rate -->
 #### `CcbItemCategoriesApi.spawn_rate(id)` {#ccbitemcategoriesapi-spawn_rate}
@@ -6784,9 +6784,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成 rate」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbItemCategorySpawnRateBatchResult
 
@@ -7037,12 +7037,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 触发某件物品实体上的使用/激活方法。
 
 - **参数**
-  - `item_handle`（`GameHandle`，**必填**）：物品 `GameHandle`。
-  - `character_handle`（`GameHandle`，**必填**）：使用者角色 `GameHandle`。
-  - `method`（`string`，**必填**）：可选的激活方法名。
-  - `options`（`CcbItemActivationOptions`，**必填**）：可选参数表。
+    - `item_handle`（`GameHandle`，**必填**）：物品 `GameHandle`。
+    - `character_handle`（`GameHandle`，**必填**）：使用者角色 `GameHandle`。
+    - `method`（`string`，**必填**）：可选的激活方法名。
+    - `options`（`CcbItemActivationOptions`，**必填**）：可选参数表。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 
 <!-- ccb-lua-function:CcbItemsApi.ammo_sufficient -->
 #### `CcbItemsApi.ammo_sufficient(item_handle, character, method, quantity)` {#ccbitemsapi-ammo_sufficient}
@@ -7050,12 +7050,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「弹药 sufficient」操作。
 
 - **参数**
-  - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `method`（`string`，可选）：文本或 ID：「方法」。
-  - `quantity`（`integer`，可选）：数值配置：「数量」。
+    - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `method`（`string`，可选）：文本或 ID：「方法」。
+    - `quantity`（`integer`，可选）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.clear_old_owner -->
 #### `CcbItemsApi.clear_old_owner(item_handle)` {#ccbitemsapi-clear_old_owner}
@@ -7063,9 +7063,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「旧所属方」。
 
 - **参数**
-  - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
+    - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.clear_owner -->
 #### `CcbItemsApi.clear_owner(item_handle, remember_previous)` {#ccbitemsapi-clear_owner}
@@ -7073,10 +7073,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「所属方」。
 
 - **参数**
-  - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
-  - `remember_previous`（`boolean`，可选）：布尔开关：「remember 上一个」。
+    - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
+    - `remember_previous`（`boolean`，可选）：布尔开关：「remember 上一个」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.erase_var -->
 #### `CcbItemsApi.erase_var(handle, key)` {#ccbitemsapi-erase_var}
@@ -7084,10 +7084,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「变量」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.food_fun -->
 #### `CcbItemsApi.food_fun(id)` {#ccbitemsapi-food_fun}
@@ -7095,9 +7095,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「食物愉悦度」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbItemsApi.get_color_grading_mask -->
 #### `CcbItemsApi.get_color_grading_mask(handle)` {#ccbitemsapi-get_color_grading_mask}
@@ -7105,9 +7105,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「颜色分级遮罩」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.get_var -->
 #### `CcbItemsApi.get_var(handle, key)` {#ccbitemsapi-get_var}
@@ -7115,10 +7115,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「变量」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.gun_damage -->
 #### `CcbItemsApi.gun_damage(handle, damage_type, with_ammo)` {#ccbitemsapi-gun_damage}
@@ -7126,11 +7126,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「枪械伤害」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `damage_type`（`GameId`，可选）：强类型游戏 ID：「伤害类型」。
-  - `with_ammo`（`boolean`，可选）：布尔开关：「带弹药」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `damage_type`（`GameId`，可选）：强类型游戏 ID：「伤害类型」。
+    - `with_ammo`（`boolean`，可选）：布尔开关：「带弹药」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.has_ammo -->
 #### `CcbItemsApi.has_ammo(item_handle, character)` {#ccbitemsapi-has_ammo}
@@ -7138,10 +7138,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「弹药」。
 
 - **参数**
-  - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.has_flag -->
 #### `CcbItemsApi.has_flag(handle, flag)` {#ccbitemsapi-has_flag}
@@ -7149,10 +7149,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「标记」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.has_technique -->
 #### `CcbItemsApi.has_technique(handle, technique)` {#ccbitemsapi-has_technique}
@@ -7160,10 +7160,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「招式」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `technique`（`GameId`，**必填**）：强类型游戏 ID：「招式」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `technique`（`GameId`，**必填**）：强类型游戏 ID：「招式」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.melee_damage -->
 #### `CcbItemsApi.melee_damage(handle, damage_type)` {#ccbitemsapi-melee_damage}
@@ -7171,10 +7171,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「近战伤害」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `damage_type`（`GameId`，可选）：强类型游戏 ID：「伤害类型」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `damage_type`（`GameId`，可选）：强类型游戏 ID：「伤害类型」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.modify_battery_charges -->
 #### `CcbItemsApi.modify_battery_charges(handle, delta)` {#ccbitemsapi-modify_battery_charges}
@@ -7182,10 +7182,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「电池充能次数」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.on_map -->
 #### `CcbItemsApi.on_map(center, minimum, maximum)` {#ccbitemsapi-on_map}
@@ -7193,11 +7193,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「在地图」操作。
 
 - **参数**
-  - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，**必填**）：数值配置：「最大」。
+    - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，**必填**）：数值配置：「最大」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.page -->
 #### `CcbItemsApi.page(holder, options, continuation)` {#ccbitemsapi-page}
@@ -7205,11 +7205,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分页」操作。
 
 - **参数**
-  - `holder`（`CcbItemHolder`，**必填**）：字段：「持有者」。
-  - `options`（`table<string, integer|boolean>`，可选）：映射配置表：「选项」。
-  - `continuation`（`CcbItemPageContinuation`，可选）：字段：「continuation」。
+    - `holder`（`CcbItemHolder`，**必填**）：字段：「持有者」。
+    - `options`（`table<string, integer|boolean>`，可选）：映射配置表：「选项」。
+    - `continuation`（`CcbItemPageContinuation`，可选）：字段：「continuation」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.possible_from_group -->
 #### `CcbItemsApi.possible_from_group(group, options)` {#ccbitemsapi-possible_from_group}
@@ -7217,10 +7217,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「possible 起始分组」操作。
 
 - **参数**
-  - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
-  - `options`（`{order?: "id"|"native"}`，可选）：选项取值：「选项」。
+    - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
+    - `options`（`{order?: "id"|"native"}`，可选）：选项取值：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbItemsApi.quality -->
 #### `CcbItemsApi.quality(handle, quality, strict)` {#ccbitemsapi-quality}
@@ -7228,11 +7228,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「工具品质」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `quality`（`GameId`，**必填**）：强类型游戏 ID：「工具品质」。
-  - `strict`（`boolean`，可选）：布尔开关：「strict」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `quality`（`GameId`，**必填**）：强类型游戏 ID：「工具品质」。
+    - `strict`（`boolean`，可选）：布尔开关：「strict」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.set_color_grading_mask -->
 #### `CcbItemsApi.set_color_grading_mask(handle, mask)` {#ccbitemsapi-set_color_grading_mask}
@@ -7240,10 +7240,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「颜色分级遮罩」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `mask`（`CcbColorGradingMask`，可选）：字段：「遮罩」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `mask`（`CcbColorGradingMask`，可选）：字段：「遮罩」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.set_fault -->
 #### `CcbItemsApi.set_fault(handle, fault, options)` {#ccbitemsapi-set_fault}
@@ -7251,11 +7251,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「故障」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `fault`（`GameId`，**必填**）：强类型游戏 ID：「故障」。
-  - `options`（`CcbItemFaultOptions`，可选）：字段：「选项」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `fault`（`GameId`，**必填**）：强类型游戏 ID：「故障」。
+    - `options`（`CcbItemFaultOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.set_flag -->
 #### `CcbItemsApi.set_flag(handle, flag, enabled)` {#ccbitemsapi-set_flag}
@@ -7263,11 +7263,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「标记」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.set_owner -->
 #### `CcbItemsApi.set_owner(item_handle, owner, remember_previous)` {#ccbitemsapi-set_owner}
@@ -7275,11 +7275,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「所属方」。
 
 - **参数**
-  - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `remember_previous`（`boolean`，可选）：布尔开关：「remember 上一个」。
+    - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `remember_previous`（`boolean`，可选）：布尔开关：「remember 上一个」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.set_random_fault -->
 #### `CcbItemsApi.set_random_fault(handle, fault_type, options)` {#ccbitemsapi-set_random_fault}
@@ -7287,11 +7287,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「随机故障」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `fault_type`（`string`，**必填**）：文本或 ID：「故障类型」。
-  - `options`（`CcbItemFaultOptions`，可选）：字段：「选项」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `fault_type`（`string`，**必填**）：文本或 ID：「故障类型」。
+    - `options`（`CcbItemFaultOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.set_technique -->
 #### `CcbItemsApi.set_technique(handle, technique, enabled)` {#ccbitemsapi-set_technique}
@@ -7299,11 +7299,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「招式」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `technique`（`GameId`，**必填**）：强类型游戏 ID：「招式」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `technique`（`GameId`，**必填**）：强类型游戏 ID：「招式」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.set_var -->
 #### `CcbItemsApi.set_var(handle, key, value)` {#ccbitemsapi-set_var}
@@ -7311,11 +7311,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「变量」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`string|number|TripointCoord`，**必填**）：选项取值：「值」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`string|number|TripointCoord`，**必填**）：选项取值：「值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.snapshot -->
 #### `CcbItemsApi.snapshot(handle, relation_limit)` {#ccbitemsapi-snapshot}
@@ -7323,10 +7323,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `relation_limit`（`integer`，可选）：数值配置：「relation 上限」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `relation_limit`（`integer`，可选）：数值配置：「relation 上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.transfer -->
 #### `CcbItemsApi.transfer(item_handle, source_holder, destination_holder, quantity)` {#ccbitemsapi-transfer}
@@ -7334,12 +7334,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「转移」操作。
 
 - **参数**
-  - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
-  - `source_holder`（`CcbItemHolder`，**必填**）：字段：「来源持有者」。
-  - `destination_holder`（`CcbItemHolder`，**必填**）：字段：「目标位置持有者」。
-  - `quantity`（`integer`，可选）：数值配置：「数量」。
+    - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
+    - `source_holder`（`CcbItemHolder`，**必填**）：字段：「来源持有者」。
+    - `destination_holder`（`CcbItemHolder`，**必填**）：字段：「目标位置持有者」。
+    - `quantity`（`integer`，可选）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.transform -->
 #### `CcbItemsApi.transform(handle, target, options)` {#ccbitemsapi-transform}
@@ -7347,11 +7347,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「变形」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `target`（`GameId`，**必填**）：强类型游戏 ID：「目标」。
-  - `options`（`CcbItemTransformOptions`，可选）：字段：「选项」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `target`（`GameId`，**必填**）：强类型游戏 ID：「目标」。
+    - `options`（`CcbItemTransformOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbItemsApi.update -->
 #### `CcbItemsApi.update(handle, updates)` {#ccbitemsapi-update}
@@ -7359,10 +7359,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「更新」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `updates`（`CcbItemUpdateOptions`，**必填**）：字段：「updates」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `updates`（`CcbItemUpdateOptions`，**必填**）：字段：「updates」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbMapApi
 
@@ -7379,11 +7379,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「修改」操作。
 
 - **参数**
-  - `tile`（`MapTileToken`，**必填**）：字段：「方格」。
-  - `expected_revision`（`integer`，**必填**）：数值配置：「expected 版本号」。
-  - `changes`（`CcbMapTileChanges`，**必填**）：字段：「变更内容」。
+    - `tile`（`MapTileToken`，**必填**）：字段：「方格」。
+    - `expected_revision`（`integer`，**必填**）：数值配置：「expected 版本号」。
+    - `changes`（`CcbMapTileChanges`，**必填**）：字段：「变更内容」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMapApi.snapshot -->
 #### `CcbMapApi.snapshot(tile, options)` {#ccbmapapi-snapshot}
@@ -7391,10 +7391,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - `tile`（`MapTileToken`，**必填**）：字段：「方格」。
-  - `options`（`CcbMapSnapshotOptions`，可选）：字段：「选项」。
+    - `tile`（`MapTileToken`，**必填**）：字段：「方格」。
+    - `options`（`CcbMapSnapshotOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMapApi.tile -->
 #### `CcbMapApi.tile(position)` {#ccbmapapi-tile}
@@ -7402,9 +7402,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 获取当前地图指定位置的方格句柄或信息。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：地图坐标 `TripointCoord`。
+    - `position`（`TripointCoord`，**必填**）：地图坐标 `TripointCoord`。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 
 <!-- ccb-lua-function:CcbMapApi.trap_set -->
 #### `CcbMapApi.trap_set(tile, expected_revision, trap)` {#ccbmapapi-trap_set}
@@ -7412,11 +7412,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「陷阱设置」操作。
 
 - **参数**
-  - `tile`（`MapTileToken`，**必填**）：字段：「方格」。
-  - `expected_revision`（`integer`，**必填**）：数值配置：「expected 版本号」。
-  - `trap`（`GameId`，**必填**）：强类型游戏 ID：「陷阱」。
+    - `tile`（`MapTileToken`，**必填**）：字段：「方格」。
+    - `expected_revision`（`integer`，**必填**）：数值配置：「expected 版本号」。
+    - `trap`（`GameId`，**必填**）：强类型游戏 ID：「陷阱」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbMapColorGradingMask
 
@@ -7524,11 +7524,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「应用」操作。
 
 - **参数**
-  - `target`（`OvermapTileToken`，**必填**）：字段：「目标」。
-  - `update`（`MapgenUpdateToken`，**必填**）：字段：「更新」。
-  - `options`（`CcbMapgenApplyOptions`，可选）：字段：「选项」。
+    - `target`（`OvermapTileToken`，**必填**）：字段：「目标」。
+    - `update`（`MapgenUpdateToken`，**必填**）：字段：「更新」。
+    - `options`（`CcbMapgenApplyOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbMapgenTransactionResult`：字段。
+    - `CcbMapgenTransactionResult`：字段。
 
 <!-- ccb-lua-function:CcbMapgenApi.define -->
 #### `CcbMapgenApi.define(descriptor)` {#ccbmapgenapi-define}
@@ -7536,9 +7536,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `descriptor`（`table`，**必填**）：映射配置表：「描述表」。
+    - `descriptor`（`table`，**必填**）：映射配置表：「描述表」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbMapgenApi.limits -->
 #### `CcbMapgenApi.limits()` {#ccbmapgenapi-limits}
@@ -7546,9 +7546,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「上限」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbMapgenApi.on_generate -->
 #### `CcbMapgenApi.on_generate(handler_id, options)` {#ccbmapgenapi-on_generate}
@@ -7556,10 +7556,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「在生成」操作。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
-  - `options`（`CcbPlatformMapgenRegistrationOptions`，可选）：字段：「选项」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `options`（`CcbPlatformMapgenRegistrationOptions`，可选）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbMapgenApi.on_postprocess -->
 #### `CcbMapgenApi.on_postprocess(handler_id, options)` {#ccbmapgenapi-on_postprocess}
@@ -7567,10 +7567,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「在后处理」操作。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
-  - `options`（`CcbPlatformMapgenRegistrationOptions`，可选）：字段：「选项」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `options`（`CcbPlatformMapgenRegistrationOptions`，可选）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbMapgenApi.patch -->
 #### `CcbMapgenApi.patch()` {#ccbmapgenapi-patch}
@@ -7578,9 +7578,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「补丁」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `MapgenPatch`：字段。
+    - `MapgenPatch`：字段。
 
 <!-- ccb-lua-function:CcbMapgenApi.register_palette -->
 #### `CcbMapgenApi.register_palette(descriptor)` {#ccbmapgenapi-register_palette}
@@ -7588,9 +7588,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 注册「调色板」。
 
 - **参数**
-  - `descriptor`（`table`，**必填**）：映射配置表：「描述表」。
+    - `descriptor`（`table`，**必填**）：映射配置表：「描述表」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbMapgenApi.run_update -->
 #### `CcbMapgenApi.run_update(target, update, options)` {#ccbmapgenapi-run_update}
@@ -7598,11 +7598,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「运行更新」操作。
 
 - **参数**
-  - `target`（`OvermapTileToken`，**必填**）：字段：「目标」。
-  - `update`（`MapgenUpdateToken|MapgenPatch`，**必填**）：选项取值：「更新」。
-  - `options`（`CcbMapgenRunOptions`，可选）：字段：「选项」。
+    - `target`（`OvermapTileToken`，**必填**）：字段：「目标」。
+    - `update`（`MapgenUpdateToken|MapgenPatch`，**必填**）：选项取值：「更新」。
+    - `options`（`CcbMapgenRunOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMapgenApi.schedule_update -->
 #### `CcbMapgenApi.schedule_update(target, update, delay, key)` {#ccbmapgenapi-schedule_update}
@@ -7610,12 +7610,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「预约更新」操作。
 
 - **参数**
-  - `target`（`OvermapTileToken`，**必填**）：字段：「目标」。
-  - `update`（`MapgenUpdateToken`，**必填**）：字段：「更新」。
-  - `delay`（`TimeDuration`，**必填**）：时长对象：「延迟」。
-  - `key`（`string`，可选）：文本或 ID：「键」。
+    - `target`（`OvermapTileToken`，**必填**）：字段：「目标」。
+    - `update`（`MapgenUpdateToken`，**必填**）：字段：「更新」。
+    - `delay`（`TimeDuration`，**必填**）：时长对象：「延迟」。
+    - `key`（`string`，可选）：文本或 ID：「键」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMapgenApi.update_token -->
 #### `CcbMapgenApi.update_token(id)` {#ccbmapgenapi-update_token}
@@ -7623,9 +7623,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「更新令牌」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbMapgenApplyOptions
 
@@ -7732,9 +7732,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「当前」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbMissionActiveOptions
 
@@ -7873,10 +7873,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「abandon」操作。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.active -->
 #### `CcbMissionsApi.active(owner, options)` {#ccbmissionsapi-active}
@@ -7884,10 +7884,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「启用」操作。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `options`（`CcbMissionActiveOptions`，可选）：字段：「选项」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `options`（`CcbMissionActiveOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbMissionActivePage`：字段。
+    - `CcbMissionActivePage`：字段。
 
 <!-- ccb-lua-function:CcbMissionsApi.assign -->
 #### `CcbMissionsApi.assign(owner, token)` {#ccbmissionsapi-assign}
@@ -7895,10 +7895,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分配」操作。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.cancel -->
 #### `CcbMissionsApi.cancel(token)` {#ccbmissionsapi-cancel}
@@ -7906,9 +7906,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「取消」操作。
 
 - **参数**
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.complete -->
 #### `CcbMissionsApi.complete(owner, token, force)` {#ccbmissionsapi-complete}
@@ -7916,11 +7916,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「完成」操作。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
-  - `force`（`boolean`，可选）：布尔开关：「强制」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `force`（`boolean`，可选）：布尔开关：「强制」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.definition -->
 #### `CcbMissionsApi.definition(id)` {#ccbmissionsapi-definition}
@@ -7928,9 +7928,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbMissionsApi.definitions -->
 #### `CcbMissionsApi.definitions(options)` {#ccbmissionsapi-definitions}
@@ -7938,9 +7938,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbMissionQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbMissionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbMissionsApi.fail -->
 #### `CcbMissionsApi.fail(owner, token)` {#ccbmissionsapi-fail}
@@ -7948,10 +7948,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「失败」操作。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.finish -->
 #### `CcbMissionsApi.finish(owner, token)` {#ccbmissionsapi-finish}
@@ -7959,10 +7959,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「完成」操作。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.get -->
 #### `CcbMissionsApi.get(token)` {#ccbmissionsapi-get}
@@ -7970,9 +7970,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.has_active -->
 #### `CcbMissionsApi.has_active(owner, id)` {#ccbmissionsapi-has_active}
@@ -7980,10 +7980,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「启用」。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.is_complete -->
 #### `CcbMissionsApi.is_complete(owner, token, npc_id)` {#ccbmissionsapi-is_complete}
@@ -7991,11 +7991,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「完成」。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
-  - `npc_id`（`integer`，可选）：数值配置：「NPC ID」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `npc_id`（`integer`，可选）：数值配置：「NPC ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.list -->
 #### `CcbMissionsApi.list(owner, options)` {#ccbmissionsapi-list}
@@ -8003,10 +8003,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `options`（`CcbMissionQueryOptions`，可选）：字段：「选项」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `options`（`CcbMissionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbMissionPage`：字段。
+    - `CcbMissionPage`：字段。
 
 <!-- ccb-lua-function:CcbMissionsApi.random_definition -->
 #### `CcbMissionsApi.random_definition(origin, position)` {#ccbmissionsapi-random_definition}
@@ -8014,10 +8014,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「随机定义」操作。
 
 - **参数**
-  - `origin`（`GameEnum`，**必填**）：字段：「原点」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `origin`（`GameEnum`，**必填**）：字段：「原点」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.reserve -->
 #### `CcbMissionsApi.reserve(id, npc_id)` {#ccbmissionsapi-reserve}
@@ -8025,10 +8025,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「reserve」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `npc_id`（`integer`，可选）：数值配置：「NPC ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `npc_id`（`integer`，可选）：数值配置：「NPC ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.reserve_random -->
 #### `CcbMissionsApi.reserve_random(origin, position, npc_id)` {#ccbmissionsapi-reserve_random}
@@ -8036,11 +8036,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「reserve 随机」操作。
 
 - **参数**
-  - `origin`（`GameEnum`，**必填**）：字段：「原点」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `npc_id`（`integer`，可选）：数值配置：「NPC ID」。
+    - `origin`（`GameEnum`，**必填**）：字段：「原点」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `npc_id`（`integer`，可选）：数值配置：「NPC ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.select -->
 #### `CcbMissionsApi.select(owner, token)` {#ccbmissionsapi-select}
@@ -8048,10 +8048,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「select」操作。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.selected -->
 #### `CcbMissionsApi.selected(owner)` {#ccbmissionsapi-selected}
@@ -8059,9 +8059,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选中的」操作。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.set_deadline -->
 #### `CcbMissionsApi.set_deadline(token, deadline)` {#ccbmissionsapi-set_deadline}
@@ -8069,10 +8069,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「截止时间」。
 
 - **参数**
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
-  - `deadline`（`TimePoint`，可选）：时刻对象：「截止时间」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `deadline`（`TimePoint`，可选）：时刻对象：「截止时间」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.set_target -->
 #### `CcbMissionsApi.set_target(owner, token, position)` {#ccbmissionsapi-set_target}
@@ -8080,11 +8080,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「目标」。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMissionsApi.step_complete -->
 #### `CcbMissionsApi.step_complete(owner, token, step)` {#ccbmissionsapi-step_complete}
@@ -8092,11 +8092,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「步骤完成」操作。
 
 - **参数**
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
-  - `step`（`integer`，**必填**）：数值配置：「步骤」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `step`（`integer`，**必填**）：数值配置：「步骤」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbModsApi
 
@@ -8113,9 +8113,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「启用」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 <!-- ccb-lua-function:CcbModsApi.is_active -->
 #### `CcbModsApi.is_active(id)` {#ccbmodsapi-is_active}
@@ -8123,9 +8123,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「启用」。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 ### CcbMonsterDeathOptions
 
@@ -8219,11 +8219,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「施放法术」操作。
 
 - **参数**
-  - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
-  - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
-  - `options`（`CcbCharacterCastSpellOptions`，可选）：字段：「选项」。
+    - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
+    - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
+    - `options`（`CcbCharacterCastSpellOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.count_groups_nearby -->
 #### `CcbMonstersApi.count_groups_nearby(origin, groups, options)` {#ccbmonstersapi-count_groups_nearby}
@@ -8231,11 +8231,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 统计「分组附近」数量。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `groups`（`GameId|GameId[]`，**必填**）：列表数组：「分组」。
-  - `options`（`CcbNearbyMonsterCountOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `groups`（`GameId|GameId[]`，**必填**）：列表数组：「分组」。
+    - `options`（`CcbNearbyMonsterCountOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.count_nearby -->
 #### `CcbMonstersApi.count_nearby(origin, ids, options)` {#ccbmonstersapi-count_nearby}
@@ -8243,11 +8243,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 统计「附近」数量。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `ids`（`GameId[]`，可选）：列表数组：「ID 列表」。
-  - `options`（`CcbNearbyMonsterCountOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `ids`（`GameId[]`，可选）：列表数组：「ID 列表」。
+    - `options`（`CcbNearbyMonsterCountOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.count_species_nearby -->
 #### `CcbMonstersApi.count_species_nearby(origin, species, options)` {#ccbmonstersapi-count_species_nearby}
@@ -8255,11 +8255,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 统计「物种附近」数量。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `species`（`GameId|GameId[]`，**必填**）：列表数组：「物种」。
-  - `options`（`CcbNearbyMonsterCountOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `species`（`GameId|GameId[]`，**必填**）：列表数组：「物种」。
+    - `options`（`CcbNearbyMonsterCountOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.die -->
 #### `CcbMonstersApi.die(monster, options)` {#ccbmonstersapi-die}
@@ -8267,10 +8267,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「死亡」操作。
 
 - **参数**
-  - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
-  - `options`（`CcbMonsterDeathOptions`，可选）：字段：「选项」。
+    - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
+    - `options`（`CcbMonsterDeathOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.modify_disposition -->
 #### `CcbMonstersApi.modify_disposition(monster, deltas)` {#ccbmonstersapi-modify_disposition}
@@ -8278,10 +8278,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「倾向」。
 
 - **参数**
-  - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
-  - `deltas`（`CcbMonsterDispositionOptions`，**必填**）：字段：「变化量」。
+    - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
+    - `deltas`（`CcbMonsterDispositionOptions`，**必填**）：字段：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.nearby -->
 #### `CcbMonstersApi.nearby(origin, radius, ids)` {#ccbmonstersapi-nearby}
@@ -8289,11 +8289,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「附近」操作。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `radius`（`integer`，**必填**）：数值配置：「半径」。
-  - `ids`（`GameId[]`，可选）：列表数组：「ID 列表」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `radius`（`integer`，**必填**）：数值配置：「半径」。
+    - `ids`（`GameId[]`，可选）：列表数组：「ID 列表」。
 - **返回值**
-  - `CcbNearbyMonstersResult`：字段。
+    - `CcbNearbyMonstersResult`：字段。
 
 <!-- ccb-lua-function:CcbMonstersApi.seeing_position -->
 #### `CcbMonstersApi.seeing_position(position, radius)` {#ccbmonstersapi-seeing_position}
@@ -8301,10 +8301,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「视野内坐标」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `radius`（`integer`，**必填**）：数值配置：「半径」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `radius`（`integer`，**必填**）：数值配置：「半径」。
 - **返回值**
-  - `GameHandle[]`：列表数组。
+    - `GameHandle[]`：列表数组。
 
 <!-- ccb-lua-function:CcbMonstersApi.set_disposition -->
 #### `CcbMonstersApi.set_disposition(monster, values)` {#ccbmonstersapi-set_disposition}
@@ -8312,10 +8312,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「倾向」。
 
 - **参数**
-  - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
-  - `values`（`CcbMonsterDispositionOptions`，**必填**）：字段：「数值」。
+    - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
+    - `values`（`CcbMonsterDispositionOptions`，**必填**）：字段：「数值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.set_friendly -->
 #### `CcbMonstersApi.set_friendly(monster, friendly)` {#ccbmonstersapi-set_friendly}
@@ -8323,10 +8323,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「友好」。
 
 - **参数**
-  - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
-  - `friendly`（`boolean`，**必填**）：布尔开关：「友好」。
+    - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
+    - `friendly`（`boolean`，**必填**）：布尔开关：「友好」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.set_hp -->
 #### `CcbMonstersApi.set_hp(monster, hp)` {#ccbmonstersapi-set_hp}
@@ -8334,10 +8334,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「生命值」。
 
 - **参数**
-  - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
-  - `hp`（`integer`，**必填**）：数值配置：「生命值」。
+    - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
+    - `hp`（`integer`，**必填**）：数值配置：「生命值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.set_summon -->
 #### `CcbMonstersApi.set_summon(monster, lifespan, summoner, temporary_drop_items)` {#ccbmonstersapi-set_summon}
@@ -8345,12 +8345,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「summon」。
 
 - **参数**
-  - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
-  - `lifespan`（`TimeDuration`，**必填**）：时长对象：「lifespan」。
-  - `summoner`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「summoner」。
-  - `temporary_drop_items`（`boolean`，可选）：布尔开关：「temporary 丢弃物品」。
+    - `monster`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「怪物」。
+    - `lifespan`（`TimeDuration`，**必填**）：时长对象：「lifespan」。
+    - `summoner`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「summoner」。
+    - `temporary_drop_items`（`boolean`，可选）：布尔开关：「temporary 丢弃物品」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMonstersApi.type_has_flag -->
 #### `CcbMonstersApi.type_has_flag(monster_type, flag)` {#ccbmonstersapi-type_has_flag}
@@ -8358,10 +8358,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型是否拥有标记」操作。
 
 - **参数**
-  - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
-  - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
+    - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
+    - `flag`（`GameId`，**必填**）：强类型游戏 ID：「标记」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 ### CcbMoraleAddOptions
 
@@ -8393,13 +8393,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「添加」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `morale`（`GameId`，**必填**）：强类型游戏 ID：「士气」。
-  - `bonus`（`integer`，**必填**）：数值配置：「加成」。
-  - `max_bonus`（`integer`，**必填**）：数值配置：「最大加成」。
-  - `options`（`CcbMoraleAddOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `morale`（`GameId`，**必填**）：强类型游戏 ID：「士气」。
+    - `bonus`（`integer`，**必填**）：数值配置：「加成」。
+    - `max_bonus`（`integer`，**必填**）：数值配置：「最大加成」。
+    - `options`（`CcbMoraleAddOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMoraleApi.remove -->
 #### `CcbMoraleApi.remove(character, morale)` {#ccbmoraleapi-remove}
@@ -8407,10 +8407,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `morale`（`GameId`，**必填**）：强类型游戏 ID：「士气」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `morale`（`GameId`，**必填**）：强类型游戏 ID：「士气」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbMovementModesSnapshot
 
@@ -8584,12 +8584,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分类数量」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `category`（`GameId`，**必填**）：强类型游戏 ID：「分类」。
-  - `count_type`（`"POSITIVE"|"NEGATIVE"|"ALL"`，可选）：选项取值：「数量类型」。
-  - `owned_only`（`boolean`，可选）：布尔开关：「owned 仅」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `category`（`GameId`，**必填**）：强类型游戏 ID：「分类」。
+    - `count_type`（`"POSITIVE"|"NEGATIVE"|"ALL"`，可选）：选项取值：「数量类型」。
+    - `owned_only`（`boolean`，可选）：布尔开关：「owned 仅」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.definition -->
 #### `CcbMutationsApi.definition(id)` {#ccbmutationsapi-definition}
@@ -8597,9 +8597,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbMutationsApi.definitions -->
 #### `CcbMutationsApi.definitions(options)` {#ccbmutationsapi-definitions}
@@ -8607,9 +8607,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbMutationDefinitionQuery`，可选）：字段：「选项」。
+    - `options`（`CcbMutationDefinitionQuery`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbMutationsApi.erase -->
 #### `CcbMutationsApi.erase(character, mutation)` {#ccbmutationsapi-erase}
@@ -8617,10 +8617,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「清除」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.get -->
 #### `CcbMutationsApi.get(character, id)` {#ccbmutationsapi-get}
@@ -8628,10 +8628,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.grant -->
 #### `CcbMutationsApi.grant(character, mutation, variant)` {#ccbmutationsapi-grant}
@@ -8639,11 +8639,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「授予」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
-  - `variant`（`string`，可选）：文本或 ID：「variant」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `variant`（`string`，可选）：文本或 ID：「variant」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.has -->
 #### `CcbMutationsApi.has(character, mutation)` {#ccbmutationsapi-has}
@@ -8651,10 +8651,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「是否拥有」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.has_id_text -->
 #### `CcbMutationsApi.has_id_text(character, id_text)` {#ccbmutationsapi-has_id_text}
@@ -8662,10 +8662,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「ID 文本」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id_text`（`string`，**必填**）：文本或 ID：「ID 文本」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id_text`（`string`，**必填**）：文本或 ID：「ID 文本」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.invoke_activation -->
 #### `CcbMutationsApi.invoke_activation(character, mutation, active)` {#ccbmutationsapi-invoke_activation}
@@ -8673,11 +8673,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「invoke 激活」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
-  - `active`（`boolean`，**必填**）：布尔开关：「启用」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `active`（`boolean`，**必填**）：布尔开关：「启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.is_purifiable -->
 #### `CcbMutationsApi.is_purifiable(character, mutation)` {#ccbmutationsapi-is_purifiable}
@@ -8685,10 +8685,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「purifiable」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.is_purifiable_id_text -->
 #### `CcbMutationsApi.is_purifiable_id_text(character, id_text)` {#ccbmutationsapi-is_purifiable_id_text}
@@ -8696,10 +8696,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「purifiable ID 文本」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id_text`（`string`，**必填**）：文本或 ID：「ID 文本」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id_text`（`string`，**必填**）：文本或 ID：「ID 文本」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.is_visible_to -->
 #### `CcbMutationsApi.is_visible_to(observed, observer, mutation)` {#ccbmutationsapi-is_visible_to}
@@ -8707,11 +8707,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「可见到」。
 
 - **参数**
-  - `observed`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「observed」。
-  - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `observed`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「observed」。
+    - `observer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「观察者」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.list -->
 #### `CcbMutationsApi.list(character, options)` {#ccbmutationsapi-list}
@@ -8719,10 +8719,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbMutationStateQueryOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbMutationStateQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.mutate -->
 #### `CcbMutationsApi.mutate(character, true_random_chance, use_vitamins)` {#ccbmutationsapi-mutate}
@@ -8730,11 +8730,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「mutate」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `true_random_chance`（`integer`，可选）：数值配置：「true 随机概率」。
-  - `use_vitamins`（`boolean`，可选）：布尔开关：「使用维生素」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `true_random_chance`（`integer`，可选）：数值配置：「true 随机概率」。
+    - `use_vitamins`（`boolean`，可选）：布尔开关：「使用维生素」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.mutate_category -->
 #### `CcbMutationsApi.mutate_category(character, category, use_vitamins, true_random)` {#ccbmutationsapi-mutate_category}
@@ -8742,12 +8742,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「mutate 分类」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `category`（`GameId`，可选）：强类型游戏 ID：「分类」。
-  - `use_vitamins`（`boolean`，可选）：布尔开关：「使用维生素」。
-  - `true_random`（`boolean`，可选）：布尔开关：「true 随机」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `category`（`GameId`，可选）：强类型游戏 ID：「分类」。
+    - `use_vitamins`（`boolean`，可选）：布尔开关：「使用维生素」。
+    - `true_random`（`boolean`，可选）：布尔开关：「true 随机」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.mutate_towards -->
 #### `CcbMutationsApi.mutate_towards(character, mutation, category, use_vitamins)` {#ccbmutationsapi-mutate_towards}
@@ -8755,12 +8755,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「mutate towards」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
-  - `category`（`GameId`，可选）：强类型游戏 ID：「分类」。
-  - `use_vitamins`（`boolean`，可选）：布尔开关：「使用维生素」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `category`（`GameId`，可选）：强类型游戏 ID：「分类」。
+    - `use_vitamins`（`boolean`，可选）：布尔开关：「使用维生素」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.remove -->
 #### `CcbMutationsApi.remove(character, mutation)` {#ccbmutationsapi-remove}
@@ -8768,10 +8768,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.remove_category -->
 #### `CcbMutationsApi.remove_category(character, category)` {#ccbmutationsapi-remove_category}
@@ -8779,10 +8779,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「分类」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `category`（`GameId`，**必填**）：强类型游戏 ID：「分类」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `category`（`GameId`，**必填**）：强类型游戏 ID：「分类」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.remove_type -->
 #### `CcbMutationsApi.remove_type(character, mutation_type)` {#ccbmutationsapi-remove_type}
@@ -8790,10 +8790,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「类型」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation_type`（`string`，**必填**）：文本或 ID：「突变类型」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation_type`（`string`，**必填**）：文本或 ID：「突变类型」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.replace -->
 #### `CcbMutationsApi.replace(character, mutation, variant)` {#ccbmutationsapi-replace}
@@ -8801,11 +8801,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「替换」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
-  - `variant`（`string`，可选）：文本或 ID：「variant」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `variant`（`string`，可选）：文本或 ID：「variant」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.set_active -->
 #### `CcbMutationsApi.set_active(character, mutation, active, retrigger)` {#ccbmutationsapi-set_active}
@@ -8813,12 +8813,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「启用」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
-  - `active`（`boolean`，**必填**）：布尔开关：「启用」。
-  - `retrigger`（`boolean`，可选）：布尔开关：「retrigger」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `active`（`boolean`，**必填**）：布尔开关：「启用」。
+    - `retrigger`（`boolean`，可选）：布尔开关：「retrigger」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.set_purifiable -->
 #### `CcbMutationsApi.set_purifiable(character, mutation, purifiable)` {#ccbmutationsapi-set_purifiable}
@@ -8826,11 +8826,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「purifiable」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
-  - `purifiable`（`boolean`，**必填**）：布尔开关：「purifiable」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `mutation`（`GameId`，**必填**）：强类型游戏 ID：「突变」。
+    - `purifiable`（`boolean`，**必填**）：布尔开关：「purifiable」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbMutationsApi.set_variant -->
 #### `CcbMutationsApi.set_variant(character, id, variant)` {#ccbmutationsapi-set_variant}
@@ -8838,11 +8838,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「variant」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `variant`（`string`，**必填**）：文本或 ID：「variant」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `variant`（`string`，**必填**）：文本或 ID：「variant」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbNearEarthOrbitElements
 
@@ -8920,12 +8920,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「士气」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `type`（`GameId`，**必填**）：强类型游戏 ID：「类型」。
-  - `bonus`（`integer`，**必填**）：数值配置：「加成」。
-  - `options`（`CcbNeedsMoraleOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `type`（`GameId`，**必填**）：强类型游戏 ID：「类型」。
+    - `bonus`（`integer`，**必填**）：数值配置：「加成」。
+    - `options`（`CcbNeedsMoraleOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.clear_morale -->
 #### `CcbNeedsApi.clear_morale(character)` {#ccbneedsapi-clear_morale}
@@ -8933,9 +8933,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「士气」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.daily_calories -->
 #### `CcbNeedsApi.daily_calories(character, day, kind)` {#ccbneedsapi-daily_calories}
@@ -8943,11 +8943,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「daily 热量」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `day`（`integer`，可选）：数值配置：「白天」。
-  - `kind`（`string`，可选）：文本或 ID：「类型」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `day`（`integer`，可选）：数值配置：「白天」。
+    - `kind`（`string`，可选）：文本或 ID：「类型」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.fall_asleep -->
 #### `CcbNeedsApi.fall_asleep(character, duration)` {#ccbneedsapi-fall_asleep}
@@ -8955,10 +8955,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「fall asleep」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.fill_stomach -->
 #### `CcbNeedsApi.fill_stomach(character, capacity_fraction, calories_per_ml)` {#ccbneedsapi-fill_stomach}
@@ -8966,11 +8966,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「fill stomach」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `capacity_fraction`（`number`，**必填**）：数值配置：「容量 fraction」。
-  - `calories_per_ml`（`number`，**必填**）：数值配置：「热量 per 毫升」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `capacity_fraction`（`number`，**必填**）：数值配置：「容量 fraction」。
+    - `calories_per_ml`（`number`，**必填**）：数值配置：「热量 per 毫升」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.get -->
 #### `CcbNeedsApi.get(character)` {#ccbneedsapi-get}
@@ -8978,9 +8978,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.get_base_pain -->
 #### `CcbNeedsApi.get_base_pain(creature)` {#ccbneedsapi-get_base_pain}
@@ -8988,9 +8988,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「基础疼痛」。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.get_gut_calories -->
 #### `CcbNeedsApi.get_gut_calories(character)` {#ccbneedsapi-get_gut_calories}
@@ -8998,9 +8998,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「gut 热量」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.get_gut_vitamin -->
 #### `CcbNeedsApi.get_gut_vitamin(character, id)` {#ccbneedsapi-get_gut_vitamin}
@@ -9008,10 +9008,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「gut 维生素」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.get_vitamin -->
 #### `CcbNeedsApi.get_vitamin(character, id)` {#ccbneedsapi-get_vitamin}
@@ -9019,10 +9019,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「维生素」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify -->
 #### `CcbNeedsApi.modify(character, deltas)` {#ccbneedsapi-modify}
@@ -9030,10 +9030,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「修改」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `deltas`（`CcbNeedsSetOptions`，**必填**）：字段：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `deltas`（`CcbNeedsSetOptions`，**必填**）：字段：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_base_pain -->
 #### `CcbNeedsApi.modify_base_pain(creature, delta)` {#ccbneedsapi-modify_base_pain}
@@ -9041,10 +9041,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「基础疼痛」。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_calories -->
 #### `CcbNeedsApi.modify_calories(character, delta, ignore_weariness)` {#ccbneedsapi-modify_calories}
@@ -9052,11 +9052,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「热量」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
-  - `ignore_weariness`（`boolean`，可选）：布尔开关：「ignore weariness」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `ignore_weariness`（`boolean`，可选）：布尔开关：「ignore weariness」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_gut_calories -->
 #### `CcbNeedsApi.modify_gut_calories(character, delta)` {#ccbneedsapi-modify_gut_calories}
@@ -9064,10 +9064,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「gut 热量」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_gut_vitamin -->
 #### `CcbNeedsApi.modify_gut_vitamin(character, id, delta)` {#ccbneedsapi-modify_gut_vitamin}
@@ -9075,11 +9075,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「gut 维生素」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_health -->
 #### `CcbNeedsApi.modify_health(character, deltas)` {#ccbneedsapi-modify_health}
@@ -9087,10 +9087,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「健康」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `deltas`（`CcbHealthDeltas`，**必填**）：字段：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `deltas`（`CcbHealthDeltas`，**必填**）：字段：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_pain -->
 #### `CcbNeedsApi.modify_pain(character, delta)` {#ccbneedsapi-modify_pain}
@@ -9098,10 +9098,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「疼痛」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_raw_pain -->
 #### `CcbNeedsApi.modify_raw_pain(character, delta)` {#ccbneedsapi-modify_raw_pain}
@@ -9109,10 +9109,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「raw 疼痛」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_sleep -->
 #### `CcbNeedsApi.modify_sleep(character, adjustments)` {#ccbneedsapi-modify_sleep}
@@ -9120,10 +9120,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「睡眠」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `adjustments`（`CcbNeedsSleepAdjustments`，**必填**）：字段：「调整」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `adjustments`（`CcbNeedsSleepAdjustments`，**必填**）：字段：「调整」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_vitamin -->
 #### `CcbNeedsApi.modify_vitamin(character, id, delta)` {#ccbneedsapi-modify_vitamin}
@@ -9131,11 +9131,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「维生素」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.morale -->
 #### `CcbNeedsApi.morale(character, type)` {#ccbneedsapi-morale}
@@ -9143,10 +9143,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「士气」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `type`（`GameId`，可选）：强类型游戏 ID：「类型」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `type`（`GameId`，可选）：强类型游戏 ID：「类型」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.relieve_pain -->
 #### `CcbNeedsApi.relieve_pain(character, amount, thermal_relief, duration)` {#ccbneedsapi-relieve_pain}
@@ -9154,12 +9154,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「relieve 疼痛」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
-  - `thermal_relief`（`GameId`，**必填**）：强类型游戏 ID：「热损伤 relief」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `thermal_relief`（`GameId`，**必填**）：强类型游戏 ID：「热损伤 relief」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.remove_morale -->
 #### `CcbNeedsApi.remove_morale(character, type)` {#ccbneedsapi-remove_morale}
@@ -9167,10 +9167,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「士气」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `type`（`GameId`，**必填**）：强类型游戏 ID：「类型」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `type`（`GameId`，**必填**）：强类型游戏 ID：「类型」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.reset_sleep -->
 #### `CcbNeedsApi.reset_sleep(character, scope)` {#ccbneedsapi-reset_sleep}
@@ -9178,10 +9178,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 重置「睡眠」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `scope`（`string`，**必填**）：文本或 ID：「作用域」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `scope`（`string`，**必填**）：文本或 ID：「作用域」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.set -->
 #### `CcbNeedsApi.set(character, values)` {#ccbneedsapi-set}
@@ -9189,10 +9189,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「设置」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `values`（`CcbNeedsSetOptions`，**必填**）：字段：「数值」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `values`（`CcbNeedsSetOptions`，**必填**）：字段：「数值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.set_base_pain -->
 #### `CcbNeedsApi.set_base_pain(creature, amount)` {#ccbneedsapi-set_base_pain}
@@ -9200,10 +9200,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「基础疼痛」。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.set_calories -->
 #### `CcbNeedsApi.set_calories(character, kcal)` {#ccbneedsapi-set_calories}
@@ -9211,10 +9211,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「热量」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.set_gut_calories -->
 #### `CcbNeedsApi.set_gut_calories(character, kcal)` {#ccbneedsapi-set_gut_calories}
@@ -9222,10 +9222,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「gut 热量」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `kcal`（`integer`，**必填**）：数值配置：「kcal」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.set_gut_vitamin -->
 #### `CcbNeedsApi.set_gut_vitamin(character, id, amount)` {#ccbneedsapi-set_gut_vitamin}
@@ -9233,11 +9233,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「gut 维生素」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.set_health -->
 #### `CcbNeedsApi.set_health(character, adjustments)` {#ccbneedsapi-set_health}
@@ -9245,10 +9245,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「健康」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `adjustments`（`CcbNeedsHealthAdjustments`，**必填**）：字段：「调整」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `adjustments`（`CcbNeedsHealthAdjustments`，**必填**）：字段：「调整」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.set_vitamin -->
 #### `CcbNeedsApi.set_vitamin(character, id, amount)` {#ccbneedsapi-set_vitamin}
@@ -9256,11 +9256,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「维生素」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNeedsApi.vomit -->
 #### `CcbNeedsApi.vomit(character)` {#ccbneedsapi-vomit}
@@ -9268,9 +9268,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「vomit」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbNeedsHealthAdjustments
 
@@ -9424,11 +9424,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开 style」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `client`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「client」。
-  - `area`（`'hair'|'beard'`，**必填**）：选项取值：「区域」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `client`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「client」。
+    - `area`（`'hair'|'beard'`，**必填**）：选项取值：「区域」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcGroomingApi.provide -->
 #### `CcbNpcGroomingApi.provide(provider, client, service)` {#ccbnpcgroomingapi-provide}
@@ -9436,11 +9436,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「provide」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `client`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「client」。
-  - `service`（`'haircut'|'shave'`，**必填**）：选项取值：「service」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `client`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「client」。
+    - `service`（`'haircut'|'shave'`，**必填**）：选项取值：「service」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbNpcMedicalApi
 
@@ -9457,11 +9457,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开仿生插件 service」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `operation`（`'install'|'remove'`，**必填**）：选项取值：「operation」。
-  - `patient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「patient」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `operation`（`'install'|'remove'`，**必填**）：选项取值：「operation」。
+    - `patient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「patient」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMedicalApi.provide_aid -->
 #### `CcbNpcMedicalApi.provide_aid(provider, patient, level, include_allies)` {#ccbnpcmedicalapi-provide_aid}
@@ -9469,12 +9469,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「provide aid」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `patient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「patient」。
-  - `level`（`'basic'|'advanced'`，可选）：选项取值：「等级」。
-  - `include_allies`（`boolean`，可选）：布尔开关：「include allies」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `patient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「patient」。
+    - `level`（`'basic'|'advanced'`，可选）：选项取值：「等级」。
+    - `include_allies`（`boolean`，可选）：布尔开关：「include allies」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMedicalApi.repair_bionic_limbs -->
 #### `CcbNpcMedicalApi.repair_bionic_limbs(provider, patient)` {#ccbnpcmedicalapi-repair_bionic_limbs}
@@ -9482,10 +9482,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「repair 仿生插件 limbs」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `patient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「patient」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `patient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「patient」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbNpcMissionActionResult
 
@@ -9592,11 +9592,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「已分配」。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `mission`（`GameId`，**必填**）：强类型游戏 ID：「任务」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `mission`（`GameId`，**必填**）：强类型游戏 ID：「任务」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.assign_selected -->
 #### `CcbNpcMissionsApi.assign_selected(provider, owner)` {#ccbnpcmissionsapi-assign_selected}
@@ -9604,10 +9604,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分配选中的」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.assigned_for_owner -->
 #### `CcbNpcMissionsApi.assigned_for_owner(provider, owner)` {#ccbnpcmissionsapi-assigned_for_owner}
@@ -9615,10 +9615,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「已分配对应所属方」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.available_count -->
 #### `CcbNpcMissionsApi.available_count(provider)` {#ccbnpcmissionsapi-available_count}
@@ -9626,9 +9626,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「可用数量」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.claim_selected_reward -->
 #### `CcbNpcMissionsApi.claim_selected_reward(provider, owner)` {#ccbnpcmissionsapi-claim_selected_reward}
@@ -9636,10 +9636,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「claim 选中的 reward」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.clear_selected -->
 #### `CcbNpcMissionsApi.clear_selected(provider, owner)` {#ccbnpcmissionsapi-clear_selected}
@@ -9647,10 +9647,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「选中的」。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.fail_selected -->
 #### `CcbNpcMissionsApi.fail_selected(provider, owner)` {#ccbnpcmissionsapi-fail_selected}
@@ -9658,10 +9658,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「失败选中的」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.offer -->
 #### `CcbNpcMissionsApi.offer(provider, mission)` {#ccbnpcmissionsapi-offer}
@@ -9669,10 +9669,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「提供」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `mission`（`GameId`，**必填**）：强类型游戏 ID：「任务」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `mission`（`GameId`，**必填**）：强类型游戏 ID：「任务」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.open_selected_reward_trade -->
 #### `CcbNpcMissionsApi.open_selected_reward_trade(provider, owner)` {#ccbnpcmissionsapi-open_selected_reward_trade}
@@ -9680,10 +9680,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开选中的 reward 交易」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.select -->
 #### `CcbNpcMissionsApi.select(provider, token)` {#ccbnpcmissionsapi-select}
@@ -9691,10 +9691,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「select」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `token`（`MissionToken`，**必填**）：字段：「令牌」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `token`（`MissionToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.selected_condition -->
 #### `CcbNpcMissionsApi.selected_condition(provider, owner, predicate)` {#ccbnpcmissionsapi-selected_condition}
@@ -9702,11 +9702,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选中的条件」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `predicate`（`CcbNpcSelectedMissionPredicate`，**必填**）：字段：「条件」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `predicate`（`CcbNpcSelectedMissionPredicate`，**必填**）：字段：「条件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.selected_has_generic_rewards -->
 #### `CcbNpcMissionsApi.selected_has_generic_rewards(provider)` {#ccbnpcmissionsapi-selected_has_generic_rewards}
@@ -9714,9 +9714,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选中的是否拥有 generic rewards」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.selected_has_goal -->
 #### `CcbNpcMissionsApi.selected_has_goal(provider, goal)` {#ccbnpcmissionsapi-selected_has_goal}
@@ -9724,10 +9724,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选中的是否拥有 goal」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `goal`（`CcbNpcMissionGoal`，**必填**）：字段：「goal」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `goal`（`CcbNpcMissionGoal`，**必填**）：字段：「goal」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.state -->
 #### `CcbNpcMissionsApi.state(provider)` {#ccbnpcmissionsapi-state}
@@ -9735,9 +9735,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「状态」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.succeed_selected -->
 #### `CcbNpcMissionsApi.succeed_selected(provider, owner, force)` {#ccbnpcmissionsapi-succeed_selected}
@@ -9745,11 +9745,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「成功选中的」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
-  - `force`（`boolean`，可选）：布尔开关：「强制」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `owner`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「所属方」。
+    - `force`（`boolean`，可选）：布尔开关：「强制」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbNpcMissionsState
 
@@ -9816,9 +9816,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择战斗 style」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcOrdersApi.open_character_sheet -->
 #### `CcbNpcOrdersApi.open_character_sheet(handle)` {#ccbnpcordersapi-open_character_sheet}
@@ -9826,9 +9826,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开角色 sheet」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcOrdersApi.open_pickup_rules -->
 #### `CcbNpcOrdersApi.open_pickup_rules(handle)` {#ccbnpcordersapi-open_pickup_rules}
@@ -9836,9 +9836,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开拾取规则」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcOrdersApi.run -->
 #### `CcbNpcOrdersApi.run(handle, order)` {#ccbnpcordersapi-run}
@@ -9846,10 +9846,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「运行」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `order`（`'dismount'|'drop_carried_items'|'drop_weapon'|'wake'|'clear_temporary_rules'|'lead_to_safety'`，**必填**）：选项取值：「顺序」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `order`（`'dismount'|'drop_carried_items'|'drop_weapon'|'wake'|'clear_temporary_rules'|'lead_to_safety'`，**必填**）：选项取值：「顺序」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbNpcProviderState
 
@@ -10002,10 +10002,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「offerings」操作。
 
 - **参数**
-  - `teacher`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「teacher」。
-  - `student`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「student」。
+    - `teacher`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「teacher」。
+    - `student`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「student」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcTrainingApi.start -->
 #### `CcbNpcTrainingApi.start(teacher, students, subject)` {#ccbnpctrainingapi-start}
@@ -10013,11 +10013,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「开始」操作。
 
 - **参数**
-  - `teacher`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「teacher」。
-  - `students`（`GameHandle[]`，**必填**）：列表数组：「students」。
-  - `subject`（`GameId`，**必填**）：强类型游戏 ID：「subject」。
+    - `teacher`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「teacher」。
+    - `students`（`GameHandle[]`，**必填**）：列表数组：「students」。
+    - `subject`（`GameId`，**必填**）：强类型游戏 ID：「subject」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcTrainingApi.start_selected -->
 #### `CcbNpcTrainingApi.start_selected(provider, student, mode)` {#ccbnpctrainingapi-start_selected}
@@ -10025,11 +10025,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「开始选中的」操作。
 
 - **参数**
-  - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
-  - `student`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「student」。
-  - `mode`（`'player'|'seminar'|'npc'`，**必填**）：选项取值：「模式」。
+    - `provider`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「提供方」。
+    - `student`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「student」。
+    - `mode`（`'player'|'seminar'|'npc'`，**必填**）：选项取值：「模式」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbNpcTrainingOfferings
 
@@ -10080,10 +10080,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「debt」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.add_faction_rep -->
 #### `CcbNpcsApi.add_faction_rep(handle, amount)` {#ccbnpcsapi-add_faction_rep}
@@ -10091,10 +10091,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「派系 rep」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.ai_rule_catalog -->
 #### `CcbNpcsApi.ai_rule_catalog()` {#ccbnpcsapi-ai_rule_catalog}
@@ -10102,9 +10102,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「AI 规则 catalog」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbNpcsApi.ai_rules -->
 #### `CcbNpcsApi.ai_rules(handle)` {#ccbnpcsapi-ai_rules}
@@ -10112,9 +10112,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「AI 规则」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.become_hostile -->
 #### `CcbNpcsApi.become_hostile(handle)` {#ccbnpcsapi-become_hostile}
@@ -10122,9 +10122,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「become hostile」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.class -->
 #### `CcbNpcsApi.class(id)` {#ccbnpcsapi-class}
@@ -10132,9 +10132,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类别」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbNpcClassSnapshot`：字段。
+    - `CcbNpcClassSnapshot`：字段。
 
 <!-- ccb-lua-function:CcbNpcsApi.classes -->
 #### `CcbNpcsApi.classes(options)` {#ccbnpcsapi-classes}
@@ -10142,9 +10142,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「classes」操作。
 
 - **参数**
-  - `options`（`CcbNpcQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbNpcQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbNpcClassPage`：字段。
+    - `CcbNpcClassPage`：字段。
 
 <!-- ccb-lua-function:CcbNpcsApi.clear_stolen_item_claim -->
 #### `CcbNpcsApi.clear_stolen_item_claim(handle)` {#ccbnpcsapi-clear_stolen_item_claim}
@@ -10152,9 +10152,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「stolen 物品 claim」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.companion_state -->
 #### `CcbNpcsApi.companion_state(handle)` {#ccbnpcsapi-companion_state}
@@ -10162,9 +10162,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「companion 状态」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.copy_ai_rules -->
 #### `CcbNpcsApi.copy_ai_rules(target, source)` {#ccbnpcsapi-copy_ai_rules}
@@ -10172,10 +10172,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「复制 AI 规则」操作。
 
 - **参数**
-  - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
-  - `source`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「来源」。
+    - `target`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「目标」。
+    - `source`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「来源」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.count_allies -->
 #### `CcbNpcsApi.count_allies(global)` {#ccbnpcsapi-count_allies}
@@ -10183,9 +10183,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 统计「allies」数量。
 
 - **参数**
-  - `global`（`boolean`，可选）：布尔开关：「全局」。
+    - `global`（`boolean`，可选）：布尔开关：「全局」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbNpcsApi.destinations -->
 #### `CcbNpcsApi.destinations(handle)` {#ccbnpcsapi-destinations}
@@ -10193,9 +10193,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「destinations」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.drop_stolen_items -->
 #### `CcbNpcsApi.drop_stolen_items(handle)` {#ccbnpcsapi-drop_stolen_items}
@@ -10203,9 +10203,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「丢弃 stolen 物品」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.drop_weapon -->
 #### `CcbNpcsApi.drop_weapon(handle)` {#ccbnpcsapi-drop_weapon}
@@ -10213,9 +10213,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「丢弃武器」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.find_unique -->
 #### `CcbNpcsApi.find_unique(unique_id)` {#ccbnpcsapi-find_unique}
@@ -10223,9 +10223,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 查找「unique」。
 
 - **参数**
-  - `unique_id`（`string`，**必填**）：文本或 ID：「unique ID」。
+    - `unique_id`（`string`，**必填**）：文本或 ID：「unique ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.follow -->
 #### `CcbNpcsApi.follow(follower, leader)` {#ccbnpcsapi-follow}
@@ -10233,10 +10233,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「follow」操作。
 
 - **参数**
-  - `follower`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「随从」。
-  - `leader`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「leader」。
+    - `follower`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「随从」。
+    - `leader`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「leader」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.follow_temporarily -->
 #### `CcbNpcsApi.follow_temporarily(handle)` {#ccbnpcsapi-follow_temporarily}
@@ -10244,9 +10244,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「follow temporarily」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.get -->
 #### `CcbNpcsApi.get(handle)` {#ccbnpcsapi-get}
@@ -10254,9 +10254,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.has_follower_nearby -->
 #### `CcbNpcsApi.has_follower_nearby(origin, class, radius)` {#ccbnpcsapi-has_follower_nearby}
@@ -10264,11 +10264,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「随从附近」。
 
 - **参数**
-  - `origin`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「原点」。
-  - `class`（`GameId`，**必填**）：强类型游戏 ID：「类别」。
-  - `radius`（`integer`，可选）：数值配置：「半径」。
+    - `origin`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「原点」。
+    - `class`（`GameId`，**必填**）：强类型游戏 ID：「类别」。
+    - `radius`（`integer`，可选）：数值配置：「半径」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.has_role_nearby -->
 #### `CcbNpcsApi.has_role_nearby(origin, role, radius)` {#ccbnpcsapi-has_role_nearby}
@@ -10276,11 +10276,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「role 附近」。
 
 - **参数**
-  - `origin`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「原点」。
-  - `role`（`string`，**必填**）：文本或 ID：「role」。
-  - `radius`（`integer`，可选）：数值配置：「半径」。
+    - `origin`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「原点」。
+    - `role`（`string`，**必填**）：文本或 ID：「role」。
+    - `radius`（`integer`，可选）：数值配置：「半径」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.join_player -->
 #### `CcbNpcsApi.join_player(handle, avatar)` {#ccbnpcsapi-join_player}
@@ -10288,10 +10288,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「join 玩家」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.lead_to -->
 #### `CcbNpcsApi.lead_to(handle, goal)` {#ccbnpcsapi-lead_to}
@@ -10299,10 +10299,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「lead 到」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `goal`（`TripointCoord`，**必填**）：三维地图坐标：「goal」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `goal`（`TripointCoord`，**必填**）：三维地图坐标：「goal」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.leave_player -->
 #### `CcbNpcsApi.leave_player(handle, avatar)` {#ccbnpcsapi-leave_player}
@@ -10310,10 +10310,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「leave 玩家」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.list -->
 #### `CcbNpcsApi.list(options)` {#ccbnpcsapi-list}
@@ -10321,9 +10321,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `options`（`CcbNpcQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbNpcQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.loaded -->
 #### `CcbNpcsApi.loaded()` {#ccbnpcsapi-loaded}
@@ -10331,9 +10331,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「已加载」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.make_neutral -->
 #### `CcbNpcsApi.make_neutral(handle)` {#ccbnpcsapi-make_neutral}
@@ -10341,9 +10341,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「make neutral」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.make_thankful -->
 #### `CcbNpcsApi.make_thankful(handle)` {#ccbnpcsapi-make_thankful}
@@ -10351,9 +10351,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「make thankful」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.modify_opinion -->
 #### `CcbNpcsApi.modify_opinion(handle, deltas)` {#ccbnpcsapi-modify_opinion}
@@ -10361,10 +10361,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「好感」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `deltas`（`CcbNpcOpinion`，**必填**）：字段：「变化量」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `deltas`（`CcbNpcOpinion`，**必填**）：字段：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.offer_item -->
 #### `CcbNpcsApi.offer_item(recipient, giver, item, use_item)` {#ccbnpcsapi-offer_item}
@@ -10372,12 +10372,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「提供物品」操作。
 
 - **参数**
-  - `recipient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「recipient」。
-  - `giver`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「giver」。
-  - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
-  - `use_item`（`boolean`，可选）：布尔开关：「使用物品」。
+    - `recipient`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「recipient」。
+    - `giver`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「giver」。
+    - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
+    - `use_item`（`boolean`，可选）：布尔开关：「使用物品」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.open_companion_missions -->
 #### `CcbNpcsApi.open_companion_missions(handle, role)` {#ccbnpcsapi-open_companion_missions}
@@ -10385,10 +10385,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开 companion 任务」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `role`（`string`，可选）：文本或 ID：「role」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `role`（`string`，可选）：文本或 ID：「role」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.open_control_menu -->
 #### `CcbNpcsApi.open_control_menu(avatar)` {#ccbnpcsapi-open_control_menu}
@@ -10396,9 +10396,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开控制菜单」操作。
 
 - **参数**
-  - `avatar`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「主角」。
+    - `avatar`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「主角」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.open_dialogue -->
 #### `CcbNpcsApi.open_dialogue(target, speaker, topic)` {#ccbnpcsapi-open_dialogue}
@@ -10406,11 +10406,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开对话」操作。
 
 - **参数**
-  - `target`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「目标」。
-  - `speaker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「说话方」。
-  - `topic`（`string`，可选）：文本或 ID：「对话主题」。
+    - `target`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「目标」。
+    - `speaker`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「说话方」。
+    - `topic`（`string`，可选）：文本或 ID：「对话主题」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.open_rules -->
 #### `CcbNpcsApi.open_rules(handle)` {#ccbnpcsapi-open_rules}
@@ -10418,9 +10418,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开规则」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.plan_travel -->
 #### `CcbNpcsApi.plan_travel(handle, goal)` {#ccbnpcsapi-plan_travel}
@@ -10428,10 +10428,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「规划 travel」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `goal`（`TripointCoord`，**必填**）：三维地图坐标：「goal」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `goal`（`TripointCoord`，**必填**）：三维地图坐标：「goal」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.record_refusal -->
 #### `CcbNpcsApi.record_refusal(handle, request)` {#ccbnpcsapi-record_refusal}
@@ -10439,10 +10439,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「记录 refusal」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `request`（`CcbNpcRefusalRequest`，**必填**）：字段：「请求」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `request`（`CcbNpcRefusalRequest`，**必填**）：字段：「请求」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.rename -->
 #### `CcbNpcsApi.rename(handle, name)` {#ccbnpcsapi-rename}
@@ -10450,10 +10450,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「rename」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.request_talk -->
 #### `CcbNpcsApi.request_talk(handle)` {#ccbnpcsapi-request_talk}
@@ -10461,9 +10461,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「请求 talk」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_ai_policy -->
 #### `CcbNpcsApi.set_ai_policy(handle, family, rule)` {#ccbnpcsapi-set_ai_policy}
@@ -10471,11 +10471,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「AI 策略」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `family`（`'aim'|'engagement'|'cbm_recharge'|'cbm_reserve'`，**必填**）：选项取值：「family」。
-  - `rule`（`string`，**必填**）：文本或 ID：「规则」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `family`（`'aim'|'engagement'|'cbm_recharge'|'cbm_reserve'`，**必填**）：选项取值：「family」。
+    - `rule`（`string`，**必填**）：文本或 ID：「规则」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_ally_override -->
 #### `CcbNpcsApi.set_ally_override(handle, rule, state)` {#ccbnpcsapi-set_ally_override}
@@ -10483,11 +10483,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「盟友覆盖」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `rule`（`string`，**必填**）：文本或 ID：「规则」。
-  - `state`（`'inherit'|'allow'|'deny'`，**必填**）：选项取值：「状态」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `rule`（`string`，**必填**）：文本或 ID：「规则」。
+    - `state`（`'inherit'|'allow'|'deny'`，**必填**）：选项取值：「状态」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_ally_rule -->
 #### `CcbNpcsApi.set_ally_rule(handle, rule, enabled)` {#ccbnpcsapi-set_ally_rule}
@@ -10495,11 +10495,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「盟友规则」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `rule`（`string`，**必填**）：文本或 ID：「规则」。
-  - `enabled`（`boolean`，可选）：布尔开关：「已启用」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `rule`（`string`，**必填**）：文本或 ID：「规则」。
+    - `enabled`（`boolean`，可选）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_attitude -->
 #### `CcbNpcsApi.set_attitude(handle, attitude)` {#ccbnpcsapi-set_attitude}
@@ -10507,10 +10507,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「态度」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `attitude`（`string`，**必填**）：文本或 ID：「态度」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `attitude`（`string`，**必填**）：文本或 ID：「态度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_class -->
 #### `CcbNpcsApi.set_class(handle, class)` {#ccbnpcsapi-set_class}
@@ -10518,10 +10518,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「类别」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `class`（`GameId`，**必填**）：强类型游戏 ID：「类别」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `class`（`GameId`，**必填**）：强类型游戏 ID：「类别」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_companion_role -->
 #### `CcbNpcsApi.set_companion_role(handle, role)` {#ccbnpcsapi-set_companion_role}
@@ -10529,10 +10529,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「companion role」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `role`（`string`，**必填**）：文本或 ID：「role」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `role`（`string`，**必填**）：文本或 ID：「role」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_faction -->
 #### `CcbNpcsApi.set_faction(handle, faction)` {#ccbnpcsapi-set_faction}
@@ -10540,10 +10540,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「派系」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `faction`（`GameId`，**必填**）：强类型游戏 ID：「派系」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `faction`（`GameId`，**必填**）：强类型游戏 ID：「派系」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_first_topic -->
 #### `CcbNpcsApi.set_first_topic(handle, topic)` {#ccbnpcsapi-set_first_topic}
@@ -10551,10 +10551,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「首个对话主题」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `topic`（`string`，**必填**）：文本或 ID：「对话主题」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `topic`（`string`，**必填**）：文本或 ID：「对话主题」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_goal -->
 #### `CcbNpcsApi.set_goal(handle, goal)` {#ccbnpcsapi-set_goal}
@@ -10562,10 +10562,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「goal」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `goal`（`TripointCoord`，**必填**）：三维地图坐标：「goal」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `goal`（`TripointCoord`，**必填**）：三维地图坐标：「goal」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_guard_position -->
 #### `CcbNpcsApi.set_guard_position(handle, position)` {#ccbnpcsapi-set_guard_position}
@@ -10573,10 +10573,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「guard 坐标」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_guarding -->
 #### `CcbNpcsApi.set_guarding(handle, enabled)` {#ccbnpcsapi-set_guarding}
@@ -10584,10 +10584,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「guarding」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.set_radio_representative -->
 #### `CcbNpcsApi.set_radio_representative(handle, avatar, enabled)` {#ccbnpcsapi-set_radio_representative}
@@ -10595,11 +10595,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「无线电 representative」。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.start_fleeing -->
 #### `CcbNpcsApi.start_fleeing(handle)` {#ccbnpcsapi-start_fleeing}
@@ -10607,9 +10607,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「开始 fleeing」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.start_mugging -->
 #### `CcbNpcsApi.start_mugging(handle)` {#ccbnpcsapi-start_mugging}
@@ -10617,9 +10617,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「开始 mugging」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.stop_temporary_following -->
 #### `CcbNpcsApi.stop_temporary_following(handle)` {#ccbnpcsapi-stop_temporary_following}
@@ -10627,9 +10627,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「stop temporary following」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.take_control -->
 #### `CcbNpcsApi.take_control(handle, avatar)` {#ccbnpcsapi-take_control}
@@ -10637,10 +10637,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「take 控制」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.visible_allies -->
 #### `CcbNpcsApi.visible_allies()` {#ccbnpcsapi-visible_allies}
@@ -10648,9 +10648,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「可见 allies」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbNpcsApi.warn_player_departure -->
 #### `CcbNpcsApi.warn_player_departure(handle)` {#ccbnpcsapi-warn_player_departure}
@@ -10658,9 +10658,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「warn 玩家 departure」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbOfferedSkills
 
@@ -10693,9 +10693,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 ### CcbOvermapApi
 
@@ -10712,10 +10712,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「closest」操作。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `options`（`CcbOvermapSearchOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `options`（`CcbOvermapSearchOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbOvermapApi.closest_city -->
 #### `CcbOvermapApi.closest_city(origin, known)` {#ccbovermapapi-closest_city}
@@ -10723,10 +10723,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「closest 城市」操作。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `known`（`boolean`，可选）：布尔开关：「已知」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `known`（`boolean`，可选）：布尔开关：「已知」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbOvermapApi.edit -->
 #### `CcbOvermapApi.edit(token, expected_revision, changes)` {#ccbovermapapi-edit}
@@ -10734,11 +10734,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「修改」操作。
 
 - **参数**
-  - `token`（`OvermapTileToken`，**必填**）：字段：「令牌」。
-  - `expected_revision`（`integer`，**必填**）：数值配置：「expected 版本号」。
-  - `changes`（`CcbOvermapTileChanges`，**必填**）：字段：「变更内容」。
+    - `token`（`OvermapTileToken`，**必填**）：字段：「令牌」。
+    - `expected_revision`（`integer`，**必填**）：数值配置：「expected 版本号」。
+    - `changes`（`CcbOvermapTileChanges`，**必填**）：字段：「变更内容」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbOvermapApi.find_target -->
 #### `CcbOvermapApi.find_target(origin, selector, options)` {#ccbovermapapi-find_target}
@@ -10746,11 +10746,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 查找「目标」。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `selector`（`CcbOvermapTargetSelector|string|GameId`，**必填**）：选项取值：「选择器」。
-  - `options`（`CcbOvermapTargetOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `selector`（`CcbOvermapTargetSelector|string|GameId`，**必填**）：选项取值：「选择器」。
+    - `options`（`CcbOvermapTargetOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbOvermapApi.is_camp -->
 #### `CcbOvermapApi.is_camp(position, include_legacy_terrain)` {#ccbovermapapi-is_camp}
@@ -10758,10 +10758,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「营地」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `include_legacy_terrain`（`boolean`，可选）：布尔开关：「include 旧版地形」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `include_legacy_terrain`（`boolean`，可选）：布尔开关：「include 旧版地形」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.is_camp_start -->
 #### `CcbOvermapApi.is_camp_start(position)` {#ccbovermapapi-is_camp_start}
@@ -10769,9 +10769,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「营地开始」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.is_in_city -->
 #### `CcbOvermapApi.is_in_city(position)` {#ccbovermapapi-is_in_city}
@@ -10779,9 +10779,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「内城市」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.is_safe -->
 #### `CcbOvermapApi.is_safe(position)` {#ccbovermapapi-is_safe}
@@ -10789,9 +10789,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「安全」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.limits -->
 #### `CcbOvermapApi.limits()` {#ccbovermapapi-limits}
@@ -10799,9 +10799,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「上限」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbOvermapApi.matches -->
 #### `CcbOvermapApi.matches(position, selector, match)` {#ccbovermapapi-matches}
@@ -10809,11 +10809,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「matches」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `selector`（`CcbOvermapTargetSelector|string|GameId`，**必填**）：选项取值：「选择器」。
-  - `match`（`GameEnum`，可选）：字段：「match」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `selector`（`CcbOvermapTargetSelector|string|GameId`，**必填**）：选项取值：「选择器」。
+    - `match`（`GameEnum`，可选）：字段：「match」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.matches_location -->
 #### `CcbOvermapApi.matches_location(position, location_id)` {#ccbovermapapi-matches_location}
@@ -10821,10 +10821,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「matches 位置」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `location_id`（`string`，**必填**）：文本或 ID：「位置 ID」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `location_id`（`string`，**必填**）：文本或 ID：「位置 ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.matches_location_near -->
 #### `CcbOvermapApi.matches_location_near(origin, location_id, radius)` {#ccbovermapapi-matches_location_near}
@@ -10832,11 +10832,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「matches 位置 near」操作。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `location_id`（`string`，**必填**）：文本或 ID：「位置 ID」。
-  - `radius`（`integer`，**必填**）：数值配置：「半径」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `location_id`（`string`，**必填**）：文本或 ID：「位置 ID」。
+    - `radius`（`integer`，**必填**）：数值配置：「半径」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.matches_terrain -->
 #### `CcbOvermapApi.matches_terrain(position, terrain_id)` {#ccbovermapapi-matches_terrain}
@@ -10844,10 +10844,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「matches 地形」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.random -->
 #### `CcbOvermapApi.random(origin, options)` {#ccbovermapapi-random}
@@ -10855,10 +10855,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「随机」操作。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `options`（`CcbOvermapSearchOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `options`（`CcbOvermapSearchOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbOvermapApi.reveal -->
 #### `CcbOvermapApi.reveal(center, radius)` {#ccbovermapapi-reveal}
@@ -10866,10 +10866,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「reveal」操作。
 
 - **参数**
-  - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
-  - `radius`（`integer`，**必填**）：数值配置：「半径」。
+    - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
+    - `radius`（`integer`，**必填**）：数值配置：「半径」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbOvermapApi.reveal_native -->
 #### `CcbOvermapApi.reveal_native(center, radius)` {#ccbovermapapi-reveal_native}
@@ -10877,10 +10877,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「reveal 原生」操作。
 
 - **参数**
-  - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
-  - `radius`（`integer`，**必填**）：数值配置：「半径」。
+    - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
+    - `radius`（`integer`，**必填**）：数值配置：「半径」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.reveal_route -->
 #### `CcbOvermapApi.reveal_route(start_abs_omt, end_abs_omt, radius, road_only)` {#ccbovermapapi-reveal_route}
@@ -10888,12 +10888,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「reveal route」操作。
 
 - **参数**
-  - `start_abs_omt`（`TripointCoord`，**必填**）：三维地图坐标：「开始绝对 omt」。
-  - `end_abs_omt`（`TripointCoord`，**必填**）：三维地图坐标：「结束绝对 omt」。
-  - `radius`（`integer`，**必填**）：数值配置：「半径」。
-  - `road_only`（`boolean`，**必填**）：布尔开关：「road 仅」。
+    - `start_abs_omt`（`TripointCoord`，**必填**）：三维地图坐标：「开始绝对 omt」。
+    - `end_abs_omt`（`TripointCoord`，**必填**）：三维地图坐标：「结束绝对 omt」。
+    - `radius`（`integer`，**必填**）：数值配置：「半径」。
+    - `road_only`（`boolean`，**必填**）：布尔开关：「road 仅」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbOvermapApi.search -->
 #### `CcbOvermapApi.search(origin, options)` {#ccbovermapapi-search}
@@ -10901,10 +10901,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「搜索」操作。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `options`（`CcbOvermapSearchOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `options`（`CcbOvermapSearchOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbOvermapApi.snapshot -->
 #### `CcbOvermapApi.snapshot(token)` {#ccbovermapapi-snapshot}
@@ -10912,9 +10912,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - `token`（`OvermapTileToken`，**必填**）：字段：「令牌」。
+    - `token`（`OvermapTileToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbOvermapApi.tile_token -->
 #### `CcbOvermapApi.tile_token(position)` {#ccbovermapapi-tile_token}
@@ -10922,9 +10922,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「方格令牌」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbOvermapEditResult
 
@@ -11158,9 +11158,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「完成」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbPlatformActivitiesApi
 
@@ -11177,10 +11177,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分配 NPC job」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
-  - `job`（`string`，**必填**）：文本或 ID：「job」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `job`（`string`，**必填**）：文本或 ID：「job」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.assign_timed -->
 #### `CcbPlatformActivitiesApi.assign_timed(character, id, duration, options)` {#ccbplatformactivitiesapi-assign_timed}
@@ -11188,12 +11188,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分配 timed」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
-  - `options`（`CcbTimedActivityOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `options`（`CcbTimedActivityOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.cancel -->
 #### `CcbPlatformActivitiesApi.cancel(character)` {#ccbplatformactivitiesapi-cancel}
@@ -11201,9 +11201,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「取消」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.clear_backlog -->
 #### `CcbPlatformActivitiesApi.clear_backlog(character_handle)` {#ccbplatformactivitiesapi-clear_backlog}
@@ -11211,9 +11211,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「backlog」。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.dismount -->
 #### `CcbPlatformActivitiesApi.dismount(npc_handle)` {#ccbplatformactivitiesapi-dismount}
@@ -11221,9 +11221,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「dismount」操作。
 
 - **参数**
-  - `npc_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC 临时句柄」。
+    - `npc_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC 临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.drop_item -->
 #### `CcbPlatformActivitiesApi.drop_item(character_handle, item_handle, quantity, placement, force_ground)` {#ccbplatformactivitiesapi-drop_item}
@@ -11231,13 +11231,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「丢弃物品」操作。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
-  - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
-  - `quantity`（`integer`，**必填**）：数值配置：「数量」。
-  - `placement`（`TripointCoord`，**必填**）：三维地图坐标：「placement」。
-  - `force_ground`（`boolean`，可选）：布尔开关：「强制 ground」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
+    - `quantity`（`integer`，**必填**）：数值配置：「数量」。
+    - `placement`（`TripointCoord`，**必填**）：三维地图坐标：「placement」。
+    - `force_ground`（`boolean`，可选）：布尔开关：「强制 ground」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.drop_nonfavorite_items -->
 #### `CcbPlatformActivitiesApi.drop_nonfavorite_items(npc_handle)` {#ccbplatformactivitiesapi-drop_nonfavorite_items}
@@ -11245,9 +11245,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「丢弃 nonfavorite 物品」操作。
 
 - **参数**
-  - `npc_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC 临时句柄」。
+    - `npc_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC 临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.offer_interruption -->
 #### `CcbPlatformActivitiesApi.offer_interruption(reason)` {#ccbplatformactivitiesapi-offer_interruption}
@@ -11255,9 +11255,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「提供 interruption」操作。
 
 - **参数**
-  - `reason`（`string`，**必填**）：文本或 ID：「原因」。
+    - `reason`（`string`，**必填**）：文本或 ID：「原因」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.offer_portal_storm_interruption -->
 #### `CcbPlatformActivitiesApi.offer_portal_storm_interruption(message)` {#ccbplatformactivitiesapi-offer_portal_storm_interruption}
@@ -11265,9 +11265,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「提供 portal storm interruption」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.pickup_at -->
 #### `CcbPlatformActivitiesApi.pickup_at(character_handle, target, options)` {#ccbplatformactivitiesapi-pickup_at}
@@ -11275,11 +11275,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「拾取 at」操作。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
-  - `target`（`TripointCoord`，**必填**）：三维地图坐标：「目标」。
-  - `options`（`CcbPickupAtOptions`，可选）：字段：「选项」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `target`（`TripointCoord`，**必填**）：三维地图坐标：「目标」。
+    - `options`（`CcbPickupAtOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.pickup_item -->
 #### `CcbPlatformActivitiesApi.pickup_item(character_handle, item_handle, quantity, autopickup)` {#ccbplatformactivitiesapi-pickup_item}
@@ -11287,12 +11287,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「拾取物品」操作。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
-  - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
-  - `quantity`（`integer`，**必填**）：数值配置：「数量」。
-  - `autopickup`（`boolean`，可选）：布尔开关：「autopickup」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `item_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品临时句柄」。
+    - `quantity`（`integer`，**必填**）：数值配置：「数量」。
+    - `autopickup`（`boolean`，可选）：布尔开关：「autopickup」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.read -->
 #### `CcbPlatformActivitiesApi.read(character_handle, book_handle, duration, ereader_handle, continuous, learner_handle)` {#ccbplatformactivitiesapi-read}
@@ -11300,14 +11300,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
-  - `book_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「书籍临时句柄」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
-  - `ereader_handle`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「ereader 临时句柄」。
-  - `continuous`（`boolean`，可选）：布尔开关：「continuous」。
-  - `learner_handle`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「learner 临时句柄」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `book_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「书籍临时句柄」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `ereader_handle`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「ereader 临时句柄」。
+    - `continuous`（`boolean`，可选）：布尔开关：「continuous」。
+    - `learner_handle`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「learner 临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.resume -->
 #### `CcbPlatformActivitiesApi.resume(character_handle)` {#ccbplatformactivitiesapi-resume}
@@ -11315,9 +11315,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「resume」操作。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.revert_npc_job -->
 #### `CcbPlatformActivitiesApi.revert_npc_job(handle)` {#ccbplatformactivitiesapi-revert_npc_job}
@@ -11325,9 +11325,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「revert NPC job」操作。
 
 - **参数**
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.snapshot -->
 #### `CcbPlatformActivitiesApi.snapshot(character)` {#ccbplatformactivitiesapi-snapshot}
@@ -11335,9 +11335,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.socialize -->
 #### `CcbPlatformActivitiesApi.socialize(character_handle, partner_handle, duration)` {#ccbplatformactivitiesapi-socialize}
@@ -11345,11 +11345,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「socialize」操作。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
-  - `partner_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「partner 临时句柄」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `partner_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「partner 临时句柄」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.start_training -->
 #### `CcbPlatformActivitiesApi.start_training(teacher_handle, trainee_handles, subject_id, duration)` {#ccbplatformactivitiesapi-start_training}
@@ -11357,12 +11357,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「开始 training」操作。
 
 - **参数**
-  - `teacher_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「teacher 临时句柄」。
-  - `trainee_handles`（`table`，**必填**）：映射配置表：「trainee 句柄」。
-  - `subject_id`（`GameId`，**必填**）：强类型游戏 ID：「subject ID」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `teacher_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「teacher 临时句柄」。
+    - `trainee_handles`（`table`，**必填**）：映射配置表：「trainee 句柄」。
+    - `subject_id`（`GameId`，**必填**）：强类型游戏 ID：「subject ID」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.suspend -->
 #### `CcbPlatformActivitiesApi.suspend(character_handle)` {#ccbplatformactivitiesapi-suspend}
@@ -11370,9 +11370,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「suspend」操作。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.target_practice -->
 #### `CcbPlatformActivitiesApi.target_practice(character_handle)` {#ccbplatformactivitiesapi-target_practice}
@@ -11380,9 +11380,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「目标练习」操作。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.wait_for_npc -->
 #### `CcbPlatformActivitiesApi.wait_for_npc(character_handle, npc_handle, duration)` {#ccbplatformactivitiesapi-wait_for_npc}
@@ -11390,11 +11390,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「wait 对应 NPC」操作。
 
 - **参数**
-  - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
-  - `npc_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC 临时句柄」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `character_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色临时句柄」。
+    - `npc_handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「NPC 临时句柄」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbPlatformActivityCancellation
 
@@ -11522,10 +11522,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「激活」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.configure -->
 #### `CcbPlatformBionicsApi.configure(character, uid, options)` {#ccbplatformbionicsapi-configure}
@@ -11533,11 +11533,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「configure」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
-  - `options`（`CcbBionicConfigureOptions`，**必填**）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
+    - `options`（`CcbBionicConfigureOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.deactivate -->
 #### `CcbPlatformBionicsApi.deactivate(character, uid)` {#ccbplatformbionicsapi-deactivate}
@@ -11545,10 +11545,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「停用」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.definitions -->
 #### `CcbPlatformBionicsApi.definitions(options)` {#ccbplatformbionicsapi-definitions}
@@ -11556,9 +11556,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbBionicDefinitionQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbBionicDefinitionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.get -->
 #### `CcbPlatformBionicsApi.get(character, uid)` {#ccbplatformbionicsapi-get}
@@ -11566,10 +11566,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.grant -->
 #### `CcbPlatformBionicsApi.grant(character, id)` {#ccbplatformbionicsapi-grant}
@@ -11577,10 +11577,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「授予」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.install -->
 #### `CcbPlatformBionicsApi.install(character, id)` {#ccbplatformbionicsapi-install}
@@ -11588,10 +11588,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「安装」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.list -->
 #### `CcbPlatformBionicsApi.list(character, limit)` {#ccbplatformbionicsapi-list}
@@ -11599,10 +11599,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.quote_limb_repairs -->
 #### `CcbPlatformBionicsApi.quote_limb_repairs(character)` {#ccbplatformbionicsapi-quote_limb_repairs}
@@ -11610,9 +11610,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「询价 limb repairs」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.remove -->
 #### `CcbPlatformBionicsApi.remove(character, uid)` {#ccbplatformbionicsapi-remove}
@@ -11620,10 +11620,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `uid`（`integer`，**必填**）：数值配置：「唯一编号」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.remove_type -->
 #### `CcbPlatformBionicsApi.remove_type(character, id)` {#ccbplatformbionicsapi-remove_type}
@@ -11631,10 +11631,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「类型」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.repair_limbs -->
 #### `CcbPlatformBionicsApi.repair_limbs(character)` {#ccbplatformbionicsapi-repair_limbs}
@@ -11642,9 +11642,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「repair limbs」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.set_power -->
 #### `CcbPlatformBionicsApi.set_power(character, power)` {#ccbplatformbionicsapi-set_power}
@@ -11652,10 +11652,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「威力」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `power`（`UnitValue`，**必填**）：字段：「威力」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `power`（`UnitValue`，**必填**）：字段：「威力」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.summary -->
 #### `CcbPlatformBionicsApi.summary(character)` {#ccbplatformbionicsapi-summary}
@@ -11663,9 +11663,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「summary」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbPlatformCharacterActivitySnapshot
 
@@ -11740,11 +11740,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「场区域」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `field_id`（`string`，**必填**）：文本或 ID：「场 ID」。
-  - `options`（`CcbPlatformFieldAreaOptions`，可选）：字段：「选项」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `field_id`（`string`，**必填**）：文本或 ID：「场 ID」。
+    - `options`（`CcbPlatformFieldAreaOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.clear_saved_dimension -->
 #### `CcbPlatformEnvironmentQueries.clear_saved_dimension(dimension)` {#ccbplatformenvironmentqueries-clear_saved_dimension}
@@ -11752,9 +11752,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「saved 维度」。
 
 - **参数**
-  - `dimension`（`string`，**必填**）：文本或 ID：「维度」。
+    - `dimension`（`string`，**必填**）：文本或 ID：「维度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.dimension -->
 #### `CcbPlatformEnvironmentQueries.dimension()` {#ccbplatformenvironmentqueries-dimension}
@@ -11762,9 +11762,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「维度」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.field_exists -->
 #### `CcbPlatformEnvironmentQueries.field_exists(position, field_id, alive_only)` {#ccbplatformenvironmentqueries-field_exists}
@@ -11772,11 +11772,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「场是否存在」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `field_id`（`string`，**必填**）：文本或 ID：「场 ID」。
-  - `alive_only`（`boolean`，可选）：布尔开关：「alive 仅」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `field_id`（`string`，**必填**）：文本或 ID：「场 ID」。
+    - `alive_only`（`boolean`，可选）：布尔开关：「alive 仅」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.furniture_has_flag -->
 #### `CcbPlatformEnvironmentQueries.furniture_has_flag(position, flag)` {#ccbplatformenvironmentqueries-furniture_has_flag}
@@ -11784,10 +11784,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「家具是否拥有标记」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.furniture_id -->
 #### `CcbPlatformEnvironmentQueries.furniture_id(position)` {#ccbplatformenvironmentqueries-furniture_id}
@@ -11795,9 +11795,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「家具 ID」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_divable -->
 #### `CcbPlatformEnvironmentQueries.is_divable(position)` {#ccbplatformenvironmentqueries-is_divable}
@@ -11805,9 +11805,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「divable」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_indoor_tile -->
 #### `CcbPlatformEnvironmentQueries.is_indoor_tile(position)` {#ccbplatformenvironmentqueries-is_indoor_tile}
@@ -11815,9 +11815,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「indoor 方格」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_night -->
 #### `CcbPlatformEnvironmentQueries.is_night()` {#ccbplatformenvironmentqueries-is_night}
@@ -11825,9 +11825,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「夜晚」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_outside -->
 #### `CcbPlatformEnvironmentQueries.is_outside(position)` {#ccbplatformenvironmentqueries-is_outside}
@@ -11835,9 +11835,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「outside」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_passable -->
 #### `CcbPlatformEnvironmentQueries.is_passable(position)` {#ccbplatformenvironmentqueries-is_passable}
@@ -11845,9 +11845,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「passable」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.line_of_sight -->
 #### `CcbPlatformEnvironmentQueries.line_of_sight(from, to, range, with_fields)` {#ccbplatformenvironmentqueries-line_of_sight}
@@ -11855,12 +11855,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「连线的视线」操作。
 
 - **参数**
-  - `from`（`TripointCoord`，**必填**）：三维地图坐标：「起始」。
-  - `to`（`TripointCoord`，**必填**）：三维地图坐标：「到」。
-  - `range`（`number`，**必填**）：数值配置：「范围」。
-  - `with_fields`（`boolean`，可选）：布尔开关：「带场」。
+    - `from`（`TripointCoord`，**必填**）：三维地图坐标：「起始」。
+    - `to`（`TripointCoord`，**必填**）：三维地图坐标：「到」。
+    - `range`（`number`，**必填**）：数值配置：「范围」。
+    - `with_fields`（`boolean`，可选）：布尔开关：「带场」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.marlossify -->
 #### `CcbPlatformEnvironmentQueries.marlossify(position)` {#ccbplatformenvironmentqueries-marlossify}
@@ -11868,9 +11868,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「marlossify」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.safe_mode_dangerous -->
 #### `CcbPlatformEnvironmentQueries.safe_mode_dangerous(direction)` {#ccbplatformenvironmentqueries-safe_mode_dangerous}
@@ -11878,9 +11878,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「安全模式 dangerous」操作。
 
 - **参数**
-  - `direction`（`string`，**必填**）：文本或 ID：「方向」。
+    - `direction`（`string`，**必填**）：文本或 ID：「方向」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.set_furniture -->
 #### `CcbPlatformEnvironmentQueries.set_furniture(position, furniture_id, radius, square, avoid_creatures)` {#ccbplatformenvironmentqueries-set_furniture}
@@ -11888,13 +11888,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「家具」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
-  - `radius`（`number`，可选）：数值配置：「半径」。
-  - `square`（`boolean`，可选）：布尔开关：「方格」。
-  - `avoid_creatures`（`boolean`，可选）：布尔开关：「avoid 生物」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
+    - `radius`（`number`，可选）：数值配置：「半径」。
+    - `square`（`boolean`，可选）：布尔开关：「方格」。
+    - `avoid_creatures`（`boolean`，可选）：布尔开关：「avoid 生物」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.set_terrain -->
 #### `CcbPlatformEnvironmentQueries.set_terrain(position, terrain_id, radius, square, avoid_creatures)` {#ccbplatformenvironmentqueries-set_terrain}
@@ -11902,13 +11902,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「地形」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
-  - `radius`（`number`，可选）：数值配置：「半径」。
-  - `square`（`boolean`，可选）：布尔开关：「方格」。
-  - `avoid_creatures`（`boolean`，可选）：布尔开关：「avoid 生物」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
+    - `radius`（`number`，可选）：数值配置：「半径」。
+    - `square`（`boolean`，可选）：布尔开关：「方格」。
+    - `avoid_creatures`（`boolean`，可选）：布尔开关：「avoid 生物」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.set_trap_area -->
 #### `CcbPlatformEnvironmentQueries.set_trap_area(position, trap_id, radius, square)` {#ccbplatformenvironmentqueries-set_trap_area}
@@ -11916,12 +11916,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「陷阱区域」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `trap_id`（`string`，**必填**）：文本或 ID：「陷阱 ID」。
-  - `radius`（`number`，可选）：数值配置：「半径」。
-  - `square`（`boolean`，可选）：布尔开关：「方格」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `trap_id`（`string`，**必填**）：文本或 ID：「陷阱 ID」。
+    - `radius`（`number`，可选）：数值配置：「半径」。
+    - `square`（`boolean`，可选）：布尔开关：「方格」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.terrain_has_flag -->
 #### `CcbPlatformEnvironmentQueries.terrain_has_flag(position, flag)` {#ccbplatformenvironmentqueries-terrain_has_flag}
@@ -11929,10 +11929,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地形是否拥有标记」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.terrain_id -->
 #### `CcbPlatformEnvironmentQueries.terrain_id(position)` {#ccbplatformenvironmentqueries-terrain_id}
@@ -11940,9 +11940,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地形 ID」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 ### CcbPlatformFieldAreaOptions
 
@@ -11994,9 +11994,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `CcbGameplayOptionSnapshot?`：字段。
+    - `CcbGameplayOptionSnapshot?`：字段。
 
 <!-- ccb-lua-function:CcbPlatformGameplayOptionsApi.get_number -->
 #### `CcbPlatformGameplayOptionsApi.get_number(id)` {#ccbplatformgameplayoptionsapi-get_number}
@@ -12004,9 +12004,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「数值」。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `number`：数值配置。
+    - `number`：数值配置。
 
 <!-- ccb-lua-function:CcbPlatformGameplayOptionsApi.get_string -->
 #### `CcbPlatformGameplayOptionsApi.get_string(id)` {#ccbplatformgameplayoptionsapi-get_string}
@@ -12014,9 +12014,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「字符串」。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbPlatformGameplayOptionsApi.has -->
 #### `CcbPlatformGameplayOptionsApi.has(id)` {#ccbplatformgameplayoptionsapi-has}
@@ -12024,9 +12024,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「是否拥有」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformGameplayOptionsApi.value -->
 #### `CcbPlatformGameplayOptionsApi.value(id)` {#ccbplatformgameplayoptionsapi-value}
@@ -12034,9 +12034,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「值」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `string?`：字段。
+    - `string?`：字段。
 
 ### CcbPlatformInteractionApi
 
@@ -12053,10 +12053,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择」操作。
 
 - **参数**
-  - `entries`（`CcbPlatformInteractionChoice[]`，**必填**）：列表数组：「条目」。
-  - `options`（`CcbPlatformInteractionChoiceOptions`，可选）：字段：「选项」。
+    - `entries`（`CcbPlatformInteractionChoice[]`，**必填**）：列表数组：「条目」。
+    - `options`（`CcbPlatformInteractionChoiceOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbPlatformInteractionChoiceResult`：字段。
+    - `CcbPlatformInteractionChoiceResult`：字段。
 
 <!-- ccb-lua-function:CcbPlatformInteractionApi.confirm -->
 #### `CcbPlatformInteractionApi.confirm(message)` {#ccbplatforminteractionapi-confirm}
@@ -12064,9 +12064,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「确认」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformInteractionApi.input_number -->
 #### `CcbPlatformInteractionApi.input_number(description, default_value)` {#ccbplatforminteractionapi-input_number}
@@ -12074,10 +12074,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「输入数值」操作。
 
 - **参数**
-  - `description`（`string`，**必填**）：文本或 ID：「说明」。
-  - `default_value`（`integer`，**必填**）：数值配置：「默认值」。
+    - `description`（`string`，**必填**）：文本或 ID：「说明」。
+    - `default_value`（`integer`，**必填**）：数值配置：「默认值」。
 - **返回值**
-  - `PlatformInteractionNumberInputResult`：字段。
+    - `PlatformInteractionNumberInputResult`：字段。
 
 <!-- ccb-lua-function:CcbPlatformInteractionApi.input_text -->
 #### `CcbPlatformInteractionApi.input_text(title, options)` {#ccbplatforminteractionapi-input_text}
@@ -12085,10 +12085,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「输入文本」操作。
 
 - **参数**
-  - `title`（`string|fun():string`，**必填**）：选项取值：「标题」。
-  - `options`（`PlatformInteractionTextInputOptions`，可选）：字段：「选项」。
+    - `title`（`string|fun():string`，**必填**）：选项取值：「标题」。
+    - `options`（`PlatformInteractionTextInputOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `PlatformInteractionTextInputResult`：字段。
+    - `PlatformInteractionTextInputResult`：字段。
 
 ### CcbPlatformInteractionChoice
 
@@ -12154,10 +12154,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「wearing」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `item`（`GameId`，**必填**）：强类型游戏 ID：「物品」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `item`（`GameId`，**必填**）：强类型游戏 ID：「物品」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformInventoryApi.wielded -->
 #### `CcbPlatformInventoryApi.wielded(character)` {#ccbplatforminventoryapi-wielded}
@@ -12165,9 +12165,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「手持的」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbPlatformLoreApi
 
@@ -12184,9 +12184,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「已知文本片段」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformLoreApi.knows_snippet -->
 #### `CcbPlatformLoreApi.knows_snippet(id)` {#ccbplatformloreapi-knows_snippet}
@@ -12194,9 +12194,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「knows 文本片段」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformLoreApi.remember_snippet -->
 #### `CcbPlatformLoreApi.remember_snippet(id)` {#ccbplatformloreapi-remember_snippet}
@@ -12204,9 +12204,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「remember 文本片段」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 ### CcbPlatformMapgenRegistrationOptions
 
@@ -12238,9 +12238,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.definitions -->
 #### `CcbPlatformMartialArtsApi.definitions(options)` {#ccbplatformmartialartsapi-definitions}
@@ -12248,9 +12248,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbMartialArtQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbMartialArtQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.forget -->
 #### `CcbPlatformMartialArtsApi.forget(character, id)` {#ccbplatformmartialartsapi-forget}
@@ -12258,10 +12258,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「遗忘」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.get -->
 #### `CcbPlatformMartialArtsApi.get(character, id)` {#ccbplatformmartialartsapi-get}
@@ -12269,10 +12269,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.learn -->
 #### `CcbPlatformMartialArtsApi.learn(character, id)` {#ccbplatformmartialartsapi-learn}
@@ -12280,10 +12280,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「学习」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.list -->
 #### `CcbPlatformMartialArtsApi.list(character, options)` {#ccbplatformmartialartsapi-list}
@@ -12291,10 +12291,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbMartialArtStateQueryOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbMartialArtStateQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.remove -->
 #### `CcbPlatformMartialArtsApi.remove(character, id)` {#ccbplatformmartialartsapi-remove}
@@ -12302,10 +12302,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.select -->
 #### `CcbPlatformMartialArtsApi.select(character, id)` {#ccbplatformmartialartsapi-select}
@@ -12313,10 +12313,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「select」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.set_hands_free -->
 #### `CcbPlatformMartialArtsApi.set_hands_free(character, keep_hands_free)` {#ccbplatformmartialartsapi-set_hands_free}
@@ -12324,10 +12324,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「hands free」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `keep_hands_free`（`boolean`，**必填**）：布尔开关：「keep hands free」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `keep_hands_free`（`boolean`，**必填**）：布尔开关：「keep hands free」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_definition -->
 #### `CcbPlatformMartialArtsApi.technique_definition(id)` {#ccbplatformmartialartsapi-technique_definition}
@@ -12335,9 +12335,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「招式定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbTechniqueDefinitionSnapshot`：字段。
+    - `CcbTechniqueDefinitionSnapshot`：字段。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_definitions -->
 #### `CcbPlatformMartialArtsApi.technique_definitions(options)` {#ccbplatformmartialartsapi-technique_definitions}
@@ -12345,9 +12345,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「招式定义」操作。
 
 - **参数**
-  - `options`（`CcbMartialArtQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbMartialArtQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_description -->
 #### `CcbPlatformMartialArtsApi.technique_description(id)` {#ccbplatformmartialartsapi-technique_description}
@@ -12355,9 +12355,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「招式说明」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_name -->
 #### `CcbPlatformMartialArtsApi.technique_name(id)` {#ccbplatformmartialartsapi-technique_name}
@@ -12365,9 +12365,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「招式名称」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_state -->
 #### `CcbPlatformMartialArtsApi.technique_state(character, id)` {#ccbplatformmartialartsapi-technique_state}
@@ -12375,10 +12375,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「招式状态」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.trigger -->
 #### `CcbPlatformMartialArtsApi.trigger(character, trigger)` {#ccbplatformmartialartsapi-trigger}
@@ -12386,10 +12386,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「触发」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `trigger`（`string`，**必填**）：文本或 ID：「触发」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `trigger`（`string`，**必填**）：文本或 ID：「触发」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbPlatformMessagesApi
 
@@ -12406,10 +12406,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「添加」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `type`（`CcbPlatformMessageType`，可选）：字段：「类型」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `type`（`CcbPlatformMessageType`，可选）：字段：「类型」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformMessagesApi.add_from_outdoors -->
 #### `CcbPlatformMessagesApi.add_from_outdoors(message, type)` {#ccbplatformmessagesapi-add_from_outdoors}
@@ -12417,10 +12417,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「起始 outdoors」。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `type`（`CcbPlatformMessageType`，可选）：字段：「类型」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `type`（`CcbPlatformMessageType`，可选）：字段：「类型」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformMessagesApi.add_if_audible -->
 #### `CcbPlatformMessagesApi.add_if_audible(message, type)` {#ccbplatformmessagesapi-add_if_audible}
@@ -12428,10 +12428,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「如果 audible」。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `type`（`CcbPlatformMessageType`，可选）：字段：「类型」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `type`（`CcbPlatformMessageType`，可选）：字段：「类型」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformMessagesApi.recent -->
 #### `CcbPlatformMessagesApi.recent(limit)` {#ccbplatformmessagesapi-recent}
@@ -12439,9 +12439,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「recent」操作。
 
 - **参数**
-  - `limit`（`integer`，可选）：数值配置：「上限」。
+    - `limit`（`integer`，可选）：数值配置：「上限」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 ### CcbPlatformModQueries
 
@@ -12458,9 +12458,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「启用内世界」。
 
 - **参数**
-  - `mod_id`（`string`，**必填**）：文本或 ID：「Mod ID」。
+    - `mod_id`（`string`，**必填**）：文本或 ID：「Mod ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformModQueries.is_loaded -->
 #### `CcbPlatformModQueries.is_loaded(mod_id)` {#ccbplatformmodqueries-is_loaded}
@@ -12468,9 +12468,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「已加载」。
 
 - **参数**
-  - `mod_id`（`string`，**必填**）：文本或 ID：「Mod ID」。
+    - `mod_id`（`string`，**必填**）：文本或 ID：「Mod ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformModQueries.load_order -->
 #### `CcbPlatformModQueries.load_order(id)` {#ccbplatformmodqueries-load_order}
@@ -12478,9 +12478,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「加载顺序」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 ### CcbPlatformMoraleApi
 
@@ -12497,13 +12497,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「添加」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `bonus`（`integer`，**必填**）：数值配置：「加成」。
-  - `max_bonus`（`integer`，**必填**）：数值配置：「最大加成」。
-  - `options`（`CcbPlatformMoraleOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `bonus`（`integer`，**必填**）：数值配置：「加成」。
+    - `max_bonus`（`integer`，**必填**）：数值配置：「最大加成」。
+    - `options`（`CcbPlatformMoraleOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformMoraleApi.remove -->
 #### `CcbPlatformMoraleApi.remove(character, id)` {#ccbplatformmoraleapi-remove}
@@ -12511,10 +12511,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbPlatformMoraleOptions
 
@@ -12546,11 +12546,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「授予随机 missing」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `kind`（`CcbProgressionKind`，**必填**）：字段：「类型」。
-  - `ids`（`GameId[]`，**必填**）：列表数组：「ID 列表」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `kind`（`CcbProgressionKind`，**必填**）：字段：「类型」。
+    - `ids`（`GameId[]`，**必填**）：列表数组：「ID 列表」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbPlatformRandomApi
 
@@ -12567,10 +12567,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「概率」操作。
 
 - **参数**
-  - `numerator`（`integer`，**必填**）：数值配置：「numerator」。
-  - `denominator`（`integer`，**必填**）：数值配置：「denominator」。
+    - `numerator`（`integer`，**必填**）：数值配置：「numerator」。
+    - `denominator`（`integer`，**必填**）：数值配置：「denominator」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.contested -->
 #### `CcbPlatformRandomApi.contested(check, difficulty, die_size)` {#ccbplatformrandomapi-contested}
@@ -12578,11 +12578,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「contested」操作。
 
 - **参数**
-  - `check`（`number`，**必填**）：数值配置：「检查」。
-  - `difficulty`（`number`，**必填**）：数值配置：「难度」。
-  - `die_size`（`integer`，可选）：数值配置：「死亡大小」。
+    - `check`（`number`，**必填**）：数值配置：「检查」。
+    - `difficulty`（`number`，**必填**）：数值配置：「难度」。
+    - `die_size`（`integer`，可选）：数值配置：「死亡大小」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.int -->
 #### `CcbPlatformRandomApi.int(minimum, maximum)` {#ccbplatformrandomapi-int}
@@ -12590,10 +12590,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「int」操作。
 
 - **参数**
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，**必填**）：数值配置：「最大」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，**必填**）：数值配置：「最大」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.native_float -->
 #### `CcbPlatformRandomApi.native_float(minimum, maximum)` {#ccbplatformrandomapi-native_float}
@@ -12601,10 +12601,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「原生 float」操作。
 
 - **参数**
-  - `minimum`（`number`，**必填**）：数值配置：「最小」。
-  - `maximum`（`number`，**必填**）：数值配置：「最大」。
+    - `minimum`（`number`，**必填**）：数值配置：「最小」。
+    - `maximum`（`number`，**必填**）：数值配置：「最大」。
 - **返回值**
-  - `number`：数值配置。
+    - `number`：数值配置。
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.native_int -->
 #### `CcbPlatformRandomApi.native_int(minimum, maximum)` {#ccbplatformrandomapi-native_int}
@@ -12612,10 +12612,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「原生 int」操作。
 
 - **参数**
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，**必填**）：数值配置：「最大」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，**必填**）：数值配置：「最大」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.native_probability -->
 #### `CcbPlatformRandomApi.native_probability(numerator, denominator)` {#ccbplatformrandomapi-native_probability}
@@ -12623,10 +12623,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「原生 probability」操作。
 
 - **参数**
-  - `numerator`（`number`，**必填**）：数值配置：「numerator」。
-  - `denominator`（`number`，**必填**）：数值配置：「denominator」。
+    - `numerator`（`number`，**必填**）：数值配置：「numerator」。
+    - `denominator`（`number`，**必填**）：数值配置：「denominator」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.one_in -->
 #### `CcbPlatformRandomApi.one_in(denominator)` {#ccbplatformrandomapi-one_in}
@@ -12634,9 +12634,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「one 内」操作。
 
 - **参数**
-  - `denominator`（`number`，**必填**）：数值配置：「denominator」。
+    - `denominator`（`number`，**必填**）：数值配置：「denominator」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.probability -->
 #### `CcbPlatformRandomApi.probability(numerator, denominator)` {#ccbplatformrandomapi-probability}
@@ -12644,10 +12644,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「probability」操作。
 
 - **参数**
-  - `numerator`（`number`，**必填**）：数值配置：「numerator」。
-  - `denominator`（`number`，**必填**）：数值配置：「denominator」。
+    - `numerator`（`number`，**必填**）：数值配置：「numerator」。
+    - `denominator`（`number`，**必填**）：数值配置：「denominator」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.sample_integers -->
 #### `CcbPlatformRandomApi.sample_integers(minimum, maximum, count, with_replacement)` {#ccbplatformrandomapi-sample_integers}
@@ -12655,12 +12655,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「抽样 integers」操作。
 
 - **参数**
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，**必填**）：数值配置：「最大」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
-  - `with_replacement`（`boolean`，可选）：布尔开关：「带 replacement」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，**必填**）：数值配置：「最大」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `with_replacement`（`boolean`，可选）：布尔开关：「带 replacement」。
 - **返回值**
-  - `integer[]`：列表数组。
+    - `integer[]`：列表数组。
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.weighted_index -->
 #### `CcbPlatformRandomApi.weighted_index(weights)` {#ccbplatformrandomapi-weighted_index}
@@ -12668,9 +12668,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「weighted 索引」操作。
 
 - **参数**
-  - `weights`（`integer[]`，**必填**）：列表数组：「weights」。
+    - `weights`（`integer[]`，**必填**）：列表数组：「weights」。
 - **返回值**
-  - `integer|nil`：选项取值。
+    - `integer|nil`：选项取值。
 
 ### CcbPlatformRecipeCategoryForget
 
@@ -12705,10 +12705,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「all」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbRecipeQueryOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbRecipeQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.by_flag -->
 #### `CcbPlatformRecipesApi.by_flag(flag, character, options)` {#ccbplatformrecipesapi-by_flag}
@@ -12716,11 +12716,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「按标记」操作。
 
 - **参数**
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbRecipeQueryOptions`，可选）：字段：「选项」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbRecipeQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.by_skill -->
 #### `CcbPlatformRecipesApi.by_skill(skill, character, options)` {#ccbplatformrecipesapi-by_skill}
@@ -12728,11 +12728,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「按技能」操作。
 
 - **参数**
-  - `skill`（`GameId`，**必填**）：强类型游戏 ID：「技能」。
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbRecipeQueryOptions`，可选）：字段：「选项」。
+    - `skill`（`GameId`，**必填**）：强类型游戏 ID：「技能」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbRecipeQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.forget -->
 #### `CcbPlatformRecipesApi.forget(character, id)` {#ccbplatformrecipesapi-forget}
@@ -12740,10 +12740,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「遗忘」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.forget_category -->
 #### `CcbPlatformRecipesApi.forget_category(character, category, subcategory)` {#ccbplatformrecipesapi-forget_category}
@@ -12751,11 +12751,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「遗忘分类」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `category`（`GameId`，**必填**）：强类型游戏 ID：「分类」。
-  - `subcategory`（`string`，可选）：文本或 ID：「子分类」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `category`（`GameId`，**必填**）：强类型游戏 ID：「分类」。
+    - `subcategory`（`string`，可选）：文本或 ID：「子分类」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.get -->
 #### `CcbPlatformRecipesApi.get(character, id, batch)` {#ccbplatformrecipesapi-get}
@@ -12763,11 +12763,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `batch`（`integer`，可选）：数值配置：「批量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `batch`（`integer`，可选）：数值配置：「批量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.has_flag -->
 #### `CcbPlatformRecipesApi.has_flag(id, flag)` {#ccbplatformrecipesapi-has_flag}
@@ -12775,10 +12775,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「标记」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.knows -->
 #### `CcbPlatformRecipesApi.knows(character, id)` {#ccbplatformrecipesapi-knows}
@@ -12786,10 +12786,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「knows」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.learn -->
 #### `CcbPlatformRecipesApi.learn(character, id)` {#ccbplatformrecipesapi-learn}
@@ -12797,10 +12797,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「学习」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.limits -->
 #### `CcbPlatformRecipesApi.limits()` {#ccbplatformrecipesapi-limits}
@@ -12808,9 +12808,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「上限」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.list -->
 #### `CcbPlatformRecipesApi.list(character, options)` {#ccbplatformrecipesapi-list}
@@ -12818,10 +12818,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbRecipeQueryOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbRecipeQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbPlatformSnippetsApi
 
@@ -12838,9 +12838,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「展开」操作。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.get -->
 #### `CcbPlatformSnippetsApi.get(id)` {#ccbplatformsnippetsapi-get}
@@ -12848,9 +12848,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.has -->
 #### `CcbPlatformSnippetsApi.has(id)` {#ccbplatformsnippetsapi-has}
@@ -12858,9 +12858,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「是否拥有」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.has_category -->
 #### `CcbPlatformSnippetsApi.has_category(category)` {#ccbplatformsnippetsapi-has_category}
@@ -12868,9 +12868,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「分类」。
 
 - **参数**
-  - `category`（`string`，**必填**）：文本或 ID：「分类」。
+    - `category`（`string`，**必填**）：文本或 ID：「分类」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.native_expand -->
 #### `CcbPlatformSnippetsApi.native_expand(text)` {#ccbplatformsnippetsapi-native_expand}
@@ -12878,9 +12878,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「原生展开」操作。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.native_random -->
 #### `CcbPlatformSnippetsApi.native_random(category)` {#ccbplatformsnippetsapi-native_random}
@@ -12888,9 +12888,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「原生随机」操作。
 
 - **参数**
-  - `category`（`string`，**必填**）：文本或 ID：「分类」。
+    - `category`（`string`，**必填**）：文本或 ID：「分类」。
 - **返回值**
-  - `string|nil`：选项取值。
+    - `string|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.native_random_id -->
 #### `CcbPlatformSnippetsApi.native_random_id(category)` {#ccbplatformsnippetsapi-native_random_id}
@@ -12898,9 +12898,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「原生随机 ID」操作。
 
 - **参数**
-  - `category`（`string`，**必填**）：文本或 ID：「分类」。
+    - `category`（`string`，**必填**）：文本或 ID：「分类」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.random -->
 #### `CcbPlatformSnippetsApi.random(category)` {#ccbplatformsnippetsapi-random}
@@ -12908,9 +12908,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「随机」操作。
 
 - **参数**
-  - `category`（`string`，**必填**）：文本或 ID：「分类」。
+    - `category`（`string`，**必填**）：文本或 ID：「分类」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.random_named -->
 #### `CcbPlatformSnippetsApi.random_named(category)` {#ccbplatformsnippetsapi-random_named}
@@ -12918,9 +12918,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「随机 named」操作。
 
 - **参数**
-  - `category`（`string`，**必填**）：文本或 ID：「分类」。
+    - `category`（`string`，**必填**）：文本或 ID：「分类」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 ### CcbPlatformSoundApi
 
@@ -12937,9 +12937,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「channels」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.emit -->
 #### `CcbPlatformSoundApi.emit(position, volume, category, description, ambient, id, variant)` {#ccbplatformsoundapi-emit}
@@ -12947,15 +12947,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「释放」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `volume`（`integer`，**必填**）：数值配置：「体积」。
-  - `category`（`CcbPlatformSoundCategory`，**必填**）：字段：「分类」。
-  - `description`（`string`，**必填**）：文本或 ID：「说明」。
-  - `ambient`（`boolean`，可选）：布尔开关：「ambient」。
-  - `id`（`string`，可选）：文本或 ID：「ID」。
-  - `variant`（`string`，可选）：文本或 ID：「variant」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `volume`（`integer`，**必填**）：数值配置：「体积」。
+    - `category`（`CcbPlatformSoundCategory`，**必填**）：字段：「分类」。
+    - `description`（`string`，**必填**）：文本或 ID：「说明」。
+    - `ambient`（`boolean`，可选）：布尔开关：「ambient」。
+    - `id`（`string`，可选）：文本或 ID：「ID」。
+    - `variant`（`string`，可选）：文本或 ID：「variant」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.play -->
 #### `CcbPlatformSoundApi.play(id, variant, volume, options)` {#ccbplatformsoundapi-play}
@@ -12963,12 +12963,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「播放」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `variant`（`string`，**必填**）：文本或 ID：「variant」。
-  - `volume`（`integer`，**必填**）：数值配置：「体积」。
-  - `options`（`CcbSoundPlayOptions`，可选）：字段：「选项」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `variant`（`string`，**必填**）：文本或 ID：「variant」。
+    - `volume`（`integer`，**必填**）：数值配置：「体积」。
+    - `options`（`CcbSoundPlayOptions`，可选）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.play_ambient -->
 #### `CcbPlatformSoundApi.play_ambient(id, variant, volume, options)` {#ccbplatformsoundapi-play_ambient}
@@ -12976,12 +12976,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「播放 ambient」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `variant`（`string`，**必填**）：文本或 ID：「variant」。
-  - `volume`（`integer`，**必填**）：数值配置：「体积」。
-  - `options`（`CcbSoundAmbientOptions`，可选）：字段：「选项」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `variant`（`string`，**必填**）：文本或 ID：「variant」。
+    - `volume`（`integer`，**必填**）：数值配置：「体积」。
+    - `options`（`CcbSoundAmbientOptions`，可选）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.play_from_outdoors -->
 #### `CcbPlatformSoundApi.play_from_outdoors(id, variant, volume)` {#ccbplatformsoundapi-play_from_outdoors}
@@ -12989,11 +12989,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「播放起始 outdoors」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `variant`（`string`，**必填**）：文本或 ID：「variant」。
-  - `volume`（`integer`，可选）：数值配置：「体积」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `variant`（`string`，**必填**）：文本或 ID：「variant」。
+    - `volume`（`integer`，可选）：数值配置：「体积」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.play_if_audible -->
 #### `CcbPlatformSoundApi.play_if_audible(id, variant, volume, native_direction)` {#ccbplatformsoundapi-play_if_audible}
@@ -13001,12 +13001,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「播放如果 audible」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `variant`（`string`，**必填**）：文本或 ID：「variant」。
-  - `volume`（`integer`，可选）：数值配置：「体积」。
-  - `native_direction`（`boolean`，可选）：布尔开关：「原生方向」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `variant`（`string`，**必填**）：文本或 ID：「variant」。
+    - `volume`（`integer`，可选）：数值配置：「体积」。
+    - `native_direction`（`boolean`，可选）：布尔开关：「原生方向」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 ### CcbPlatformStringPredicates
 
@@ -13023,9 +13023,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「all equal」操作。
 
 - **参数**
-  - `values`（`string[]`，**必填**）：列表数组：「数值」。
+    - `values`（`string[]`，**必填**）：列表数组：「数值」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformStringPredicates.any_equal -->
 #### `CcbPlatformStringPredicates.any_equal(values)` {#ccbplatformstringpredicates-any_equal}
@@ -13033,9 +13033,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「any equal」操作。
 
 - **参数**
-  - `values`（`string[]`，**必填**）：列表数组：「数值」。
+    - `values`（`string[]`，**必填**）：列表数组：「数值」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 ### CcbPlatformTextApi
 
@@ -13052,14 +13052,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「展开对应」操作。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
-  - `speaker_handle`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「说话方临时句柄」。
-  - `interlocutor_handle`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「对话 NPC临时句柄」。
-  - `item_id`（`string`，可选）：文本或 ID：「物品 ID」。
-  - `context`（`table<string,any>`，可选）：映射配置表：「上下文」。
-  - `fallback_to_avatar`（`boolean`，可选）：布尔开关：「默认值到主角」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `speaker_handle`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「说话方临时句柄」。
+    - `interlocutor_handle`（`GameHandle`，可选）：临时引用编号（`GameHandle`）：「对话 NPC临时句柄」。
+    - `item_id`（`string`，可选）：文本或 ID：「物品 ID」。
+    - `context`（`table<string,any>`，可选）：映射配置表：「上下文」。
+    - `fallback_to_avatar`（`boolean`，可选）：布尔开关：「默认值到主角」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbPlatformTilesetApi
 
@@ -13076,9 +13076,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「上限」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformTilesetApi.register -->
 #### `CcbPlatformTilesetApi.register(descriptor)` {#ccbplatformtilesetapi-register}
@@ -13086,9 +13086,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「注册」操作。
 
 - **参数**
-  - `descriptor`（`table`，**必填**）：映射配置表：「描述表」。
+    - `descriptor`（`table`，**必填**）：映射配置表：「描述表」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 ### CcbPlatformWoundMutation
 
@@ -13138,11 +13138,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「添加」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
-  - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.add_unbounded -->
 #### `CcbPlatformWoundsApi.add_unbounded(character, body_part, wound)` {#ccbplatformwoundsapi-add_unbounded}
@@ -13150,11 +13150,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「unbounded」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
-  - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.count -->
 #### `CcbPlatformWoundsApi.count(character, wound, body_part)` {#ccbplatformwoundsapi-count}
@@ -13162,11 +13162,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「数量」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
-  - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
+    - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.record_last_damage -->
 #### `CcbPlatformWoundsApi.record_last_damage(character, body_part, amount, pain)` {#ccbplatformwoundsapi-record_last_damage}
@@ -13174,12 +13174,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「记录最后伤害」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
-  - `pain`（`integer`，可选）：数值配置：「疼痛」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `pain`（`integer`，可选）：数值配置：「疼痛」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.remove -->
 #### `CcbPlatformWoundsApi.remove(character, body_part, wound)` {#ccbplatformwoundsapi-remove}
@@ -13187,11 +13187,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
-  - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.remove_all_direct -->
 #### `CcbPlatformWoundsApi.remove_all_direct(character, body_part, wound)` {#ccbplatformwoundsapi-remove_all_direct}
@@ -13199,11 +13199,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「all direct」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
-  - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.remove_all_parts -->
 #### `CcbPlatformWoundsApi.remove_all_parts(character, wound, body_part)` {#ccbplatformwoundsapi-remove_all_parts}
@@ -13211,11 +13211,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「all 部件」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
-  - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `wound`（`GameId`，**必填**）：强类型游戏 ID：「伤口」。
+    - `body_part`（`GameId`，可选）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.restore_thermal_snapshot -->
 #### `CcbPlatformWoundsApi.restore_thermal_snapshot(character, slot, options)` {#ccbplatformwoundsapi-restore_thermal_snapshot}
@@ -13223,11 +13223,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「restore 热损伤」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `slot`（`string`，**必填**）：文本或 ID：「槽位」。
-  - `options`（`CcbThermalSnapshotRestoreOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `slot`（`string`，**必填**）：文本或 ID：「槽位」。
+    - `options`（`CcbThermalSnapshotRestoreOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.revert_last_damage -->
 #### `CcbPlatformWoundsApi.revert_last_damage(character, revert)` {#ccbplatformwoundsapi-revert_last_damage}
@@ -13235,10 +13235,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「revert 最后伤害」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `revert`（`boolean`，**必填**）：布尔开关：「revert」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `revert`（`boolean`，**必填**）：布尔开关：「revert」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.save_thermal_snapshot -->
 #### `CcbPlatformWoundsApi.save_thermal_snapshot(character, slot, include_hp)` {#ccbplatformwoundsapi-save_thermal_snapshot}
@@ -13246,11 +13246,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「保存热损伤」快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `slot`（`string`，**必填**）：文本或 ID：「槽位」。
-  - `include_hp`（`boolean`，可选）：布尔开关：「include 生命值」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `slot`（`string`，**必填**）：文本或 ID：「槽位」。
+    - `include_hp`（`boolean`，可选）：布尔开关：「include 生命值」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.snapshot -->
 #### `CcbPlatformWoundsApi.snapshot(character, body_part)` {#ccbplatformwoundsapi-snapshot}
@@ -13258,10 +13258,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `body_part`（`GameId`，**必填**）：强类型游戏 ID：「身体部件」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbProficienciesApi
 
@@ -13278,9 +13278,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分类」操作。
 
 - **参数**
-  - `options`（`CcbProficiencyQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbProficiencyQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbProficienciesApi.category -->
 #### `CcbProficienciesApi.category(id)` {#ccbproficienciesapi-category}
@@ -13288,9 +13288,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分类」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbProficienciesApi.definition -->
 #### `CcbProficienciesApi.definition(id)` {#ccbproficienciesapi-definition}
@@ -13298,9 +13298,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbProficienciesApi.definitions -->
 #### `CcbProficienciesApi.definitions(options)` {#ccbproficienciesapi-definitions}
@@ -13308,9 +13308,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbProficiencyQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbProficiencyQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbProficienciesApi.get -->
 #### `CcbProficienciesApi.get(character, id)` {#ccbproficienciesapi-get}
@@ -13318,10 +13318,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbProficienciesApi.grant -->
 #### `CcbProficienciesApi.grant(character, id, options)` {#ccbproficienciesapi-grant}
@@ -13329,11 +13329,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「授予」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `options`（`CcbProficiencyGrantOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `options`（`CcbProficiencyGrantOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbProficienciesApi.has_id_text -->
 #### `CcbProficienciesApi.has_id_text(character, id_text)` {#ccbproficienciesapi-has_id_text}
@@ -13341,10 +13341,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「ID 文本」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id_text`（`string`，**必填**）：文本或 ID：「ID 文本」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id_text`（`string`，**必填**）：文本或 ID：「ID 文本」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbProficienciesApi.list -->
 #### `CcbProficienciesApi.list(character, options)` {#ccbproficienciesapi-list}
@@ -13352,10 +13352,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbProficiencyStateOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbProficiencyStateOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbProficienciesApi.practice -->
 #### `CcbProficienciesApi.practice(character, id, amount)` {#ccbproficienciesapi-practice}
@@ -13363,11 +13363,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「练习」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `amount`（`TimeDuration`，**必填**）：时长对象：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `amount`（`TimeDuration`，**必填**）：时长对象：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbProficienciesApi.remove -->
 #### `CcbProficienciesApi.remove(character, id)` {#ccbproficienciesapi-remove}
@@ -13375,10 +13375,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbProficienciesApi.set_practiced_time -->
 #### `CcbProficienciesApi.set_practiced_time(character, id, progress)` {#ccbproficienciesapi-set_practiced_time}
@@ -13386,11 +13386,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「practiced 时间」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `progress`（`TimeDuration`，**必填**）：时长对象：「进度」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `progress`（`TimeDuration`，**必填**）：时长对象：「进度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbProficienciesApi.set_progress -->
 #### `CcbProficienciesApi.set_progress(character, id, progress)` {#ccbproficienciesapi-set_progress}
@@ -13398,11 +13398,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「进度」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `progress`（`TimeDuration`，**必填**）：时长对象：「进度」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `progress`（`TimeDuration`，**必填**）：时长对象：「进度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbProficiencyGrantOptions
 
@@ -13479,10 +13479,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `[minimum, maximum)` 区间内生成一个确定性随机小数。
 
 - **参数**
-  - `minimum`（`number`，**必填**）：下界。
-  - `maximum`（`number`，**必填**）：上界。
+    - `minimum`（`number`，**必填**）：下界。
+    - `maximum`（`number`，**必填**）：上界。
 - **返回值**
-  - 返回随机小数。
+    - 返回随机小数。
 
 ### CcbRecipePage
 
@@ -13552,10 +13552,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `CcbRegistryRawSnapshot?`：字段。
+    - `CcbRegistryRawSnapshot?`：字段。
 
 <!-- ccb-lua-function:CcbRegistryApi.kinds -->
 #### `CcbRegistryApi.kinds()` {#ccbregistryapi-kinds}
@@ -13563,9 +13563,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型列表」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 <!-- ccb-lua-function:CcbRegistryApi.list -->
 #### `CcbRegistryApi.list(kind, options)` {#ccbregistryapi-list}
@@ -13573,10 +13573,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
-  - `options`（`CcbRegistryQuery`，可选）：字段：「选项」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `options`（`CcbRegistryQuery`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbRegistryApi.monster_default_faction -->
 #### `CcbRegistryApi.monster_default_faction(id)` {#ccbregistryapi-monster_default_faction}
@@ -13584,9 +13584,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「怪物默认派系」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbRegistryApi.revision -->
 #### `CcbRegistryApi.revision()` {#ccbregistryapi-revision}
@@ -13594,9 +13594,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「版本号」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 ### CcbRegistryDefinitionsApi
 
@@ -13613,9 +13613,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「describe」操作。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.exists -->
 #### `CcbRegistryDefinitionsApi.exists(id)` {#ccbregistrydefinitionsapi-exists}
@@ -13623,9 +13623,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「是否存在」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.get -->
 #### `CcbRegistryDefinitionsApi.get(id)` {#ccbregistrydefinitionsapi-get}
@@ -13633,9 +13633,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbRegistryTypedSnapshot?`：字段。
+    - `CcbRegistryTypedSnapshot?`：字段。
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.kinds -->
 #### `CcbRegistryDefinitionsApi.kinds()` {#ccbregistrydefinitionsapi-kinds}
@@ -13643,9 +13643,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型列表」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.list -->
 #### `CcbRegistryDefinitionsApi.list(kind, options)` {#ccbregistrydefinitionsapi-list}
@@ -13653,10 +13653,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
-  - `options`（`CcbRegistryQuery`，可选）：字段：「选项」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `options`（`CcbRegistryQuery`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.revision -->
 #### `CcbRegistryDefinitionsApi.revision()` {#ccbregistrydefinitionsapi-revision}
@@ -13664,9 +13664,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「版本号」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 ### CcbRegistryQuery
 
@@ -13744,9 +13744,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「维度」。
 
 - **参数**
-  - `dimension`（`string`，**必填**）：文本或 ID：「维度」。
+    - `dimension`（`string`，**必填**）：文本或 ID：「维度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbRelocationApi.item_at -->
 #### `CcbRelocationApi.item_at(item, position)` {#ccbrelocationapi-item_at}
@@ -13754,10 +13754,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「物品 at」操作。
 
 - **参数**
-  - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbRelocationApi.local_at -->
 #### `CcbRelocationApi.local_at(position)` {#ccbrelocationapi-local_at}
@@ -13765,9 +13765,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「局部 at」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbRelocationApi.move -->
 #### `CcbRelocationApi.move(entity, target, options)` {#ccbrelocationapi-move}
@@ -13775,11 +13775,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移动」操作。
 
 - **参数**
-  - `entity`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「实体」。
-  - `target`（`MapTileToken`，**必填**）：字段：「目标」。
-  - `options`（`CcbRelocationMoveOptions`，可选）：字段：「选项」。
+    - `entity`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「实体」。
+    - `target`（`MapTileToken`，**必填**）：字段：「目标」。
+    - `options`（`CcbRelocationMoveOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbRelocationMoveResult`：字段。
+    - `CcbRelocationMoveResult`：字段。
 
 <!-- ccb-lua-function:CcbRelocationApi.set_position -->
 #### `CcbRelocationApi.set_position(creature, position)` {#ccbrelocationapi-set_position}
@@ -13787,10 +13787,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「坐标」。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_avatar -->
 #### `CcbRelocationApi.teleport_avatar(avatar, position, options)` {#ccbrelocationapi-teleport_avatar}
@@ -13798,11 +13798,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「teleport 主角」操作。
 
 - **参数**
-  - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbAvatarTeleportOptions`，可选）：字段：「选项」。
+    - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbAvatarTeleportOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbAvatarTeleportResult`：字段。
+    - `CcbAvatarTeleportResult`：字段。
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_character -->
 #### `CcbRelocationApi.teleport_character(character, position, options)` {#ccbrelocationapi-teleport_character}
@@ -13810,11 +13810,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「teleport 角色」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbCharacterTeleportOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbCharacterTeleportOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbCharacterTeleportResult`：字段。
+    - `CcbCharacterTeleportResult`：字段。
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_creature -->
 #### `CcbRelocationApi.teleport_creature(creature, position, options)` {#ccbrelocationapi-teleport_creature}
@@ -13822,11 +13822,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「teleport 生物」操作。
 
 - **参数**
-  - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbAvatarTeleportOptions`，可选）：字段：「选项」。
+    - `creature`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「生物」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbAvatarTeleportOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbCreatureTeleportResult`：字段。
+    - `CcbCreatureTeleportResult`：字段。
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_deceased_avatar -->
 #### `CcbRelocationApi.teleport_deceased_avatar(position, options)` {#ccbrelocationapi-teleport_deceased_avatar}
@@ -13834,10 +13834,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「teleport deceased 主角」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbAvatarTeleportOptions`，可选）：字段：「选项」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbAvatarTeleportOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_item -->
 #### `CcbRelocationApi.teleport_item(item, position)` {#ccbrelocationapi-teleport_item}
@@ -13845,10 +13845,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「teleport 物品」操作。
 
 - **参数**
-  - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `item`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「物品」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbRelocationApi.travel_to_dimension -->
 #### `CcbRelocationApi.travel_to_dimension(dimension, options)` {#ccbrelocationapi-travel_to_dimension}
@@ -13856,10 +13856,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「travel 到维度」操作。
 
 - **参数**
-  - `dimension`（`string`，**必填**）：文本或 ID：「维度」。
-  - `options`（`CcbRelocationDimensionTravelOptions`，可选）：字段：「选项」。
+    - `dimension`（`string`，**必填**）：文本或 ID：「维度」。
+    - `options`（`CcbRelocationDimensionTravelOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbRelocationDimensionTravelResult`：字段。
+    - `CcbRelocationDimensionTravelResult`：字段。
 
 <!-- ccb-lua-function:CcbRelocationApi.travel_to_omt -->
 #### `CcbRelocationApi.travel_to_omt(avatar, target, options)` {#ccbrelocationapi-travel_to_omt}
@@ -13867,11 +13867,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「travel 到 omt」操作。
 
 - **参数**
-  - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
-  - `target`（`OvermapTileToken`，**必填**）：字段：「目标」。
-  - `options`（`CcbRelocationMoveOptions`，可选）：字段：「选项」。
+    - `avatar`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「主角」。
+    - `target`（`OvermapTileToken`，**必填**）：字段：「目标」。
+    - `options`（`CcbRelocationMoveOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbRelocationMoveResult`：字段。
+    - `CcbRelocationMoveResult`：字段。
 
 ### CcbRelocationDimensionTravelOptions
 
@@ -13997,11 +13997,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「对应配方」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `batch`（`integer`，可选）：数值配置：「批量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `batch`（`integer`，可选）：数值配置：「批量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbRequirementsApi.get -->
 #### `CcbRequirementsApi.get(character, id, batch)` {#ccbrequirementsapi-get}
@@ -14009,11 +14009,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `batch`（`integer`，可选）：数值配置：「批量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `batch`（`integer`，可选）：数值配置：「批量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbRequirementsApi.limits -->
 #### `CcbRequirementsApi.limits()` {#ccbrequirementsapi-limits}
@@ -14021,9 +14021,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「上限」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbRequirementsApi.list -->
 #### `CcbRequirementsApi.list(character, options)` {#ccbrequirementsapi-list}
@@ -14031,10 +14031,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbRequirementQueryOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbRequirementQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbSafetyApi
 
@@ -14051,9 +14051,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 ### CcbSellingOffer
 
@@ -14100,9 +14100,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「decode」操作。
 
 - **参数**
-  - `input`（`string`，**必填**）：文本或 ID：「输入」。
+    - `input`（`string`，**必填**）：文本或 ID：「输入」。
 - **返回值**
-  - `CcbLuaValue`：字段。
+    - `CcbLuaValue`：字段。
 
 <!-- ccb-lua-function:CcbSerdeApi.encode -->
 #### `CcbSerdeApi.encode(value)` {#ccbserdeapi-encode}
@@ -14110,9 +14110,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「编码」操作。
 
 - **参数**
-  - `value`（`CcbLuaValue`，**必填**）：字段：「值」。
+    - `value`（`CcbLuaValue`，**必填**）：字段：「值」。
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbSerdeApi.types -->
 #### `CcbSerdeApi.types()` {#ccbserdeapi-types}
@@ -14120,9 +14120,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 ### CcbSkillPracticeOptions
 
@@ -14206,9 +14206,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbSkillsApi.definitions -->
 #### `CcbSkillsApi.definitions(options)` {#ccbskillsapi-definitions}
@@ -14216,9 +14216,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbSkillQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbSkillQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbSkillsApi.get -->
 #### `CcbSkillsApi.get(character, id)` {#ccbskillsapi-get}
@@ -14226,10 +14226,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSkillsApi.level -->
 #### `CcbSkillsApi.level(character, id)` {#ccbskillsapi-level}
@@ -14237,10 +14237,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「等级」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSkillsApi.list -->
 #### `CcbSkillsApi.list(character, options)` {#ccbskillsapi-list}
@@ -14248,10 +14248,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbSkillQueryOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbSkillQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSkillsApi.offered -->
 #### `CcbSkillsApi.offered(teacher, student)` {#ccbskillsapi-offered}
@@ -14259,10 +14259,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「offered」操作。
 
 - **参数**
-  - `teacher`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「teacher」。
-  - `student`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「student」。
+    - `teacher`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「teacher」。
+    - `student`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「student」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSkillsApi.practice -->
 #### `CcbSkillsApi.practice(character, id, amount, options)` {#ccbskillsapi-practice}
@@ -14270,12 +14270,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「练习」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
-  - `options`（`CcbSkillPracticeOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `options`（`CcbSkillPracticeOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSkillsApi.set -->
 #### `CcbSkillsApi.set(character, id, adjustments)` {#ccbskillsapi-set}
@@ -14283,11 +14283,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「设置」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `adjustments`（`CcbSkillSetOptions`，**必填**）：字段：「调整」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `adjustments`（`CcbSkillSetOptions`，**必填**）：字段：「调整」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSkillsApi.set_level -->
 #### `CcbSkillsApi.set_level(character, id, level)` {#ccbskillsapi-set_level}
@@ -14295,11 +14295,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「等级」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSkillsApi.set_training -->
 #### `CcbSkillsApi.set_training(character, id, training)` {#ccbskillsapi-set_training}
@@ -14307,11 +14307,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「training」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `training`（`boolean`，**必填**）：布尔开关：「training」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `training`（`boolean`，**必填**）：布尔开关：「training」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbSoundAmbientOptions
 
@@ -14359,10 +14359,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「连线的视线」操作。
 
 - **参数**
-  - `from`（`CcbSpaceState`，**必填**）：字段：「起始」。
-  - `to`（`CcbSpaceState`，**必填**）：字段：「到」。
+    - `from`（`CcbSpaceState`，**必填**）：字段：「起始」。
+    - `to`（`CcbSpaceState`，**必填**）：字段：「到」。
 - **返回值**
-  - `CcbSpaceSightline`：字段。
+    - `CcbSpaceSightline`：字段。
 
 <!-- ccb-lua-function:CcbSpaceApi.moon_ephemeris -->
 #### `CcbSpaceApi.moon_ephemeris(time_s)` {#ccbspaceapi-moon_ephemeris}
@@ -14370,9 +14370,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 计算指定时刻月球相对地球的位置与速度。
 
 - **参数**
-  - `time_s`（`number`，**必填**）：时刻（秒）。
+    - `time_s`（`number`，**必填**）：时刻（秒）。
 - **返回值**
-  - 返回 `CcbResult`（含月球星历数据）。
+    - 返回 `CcbResult`（含月球星历数据）。
 
 <!-- ccb-lua-function:CcbSpaceApi.next_pass -->
 #### `CcbSpaceApi.next_pass(elements, site, begin_s, end_s, minimum_elevation_deg)` {#ccbspaceapi-next_pass}
@@ -14380,13 +14380,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「下一个过境」操作。
 
 - **参数**
-  - `elements`（`CcbSpaceOrbit`，**必填**）：字段：「elements」。
-  - `site`（`CcbSpaceObserver`，**必填**）：字段：「观测站」。
-  - `begin_s`（`number`，**必填**）：数值配置：「开始 s」。
-  - `end_s`（`number`，**必填**）：数值配置：「结束 s」。
-  - `minimum_elevation_deg`（`number`，可选）：数值配置：「最小仰角 deg」。
+    - `elements`（`CcbSpaceOrbit`，**必填**）：字段：「elements」。
+    - `site`（`CcbSpaceObserver`，**必填**）：字段：「观测站」。
+    - `begin_s`（`number`，**必填**）：数值配置：「开始 s」。
+    - `end_s`（`number`，**必填**）：数值配置：「结束 s」。
+    - `minimum_elevation_deg`（`number`，可选）：数值配置：「最小仰角 deg」。
 - **返回值**
-  - `CcbSpacePass?`：字段。
+    - `CcbSpacePass?`：字段。
 
 <!-- ccb-lua-function:CcbSpaceApi.observe -->
 #### `CcbSpaceApi.observe(target, site, minimum_elevation_deg)` {#ccbspaceapi-observe}
@@ -14394,11 +14394,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「观测」操作。
 
 - **参数**
-  - `target`（`CcbSpaceState`，**必填**）：字段：「目标」。
-  - `site`（`CcbSpaceObserver`，**必填**）：字段：「观测站」。
-  - `minimum_elevation_deg`（`number`，可选）：数值配置：「最小仰角 deg」。
+    - `target`（`CcbSpaceState`，**必填**）：字段：「目标」。
+    - `site`（`CcbSpaceObserver`，**必填**）：字段：「观测站」。
+    - `minimum_elevation_deg`（`number`，可选）：数值配置：「最小仰角 deg」。
 - **返回值**
-  - `CcbSpaceObservation`：字段。
+    - `CcbSpaceObservation`：字段。
 
 <!-- ccb-lua-function:CcbSpaceApi.plan_lunar_transfer -->
 #### `CcbSpaceApi.plan_lunar_transfer(departure_s, earth_parking_altitude_km, lunar_parking_altitude_km)` {#ccbspaceapi-plan_lunar_transfer}
@@ -14406,11 +14406,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「规划月球转移」操作。
 
 - **参数**
-  - `departure_s`（`number`，**必填**）：数值配置：「departure s」。
-  - `earth_parking_altitude_km`（`number`，**必填**）：数值配置：「earth parking 高度 km」。
-  - `lunar_parking_altitude_km`（`number`，**必填**）：数值配置：「月球 parking 高度 km」。
+    - `departure_s`（`number`，**必填**）：数值配置：「departure s」。
+    - `earth_parking_altitude_km`（`number`，**必填**）：数值配置：「earth parking 高度 km」。
+    - `lunar_parking_altitude_km`（`number`，**必填**）：数值配置：「月球 parking 高度 km」。
 - **返回值**
-  - `CcbSpaceLunarTransfer`：字段。
+    - `CcbSpaceLunarTransfer`：字段。
 
 <!-- ccb-lua-function:CcbSpaceApi.propagate -->
 #### `CcbSpaceApi.propagate(elements, time_s)` {#ccbspaceapi-propagate}
@@ -14418,10 +14418,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「传播」操作。
 
 - **参数**
-  - `elements`（`CcbSpaceOrbit`，**必填**）：字段：「elements」。
-  - `time_s`（`number`，**必填**）：数值配置：「时间 s」。
+    - `elements`（`CcbSpaceOrbit`，**必填**）：字段：「elements」。
+    - `time_s`（`number`，**必填**）：数值配置：「时间 s」。
 - **返回值**
-  - `CcbSpaceOrbitalState`：字段。
+    - `CcbSpaceOrbitalState`：字段。
 
 <!-- ccb-lua-function:CcbSpaceApi.radiation -->
 #### `CcbSpaceApi.radiation(target, options)` {#ccbspaceapi-radiation}
@@ -14429,10 +14429,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「辐射」操作。
 
 - **参数**
-  - `target`（`CcbSpaceState`，**必填**）：字段：「目标」。
-  - `options`（`CcbSpaceRadiationOptions`，可选）：字段：「选项」。
+    - `target`（`CcbSpaceState`，**必填**）：字段：「目标」。
+    - `options`（`CcbSpaceRadiationOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbSpaceRadiationSample`：字段。
+    - `CcbSpaceRadiationSample`：字段。
 
 <!-- ccb-lua-function:CcbSpaceApi.recenter -->
 #### `CcbSpaceApi.recenter(target, center)` {#ccbspaceapi-recenter}
@@ -14440,10 +14440,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「重设中心」操作。
 
 - **参数**
-  - `target`（`CcbSpaceState`，**必填**）：字段：「目标」。
-  - `center`（`CcbSpaceBody`，**必填**）：字段：「中心」。
+    - `target`（`CcbSpaceState`，**必填**）：字段：「目标」。
+    - `center`（`CcbSpaceBody`，**必填**）：字段：「中心」。
 - **返回值**
-  - `CcbSpaceState`：字段。
+    - `CcbSpaceState`：字段。
 
 <!-- ccb-lua-function:CcbSpaceApi.sunlit -->
 #### `CcbSpaceApi.sunlit(target, direction_to_sun)` {#ccbspaceapi-sunlit}
@@ -14451,10 +14451,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「受日照」操作。
 
 - **参数**
-  - `target`（`CcbSpaceState`，**必填**）：字段：「目标」。
-  - `direction_to_sun`（`CcbSpaceVector`，**必填**）：字段：「方向到 sun」。
+    - `target`（`CcbSpaceState`，**必填**）：字段：「目标」。
+    - `direction_to_sun`（`CcbSpaceVector`，**必填**）：字段：「方向到 sun」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 ### CcbSpaceLunarTransfer
 
@@ -14657,9 +14657,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择怪物起始分组」操作。
 
 - **参数**
-  - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
+    - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:CcbSpawnsApi.group_members -->
 #### `CcbSpawnsApi.group_members(monster_group)` {#ccbspawnsapi-group_members}
@@ -14667,9 +14667,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「分组成员」操作。
 
 - **参数**
-  - `monster_group`（`GameId`，**必填**）：强类型游戏 ID：「怪物分组」。
+    - `monster_group`（`GameId`，**必填**）：强类型游戏 ID：「怪物分组」。
 - **返回值**
-  - `table[]`：列表数组。
+    - `table[]`：列表数组。
 
 <!-- ccb-lua-function:CcbSpawnsApi.hallucination -->
 #### `CcbSpawnsApi.hallucination(position, options)` {#ccbspawnsapi-hallucination}
@@ -14677,10 +14677,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「幻觉」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbHallucinationSpawnOptions`，可选）：字段：「选项」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbHallucinationSpawnOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpawnsApi.hostile_hallucination -->
 #### `CcbSpawnsApi.hostile_hallucination(position, target_range, lifespan)` {#ccbspawnsapi-hostile_hallucination}
@@ -14688,11 +14688,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「hostile 幻觉」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `target_range`（`integer`，**必填**）：数值配置：「目标范围」。
-  - `lifespan`（`TimeDuration`，**必填**）：时长对象：「lifespan」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `target_range`（`integer`，**必填**）：数值配置：「目标范围」。
+    - `lifespan`（`TimeDuration`，**必填**）：时长对象：「lifespan」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbSpawnsApi.monster -->
 #### `CcbSpawnsApi.monster(monster_type, position, radius, upgrade)` {#ccbspawnsapi-monster}
@@ -14700,12 +14700,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「怪物」操作。
 
 - **参数**
-  - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `radius`（`integer`，可选）：数值配置：「半径」。
-  - `upgrade`（`boolean`，可选）：布尔开关：「升级」。
+    - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `radius`（`integer`，可选）：数值配置：「半径」。
+    - `upgrade`（`boolean`，可选）：布尔开关：「升级」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpawnsApi.monster_configured -->
 #### `CcbSpawnsApi.monster_configured(monster_type, position, options)` {#ccbspawnsapi-monster_configured}
@@ -14713,11 +14713,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「怪物 configured」操作。
 
 - **参数**
-  - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbMonsterSpawnOptions`，可选）：字段：「选项」。
+    - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbMonsterSpawnOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpawnsApi.monster_from_group -->
 #### `CcbSpawnsApi.monster_from_group(monster_group, position, options)` {#ccbspawnsapi-monster_from_group}
@@ -14725,11 +14725,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「怪物起始分组」操作。
 
 - **参数**
-  - `monster_group`（`GameId`，**必填**）：强类型游戏 ID：「怪物分组」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbMonsterSpawnOptions`，可选）：字段：「选项」。
+    - `monster_group`（`GameId`，**必填**）：强类型游戏 ID：「怪物分组」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbMonsterSpawnOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpawnsApi.npc -->
 #### `CcbSpawnsApi.npc(template, position, options)` {#ccbspawnsapi-npc}
@@ -14737,11 +14737,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「NPC」操作。
 
 - **参数**
-  - `template`（`GameId`，**必填**）：强类型游戏 ID：「template」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbNpcSpawnOptions`，可选）：字段：「选项」。
+    - `template`（`GameId`，**必填**）：强类型游戏 ID：「template」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbNpcSpawnOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpawnsApi.population -->
 #### `CcbSpawnsApi.population(monster_type, position, options)` {#ccbspawnsapi-population}
@@ -14749,11 +14749,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「population」操作。
 
 - **参数**
-  - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbMonsterPopulationOptions`，可选）：字段：「选项」。
+    - `monster_type`（`GameId`，**必填**）：强类型游戏 ID：「怪物类型」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbMonsterPopulationOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbSpellCastingAdjustmentOptions
 
@@ -14817,12 +14817,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「casting」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `property`（`'caster_level'|'casting_time'|'damage'|'cost'|'aoe'|'range'|'duration'|'difficulty'|'somatic_difficulty'|'sound'|'concentration'`，**必填**）：选项取值：「property」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
-  - `options`（`CcbSpellCastingAdjustmentOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `property`（`'caster_level'|'casting_time'|'damage'|'cost'|'aoe'|'range'|'duration'|'difficulty'|'somatic_difficulty'|'sound'|'concentration'`，**必填**）：选项取值：「property」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `options`（`CcbSpellCastingAdjustmentOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.adjust_school_levels -->
 #### `CcbSpellsApi.adjust_school_levels(character, school, amount)` {#ccbspellsapi-adjust_school_levels}
@@ -14830,11 +14830,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「school 等级」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `school`（`GameId`，**必填**）：强类型游戏 ID：「school」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `school`（`GameId`，**必填**）：强类型游戏 ID：「school」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.can_learn -->
 #### `CcbSpellsApi.can_learn(character, id)` {#ccbspellsapi-can_learn}
@@ -14842,10 +14842,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否可以「学习」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.count -->
 #### `CcbSpellsApi.count(character, school)` {#ccbspellsapi-count}
@@ -14853,10 +14853,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「数量」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `school`（`GameId`，可选）：强类型游戏 ID：「school」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `school`（`GameId`，可选）：强类型游戏 ID：「school」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.definition -->
 #### `CcbSpellsApi.definition(id)` {#ccbspellsapi-definition}
@@ -14864,9 +14864,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbSpellsApi.definitions -->
 #### `CcbSpellsApi.definitions(options)` {#ccbspellsapi-definitions}
@@ -14874,9 +14874,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbSpellQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbSpellQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbSpellsApi.difficulty -->
 #### `CcbSpellsApi.difficulty(character, spell, baseline)` {#ccbspellsapi-difficulty}
@@ -14884,11 +14884,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「难度」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
-  - `baseline`（`boolean`，可选）：布尔开关：「baseline」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
+    - `baseline`（`boolean`，可选）：布尔开关：「baseline」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.effective_level -->
 #### `CcbSpellsApi.effective_level(character, raw_spell_id)` {#ccbspellsapi-effective_level}
@@ -14896,10 +14896,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「effective 等级」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `raw_spell_id`（`string`，**必填**）：文本或 ID：「raw 法术 ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `raw_spell_id`（`string`，**必填**）：文本或 ID：「raw 法术 ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.experience_for_level -->
 #### `CcbSpellsApi.experience_for_level(spell, level)` {#ccbspellsapi-experience_for_level}
@@ -14907,10 +14907,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「experience 对应等级」操作。
 
 - **参数**
-  - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbSpellsApi.forget -->
 #### `CcbSpellsApi.forget(character, spell)` {#ccbspellsapi-forget}
@@ -14918,10 +14918,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「遗忘」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.gain_experience -->
 #### `CcbSpellsApi.gain_experience(character, id, amount)` {#ccbspellsapi-gain_experience}
@@ -14929,11 +14929,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「gain experience」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.gain_levels -->
 #### `CcbSpellsApi.gain_levels(character, id, amount)` {#ccbspellsapi-gain_levels}
@@ -14941,11 +14941,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「gain 等级」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.get -->
 #### `CcbSpellsApi.get(character, spell)` {#ccbspellsapi-get}
@@ -14953,10 +14953,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.knows -->
 #### `CcbSpellsApi.knows(character, id)` {#ccbspellsapi-knows}
@@ -14964,10 +14964,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「knows」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.learn -->
 #### `CcbSpellsApi.learn(character, id, options)` {#ccbspellsapi-learn}
@@ -14975,11 +14975,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「学习」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `options`（`CcbSpellLearnOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `options`（`CcbSpellLearnOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.level_adjustment -->
 #### `CcbSpellsApi.level_adjustment(character, spell_id)` {#ccbspellsapi-level_adjustment}
@@ -14987,10 +14987,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「等级调整」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `spell_id`（`GameId`，可选）：强类型游戏 ID：「法术 ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `spell_id`（`GameId`，可选）：强类型游戏 ID：「法术 ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.level_sum -->
 #### `CcbSpellsApi.level_sum(character, school, minimum_level)` {#ccbspellsapi-level_sum}
@@ -14998,11 +14998,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「等级合计」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `school`（`GameId`，可选）：强类型游戏 ID：「school」。
-  - `minimum_level`（`integer`，可选）：数值配置：「最小等级」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `school`（`GameId`，可选）：强类型游戏 ID：「school」。
+    - `minimum_level`（`integer`，可选）：数值配置：「最小等级」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.list -->
 #### `CcbSpellsApi.list(character, options)` {#ccbspellsapi-list}
@@ -15010,10 +15010,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbSpellQueryOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbSpellQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.mana -->
 #### `CcbSpellsApi.mana(character)` {#ccbspellsapi-mana}
@@ -15021,9 +15021,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「mana」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.modify_mana -->
 #### `CcbSpellsApi.modify_mana(character, amount)` {#ccbspellsapi-modify_mana}
@@ -15031,10 +15031,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调整「mana」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.queue_cast -->
 #### `CcbSpellsApi.queue_cast(character, id, target)` {#ccbspellsapi-queue_cast}
@@ -15042,11 +15042,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「queue 施放」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `target`（`TripointCoord`，**必填**）：三维地图坐标：「目标」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `target`（`TripointCoord`，**必填**）：三维地图坐标：「目标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.school_level -->
 #### `CcbSpellsApi.school_level(character, school)` {#ccbspellsapi-school_level}
@@ -15054,10 +15054,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「school 等级」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `school`（`GameId`，**必填**）：强类型游戏 ID：「school」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `school`（`GameId`，**必填**）：强类型游戏 ID：「school」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.school_level_adjustment -->
 #### `CcbSpellsApi.school_level_adjustment(character, school)` {#ccbspellsapi-school_level_adjustment}
@@ -15065,10 +15065,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「school 等级调整」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `school`（`GameId`，**必填**）：强类型游戏 ID：「school」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `school`（`GameId`，**必填**）：强类型游戏 ID：「school」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.set_casting_ignore -->
 #### `CcbSpellsApi.set_casting_ignore(character, enabled)` {#ccbspellsapi-set_casting_ignore}
@@ -15076,10 +15076,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「casting ignore」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.set_experience -->
 #### `CcbSpellsApi.set_experience(character, spell, experience, native_assignment)` {#ccbspellsapi-set_experience}
@@ -15087,12 +15087,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「experience」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
-  - `experience`（`integer`，**必填**）：数值配置：「experience」。
-  - `native_assignment`（`boolean`，可选）：布尔开关：「原生 assignment」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
+    - `experience`（`integer`，**必填**）：数值配置：「experience」。
+    - `native_assignment`（`boolean`，可选）：布尔开关：「原生 assignment」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.set_favorite -->
 #### `CcbSpellsApi.set_favorite(character, id, favorite)` {#ccbspellsapi-set_favorite}
@@ -15100,11 +15100,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「favorite」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `favorite`（`boolean`，**必填**）：布尔开关：「favorite」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `favorite`（`boolean`，**必填**）：布尔开关：「favorite」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.set_level -->
 #### `CcbSpellsApi.set_level(character, spell, level)` {#ccbspellsapi-set_level}
@@ -15112,11 +15112,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「等级」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `spell`（`GameId`，**必填**）：强类型游戏 ID：「法术」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.set_level_adjustment -->
 #### `CcbSpellsApi.set_level_adjustment(character, amount, spell_id)` {#ccbspellsapi-set_level_adjustment}
@@ -15124,11 +15124,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「等级调整」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
-  - `spell_id`（`GameId`，可选）：强类型游戏 ID：「法术 ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `spell_id`（`GameId`，可选）：强类型游戏 ID：「法术 ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.set_mana -->
 #### `CcbSpellsApi.set_mana(character, amount)` {#ccbspellsapi-set_mana}
@@ -15136,10 +15136,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「mana」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.set_mana_raw -->
 #### `CcbSpellsApi.set_mana_raw(character, amount)` {#ccbspellsapi-set_mana_raw}
@@ -15147,10 +15147,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「mana raw」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbSpellsApi.set_school_level_adjustment -->
 #### `CcbSpellsApi.set_school_level_adjustment(character, school, amount)` {#ccbspellsapi-set_school_level_adjustment}
@@ -15158,11 +15158,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「school 等级调整」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `school`（`GameId`，**必填**）：强类型游戏 ID：「school」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `school`（`GameId`，**必填**）：强类型游戏 ID：「school」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbStatisticsApi
 
@@ -15179,9 +15179,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbStatisticsApi.definitions -->
 #### `CcbStatisticsApi.definitions(options)` {#ccbstatisticsapi-definitions}
@@ -15189,9 +15189,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbStatisticsApi.event -->
 #### `CcbStatisticsApi.event(name, options)` {#ccbstatisticsapi-event}
@@ -15199,10 +15199,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「事件」操作。
 
 - **参数**
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
-  - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbStatisticsApi.event_types -->
 #### `CcbStatisticsApi.event_types(options)` {#ccbstatisticsapi-event_types}
@@ -15210,9 +15210,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「事件类型」操作。
 
 - **参数**
-  - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbStatisticsApi.score -->
 #### `CcbStatisticsApi.score(id)` {#ccbstatisticsapi-score}
@@ -15220,9 +15220,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「得分」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbStatisticsApi.scores -->
 #### `CcbStatisticsApi.scores(options)` {#ccbstatisticsapi-scores}
@@ -15230,9 +15230,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「scores」操作。
 
 - **参数**
-  - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbStatisticsApi.transformation -->
 #### `CcbStatisticsApi.transformation(id, options)` {#ccbstatisticsapi-transformation}
@@ -15240,10 +15240,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「变形」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbStatisticsApi.transformations -->
 #### `CcbStatisticsApi.transformations(options)` {#ccbstatisticsapi-transformations}
@@ -15251,9 +15251,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「transformations」操作。
 
 - **参数**
-  - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbStatisticsApi.value -->
 #### `CcbStatisticsApi.value(id)` {#ccbstatisticsapi-value}
@@ -15261,9 +15261,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「值」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbStatisticsApi.values -->
 #### `CcbStatisticsApi.values(options)` {#ccbstatisticsapi-values}
@@ -15271,9 +15271,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「数值」操作。
 
 - **参数**
-  - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbStatisticsQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbStatisticsQueryOptions
 
@@ -15305,10 +15305,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择 adjacent」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent_for_action -->
 #### `CcbTargetingApi.choose_adjacent_for_action(message, failure_message, action, allow_vertical, allow_autoselect)` {#ccbtargetingapi-choose_adjacent_for_action}
@@ -15316,13 +15316,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择 adjacent 对应动作」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `failure_message`（`string`，**必填**）：文本或 ID：「failure 消息」。
-  - `action`（`string`，**必填**）：文本或 ID：「动作」。
-  - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
-  - `allow_autoselect`（`boolean`，可选）：布尔开关：「允许 autoselect」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `failure_message`（`string`，**必填**）：文本或 ID：「failure 消息」。
+    - `action`（`string`，**必填**）：文本或 ID：「动作」。
+    - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
+    - `allow_autoselect`（`boolean`，可选）：布尔开关：「允许 autoselect」。
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent_where -->
 #### `CcbTargetingApi.choose_adjacent_where(message, failure_message, candidates, allow_vertical, allow_autoselect)` {#ccbtargetingapi-choose_adjacent_where}
@@ -15330,13 +15330,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择 adjacent where」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `failure_message`（`string`，**必填**）：文本或 ID：「failure 消息」。
-  - `candidates`（`TripointCoord[]`，**必填**）：列表数组：「候选」。
-  - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
-  - `allow_autoselect`（`boolean`，可选）：布尔开关：「允许 autoselect」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `failure_message`（`string`，**必填**）：文本或 ID：「failure 消息」。
+    - `candidates`（`TripointCoord[]`，**必填**）：列表数组：「候选」。
+    - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
+    - `allow_autoselect`（`boolean`，可选）：布尔开关：「允许 autoselect」。
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent_where_at -->
 #### `CcbTargetingApi.choose_adjacent_where_at(center, message, failure_message, candidates, allow_vertical, allow_autoselect)` {#ccbtargetingapi-choose_adjacent_where_at}
@@ -15344,14 +15344,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择 adjacent where at」操作。
 
 - **参数**
-  - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `failure_message`（`string`，**必填**）：文本或 ID：「failure 消息」。
-  - `candidates`（`TripointCoord[]`，可选）：列表数组：「候选」。
-  - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
-  - `allow_autoselect`（`boolean`，可选）：布尔开关：「允许 autoselect」。
+    - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `failure_message`（`string`，**必填**）：文本或 ID：「failure 消息」。
+    - `candidates`（`TripointCoord[]`，可选）：列表数组：「候选」。
+    - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
+    - `allow_autoselect`（`boolean`，可选）：布尔开关：「允许 autoselect」。
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_area -->
 #### `CcbTargetingApi.choose_area(message, start, allow_vertical)` {#ccbtargetingapi-choose_area}
@@ -15359,11 +15359,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择区域」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `start`（`TripointCoord`，可选）：三维地图坐标：「开始」。
-  - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `start`（`TripointCoord`，可选）：三维地图坐标：「开始」。
+    - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
 - **返回值**
-  - `table|nil`：映射配置表。
+    - `table|nil`：映射配置表。
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_direction -->
 #### `CcbTargetingApi.choose_direction(message, allow_vertical)` {#ccbtargetingapi-choose_direction}
@@ -15371,10 +15371,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择方向」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_map_square -->
 #### `CcbTargetingApi.choose_map_square(message, center, allow_vertical)` {#ccbtargetingapi-choose_map_square}
@@ -15382,11 +15382,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择地图方格」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `center`（`TripointCoord`，可选）：三维地图坐标：「中心」。
-  - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `center`（`TripointCoord`，可选）：三维地图坐标：「中心」。
+    - `allow_vertical`（`boolean`，可选）：布尔开关：「允许 vertical」。
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_overmap_point -->
 #### `CcbTargetingApi.choose_overmap_point(message, center, distance)` {#ccbtargetingapi-choose_overmap_point}
@@ -15394,11 +15394,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择大地图点」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `center`（`TripointCoord`，可选）：三维地图坐标：「中心」。
-  - `distance`（`integer`，可选）：数值配置：「距离」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `center`（`TripointCoord`，可选）：三维地图坐标：「中心」。
+    - `distance`（`integer`，可选）：数值配置：「距离」。
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_visible_map_square -->
 #### `CcbTargetingApi.choose_visible_map_square(message, range)` {#ccbtargetingapi-choose_visible_map_square}
@@ -15406,10 +15406,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「选择可见地图方格」操作。
 
 - **参数**
-  - `message`（`string`，**必填**）：文本或 ID：「消息」。
-  - `range`（`integer`，**必填**）：数值配置：「范围」。
+    - `message`（`string`，**必填**）：文本或 ID：「消息」。
+    - `range`（`integer`，**必填**）：数值配置：「范围」。
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 <!-- ccb-lua-function:CcbTargetingApi.look_around -->
 #### `CcbTargetingApi.look_around()` {#ccbtargetingapi-look_around}
@@ -15417,9 +15417,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「look around」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `TripointCoord|nil`：选项取值。
+    - `TripointCoord|nil`：选项取值。
 
 ### CcbTechniqueChoice
 
@@ -15605,10 +15605,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「推进」操作。
 
 - **参数**
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
-  - `expected`（`TimePoint`，可选）：时刻对象：「expected」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `expected`（`TimePoint`，可选）：时刻对象：「expected」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbTimeApi.before_time_starts -->
 #### `CcbTimeApi.before_time_starts()` {#ccbtimeapi-before_time_starts}
@@ -15616,9 +15616,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「之前时间 starts」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `TimePoint`：时刻对象。
+    - `TimePoint`：时刻对象。
 
 <!-- ccb-lua-function:CcbTimeApi.calendar -->
 #### `CcbTimeApi.calendar()` {#ccbtimeapi-calendar}
@@ -15626,9 +15626,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「日历」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbTimeApi.duration -->
 #### `CcbTimeApi.duration(value, unit)` {#ccbtimeapi-duration}
@@ -15636,10 +15636,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「时长」操作。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
-  - `unit`（`string`，**必填**）：文本或 ID：「单位」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `unit`（`string`，**必填**）：文本或 ID：「单位」。
 - **返回值**
-  - `TimeDuration`：时长对象。
+    - `TimeDuration`：时长对象。
 
 <!-- ccb-lua-function:CcbTimeApi.duration_from_turns -->
 #### `CcbTimeApi.duration_from_turns(turns)` {#ccbtimeapi-duration_from_turns}
@@ -15647,9 +15647,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按回合数创建一个 `TimeDuration` 时长对象。
 
 - **参数**
-  - `turns`（`number`，**必填**）：回合数整数。
+    - `turns`（`number`，**必填**）：回合数整数。
 - **返回值**
-  - 返回 `TimeDuration` 对象。
+    - 返回 `TimeDuration` 对象。
 - **常见用法**（构造 30 回合的时长对象）
 
   ```lua
@@ -15663,9 +15663,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「infinite 时长」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `TimeDuration`：时长对象。
+    - `TimeDuration`：时长对象。
 
 <!-- ccb-lua-function:CcbTimeApi.limits -->
 #### `CcbTimeApi.limits()` {#ccbtimeapi-limits}
@@ -15673,9 +15673,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「上限」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbTimeApi.now -->
 #### `CcbTimeApi.now()` {#ccbtimeapi-now}
@@ -15683,9 +15683,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前游戏世界的精确时刻。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回 `TimePoint` 对象。
+    - 返回 `TimePoint` 对象。
 
 <!-- ccb-lua-function:CcbTimeApi.point -->
 #### `CcbTimeApi.point(turn)` {#ccbtimeapi-point}
@@ -15693,9 +15693,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点」操作。
 
 - **参数**
-  - `turn`（`integer`，**必填**）：数值配置：「回合」。
+    - `turn`（`integer`，**必填**）：数值配置：「回合」。
 - **返回值**
-  - `TimePoint`：时刻对象。
+    - `TimePoint`：时刻对象。
 
 <!-- ccb-lua-function:CcbTimeApi.reschedule -->
 #### `CcbTimeApi.reschedule(key, duration)` {#ccbtimeapi-reschedule}
@@ -15703,10 +15703,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「重排」操作。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbTimeApi.set_now -->
 #### `CcbTimeApi.set_now(point, expected)` {#ccbtimeapi-set_now}
@@ -15714,10 +15714,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「当前」。
 
 - **参数**
-  - `point`（`TimePoint`，**必填**）：时刻对象：「点」。
-  - `expected`（`TimePoint`，可选）：时刻对象：「expected」。
+    - `point`（`TimePoint`，**必填**）：时刻对象：「点」。
+    - `expected`（`TimePoint`，可选）：时刻对象：「expected」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbTimeApi.snapshot -->
 #### `CcbTimeApi.snapshot(point)` {#ccbtimeapi-snapshot}
@@ -15725,9 +15725,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前状态快照。
 
 - **参数**
-  - `point`（`TimePoint`，可选）：时刻对象：「点」。
+    - `point`（`TimePoint`，可选）：时刻对象：「点」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbTimeApi.turn_zero -->
 #### `CcbTimeApi.turn_zero()` {#ccbtimeapi-turn_zero}
@@ -15735,9 +15735,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「回合 zero」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `TimePoint`：时刻对象。
+    - `TimePoint`：时刻对象。
 
 ### CcbTimeSnapshot
 
@@ -15797,10 +15797,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「提交」操作。
 
 - **参数**
-  - `token`（`TradeQuoteToken`，**必填**）：字段：「令牌」。
-  - `settlement`（`CcbTradeSettlement`，**必填**）：字段：「settlement」。
+    - `token`（`TradeQuoteToken`，**必填**）：字段：「令牌」。
+    - `settlement`（`CcbTradeSettlement`，**必填**）：字段：「settlement」。
 - **返回值**
-  - `CcbTradeCommitResult`：字段。
+    - `CcbTradeCommitResult`：字段。
 
 <!-- ccb-lua-function:CcbTradeApi.get -->
 #### `CcbTradeApi.get(token)` {#ccbtradeapi-get}
@@ -15808,9 +15808,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `token`（`TradeQuoteToken`，**必填**）：字段：「令牌」。
+    - `token`（`TradeQuoteToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbTradeApi.open -->
 #### `CcbTradeApi.open(seller, buyer, cost, title, use_delegate)` {#ccbtradeapi-open}
@@ -15818,13 +15818,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开」操作。
 
 - **参数**
-  - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
-  - `buyer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「buyer」。
-  - `cost`（`integer`，**必填**）：数值配置：「消耗」。
-  - `title`（`string`，**必填**）：文本或 ID：「标题」。
-  - `use_delegate`（`boolean`，可选）：布尔开关：「使用 delegate」。
+    - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
+    - `buyer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「buyer」。
+    - `cost`（`integer`，**必填**）：数值配置：「消耗」。
+    - `title`（`string`，**必填**）：文本或 ID：「标题」。
+    - `use_delegate`（`boolean`，可选）：布尔开关：「使用 delegate」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbTradeApi.order_price -->
 #### `CcbTradeApi.order_price(seller, buyer, item_type, count)` {#ccbtradeapi-order_price}
@@ -15832,12 +15832,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「顺序价格」操作。
 
 - **参数**
-  - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
-  - `buyer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「buyer」。
-  - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
+    - `buyer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「buyer」。
+    - `item_type`（`GameId`，**必填**）：强类型游戏 ID：「物品类型」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbTradeApi.pay -->
 #### `CcbTradeApi.pay(seller, buyer, cost)` {#ccbtradeapi-pay}
@@ -15845,11 +15845,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「pay」操作。
 
 - **参数**
-  - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
-  - `buyer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「buyer」。
-  - `cost`（`integer`，**必填**）：数值配置：「消耗」。
+    - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
+    - `buyer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「buyer」。
+    - `cost`（`integer`，**必填**）：数值配置：「消耗」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbTradeApi.quote -->
 #### `CcbTradeApi.quote(seller, buyer, lines, options)` {#ccbtradeapi-quote}
@@ -15857,12 +15857,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「询价」操作。
 
 - **参数**
-  - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
-  - `buyer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「buyer」。
-  - `lines`（`CcbTradeQuoteLineInput[]`，**必填**）：列表数组：「lines」。
-  - `options`（`CcbTradeQuoteOptions`，**必填**）：字段：「选项」。
+    - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
+    - `buyer`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「buyer」。
+    - `lines`（`CcbTradeQuoteLineInput[]`，**必填**）：列表数组：「lines」。
+    - `options`（`CcbTradeQuoteOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbTradeApi.selling_offers -->
 #### `CcbTradeApi.selling_offers(seller)` {#ccbtradeapi-selling_offers}
@@ -15870,9 +15870,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「selling offers」操作。
 
 - **参数**
-  - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
+    - `seller`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「seller」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbTradeCommitError
 
@@ -16163,10 +16163,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 把类型名和字符串 ID 转换成带校验的强类型 `GameId`（例如 `types.id("itype", "scrap")`）。
 
 - **参数**
-  - `kind`（`string`，**必填**）：ID 类别名（如 `"itype"`、`"effect_type"`、`"damage_type"`）。
-  - `value`（`string`，**必填**）：字符串 ID。
+    - `kind`（`string`，**必填**）：ID 类别名（如 `"itype"`、`"effect_type"`、`"damage_type"`）。
+    - `value`（`string`，**必填**）：字符串 ID。
 - **返回值**
-  - 返回 `GameId` 对象。
+    - 返回 `GameId` 对象。
 - **常见用法**（构造带校验的强类型 ID）
 
   ```lua
@@ -16181,9 +16181,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「ID 类型列表」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 ### CcbUnitsApi
 
@@ -16200,9 +16200,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型列表」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 <!-- ccb-lua-function:CcbUnitsApi.new -->
 #### `CcbUnitsApi.new(kind, value, unit)` {#ccbunitsapi-new}
@@ -16210,11 +16210,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「新」操作。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
-  - `value`（`integer|number`，**必填**）：选项取值：「值」。
-  - `unit`（`string`，**必填**）：文本或 ID：「单位」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `value`（`integer|number`，**必填**）：选项取值：「值」。
+    - `unit`（`string`，**必填**）：文本或 ID：「单位」。
 - **返回值**
-  - `UnitValue`：字段。
+    - `UnitValue`：字段。
 
 <!-- ccb-lua-function:CcbUnitsApi.units -->
 #### `CcbUnitsApi.units(kind)` {#ccbunitsapi-units}
@@ -16222,9 +16222,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「单位」操作。
 
 - **参数**
-  - `kind`（`string`，**必填**）：文本或 ID：「类型」。
+    - `kind`（`string`，**必填**）：文本或 ID：「类型」。
 - **返回值**
-  - `string[]`：列表数组。
+    - `string[]`：列表数组。
 
 ### CcbVariableCopyResult
 
@@ -16402,12 +16402,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「复制」操作。
 
 - **参数**
-  - `source_owner`（`GameHandle|CcbDialogueParticipant|nil`，**必填**）：选项取值：「来源所属方」。
-  - `source_key`（`string`，**必填**）：文本或 ID：「来源键」。
-  - `destination_owner`（`GameHandle|CcbDialogueParticipant|nil`，**必填**）：选项取值：「目标位置所属方」。
-  - `destination_key`（`string`，**必填**）：文本或 ID：「目标位置键」。
+    - `source_owner`（`GameHandle|CcbDialogueParticipant|nil`，**必填**）：选项取值：「来源所属方」。
+    - `source_key`（`string`，**必填**）：文本或 ID：「来源键」。
+    - `destination_owner`（`GameHandle|CcbDialogueParticipant|nil`，**必填**）：选项取值：「目标位置所属方」。
+    - `destination_key`（`string`，**必填**）：文本或 ID：「目标位置键」。
 - **返回值**
-  - `CcbVariableCopyResult`：字段。
+    - `CcbVariableCopyResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get -->
 #### `CcbVariablesApi.get(owner, key)` {#ccbvariablesapi-get}
@@ -16415,10 +16415,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbVariableReadResult`：字段。
+    - `CcbVariableReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_context_number -->
 #### `CcbVariablesApi.get_context_number(context, key, options)` {#ccbvariablesapi-get_context_number}
@@ -16426,11 +16426,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「上下文数值」。
 
 - **参数**
-  - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `options`（`CcbVariableNumberReadOptions`，可选）：字段：「选项」。
+    - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `options`（`CcbVariableNumberReadOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbVariableNumberReadResult`：字段。
+    - `CcbVariableNumberReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_context_string -->
 #### `CcbVariablesApi.get_context_string(context, key)` {#ccbvariablesapi-get_context_string}
@@ -16438,10 +16438,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「上下文字符串」。
 
 - **参数**
-  - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbVariableStringReadResult`：字段。
+    - `CcbVariableStringReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_context_tripoint -->
 #### `CcbVariablesApi.get_context_tripoint(context, key)` {#ccbvariablesapi-get_context_tripoint}
@@ -16449,10 +16449,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「上下文三维坐标」。
 
 - **参数**
-  - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbVariableTripointReadResult`：字段。
+    - `CcbVariableTripointReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_global -->
 #### `CcbVariablesApi.get_global(key)` {#ccbvariablesapi-get_global}
@@ -16460,9 +16460,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「全局」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbVariableReadResult`：字段。
+    - `CcbVariableReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_global_number -->
 #### `CcbVariablesApi.get_global_number(key, options)` {#ccbvariablesapi-get_global_number}
@@ -16470,10 +16470,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「全局数值」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `options`（`CcbVariableNumberReadOptions`，可选）：字段：「选项」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `options`（`CcbVariableNumberReadOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbVariableNumberReadResult`：字段。
+    - `CcbVariableNumberReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_global_string -->
 #### `CcbVariablesApi.get_global_string(key)` {#ccbvariablesapi-get_global_string}
@@ -16481,9 +16481,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「全局字符串」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbVariableStringReadResult`：字段。
+    - `CcbVariableStringReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_global_tripoint -->
 #### `CcbVariablesApi.get_global_tripoint(key)` {#ccbvariablesapi-get_global_tripoint}
@@ -16491,9 +16491,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「全局三维坐标」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbVariableTripointReadResult`：字段。
+    - `CcbVariableTripointReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_number -->
 #### `CcbVariablesApi.get_number(owner, key, options)` {#ccbvariablesapi-get_number}
@@ -16501,11 +16501,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「数值」。
 
 - **参数**
-  - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `options`（`CcbVariableNumberReadOptions`，可选）：字段：「选项」。
+    - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `options`（`CcbVariableNumberReadOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbVariableNumberReadResult`：字段。
+    - `CcbVariableNumberReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_string -->
 #### `CcbVariablesApi.get_string(owner, key)` {#ccbvariablesapi-get_string}
@@ -16513,10 +16513,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「字符串」。
 
 - **参数**
-  - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbVariableStringReadResult`：字段。
+    - `CcbVariableStringReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.get_tripoint -->
 #### `CcbVariablesApi.get_tripoint(owner, key)` {#ccbvariablesapi-get_tripoint}
@@ -16524,10 +16524,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「三维坐标」。
 
 - **参数**
-  - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `CcbVariableTripointReadResult`：字段。
+    - `CcbVariableTripointReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.remove -->
 #### `CcbVariablesApi.remove(owner, key, options)` {#ccbvariablesapi-remove}
@@ -16535,11 +16535,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
+    - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVariablesApi.remove_global -->
 #### `CcbVariablesApi.remove_global(key, options)` {#ccbvariablesapi-remove_global}
@@ -16547,10 +16547,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「全局」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVariablesApi.resolve -->
 #### `CcbVariablesApi.resolve(context, actor, scope, key, participants)` {#ccbvariablesapi-resolve}
@@ -16558,13 +16558,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「resolve」操作。
 
 - **参数**
-  - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
-  - `actor`（`GameHandle|CcbDialogueParticipant|nil`，**必填**）：选项取值：「角色」。
-  - `scope`（`'u'|'npc'|'global'|'context'|'var'`，**必填**）：选项取值：「作用域」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `participants`（`{alpha: (GameHandle|CcbDialogueParticipant)?, beta: (GameHandle|CcbDialogueParticipant)?}?`，**必填**）：选项取值：「参与者」。
+    - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
+    - `actor`（`GameHandle|CcbDialogueParticipant|nil`，**必填**）：选项取值：「角色」。
+    - `scope`（`'u'|'npc'|'global'|'context'|'var'`，**必填**）：选项取值：「作用域」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `participants`（`{alpha: (GameHandle|CcbDialogueParticipant)?, beta: (GameHandle|CcbDialogueParticipant)?}?`，**必填**）：选项取值：「参与者」。
 - **返回值**
-  - `CcbVariableReadResult`：字段。
+    - `CcbVariableReadResult`：字段。
 
 <!-- ccb-lua-function:CcbVariablesApi.set -->
 #### `CcbVariablesApi.set(owner, key, value, options)` {#ccbvariablesapi-set}
@@ -16572,12 +16572,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「设置」操作。
 
 - **参数**
-  - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`boolean|number|string|TripointCoord|NullValue|any[]|nil`，**必填**）：选项取值：「值」。
-  - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
+    - `owner`（`GameHandle|CcbDialogueParticipant`，**必填**）：选项取值：「所属方」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`boolean|number|string|TripointCoord|NullValue|any[]|nil`，**必填**）：选项取值：「值」。
+    - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVariablesApi.set_global -->
 #### `CcbVariablesApi.set_global(key, value, options)` {#ccbvariablesapi-set_global}
@@ -16585,11 +16585,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「全局」。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`boolean|number|string|TripointCoord|NullValue|any[]|nil`，**必填**）：选项取值：「值」。
-  - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`boolean|number|string|TripointCoord|NullValue|any[]|nil`，**必填**）：选项取值：「值」。
+    - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVariablesApi.set_resolved -->
 #### `CcbVariablesApi.set_resolved(context, actor, scope, key, value, participants, options)` {#ccbvariablesapi-set_resolved}
@@ -16597,15 +16597,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「resolved」。
 
 - **参数**
-  - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
-  - `actor`（`GameHandle|CcbDialogueParticipant|nil`，**必填**）：选项取值：「角色」。
-  - `scope`（`'u'|'npc'|'global'|'context'|'var'`，**必填**）：选项取值：「作用域」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`boolean|number|string|TripointCoord|NullValue|any[]|nil`，**必填**）：选项取值：「值」。
-  - `participants`（`{alpha: (GameHandle|CcbDialogueParticipant)?, beta: (GameHandle|CcbDialogueParticipant)?}?`，**必填**）：选项取值：「参与者」。
-  - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
+    - `context`（`table<string, any>|nil`，**必填**）：映射配置表：「上下文」。
+    - `actor`（`GameHandle|CcbDialogueParticipant|nil`，**必填**）：选项取值：「角色」。
+    - `scope`（`'u'|'npc'|'global'|'context'|'var'`，**必填**）：选项取值：「作用域」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`boolean|number|string|TripointCoord|NullValue|any[]|nil`，**必填**）：选项取值：「值」。
+    - `participants`（`{alpha: (GameHandle|CcbDialogueParticipant)?, beta: (GameHandle|CcbDialogueParticipant)?}?`，**必填**）：选项取值：「参与者」。
+    - `options`（`CcbVariableMutationOptions?`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVariablesApi.set_string_notifying -->
 #### `CcbVariablesApi.set_string_notifying(character, key, value)` {#ccbvariablesapi-set_string_notifying}
@@ -16613,11 +16613,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「字符串 notifying」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 ### CcbVehicleDefinitionPage
 
@@ -16881,9 +16881,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbVehicleDefinitionSnapshot`：字段。
+    - `CcbVehicleDefinitionSnapshot`：字段。
 
 <!-- ccb-lua-function:CcbVehiclesApi.definitions -->
 #### `CcbVehiclesApi.definitions(options)` {#ccbvehiclesapi-definitions}
@@ -16891,9 +16891,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbVehicleDefinitionQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbVehicleDefinitionQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbVehicleDefinitionPage`：字段。
+    - `CcbVehicleDefinitionPage`：字段。
 
 <!-- ccb-lua-function:CcbVehiclesApi.destroy -->
 #### `CcbVehiclesApi.destroy(vehicle)` {#ccbvehiclesapi-destroy}
@@ -16901,9 +16901,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「destroy」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.fuels -->
 #### `CcbVehiclesApi.fuels(vehicle)` {#ccbvehiclesapi-fuels}
@@ -16911,9 +16911,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「fuels」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.get -->
 #### `CcbVehiclesApi.get(vehicle)` {#ccbvehiclesapi-get}
@@ -16921,9 +16921,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.has_part_flag -->
 #### `CcbVehiclesApi.has_part_flag(vehicle, flag, enabled)` {#ccbvehiclesapi-has_part_flag}
@@ -16931,11 +16931,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「部件标记」。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
-  - `enabled`（`boolean`，可选）：布尔开关：「已启用」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `enabled`（`boolean`，可选）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.is_player_controlling -->
 #### `CcbVehiclesApi.is_player_controlling(vehicle)` {#ccbvehiclesapi-is_player_controlling}
@@ -16943,9 +16943,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「玩家 controlling」。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.loaded -->
 #### `CcbVehiclesApi.loaded(options)` {#ccbvehiclesapi-loaded}
@@ -16953,9 +16953,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「已加载」操作。
 
 - **参数**
-  - `options`（`CcbVehiclesLoadedOptions`，可选）：字段：「选项」。
+    - `options`（`CcbVehiclesLoadedOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.open_part_service -->
 #### `CcbVehiclesApi.open_part_service(vehicle, mechanic, repair_multiplier, install_multiplier)` {#ccbvehiclesapi-open_part_service}
@@ -16963,12 +16963,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「打开部件 service」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `mechanic`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「mechanic」。
-  - `repair_multiplier`（`number`，可选）：数值配置：「repair 倍率」。
-  - `install_multiplier`（`number`，可选）：数值配置：「安装倍率」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `mechanic`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「mechanic」。
+    - `repair_multiplier`（`number`，可选）：数值配置：「repair 倍率」。
+    - `install_multiplier`（`number`，可选）：数值配置：「安装倍率」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.parts -->
 #### `CcbVehiclesApi.parts(vehicle, options)` {#ccbvehiclesapi-parts}
@@ -16976,10 +16976,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「部件」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `options`（`CcbVehiclePartPageOptions`，可选）：字段：「选项」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `options`（`CcbVehiclePartPageOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.prototype_value -->
 #### `CcbVehiclesApi.prototype_value(id, post_cataclysm)` {#ccbvehiclesapi-prototype_value}
@@ -16987,10 +16987,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「prototype 值」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `post_cataclysm`（`boolean`，可选）：布尔开关：「后置 cataclysm」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `post_cataclysm`（`boolean`，可选）：布尔开关：「后置 cataclysm」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbVehiclesApi.quote_full_repair -->
 #### `CcbVehiclesApi.quote_full_repair(vehicle, mechanic, repair_multiplier)` {#ccbvehiclesapi-quote_full_repair}
@@ -16998,11 +16998,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「询价 full repair」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `mechanic`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「mechanic」。
-  - `repair_multiplier`（`number`，可选）：数值配置：「repair 倍率」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `mechanic`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「mechanic」。
+    - `repair_multiplier`（`number`，可选）：数值配置：「repair 倍率」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.rename -->
 #### `CcbVehiclesApi.rename(vehicle, name)` {#ccbvehiclesapi-rename}
@@ -17010,10 +17010,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「rename」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.set_cruise_velocity -->
 #### `CcbVehiclesApi.set_cruise_velocity(vehicle, velocity)` {#ccbvehiclesapi-set_cruise_velocity}
@@ -17021,10 +17021,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「cruise velocity」。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `velocity`（`integer`，**必填**）：数值配置：「velocity」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `velocity`（`integer`，**必填**）：数值配置：「velocity」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.set_owner -->
 #### `CcbVehiclesApi.set_owner(vehicle, owner)` {#ccbvehiclesapi-set_owner}
@@ -17032,10 +17032,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「所属方」。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `owner`（`GameId`，**必填**）：强类型游戏 ID：「所属方」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `owner`（`GameId`，**必填**）：强类型游戏 ID：「所属方」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.set_part_enabled -->
 #### `CcbVehiclesApi.set_part_enabled(vehicle, part, enabled)` {#ccbvehiclesapi-set_part_enabled}
@@ -17043,11 +17043,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「部件已启用」。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `part`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「部件」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `part`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「部件」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.set_tracking -->
 #### `CcbVehiclesApi.set_tracking(vehicle, enabled)` {#ccbvehiclesapi-set_tracking}
@@ -17055,10 +17055,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「tracking」。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.spawn -->
 #### `CcbVehiclesApi.spawn(prototype, position, options)` {#ccbvehiclesapi-spawn}
@@ -17066,11 +17066,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成」操作。
 
 - **参数**
-  - `prototype`（`GameId`，**必填**）：强类型游戏 ID：「prototype」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbVehicleSpawnOptions`，可选）：字段：「选项」。
+    - `prototype`（`GameId`，**必填**）：强类型游戏 ID：「prototype」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbVehicleSpawnOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.start_full_repair -->
 #### `CcbVehiclesApi.start_full_repair(vehicle, mechanic, repair_multiplier)` {#ccbvehiclesapi-start_full_repair}
@@ -17078,11 +17078,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「开始 full repair」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `mechanic`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「mechanic」。
-  - `repair_multiplier`（`number`，可选）：数值配置：「repair 倍率」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `mechanic`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「mechanic」。
+    - `repair_multiplier`（`number`，可选）：数值配置：「repair 倍率」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.stop -->
 #### `CcbVehiclesApi.stop(vehicle, options)` {#ccbvehiclesapi-stop}
@@ -17090,10 +17090,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「stop」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `options`（`CcbVehicleStopOptions`，可选）：字段：「选项」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `options`（`CcbVehicleStopOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.teleport -->
 #### `CcbVehiclesApi.teleport(vehicle, destination, options)` {#ccbvehiclesapi-teleport}
@@ -17101,11 +17101,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「teleport」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `destination`（`TripointCoord`，**必填**）：三维地图坐标：「目标位置」。
-  - `options`（`CcbVehicleTeleportOptions`，可选）：字段：「选项」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `destination`（`TripointCoord`，**必填**）：三维地图坐标：「目标位置」。
+    - `options`（`CcbVehicleTeleportOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVehiclesApi.value -->
 #### `CcbVehiclesApi.value(vehicle, options)` {#ccbvehiclesapi-value}
@@ -17113,10 +17113,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「值」操作。
 
 - **参数**
-  - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
-  - `options`（`CcbVehicleValueOptions`，可选）：字段：「选项」。
+    - `vehicle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「载具」。
+    - `options`（`CcbVehicleValueOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbVehiclesLoadedOptions
 
@@ -17197,9 +17197,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbVitaminsApi.definitions -->
 #### `CcbVitaminsApi.definitions(options)` {#ccbvitaminsapi-definitions}
@@ -17207,9 +17207,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「定义」操作。
 
 - **参数**
-  - `options`（`CcbVitaminDefinitionQuery`，可选）：字段：「选项」。
+    - `options`（`CcbVitaminDefinitionQuery`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbVitaminsApi.get -->
 #### `CcbVitaminsApi.get(character, id)` {#ccbvitaminsapi-get}
@@ -17217,10 +17217,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVitaminsApi.list -->
 #### `CcbVitaminsApi.list(character, options)` {#ccbvitaminsapi-list}
@@ -17228,10 +17228,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `options`（`CcbVitaminStateQueryOptions`，可选）：字段：「选项」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `options`（`CcbVitaminStateQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVitaminsApi.modify -->
 #### `CcbVitaminsApi.modify(character, id, delta)` {#ccbvitaminsapi-modify}
@@ -17239,11 +17239,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「修改」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `delta`（`integer`，**必填**）：数值配置：「变化量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `delta`（`integer`，**必填**）：数值配置：「变化量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVitaminsApi.reset_daily -->
 #### `CcbVitaminsApi.reset_daily(character, id)` {#ccbvitaminsapi-reset_daily}
@@ -17251,10 +17251,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 重置「daily」。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbVitaminsApi.set -->
 #### `CcbVitaminsApi.set(character, id, amount)` {#ccbvitaminsapi-set}
@@ -17262,11 +17262,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「设置」操作。
 
 - **参数**
-  - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `character`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「角色」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 ### CcbWeatherApi
 
@@ -17283,9 +17283,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「激活闪电」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.append_light_event -->
 #### `CcbWeatherApi.append_light_event(level, duration, key)` {#ccbweatherapi-append_light_event}
@@ -17293,11 +17293,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「追加光照事件」操作。
 
 - **参数**
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
-  - `key`（`string`，可选）：文本或 ID：「键」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `key`（`string`，可选）：文本或 ID：「键」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.clear_override -->
 #### `CcbWeatherApi.clear_override()` {#ccbweatherapi-clear_override}
@@ -17305,9 +17305,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「覆盖」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.clear_overrides -->
 #### `CcbWeatherApi.clear_overrides()` {#ccbweatherapi-clear_overrides}
@@ -17315,9 +17315,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「覆盖」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.clear_temperature_override -->
 #### `CcbWeatherApi.clear_temperature_override()` {#ccbweatherapi-clear_temperature_override}
@@ -17325,9 +17325,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「温度覆盖」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.current -->
 #### `CcbWeatherApi.current()` {#ccbweatherapi-current}
@@ -17335,9 +17335,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取当前天气状态。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 - **常见用法**（读取当前天气状态）
 
   ```lua
@@ -17354,9 +17354,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「预报」操作。
 
 - **参数**
-  - `options`（`CcbWeatherForecastOptions`，可选）：字段：「选项」。
+    - `options`（`CcbWeatherForecastOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbWeatherForecastPage`：字段。
+    - `CcbWeatherForecastPage`：字段。
 
 <!-- ccb-lua-function:CcbWeatherApi.generator -->
 #### `CcbWeatherApi.generator()` {#ccbweatherapi-generator}
@@ -17364,9 +17364,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成器」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbWeatherGeneratorSnapshot`：字段。
+    - `CcbWeatherGeneratorSnapshot`：字段。
 
 <!-- ccb-lua-function:CcbWeatherApi.limits -->
 #### `CcbWeatherApi.limits()` {#ccbweatherapi-limits}
@@ -17374,9 +17374,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「上限」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbWeatherLimits`：字段。
+    - `CcbWeatherLimits`：字段。
 
 <!-- ccb-lua-function:CcbWeatherApi.override_light -->
 #### `CcbWeatherApi.override_light(level, duration, key)` {#ccbweatherapi-override_light}
@@ -17384,11 +17384,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「覆盖光照」操作。
 
 - **参数**
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
-  - `key`（`string`，可选）：文本或 ID：「键」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `key`（`string`，可选）：文本或 ID：「键」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.refresh -->
 #### `CcbWeatherApi.refresh()` {#ccbweatherapi-refresh}
@@ -17396,9 +17396,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「刷新」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.request_update -->
 #### `CcbWeatherApi.request_update()` {#ccbweatherapi-request_update}
@@ -17406,9 +17406,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「请求更新」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbWeatherApi.set_current_temperature -->
 #### `CcbWeatherApi.set_current_temperature(temperature)` {#ccbweatherapi-set_current_temperature}
@@ -17416,9 +17416,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「当前温度」。
 
 - **参数**
-  - `temperature`（`UnitValue`，**必填**）：字段：「温度」。
+    - `temperature`（`UnitValue`，**必填**）：字段：「温度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.set_humidity -->
 #### `CcbWeatherApi.set_humidity(humidity)` {#ccbweatherapi-set_humidity}
@@ -17426,9 +17426,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「湿度」。
 
 - **参数**
-  - `humidity`（`number`，**必填**）：数值配置：「湿度」。
+    - `humidity`（`number`，**必填**）：数值配置：「湿度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.set_override -->
 #### `CcbWeatherApi.set_override(id)` {#ccbweatherapi-set_override}
@@ -17436,9 +17436,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「覆盖」。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.set_pressure -->
 #### `CcbWeatherApi.set_pressure(pressure)` {#ccbweatherapi-set_pressure}
@@ -17446,9 +17446,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「pressure」。
 
 - **参数**
-  - `pressure`（`number`，**必填**）：数值配置：「pressure」。
+    - `pressure`（`number`，**必填**）：数值配置：「pressure」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.set_temperature_override -->
 #### `CcbWeatherApi.set_temperature_override(temperature)` {#ccbweatherapi-set_temperature_override}
@@ -17456,9 +17456,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「温度覆盖」。
 
 - **参数**
-  - `temperature`（`UnitValue`，**必填**）：字段：「温度」。
+    - `temperature`（`UnitValue`，**必填**）：字段：「温度」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.set_wind -->
 #### `CcbWeatherApi.set_wind(options)` {#ccbweatherapi-set_wind}
@@ -17466,9 +17466,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「风力」。
 
 - **参数**
-  - `options`（`CcbWeatherWindOptions`，**必填**）：字段：「选项」。
+    - `options`（`CcbWeatherWindOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.set_windpower -->
 #### `CcbWeatherApi.set_windpower(windpower)` {#ccbweatherapi-set_windpower}
@@ -17476,9 +17476,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「风力」。
 
 - **参数**
-  - `windpower`（`number`，**必填**）：数值配置：「风力」。
+    - `windpower`（`number`，**必填**）：数值配置：「风力」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWeatherApi.type -->
 #### `CcbWeatherApi.type(id)` {#ccbweatherapi-type}
@@ -17486,9 +17486,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbWeatherTypeSnapshot`：字段。
+    - `CcbWeatherTypeSnapshot`：字段。
 
 <!-- ccb-lua-function:CcbWeatherApi.types -->
 #### `CcbWeatherApi.types(options)` {#ccbweatherapi-types}
@@ -17496,9 +17496,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型」操作。
 
 - **参数**
-  - `options`（`CcbWeatherListOptions`，可选）：字段：「选项」。
+    - `options`（`CcbWeatherListOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbWeatherListPage`：字段。
+    - `CcbWeatherListPage`：字段。
 
 ### CcbWeatherCurrentSnapshot
 
@@ -17868,9 +17868,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「边界」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbWorldApi.dimension -->
 #### `CcbWorldApi.dimension()` {#ccbworldapi-dimension}
@@ -17878,9 +17878,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「维度」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:CcbWorldApi.emit -->
 #### `CcbWorldApi.emit(position, emission, chance)` {#ccbworldapi-emit}
@@ -17888,11 +17888,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「释放」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `emission`（`string`，**必填**）：文本或 ID：「释放物」。
-  - `chance`（`number`，可选）：数值配置：「概率」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `emission`（`string`，**必填**）：文本或 ID：「释放物」。
+    - `chance`（`number`，可选）：数值配置：「概率」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.field_strength -->
 #### `CcbWorldApi.field_strength(position, field)` {#ccbworldapi-field_strength}
@@ -17900,10 +17900,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「场强度」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `field`（`GameId`，**必填**）：强类型游戏 ID：「场」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `field`（`GameId`，**必填**）：强类型游戏 ID：「场」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbWorldApi.find_location -->
 #### `CcbWorldApi.find_location(origin, selector, options)` {#ccbworldapi-find_location}
@@ -17911,11 +17911,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 查找「位置」。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `selector`（`CcbWorldLocationSelector`，可选）：字段：「选择器」。
-  - `options`（`CcbWorldFindLocationOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `selector`（`CcbWorldLocationSelector`，可选）：字段：「选择器」。
+    - `options`（`CcbWorldFindLocationOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbWorldFindLocationResult`：字段。
+    - `CcbWorldFindLocationResult`：字段。
 
 <!-- ccb-lua-function:CcbWorldApi.has_line_of_sight -->
 #### `CcbWorldApi.has_line_of_sight(first, second, range, with_fields)` {#ccbworldapi-has_line_of_sight}
@@ -17923,12 +17923,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 判断是否拥有或存在「连线的视线」。
 
 - **参数**
-  - `first`（`TripointCoord`，**必填**）：三维地图坐标：「首个」。
-  - `second`（`TripointCoord`，**必填**）：三维地图坐标：「秒」。
-  - `range`（`integer`，可选）：数值配置：「范围」。
-  - `with_fields`（`boolean`，可选）：布尔开关：「带场」。
+    - `first`（`TripointCoord`，**必填**）：三维地图坐标：「首个」。
+    - `second`（`TripointCoord`，**必填**）：三维地图坐标：「秒」。
+    - `range`（`integer`，可选）：数值配置：「范围」。
+    - `with_fields`（`boolean`，可选）：布尔开关：「带场」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbWorldApi.items_nearby -->
 #### `CcbWorldApi.items_nearby(origin, options)` {#ccbworldapi-items_nearby}
@@ -17936,10 +17936,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「物品附近」操作。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `options`（`CcbWorldNearbyOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `options`（`CcbWorldNearbyOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbWorldApi.light_level -->
 #### `CcbWorldApi.light_level(position)` {#ccbworldapi-light_level}
@@ -17947,9 +17947,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「光照等级」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:CcbWorldApi.override_place_name -->
 #### `CcbWorldApi.override_place_name(name, duration, key)` {#ccbworldapi-override_place_name}
@@ -17957,11 +17957,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「覆盖地点名称」操作。
 
 - **参数**
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
-  - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
-  - `key`（`string`，可选）：文本或 ID：「键」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `duration`（`TimeDuration`，**必填**）：时长对象：「时长」。
+    - `key`（`string`，可选）：文本或 ID：「键」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.points_nearby -->
 #### `CcbWorldApi.points_nearby(origin, options)` {#ccbworldapi-points_nearby}
@@ -17969,10 +17969,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「点列表附近」操作。
 
 - **参数**
-  - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
-  - `options`（`CcbWorldPointsNearbyOptions`，可选）：字段：「选项」。
+    - `origin`（`TripointCoord`，**必填**）：三维地图坐标：「原点」。
+    - `options`（`CcbWorldPointsNearbyOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbWorldNearbyPointsPage`：字段。
+    - `CcbWorldNearbyPointsPage`：字段。
 
 <!-- ccb-lua-function:CcbWorldApi.region -->
 #### `CcbWorldApi.region(center, options)` {#ccbworldapi-region}
@@ -17980,10 +17980,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「区域」操作。
 
 - **参数**
-  - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
-  - `options`（`CcbWorldRegionOptions`，可选）：字段：「选项」。
+    - `center`（`TripointCoord`，**必填**）：三维地图坐标：「中心」。
+    - `options`（`CcbWorldRegionOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 <!-- ccb-lua-function:CcbWorldApi.remove_item -->
 #### `CcbWorldApi.remove_item(position, handle)` {#ccbworldapi-remove_item}
@@ -17991,10 +17991,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「物品」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `handle`（`GameHandle`，**必填**）：临时引用编号（`GameHandle`）：「临时句柄」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.remove_trap -->
 #### `CcbWorldApi.remove_trap(position)` {#ccbworldapi-remove_trap}
@@ -18002,9 +18002,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「陷阱」。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbWorldApi.reschedule_events -->
 #### `CcbWorldApi.reschedule_events(key, delay)` {#ccbworldapi-reschedule_events}
@@ -18012,10 +18012,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「重排事件」操作。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
-  - `delay`（`TimeDuration`，**必填**）：时长对象：「延迟」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `delay`（`TimeDuration`，**必填**）：时长对象：「延迟」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.schedule_location_copy -->
 #### `CcbWorldApi.schedule_location_copy(source, destination, delay, key)` {#ccbworldapi-schedule_location_copy}
@@ -18023,12 +18023,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「预约位置复制」操作。
 
 - **参数**
-  - `source`（`TripointCoord`，**必填**）：三维地图坐标：「来源」。
-  - `destination`（`TripointCoord`，**必填**）：三维地图坐标：「目标位置」。
-  - `delay`（`TimeDuration`，**必填**）：时长对象：「延迟」。
-  - `key`（`string|fun():string`，可选）：选项取值：「键」。
+    - `source`（`TripointCoord`，**必填**）：三维地图坐标：「来源」。
+    - `destination`（`TripointCoord`，**必填**）：三维地图坐标：「目标位置」。
+    - `delay`（`TimeDuration`，**必填**）：时长对象：「延迟」。
+    - `key`（`string|fun():string`，可选）：选项取值：「键」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.schedule_location_revert -->
 #### `CcbWorldApi.schedule_location_revert(position, delay, key)` {#ccbworldapi-schedule_location_revert}
@@ -18036,11 +18036,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「预约位置 revert」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `delay`（`TimeDuration`，**必填**）：时长对象：「延迟」。
-  - `key`（`string|fun():string`，可选）：选项取值：「键」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `delay`（`TimeDuration`，**必填**）：时长对象：「延迟」。
+    - `key`（`string|fun():string`，可选）：选项取值：「键」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.spawn_item -->
 #### `CcbWorldApi.spawn_item(position, id, quantity, allow_overflow, flags)` {#ccbworldapi-spawn_item}
@@ -18048,13 +18048,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在指定三维地图坐标上生成一件或多件物品。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：目标格坐标 `TripointCoord`。
-  - `id`（`GameId`，**必填**）：物品类型 `GameId`。
-  - `quantity`（`integer`，**必填**）：生成数量（整数）。
-  - `allow_overflow`（`boolean`，可选）：格子满时是否允许溢出到相邻格。
-  - `flags`（`GameId[]`，可选）：可选的物品标签 `GameId[]`。
+    - `position`（`TripointCoord`，**必填**）：目标格坐标 `TripointCoord`。
+    - `id`（`GameId`，**必填**）：物品类型 `GameId`。
+    - `quantity`（`integer`，**必填**）：生成数量（整数）。
+    - `allow_overflow`（`boolean`，可选）：格子满时是否允许溢出到相邻格。
+    - `flags`（`GameId[]`，可选）：可选的物品标签 `GameId[]`。
 - **返回值**
-  - 返回 `CcbResult`。
+    - 返回 `CcbResult`。
 - **常见用法**（在主角脚下生成 1 件物品）
 
   ```lua
@@ -18074,11 +18074,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成物品分组」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
-  - `flags`（`string[]`，可选）：列表数组：「标记」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `group`（`GameId`，**必填**）：强类型游戏 ID：「分组」。
+    - `flags`（`string[]`，可选）：列表数组：「标记」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.spawn_item_in_container -->
 #### `CcbWorldApi.spawn_item_in_container(position, contents, quantity, container, flags)` {#ccbworldapi-spawn_item_in_container}
@@ -18086,13 +18086,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成物品内容器」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `contents`（`GameId`，**必填**）：强类型游戏 ID：「内容」。
-  - `quantity`（`integer`，**必填**）：数值配置：「数量」。
-  - `container`（`GameId`，**必填**）：强类型游戏 ID：「容器」。
-  - `flags`（`string[]`，可选）：列表数组：「标记」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `contents`（`GameId`，**必填**）：强类型游戏 ID：「内容」。
+    - `quantity`（`integer`，**必填**）：数值配置：「数量」。
+    - `container`（`GameId`，**必填**）：强类型游戏 ID：「容器」。
+    - `flags`（`string[]`，可选）：列表数组：「标记」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.tile_has_flag -->
 #### `CcbWorldApi.tile_has_flag(position, layer, flag)` {#ccbworldapi-tile_has_flag}
@@ -18100,11 +18100,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「方格是否拥有标记」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `layer`（`string`，**必填**）：文本或 ID：「layer」。
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `layer`（`string`，**必填**）：文本或 ID：「layer」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbWorldApi.to_absolute -->
 #### `CcbWorldApi.to_absolute(position)` {#ccbworldapi-to_absolute}
@@ -18112,9 +18112,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「到绝对」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbWorldApi.to_bubble -->
 #### `CcbWorldApi.to_bubble(position)` {#ccbworldapi-to_bubble}
@@ -18122,9 +18122,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「到现实气泡」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `TripointCoord`：三维地图坐标。
+    - `TripointCoord`：三维地图坐标。
 
 <!-- ccb-lua-function:CcbWorldApi.transform_line -->
 #### `CcbWorldApi.transform_line(first, second, transform_id)` {#ccbworldapi-transform_line}
@@ -18132,11 +18132,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「变形连线」操作。
 
 - **参数**
-  - `first`（`TripointCoord`，**必填**）：三维地图坐标：「首个」。
-  - `second`（`TripointCoord`，**必填**）：三维地图坐标：「秒」。
-  - `transform_id`（`GameId`，**必填**）：强类型游戏 ID：「变形 ID」。
+    - `first`（`TripointCoord`，**必填**）：三维地图坐标：「首个」。
+    - `second`（`TripointCoord`，**必填**）：三维地图坐标：「秒」。
+    - `transform_id`（`GameId`，**必填**）：强类型游戏 ID：「变形 ID」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.transform_radius -->
 #### `CcbWorldApi.transform_radius(position, radius, transform, options)` {#ccbworldapi-transform_radius}
@@ -18144,12 +18144,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「变形半径」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `radius`（`integer`，**必填**）：数值配置：「半径」。
-  - `transform`（`GameId`，**必填**）：强类型游戏 ID：「变形」。
-  - `options`（`CcbWorldTransformRadiusOptions`，可选）：字段：「选项」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `radius`（`integer`，**必填**）：数值配置：「半径」。
+    - `transform`（`GameId`，**必填**）：强类型游戏 ID：「变形」。
+    - `options`（`CcbWorldTransformRadiusOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbWorldApi.vehicles -->
 #### `CcbWorldApi.vehicles(options)` {#ccbworldapi-vehicles}
@@ -18157,9 +18157,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「载具」操作。
 
 - **参数**
-  - `options`（`CcbWorldVehicleQueryOptions`，可选）：字段：「选项」。
+    - `options`（`CcbWorldVehicleQueryOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `table`：映射配置表。
+    - `table`：映射配置表。
 
 ### CcbWorldFindLocationOptions
 
@@ -18659,10 +18659,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「at」操作。
 
 - **参数**
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
-  - `options`（`CcbZoneListOptions`，可选）：字段：「选项」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `options`（`CcbZoneListOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.contains -->
 #### `CcbZonesApi.contains(token, position)` {#ccbzonesapi-contains}
@@ -18670,10 +18670,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「包含」操作。
 
 - **参数**
-  - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
-  - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
+    - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
+    - `position`（`TripointCoord`，**必填**）：三维地图坐标：「坐标」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.create -->
 #### `CcbZonesApi.create(options)` {#ccbzonesapi-create}
@@ -18681,9 +18681,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「创建」操作。
 
 - **参数**
-  - `options`（`CcbZoneCreateOptions`，**必填**）：字段：「选项」。
+    - `options`（`CcbZoneCreateOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.get -->
 #### `CcbZonesApi.get(token)` {#ccbzonesapi-get}
@@ -18691,9 +18691,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「读取」操作。
 
 - **参数**
-  - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
+    - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.list -->
 #### `CcbZonesApi.list(options)` {#ccbzonesapi-list}
@@ -18701,9 +18701,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 列出当前条目。
 
 - **参数**
-  - `options`（`CcbZoneListOptions`，可选）：字段：「选项」。
+    - `options`（`CcbZoneListOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.remove -->
 #### `CcbZonesApi.remove(token)` {#ccbzonesapi-remove}
@@ -18711,9 +18711,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「移除」操作。
 
 - **参数**
-  - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
+    - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.rename -->
 #### `CcbZonesApi.rename(token, name)` {#ccbzonesapi-rename}
@@ -18721,10 +18721,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「rename」操作。
 
 - **参数**
-  - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.set_enabled -->
 #### `CcbZonesApi.set_enabled(token, enabled)` {#ccbzonesapi-set_enabled}
@@ -18732,10 +18732,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「已启用」。
 
 - **参数**
-  - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
-  - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
+    - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
+    - `enabled`（`boolean`，**必填**）：布尔开关：「已启用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.set_position -->
 #### `CcbZonesApi.set_position(token, start, finish)` {#ccbzonesapi-set_position}
@@ -18743,11 +18743,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「坐标」。
 
 - **参数**
-  - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
-  - `start`（`TripointCoord`，**必填**）：三维地图坐标：「开始」。
-  - `finish`（`TripointCoord`，**必填**）：三维地图坐标：「完成」。
+    - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
+    - `start`（`TripointCoord`，**必填**）：三维地图坐标：「开始」。
+    - `finish`（`TripointCoord`，**必填**）：三维地图坐标：「完成」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.set_temporary_disabled -->
 #### `CcbZonesApi.set_temporary_disabled(token, disabled)` {#ccbzonesapi-set_temporary_disabled}
@@ -18755,10 +18755,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「temporary 已禁用」。
 
 - **参数**
-  - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
-  - `disabled`（`boolean`，**必填**）：布尔开关：「已禁用」。
+    - `token`（`ZoneToken`，**必填**）：字段：「令牌」。
+    - `disabled`（`boolean`，**必填**）：布尔开关：「已禁用」。
 - **返回值**
-  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+    - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
 
 <!-- ccb-lua-function:CcbZonesApi.type -->
 #### `CcbZonesApi.type(id)` {#ccbzonesapi-type}
@@ -18766,9 +18766,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型」操作。
 
 - **参数**
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `CcbZoneTypeSnapshot`：字段。
+    - `CcbZoneTypeSnapshot`：字段。
 
 <!-- ccb-lua-function:CcbZonesApi.types -->
 #### `CcbZonesApi.types(options)` {#ccbzonesapi-types}
@@ -18776,9 +18776,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「类型」操作。
 
 - **参数**
-  - `options`（`CcbZoneTypeListOptions`，可选）：字段：「选项」。
+    - `options`（`CcbZoneTypeListOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `CcbZoneTypePage`：字段。
+    - `CcbZoneTypePage`：字段。
 
 ### HordeEntityToken
 

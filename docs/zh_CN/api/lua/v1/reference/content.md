@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1dc0371c882e161f4dfa7b3f32bf5c91652267143f0e105131e308f0693f87c4
+translation_source_fingerprint: d8f8ba65c8fe82e85ee6039d68f62174298133c746efbaf1a8b4f2f18727f113
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -108,9 +108,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「成就」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`AchievementDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`AchievementDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AchievementDefinition`：字段。
+    - `AchievementDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ActivityType -->
 #### `ccb.content.ActivityType(options)` {#ccbplatformcontent-activitytype}
@@ -118,9 +118,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「活动类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ActivityTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ActivityTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ActivityTypeDefinition`：字段。
+    - `ActivityTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.AddictionType -->
 #### `ccb.content.AddictionType(options)` {#ccbplatformcontent-addictiontype}
@@ -128,9 +128,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「成瘾类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`AddictionTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`AddictionTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AddictionTypeDefinition`：字段。
+    - `AddictionTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.AmmoEffect -->
 #### `ccb.content.AmmoEffect(options)` {#ccbplatformcontent-ammoeffect}
@@ -138,9 +138,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「弹药状态效果」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`AmmoEffectDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`AmmoEffectDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.AmmunitionType -->
 #### `ccb.content.AmmunitionType(options)` {#ccbplatformcontent-ammunitiontype}
@@ -148,9 +148,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「弹药类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`AmmunitionTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`AmmunitionTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AmmunitionTypeDefinition`：字段。
+    - `AmmunitionTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Anatomy -->
 #### `ccb.content.Anatomy(options)` {#ccbplatformcontent-anatomy}
@@ -158,9 +158,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「身体结构」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`AnatomyDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`AnatomyDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AnatomyDefinition`：字段。
+    - `AnatomyDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.AsciiArt -->
 #### `ccb.content.AsciiArt(options)` {#ccbplatformcontent-asciiart}
@@ -168,9 +168,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「字符画 art」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`AsciiArtDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`AsciiArtDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AsciiArtDefinition`：字段。
+    - `AsciiArtDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.AttackVector -->
 #### `ccb.content.AttackVector(options)` {#ccbplatformcontent-attackvector}
@@ -178,9 +178,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「攻击 vector」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`AttackVectorDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`AttackVectorDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AttackVectorDefinition`：字段。
+    - `AttackVectorDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.BashDamageProfile -->
 #### `ccb.content.BashDamageProfile(options)` {#ccbplatformcontent-bashdamageprofile}
@@ -188,9 +188,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「钝击伤害配置档案」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`BashDamageProfileDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`BashDamageProfileDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `BashDamageProfileDefinition`：字段。
+    - `BashDamageProfileDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Behavior -->
 #### `ccb.content.Behavior(options)` {#ccbplatformcontent-behavior}
@@ -198,9 +198,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「行为」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`BehaviorDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`BehaviorDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `BehaviorDefinition`：字段。
+    - `BehaviorDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Bionic -->
 #### `ccb.content.Bionic(options)` {#ccbplatformcontent-bionic}
@@ -208,9 +208,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「仿生插件」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`BionicDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`BionicDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `BionicDefinition`：字段。
+    - `BionicDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Blacklist -->
 #### `ccb.content.Blacklist(options)` {#ccbplatformcontent-blacklist}
@@ -218,9 +218,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「黑名单」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`BlacklistDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`BlacklistDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `BlacklistDefinition`：字段。
+    - `BlacklistDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.BodyGraph -->
 #### `ccb.content.BodyGraph(options)` {#ccbplatformcontent-bodygraph}
@@ -228,9 +228,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「身体 graph」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`BodyGraphDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`BodyGraphDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `BodyGraphDefinition`：字段。
+    - `BodyGraphDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.BodyPart -->
 #### `ccb.content.BodyPart(options)` {#ccbplatformcontent-bodypart}
@@ -238,9 +238,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「身体部件」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`BodyPartDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`BodyPartDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ButcheryRequirement -->
 #### `ccb.content.ButcheryRequirement(options)` {#ccbplatformcontent-butcheryrequirement}
@@ -248,9 +248,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「屠宰材料需求」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ButcheryRequirementDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ButcheryRequirementDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ButcheryRequirementDefinition`：字段。
+    - `ButcheryRequirementDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.CharacterModifier -->
 #### `ccb.content.CharacterModifier(options)` {#ccbplatformcontent-charactermodifier}
@@ -258,9 +258,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「角色修正值」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CharacterModifierDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`CharacterModifierDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CharacterModifierDefinition`：字段。
+    - `CharacterModifierDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.City -->
 #### `ccb.content.City(options)` {#ccbplatformcontent-city}
@@ -268,9 +268,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「城市」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CityDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`CityDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `CityDefinition`：字段。
+    - `CityDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.CityBuilding -->
 #### `ccb.content.CityBuilding(options)` {#ccbplatformcontent-citybuilding}
@@ -278,9 +278,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「城市建筑」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ClimbingAid -->
 #### `ccb.content.ClimbingAid(options)` {#ccbplatformcontent-climbingaid}
@@ -288,9 +288,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「攀爬 aid」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ClimbingAidDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ClimbingAidDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ClimbingAidDefinition`：字段。
+    - `ClimbingAidDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ClothingMod -->
 #### `ccb.content.ClothingMod(options)` {#ccbplatformcontent-clothingmod}
@@ -298,9 +298,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「衣物 Mod」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ClothingModDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ClothingModDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ClothingModDefinition`：字段。
+    - `ClothingModDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Conduct -->
 #### `ccb.content.Conduct(options)` {#ccbplatformcontent-conduct}
@@ -308,9 +308,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「行为准则」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ConductDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ConductDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AchievementDefinition`：字段。
+    - `AchievementDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ConnectGroup -->
 #### `ccb.content.ConnectGroup(options)` {#ccbplatformcontent-connectgroup}
@@ -318,9 +318,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「连接分组」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ConnectGroupDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ConnectGroupDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ConnectGroupDefinition`：字段。
+    - `ConnectGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Construction -->
 #### `ccb.content.Construction(options)` {#ccbplatformcontent-construction}
@@ -328,9 +328,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建一个建造蓝图构建器（`duration_moves` 默认 `0`，`activity_level` 默认 `1.0`）。
 
 - **参数**
-  - `options`（`ConstructionDefinitionOptions`，**必填**）：建造蓝图基础配置表。
+    - `options`（`ConstructionDefinitionOptions`，**必填**）：建造蓝图基础配置表。
 - **返回值**
-  - 返回 `ConstructionDefinition` 构建器，可链式添加前置地形、技能与材料。
+    - 返回 `ConstructionDefinition` 构建器，可链式添加前置地形、技能与材料。
 - **常见用法**（添加一条建造蓝图）
 
   ```lua
@@ -352,9 +352,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「建造分类」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ConstructionCategoryDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ConstructionCategoryDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ConstructionCategoryDefinition`：字段。
+    - `ConstructionCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ConstructionGroup -->
 #### `ccb.content.ConstructionGroup(options)` {#ccbplatformcontent-constructiongroup}
@@ -362,9 +362,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建一个建造菜单分组。多个 Mod 往同一个组加建造项时，建议用 `upsert_construction_group` 提交。
 
 - **参数**
-  - `options`（`ConstructionGroupDefinitionOptions`，**必填**）：分组配置表，`id` 必填，`name` 省略时默认取 `id`。
+    - `options`（`ConstructionGroupDefinitionOptions`，**必填**）：分组配置表，`id` 必填，`name` 省略时默认取 `id`。
 - **返回值**
-  - 返回 `ConstructionGroupDefinition` 构建器。
+    - 返回 `ConstructionGroupDefinition` 构建器。
 - **常见用法**（创建共享建造分组）
 
   ```lua
@@ -382,9 +382,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「伤害信息顺序」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`DamageInfoOrderDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`DamageInfoOrderDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `DamageInfoOrderDefinition`：字段。
+    - `DamageInfoOrderDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.DamageType -->
 #### `ccb.content.DamageType(options)` {#ccbplatformcontent-damagetype}
@@ -392,9 +392,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「伤害类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`DamageTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`DamageTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `DamageTypeDefinition`：字段。
+    - `DamageTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Dimension -->
 #### `ccb.content.Dimension(options)` {#ccbplatformcontent-dimension}
@@ -402,9 +402,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「维度」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`DimensionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`DimensionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `DimensionDefinition`：字段。
+    - `DimensionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.DimensionRegionLayout -->
 #### `ccb.content.DimensionRegionLayout(options)` {#ccbplatformcontent-dimensionregionlayout}
@@ -412,9 +412,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「维度区域布局」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`DimensionRegionLayoutDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`DimensionRegionLayoutDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `DimensionRegionLayoutDefinition`：字段。
+    - `DimensionRegionLayoutDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.DiseaseType -->
 #### `ccb.content.DiseaseType(options)` {#ccbplatformcontent-diseasetype}
@@ -422,9 +422,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「疾病类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`DiseaseTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`DiseaseTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `DiseaseTypeDefinition`：字段。
+    - `DiseaseTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Dream -->
 #### `ccb.content.Dream(options)` {#ccbplatformcontent-dream}
@@ -432,9 +432,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「dream」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`DreamDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`DreamDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `DreamDefinition`：字段。
+    - `DreamDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.EffectType -->
 #### `ccb.content.EffectType(options)` {#ccbplatformcontent-effecttype}
@@ -442,9 +442,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建一个状态效果（Buff/负面状态）构建器。
 
 - **参数**
-  - `options`（`EffectTypeDefinitionOptions`，**必填**）：效果类型配置表，至少填唯一 `id`。
+    - `options`（`EffectTypeDefinitionOptions`，**必填**）：效果类型配置表，至少填唯一 `id`。
 - **返回值**
-  - 返回 `EffectTypeDefinition` 构建器。
+    - 返回 `EffectTypeDefinition` 构建器。
 
 <!-- ccb-lua-function:CcbPlatformContent.Emission -->
 #### `ccb.content.Emission(options)` {#ccbplatformcontent-emission}
@@ -452,9 +452,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「释放物」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`EmissionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`EmissionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `EmissionDefinition`：字段。
+    - `EmissionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Enchantment -->
 #### `ccb.content.Enchantment(options)` {#ccbplatformcontent-enchantment}
@@ -462,9 +462,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「附魔」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`EnchantmentDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`EnchantmentDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `EnchantmentDefinition`：字段。
+    - `EnchantmentDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.EndScreen -->
 #### `ccb.content.EndScreen(options)` {#ccbplatformcontent-endscreen}
@@ -472,9 +472,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「结束 screen」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`EndScreenDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`EndScreenDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `EndScreenDefinition`：字段。
+    - `EndScreenDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.EventStatistic -->
 #### `ccb.content.EventStatistic(options)` {#ccbplatformcontent-eventstatistic}
@@ -482,9 +482,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「事件 statistic」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.EventTransformation -->
 #### `ccb.content.EventTransformation(options)` {#ccbplatformcontent-eventtransformation}
@@ -492,9 +492,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「事件变形」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ExplosionLight -->
 #### `ccb.content.ExplosionLight(options)` {#ccbplatformcontent-explosionlight}
@@ -502,9 +502,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「爆炸光照」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ExplosionLightDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ExplosionLightDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ExplosionLightDefinition`：字段。
+    - `ExplosionLightDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Faction -->
 #### `ccb.content.Faction(options)` {#ccbplatformcontent-faction}
@@ -512,9 +512,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「派系」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`FactionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`FactionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `FactionDefinition`：字段。
+    - `FactionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.FactionMission -->
 #### `ccb.content.FactionMission(options)` {#ccbplatformcontent-factionmission}
@@ -522,9 +522,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「派系任务」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`FactionMissionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`FactionMissionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Fault -->
 #### `ccb.content.Fault(options)` {#ccbplatformcontent-fault}
@@ -532,9 +532,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「故障」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`FaultDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`FaultDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `FaultDefinition`：字段。
+    - `FaultDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.FaultFix -->
 #### `ccb.content.FaultFix(options)` {#ccbplatformcontent-faultfix}
@@ -542,9 +542,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「故障 fix」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`FaultFixDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`FaultFixDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `FaultFixDefinition`：字段。
+    - `FaultFixDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.FaultGroup -->
 #### `ccb.content.FaultGroup(options)` {#ccbplatformcontent-faultgroup}
@@ -552,9 +552,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「故障分组」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`FaultGroupDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`FaultGroupDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `FaultGroupDefinition`：字段。
+    - `FaultGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.FieldType -->
 #### `ccb.content.FieldType(options)` {#ccbplatformcontent-fieldtype}
@@ -562,9 +562,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「场类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`FieldTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`FieldTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `FieldTypeDefinition`：字段。
+    - `FieldTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ForestBiomeComponent -->
 #### `ccb.content.ForestBiomeComponent(options)` {#ccbplatformcontent-forestbiomecomponent}
@@ -572,9 +572,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「森林生物群系材料」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ForestBiomeComponentDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ForestBiomeComponentDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ForestBiomeComponentDefinition`：字段。
+    - `ForestBiomeComponentDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ForestBiomeMapgen -->
 #### `ccb.content.ForestBiomeMapgen(options)` {#ccbplatformcontent-forestbiomemapgen}
@@ -582,9 +582,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「森林生物群系地图生成」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ForestBiomeMapgenDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ForestBiomeMapgenDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Furniture -->
 #### `ccb.content.Furniture(options)` {#ccbplatformcontent-furniture}
@@ -592,9 +592,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「家具」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`FurnitureDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`FurnitureDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `FurnitureDefinition`：字段。
+    - `FurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Gate -->
 #### `ccb.content.Gate(options)` {#ccbplatformcontent-gate}
@@ -602,9 +602,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「gate」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`GateDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`GateDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `GateDefinition`：字段。
+    - `GateDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Harvest -->
 #### `ccb.content.Harvest(options)` {#ccbplatformcontent-harvest}
@@ -612,9 +612,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「收获」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`HarvestDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`HarvestDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `HarvestDefinition`：字段。
+    - `HarvestDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.HarvestDropType -->
 #### `ccb.content.HarvestDropType(options)` {#ccbplatformcontent-harvestdroptype}
@@ -622,9 +622,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「收获丢弃类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`HarvestDropTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`HarvestDropTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `HarvestDropTypeDefinition`：字段。
+    - `HarvestDropTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.HelpTopic -->
 #### `ccb.content.HelpTopic(options)` {#ccbplatformcontent-helptopic}
@@ -632,9 +632,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「help 对话主题」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`HelpTopicDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`HelpTopicDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `HelpTopicDefinition`：字段。
+    - `HelpTopicDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.HitRange -->
 #### `ccb.content.HitRange(options)` {#ccbplatformcontent-hitrange}
@@ -642,9 +642,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「hit 范围」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`HitRangeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`HitRangeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `HitRangeDefinition`：字段。
+    - `HitRangeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Item -->
 #### `ccb.content.Item(options)` {#ccbplatformcontent-item}
@@ -652,9 +652,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建一个物品构建器（在 `main.lua` 中使用）；继续链式配置属性后再调用 `ccb.content.add(...)` 放进游戏。
 
 - **参数**
-  - `options`（`ItemDefinitionOptions`，**必填**）：物品基础配置表，至少填唯一的 `id`（`symbol` 默认 `?`，`name` 省略取 `id`）。
+    - `options`（`ItemDefinitionOptions`，**必填**）：物品基础配置表，至少填唯一的 `id`（`symbol` 默认 `?`，`name` 省略取 `id`）。
 - **返回值**
-  - 返回 `ItemDefinition` 构建器，可继续调用 `:mass_grams()`、`:armor()`、`:on_use()` 等方法。
+    - 返回 `ItemDefinition` 构建器，可继续调用 `:mass_grams()`、`:armor()`、`:on_use()` 等方法。
 - **常见用法**（新建并提交一件最简物品）
 
   ```lua
@@ -673,9 +673,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「物品动作」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ItemActionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemActionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemActionDefinition`：字段。
+    - `ItemActionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ItemCategory -->
 #### `ccb.content.ItemCategory(options)` {#ccbplatformcontent-itemcategory}
@@ -683,9 +683,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「物品分类」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ItemCategoryDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemCategoryDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemCategoryDefinition`：字段。
+    - `ItemCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ItemGroup -->
 #### `ccb.content.ItemGroup(options)` {#ccbplatformcontent-itemgroup}
@@ -693,9 +693,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「物品分组」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ItemGroupDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemGroupDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemGroupDefinition`：字段。
+    - `ItemGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ItemMigration -->
 #### `ccb.content.ItemMigration(options)` {#ccbplatformcontent-itemmigration}
@@ -703,9 +703,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「物品迁移」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ItemMigrationDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemMigrationDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemMigrationDefinition`：字段。
+    - `ItemMigrationDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.JsonFlag -->
 #### `ccb.content.JsonFlag(options)` {#ccbplatformcontent-jsonflag}
@@ -713,9 +713,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「json 标记」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`JsonFlagDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`JsonFlagDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `JsonFlagDefinition`：字段。
+    - `JsonFlagDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.LimbScore -->
 #### `ccb.content.LimbScore(options)` {#ccbplatformcontent-limbscore}
@@ -723,9 +723,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「limb 得分」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`LimbScoreDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`LimbScoreDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `LimbScoreDefinition`：字段。
+    - `LimbScoreDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MagicType -->
 #### `ccb.content.MagicType(options)` {#ccbplatformcontent-magictype}
@@ -733,9 +733,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「魔法类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MagicTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MagicTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MagicTypeDefinition`：字段。
+    - `MagicTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MapExtra -->
 #### `ccb.content.MapExtra(options)` {#ccbplatformcontent-mapextra}
@@ -743,9 +743,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「地图额外」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MapExtraDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MapExtraDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MapExtraDefinition`：字段。
+    - `MapExtraDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MapExtraCollection -->
 #### `ccb.content.MapExtraCollection(options)` {#ccbplatformcontent-mapextracollection}
@@ -753,9 +753,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「地图额外 collection」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MapExtraCollectionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MapExtraCollectionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MapExtraCollectionDefinition`：字段。
+    - `MapExtraCollectionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MartialArt -->
 #### `ccb.content.MartialArt(options)` {#ccbplatformcontent-martialart}
@@ -763,9 +763,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「武术 art」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MartialArtDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MartialArtDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MartialArtDefinition`：字段。
+    - `MartialArtDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Material -->
 #### `ccb.content.Material(options)` {#ccbplatformcontent-material}
@@ -773,9 +773,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「材质」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MaterialDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MaterialDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MaterialDefinition`：字段。
+    - `MaterialDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Migration -->
 #### `ccb.content.Migration(options)` {#ccbplatformcontent-migration}
@@ -783,9 +783,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「迁移」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MigrationDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MigrationDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MigrationDefinition`：字段。
+    - `MigrationDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Mission -->
 #### `ccb.content.Mission(options)` {#ccbplatformcontent-mission}
@@ -793,9 +793,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「任务」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MissionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MissionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MissionDefinition`：字段。
+    - `MissionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Monster -->
 #### `ccb.content.Monster(options)` {#ccbplatformcontent-monster}
@@ -803,9 +803,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建一个怪物构建器（在 `main.lua` 中使用），配置完后传给 `ccb.content.add(...)`。
 
 - **参数**
-  - `options`（`MonsterDefinitionOptions`，**必填**）：怪物基础配置表，至少填唯一 `id`。
+    - `options`（`MonsterDefinitionOptions`，**必填**）：怪物基础配置表，至少填唯一 `id`。
 - **返回值**
-  - 返回 `MonsterDefinition` 构建器，可继续设置血量、攻击、掉落组和行为。
+    - 返回 `MonsterDefinition` 构建器，可继续设置血量、攻击、掉落组和行为。
 - **常见用法**（用构建器创建一种新怪物）
 
   ```lua
@@ -825,9 +825,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「怪物调整」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MonsterAdjustmentDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MonsterAdjustmentDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MonsterAdjustmentDefinition`：字段。
+    - `MonsterAdjustmentDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MonsterAttack -->
 #### `ccb.content.MonsterAttack(options)` {#ccbplatformcontent-monsterattack}
@@ -835,9 +835,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「怪物攻击」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MonsterAttackDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MonsterAttackDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MonsterAttackDefinition`：字段。
+    - `MonsterAttackDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MonsterFaction -->
 #### `ccb.content.MonsterFaction(options)` {#ccbplatformcontent-monsterfaction}
@@ -845,9 +845,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「怪物派系」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MonsterFactionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MonsterFactionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MonsterFactionDefinition`：字段。
+    - `MonsterFactionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MonsterFlag -->
 #### `ccb.content.MonsterFlag(options)` {#ccbplatformcontent-monsterflag}
@@ -855,9 +855,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「怪物标记」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MonsterFlagDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MonsterFlagDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MonsterFlagDefinition`：字段。
+    - `MonsterFlagDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MonsterGroup -->
 #### `ccb.content.MonsterGroup(options)` {#ccbplatformcontent-monstergroup}
@@ -865,9 +865,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「怪物分组」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MonsterGroupDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MonsterGroupDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MonsterGroupDefinition`：字段。
+    - `MonsterGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MoodFace -->
 #### `ccb.content.MoodFace(options)` {#ccbplatformcontent-moodface}
@@ -875,9 +875,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「心情 face」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MoodFaceDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MoodFaceDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MoodFaceDefinition`：字段。
+    - `MoodFaceDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MoraleType -->
 #### `ccb.content.MoraleType(options)` {#ccbplatformcontent-moraletype}
@@ -885,9 +885,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「士气类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MoraleTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MoraleTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MoraleTypeDefinition`：字段。
+    - `MoraleTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MovementMode -->
 #### `ccb.content.MovementMode(options)` {#ccbplatformcontent-movementmode}
@@ -895,9 +895,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「移动模式」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MovementModeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MovementModeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MovementModeDefinition`：字段。
+    - `MovementModeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Mutation -->
 #### `ccb.content.Mutation(options)` {#ccbplatformcontent-mutation}
@@ -905,9 +905,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建一个突变或角色特性构建器。
 
 - **参数**
-  - `options`（`MutationDefinitionOptions`，**必填**）：突变配置表，至少填唯一 `id`。
+    - `options`（`MutationDefinitionOptions`，**必填**）：突变配置表，至少填唯一 `id`。
 - **返回值**
-  - 返回 `MutationDefinition` 构建器。
+    - 返回 `MutationDefinition` 构建器。
 
 <!-- ccb-lua-function:CcbPlatformContent.MutationCategory -->
 #### `ccb.content.MutationCategory(options)` {#ccbplatformcontent-mutationcategory}
@@ -915,9 +915,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「突变分类」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MutationCategoryDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MutationCategoryDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MutationCategoryDefinition`：字段。
+    - `MutationCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.MutationType -->
 #### `ccb.content.MutationType(options)` {#ccbplatformcontent-mutationtype}
@@ -925,9 +925,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「突变类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`MutationTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MutationTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MutationTypeDefinition`：字段。
+    - `MutationTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.NamedColor -->
 #### `ccb.content.NamedColor(options)` {#ccbplatformcontent-namedcolor}
@@ -935,9 +935,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「named 颜色」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`NamedColorDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`NamedColorDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `NamedColorDefinition`：字段。
+    - `NamedColorDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.NestedRecipeCategory -->
 #### `ccb.content.NestedRecipeCategory(options)` {#ccbplatformcontent-nestedrecipecategory}
@@ -945,9 +945,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「nested 配方分类」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`NestedRecipeCategoryDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`NestedRecipeCategoryDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `NestedRecipeCategoryDefinition`：字段。
+    - `NestedRecipeCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Npc -->
 #### `ccb.content.Npc(options)` {#ccbplatformcontent-npc}
@@ -955,9 +955,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「NPC」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`NpcDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`NpcDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `NpcDefinition`：字段。
+    - `NpcDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.NpcClass -->
 #### `ccb.content.NpcClass(options)` {#ccbplatformcontent-npcclass}
@@ -965,9 +965,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「NPC 类别」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`NpcClassDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`NpcClassDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `NpcClassDefinition`：字段。
+    - `NpcClassDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.OmtPlaceholder -->
 #### `ccb.content.OmtPlaceholder(options)` {#ccbplatformcontent-omtplaceholder}
@@ -975,9 +975,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「omt placeholder」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`OmtPlaceholderDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`OmtPlaceholderDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `OmtPlaceholderDefinition`：字段。
+    - `OmtPlaceholderDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.OptionSlider -->
 #### `ccb.content.OptionSlider(options)` {#ccbplatformcontent-optionslider}
@@ -985,9 +985,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「选项 slider」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`OptionSliderDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`OptionSliderDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `OptionSliderDefinition`：字段。
+    - `OptionSliderDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.OverlayOrder -->
 #### `ccb.content.OverlayOrder()` {#ccbplatformcontent-overlayorder}
@@ -995,9 +995,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「overlay 顺序」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `OverlayOrderDefinition`：字段。
+    - `OverlayOrderDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapConnection -->
 #### `ccb.content.OvermapConnection(options)` {#ccbplatformcontent-overmapconnection}
@@ -1005,9 +1005,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「大地图 connection」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`OvermapConnectionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`OvermapConnectionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `OvermapConnectionDefinition`：字段。
+    - `OvermapConnectionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapLandUseCode -->
 #### `ccb.content.OvermapLandUseCode(options)` {#ccbplatformcontent-overmaplandusecode}
@@ -1015,9 +1015,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「大地图 land 使用代码」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`OvermapLandUseCodeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`OvermapLandUseCodeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `OvermapLandUseCodeDefinition`：字段。
+    - `OvermapLandUseCodeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapLocation -->
 #### `ccb.content.OvermapLocation(options)` {#ccbplatformcontent-overmaplocation}
@@ -1025,9 +1025,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「大地图位置」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`OvermapLocationDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`OvermapLocationDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `OvermapLocationDefinition`：字段。
+    - `OvermapLocationDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapSpecial -->
 #### `ccb.content.OvermapSpecial(options)` {#ccbplatformcontent-overmapspecial}
@@ -1035,9 +1035,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「大地图特殊」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`OvermapSpecialDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`OvermapSpecialDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `OvermapSpecialDefinition`：字段。
+    - `OvermapSpecialDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapTerrain -->
 #### `ccb.content.OvermapTerrain(options)` {#ccbplatformcontent-overmapterrain}
@@ -1045,9 +1045,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「大地图地形」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`OvermapTerrainDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`OvermapTerrainDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `OvermapTerrainDefinition`：字段。
+    - `OvermapTerrainDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.OvermapVision -->
 #### `ccb.content.OvermapVision(options)` {#ccbplatformcontent-overmapvision}
@@ -1055,9 +1055,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「大地图 vision」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`OvermapVisionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`OvermapVisionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `OvermapVisionDefinition`：字段。
+    - `OvermapVisionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.PlantLifecycle -->
 #### `ccb.content.PlantLifecycle(options)` {#ccbplatformcontent-plantlifecycle}
@@ -1065,9 +1065,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「plant lifecycle」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Playlist -->
 #### `ccb.content.Playlist(options)` {#ccbplatformcontent-playlist}
@@ -1075,9 +1075,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「playlist」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`PlaylistDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`PlaylistDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `PlaylistDefinition`：字段。
+    - `PlaylistDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.PostProcessGenerator -->
 #### `ccb.content.PostProcessGenerator(options)` {#ccbplatformcontent-postprocessgenerator}
@@ -1085,9 +1085,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「后置 process 生成器」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Profession -->
 #### `ccb.content.Profession(options)` {#ccbplatformcontent-profession}
@@ -1095,9 +1095,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「职业」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ProfessionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ProfessionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ProfessionDefinition`：字段。
+    - `ProfessionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ProfessionGroup -->
 #### `ccb.content.ProfessionGroup(options)` {#ccbplatformcontent-professiongroup}
@@ -1105,9 +1105,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「职业分组」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ProfessionGroupDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ProfessionGroupDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ProfessionGroupDefinition`：字段。
+    - `ProfessionGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ProfessionItemBonus -->
 #### `ccb.content.ProfessionItemBonus(options)` {#ccbplatformcontent-professionitembonus}
@@ -1115,9 +1115,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「职业物品加成」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ProfessionItemSubstitution -->
 #### `ccb.content.ProfessionItemSubstitution(options)` {#ccbplatformcontent-professionitemsubstitution}
@@ -1125,9 +1125,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「职业物品 substitution」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Proficiency -->
 #### `ccb.content.Proficiency(options)` {#ccbplatformcontent-proficiency}
@@ -1135,9 +1135,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「专长」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ProficiencyDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ProficiencyDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ProficiencyDefinition`：字段。
+    - `ProficiencyDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ProficiencyCategory -->
 #### `ccb.content.ProficiencyCategory(options)` {#ccbplatformcontent-proficiencycategory}
@@ -1145,9 +1145,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「专长分类」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ProficiencyCategoryDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ProficiencyCategoryDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ProficiencyCategoryDefinition`：字段。
+    - `ProficiencyCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Recipe -->
 #### `ccb.content.Recipe(options)` {#ccbplatformcontent-recipe}
@@ -1155,9 +1155,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建一个合成或拆解配方构建器（注意：没有 `define_recipe`，配方统一用它配合 `content.add` 提交）。
 
 - **参数**
-  - `options`（`RecipeDefinitionOptions`，**必填**）：配方基础配置表。普通配方默认 `CC_OTHER`/`CSC_OTHER_OTHER` 且 `autolearn = true`；`uncraft = true` 表示拆解配方。
+    - `options`（`RecipeDefinitionOptions`，**必填**）：配方基础配置表。普通配方默认 `CC_OTHER`/`CSC_OTHER_OTHER` 且 `autolearn = true`；`uncraft = true` 表示拆解配方。
 - **返回值**
-  - 返回 `RecipeDefinition` 构建器，可继续添加材料、工具、专长和副产物。
+    - 返回 `RecipeDefinition` 构建器，可继续添加材料、工具、专长和副产物。
 - **常见用法**（新建一条最简合成配方）
 
   ```lua
@@ -1179,9 +1179,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「配方分类」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RecipeCategoryDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RecipeCategoryDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RecipeCategoryDefinition`：字段。
+    - `RecipeCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RecipeGroup -->
 #### `ccb.content.RecipeGroup(options)` {#ccbplatformcontent-recipegroup}
@@ -1189,9 +1189,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「配方分组」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RecipeGroupDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RecipeGroupDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RecipeGroupDefinition`：字段。
+    - `RecipeGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettings -->
 #### `ccb.content.RegionSettings(options)` {#ccbplatformcontent-regionsettings}
@@ -1199,9 +1199,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsCity -->
 #### `ccb.content.RegionSettingsCity(options)` {#ccbplatformcontent-regionsettingscity}
@@ -1209,9 +1209,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置城市」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsCityDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsCityDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsForest -->
 #### `ccb.content.RegionSettingsForest(options)` {#ccbplatformcontent-regionsettingsforest}
@@ -1219,9 +1219,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置森林」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsForestDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsForestDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsForestMapgen -->
 #### `ccb.content.RegionSettingsForestMapgen(options)` {#ccbplatformcontent-regionsettingsforestmapgen}
@@ -1229,9 +1229,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置森林地图生成」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsForestMapgenDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsForestMapgenDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsForestMapgenDefinition`：字段。
+    - `RegionSettingsForestMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsForestTrail -->
 #### `ccb.content.RegionSettingsForestTrail(options)` {#ccbplatformcontent-regionsettingsforesttrail}
@@ -1239,9 +1239,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置森林小径」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsForestTrailDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsForestTrailDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsHighway -->
 #### `ccb.content.RegionSettingsHighway(options)` {#ccbplatformcontent-regionsettingshighway}
@@ -1249,9 +1249,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置公路」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsHighwayDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsHighwayDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsLake -->
 #### `ccb.content.RegionSettingsLake(options)` {#ccbplatformcontent-regionsettingslake}
@@ -1259,9 +1259,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置湖泊」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsLakeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsLakeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsMapExtras -->
 #### `ccb.content.RegionSettingsMapExtras(options)` {#ccbplatformcontent-regionsettingsmapextras}
@@ -1269,9 +1269,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置地图 extras」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsMapExtrasDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsMapExtrasDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsMapExtrasDefinition`：字段。
+    - `RegionSettingsMapExtrasDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsOcean -->
 #### `ccb.content.RegionSettingsOcean(options)` {#ccbplatformcontent-regionsettingsocean}
@@ -1279,9 +1279,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置海洋」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsOceanDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsOceanDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsRavine -->
 #### `ccb.content.RegionSettingsRavine(options)` {#ccbplatformcontent-regionsettingsravine}
@@ -1289,9 +1289,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置 ravine」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsRavineDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsRavineDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsRavineDefinition`：字段。
+    - `RegionSettingsRavineDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsRiver -->
 #### `ccb.content.RegionSettingsRiver(options)` {#ccbplatformcontent-regionsettingsriver}
@@ -1299,9 +1299,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置 river」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsRiverDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsRiverDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsRiverDefinition`：字段。
+    - `RegionSettingsRiverDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionSettingsTerrainFurniture -->
 #### `ccb.content.RegionSettingsTerrainFurniture(options)` {#ccbplatformcontent-regionsettingsterrainfurniture}
@@ -1309,9 +1309,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域设置地形家具」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionSettingsTerrainFurnitureDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionSettingsTerrainFurnitureDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionSettingsTerrainFurnitureDefinition`：字段。
+    - `RegionSettingsTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RegionTerrainFurniture -->
 #### `ccb.content.RegionTerrainFurniture(options)` {#ccbplatformcontent-regionterrainfurniture}
@@ -1319,9 +1319,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域地形家具」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RegionTerrainFurnitureDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RegionTerrainFurnitureDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RegionTerrainFurnitureDefinition`：字段。
+    - `RegionTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.RelicProcgen -->
 #### `ccb.content.RelicProcgen(options)` {#ccbplatformcontent-relicprocgen}
@@ -1329,9 +1329,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「relic procgen」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Requirement -->
 #### `ccb.content.Requirement(options)` {#ccbplatformcontent-requirement}
@@ -1339,9 +1339,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建一个可复用的材料/工具需求包构建器，避免在多个配方里重复写同一组材料。
 
 - **参数**
-  - `options`（`RequirementDefinitionOptions`，**必填**）：需求包配置表，至少填唯一 `id`。
+    - `options`（`RequirementDefinitionOptions`，**必填**）：需求包配置表，至少填唯一 `id`。
 - **返回值**
-  - 返回 `RequirementDefinition` 构建器，可链式调用 `:component_any(...)` 与 `:tool_any(...)`。
+    - 返回 `RequirementDefinition` 构建器，可链式调用 `:component_any(...)` 与 `:tool_any(...)`。
 - **常见用法**（抽出一份可复用的材料清单）
 
   ```lua
@@ -1360,9 +1360,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「rotatable 符号」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`RotatableSymbolDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`RotatableSymbolDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RotatableSymbolDefinition`：字段。
+    - `RotatableSymbolDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Scenario -->
 #### `ccb.content.Scenario(options)` {#ccbplatformcontent-scenario}
@@ -1370,9 +1370,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「开局场景」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ScenarioDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ScenarioDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ScenarioDefinition`：字段。
+    - `ScenarioDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ScentType -->
 #### `ccb.content.ScentType(options)` {#ccbplatformcontent-scenttype}
@@ -1380,9 +1380,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「scent 类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ScentTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ScentTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ScentTypeDefinition`：字段。
+    - `ScentTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Score -->
 #### `ccb.content.Score(options)` {#ccbplatformcontent-score}
@@ -1390,9 +1390,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「得分」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ScoreDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ScoreDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ScoreDefinition`：字段。
+    - `ScoreDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ShopkeeperBlacklist -->
 #### `ccb.content.ShopkeeperBlacklist(options)` {#ccbplatformcontent-shopkeeperblacklist}
@@ -1400,9 +1400,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「店主黑名单」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ShopkeeperDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ShopkeeperDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ShopkeeperDefinition`：字段。
+    - `ShopkeeperDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ShopkeeperConsumptionRates -->
 #### `ccb.content.ShopkeeperConsumptionRates(options)` {#ccbplatformcontent-shopkeeperconsumptionrates}
@@ -1410,9 +1410,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「店主 consumption rates」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ShopkeeperDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ShopkeeperDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ShopkeeperDefinition`：字段。
+    - `ShopkeeperDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ShopkeeperWhitelist -->
 #### `ccb.content.ShopkeeperWhitelist(options)` {#ccbplatformcontent-shopkeeperwhitelist}
@@ -1420,9 +1420,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「店主白名单」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ShopkeeperDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ShopkeeperDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ShopkeeperDefinition`：字段。
+    - `ShopkeeperDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Skill -->
 #### `ccb.content.Skill(options)` {#ccbplatformcontent-skill}
@@ -1430,9 +1430,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「技能」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`SkillDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`SkillDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.SkillDisplay -->
 #### `ccb.content.SkillDisplay(options)` {#ccbplatformcontent-skilldisplay}
@@ -1440,9 +1440,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「技能显示」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`SkillDisplayDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`SkillDisplayDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SkillDisplayDefinition`：字段。
+    - `SkillDisplayDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.SnippetCategory -->
 #### `ccb.content.SnippetCategory(options)` {#ccbplatformcontent-snippetcategory}
@@ -1450,9 +1450,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「文本片段分类」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`SnippetCategoryDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`SnippetCategoryDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SnippetCategoryDefinition`：字段。
+    - `SnippetCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.SoundEffect -->
 #### `ccb.content.SoundEffect(options)` {#ccbplatformcontent-soundeffect}
@@ -1460,9 +1460,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「音效状态效果」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`SoundEffectDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`SoundEffectDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SoundEffectDefinition`：字段。
+    - `SoundEffectDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.SoundEffectPreload -->
 #### `ccb.content.SoundEffectPreload(options)` {#ccbplatformcontent-soundeffectpreload}
@@ -1470,9 +1470,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「音效状态效果 preload」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`SoundEffectPreloadDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`SoundEffectPreloadDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SoundEffectDefinition`：字段。
+    - `SoundEffectDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Species -->
 #### `ccb.content.Species(options)` {#ccbplatformcontent-species}
@@ -1480,9 +1480,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「物种」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`SpeciesDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`SpeciesDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SpeciesDefinition`：字段。
+    - `SpeciesDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.SpeechPool -->
 #### `ccb.content.SpeechPool(options)` {#ccbplatformcontent-speechpool}
@@ -1490,9 +1490,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「speech pool」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`SpeechPoolDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`SpeechPoolDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SpeechPoolDefinition`：字段。
+    - `SpeechPoolDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.SpeedDescription -->
 #### `ccb.content.SpeedDescription(options)` {#ccbplatformcontent-speeddescription}
@@ -1500,9 +1500,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「速度说明」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`SpeedDescriptionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`SpeedDescriptionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SpeedDescriptionDefinition`：字段。
+    - `SpeedDescriptionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Spell -->
 #### `ccb.content.Spell(options)` {#ccbplatformcontent-spell}
@@ -1510,9 +1510,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建一个法术构建器。
 
 - **参数**
-  - `options`（`SpellDefinitionOptions`，**必填**）：法术配置表，至少填唯一 `id`。
+    - `options`（`SpellDefinitionOptions`，**必填**）：法术配置表，至少填唯一 `id`。
 - **返回值**
-  - 返回 `SpellDefinition` 构建器。
+    - 返回 `SpellDefinition` 构建器。
 
 <!-- ccb-lua-function:CcbPlatformContent.StartLocation -->
 #### `ccb.content.StartLocation(options)` {#ccbplatformcontent-startlocation}
@@ -1520,9 +1520,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「开始位置」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`StartLocationDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`StartLocationDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `StartLocationDefinition`：字段。
+    - `StartLocationDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.SubBodyPart -->
 #### `ccb.content.SubBodyPart(options)` {#ccbplatformcontent-subbodypart}
@@ -1530,9 +1530,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「子身体部件」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`SubBodyPartDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`SubBodyPartDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SubBodyPartDefinition`：字段。
+    - `SubBodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Technique -->
 #### `ccb.content.Technique(options)` {#ccbplatformcontent-technique}
@@ -1540,9 +1540,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「招式」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`TechniqueDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`TechniqueDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Terrain -->
 #### `ccb.content.Terrain(options)` {#ccbplatformcontent-terrain}
@@ -1550,9 +1550,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「地形」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`TerrainDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`TerrainDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `TerrainDefinition`：字段。
+    - `TerrainDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.TerrainTransform -->
 #### `ccb.content.TerrainTransform(options)` {#ccbplatformcontent-terraintransform}
@@ -1560,9 +1560,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「地形变形」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ToolQuality -->
 #### `ccb.content.ToolQuality(options)` {#ccbplatformcontent-toolquality}
@@ -1570,9 +1570,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「工具工具品质」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ToolQualityDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ToolQualityDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ToolQualityDefinition`：字段。
+    - `ToolQualityDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.TraitGroup -->
 #### `ccb.content.TraitGroup(options)` {#ccbplatformcontent-traitgroup}
@@ -1580,9 +1580,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「特性分组」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`TraitGroupDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`TraitGroupDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `TraitGroupDefinition`：字段。
+    - `TraitGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Trap -->
 #### `ccb.content.Trap(options)` {#ccbplatformcontent-trap}
@@ -1590,9 +1590,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「陷阱」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`TrapDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`TrapDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `TrapDefinition`：字段。
+    - `TrapDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Vehicle -->
 #### `ccb.content.Vehicle(options)` {#ccbplatformcontent-vehicle}
@@ -1600,9 +1600,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「载具」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`VehicleDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`VehicleDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `VehicleDefinition`：字段。
+    - `VehicleDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.VehicleColorPalette -->
 #### `ccb.content.VehicleColorPalette(options)` {#ccbplatformcontent-vehiclecolorpalette}
@@ -1610,9 +1610,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「载具颜色调色板」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`VehicleColorPaletteDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`VehicleColorPaletteDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `VehicleColorPaletteDefinition`：字段。
+    - `VehicleColorPaletteDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.VehicleGroup -->
 #### `ccb.content.VehicleGroup(options)` {#ccbplatformcontent-vehiclegroup}
@@ -1620,9 +1620,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「载具分组」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`VehicleGroupDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`VehicleGroupDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `VehicleGroupDefinition`：字段。
+    - `VehicleGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.VehiclePart -->
 #### `ccb.content.VehiclePart(options)` {#ccbplatformcontent-vehiclepart}
@@ -1630,9 +1630,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「载具部件」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`VehiclePartDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`VehiclePartDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `VehiclePartDefinition`：字段。
+    - `VehiclePartDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.VehiclePartCategory -->
 #### `ccb.content.VehiclePartCategory(options)` {#ccbplatformcontent-vehiclepartcategory}
@@ -1640,9 +1640,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「载具部件分类」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`VehiclePartCategoryDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`VehiclePartCategoryDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `VehiclePartCategoryDefinition`：字段。
+    - `VehiclePartCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.VehiclePartLocation -->
 #### `ccb.content.VehiclePartLocation(options)` {#ccbplatformcontent-vehiclepartlocation}
@@ -1650,9 +1650,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「载具部件位置」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`VehiclePartLocationDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`VehiclePartLocationDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `VehiclePartLocationDefinition`：字段。
+    - `VehiclePartLocationDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.VehiclePlacement -->
 #### `ccb.content.VehiclePlacement(options)` {#ccbplatformcontent-vehicleplacement}
@@ -1660,9 +1660,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「载具 placement」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.VehicleSpawn -->
 #### `ccb.content.VehicleSpawn(options)` {#ccbplatformcontent-vehiclespawn}
@@ -1670,9 +1670,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「载具生成」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
+    - `options`（`CcbLuaValue`，**必填**）：字段：「选项」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Vitamin -->
 #### `ccb.content.Vitamin(options)` {#ccbplatformcontent-vitamin}
@@ -1680,9 +1680,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「维生素」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`VitaminDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`VitaminDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `VitaminDefinition`：字段。
+    - `VitaminDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.WeakpointSet -->
 #### `ccb.content.WeakpointSet(options)` {#ccbplatformcontent-weakpointset}
@@ -1690,9 +1690,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「weakpoint 设置」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`WeakpointSetDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`WeakpointSetDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeakpointSetDefinition`：字段。
+    - `WeakpointSetDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.WeaponCategory -->
 #### `ccb.content.WeaponCategory(options)` {#ccbplatformcontent-weaponcategory}
@@ -1700,9 +1700,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「武器分类」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`WeaponCategoryDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`WeaponCategoryDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeaponCategoryDefinition`：字段。
+    - `WeaponCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.WeatherGenerator -->
 #### `ccb.content.WeatherGenerator(options)` {#ccbplatformcontent-weathergenerator}
@@ -1710,9 +1710,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「天气生成器」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`WeatherGeneratorDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`WeatherGeneratorDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeatherGeneratorDefinition`：字段。
+    - `WeatherGeneratorDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.WeatherType -->
 #### `ccb.content.WeatherType(options)` {#ccbplatformcontent-weathertype}
@@ -1720,9 +1720,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「天气类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`WeatherTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`WeatherTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeatherTypeDefinition`：字段。
+    - `WeatherTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Widget -->
 #### `ccb.content.Widget(options)` {#ccbplatformcontent-widget}
@@ -1730,9 +1730,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「界面组件」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`WidgetDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`WidgetDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WidgetDefinition`：字段。
+    - `WidgetDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.Wound -->
 #### `ccb.content.Wound(options)` {#ccbplatformcontent-wound}
@@ -1740,9 +1740,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「伤口」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`WoundDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`WoundDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WoundDefinition`：字段。
+    - `WoundDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.WoundFix -->
 #### `ccb.content.WoundFix(options)` {#ccbplatformcontent-woundfix}
@@ -1750,9 +1750,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「伤口 fix」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`WoundFixDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`WoundFixDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WoundFixDefinition`：字段。
+    - `WoundFixDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.ZoneType -->
 #### `ccb.content.ZoneType(options)` {#ccbplatformcontent-zonetype}
@@ -1760,9 +1760,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建「区域类型」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。
 
 - **参数**
-  - `options`（`ZoneTypeDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ZoneTypeDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ZoneTypeDefinition`：字段。
+    - `ZoneTypeDefinition`：字段。
 
 #### `define_*` 静态定义（`.data.lua`） (70)
 
@@ -1772,9 +1772,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「成就」。
 
 - **参数**
-  - `options`（`StaticAchievementOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticAchievementOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_addiction_type -->
 #### `ccb.content.define_addiction_type(options)` {#ccbplatformcontent-define_addiction_type}
@@ -1782,9 +1782,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「成瘾类型」。
 
 - **参数**
-  - `options`（`StaticAddictionTypeOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticAddictionTypeOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_ammunition_type -->
 #### `ccb.content.define_ammunition_type(options)` {#ccbplatformcontent-define_ammunition_type}
@@ -1792,9 +1792,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「弹药类型」。
 
 - **参数**
-  - `options`（`OrderedAmmunitionTypeOptions`，**必填**）：字段：「选项」。
+    - `options`（`OrderedAmmunitionTypeOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_ascii_art -->
 #### `ccb.content.define_ascii_art(options)` {#ccbplatformcontent-define_ascii_art}
@@ -1802,9 +1802,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「字符画 art」。
 
 - **参数**
-  - `options`（`StaticAsciiArtOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticAsciiArtOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_camp_migration -->
 #### `ccb.content.define_camp_migration(options)` {#ccbplatformcontent-define_camp_migration}
@@ -1812,9 +1812,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「营地迁移」。
 
 - **参数**
-  - `options`（`CampMigrationOptions`，**必填**）：字段：「选项」。
+    - `options`（`CampMigrationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_character_modifier -->
 #### `ccb.content.define_character_modifier(options)` {#ccbplatformcontent-define_character_modifier}
@@ -1822,9 +1822,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「角色修正值」。
 
 - **参数**
-  - `options`（`NativeCharacterModifierOptions`，**必填**）：字段：「选项」。
+    - `options`（`NativeCharacterModifierOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_city_building -->
 #### `ccb.content.define_city_building(options)` {#ccbplatformcontent-define_city_building}
@@ -1832,9 +1832,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「城市建筑」。
 
 - **参数**
-  - `options`（`StaticCityBuildingOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticCityBuildingOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_climate_station -->
 #### `ccb.content.define_climate_station(options)` {#ccbplatformcontent-define_climate_station}
@@ -1842,9 +1842,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「气候 station」。
 
 - **参数**
-  - `options`（`ClimateStationOptions`，**必填**）：字段：「选项」。
+    - `options`（`ClimateStationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_conduct -->
 #### `ccb.content.define_conduct(options)` {#ccbplatformcontent-define_conduct}
@@ -1852,9 +1852,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「行为准则」。
 
 - **参数**
-  - `options`（`StaticAchievementOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticAchievementOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_construction -->
 #### `ccb.content.define_construction(options)` {#ccbplatformcontent-define_construction}
@@ -1862,9 +1862,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件里直接定义一项建造蓝图。
 
 - **参数**
-  - `options`（`StaticConstructionOptions`，**必填**）：建造静态配置表（见 `StaticConstructionOptions`）。
+    - `options`（`StaticConstructionOptions`，**必填**）：建造静态配置表（见 `StaticConstructionOptions`）。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 - **常见用法**（在 .data.lua 静态定义建造蓝图）
 
   ```lua
@@ -1883,9 +1883,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件里定义一个 NPC 对话节点。
 
 - **参数**
-  - `options`（`StaticDialogueTopicOptions`，**必填**）：对话节点配置表（含 `id`、台词 `line` 和选项 `replies`）。
+    - `options`（`StaticDialogueTopicOptions`，**必填**）：对话节点配置表（含 `id`、台词 `line` 和选项 `replies`）。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 - **常见用法**（在 .data.lua 静态定义对话节点）
 
   ```lua
@@ -1905,9 +1905,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「external 选项」。
 
 - **参数**
-  - `options`（`ExternalOptionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ExternalOptionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_fault -->
 #### `ccb.content.define_fault(options)` {#ccbplatformcontent-define_fault}
@@ -1915,9 +1915,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「故障」。
 
 - **参数**
-  - `options`（`StaticFaultOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticFaultOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_fault_fix -->
 #### `ccb.content.define_fault_fix(options)` {#ccbplatformcontent-define_fault_fix}
@@ -1925,9 +1925,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「故障 fix」。
 
 - **参数**
-  - `options`（`StaticFaultFixOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticFaultFixOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_field_type -->
 #### `ccb.content.define_field_type(options)` {#ccbplatformcontent-define_field_type}
@@ -1935,9 +1935,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「场类型」。
 
 - **参数**
-  - `options`（`StaticFieldTypeOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticFieldTypeOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_fixed_overmap_special -->
 #### `ccb.content.define_fixed_overmap_special(options)` {#ccbplatformcontent-define_fixed_overmap_special}
@@ -1945,9 +1945,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「fixed 大地图特殊」。
 
 - **参数**
-  - `options`（`StaticFixedOvermapSpecialOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticFixedOvermapSpecialOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_forest_biome_component -->
 #### `ccb.content.define_forest_biome_component(options)` {#ccbplatformcontent-define_forest_biome_component}
@@ -1955,9 +1955,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「森林生物群系材料」。
 
 - **参数**
-  - `options`（`StaticForestBiomeComponent`，**必填**）：字段：「选项」。
+    - `options`（`StaticForestBiomeComponent`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_forest_biome_mapgen -->
 #### `ccb.content.define_forest_biome_mapgen(options)` {#ccbplatformcontent-define_forest_biome_mapgen}
@@ -1965,9 +1965,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「森林生物群系地图生成」。
 
 - **参数**
-  - `options`（`StaticForestBiomeMapgen`，**必填**）：字段：「选项」。
+    - `options`（`StaticForestBiomeMapgen`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_furniture -->
 #### `ccb.content.define_furniture(options)` {#ccbplatformcontent-define_furniture}
@@ -1975,9 +1975,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「家具」。
 
 - **参数**
-  - `options`（`StaticFurnitureOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticFurnitureOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_harvest -->
 #### `ccb.content.define_harvest(options)` {#ccbplatformcontent-define_harvest}
@@ -1985,9 +1985,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「收获」。
 
 - **参数**
-  - `options`（`StaticHarvestOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticHarvestOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_item -->
 #### `ccb.content.define_item(options)` {#ccbplatformcontent-define_item}
@@ -1995,9 +1995,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件里直接定义一件新物品。
 
 - **参数**
-  - `options`（`StaticItemOptions`，**必填**）：物品静态配置表（见 `StaticItemOptions`）。
+    - `options`（`StaticItemOptions`，**必填**）：物品静态配置表（见 `StaticItemOptions`）。
 - **返回值**
-  - 无返回值（立即登记到静态内容表）。
+    - 无返回值（立即登记到静态内容表）。
 - **常见用法**（在 .data.lua 静态定义物品）
 
   ```lua
@@ -2018,9 +2018,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「物品动作」。
 
 - **参数**
-  - `options`（`ItemActionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemActionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_magic_type -->
 #### `ccb.content.define_magic_type(options)` {#ccbplatformcontent-define_magic_type}
@@ -2028,9 +2028,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「魔法类型」。
 
 - **参数**
-  - `options`（`OrderedMagicType`，**必填**）：字段：「选项」。
+    - `options`（`OrderedMagicType`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_map_extra -->
 #### `ccb.content.define_map_extra(options)` {#ccbplatformcontent-define_map_extra}
@@ -2038,9 +2038,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「地图额外」。
 
 - **参数**
-  - `options`（`OrderedMapExtraOptions`，**必填**）：字段：「选项」。
+    - `options`（`OrderedMapExtraOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_map_extra_collection -->
 #### `ccb.content.define_map_extra_collection(options)` {#ccbplatformcontent-define_map_extra_collection}
@@ -2048,9 +2048,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「地图额外 collection」。
 
 - **参数**
-  - `options`（`OrderedMapExtraCollectionOptions`，**必填**）：字段：「选项」。
+    - `options`（`OrderedMapExtraCollectionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mapgen -->
 #### `ccb.content.define_mapgen(options)` {#ccbplatformcontent-define_mapgen}
@@ -2058,9 +2058,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「地图生成」。
 
 - **参数**
-  - `options`（`StaticMapgenDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticMapgenDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mapgen_palette -->
 #### `ccb.content.define_mapgen_palette(options)` {#ccbplatformcontent-define_mapgen_palette}
@@ -2068,9 +2068,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「地图生成调色板」。
 
 - **参数**
-  - `options`（`StaticMapgenPaletteOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticMapgenPaletteOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_martial_art -->
 #### `ccb.content.define_martial_art(options)` {#ccbplatformcontent-define_martial_art}
@@ -2078,9 +2078,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「武术 art」。
 
 - **参数**
-  - `options`（`StaticMartialArtOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticMartialArtOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mission -->
 #### `ccb.content.define_mission(options)` {#ccbplatformcontent-define_mission}
@@ -2088,9 +2088,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「任务」。
 
 - **参数**
-  - `options`（`StaticMissionOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticMissionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mod_migration -->
 #### `ccb.content.define_mod_migration(options)` {#ccbplatformcontent-define_mod_migration}
@@ -2098,9 +2098,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「Mod 迁移」。
 
 - **参数**
-  - `options`（`ModMigrationDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ModMigrationDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_monster -->
 #### `ccb.content.define_monster(options)` {#ccbplatformcontent-define_monster}
@@ -2108,9 +2108,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件里直接定义一种新怪物。
 
 - **参数**
-  - `options`（`StaticMonsterOptions`，**必填**）：怪物静态配置表（见 `StaticMonsterOptions`）。
+    - `options`（`StaticMonsterOptions`，**必填**）：怪物静态配置表（见 `StaticMonsterOptions`）。
 - **返回值**
-  - 无返回值（立即登记到静态内容表）。
+    - 无返回值（立即登记到静态内容表）。
 - **常见用法**（在 .data.lua 静态定义怪物）
 
   ```lua
@@ -2130,9 +2130,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「怪物攻击」。
 
 - **参数**
-  - `options`（`StaticMonsterAttackOverride`，**必填**）：字段：「选项」。
+    - `options`（`StaticMonsterAttackOverride`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_monster_faction -->
 #### `ccb.content.define_monster_faction(options)` {#ccbplatformcontent-define_monster_faction}
@@ -2140,9 +2140,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「怪物派系」。
 
 - **参数**
-  - `options`（`StaticMonsterFactionOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticMonsterFactionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mutable_overmap_special -->
 #### `ccb.content.define_mutable_overmap_special(options)` {#ccbplatformcontent-define_mutable_overmap_special}
@@ -2150,9 +2150,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「mutable 大地图特殊」。
 
 - **参数**
-  - `options`（`StaticMutableOvermapSpecialOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticMutableOvermapSpecialOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mutation -->
 #### `ccb.content.define_mutation(options)` {#ccbplatformcontent-define_mutation}
@@ -2160,9 +2160,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「突变」。
 
 - **参数**
-  - `options`（`StaticMutationOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticMutationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_mutation_type -->
 #### `ccb.content.define_mutation_type(options)` {#ccbplatformcontent-define_mutation_type}
@@ -2170,9 +2170,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「突变类型」。
 
 - **参数**
-  - `options`（`StaticMutationTypeOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticMutationTypeOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_npc -->
 #### `ccb.content.define_npc(options)` {#ccbplatformcontent-define_npc}
@@ -2180,9 +2180,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「NPC」。
 
 - **参数**
-  - `options`（`StaticNpcOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticNpcOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_npc_class -->
 #### `ccb.content.define_npc_class(options)` {#ccbplatformcontent-define_npc_class}
@@ -2190,9 +2190,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「NPC 类别」。
 
 - **参数**
-  - `options`（`StaticNpcClassOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticNpcClassOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_overmap_terrain -->
 #### `ccb.content.define_overmap_terrain(options)` {#ccbplatformcontent-define_overmap_terrain}
@@ -2200,9 +2200,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「大地图地形」。
 
 - **参数**
-  - `options`（`StaticOvermapTerrainOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticOvermapTerrainOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_pet_slot -->
 #### `ccb.content.define_pet_slot(options)` {#ccbplatformcontent-define_pet_slot}
@@ -2210,9 +2210,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「宠物槽位」。
 
 - **参数**
-  - `options`（`StaticPetSlotOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticPetSlotOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_profession -->
 #### `ccb.content.define_profession(options)` {#ccbplatformcontent-define_profession}
@@ -2220,9 +2220,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「职业」。
 
 - **参数**
-  - `options`（`StaticProfessionOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticProfessionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_proficiency -->
 #### `ccb.content.define_proficiency(options)` {#ccbplatformcontent-define_proficiency}
@@ -2230,9 +2230,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「专长」。
 
 - **参数**
-  - `options`（`StaticProficiencyOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticProficiencyOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_proficiency_category -->
 #### `ccb.content.define_proficiency_category(options)` {#ccbplatformcontent-define_proficiency_category}
@@ -2240,9 +2240,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「专长分类」。
 
 - **参数**
-  - `options`（`StaticProficiencyCategoryOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticProficiencyCategoryOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_recipe_category -->
 #### `ccb.content.define_recipe_category(options)` {#ccbplatformcontent-define_recipe_category}
@@ -2250,9 +2250,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「配方分类」。
 
 - **参数**
-  - `options`（`StaticRecipeCategoryOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticRecipeCategoryOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_forest -->
 #### `ccb.content.define_region_settings_forest(options)` {#ccbplatformcontent-define_region_settings_forest}
@@ -2260,9 +2260,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域设置森林」。
 
 - **参数**
-  - `options`（`OrderedRegionSettingsForest`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionSettingsForest`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_forest_mapgen -->
 #### `ccb.content.define_region_settings_forest_mapgen(options)` {#ccbplatformcontent-define_region_settings_forest_mapgen}
@@ -2270,9 +2270,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域设置森林地图生成」。
 
 - **参数**
-  - `options`（`OrderedRegionSettingsForestMapgen`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionSettingsForestMapgen`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_forest_trail -->
 #### `ccb.content.define_region_settings_forest_trail(options)` {#ccbplatformcontent-define_region_settings_forest_trail}
@@ -2280,9 +2280,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域设置森林小径」。
 
 - **参数**
-  - `options`（`OrderedRegionSettingsForestTrail`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionSettingsForestTrail`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_lake -->
 #### `ccb.content.define_region_settings_lake(options)` {#ccbplatformcontent-define_region_settings_lake}
@@ -2290,9 +2290,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域设置湖泊」。
 
 - **参数**
-  - `options`（`OrderedRegionSettingsLake`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionSettingsLake`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_map_extras -->
 #### `ccb.content.define_region_settings_map_extras(options)` {#ccbplatformcontent-define_region_settings_map_extras}
@@ -2300,9 +2300,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域设置地图 extras」。
 
 - **参数**
-  - `options`（`OrderedRegionSettingsMapExtras`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionSettingsMapExtras`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_ocean -->
 #### `ccb.content.define_region_settings_ocean(options)` {#ccbplatformcontent-define_region_settings_ocean}
@@ -2310,9 +2310,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域设置海洋」。
 
 - **参数**
-  - `options`（`OrderedRegionSettingsOcean`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionSettingsOcean`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_ravine -->
 #### `ccb.content.define_region_settings_ravine(options)` {#ccbplatformcontent-define_region_settings_ravine}
@@ -2320,9 +2320,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域设置 ravine」。
 
 - **参数**
-  - `options`（`OrderedRegionSettingsRavine`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionSettingsRavine`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_river -->
 #### `ccb.content.define_region_settings_river(options)` {#ccbplatformcontent-define_region_settings_river}
@@ -2330,9 +2330,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域设置 river」。
 
 - **参数**
-  - `options`（`OrderedRegionSettingsRiver`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionSettingsRiver`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_settings_terrain_furniture -->
 #### `ccb.content.define_region_settings_terrain_furniture(options)` {#ccbplatformcontent-define_region_settings_terrain_furniture}
@@ -2340,9 +2340,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域设置地形家具」。
 
 - **参数**
-  - `options`（`OrderedRegionSettingsTerrainFurniture`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionSettingsTerrainFurniture`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_region_terrain_furniture -->
 #### `ccb.content.define_region_terrain_furniture(options)` {#ccbplatformcontent-define_region_terrain_furniture}
@@ -2350,9 +2350,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「区域地形家具」。
 
 - **参数**
-  - `options`（`OrderedRegionTerrainFurniture`，**必填**）：字段：「选项」。
+    - `options`（`OrderedRegionTerrainFurniture`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_riding_config -->
 #### `ccb.content.define_riding_config(options)` {#ccbplatformcontent-define_riding_config}
@@ -2360,9 +2360,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「骑乘配置」。
 
 - **参数**
-  - `options`（`StaticRidingConfigOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticRidingConfigOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_scenario -->
 #### `ccb.content.define_scenario(options)` {#ccbplatformcontent-define_scenario}
@@ -2370,9 +2370,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「开局场景」。
 
 - **参数**
-  - `options`（`StaticScenarioOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticScenarioOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_spell -->
 #### `ccb.content.define_spell(options)` {#ccbplatformcontent-define_spell}
@@ -2380,9 +2380,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「法术」。
 
 - **参数**
-  - `options`（`StaticSpellOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticSpellOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_start_location -->
 #### `ccb.content.define_start_location(options)` {#ccbplatformcontent-define_start_location}
@@ -2390,9 +2390,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「开始位置」。
 
 - **参数**
-  - `options`（`StaticStartLocationOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticStartLocationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_technique -->
 #### `ccb.content.define_technique(options)` {#ccbplatformcontent-define_technique}
@@ -2400,9 +2400,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「招式」。
 
 - **参数**
-  - `options`（`StaticTechniqueOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticTechniqueOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_ter_furn_migration -->
 #### `ccb.content.define_ter_furn_migration(options)` {#ccbplatformcontent-define_ter_furn_migration}
@@ -2410,9 +2410,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「ter furn 迁移」。
 
 - **参数**
-  - `options`（`StaticTerFurnMigrationOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticTerFurnMigrationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_terrain -->
 #### `ccb.content.define_terrain(options)` {#ccbplatformcontent-define_terrain}
@@ -2420,9 +2420,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「地形」。
 
 - **参数**
-  - `options`（`StaticTerrainOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticTerrainOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_trait_group -->
 #### `ccb.content.define_trait_group(options)` {#ccbplatformcontent-define_trait_group}
@@ -2430,9 +2430,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「特性分组」。
 
 - **参数**
-  - `options`（`StaticTraitGroupOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticTraitGroupOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_trait_migration -->
 #### `ccb.content.define_trait_migration(options)` {#ccbplatformcontent-define_trait_migration}
@@ -2440,9 +2440,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「特性迁移」。
 
 - **参数**
-  - `options`（`TraitMigrationOptions`，**必填**）：字段：「选项」。
+    - `options`（`TraitMigrationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_trap -->
 #### `ccb.content.define_trap(options)` {#ccbplatformcontent-define_trap}
@@ -2450,9 +2450,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「陷阱」。
 
 - **参数**
-  - `options`（`StaticTrapOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticTrapOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_vehicle -->
 #### `ccb.content.define_vehicle(options)` {#ccbplatformcontent-define_vehicle}
@@ -2460,9 +2460,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「载具」。
 
 - **参数**
-  - `options`（`StaticVehicleOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticVehicleOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_vehicle_group -->
 #### `ccb.content.define_vehicle_group(options)` {#ccbplatformcontent-define_vehicle_group}
@@ -2470,9 +2470,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「载具分组」。
 
 - **参数**
-  - `options`（`StaticVehicleGroupOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticVehicleGroupOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_vehicle_part -->
 #### `ccb.content.define_vehicle_part(options)` {#ccbplatformcontent-define_vehicle_part}
@@ -2480,9 +2480,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「载具部件」。
 
 - **参数**
-  - `options`（`StaticVehiclePartOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticVehiclePartOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_vehicle_part_location -->
 #### `ccb.content.define_vehicle_part_location(options)` {#ccbplatformcontent-define_vehicle_part_location}
@@ -2490,9 +2490,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「载具部件位置」。
 
 - **参数**
-  - `options`（`OrderedVehiclePartLocationOptions`，**必填**）：字段：「选项」。
+    - `options`（`OrderedVehiclePartLocationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_weakpoint_set -->
 #### `ccb.content.define_weakpoint_set(options)` {#ccbplatformcontent-define_weakpoint_set}
@@ -2500,9 +2500,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「weakpoint 设置」。
 
 - **参数**
-  - `options`（`StaticWeakpointSetOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticWeakpointSetOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.define_widget -->
 #### `ccb.content.define_widget(options)` {#ccbplatformcontent-define_widget}
@@ -2510,9 +2510,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 `*.data.lua` 静态配置文件中定义「界面组件」。
 
 - **参数**
-  - `options`（`StaticWidgetOptions`，**必填**）：字段：「选项」。
+    - `options`（`StaticWidgetOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 #### `edit_*` 修改已有内容 (121)
 
@@ -2522,9 +2522,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「活动类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ActivityTypeDefinition`：字段。
+    - `ActivityTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_addiction_type -->
 #### `ccb.content.edit_addiction_type(id)` {#ccbplatformcontent-edit_addiction_type}
@@ -2532,9 +2532,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「成瘾类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `AddictionTypeDefinition`：字段。
+    - `AddictionTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_ammo_effect -->
 #### `ccb.content.edit_ammo_effect(id)` {#ccbplatformcontent-edit_ammo_effect}
@@ -2542,9 +2542,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「弹药状态效果」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_ammunition_type -->
 #### `ccb.content.edit_ammunition_type(id)` {#ccbplatformcontent-edit_ammunition_type}
@@ -2552,9 +2552,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「弹药类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `AmmunitionTypeDefinition`：字段。
+    - `AmmunitionTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_anatomy -->
 #### `ccb.content.edit_anatomy(id)` {#ccbplatformcontent-edit_anatomy}
@@ -2562,9 +2562,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「身体结构」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `AnatomyDefinition`：字段。
+    - `AnatomyDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_ascii_art -->
 #### `ccb.content.edit_ascii_art(id)` {#ccbplatformcontent-edit_ascii_art}
@@ -2572,9 +2572,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「字符画 art」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `AsciiArtDefinition`：字段。
+    - `AsciiArtDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_attack_vector -->
 #### `ccb.content.edit_attack_vector(id)` {#ccbplatformcontent-edit_attack_vector}
@@ -2582,9 +2582,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「攻击 vector」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `AttackVectorDefinition`：字段。
+    - `AttackVectorDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_bash_damage_profile -->
 #### `ccb.content.edit_bash_damage_profile(id)` {#ccbplatformcontent-edit_bash_damage_profile}
@@ -2592,9 +2592,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「钝击伤害配置档案」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `BashDamageProfileDefinition`：字段。
+    - `BashDamageProfileDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_behavior -->
 #### `ccb.content.edit_behavior(id)` {#ccbplatformcontent-edit_behavior}
@@ -2602,9 +2602,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「行为」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `BehaviorDefinition`：字段。
+    - `BehaviorDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_bionic -->
 #### `ccb.content.edit_bionic(id)` {#ccbplatformcontent-edit_bionic}
@@ -2612,9 +2612,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「仿生插件」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_body_graph -->
 #### `ccb.content.edit_body_graph(id)` {#ccbplatformcontent-edit_body_graph}
@@ -2622,9 +2622,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「身体 graph」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `BodyGraphDefinition`：字段。
+    - `BodyGraphDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_body_part -->
 #### `ccb.content.edit_body_part(id)` {#ccbplatformcontent-edit_body_part}
@@ -2632,9 +2632,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「身体部件」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_character_modifier -->
 #### `ccb.content.edit_character_modifier(id)` {#ccbplatformcontent-edit_character_modifier}
@@ -2642,9 +2642,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「角色修正值」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `CharacterModifierDefinition`：字段。
+    - `CharacterModifierDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_city -->
 #### `ccb.content.edit_city(id)` {#ccbplatformcontent-edit_city}
@@ -2652,9 +2652,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「城市」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `CityDefinition`：字段。
+    - `CityDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_climbing_aid -->
 #### `ccb.content.edit_climbing_aid(id)` {#ccbplatformcontent-edit_climbing_aid}
@@ -2662,9 +2662,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「攀爬 aid」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ClimbingAidDefinition`：字段。
+    - `ClimbingAidDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_clothing_mod -->
 #### `ccb.content.edit_clothing_mod(id)` {#ccbplatformcontent-edit_clothing_mod}
@@ -2672,9 +2672,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「衣物 Mod」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ClothingModDefinition`：字段。
+    - `ClothingModDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_connect_group -->
 #### `ccb.content.edit_connect_group(id)` {#ccbplatformcontent-edit_connect_group}
@@ -2682,9 +2682,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「连接分组」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ConnectGroupDefinition`：字段。
+    - `ConnectGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_construction_category -->
 #### `ccb.content.edit_construction_category(id)` {#ccbplatformcontent-edit_construction_category}
@@ -2692,9 +2692,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「建造分类」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ConstructionCategoryDefinition`：字段。
+    - `ConstructionCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_construction_group -->
 #### `ccb.content.edit_construction_group(id)` {#ccbplatformcontent-edit_construction_group}
@@ -2702,9 +2702,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「建造分组」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ConstructionGroupDefinition`：字段。
+    - `ConstructionGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_damage_info_order -->
 #### `ccb.content.edit_damage_info_order(id)` {#ccbplatformcontent-edit_damage_info_order}
@@ -2712,9 +2712,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「伤害信息顺序」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `DamageInfoOrderDefinition`：字段。
+    - `DamageInfoOrderDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_damage_type -->
 #### `ccb.content.edit_damage_type(id)` {#ccbplatformcontent-edit_damage_type}
@@ -2722,9 +2722,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「伤害类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `DamageTypeDefinition`：字段。
+    - `DamageTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_dimension -->
 #### `ccb.content.edit_dimension(id)` {#ccbplatformcontent-edit_dimension}
@@ -2732,9 +2732,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「维度」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `DimensionDefinition`：字段。
+    - `DimensionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_dimension_region_layout -->
 #### `ccb.content.edit_dimension_region_layout(id)` {#ccbplatformcontent-edit_dimension_region_layout}
@@ -2742,9 +2742,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「维度区域布局」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `DimensionRegionLayoutDefinition`：字段。
+    - `DimensionRegionLayoutDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_disease_type -->
 #### `ccb.content.edit_disease_type(id)` {#ccbplatformcontent-edit_disease_type}
@@ -2752,9 +2752,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「疾病类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `DiseaseTypeDefinition`：字段。
+    - `DiseaseTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_effect_type -->
 #### `ccb.content.edit_effect_type(id)` {#ccbplatformcontent-edit_effect_type}
@@ -2762,9 +2762,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「状态效果类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_emission -->
 #### `ccb.content.edit_emission(id)` {#ccbplatformcontent-edit_emission}
@@ -2772,9 +2772,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「释放物」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EmissionDefinition`：字段。
+    - `EmissionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_enchantment -->
 #### `ccb.content.edit_enchantment(id)` {#ccbplatformcontent-edit_enchantment}
@@ -2782,9 +2782,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「附魔」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_end_screen -->
 #### `ccb.content.edit_end_screen(id)` {#ccbplatformcontent-edit_end_screen}
@@ -2792,9 +2792,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「结束 screen」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EndScreenDefinition`：字段。
+    - `EndScreenDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_event_statistic -->
 #### `ccb.content.edit_event_statistic(id)` {#ccbplatformcontent-edit_event_statistic}
@@ -2802,9 +2802,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「事件 statistic」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_event_transformation -->
 #### `ccb.content.edit_event_transformation(id)` {#ccbplatformcontent-edit_event_transformation}
@@ -2812,9 +2812,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「事件变形」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_explosion_light -->
 #### `ccb.content.edit_explosion_light(id)` {#ccbplatformcontent-edit_explosion_light}
@@ -2822,9 +2822,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「爆炸光照」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ExplosionLightDefinition`：字段。
+    - `ExplosionLightDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_faction_mission -->
 #### `ccb.content.edit_faction_mission(id)` {#ccbplatformcontent-edit_faction_mission}
@@ -2832,9 +2832,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「派系任务」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_fault_group -->
 #### `ccb.content.edit_fault_group(id)` {#ccbplatformcontent-edit_fault_group}
@@ -2842,9 +2842,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「故障分组」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `FaultGroupDefinition`：字段。
+    - `FaultGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_field_type -->
 #### `ccb.content.edit_field_type(id)` {#ccbplatformcontent-edit_field_type}
@@ -2852,9 +2852,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「场类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `FieldTypeDefinition`：字段。
+    - `FieldTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_forest_biome_component -->
 #### `ccb.content.edit_forest_biome_component(id)` {#ccbplatformcontent-edit_forest_biome_component}
@@ -2862,9 +2862,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「森林生物群系材料」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ForestBiomeComponentDefinition`：字段。
+    - `ForestBiomeComponentDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_forest_biome_mapgen -->
 #### `ccb.content.edit_forest_biome_mapgen(id)` {#ccbplatformcontent-edit_forest_biome_mapgen}
@@ -2872,9 +2872,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「森林生物群系地图生成」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_harvest -->
 #### `ccb.content.edit_harvest(id)` {#ccbplatformcontent-edit_harvest}
@@ -2882,9 +2882,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「收获」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `HarvestDefinition`：字段。
+    - `HarvestDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_harvest_drop_type -->
 #### `ccb.content.edit_harvest_drop_type(id)` {#ccbplatformcontent-edit_harvest_drop_type}
@@ -2892,9 +2892,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「收获丢弃类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `HarvestDropTypeDefinition`：字段。
+    - `HarvestDropTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_help_topic -->
 #### `ccb.content.edit_help_topic(id)` {#ccbplatformcontent-edit_help_topic}
@@ -2902,9 +2902,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「help 对话主题」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `HelpTopicDefinition`：字段。
+    - `HelpTopicDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_item -->
 #### `ccb.content.edit_item(id)` {#ccbplatformcontent-edit_item}
@@ -2912,9 +2912,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开一件已有物品（原版或其他 Mod 定义的）进行局部修改，不覆盖你没提到的属性。
 
 - **参数**
-  - `id`（`string`，**必填**）：要修改的物品 ID。
+    - `id`（`string`，**必填**）：要修改的物品 ID。
 - **返回值**
-  - 返回 `ItemDefinition` 修改构建器，修改后同样调用 `ccb.content.add(...)` 提交。
+    - 返回 `ItemDefinition` 修改构建器，修改后同样调用 `ccb.content.add(...)` 提交。
 - **常见用法**（只修改原版物品的个别字段）
 
   ```lua
@@ -2930,9 +2930,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「物品分类」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ItemCategoryDefinition`：字段。
+    - `ItemCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_item_group -->
 #### `ccb.content.edit_item_group(id)` {#ccbplatformcontent-edit_item_group}
@@ -2940,9 +2940,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「物品分组」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ItemGroupDefinition`：字段。
+    - `ItemGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_json_flag -->
 #### `ccb.content.edit_json_flag(id)` {#ccbplatformcontent-edit_json_flag}
@@ -2950,9 +2950,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「json 标记」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `JsonFlagDefinition`：字段。
+    - `JsonFlagDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_limb_score -->
 #### `ccb.content.edit_limb_score(id)` {#ccbplatformcontent-edit_limb_score}
@@ -2960,9 +2960,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「limb 得分」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `LimbScoreDefinition`：字段。
+    - `LimbScoreDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_magic_type -->
 #### `ccb.content.edit_magic_type(id)` {#ccbplatformcontent-edit_magic_type}
@@ -2970,9 +2970,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「魔法类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MagicTypeDefinition`：字段。
+    - `MagicTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_map_extra_collection -->
 #### `ccb.content.edit_map_extra_collection(id)` {#ccbplatformcontent-edit_map_extra_collection}
@@ -2980,9 +2980,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「地图额外 collection」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MapExtraCollectionDefinition`：字段。
+    - `MapExtraCollectionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_martial_art -->
 #### `ccb.content.edit_martial_art(id)` {#ccbplatformcontent-edit_martial_art}
@@ -2990,9 +2990,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「武术 art」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MartialArtDefinition`：字段。
+    - `MartialArtDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_material -->
 #### `ccb.content.edit_material(id)` {#ccbplatformcontent-edit_material}
@@ -3000,9 +3000,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「材质」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MaterialDefinition`：字段。
+    - `MaterialDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mission -->
 #### `ccb.content.edit_mission(id)` {#ccbplatformcontent-edit_mission}
@@ -3010,9 +3010,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「任务」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_monster -->
 #### `ccb.content.edit_monster(id)` {#ccbplatformcontent-edit_monster}
@@ -3020,9 +3020,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「怪物」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_monster_attack -->
 #### `ccb.content.edit_monster_attack(id)` {#ccbplatformcontent-edit_monster_attack}
@@ -3030,9 +3030,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「怪物攻击」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MonsterAttackDefinition`：字段。
+    - `MonsterAttackDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_monster_faction -->
 #### `ccb.content.edit_monster_faction(id)` {#ccbplatformcontent-edit_monster_faction}
@@ -3040,9 +3040,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「怪物派系」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MonsterFactionDefinition`：字段。
+    - `MonsterFactionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_monster_flag -->
 #### `ccb.content.edit_monster_flag(id)` {#ccbplatformcontent-edit_monster_flag}
@@ -3050,9 +3050,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「怪物标记」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MonsterFlagDefinition`：字段。
+    - `MonsterFlagDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mood_face -->
 #### `ccb.content.edit_mood_face(id)` {#ccbplatformcontent-edit_mood_face}
@@ -3060,9 +3060,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「心情 face」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MoodFaceDefinition`：字段。
+    - `MoodFaceDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_morale_type -->
 #### `ccb.content.edit_morale_type(id)` {#ccbplatformcontent-edit_morale_type}
@@ -3070,9 +3070,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「士气类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MoraleTypeDefinition`：字段。
+    - `MoraleTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_movement_mode -->
 #### `ccb.content.edit_movement_mode(id)` {#ccbplatformcontent-edit_movement_mode}
@@ -3080,9 +3080,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「移动模式」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MovementModeDefinition`：字段。
+    - `MovementModeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mutation -->
 #### `ccb.content.edit_mutation(id)` {#ccbplatformcontent-edit_mutation}
@@ -3090,9 +3090,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「突变」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mutation_category -->
 #### `ccb.content.edit_mutation_category(id)` {#ccbplatformcontent-edit_mutation_category}
@@ -3100,9 +3100,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「突变分类」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MutationCategoryDefinition`：字段。
+    - `MutationCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_mutation_type -->
 #### `ccb.content.edit_mutation_type(id)` {#ccbplatformcontent-edit_mutation_type}
@@ -3110,9 +3110,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「突变类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `MutationTypeDefinition`：字段。
+    - `MutationTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_named_color -->
 #### `ccb.content.edit_named_color(name)` {#ccbplatformcontent-edit_named_color}
@@ -3120,9 +3120,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「named 颜色」进行局部修改。
 
 - **参数**
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `NamedColorDefinition`：字段。
+    - `NamedColorDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_nested_recipe_category -->
 #### `ccb.content.edit_nested_recipe_category(id)` {#ccbplatformcontent-edit_nested_recipe_category}
@@ -3130,9 +3130,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「nested 配方分类」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `NestedRecipeCategoryDefinition`：字段。
+    - `NestedRecipeCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_omt_placeholder -->
 #### `ccb.content.edit_omt_placeholder(id)` {#ccbplatformcontent-edit_omt_placeholder}
@@ -3140,9 +3140,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「omt placeholder」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `OmtPlaceholderDefinition`：字段。
+    - `OmtPlaceholderDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_option_slider -->
 #### `ccb.content.edit_option_slider(id)` {#ccbplatformcontent-edit_option_slider}
@@ -3150,9 +3150,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「选项 slider」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `OptionSliderDefinition`：字段。
+    - `OptionSliderDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_overlay_order -->
 #### `ccb.content.edit_overlay_order()` {#ccbplatformcontent-edit_overlay_order}
@@ -3160,9 +3160,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「overlay 顺序」进行局部修改。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `OverlayOrderDefinition`：字段。
+    - `OverlayOrderDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_overmap_land_use_code -->
 #### `ccb.content.edit_overmap_land_use_code(id)` {#ccbplatformcontent-edit_overmap_land_use_code}
@@ -3170,9 +3170,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「大地图 land 使用代码」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `OvermapLandUseCodeDefinition`：字段。
+    - `OvermapLandUseCodeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_overmap_location -->
 #### `ccb.content.edit_overmap_location(id)` {#ccbplatformcontent-edit_overmap_location}
@@ -3180,9 +3180,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「大地图位置」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `OvermapLocationDefinition`：字段。
+    - `OvermapLocationDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_overmap_vision -->
 #### `ccb.content.edit_overmap_vision(id)` {#ccbplatformcontent-edit_overmap_vision}
@@ -3190,9 +3190,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「大地图 vision」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `OvermapVisionDefinition`：字段。
+    - `OvermapVisionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_playlist -->
 #### `ccb.content.edit_playlist(id)` {#ccbplatformcontent-edit_playlist}
@@ -3200,9 +3200,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「playlist」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `PlaylistDefinition`：字段。
+    - `PlaylistDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_post_process_generator -->
 #### `ccb.content.edit_post_process_generator(id)` {#ccbplatformcontent-edit_post_process_generator}
@@ -3210,9 +3210,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「后置 process 生成器」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_profession -->
 #### `ccb.content.edit_profession(id)` {#ccbplatformcontent-edit_profession}
@@ -3220,9 +3220,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「职业」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_profession_group -->
 #### `ccb.content.edit_profession_group(id)` {#ccbplatformcontent-edit_profession_group}
@@ -3230,9 +3230,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「职业分组」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ProfessionGroupDefinition`：字段。
+    - `ProfessionGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_profession_item_bonus -->
 #### `ccb.content.edit_profession_item_bonus(id)` {#ccbplatformcontent-edit_profession_item_bonus}
@@ -3240,9 +3240,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「职业物品加成」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_profession_item_substitution -->
 #### `ccb.content.edit_profession_item_substitution(id)` {#ccbplatformcontent-edit_profession_item_substitution}
@@ -3250,9 +3250,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「职业物品 substitution」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_proficiency -->
 #### `ccb.content.edit_proficiency(id)` {#ccbplatformcontent-edit_proficiency}
@@ -3260,9 +3260,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「专长」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ProficiencyDefinition`：字段。
+    - `ProficiencyDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_proficiency_category -->
 #### `ccb.content.edit_proficiency_category(id)` {#ccbplatformcontent-edit_proficiency_category}
@@ -3270,9 +3270,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「专长分类」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ProficiencyCategoryDefinition`：字段。
+    - `ProficiencyCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_recipe -->
 #### `ccb.content.edit_recipe(id)` {#ccbplatformcontent-edit_recipe}
@@ -3280,9 +3280,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「配方」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_recipe_category -->
 #### `ccb.content.edit_recipe_category(id)` {#ccbplatformcontent-edit_recipe_category}
@@ -3290,9 +3290,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「配方分类」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RecipeCategoryDefinition`：字段。
+    - `RecipeCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_recipe_group -->
 #### `ccb.content.edit_recipe_group(id)` {#ccbplatformcontent-edit_recipe_group}
@@ -3300,9 +3300,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「配方分组」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RecipeGroupDefinition`：字段。
+    - `RecipeGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings -->
 #### `ccb.content.edit_region_settings(id)` {#ccbplatformcontent-edit_region_settings}
@@ -3310,9 +3310,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_city -->
 #### `ccb.content.edit_region_settings_city(id)` {#ccbplatformcontent-edit_region_settings_city}
@@ -3320,9 +3320,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置城市」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_forest -->
 #### `ccb.content.edit_region_settings_forest(id)` {#ccbplatformcontent-edit_region_settings_forest}
@@ -3330,9 +3330,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置森林」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_forest_mapgen -->
 #### `ccb.content.edit_region_settings_forest_mapgen(id)` {#ccbplatformcontent-edit_region_settings_forest_mapgen}
@@ -3340,9 +3340,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置森林地图生成」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsForestMapgenDefinition`：字段。
+    - `RegionSettingsForestMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_forest_trail -->
 #### `ccb.content.edit_region_settings_forest_trail(id)` {#ccbplatformcontent-edit_region_settings_forest_trail}
@@ -3350,9 +3350,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置森林小径」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_highway -->
 #### `ccb.content.edit_region_settings_highway(id)` {#ccbplatformcontent-edit_region_settings_highway}
@@ -3360,9 +3360,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置公路」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_lake -->
 #### `ccb.content.edit_region_settings_lake(id)` {#ccbplatformcontent-edit_region_settings_lake}
@@ -3370,9 +3370,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置湖泊」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_map_extras -->
 #### `ccb.content.edit_region_settings_map_extras(id)` {#ccbplatformcontent-edit_region_settings_map_extras}
@@ -3380,9 +3380,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置地图 extras」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsMapExtrasDefinition`：字段。
+    - `RegionSettingsMapExtrasDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_ocean -->
 #### `ccb.content.edit_region_settings_ocean(id)` {#ccbplatformcontent-edit_region_settings_ocean}
@@ -3390,9 +3390,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置海洋」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_ravine -->
 #### `ccb.content.edit_region_settings_ravine(id)` {#ccbplatformcontent-edit_region_settings_ravine}
@@ -3400,9 +3400,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置 ravine」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsRavineDefinition`：字段。
+    - `RegionSettingsRavineDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_river -->
 #### `ccb.content.edit_region_settings_river(id)` {#ccbplatformcontent-edit_region_settings_river}
@@ -3410,9 +3410,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置 river」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsRiverDefinition`：字段。
+    - `RegionSettingsRiverDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_settings_terrain_furniture -->
 #### `ccb.content.edit_region_settings_terrain_furniture(id)` {#ccbplatformcontent-edit_region_settings_terrain_furniture}
@@ -3420,9 +3420,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域设置地形家具」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionSettingsTerrainFurnitureDefinition`：字段。
+    - `RegionSettingsTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_region_terrain_furniture -->
 #### `ccb.content.edit_region_terrain_furniture(id)` {#ccbplatformcontent-edit_region_terrain_furniture}
@@ -3430,9 +3430,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域地形家具」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RegionTerrainFurnitureDefinition`：字段。
+    - `RegionTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_relic_procgen -->
 #### `ccb.content.edit_relic_procgen(id)` {#ccbplatformcontent-edit_relic_procgen}
@@ -3440,9 +3440,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「relic procgen」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_requirement -->
 #### `ccb.content.edit_requirement(id)` {#ccbplatformcontent-edit_requirement}
@@ -3450,9 +3450,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「材料需求」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RequirementDefinition`：字段。
+    - `RequirementDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_rotatable_symbol -->
 #### `ccb.content.edit_rotatable_symbol(key)` {#ccbplatformcontent-edit_rotatable_symbol}
@@ -3460,9 +3460,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「rotatable 符号」进行局部修改。
 
 - **参数**
-  - `key`（`string`，**必填**）：文本或 ID：「键」。
+    - `key`（`string`，**必填**）：文本或 ID：「键」。
 - **返回值**
-  - `RotatableSymbolDefinition`：字段。
+    - `RotatableSymbolDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_scent_type -->
 #### `ccb.content.edit_scent_type(id)` {#ccbplatformcontent-edit_scent_type}
@@ -3470,9 +3470,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「scent 类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ScentTypeDefinition`：字段。
+    - `ScentTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_score -->
 #### `ccb.content.edit_score(id)` {#ccbplatformcontent-edit_score}
@@ -3480,9 +3480,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「得分」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ScoreDefinition`：字段。
+    - `ScoreDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_skill -->
 #### `ccb.content.edit_skill(id)` {#ccbplatformcontent-edit_skill}
@@ -3490,9 +3490,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「技能」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_skill_display -->
 #### `ccb.content.edit_skill_display(id)` {#ccbplatformcontent-edit_skill_display}
@@ -3500,9 +3500,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「技能显示」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `SkillDisplayDefinition`：字段。
+    - `SkillDisplayDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_snippet_category -->
 #### `ccb.content.edit_snippet_category(id)` {#ccbplatformcontent-edit_snippet_category}
@@ -3510,9 +3510,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「文本片段分类」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `SnippetCategoryDefinition`：字段。
+    - `SnippetCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_species -->
 #### `ccb.content.edit_species(id)` {#ccbplatformcontent-edit_species}
@@ -3520,9 +3520,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「物种」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `SpeciesDefinition`：字段。
+    - `SpeciesDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_speech_pool -->
 #### `ccb.content.edit_speech_pool(id)` {#ccbplatformcontent-edit_speech_pool}
@@ -3530,9 +3530,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「speech pool」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `SpeechPoolDefinition`：字段。
+    - `SpeechPoolDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_speed_description -->
 #### `ccb.content.edit_speed_description(id)` {#ccbplatformcontent-edit_speed_description}
@@ -3540,9 +3540,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「速度说明」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `SpeedDescriptionDefinition`：字段。
+    - `SpeedDescriptionDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_spell -->
 #### `ccb.content.edit_spell(id)` {#ccbplatformcontent-edit_spell}
@@ -3550,9 +3550,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「法术」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_start_location -->
 #### `ccb.content.edit_start_location(id)` {#ccbplatformcontent-edit_start_location}
@@ -3560,9 +3560,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「开始位置」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `StartLocationDefinition`：字段。
+    - `StartLocationDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_sub_body_part -->
 #### `ccb.content.edit_sub_body_part(id)` {#ccbplatformcontent-edit_sub_body_part}
@@ -3570,9 +3570,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「子身体部件」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `SubBodyPartDefinition`：字段。
+    - `SubBodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_technique -->
 #### `ccb.content.edit_technique(id)` {#ccbplatformcontent-edit_technique}
@@ -3580,9 +3580,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「招式」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_terrain_transform -->
 #### `ccb.content.edit_terrain_transform(id)` {#ccbplatformcontent-edit_terrain_transform}
@@ -3590,9 +3590,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「地形变形」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_tool_quality -->
 #### `ccb.content.edit_tool_quality(id)` {#ccbplatformcontent-edit_tool_quality}
@@ -3600,9 +3600,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「工具工具品质」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ToolQualityDefinition`：字段。
+    - `ToolQualityDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_group -->
 #### `ccb.content.edit_vehicle_group(id)` {#ccbplatformcontent-edit_vehicle_group}
@@ -3610,9 +3610,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「载具分组」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `VehicleGroupDefinition`：字段。
+    - `VehicleGroupDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_part_category -->
 #### `ccb.content.edit_vehicle_part_category(id)` {#ccbplatformcontent-edit_vehicle_part_category}
@@ -3620,9 +3620,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「载具部件分类」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `VehiclePartCategoryDefinition`：字段。
+    - `VehiclePartCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_part_location -->
 #### `ccb.content.edit_vehicle_part_location(id)` {#ccbplatformcontent-edit_vehicle_part_location}
@@ -3630,9 +3630,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「载具部件位置」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `VehiclePartLocationDefinition`：字段。
+    - `VehiclePartLocationDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_placement -->
 #### `ccb.content.edit_vehicle_placement(id)` {#ccbplatformcontent-edit_vehicle_placement}
@@ -3640,9 +3640,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「载具 placement」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vehicle_spawn -->
 #### `ccb.content.edit_vehicle_spawn(id)` {#ccbplatformcontent-edit_vehicle_spawn}
@@ -3650,9 +3650,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「载具生成」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_vitamin -->
 #### `ccb.content.edit_vitamin(id)` {#ccbplatformcontent-edit_vitamin}
@@ -3660,9 +3660,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「维生素」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `VitaminDefinition`：字段。
+    - `VitaminDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_weakpoint_set -->
 #### `ccb.content.edit_weakpoint_set(id)` {#ccbplatformcontent-edit_weakpoint_set}
@@ -3670,9 +3670,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「weakpoint 设置」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `WeakpointSetDefinition`：字段。
+    - `WeakpointSetDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_weapon_category -->
 #### `ccb.content.edit_weapon_category(id)` {#ccbplatformcontent-edit_weapon_category}
@@ -3680,9 +3680,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「武器分类」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `WeaponCategoryDefinition`：字段。
+    - `WeaponCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_weather_type -->
 #### `ccb.content.edit_weather_type(id)` {#ccbplatformcontent-edit_weather_type}
@@ -3690,9 +3690,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「天气类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `WeatherTypeDefinition`：字段。
+    - `WeatherTypeDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_widget -->
 #### `ccb.content.edit_widget(id)` {#ccbplatformcontent-edit_widget}
@@ -3700,9 +3700,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「界面组件」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `any`：字段。
+    - `any`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_wound -->
 #### `ccb.content.edit_wound(id)` {#ccbplatformcontent-edit_wound}
@@ -3710,9 +3710,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「伤口」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `WoundDefinition`：字段。
+    - `WoundDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_wound_fix -->
 #### `ccb.content.edit_wound_fix(id)` {#ccbplatformcontent-edit_wound_fix}
@@ -3720,9 +3720,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「伤口 fix」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `WoundFixDefinition`：字段。
+    - `WoundFixDefinition`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.edit_zone_type -->
 #### `ccb.content.edit_zone_type(id)` {#ccbplatformcontent-edit_zone_type}
@@ -3730,9 +3730,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 打开已有的「区域类型」进行局部修改。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ZoneTypeDefinition`：字段。
+    - `ZoneTypeDefinition`：字段。
 
 #### `upsert_*` 有则改、无则加 (10)
 
@@ -3742,9 +3742,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 更新或新建「弹药类型」（有则改、无则加）。
 
 - **参数**
-  - `definition`（`AmmunitionTypeDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`AmmunitionTypeDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_construction_group -->
 #### `ccb.content.upsert_construction_group(definition)` {#ccbplatformcontent-upsert_construction_group}
@@ -3752,9 +3752,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 新增建造分组；如果同名分组已存在则直接更新它，避免多 Mod 冲突。
 
 - **参数**
-  - `definition`（`ConstructionGroupDefinition`，**必填**）：由 `ccb.content.ConstructionGroup` 创建的分组对象。
+    - `definition`（`ConstructionGroupDefinition`，**必填**）：由 `ccb.content.ConstructionGroup` 创建的分组对象。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_effect_type -->
 #### `ccb.content.upsert_effect_type(definition)` {#ccbplatformcontent-upsert_effect_type}
@@ -3762,9 +3762,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 更新或新建「状态效果类型」（有则改、无则加）。
 
 - **参数**
-  - `definition`（`EffectTypeDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`EffectTypeDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_emission -->
 #### `ccb.content.upsert_emission(definition)` {#ccbplatformcontent-upsert_emission}
@@ -3772,9 +3772,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 更新或新建「释放物」（有则改、无则加）。
 
 - **参数**
-  - `definition`（`EmissionDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`EmissionDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_enchantment -->
 #### `ccb.content.upsert_enchantment(definition)` {#ccbplatformcontent-upsert_enchantment}
@@ -3782,9 +3782,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 更新或新建「附魔」（有则改、无则加）。
 
 - **参数**
-  - `definition`（`EnchantmentDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`EnchantmentDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_item -->
 #### `ccb.content.upsert_item(definition)` {#ccbplatformcontent-upsert_item}
@@ -3792,9 +3792,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 更新或新建「物品」（有则改、无则加）。
 
 - **参数**
-  - `definition`（`ItemDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`ItemDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_item_group -->
 #### `ccb.content.upsert_item_group(definition)` {#ccbplatformcontent-upsert_item_group}
@@ -3802,9 +3802,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 更新或新建「物品分组」（有则改、无则加）。
 
 - **参数**
-  - `definition`（`ItemGroupDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`ItemGroupDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_json_flag -->
 #### `ccb.content.upsert_json_flag(definition)` {#ccbplatformcontent-upsert_json_flag}
@@ -3812,9 +3812,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 更新或新建「json 标记」（有则改、无则加）。
 
 - **参数**
-  - `definition`（`JsonFlagDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`JsonFlagDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_spell -->
 #### `ccb.content.upsert_spell(definition)` {#ccbplatformcontent-upsert_spell}
@@ -3822,9 +3822,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 更新或新建「法术」（有则改、无则加）。
 
 - **参数**
-  - `definition`（`SpellDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`SpellDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert_uncraft -->
 #### `ccb.content.upsert_uncraft(definition)` {#ccbplatformcontent-upsert_uncraft}
@@ -3832,9 +3832,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 新增或覆盖一条拆解配方（适合多个 Mod 协作调整同一件物品的拆解产物）。
 
 - **参数**
-  - `definition`（`RecipeDefinition`，**必填**）：将 `uncraft = true` 设为真的 `RecipeDefinition` 对象。
+    - `definition`（`RecipeDefinition`，**必填**）：将 `uncraft = true` 设为真的 `RecipeDefinition` 对象。
 - **返回值**
-  - 无返回值。
+    - 无返回值。
 
 #### 文字翻译与辅助函数 (22)
 
@@ -3844,9 +3844,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 把构建器对象（如物品、配方、怪物、建造）提交进当前 Mod 的加载事务；若有任何校验失败会整批回滚。
 
 - **参数**
-  - `definition`（`PlatformContentDefinition`，**必填**）：由 `Item`、`Recipe`、`Monster` 等构造出来的构建器对象。
+    - `definition`（`PlatformContentDefinition`，**必填**）：由 `Item`、`Recipe`、`Monster` 等构造出来的构建器对象。
 - **返回值**
-  - 无返回值（出错时直接抛出清晰错误）。
+    - 无返回值（出错时直接抛出清晰错误）。
 
 <!-- ccb-lua-function:CcbPlatformContent.add_nested_mapgen -->
 #### `ccb.content.add_nested_mapgen(options)` {#ccbplatformcontent-add_nested_mapgen}
@@ -3854,9 +3854,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「nested 地图生成」。
 
 - **参数**
-  - `options`（`NestedMapgenOptions`，**必填**）：字段：「选项」。
+    - `options`（`NestedMapgenOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.add_update_mapgen -->
 #### `ccb.content.add_update_mapgen(options)` {#ccbplatformcontent-add_update_mapgen}
@@ -3864,9 +3864,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「更新地图生成」。
 
 - **参数**
-  - `options`（`UpdateMapgenOptions`，**必填**）：字段：「选项」。
+    - `options`（`UpdateMapgenOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.append_speech_pool -->
 #### `ccb.content.append_speech_pool(definition)` {#ccbplatformcontent-append_speech_pool}
@@ -3874,9 +3874,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「追加 speech pool」操作。
 
 - **参数**
-  - `definition`（`SpeechPoolDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`SpeechPoolDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.bind_monster_death -->
 #### `ccb.content.bind_monster_death(monster_id, handler_id)` {#ccbplatformcontent-bind_monster_death}
@@ -3884,10 +3884,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「bind 怪物死亡」操作。
 
 - **参数**
-  - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.edit -->
 #### `ccb.content.edit(definition)` {#ccbplatformcontent-edit}
@@ -3895,9 +3895,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「修改」操作。
 
 - **参数**
-  - `definition`（`PlatformContentDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`PlatformContentDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.extend_item_group -->
 #### `ccb.content.extend_item_group(definition)` {#ccbplatformcontent-extend_item_group}
@@ -3905,9 +3905,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 扩展「物品分组」。
 
 - **参数**
-  - `definition`（`ItemGroupDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`ItemGroupDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.extend_monster_group -->
 #### `ccb.content.extend_monster_group(definition)` {#ccbplatformcontent-extend_monster_group}
@@ -3915,9 +3915,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 扩展「怪物分组」。
 
 - **参数**
-  - `definition`（`MonsterGroupDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`MonsterGroupDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.extend_overmap_special_flags -->
 #### `ccb.content.extend_overmap_special_flags(id, flags)` {#ccbplatformcontent-extend_overmap_special_flags}
@@ -3925,10 +3925,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 扩展「大地图特殊标记」。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `flags`（`string[]`，**必填**）：列表数组：「标记」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `flags`（`string[]`，**必填**）：列表数组：「标记」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.extend_sidebar -->
 #### `ccb.content.extend_sidebar(id, children)` {#ccbplatformcontent-extend_sidebar}
@@ -3936,10 +3936,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 扩展「sidebar」。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `children`（`string[]`，**必填**）：列表数组：「children」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `children`（`string[]`，**必填**）：列表数组：「children」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.gendered_line -->
 #### `ccb.content.gendered_line(text, participants)` {#ccbplatformcontent-gendered_line}
@@ -3947,10 +3947,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「性别化连线」操作。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
-  - `participants`（`StaticDialogueParticipant[]`，**必填**）：列表数组：「参与者」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `participants`（`StaticDialogueParticipant[]`，**必填**）：列表数组：「参与者」。
 - **返回值**
-  - `StaticDialogueGenderedLine`：字段。
+    - `StaticDialogueGenderedLine`：字段。
 
 <!-- ccb-lua-function:CcbPlatformContent.is_mod_active -->
 #### `ccb.content.is_mod_active(mod_id)` {#ccbplatformcontent-is_mod_active}
@@ -3958,9 +3958,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查是否满足「Mod 启用」。
 
 - **参数**
-  - `mod_id`（`string`，**必填**）：文本或 ID：「Mod ID」。
+    - `mod_id`（`string`，**必填**）：文本或 ID：「Mod ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:CcbPlatformContent.merge_requirement -->
 #### `ccb.content.merge_requirement(definition, alternatives)` {#ccbplatformcontent-merge_requirement}
@@ -3968,10 +3968,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「合并材料需求」操作。
 
 - **参数**
-  - `definition`（`RequirementDefinition`，**必填**）：字段：「定义」。
-  - `alternatives`（`RequirementDefinition`，可选）：字段：「alternatives」。
+    - `definition`（`RequirementDefinition`，**必填**）：字段：「定义」。
+    - `alternatives`（`RequirementDefinition`，可选）：字段：「alternatives」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.patch_overmap_terrain -->
 #### `ccb.content.patch_overmap_terrain(options)` {#ccbplatformcontent-patch_overmap_terrain}
@@ -3979,9 +3979,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「补丁大地图地形」操作。
 
 - **参数**
-  - `options`（`OvermapTerrainPatchOptions`，**必填**）：字段：「选项」。
+    - `options`（`OvermapTerrainPatchOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.patch_profession -->
 #### `ccb.content.patch_profession(id, options)` {#ccbplatformcontent-patch_profession}
@@ -3989,10 +3989,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「补丁职业」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `options`（`ProfessionPatchOptions`，**必填**）：字段：「选项」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `options`（`ProfessionPatchOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.plural_text -->
 #### `ccb.content.plural_text(singular, plural, context)` {#ccbplatformcontent-plural_text}
@@ -4000,11 +4000,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 创建带单复数形式的翻译文本（注意：部分 `description` 字段不接受复数文本）。
 
 - **参数**
-  - `singular`（`string`，**必填**）：单数形式文本。
-  - `plural`（`string`，**必填**）：复数形式文本。
-  - `context`（`string`，可选）：可选的翻译语境说明。
+    - `singular`（`string`，**必填**）：单数形式文本。
+    - `plural`（`string`，**必填**）：复数形式文本。
+    - `context`（`string`，可选）：可选的翻译语境说明。
 - **返回值**
-  - 返回支持单复数的 `LocalizedText` 对象。
+    - 返回支持单复数的 `LocalizedText` 对象。
 - **常见用法**（创建带单复数的翻译文本）
 
   ```lua
@@ -4018,9 +4018,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「替换」操作。
 
 - **参数**
-  - `definition`（`PlatformContentDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`PlatformContentDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.retire_recipe -->
 #### `ccb.content.retire_recipe(id, result)` {#ccbplatformcontent-retire_recipe}
@@ -4028,10 +4028,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「retire 配方」操作。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `result`（`string`，**必填**）：文本或 ID：「结果」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `result`（`string`，**必填**）：文本或 ID：「结果」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.set_martial_art_handler -->
 #### `ccb.content.set_martial_art_handler(id, phase, handler_id)` {#ccbplatformcontent-set_martial_art_handler}
@@ -4039,11 +4039,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「武术 art 回调」。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `phase`（`CcbMartialArtPhase`，**必填**）：字段：「阶段」。
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `phase`（`CcbMartialArtPhase`，**必填**）：字段：「阶段」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:CcbPlatformContent.text -->
 #### `ccb.content.text(text, context)` {#ccbplatformcontent-text}
@@ -4051,10 +4051,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 把一段普通字符串包装成支持多语言翻译的文本对象（`LocalizedText`）。
 
 - **参数**
-  - `text`（`string`，**必填**）：默认语言（通常是英文）源文本。
-  - `context`（`string`，可选）：可选的翻译语境说明，用来区分同词不同义。
+    - `text`（`string`，**必填**）：默认语言（通常是英文）源文本。
+    - `context`（`string`，可选）：可选的翻译语境说明，用来区分同词不同义。
 - **返回值**
-  - 返回不可变的 `LocalizedText` 对象。
+    - 返回不可变的 `LocalizedText` 对象。
 - **常见用法**（创建可翻译的单数文本）
 
   ```lua
@@ -4068,11 +4068,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「文本 without extraction」操作。
 
 - **参数**
-  - `singular`（`string`，**必填**）：文本或 ID：「singular」。
-  - `plural`（`string`，可选）：文本或 ID：「plural」。
-  - `context`（`string`，可选）：文本或 ID：「上下文」。
+    - `singular`（`string`，**必填**）：文本或 ID：「singular」。
+    - `plural`（`string`，可选）：文本或 ID：「plural」。
+    - `context`（`string`，可选）：文本或 ID：「上下文」。
 - **返回值**
-  - `LocalizedText`：可翻译文本。
+    - `LocalizedText`：可翻译文本。
 
 <!-- ccb-lua-function:CcbPlatformContent.upsert -->
 #### `ccb.content.upsert(definition)` {#ccbplatformcontent-upsert}
@@ -4080,9 +4080,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「更新或新建」操作。
 
 - **参数**
-  - `definition`（`PlatformContentDefinition`，**必填**）：字段：「定义」。
+    - `definition`（`PlatformContentDefinition`，**必填**）：字段：「定义」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 ### ScriptMapgenContext
 
@@ -4099,9 +4099,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「above」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.add_computer_chat_topic -->
 #### `ScriptMapgenContext:add_computer_chat_topic(x, y, topic_id)` {#scriptmapgencontext-add_computer_chat_topic}
@@ -4109,11 +4109,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「电脑 chat 对话主题」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `topic_id`（`string`，**必填**）：文本或 ID：「对话主题 ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `topic_id`（`string`，**必填**）：文本或 ID：「对话主题 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.add_computer_failure -->
 #### `ScriptMapgenContext:add_computer_failure(x, y, failure)` {#scriptmapgencontext-add_computer_failure}
@@ -4121,11 +4121,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「电脑 failure」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `failure`（`string`，**必填**）：文本或 ID：「failure」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `failure`（`string`，**必填**）：文本或 ID：「failure」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.add_computer_option -->
 #### `ScriptMapgenContext:add_computer_option(x, y, name, action, security)` {#scriptmapgencontext-add_computer_option}
@@ -4133,13 +4133,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「电脑选项」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
-  - `action`（`string`，**必填**）：文本或 ID：「动作」。
-  - `security`（`integer`，**必填**）：数值配置：「security」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `action`（`string`，**必填**）：文本或 ID：「动作」。
+    - `security`（`integer`，**必填**）：数值配置：「security」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.add_field -->
 #### `ScriptMapgenContext:add_field(x, y, field_id, intensity, age_turns)` {#scriptmapgencontext-add_field}
@@ -4147,13 +4147,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 添加「场」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `field_id`（`string`，**必填**）：文本或 ID：「场 ID」。
-  - `intensity`（`integer`，**必填**）：数值配置：「强度」。
-  - `age_turns`（`integer`，**必填**）：数值配置：「年龄回合数」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `field_id`（`string`，**必填**）：文本或 ID：「场 ID」。
+    - `intensity`（`integer`，**必填**）：数值配置：「强度」。
+    - `age_turns`（`integer`，**必填**）：数值配置：「年龄回合数」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.below -->
 #### `ScriptMapgenContext:below()` {#scriptmapgencontext-below}
@@ -4161,9 +4161,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「below」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.east -->
 #### `ScriptMapgenContext:east()` {#scriptmapgencontext-east}
@@ -4171,9 +4171,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「east」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.fill_groundcover -->
 #### `ScriptMapgenContext:fill_groundcover()` {#scriptmapgencontext-fill_groundcover}
@@ -4181,9 +4181,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「fill groundcover」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.furniture_at -->
 #### `ScriptMapgenContext:furniture_at(x, y)` {#scriptmapgencontext-furniture_at}
@@ -4191,10 +4191,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「家具 at」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `GameId|nil`：选项取值。
+    - `GameId|nil`：选项取值。
 
 <!-- ccb-lua-function:ScriptMapgenContext.get_direction -->
 #### `ScriptMapgenContext:get_direction(index)` {#scriptmapgencontext-get_direction}
@@ -4202,9 +4202,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「方向」。
 
 - **参数**
-  - `index`（`integer`，**必填**）：数值配置：「索引」。
+    - `index`（`integer`，**必填**）：数值配置：「索引」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:ScriptMapgenContext.get_nesw -->
 #### `ScriptMapgenContext:get_nesw(index)` {#scriptmapgencontext-get_nesw}
@@ -4212,9 +4212,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「nesw」。
 
 - **参数**
-  - `index`（`integer`，**必填**）：数值配置：「索引」。
+    - `index`（`integer`，**必填**）：数值配置：「索引」。
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.get_rot_suffix -->
 #### `ScriptMapgenContext:get_rot_suffix()` {#scriptmapgencontext-get_rot_suffix}
@@ -4222,9 +4222,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「rot suffix」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `string`：文本或 ID。
+    - `string`：文本或 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.get_rotation -->
 #### `ScriptMapgenContext:get_rotation()` {#scriptmapgencontext-get_rotation}
@@ -4232,9 +4232,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 读取「rotation」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:ScriptMapgenContext.id -->
 #### `ScriptMapgenContext:id()` {#scriptmapgencontext-id}
@@ -4242,9 +4242,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「ID」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.make_rubble -->
 #### `ScriptMapgenContext:make_rubble(x, y, furniture_id, items, floor_terrain_id, overwrite)` {#scriptmapgencontext-make_rubble}
@@ -4252,14 +4252,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「make rubble」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
-  - `items`（`boolean`，**必填**）：布尔开关：「物品」。
-  - `floor_terrain_id`（`string`，**必填**）：文本或 ID：「floor 地形 ID」。
-  - `overwrite`（`boolean`，**必填**）：布尔开关：「overwrite」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
+    - `items`（`boolean`，**必填**）：布尔开关：「物品」。
+    - `floor_terrain_id`（`string`，**必填**）：文本或 ID：「floor 地形 ID」。
+    - `overwrite`（`boolean`，**必填**）：布尔开关：「overwrite」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.neast -->
 #### `ScriptMapgenContext:neast()` {#scriptmapgencontext-neast}
@@ -4267,9 +4267,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「neast」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.north -->
 #### `ScriptMapgenContext:north()` {#scriptmapgencontext-north}
@@ -4277,9 +4277,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「north」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.nwest -->
 #### `ScriptMapgenContext:nwest()` {#scriptmapgencontext-nwest}
@@ -4287,9 +4287,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「nwest」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.operations_remaining -->
 #### `ScriptMapgenContext:operations_remaining()` {#scriptmapgencontext-operations_remaining}
@@ -4297,9 +4297,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「operations 剩余」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:ScriptMapgenContext.operations_used -->
 #### `ScriptMapgenContext:operations_used()` {#scriptmapgencontext-operations_used}
@@ -4307,9 +4307,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「operations 已使用」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_computer -->
 #### `ScriptMapgenContext:place_computer(x, y, name, security, access_denied, mission_target)` {#scriptmapgencontext-place_computer}
@@ -4317,14 +4317,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点电脑」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
-  - `security`（`integer`，**必填**）：数值配置：「security」。
-  - `access_denied`（`string`，**必填**）：文本或 ID：「访问 denied」。
-  - `mission_target`（`boolean`，**必填**）：布尔开关：「任务目标」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `security`（`integer`，**必填**）：数值配置：「security」。
+    - `access_denied`（`string`，**必填**）：文本或 ID：「访问 denied」。
+    - `mission_target`（`boolean`，**必填**）：布尔开关：「任务目标」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_corpse -->
 #### `ScriptMapgenContext:place_corpse(x, y, monster_id, age_days)` {#scriptmapgencontext-place_corpse}
@@ -4332,12 +4332,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点 corpse」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
-  - `age_days`（`integer`，**必填**）：数值配置：「年龄 days」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
+    - `age_days`（`integer`，**必填**）：数值配置：「年龄 days」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_corpse_from_group -->
 #### `ScriptMapgenContext:place_corpse_from_group(x, y, group_id, age_days)` {#scriptmapgencontext-place_corpse_from_group}
@@ -4345,12 +4345,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点 corpse 起始分组」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
-  - `age_days`（`integer`，**必填**）：数值配置：「年龄 days」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
+    - `age_days`（`integer`，**必填**）：数值配置：「年龄 days」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_gas_pump -->
 #### `ScriptMapgenContext:place_gas_pump(x, y, charges, fuel_id)` {#scriptmapgencontext-place_gas_pump}
@@ -4358,12 +4358,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点 gas pump」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
-  - `fuel_id`（`string`，**必填**）：文本或 ID：「燃料 ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `fuel_id`（`string`，**必填**）：文本或 ID：「燃料 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_item -->
 #### `ScriptMapgenContext:place_item(x, y, item_id, quantity, charges, faction_id)` {#scriptmapgencontext-place_item}
@@ -4371,14 +4371,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点物品」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `quantity`（`integer`，**必填**）：数值配置：「数量」。
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
-  - `faction_id`（`string`，**必填**）：文本或 ID：「派系 ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `quantity`（`integer`，**必填**）：数值配置：「数量」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `faction_id`（`string`，**必填**）：文本或 ID：「派系 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_item_group -->
 #### `ScriptMapgenContext:place_item_group(x1, y1, x2, y2, group_id, chance, faction_id)` {#scriptmapgencontext-place_item_group}
@@ -4386,15 +4386,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点物品分组」操作。
 
 - **参数**
-  - `x1`（`integer`，**必填**）：数值配置：「x1」。
-  - `y1`（`integer`，**必填**）：数值配置：「y1」。
-  - `x2`（`integer`，**必填**）：数值配置：「x2」。
-  - `y2`（`integer`，**必填**）：数值配置：「y2」。
-  - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
-  - `chance`（`integer`，**必填**）：数值配置：「概率」。
-  - `faction_id`（`string`，**必填**）：文本或 ID：「派系 ID」。
+    - `x1`（`integer`，**必填**）：数值配置：「x1」。
+    - `y1`（`integer`，**必填**）：数值配置：「y1」。
+    - `x2`（`integer`，**必填**）：数值配置：「x2」。
+    - `y2`（`integer`，**必填**）：数值配置：「y2」。
+    - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
+    - `chance`（`integer`，**必填**）：数值配置：「概率」。
+    - `faction_id`（`string`，**必填**）：文本或 ID：「派系 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_liquid -->
 #### `ScriptMapgenContext:place_liquid(x, y, item_id, charges)` {#scriptmapgencontext-place_liquid}
@@ -4402,12 +4402,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点 liquid」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_monster -->
 #### `ScriptMapgenContext:place_monster(x, y, monster_id, count, friendly, name, mission_target)` {#scriptmapgencontext-place_monster}
@@ -4415,15 +4415,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点怪物」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
-  - `friendly`（`boolean`，**必填**）：布尔开关：「友好」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
-  - `mission_target`（`boolean`，**必填**）：布尔开关：「任务目标」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `friendly`（`boolean`，**必填**）：布尔开关：「友好」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `mission_target`（`boolean`，**必填**）：布尔开关：「任务目标」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_monster_group -->
 #### `ScriptMapgenContext:place_monster_group(x1, y1, x2, y2, group_id, chance, density, individual, friendly, name, mission_target)` {#scriptmapgencontext-place_monster_group}
@@ -4431,19 +4431,19 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点怪物分组」操作。
 
 - **参数**
-  - `x1`（`integer`，**必填**）：数值配置：「x1」。
-  - `y1`（`integer`，**必填**）：数值配置：「y1」。
-  - `x2`（`integer`，**必填**）：数值配置：「x2」。
-  - `y2`（`integer`，**必填**）：数值配置：「y2」。
-  - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
-  - `chance`（`integer`，**必填**）：数值配置：「概率」。
-  - `density`（`number`，**必填**）：数值配置：「density」。
-  - `individual`（`boolean`，**必填**）：布尔开关：「individual」。
-  - `friendly`（`boolean`，**必填**）：布尔开关：「友好」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
-  - `mission_target`（`boolean`，**必填**）：布尔开关：「任务目标」。
+    - `x1`（`integer`，**必填**）：数值配置：「x1」。
+    - `y1`（`integer`，**必填**）：数值配置：「y1」。
+    - `x2`（`integer`，**必填**）：数值配置：「x2」。
+    - `y2`（`integer`，**必填**）：数值配置：「y2」。
+    - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
+    - `chance`（`integer`，**必填**）：数值配置：「概率」。
+    - `density`（`number`，**必填**）：数值配置：「density」。
+    - `individual`（`boolean`，**必填**）：布尔开关：「individual」。
+    - `friendly`（`boolean`，**必填**）：布尔开关：「友好」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `mission_target`（`boolean`，**必填**）：布尔开关：「任务目标」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_sealed_item -->
 #### `ScriptMapgenContext:place_sealed_item(x, y, furniture_id, item_id, quantity, charges, item_group_name, item_group_chance, faction_id)` {#scriptmapgencontext-place_sealed_item}
@@ -4451,17 +4451,17 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点密封物品」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `quantity`（`integer`，**必填**）：数值配置：「数量」。
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
-  - `item_group_name`（`string`，**必填**）：文本或 ID：「物品分组名称」。
-  - `item_group_chance`（`integer`，**必填**）：数值配置：「物品分组概率」。
-  - `faction_id`（`string`，**必填**）：文本或 ID：「派系 ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `quantity`（`integer`，**必填**）：数值配置：「数量」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `item_group_name`（`string`，**必填**）：文本或 ID：「物品分组名称」。
+    - `item_group_chance`（`integer`，**必填**）：数值配置：「物品分组概率」。
+    - `faction_id`（`string`，**必填**）：文本或 ID：「派系 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_sign -->
 #### `ScriptMapgenContext:place_sign(x, y, text, furniture_id)` {#scriptmapgencontext-place_sign}
@@ -4469,12 +4469,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点 sign」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
-  - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_toilet -->
 #### `ScriptMapgenContext:place_toilet(x, y, charges)` {#scriptmapgencontext-place_toilet}
@@ -4482,11 +4482,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点 toilet」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.place_vending_machine -->
 #### `ScriptMapgenContext:place_vending_machine(x, y, item_group_id, reinforced, lootable, powered, networked)` {#scriptmapgencontext-place_vending_machine}
@@ -4494,15 +4494,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点 vending machine」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `item_group_id`（`string`，**必填**）：文本或 ID：「物品分组 ID」。
-  - `reinforced`（`boolean`，**必填**）：布尔开关：「reinforced」。
-  - `lootable`（`boolean`，**必填**）：布尔开关：「lootable」。
-  - `powered`（`boolean`，**必填**）：布尔开关：「powered」。
-  - `networked`（`boolean`，**必填**）：布尔开关：「networked」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `item_group_id`（`string`，**必填**）：文本或 ID：「物品分组 ID」。
+    - `reinforced`（`boolean`，**必填**）：布尔开关：「reinforced」。
+    - `lootable`（`boolean`，**必填**）：布尔开关：「lootable」。
+    - `powered`（`boolean`，**必填**）：布尔开关：「powered」。
+    - `networked`（`boolean`，**必填**）：布尔开关：「networked」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.queue_npc -->
 #### `ScriptMapgenContext:queue_npc(x, y, template_id, unique_id)` {#scriptmapgencontext-queue_npc}
@@ -4510,12 +4510,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「queue NPC」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `template_id`（`string`，**必填**）：文本或 ID：「template ID」。
-  - `unique_id`（`string`，**必填**）：文本或 ID：「unique ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `template_id`（`string`，**必填**）：文本或 ID：「template ID」。
+    - `unique_id`（`string`，**必填**）：文本或 ID：「unique ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.queue_point -->
 #### `ScriptMapgenContext:queue_point(name, x, y)` {#scriptmapgencontext-queue_point}
@@ -4523,11 +4523,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「queue 点」操作。
 
 - **参数**
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.queue_zone -->
 #### `ScriptMapgenContext:queue_zone(x1, y1, x2, y2, zone_type, faction, name, filter)` {#scriptmapgencontext-queue_zone}
@@ -4535,16 +4535,16 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「queue 区域」操作。
 
 - **参数**
-  - `x1`（`integer`，**必填**）：数值配置：「x1」。
-  - `y1`（`integer`，**必填**）：数值配置：「y1」。
-  - `x2`（`integer`，**必填**）：数值配置：「x2」。
-  - `y2`（`integer`，**必填**）：数值配置：「y2」。
-  - `zone_type`（`string`，**必填**）：文本或 ID：「区域类型」。
-  - `faction`（`string`，**必填**）：文本或 ID：「派系」。
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
-  - `filter`（`string`，**必填**）：文本或 ID：「筛选」。
+    - `x1`（`integer`，**必填**）：数值配置：「x1」。
+    - `y1`（`integer`，**必填**）：数值配置：「y1」。
+    - `x2`（`integer`，**必填**）：数值配置：「x2」。
+    - `y2`（`integer`，**必填**）：数值配置：「y2」。
+    - `zone_type`（`string`，**必填**）：文本或 ID：「区域类型」。
+    - `faction`（`string`，**必填**）：文本或 ID：「派系」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `filter`（`string`，**必填**）：文本或 ID：「筛选」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.random_chance -->
 #### `ScriptMapgenContext:random_chance(numerator, denominator)` {#scriptmapgencontext-random_chance}
@@ -4552,10 +4552,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「随机概率」操作。
 
 - **参数**
-  - `numerator`（`integer`，**必填**）：数值配置：「numerator」。
-  - `denominator`（`integer`，**必填**）：数值配置：「denominator」。
+    - `numerator`（`integer`，**必填**）：数值配置：「numerator」。
+    - `denominator`（`integer`，**必填**）：数值配置：「denominator」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.random_int -->
 #### `ScriptMapgenContext:random_int(minimum, maximum)` {#scriptmapgencontext-random_int}
@@ -4563,10 +4563,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「随机 int」操作。
 
 - **参数**
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，**必填**）：数值配置：「最大」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，**必填**）：数值配置：「最大」。
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 <!-- ccb-lua-function:ScriptMapgenContext.remove_field -->
 #### `ScriptMapgenContext:remove_field(x, y, field_id)` {#scriptmapgencontext-remove_field}
@@ -4574,11 +4574,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「场」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `field_id`（`string`，**必填**）：文本或 ID：「场 ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `field_id`（`string`，**必填**）：文本或 ID：「场 ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.reset -->
 #### `ScriptMapgenContext:reset(terrain_id)` {#scriptmapgencontext-reset}
@@ -4586,9 +4586,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「重置」操作。
 
 - **参数**
-  - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
+    - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.seast -->
 #### `ScriptMapgenContext:seast()` {#scriptmapgencontext-seast}
@@ -4596,9 +4596,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「seast」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_computer_access_handler -->
 #### `ScriptMapgenContext:set_computer_access_handler(x, y, handler_id)` {#scriptmapgencontext-set_computer_access_handler}
@@ -4606,11 +4606,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「电脑访问回调」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_dir -->
 #### `ScriptMapgenContext:set_dir(index, value)` {#scriptmapgencontext-set_dir}
@@ -4618,10 +4618,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「方向」。
 
 - **参数**
-  - `index`（`integer`，**必填**）：数值配置：「索引」。
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `index`（`integer`，**必填**）：数值配置：「索引」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_furniture -->
 #### `ScriptMapgenContext:set_furniture(x, y, id)` {#scriptmapgencontext-set_furniture}
@@ -4629,11 +4629,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「家具」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `id`（`GameId|nil`，**必填**）：选项取值：「ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `id`（`GameId|nil`，**必填**）：选项取值：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_furniture_id -->
 #### `ScriptMapgenContext:set_furniture_id(x, y, id)` {#scriptmapgencontext-set_furniture_id}
@@ -4641,11 +4641,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「家具 ID」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_graffiti -->
 #### `ScriptMapgenContext:set_graffiti(x, y, text)` {#scriptmapgencontext-set_graffiti}
@@ -4653,11 +4653,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「graffiti」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_item_faction -->
 #### `ScriptMapgenContext:set_item_faction(x1, y1, x2, y2, faction)` {#scriptmapgencontext-set_item_faction}
@@ -4665,13 +4665,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「物品派系」。
 
 - **参数**
-  - `x1`（`integer`，**必填**）：数值配置：「x1」。
-  - `y1`（`integer`，**必填**）：数值配置：「y1」。
-  - `x2`（`integer`，**必填**）：数值配置：「x2」。
-  - `y2`（`integer`，**必填**）：数值配置：「y2」。
-  - `faction`（`string`，**必填**）：文本或 ID：「派系」。
+    - `x1`（`integer`，**必填**）：数值配置：「x1」。
+    - `y1`（`integer`，**必填**）：数值配置：「y1」。
+    - `x2`（`integer`，**必填**）：数值配置：「x2」。
+    - `y2`（`integer`，**必填**）：数值配置：「y2」。
+    - `faction`（`string`，**必填**）：文本或 ID：「派系」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_terrain -->
 #### `ScriptMapgenContext:set_terrain(x, y, id)` {#scriptmapgencontext-set_terrain}
@@ -4679,11 +4679,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「地形」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `id`（`GameId`，**必填**）：强类型游戏 ID：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_terrain_id -->
 #### `ScriptMapgenContext:set_terrain_id(x, y, id)` {#scriptmapgencontext-set_terrain_id}
@@ -4691,11 +4691,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「地形 ID」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_trap -->
 #### `ScriptMapgenContext:set_trap(x, y, id)` {#scriptmapgencontext-set_trap}
@@ -4703,11 +4703,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「陷阱」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `id`（`GameId|nil`，**必填**）：选项取值：「ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `id`（`GameId|nil`，**必填**）：选项取值：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.set_trap_id -->
 #### `ScriptMapgenContext:set_trap_id(x, y, id)` {#scriptmapgencontext-set_trap_id}
@@ -4715,11 +4715,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「陷阱 ID」。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.south -->
 #### `ScriptMapgenContext:south()` {#scriptmapgencontext-south}
@@ -4727,9 +4727,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「south」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.swest -->
 #### `ScriptMapgenContext:swest()` {#scriptmapgencontext-swest}
@@ -4737,9 +4737,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「swest」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.terrain_at -->
 #### `ScriptMapgenContext:terrain_at(x, y)` {#scriptmapgencontext-terrain_at}
@@ -4747,10 +4747,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地形 at」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.trap_at -->
 #### `ScriptMapgenContext:trap_at(x, y)` {#scriptmapgencontext-trap_at}
@@ -4758,10 +4758,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「陷阱 at」操作。
 
 - **参数**
-  - `x`（`integer`，**必填**）：数值配置：「x」。
-  - `y`（`integer`，**必填**）：数值配置：「y」。
+    - `x`（`integer`，**必填**）：数值配置：「x」。
+    - `y`（`integer`，**必填**）：数值配置：「y」。
 - **返回值**
-  - `GameId|nil`：选项取值。
+    - `GameId|nil`：选项取值。
 
 <!-- ccb-lua-function:ScriptMapgenContext.valid -->
 #### `ScriptMapgenContext:valid()` {#scriptmapgencontext-valid}
@@ -4769,9 +4769,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「是否有效」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `boolean`：布尔开关。
+    - `boolean`：布尔开关。
 
 <!-- ccb-lua-function:ScriptMapgenContext.west -->
 #### `ScriptMapgenContext:west()` {#scriptmapgencontext-west}
@@ -4779,9 +4779,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「west」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `GameId`：强类型游戏 ID。
+    - `GameId`：强类型游戏 ID。
 
 <!-- ccb-lua-function:ScriptMapgenContext.zlevel -->
 #### `ScriptMapgenContext:zlevel()` {#scriptmapgencontext-zlevel}
@@ -4789,9 +4789,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「zlevel」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `integer`：数值配置。
+    - `integer`：数值配置。
 
 ### MapgenPatch
 
@@ -4808,12 +4808,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「物品」。
 
 - **参数**
-  - `x1`（`integer`，**必填**）：数值配置：「x1」。
-  - `y1`（`integer`，**必填**）：数值配置：「y1」。
-  - `x2`（`integer`，**必填**）：数值配置：「x2」。
-  - `y2`（`integer`，**必填**）：数值配置：「y2」。
+    - `x1`（`integer`，**必填**）：数值配置：「x1」。
+    - `y1`（`integer`，**必填**）：数值配置：「y1」。
+    - `x2`（`integer`，**必填**）：数值配置：「x2」。
+    - `y2`（`integer`，**必填**）：数值配置：「y2」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.erase_before_terrain -->
 #### `MapgenPatch:erase_before_terrain()` {#mapgenpatch-erase_before_terrain}
@@ -4821,9 +4821,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「之前地形」。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.furniture -->
 #### `MapgenPatch:furniture(x, y, id)` {#mapgenpatch-furniture}
@@ -4831,11 +4831,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「家具」操作。
 
 - **参数**
-  - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
-  - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
-  - `id`（`string|MapgenPatchChoices`，**必填**）：选项取值：「ID」。
+    - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
+    - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
+    - `id`（`string|MapgenPatchChoices`，**必填**）：选项取值：「ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.keep_orientation -->
 #### `MapgenPatch:keep_orientation()` {#mapgenpatch-keep_orientation}
@@ -4843,9 +4843,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「keep orientation」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.place_item_group -->
 #### `MapgenPatch:place_item_group(group, x, y, options)` {#mapgenpatch-place_item_group}
@@ -4853,12 +4853,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地点物品分组」操作。
 
 - **参数**
-  - `group`（`string`，**必填**）：文本或 ID：「分组」。
-  - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
-  - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
-  - `options`（`MapgenPatchItemGroupOptions`，可选）：字段：「选项」。
+    - `group`（`string`，**必填**）：文本或 ID：「分组」。
+    - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
+    - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
+    - `options`（`MapgenPatchItemGroupOptions`，可选）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.preserve_tile_contents -->
 #### `MapgenPatch:preserve_tile_contents()` {#mapgenpatch-preserve_tile_contents}
@@ -4866,9 +4866,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「preserve 方格内容」操作。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.remove_npc -->
 #### `MapgenPatch:remove_npc(template, unique_id)` {#mapgenpatch-remove_npc}
@@ -4876,10 +4876,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 移除或清除「NPC」。
 
 - **参数**
-  - `template`（`string`，**必填**）：文本或 ID：「template」。
-  - `unique_id`（`string`，**必填**）：文本或 ID：「unique ID」。
+    - `template`（`string`，**必填**）：文本或 ID：「template」。
+    - `unique_id`（`string`，**必填**）：文本或 ID：「unique ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.set_faction_owner -->
 #### `MapgenPatch:set_faction_owner(faction, x, y)` {#mapgenpatch-set_faction_owner}
@@ -4887,11 +4887,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置「派系所属方」。
 
 - **参数**
-  - `faction`（`string`，**必填**）：文本或 ID：「派系」。
-  - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
-  - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
+    - `faction`（`string`，**必填**）：文本或 ID：「派系」。
+    - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
+    - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.spawn_group -->
 #### `MapgenPatch:spawn_group(group, x, y, options)` {#mapgenpatch-spawn_group}
@@ -4899,12 +4899,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成分组」操作。
 
 - **参数**
-  - `group`（`string`，**必填**）：文本或 ID：「分组」。
-  - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
-  - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
-  - `options`（`MapgenPatchMonsterOptions`，可选）：字段：「选项」。
+    - `group`（`string`，**必填**）：文本或 ID：「分组」。
+    - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
+    - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
+    - `options`（`MapgenPatchMonsterOptions`，可选）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.spawn_monster -->
 #### `MapgenPatch:spawn_monster(monster, x, y, options)` {#mapgenpatch-spawn_monster}
@@ -4912,12 +4912,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成怪物」操作。
 
 - **参数**
-  - `monster`（`string`，**必填**）：文本或 ID：「怪物」。
-  - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
-  - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
-  - `options`（`MapgenPatchMonsterSpawnOptions`，可选）：字段：「选项」。
+    - `monster`（`string`，**必填**）：文本或 ID：「怪物」。
+    - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
+    - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
+    - `options`（`MapgenPatchMonsterSpawnOptions`，可选）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.spawn_npc -->
 #### `MapgenPatch:spawn_npc(template, x, y, options)` {#mapgenpatch-spawn_npc}
@@ -4925,12 +4925,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「生成 NPC」操作。
 
 - **参数**
-  - `template`（`string`，**必填**）：文本或 ID：「template」。
-  - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
-  - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
-  - `options`（`MapgenPatchNpcOptions`，可选）：字段：「选项」。
+    - `template`（`string`，**必填**）：文本或 ID：「template」。
+    - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
+    - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
+    - `options`（`MapgenPatchNpcOptions`，可选）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.stamp -->
 #### `MapgenPatch:stamp(layout, x, y, options)` {#mapgenpatch-stamp}
@@ -4938,12 +4938,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「stamp」操作。
 
 - **参数**
-  - `layout`（`MapgenPatch`，**必填**）：字段：「布局」。
-  - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
-  - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
-  - `options`（`MapgenPatchStampOptions`，可选）：字段：「选项」。
+    - `layout`（`MapgenPatch`，**必填**）：字段：「布局」。
+    - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
+    - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
+    - `options`（`MapgenPatchStampOptions`，可选）：字段：「选项」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.stamp_named -->
 #### `MapgenPatch:stamp_named(id, x, y, z)` {#mapgenpatch-stamp_named}
@@ -4951,12 +4951,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「stamp named」操作。
 
 - **参数**
-  - `id`（`string|MapgenPatchChoices`，**必填**）：选项取值：「ID」。
-  - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
-  - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
-  - `z`（`integer`，可选）：数值配置：「z」。
+    - `id`（`string|MapgenPatchChoices`，**必填**）：选项取值：「ID」。
+    - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
+    - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
+    - `z`（`integer`，可选）：数值配置：「z」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 <!-- ccb-lua-function:MapgenPatch.terrain -->
 #### `MapgenPatch:terrain(x, y, id)` {#mapgenpatch-terrain}
@@ -4964,11 +4964,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行「地形」操作。
 
 - **参数**
-  - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
-  - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
-  - `id`（`string|MapgenPatchChoices`，**必填**）：选项取值：「ID」。
+    - `x`（`MapgenPatchRange`，**必填**）：字段：「x」。
+    - `y`（`MapgenPatchRange`，**必填**）：字段：「y」。
+    - `id`（`string|MapgenPatchChoices`，**必填**）：选项取值：「ID」。
 - **返回值**
-  - 无返回值（仅执行操作）
+    - 无返回值（仅执行操作）
 
 ### AchievementDefinition
 
@@ -4991,9 +4991,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「hidden 按」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `achievement_id`（`string`，**必填**）：文本或 ID：「成就 ID」。
+    - `achievement_id`（`string`，**必填**）：文本或 ID：「成就 ID」。
 - **返回值**
-  - `AchievementDefinition`：字段。
+    - `AchievementDefinition`：字段。
 
 ### AchievementDefinitionOptions
 
@@ -5032,9 +5032,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「ignore」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `distraction`（`'noise'|'pain'|'attacked'|'hostile_spotted_far'|'hostile_spotted_near'|'talked_to'|'asthma'|'motion_alarm'|'weather_change'|'portal_storm_popup'|'eoc'|'dangerous_field'|'hunger'|'thirst'|'temperature'|'mutation'|'oxygen'|'withdrawal'|'craft_step_complete'`，**必填**）：选项取值：「distraction」。
+    - `distraction`（`'noise'|'pain'|'attacked'|'hostile_spotted_far'|'hostile_spotted_near'|'talked_to'|'asthma'|'motion_alarm'|'weather_change'|'portal_storm_popup'|'eoc'|'dangerous_field'|'hunger'|'thirst'|'temperature'|'mutation'|'oxygen'|'withdrawal'|'craft_step_complete'`，**必填**）：选项取值：「distraction」。
 - **返回值**
-  - `ActivityTypeDefinition`：字段。
+    - `ActivityTypeDefinition`：字段。
 
 <!-- ccb-lua-function:ActivityTypeDefinition.on_finish -->
 #### `ActivityTypeDefinition:on_finish(handler_id)` {#activitytypedefinition-on_finish}
@@ -5042,9 +5042,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在完成」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `ActivityTypeDefinition`：字段。
+    - `ActivityTypeDefinition`：字段。
 
 <!-- ccb-lua-function:ActivityTypeDefinition.on_turn -->
 #### `ActivityTypeDefinition:on_turn(handler_id)` {#activitytypedefinition-on_turn}
@@ -5052,9 +5052,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在回合」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `ActivityTypeDefinition`：字段。
+    - `ActivityTypeDefinition`：字段。
 
 ### ActivityTypeDefinitionOptions
 
@@ -5102,9 +5102,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「结算策略」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `AddictionTypeDefinition`：字段。
+    - `AddictionTypeDefinition`：字段。
 
 ### AddictionTypeDefinitionOptions
 
@@ -5146,9 +5146,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「区域状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`AmmoAreaEffectOptions`，**必填**）：字段：「选项」。
+    - `options`（`AmmoAreaEffectOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.cast_spells_on_miss -->
 #### `AmmoEffectDefinition:cast_spells_on_miss(enabled)` {#ammoeffectdefinition-cast_spells_on_miss}
@@ -5156,9 +5156,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「施放法术在 miss」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `enabled`（`boolean`，可选）：布尔开关：「已启用」。
+    - `enabled`（`boolean`，可选）：布尔开关：「已启用」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.emp -->
 #### `AmmoEffectDefinition:emp()` {#ammoeffectdefinition-emp}
@@ -5166,9 +5166,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「emp」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.explosion -->
 #### `AmmoEffectDefinition:explosion(options)` {#ammoeffectdefinition-explosion}
@@ -5176,9 +5176,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「爆炸」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`AmmoExplosionOptions`，**必填**）：字段：「选项」。
+    - `options`（`AmmoExplosionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.field_burst -->
 #### `AmmoEffectDefinition:field_burst(options)` {#ammoeffectdefinition-field_burst}
@@ -5186,9 +5186,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「场 burst」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`AmmoFieldBurstOptions`，**必填**）：字段：「选项」。
+    - `options`（`AmmoFieldBurstOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.flashbang -->
 #### `AmmoEffectDefinition:flashbang()` {#ammoeffectdefinition-flashbang}
@@ -5196,9 +5196,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「flashbang」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.foamcrete -->
 #### `AmmoEffectDefinition:foamcrete()` {#ammoeffectdefinition-foamcrete}
@@ -5206,9 +5206,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「foamcrete」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.impact_policy -->
 #### `AmmoEffectDefinition:impact_policy(handler_id)` {#ammoeffectdefinition-impact_policy}
@@ -5216,9 +5216,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「impact 策略」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.on_hit -->
 #### `AmmoEffectDefinition:on_hit(options)` {#ammoeffectdefinition-on_hit}
@@ -5226,9 +5226,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在 hit」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`AmmoOnHitOptions`，**必填**）：字段：「选项」。
+    - `options`（`AmmoOnHitOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.shrapnel -->
 #### `AmmoEffectDefinition:shrapnel(options)` {#ammoeffectdefinition-shrapnel}
@@ -5236,9 +5236,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「shrapnel」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`AmmoShrapnelOptions`，**必填**）：字段：「选项」。
+    - `options`（`AmmoShrapnelOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.spell -->
 #### `AmmoEffectDefinition:spell(spell_id, options)` {#ammoeffectdefinition-spell}
@@ -5246,10 +5246,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「法术」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `spell_id`（`string`，**必填**）：文本或 ID：「法术 ID」。
-  - `options`（`AmmoSpellOptions`，可选）：字段：「选项」。
+    - `spell_id`（`string`，**必填**）：文本或 ID：「法术 ID」。
+    - `options`（`AmmoSpellOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 <!-- ccb-lua-function:AmmoEffectDefinition.trail -->
 #### `AmmoEffectDefinition:trail(options)` {#ammoeffectdefinition-trail}
@@ -5257,9 +5257,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「小径」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`AmmoTrailOptions`，**必填**）：字段：「选项」。
+    - `options`（`AmmoTrailOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `AmmoEffectDefinition`：字段。
+    - `AmmoEffectDefinition`：字段。
 
 ### AmmoEffectDefinitionOptions
 
@@ -5324,9 +5324,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「部件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `body_part_id`（`string`，**必填**）：文本或 ID：「身体部件 ID」。
+    - `body_part_id`（`string`，**必填**）：文本或 ID：「身体部件 ID」。
 - **返回值**
-  - `AnatomyDefinition`：字段。
+    - `AnatomyDefinition`：字段。
 
 ### AnatomyDefinitionOptions
 
@@ -5395,9 +5395,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「连线」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
 - **返回值**
-  - `AsciiArtDefinition`：字段。
+    - `AsciiArtDefinition`：字段。
 
 ### AsciiArtDefinitionOptions
 
@@ -5433,9 +5433,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「接触」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `sub_body_part_id`（`string`，**必填**）：文本或 ID：「子身体部件 ID」。
+    - `sub_body_part_id`（`string`，**必填**）：文本或 ID：「子身体部件 ID」。
 - **返回值**
-  - `AttackVectorDefinition`：字段。
+    - `AttackVectorDefinition`：字段。
 
 <!-- ccb-lua-function:AttackVectorDefinition.forbids_flag -->
 #### `AttackVectorDefinition:forbids_flag(flag_id)` {#attackvectordefinition-forbids_flag}
@@ -5443,9 +5443,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「forbids 标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `AttackVectorDefinition`：字段。
+    - `AttackVectorDefinition`：字段。
 
 <!-- ccb-lua-function:AttackVectorDefinition.limb -->
 #### `AttackVectorDefinition:limb(body_part_id)` {#attackvectordefinition-limb}
@@ -5453,9 +5453,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「limb」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `body_part_id`（`string`，**必填**）：文本或 ID：「身体部件 ID」。
+    - `body_part_id`（`string`，**必填**）：文本或 ID：「身体部件 ID」。
 - **返回值**
-  - `AttackVectorDefinition`：字段。
+    - `AttackVectorDefinition`：字段。
 
 <!-- ccb-lua-function:AttackVectorDefinition.requires_flag -->
 #### `AttackVectorDefinition:requires_flag(flag_id)` {#attackvectordefinition-requires_flag}
@@ -5463,9 +5463,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `AttackVectorDefinition`：字段。
+    - `AttackVectorDefinition`：字段。
 
 <!-- ccb-lua-function:AttackVectorDefinition.requires_limb -->
 #### `AttackVectorDefinition:requires_limb(kind, count)` {#attackvectordefinition-requires_limb}
@@ -5473,10 +5473,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要 limb」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `kind`（`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`，**必填**）：选项取值：「类型」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `kind`（`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`，**必填**）：选项取值：「类型」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `AttackVectorDefinition`：字段。
+    - `AttackVectorDefinition`：字段。
 
 ### AttackVectorDefinitionOptions
 
@@ -5517,10 +5517,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「系数」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type_id`（`string`，**必填**）：文本或 ID：「伤害类型 ID」。
-  - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
+    - `damage_type_id`（`string`，**必填**）：文本或 ID：「伤害类型 ID」。
+    - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
 - **返回值**
-  - `BashDamageProfileDefinition`：字段。
+    - `BashDamageProfileDefinition`：字段。
 
 ### BashDamageProfileDefinitionOptions
 
@@ -5556,9 +5556,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「child」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `behavior_id`（`string`，**必填**）：文本或 ID：「行为 ID」。
+    - `behavior_id`（`string`，**必填**）：文本或 ID：「行为 ID」。
 - **返回值**
-  - `BehaviorDefinition`：字段。
+    - `BehaviorDefinition`：字段。
 
 <!-- ccb-lua-function:BehaviorDefinition.score -->
 #### `BehaviorDefinition:score(handler_id, argument)` {#behaviordefinition-score}
@@ -5566,10 +5566,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「得分」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
-  - `argument`（`string`，可选）：文本或 ID：「参数」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `argument`（`string`，可选）：文本或 ID：「参数」。
 - **返回值**
-  - `BehaviorDefinition`：字段。
+    - `BehaviorDefinition`：字段。
 
 <!-- ccb-lua-function:BehaviorDefinition.score_native -->
 #### `BehaviorDefinition:score_native(predicate_id, argument)` {#behaviordefinition-score_native}
@@ -5577,10 +5577,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「得分原生」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `predicate_id`（`string`，**必填**）：文本或 ID：「条件 ID」。
-  - `argument`（`string`，可选）：文本或 ID：「参数」。
+    - `predicate_id`（`string`，**必填**）：文本或 ID：「条件 ID」。
+    - `argument`（`string`，可选）：文本或 ID：「参数」。
 - **返回值**
-  - `BehaviorDefinition`：字段。
+    - `BehaviorDefinition`：字段。
 
 <!-- ccb-lua-function:BehaviorDefinition.when -->
 #### `BehaviorDefinition:when(handler_id, argument, inverted)` {#behaviordefinition-when}
@@ -5588,11 +5588,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
-  - `argument`（`string`，可选）：文本或 ID：「参数」。
-  - `inverted`（`boolean`，可选）：布尔开关：「inverted」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `argument`（`string`，可选）：文本或 ID：「参数」。
+    - `inverted`（`boolean`，可选）：布尔开关：「inverted」。
 - **返回值**
-  - `BehaviorDefinition`：字段。
+    - `BehaviorDefinition`：字段。
 
 <!-- ccb-lua-function:BehaviorDefinition.when_native -->
 #### `BehaviorDefinition:when_native(predicate_id, argument, inverted)` {#behaviordefinition-when_native}
@@ -5600,11 +5600,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条件原生」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `predicate_id`（`string`，**必填**）：文本或 ID：「条件 ID」。
-  - `argument`（`string`，可选）：文本或 ID：「参数」。
-  - `inverted`（`boolean`，可选）：布尔开关：「inverted」。
+    - `predicate_id`（`string`，**必填**）：文本或 ID：「条件 ID」。
+    - `argument`（`string`，可选）：文本或 ID：「参数」。
+    - `inverted`（`boolean`，可选）：布尔开关：「inverted」。
 - **返回值**
-  - `BehaviorDefinition`：字段。
+    - `BehaviorDefinition`：字段。
 
 ### BehaviorDefinitionOptions
 
@@ -5688,9 +5688,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「分类」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `category_id`（`string`，**必填**）：文本或 ID：「分类 ID」。
+    - `category_id`（`string`，**必填**）：文本或 ID：「分类 ID」。
 - **返回值**
-  - `BlacklistDefinition`：字段。
+    - `BlacklistDefinition`：字段。
 
 <!-- ccb-lua-function:BlacklistDefinition.entry -->
 #### `BlacklistDefinition:entry(entry_id)` {#blacklistdefinition-entry}
@@ -5698,9 +5698,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条目」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `entry_id`（`string`，**必填**）：文本或 ID：「条目 ID」。
+    - `entry_id`（`string`，**必填**）：文本或 ID：「条目 ID」。
 - **返回值**
-  - `BlacklistDefinition`：字段。
+    - `BlacklistDefinition`：字段。
 
 <!-- ccb-lua-function:BlacklistDefinition.species -->
 #### `BlacklistDefinition:species(species_id)` {#blacklistdefinition-species}
@@ -5708,9 +5708,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物种」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `species_id`（`string`，**必填**）：文本或 ID：「物种 ID」。
+    - `species_id`（`string`，**必填**）：文本或 ID：「物种 ID」。
 - **返回值**
-  - `BlacklistDefinition`：字段。
+    - `BlacklistDefinition`：字段。
 
 ### BlacklistDefinitionOptions
 
@@ -5748,10 +5748,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「部件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `symbol`（`string`，**必填**）：文本或 ID：「符号」。
-  - `options`（`BodyGraphPartOptions`，**必填**）：字段：「选项」。
+    - `symbol`（`string`，**必填**）：文本或 ID：「符号」。
+    - `options`（`BodyGraphPartOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `BodyGraphDefinition`：字段。
+    - `BodyGraphDefinition`：字段。
 
 <!-- ccb-lua-function:BodyGraphDefinition.row -->
 #### `BodyGraphDefinition:row(row, fill_row)` {#bodygraphdefinition-row}
@@ -5759,10 +5759,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「row」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `row`（`string`，**必填**）：文本或 ID：「row」。
-  - `fill_row`（`string`，可选）：文本或 ID：「fill row」。
+    - `row`（`string`，**必填**）：文本或 ID：「row」。
+    - `fill_row`（`string`，可选）：文本或 ID：「fill row」。
 - **返回值**
-  - `BodyGraphDefinition`：字段。
+    - `BodyGraphDefinition`：字段。
 
 ### BodyGraphDefinitionOptions
 
@@ -5811,10 +5811,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「护甲」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.conditional_flag -->
 #### `BodyPartDefinition:conditional_flag(id)` {#bodypartdefinition-conditional_flag}
@@ -5822,9 +5822,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条件标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.flag -->
 #### `BodyPartDefinition:flag(flag_id)` {#bodypartdefinition-flag}
@@ -5832,9 +5832,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.hit_effect -->
 #### `BodyPartDefinition:hit_effect(definition)` {#bodypartdefinition-hit_effect}
@@ -5842,9 +5842,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「hit 状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `definition`（`BodyPartHitEffect`，**必填**）：字段：「定义」。
+    - `definition`（`BodyPartHitEffect`，**必填**）：字段：「定义」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.limb_score -->
 #### `BodyPartDefinition:limb_score(limb_score_id, score, maximum)` {#bodypartdefinition-limb_score}
@@ -5852,11 +5852,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「limb 得分」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `limb_score_id`（`string`，**必填**）：文本或 ID：「limb 得分 ID」。
-  - `score`（`number`，**必填**）：数值配置：「得分」。
-  - `maximum`（`number`，可选）：数值配置：「最大」。
+    - `limb_score_id`（`string`，**必填**）：文本或 ID：「limb 得分 ID」。
+    - `score`（`number`，**必填**）：数值配置：「得分」。
+    - `maximum`（`number`，可选）：数值配置：「最大」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.limb_type -->
 #### `BodyPartDefinition:limb_type(kind, weight)` {#bodypartdefinition-limb_type}
@@ -5864,10 +5864,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「limb 类型」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `kind`（`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`，**必填**）：选项取值：「类型」。
-  - `weight`（`number`，可选）：数值配置：「重量」。
+    - `kind`（`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`，**必填**）：选项取值：「类型」。
+    - `weight`（`number`，可选）：数值配置：「重量」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.quality -->
 #### `BodyPartDefinition:quality(quality_id, level, disable_fraction)` {#bodypartdefinition-quality}
@@ -5875,11 +5875,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具品质」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `quality_id`（`string`，**必填**）：文本或 ID：「工具品质 ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
-  - `disable_fraction`（`number`，可选）：数值配置：「禁用 fraction」。
+    - `quality_id`（`string`，**必填**）：文本或 ID：「工具品质 ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `disable_fraction`（`number`，可选）：数值配置：「禁用 fraction」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.sub_part -->
 #### `BodyPartDefinition:sub_part(id)` {#bodypartdefinition-sub_part}
@@ -5887,9 +5887,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「子部件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.technique -->
 #### `BodyPartDefinition:technique(id)` {#bodypartdefinition-technique}
@@ -5897,9 +5897,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「招式」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.unarmed_damage -->
 #### `BodyPartDefinition:unarmed_damage(damage_type, amount, armor_penetration)` {#bodypartdefinition-unarmed_damage}
@@ -5907,11 +5907,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「unarmed 伤害」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
-  - `armor_penetration`（`number`，可选）：数值配置：「护甲 penetration」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `armor_penetration`（`number`，可选）：数值配置：「护甲 penetration」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:BodyPartDefinition.weight_encumbrance -->
 #### `BodyPartDefinition:weight_encumbrance(weight_mg, encumbrance)` {#bodypartdefinition-weight_encumbrance}
@@ -5919,10 +5919,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「重量累赘度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `weight_mg`（`integer`，**必填**）：数值配置：「重量 mg」。
-  - `encumbrance`（`integer`，**必填**）：数值配置：「累赘度」。
+    - `weight_mg`（`integer`，**必填**）：数值配置：「重量 mg」。
+    - `encumbrance`（`integer`，**必填**）：数值配置：「累赘度」。
 - **返回值**
-  - `BodyPartDefinition`：字段。
+    - `BodyPartDefinition`：字段。
 
 ### BodyPartDefinitionOptions
 
@@ -6030,12 +6030,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「材料需求」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `speed`（`number`，**必填**）：数值配置：「速度」。
-  - `size`（`string`，**必填**）：文本或 ID：「大小」。
-  - `butcher`（`string`，**必填**）：文本或 ID：「butcher」。
-  - `requirement_id`（`string`，**必填**）：文本或 ID：「材料需求 ID」。
+    - `speed`（`number`，**必填**）：数值配置：「速度」。
+    - `size`（`string`，**必填**）：文本或 ID：「大小」。
+    - `butcher`（`string`，**必填**）：文本或 ID：「butcher」。
+    - `requirement_id`（`string`，**必填**）：文本或 ID：「材料需求 ID」。
 - **返回值**
-  - `ButcheryRequirementDefinition`：字段。
+    - `ButcheryRequirementDefinition`：字段。
 
 ### ButcheryRequirementDefinitionOptions
 
@@ -6071,9 +6071,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「求值带」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `CharacterModifierDefinition`：字段。
+    - `CharacterModifierDefinition`：字段。
 
 ### CharacterModifierDefinitionOptions
 
@@ -6111,9 +6111,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「database ID」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `CityDefinition`：字段。
+    - `CityDefinition`：字段。
 
 <!-- ccb-lua-function:CityDefinition.name -->
 #### `CityDefinition:name(value)` {#citydefinition-name}
@@ -6121,9 +6121,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「名称」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `CityDefinition`：字段。
+    - `CityDefinition`：字段。
 
 <!-- ccb-lua-function:CityDefinition.population -->
 #### `CityDefinition:population(value)` {#citydefinition-population}
@@ -6131,9 +6131,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「population」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `CityDefinition`：字段。
+    - `CityDefinition`：字段。
 
 <!-- ccb-lua-function:CityDefinition.pos -->
 #### `CityDefinition:pos(x, y)` {#citydefinition-pos}
@@ -6141,10 +6141,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「位置」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `x`（`integer|integer[]|{x: integer, y: integer}`，**必填**）：选项取值：「x」。
-  - `y`（`integer`，可选）：数值配置：「y」。
+    - `x`（`integer|integer[]|{x: integer, y: integer}`，**必填**）：选项取值：「x」。
+    - `y`（`integer`，可选）：数值配置：「y」。
 - **返回值**
-  - `CityDefinition`：字段。
+    - `CityDefinition`：字段。
 
 <!-- ccb-lua-function:CityDefinition.pos_om -->
 #### `CityDefinition:pos_om(x, y)` {#citydefinition-pos_om}
@@ -6152,10 +6152,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「位置 om」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `x`（`integer|integer[]|{x: integer, y: integer}`，**必填**）：选项取值：「x」。
-  - `y`（`integer`，可选）：数值配置：「y」。
+    - `x`（`integer|integer[]|{x: integer, y: integer}`，**必填**）：选项取值：「x」。
+    - `y`（`integer`，可选）：数值配置：「y」。
 - **返回值**
-  - `CityDefinition`：字段。
+    - `CityDefinition`：字段。
 
 <!-- ccb-lua-function:CityDefinition.size -->
 #### `CityDefinition:size(value)` {#citydefinition-size}
@@ -6163,9 +6163,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「大小」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `CityDefinition`：字段。
+    - `CityDefinition`：字段。
 
 ### CityDefinitionOptions
 
@@ -6207,9 +6207,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「可用条件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ClimbingAidAvailabilityOptions`，**必填**）：字段：「选项」。
+    - `options`（`ClimbingAidAvailabilityOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ClimbingAidDefinition`：字段。
+    - `ClimbingAidDefinition`：字段。
 
 <!-- ccb-lua-function:ClimbingAidDefinition.cost -->
 #### `ClimbingAidDefinition:cost(options)` {#climbingaiddefinition-cost}
@@ -6217,9 +6217,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「消耗」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ClimbingAidCostOptions`，**必填**）：字段：「选项」。
+    - `options`（`ClimbingAidCostOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ClimbingAidDefinition`：字段。
+    - `ClimbingAidDefinition`：字段。
 
 <!-- ccb-lua-function:ClimbingAidDefinition.deploy -->
 #### `ClimbingAidDefinition:deploy(furniture_id)` {#climbingaiddefinition-deploy}
@@ -6227,9 +6227,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「deploy」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
+    - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
 - **返回值**
-  - `ClimbingAidDefinition`：字段。
+    - `ClimbingAidDefinition`：字段。
 
 <!-- ccb-lua-function:ClimbingAidDefinition.descent -->
 #### `ClimbingAidDefinition:descent(options)` {#climbingaiddefinition-descent}
@@ -6237,9 +6237,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「descent」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ClimbingAidDescentOptions`，**必填**）：字段：「选项」。
+    - `options`（`ClimbingAidDescentOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ClimbingAidDefinition`：字段。
+    - `ClimbingAidDefinition`：字段。
 
 ### ClimbingAidDefinitionOptions
 
@@ -6276,9 +6276,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「修正值」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ClothingModifierOptions`，**必填**）：字段：「选项」。
+    - `options`（`ClothingModifierOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ClothingModDefinition`：字段。
+    - `ClothingModDefinition`：字段。
 
 ### ClothingModDefinitionOptions
 
@@ -6408,9 +6408,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「后置标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `ConstructionDefinition`：字段。
+    - `ConstructionDefinition`：字段。
 
 <!-- ccb-lua-function:ConstructionDefinition.pre_flag -->
 #### `ConstructionDefinition:pre_flag(flag_id, force_terrain)` {#constructiondefinition-pre_flag}
@@ -6418,10 +6418,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「前置标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
-  - `force_terrain`（`boolean`，可选）：布尔开关：「强制地形」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `force_terrain`（`boolean`，可选）：布尔开关：「强制地形」。
 - **返回值**
-  - `ConstructionDefinition`：字段。
+    - `ConstructionDefinition`：字段。
 
 <!-- ccb-lua-function:ConstructionDefinition.pre_terrain -->
 #### `ConstructionDefinition:pre_terrain(terrain_id)` {#constructiondefinition-pre_terrain}
@@ -6429,9 +6429,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「前置地形」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
+    - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
 - **返回值**
-  - `ConstructionDefinition`：字段。
+    - `ConstructionDefinition`：字段。
 
 <!-- ccb-lua-function:ConstructionDefinition.precheck -->
 #### `ConstructionDefinition:precheck(name)` {#constructiondefinition-precheck}
@@ -6439,9 +6439,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「前置检查」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `ConstructionDefinition`：字段。
+    - `ConstructionDefinition`：字段。
 
 <!-- ccb-lua-function:ConstructionDefinition.requires_skill -->
 #### `ConstructionDefinition:requires_skill(skill_id, level)` {#constructiondefinition-requires_skill}
@@ -6449,10 +6449,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要技能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `ConstructionDefinition`：字段。
+    - `ConstructionDefinition`：字段。
 
 <!-- ccb-lua-function:ConstructionDefinition.using_requirement -->
 #### `ConstructionDefinition:using_requirement(requirement_id, multiplier)` {#constructiondefinition-using_requirement}
@@ -6460,10 +6460,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「使用材料需求」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `requirement_id`（`string`，**必填**）：文本或 ID：「材料需求 ID」。
-  - `multiplier`（`integer`，**必填**）：数值配置：「倍率」。
+    - `requirement_id`（`string`，**必填**）：文本或 ID：「材料需求 ID」。
+    - `multiplier`（`integer`，**必填**）：数值配置：「倍率」。
 - **返回值**
-  - `ConstructionDefinition`：字段。
+    - `ConstructionDefinition`：字段。
 
 ### ConstructionDefinitionOptions
 
@@ -6534,11 +6534,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「section」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `section`（`'bionic'|'protection'|'pet_protection'|'melee'|'ablative'`，**必填**）：选项取值：「section」。
-  - `order`（`integer`，**必填**）：数值配置：「顺序」。
-  - `show_type`（`boolean`，**必填**）：布尔开关：「show 类型」。
+    - `section`（`'bionic'|'protection'|'pet_protection'|'melee'|'ablative'`，**必填**）：选项取值：「section」。
+    - `order`（`integer`，**必填**）：数值配置：「顺序」。
+    - `show_type`（`boolean`，**必填**）：布尔开关：「show 类型」。
 - **返回值**
-  - `DamageInfoOrderDefinition`：字段。
+    - `DamageInfoOrderDefinition`：字段。
 
 ### DamageInfoOrderDefinitionOptions
 
@@ -6576,10 +6576,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「derived」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type_id`（`string`，**必填**）：文本或 ID：「伤害类型 ID」。
-  - `factor`（`number`，**必填**）：数值配置：「系数」。
+    - `damage_type_id`（`string`，**必填**）：文本或 ID：「伤害类型 ID」。
+    - `factor`（`number`，**必填**）：数值配置：「系数」。
 - **返回值**
-  - `DamageTypeDefinition`：字段。
+    - `DamageTypeDefinition`：字段。
 
 <!-- ccb-lua-function:DamageTypeDefinition.immune_character_flag -->
 #### `DamageTypeDefinition:immune_character_flag(flag)` {#damagetypedefinition-immune_character_flag}
@@ -6587,9 +6587,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「immune 角色标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `DamageTypeDefinition`：字段。
+    - `DamageTypeDefinition`：字段。
 
 <!-- ccb-lua-function:DamageTypeDefinition.immune_monster_flag -->
 #### `DamageTypeDefinition:immune_monster_flag(flag)` {#damagetypedefinition-immune_monster_flag}
@@ -6597,9 +6597,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「immune 怪物标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `DamageTypeDefinition`：字段。
+    - `DamageTypeDefinition`：字段。
 
 <!-- ccb-lua-function:DamageTypeDefinition.on_damage -->
 #### `DamageTypeDefinition:on_damage(handler_id)` {#damagetypedefinition-on_damage}
@@ -6607,9 +6607,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在伤害」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `DamageTypeDefinition`：字段。
+    - `DamageTypeDefinition`：字段。
 
 <!-- ccb-lua-function:DamageTypeDefinition.on_hit -->
 #### `DamageTypeDefinition:on_hit(handler_id)` {#damagetypedefinition-on_hit}
@@ -6617,9 +6617,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在 hit」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `DamageTypeDefinition`：字段。
+    - `DamageTypeDefinition`：字段。
 
 ### DamageTypeDefinitionOptions
 
@@ -6670,9 +6670,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「区域布局」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `DimensionDefinition`：字段。
+    - `DimensionDefinition`：字段。
 
 ### DimensionDefinitionOptions
 
@@ -6709,9 +6709,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「世代模式」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`"UNIFORM"`，**必填**）：字段：「值」。
+    - `value`（`"UNIFORM"`，**必填**）：字段：「值」。
 - **返回值**
-  - `DimensionRegionLayoutDefinition`：字段。
+    - `DimensionRegionLayoutDefinition`：字段。
 
 <!-- ccb-lua-function:DimensionRegionLayoutDefinition.uniform_region -->
 #### `DimensionRegionLayoutDefinition:uniform_region(value)` {#dimensionregionlayoutdefinition-uniform_region}
@@ -6719,9 +6719,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「uniform 区域」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `DimensionRegionLayoutDefinition`：字段。
+    - `DimensionRegionLayoutDefinition`：字段。
 
 ### DimensionRegionLayoutDefinitionOptions
 
@@ -6759,9 +6759,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「affected 身体部件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `body_part_id`（`string`，**必填**）：文本或 ID：「身体部件 ID」。
+    - `body_part_id`（`string`，**必填**）：文本或 ID：「身体部件 ID」。
 - **返回值**
-  - `DiseaseTypeDefinition`：字段。
+    - `DiseaseTypeDefinition`：字段。
 
 ### DiseaseTypeDefinitionOptions
 
@@ -6797,9 +6797,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「消息」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
 - **返回值**
-  - `DreamDefinition`：字段。
+    - `DreamDefinition`：字段。
 
 ### DreamDefinitionOptions
 
@@ -6836,10 +6836,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「应用消息」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
-  - `rating`（`'neutral'|'good'|'bad'|'mixed'`，**必填**）：选项取值：「rating」。
+    - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
+    - `rating`（`'neutral'|'good'|'bad'|'mixed'`，**必填**）：选项取值：「rating」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.blocks_effect -->
 #### `EffectTypeDefinition:blocks_effect(id)` {#effecttypedefinition-blocks_effect}
@@ -6847,9 +6847,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「blocks 状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.blocks_optional_effect -->
 #### `EffectTypeDefinition:blocks_optional_effect(id)` {#effecttypedefinition-blocks_optional_effect}
@@ -6857,9 +6857,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「blocks 可选状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.death_chance -->
 #### `EffectTypeDefinition:death_chance(options)` {#effecttypedefinition-death_chance}
@@ -6867,9 +6867,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「死亡概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`EffectDeathChanceOptions`，**必填**）：字段：「选项」。
+    - `options`（`EffectDeathChanceOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.decay_message -->
 #### `EffectTypeDefinition:decay_message(text, rating)` {#effecttypedefinition-decay_message}
@@ -6877,10 +6877,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「decay 消息」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
-  - `rating`（`'neutral'|'good'|'bad'|'mixed'`，**必填**）：选项取值：「rating」。
+    - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
+    - `rating`（`'neutral'|'good'|'bad'|'mixed'`，**必填**）：选项取值：「rating」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.description -->
 #### `EffectTypeDefinition:description(text)` {#effecttypedefinition-description}
@@ -6888,9 +6888,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「说明」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
+    - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.enchantment -->
 #### `EffectTypeDefinition:enchantment(id)` {#effecttypedefinition-enchantment}
@@ -6898,9 +6898,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「附魔」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.flag -->
 #### `EffectTypeDefinition:flag(id)` {#effecttypedefinition-flag}
@@ -6908,9 +6908,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.immune_bodypart_flag -->
 #### `EffectTypeDefinition:immune_bodypart_flag(id)` {#effecttypedefinition-immune_bodypart_flag}
@@ -6918,9 +6918,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「immune 身体部位标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.immune_character_flag -->
 #### `EffectTypeDefinition:immune_character_flag(id)` {#effecttypedefinition-immune_character_flag}
@@ -6928,9 +6928,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「immune 角色标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.limb_score -->
 #### `EffectTypeDefinition:limb_score(score_id, options)` {#effecttypedefinition-limb_score}
@@ -6938,10 +6938,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「limb 得分」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `score_id`（`string`，**必填**）：文本或 ID：「得分 ID」。
-  - `options`（`EffectLimbScoreOptions`，**必填**）：字段：「选项」。
+    - `score_id`（`string`，**必填**）：文本或 ID：「得分 ID」。
+    - `options`（`EffectLimbScoreOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.miss_message -->
 #### `EffectTypeDefinition:miss_message(text, weight)` {#effecttypedefinition-miss_message}
@@ -6949,10 +6949,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「miss 消息」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.modifier -->
 #### `EffectTypeDefinition:modifier(kind, action, options)` {#effecttypedefinition-modifier}
@@ -6960,11 +6960,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「修正值」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `kind`（`'pain'|'cough'|'hurt'|'strength'|'dexterity'|'perception'|'intelligence'|'speed'|'health'|'health_modifier'|'sleepiness'|'painkiller'|'radiation'|'vomiting'|'healing'|'healing_head'|'healing_torso'|'dodge'|'hit'|'bash'|'cut'|'stamina'|'stimulant'|'perspiration'|'hunger'|'thirst'|'focus'|'sensitivity'|'blood_pressure'|'heart_rate'|'respiratory_rate'|'sleep'|'size'`，**必填**）：选项取值：「类型」。
-  - `action`（`'amount'|'minimum'|'maximum'|'minimum_value'|'maximum_value'|'chance_numerator'|'chance_denominator'|'tick'`，**必填**）：选项取值：「动作」。
-  - `options`（`EffectModifierOptions`，**必填**）：字段：「选项」。
+    - `kind`（`'pain'|'cough'|'hurt'|'strength'|'dexterity'|'perception'|'intelligence'|'speed'|'health'|'health_modifier'|'sleepiness'|'painkiller'|'radiation'|'vomiting'|'healing'|'healing_head'|'healing_torso'|'dodge'|'hit'|'bash'|'cut'|'stamina'|'stimulant'|'perspiration'|'hunger'|'thirst'|'focus'|'sensitivity'|'blood_pressure'|'heart_rate'|'respiratory_rate'|'sleep'|'size'`，**必填**）：选项取值：「类型」。
+    - `action`（`'amount'|'minimum'|'maximum'|'minimum_value'|'maximum_value'|'chance_numerator'|'chance_denominator'|'tick'`，**必填**）：选项取值：「动作」。
+    - `options`（`EffectModifierOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.monster_death_chance -->
 #### `EffectTypeDefinition:monster_death_chance(numerator, denominator)` {#effecttypedefinition-monster_death_chance}
@@ -6972,10 +6972,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「怪物死亡概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `numerator`（`integer`，**必填**）：数值配置：「numerator」。
-  - `denominator`（`integer`，**必填**）：数值配置：「denominator」。
+    - `numerator`（`integer`，**必填**）：数值配置：「numerator」。
+    - `denominator`（`integer`，**必填**）：数值配置：「denominator」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.name -->
 #### `EffectTypeDefinition:name(text)` {#effecttypedefinition-name}
@@ -6983,9 +6983,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「名称」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
+    - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.on_hit_effect_duration -->
 #### `EffectTypeDefinition:on_hit_effect_duration(effect_id, multiplier, same_body_part)` {#effecttypedefinition-on_hit_effect_duration}
@@ -6993,11 +6993,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在 hit 状态效果时长」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `effect_id`（`string`，**必填**）：文本或 ID：「状态效果 ID」。
-  - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
-  - `same_body_part`（`boolean`，可选）：布尔开关：「same 身体部件」。
+    - `effect_id`（`string`，**必填**）：文本或 ID：「状态效果 ID」。
+    - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
+    - `same_body_part`（`boolean`，可选）：布尔开关：「same 身体部件」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.reduced_description -->
 #### `EffectTypeDefinition:reduced_description(text)` {#effecttypedefinition-reduced_description}
@@ -7005,9 +7005,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「reduced 说明」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
+    - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.removes_effect -->
 #### `EffectTypeDefinition:removes_effect(id)` {#effecttypedefinition-removes_effect}
@@ -7015,9 +7015,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「removes 状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.removes_optional_effect -->
 #### `EffectTypeDefinition:removes_optional_effect(id)` {#effecttypedefinition-removes_optional_effect}
@@ -7025,9 +7025,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「removes 可选状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.resist_effect -->
 #### `EffectTypeDefinition:resist_effect(id)` {#effecttypedefinition-resist_effect}
@@ -7035,9 +7035,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「resist 状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.resist_optional_effect -->
 #### `EffectTypeDefinition:resist_optional_effect(id)` {#effecttypedefinition-resist_optional_effect}
@@ -7045,9 +7045,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「resist 可选状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.resist_trait -->
 #### `EffectTypeDefinition:resist_trait(id)` {#effecttypedefinition-resist_trait}
@@ -7055,9 +7055,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「resist 特性」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 <!-- ccb-lua-function:EffectTypeDefinition.vitamin -->
 #### `EffectTypeDefinition:vitamin(vitamin_id, options)` {#effecttypedefinition-vitamin}
@@ -7065,10 +7065,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「维生素」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `vitamin_id`（`string`，**必填**）：文本或 ID：「维生素 ID」。
-  - `options`（`EffectVitaminOptions`，**必填**）：字段：「选项」。
+    - `vitamin_id`（`string`，**必填**）：文本或 ID：「维生素 ID」。
+    - `options`（`EffectVitaminOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `EffectTypeDefinition`：字段。
+    - `EffectTypeDefinition`：字段。
 
 ### EffectTypeDefinitionOptions
 
@@ -7132,9 +7132,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「配置档案」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `EmissionDefinition`：字段。
+    - `EmissionDefinition`：字段。
 
 ### EmissionDefinitionOptions
 
@@ -7223,9 +7223,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `EndScreenDefinition`：字段。
+    - `EndScreenDefinition`：字段。
 
 <!-- ccb-lua-function:EndScreenDefinition.info -->
 #### `EndScreenDefinition:info(column, row, text)` {#endscreendefinition-info}
@@ -7233,11 +7233,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「信息」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `column`（`integer`，**必填**）：数值配置：「column」。
-  - `row`（`integer`，**必填**）：数值配置：「row」。
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `column`（`integer`，**必填**）：数值配置：「column」。
+    - `row`（`integer`，**必填**）：数值配置：「row」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
 - **返回值**
-  - `EndScreenDefinition`：字段。
+    - `EndScreenDefinition`：字段。
 
 ### EndScreenDefinitionOptions
 
@@ -7311,9 +7311,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「时长」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ExplosionLightDurationOptions`，**必填**）：字段：「选项」。
+    - `options`（`ExplosionLightDurationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ExplosionLightDefinition`：字段。
+    - `ExplosionLightDefinition`：字段。
 
 <!-- ccb-lua-function:ExplosionLightDefinition.screen_shake -->
 #### `ExplosionLightDefinition:screen_shake(magnitude, duration_ms)` {#explosionlightdefinition-screen_shake}
@@ -7321,10 +7321,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「screen shake」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `magnitude`（`number`，**必填**）：数值配置：「magnitude」。
-  - `duration_ms`（`number`，**必填**）：数值配置：「时长 ms」。
+    - `magnitude`（`number`，**必填**）：数值配置：「magnitude」。
+    - `duration_ms`（`number`，**必填**）：数值配置：「时长 ms」。
 - **返回值**
-  - `ExplosionLightDefinition`：字段。
+    - `ExplosionLightDefinition`：字段。
 
 <!-- ccb-lua-function:ExplosionLightDefinition.shockwave -->
 #### `ExplosionLightDefinition:shockwave(options)` {#explosionlightdefinition-shockwave}
@@ -7332,9 +7332,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「shockwave」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ExplosionLightShockwaveOptions`，**必填**）：字段：「选项」。
+    - `options`（`ExplosionLightShockwaveOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ExplosionLightDefinition`：字段。
+    - `ExplosionLightDefinition`：字段。
 
 <!-- ccb-lua-function:ExplosionLightDefinition.stop -->
 #### `ExplosionLightDefinition:stop(red, green, blue, alpha)` {#explosionlightdefinition-stop}
@@ -7342,12 +7342,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「stop」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `red`（`integer`，**必填**）：数值配置：「red」。
-  - `green`（`integer`，**必填**）：数值配置：「green」。
-  - `blue`（`integer`，**必填**）：数值配置：「blue」。
-  - `alpha`（`integer`，**必填**）：数值配置：「alpha」。
+    - `red`（`integer`，**必填**）：数值配置：「red」。
+    - `green`（`integer`，**必填**）：数值配置：「green」。
+    - `blue`（`integer`，**必填**）：数值配置：「blue」。
+    - `alpha`（`integer`，**必填**）：数值配置：「alpha」。
 - **返回值**
-  - `ExplosionLightDefinition`：字段。
+    - `ExplosionLightDefinition`：字段。
 
 <!-- ccb-lua-function:ExplosionLightDefinition.waves -->
 #### `ExplosionLightDefinition:waves(options)` {#explosionlightdefinition-waves}
@@ -7355,9 +7355,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「waves」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ExplosionLightWaveOptions`，**必填**）：字段：「选项」。
+    - `options`（`ExplosionLightWaveOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ExplosionLightDefinition`：字段。
+    - `ExplosionLightDefinition`：字段。
 
 ### ExplosionLightDefinitionOptions
 
@@ -7452,9 +7452,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「活动」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.add_effect -->
 #### `FactionMissionDefinition:add_effect(value)` {#factionmissiondefinition-add_effect}
@@ -7462,9 +7462,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.add_items_possibility -->
 #### `FactionMissionDefinition:add_items_possibility(value)` {#factionmissiondefinition-add_items_possibility}
@@ -7472,9 +7472,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加物品 possibility」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.desc -->
 #### `FactionMissionDefinition:desc(value)` {#factionmissiondefinition-desc}
@@ -7482,9 +7482,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「desc」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.description -->
 #### `FactionMissionDefinition:description(value)` {#factionmissiondefinition-description}
@@ -7492,9 +7492,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「说明」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.difficulty -->
 #### `FactionMissionDefinition:difficulty(value)` {#factionmissiondefinition-difficulty}
@@ -7502,9 +7502,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「难度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.effect -->
 #### `FactionMissionDefinition:effect(value)` {#factionmissiondefinition-effect}
@@ -7512,9 +7512,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.effects -->
 #### `FactionMissionDefinition:effects(table)` {#factionmissiondefinition-effects}
@@ -7522,9 +7522,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `table`（`(string|LocalizedText)[]`，**必填**）：可翻译文本：「表」。
+    - `table`（`(string|LocalizedText)[]`，**必填**）：可翻译文本：「表」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.footer -->
 #### `FactionMissionDefinition:footer(value)` {#factionmissiondefinition-footer}
@@ -7532,9 +7532,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「footer」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.items_label -->
 #### `FactionMissionDefinition:items_label(value)` {#factionmissiondefinition-items_label}
@@ -7542,9 +7542,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物品标签」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.items_possibilities -->
 #### `FactionMissionDefinition:items_possibilities(table)` {#factionmissiondefinition-items_possibilities}
@@ -7552,9 +7552,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物品 possibilities」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `table`（`(string|LocalizedText)[]`，**必填**）：可翻译文本：「表」。
+    - `table`（`(string|LocalizedText)[]`，**必填**）：可翻译文本：「表」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.items_possibility -->
 #### `FactionMissionDefinition:items_possibility(value)` {#factionmissiondefinition-items_possibility}
@@ -7562,9 +7562,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物品 possibility」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.name -->
 #### `FactionMissionDefinition:name(value)` {#factionmissiondefinition-name}
@@ -7572,9 +7572,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「名称」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.positions -->
 #### `FactionMissionDefinition:positions(value)` {#factionmissiondefinition-positions}
@@ -7582,9 +7582,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「positions」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.risk -->
 #### `FactionMissionDefinition:risk(value)` {#factionmissiondefinition-risk}
@@ -7592,9 +7592,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「risk」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.skill -->
 #### `FactionMissionDefinition:skill(value)` {#factionmissiondefinition-skill}
@@ -7602,9 +7602,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「技能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 <!-- ccb-lua-function:FactionMissionDefinition.time -->
 #### `FactionMissionDefinition:time(value)` {#factionmissiondefinition-time}
@@ -7612,9 +7612,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「时间」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
+    - `value`（`string|LocalizedText`，**必填**）：可翻译文本：「值」。
 - **返回值**
-  - `FactionMissionDefinition`：字段。
+    - `FactionMissionDefinition`：字段。
 
 ### FactionMissionDefinitionOptions
 
@@ -7663,9 +7663,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「格挡故障」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
+    - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
 - **返回值**
-  - `FaultDefinition`：字段。
+    - `FaultDefinition`：字段。
 
 <!-- ccb-lua-function:FaultDefinition.fix -->
 #### `FaultDefinition:fix(fix_id)` {#faultdefinition-fix}
@@ -7673,9 +7673,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「fix」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `fix_id`（`string`，**必填**）：文本或 ID：「fix ID」。
+    - `fix_id`（`string`，**必填**）：文本或 ID：「fix ID」。
 - **返回值**
-  - `FaultDefinition`：字段。
+    - `FaultDefinition`：字段。
 
 <!-- ccb-lua-function:FaultDefinition.flag -->
 #### `FaultDefinition:flag(flag_id)` {#faultdefinition-flag}
@@ -7683,9 +7683,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `FaultDefinition`：字段。
+    - `FaultDefinition`：字段。
 
 ### FaultDefinitionOptions
 
@@ -7737,9 +7737,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「adds 故障」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
+    - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
 - **返回值**
-  - `FaultFixDefinition`：字段。
+    - `FaultFixDefinition`：字段。
 
 <!-- ccb-lua-function:FaultFixDefinition.removes_fault -->
 #### `FaultFixDefinition:removes_fault(fault_id)` {#faultfixdefinition-removes_fault}
@@ -7747,9 +7747,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「removes 故障」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
+    - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
 - **返回值**
-  - `FaultFixDefinition`：字段。
+    - `FaultFixDefinition`：字段。
 
 <!-- ccb-lua-function:FaultFixDefinition.requires_skill -->
 #### `FaultFixDefinition:requires_skill(skill_id, level)` {#faultfixdefinition-requires_skill}
@@ -7757,10 +7757,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要技能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `FaultFixDefinition`：字段。
+    - `FaultFixDefinition`：字段。
 
 ### FaultFixDefinitionOptions
 
@@ -7801,10 +7801,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「故障」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `FaultGroupDefinition`：字段。
+    - `FaultGroupDefinition`：字段。
 
 ### FaultGroupDefinitionOptions
 
@@ -7840,9 +7840,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「格挡怪物」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
+    - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
 - **返回值**
-  - `FieldTypeDefinition`：字段。
+    - `FieldTypeDefinition`：字段。
 
 <!-- ccb-lua-function:FieldTypeDefinition.effect -->
 #### `FieldTypeDefinition:effect(one_based_intensity, options)` {#fieldtypedefinition-effect}
@@ -7850,10 +7850,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `one_based_intensity`（`integer`，**必填**）：数值配置：「one based 强度」。
-  - `options`（`FieldEffectOptions`，**必填**）：字段：「选项」。
+    - `one_based_intensity`（`integer`，**必填**）：数值配置：「one based 强度」。
+    - `options`（`FieldEffectOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `FieldTypeDefinition`：字段。
+    - `FieldTypeDefinition`：字段。
 
 <!-- ccb-lua-function:FieldTypeDefinition.immune_monster -->
 #### `FieldTypeDefinition:immune_monster(monster_id)` {#fieldtypedefinition-immune_monster}
@@ -7861,9 +7861,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「immune 怪物」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
+    - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
 - **返回值**
-  - `FieldTypeDefinition`：字段。
+    - `FieldTypeDefinition`：字段。
 
 <!-- ccb-lua-function:FieldTypeDefinition.intensity -->
 #### `FieldTypeDefinition:intensity(options)` {#fieldtypedefinition-intensity}
@@ -7871,9 +7871,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「强度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`FieldIntensityOptions`，**必填**）：字段：「选项」。
+    - `options`（`FieldIntensityOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `FieldTypeDefinition`：字段。
+    - `FieldTypeDefinition`：字段。
 
 ### FieldTypeDefinitionOptions
 
@@ -7933,10 +7933,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加类型」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `ter_furn_id`（`string`，**必填**）：文本或 ID：「ter furn ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `ter_furn_id`（`string`，**必填**）：文本或 ID：「ter furn ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `ForestBiomeComponentDefinition`：字段。
+    - `ForestBiomeComponentDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeComponentDefinition.chance -->
 #### `ForestBiomeComponentDefinition:chance(value)` {#forestbiomecomponentdefinition-chance}
@@ -7944,9 +7944,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `ForestBiomeComponentDefinition`：字段。
+    - `ForestBiomeComponentDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeComponentDefinition.sequence -->
 #### `ForestBiomeComponentDefinition:sequence(value)` {#forestbiomecomponentdefinition-sequence}
@@ -7954,9 +7954,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「sequence」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `ForestBiomeComponentDefinition`：字段。
+    - `ForestBiomeComponentDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeComponentDefinition.type -->
 #### `ForestBiomeComponentDefinition:type(ter_furn_id, weight)` {#forestbiomecomponentdefinition-type}
@@ -7964,10 +7964,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「类型」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `ter_furn_id`（`string`，**必填**）：文本或 ID：「ter furn ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `ter_furn_id`（`string`，**必填**）：文本或 ID：「ter furn ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `ForestBiomeComponentDefinition`：字段。
+    - `ForestBiomeComponentDefinition`：字段。
 
 ### ForestBiomeComponentDefinitionOptions
 
@@ -8006,9 +8006,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加材料」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.add_groundcover -->
 #### `ForestBiomeMapgenDefinition:add_groundcover(ter_id, weight)` {#forestbiomemapgendefinition-add_groundcover}
@@ -8016,10 +8016,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加 groundcover」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `ter_id`（`string`，**必填**）：文本或 ID：「ter ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `ter_id`（`string`，**必填**）：文本或 ID：「ter ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.add_terrain -->
 #### `ForestBiomeMapgenDefinition:add_terrain(value)` {#forestbiomemapgendefinition-add_terrain}
@@ -8027,9 +8027,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加地形」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.add_terrain_furniture -->
 #### `ForestBiomeMapgenDefinition:add_terrain_furniture(ter_id, chance, furniture_table)` {#forestbiomemapgendefinition-add_terrain_furniture}
@@ -8037,11 +8037,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加地形家具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `ter_id`（`string`，**必填**）：文本或 ID：「ter ID」。
-  - `chance`（`integer`，**必填**）：数值配置：「概率」。
-  - `furniture_table`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「家具表」。
+    - `ter_id`（`string`，**必填**）：文本或 ID：「ter ID」。
+    - `chance`（`integer`，**必填**）：数值配置：「概率」。
+    - `furniture_table`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「家具表」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.component -->
 #### `ForestBiomeMapgenDefinition:component(value)` {#forestbiomemapgendefinition-component}
@@ -8049,9 +8049,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「材料」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.components -->
 #### `ForestBiomeMapgenDefinition:components(table)` {#forestbiomemapgendefinition-components}
@@ -8059,9 +8059,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「材料」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `table`（`string[]`，**必填**）：列表数组：「表」。
+    - `table`（`string[]`，**必填**）：列表数组：「表」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.groundcover -->
 #### `ForestBiomeMapgenDefinition:groundcover(ter_id, weight)` {#forestbiomemapgendefinition-groundcover}
@@ -8069,10 +8069,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「groundcover」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `ter_id`（`string|PlatformWeightedEntry[]`，**必填**）：列表数组：「ter ID」。
-  - `weight`（`integer`，可选）：数值配置：「重量」。
+    - `ter_id`（`string|PlatformWeightedEntry[]`，**必填**）：列表数组：「ter ID」。
+    - `weight`（`integer`，可选）：数值配置：「重量」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.item_group -->
 #### `ForestBiomeMapgenDefinition:item_group(value)` {#forestbiomemapgendefinition-item_group}
@@ -8080,9 +8080,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物品分组」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.item_group_chance -->
 #### `ForestBiomeMapgenDefinition:item_group_chance(value)` {#forestbiomemapgendefinition-item_group_chance}
@@ -8090,9 +8090,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物品分组概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.item_spawn_iterations -->
 #### `ForestBiomeMapgenDefinition:item_spawn_iterations(value)` {#forestbiomemapgendefinition-item_spawn_iterations}
@@ -8100,9 +8100,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物品生成 iterations」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.sparseness_adjacency_factor -->
 #### `ForestBiomeMapgenDefinition:sparseness_adjacency_factor(value)` {#forestbiomemapgendefinition-sparseness_adjacency_factor}
@@ -8110,9 +8110,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「sparseness adjacency 系数」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.terrain -->
 #### `ForestBiomeMapgenDefinition:terrain(value)` {#forestbiomemapgendefinition-terrain}
@@ -8120,9 +8120,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地形」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.terrain_furniture -->
 #### `ForestBiomeMapgenDefinition:terrain_furniture(ter_id, chance, furniture_table)` {#forestbiomemapgendefinition-terrain_furniture}
@@ -8130,11 +8130,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地形家具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `ter_id`（`string|table<string, {chance: integer, furniture: PlatformWeightedEntry[]}>`，**必填**）：选项取值：「ter ID」。
-  - `chance`（`integer`，可选）：数值配置：「概率」。
-  - `furniture_table`（`PlatformWeightedEntry[]`，可选）：列表数组：「家具表」。
+    - `ter_id`（`string|table<string, {chance: integer, furniture: PlatformWeightedEntry[]}>`，**必填**）：选项取值：「ter ID」。
+    - `chance`（`integer`，可选）：数值配置：「概率」。
+    - `furniture_table`（`PlatformWeightedEntry[]`，可选）：列表数组：「家具表」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:ForestBiomeMapgenDefinition.terrains -->
 #### `ForestBiomeMapgenDefinition:terrains(table)` {#forestbiomemapgendefinition-terrains}
@@ -8142,9 +8142,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「terrains」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `table`（`string[]`，**必填**）：列表数组：「表」。
+    - `table`（`string[]`，**必填**）：列表数组：「表」。
 - **返回值**
-  - `ForestBiomeMapgenDefinition`：字段。
+    - `ForestBiomeMapgenDefinition`：字段。
 
 ### ForestBiomeMapgenDefinitionOptions
 
@@ -8188,9 +8188,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `FurnitureDefinition`：字段。
+    - `FurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:FurnitureDefinition.on_examine -->
 #### `FurnitureDefinition:on_examine(handler_id)` {#furnituredefinition-on_examine}
@@ -8198,9 +8198,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在查看」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `FurnitureDefinition`：字段。
+    - `FurnitureDefinition`：字段。
 
 ### FurnitureDefinitionOptions
 
@@ -8260,9 +8260,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「wall」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
+    - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
 - **返回值**
-  - `GateDefinition`：字段。
+    - `GateDefinition`：字段。
 
 ### GateDefinitionOptions
 
@@ -8306,9 +8306,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「丢弃」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`HarvestDropOptions`，**必填**）：字段：「选项」。
+    - `options`（`HarvestDropOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `HarvestDefinition`：字段。
+    - `HarvestDefinition`：字段。
 
 <!-- ccb-lua-function:HarvestDefinition.item_fault -->
 #### `HarvestDefinition:item_fault(output, fault_id)` {#harvestdefinition-item_fault}
@@ -8316,10 +8316,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物品故障」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `output`（`string`，**必填**）：文本或 ID：「输出」。
-  - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
+    - `output`（`string`，**必填**）：文本或 ID：「输出」。
+    - `fault_id`（`string`，**必填**）：文本或 ID：「故障 ID」。
 - **返回值**
-  - `HarvestDefinition`：字段。
+    - `HarvestDefinition`：字段。
 
 <!-- ccb-lua-function:HarvestDefinition.item_flag -->
 #### `HarvestDefinition:item_flag(output, flag_id)` {#harvestdefinition-item_flag}
@@ -8327,10 +8327,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物品标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `output`（`string`，**必填**）：文本或 ID：「输出」。
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `output`（`string`，**必填**）：文本或 ID：「输出」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `HarvestDefinition`：字段。
+    - `HarvestDefinition`：字段。
 
 ### HarvestDefinitionOptions
 
@@ -8369,9 +8369,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「技能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
+    - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
 - **返回值**
-  - `HarvestDropTypeDefinition`：字段。
+    - `HarvestDropTypeDefinition`：字段。
 
 ### HarvestDropTypeDefinitionOptions
 
@@ -8415,9 +8415,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「paragraph」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
+    - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
 - **返回值**
-  - `HelpTopicDefinition`：字段。
+    - `HelpTopicDefinition`：字段。
 
 ### HelpTopicDefinitionOptions
 
@@ -8527,11 +8527,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「优先级区域」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `zone_id`（`string`，**必填**）：文本或 ID：「区域 ID」。
-  - `flags`（`string[]`，**必填**）：列表数组：「标记」。
-  - `filthy`（`boolean`，可选）：布尔开关：「filthy」。
+    - `zone_id`（`string`，**必填**）：文本或 ID：「区域 ID」。
+    - `flags`（`string[]`，**必填**）：列表数组：「标记」。
+    - `filthy`（`boolean`，可选）：布尔开关：「filthy」。
 - **返回值**
-  - `ItemCategoryDefinition`：字段。
+    - `ItemCategoryDefinition`：字段。
 
 ### ItemCategoryDefinitionOptions
 
@@ -8572,9 +8572,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「激活状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemActivationEffectsOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemActivationEffectsOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.adjust_measurements -->
 #### `ItemDefinition:adjust_measurements(changes)` {#itemdefinition-adjust_measurements}
@@ -8582,9 +8582,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「调整 measurements」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `changes`（`ItemMeasurementChanges`，**必填**）：字段：「变更内容」。
+    - `changes`（`ItemMeasurementChanges`，**必填**）：字段：「变更内容」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.adjust_melee_damage -->
 #### `ItemDefinition:adjust_melee_damage(changes)` {#itemdefinition-adjust_melee_damage}
@@ -8592,9 +8592,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「调整近战伤害」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `changes`（`ItemMeleeDamageChanges`，**必填**）：字段：「变更内容」。
+    - `changes`（`ItemMeleeDamageChanges`，**必填**）：字段：「变更内容」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.adjust_quality -->
 #### `ItemDefinition:adjust_quality(id, level_offset)` {#itemdefinition-adjust_quality}
@@ -8602,10 +8602,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「调整工具品质」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `level_offset`（`integer`，**必填**）：数值配置：「等级偏移」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `level_offset`（`integer`，**必填**）：数值配置：「等级偏移」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.ammo_pocket -->
 #### `ItemDefinition:ammo_pocket(ammo_type, capacity)` {#itemdefinition-ammo_pocket}
@@ -8613,10 +8613,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「弹药口袋」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `ammo_type`（`string`，**必填**）：文本或 ID：「弹药类型」。
-  - `capacity`（`integer`，**必填**）：数值配置：「容量」。
+    - `ammo_type`（`string`，**必填**）：文本或 ID：「弹药类型」。
+    - `capacity`（`integer`，**必填**）：数值配置：「容量」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.ammunition -->
 #### `ItemDefinition:ammunition(options)` {#itemdefinition-ammunition}
@@ -8624,9 +8624,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「弹药」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemAmmunitionDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemAmmunitionDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.armor -->
 #### `ItemDefinition:armor(options)` {#itemdefinition-armor}
@@ -8634,9 +8634,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 开启物品的护甲属性并设置保暖、最大穿戴件数等基础参数。
 
 - **参数**
-  - `options`（`ArmorDefinitionOptions`，可选）：可选配置表（`warmth` 默认 `0`）；整个表都可以省略。
+    - `options`（`ArmorDefinitionOptions`，可选）：可选配置表（`warmth` 默认 `0`）；整个表都可以省略。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 - **常见用法**（开启护甲并设置保暖）
 
   ```lua
@@ -8649,9 +8649,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 为护甲添加一组身体部位的防护参数（会自动开启护甲标记，可多次调用）。
 
 - **参数**
-  - `options`（`ArmorPortionDefinitionOptions`，**必填**）：部位防护表，`covers` 必填；累赘度、覆盖率、厚度和环境防护不填默认 `0`。
+    - `options`（`ArmorPortionDefinitionOptions`，**必填**）：部位防护表，`covers` 必填；累赘度、覆盖率、厚度和环境防护不填默认 `0`。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 - **常见用法**（配置躯干部位防护参数）
 
   ```lua
@@ -8669,9 +8669,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「assemble 弹药 belt」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `belt`（`string`，**必填**）：文本或 ID：「belt」。
+    - `belt`（`string`，**必填**）：文本或 ID：「belt」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.book -->
 #### `ItemDefinition:book(options)` {#itemdefinition-book}
@@ -8679,9 +8679,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「书籍」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`BookDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`BookDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.capture_creature -->
 #### `ItemDefinition:capture_creature(max_size)` {#itemdefinition-capture_creature}
@@ -8689,9 +8689,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「capture 生物」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `max_size`（`'TINY'|'SMALL'|'MEDIUM'|'LARGE'|'HUGE'`，**必填**）：选项取值：「最大大小」。
+    - `max_size`（`'TINY'|'SMALL'|'MEDIUM'|'LARGE'|'HUGE'`，**必填**）：选项取值：「最大大小」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.cast_spell -->
 #### `ItemDefinition:cast_spell(options)` {#itemdefinition-cast_spell}
@@ -8699,9 +8699,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「施放法术」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemSpellUseOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemSpellUseOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.cast_spell_on_expiry -->
 #### `ItemDefinition:cast_spell_on_expiry(options)` {#itemdefinition-cast_spell_on_expiry}
@@ -8709,9 +8709,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「施放法术在 expiry」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemSpellUseOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemSpellUseOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.clear_flags -->
 #### `ItemDefinition:clear_flags()` {#itemdefinition-clear_flags}
@@ -8719,9 +8719,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「清除标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.clear_melee_damage -->
 #### `ItemDefinition:clear_melee_damage()` {#itemdefinition-clear_melee_damage}
@@ -8729,9 +8729,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「清除近战伤害」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.clear_mounted_charge -->
 #### `ItemDefinition:clear_mounted_charge()` {#itemdefinition-clear_mounted_charge}
@@ -8739,9 +8739,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「清除骑乘中充能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.clear_tick_actions -->
 #### `ItemDefinition:clear_tick_actions()` {#itemdefinition-clear_tick_actions}
@@ -8749,9 +8749,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「清除结算动作」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.clear_use_actions -->
 #### `ItemDefinition:clear_use_actions()` {#itemdefinition-clear_use_actions}
@@ -8759,9 +8759,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「清除使用动作」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.comestible -->
 #### `ItemDefinition:comestible(options)` {#itemdefinition-comestible}
@@ -8769,9 +8769,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「食品」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ComestibleDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`ComestibleDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.conditional_names -->
 #### `ItemDefinition:conditional_names(rules)` {#itemdefinition-conditional_names}
@@ -8779,9 +8779,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条件 names」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `rules`（`ItemConditionalName[]`，**必填**）：列表数组：「规则」。
+    - `rules`（`ItemConditionalName[]`，**必填**）：列表数组：「规则」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.container_pocket -->
 #### `ItemDefinition:container_pocket(options)` {#itemdefinition-container_pocket}
@@ -8789,9 +8789,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给物品缝上一个储物口袋（按调用顺序追加）。
 
 - **参数**
-  - `options`（`ItemContainerPocketOptions`，**必填**）：口袋配置表，`max_volume_ml` 与 `max_weight_milligrams` 必填；`moves` 默认 `100`。
+    - `options`（`ItemContainerPocketOptions`，**必填**）：口袋配置表，`max_volume_ml` 与 `max_weight_milligrams` 必填；`moves` 默认 `100`。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 - **常见用法**（给物品缝上密封水囊口袋）
 
   ```lua
@@ -8810,9 +8810,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「deploy appliance」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `base_item`（`string`，**必填**）：文本或 ID：「基础物品」。
+    - `base_item`（`string`，**必填**）：文本或 ID：「基础物品」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.deploy_furniture -->
 #### `ItemDefinition:deploy_furniture(furniture_id)` {#itemdefinition-deploy_furniture}
@@ -8820,9 +8820,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「deploy 家具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
+    - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.deploy_monster -->
 #### `ItemDefinition:deploy_monster(options)` {#itemdefinition-deploy_monster}
@@ -8830,9 +8830,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「deploy 怪物」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemMonsterDeploymentOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemMonsterDeploymentOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.fault -->
 #### `ItemDefinition:fault(id, weight)` {#itemdefinition-fault}
@@ -8840,10 +8840,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「故障」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.fault_group -->
 #### `ItemDefinition:fault_group(id, options)` {#itemdefinition-fault_group}
@@ -8851,10 +8851,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「故障分组」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `options`（`ItemFaultGroupOptions`，**必填**）：字段：「选项」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `options`（`ItemFaultGroupOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.file_storage_pocket -->
 #### `ItemDefinition:file_storage_pocket(options)` {#itemdefinition-file_storage_pocket}
@@ -8862,9 +8862,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给物品添加一个电子存储口袋。
 
 - **参数**
-  - `options`（`ItemFileStoragePocketOptions`，**必填**）：电子存储表，`memory_kb` 必填且不能为负数。
+    - `options`（`ItemFileStoragePocketOptions`，**必填**）：电子存储表，`memory_kb` 必填且不能为负数。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 - **常见用法**（添加电子存储空间）
 
   ```lua
@@ -8882,9 +8882,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「firestarter」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemFirestarterOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemFirestarterOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.flag -->
 #### `ItemDefinition:flag(id)` {#itemdefinition-flag}
@@ -8892,9 +8892,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.heal -->
 #### `ItemDefinition:heal(options)` {#itemdefinition-heal}
@@ -8902,9 +8902,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「治疗」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemHealingOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemHealingOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.link_cable -->
 #### `ItemDefinition:link_cable(options)` {#itemdefinition-link_cable}
@@ -8912,9 +8912,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「link cable」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemCableLinkOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemCableLinkOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.magazine_ammo -->
 #### `ItemDefinition:magazine_ammo(ammo_type, capacity)` {#itemdefinition-magazine_ammo}
@@ -8922,10 +8922,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「弹匣弹药」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `ammo_type`（`string`，**必填**）：文本或 ID：「弹药类型」。
-  - `capacity`（`integer`，**必填**）：数值配置：「容量」。
+    - `ammo_type`（`string`，**必填**）：文本或 ID：「弹药类型」。
+    - `capacity`（`integer`，**必填**）：数值配置：「容量」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.magazine_capacity -->
 #### `ItemDefinition:magazine_capacity(capacity)` {#itemdefinition-magazine_capacity}
@@ -8933,9 +8933,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「弹匣容量」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `capacity`（`integer`，**必填**）：数值配置：「容量」。
+    - `capacity`（`integer`，**必填**）：数值配置：「容量」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.magazine_pocket -->
 #### `ItemDefinition:magazine_pocket(options)` {#itemdefinition-magazine_pocket}
@@ -8943,9 +8943,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给物品添加一个弹匣或弹药槽口袋。
 
 - **参数**
-  - `options`（`ItemMagazinePocketOptions`，**必填**）：弹匣口袋表，`ammo_capacities` 必填且至少含一种正整数弹药容量。
+    - `options`（`ItemMagazinePocketOptions`，**必填**）：弹匣口袋表，`ammo_capacities` 必填且至少含一种正整数弹药容量。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 - **常见用法**（添加手枪弹匣槽）
 
   ```lua
@@ -8962,9 +8962,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「弹匣 well」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`MagazineWellDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`MagazineWellDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.martial_arts_manual -->
 #### `ItemDefinition:martial_arts_manual()` {#itemdefinition-martial_arts_manual}
@@ -8972,9 +8972,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「武术 arts manual」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.mass_grams -->
 #### `ItemDefinition:mass_grams(grams)` {#itemdefinition-mass_grams}
@@ -8982,9 +8982,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置物品重量（单位：克），必须为非负整数。
 
 - **参数**
-  - `grams`（`integer`，**必填**）：重量克数（`>= 0`）。
+    - `grams`（`integer`，**必填**）：重量克数（`>= 0`）。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 
 <!-- ccb-lua-function:ItemDefinition.mass_milligrams -->
 #### `ItemDefinition:mass_milligrams(milligrams)` {#itemdefinition-mass_milligrams}
@@ -8992,9 +8992,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「重量毫克」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `milligrams`（`integer`，**必填**）：数值配置：「毫克」。
+    - `milligrams`（`integer`，**必填**）：数值配置：「毫克」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.material -->
 #### `ItemDefinition:material(id, portions)` {#itemdefinition-material}
@@ -9002,10 +9002,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给物品添加一种材质及份数（可多次调用叠加复合材质）。
 
 - **参数**
-  - `id`（`string`，**必填**）：材质 ID（如 `"steel"`、`"cotton"`）。
-  - `portions`（`integer`，**必填**）：材质份数（正整数）。
+    - `id`（`string`，**必填**）：材质 ID（如 `"steel"`、`"cotton"`）。
+    - `portions`（`integer`，**必填**）：材质份数（正整数）。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 
 <!-- ccb-lua-function:ItemDefinition.melee_damage -->
 #### `ItemDefinition:melee_damage(damage_type, amount)` {#itemdefinition-melee_damage}
@@ -9013,10 +9013,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「近战伤害」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.message_on_use -->
 #### `ItemDefinition:message_on_use(options)` {#itemdefinition-message_on_use}
@@ -9024,9 +9024,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「消息在使用」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemUseMessageOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemUseMessageOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.mounted_charge -->
 #### `ItemDefinition:mounted_charge(options)` {#itemdefinition-mounted_charge}
@@ -9034,9 +9034,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「骑乘中充能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemMountedChargeOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemMountedChargeOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.music_on_tick -->
 #### `ItemDefinition:music_on_tick(options)` {#itemdefinition-music_on_tick}
@@ -9044,9 +9044,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「音乐在结算」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemTickMusicOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemTickMusicOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.native_on_expiry -->
 #### `ItemDefinition:native_on_expiry(action)` {#itemdefinition-native_on_expiry}
@@ -9054,9 +9054,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「原生在 expiry」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `action`（`string`，**必填**）：文本或 ID：「动作」。
+    - `action`（`string`，**必填**）：文本或 ID：「动作」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.native_on_tick -->
 #### `ItemDefinition:native_on_tick(action)` {#itemdefinition-native_on_tick}
@@ -9064,9 +9064,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「原生在结算」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `action`（`string`，**必填**）：文本或 ID：「动作」。
+    - `action`（`string`，**必填**）：文本或 ID：「动作」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.native_use -->
 #### `ItemDefinition:native_use(action)` {#itemdefinition-native_use}
@@ -9074,9 +9074,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「原生使用」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `action`（`string`，**必填**）：文本或 ID：「动作」。
+    - `action`（`string`，**必填**）：文本或 ID：「动作」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.on_consume -->
 #### `ItemDefinition:on_consume(handler_id, label)` {#itemdefinition-on_consume}
@@ -9084,10 +9084,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在消耗」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
-  - `label`（`string`，可选）：文本或 ID：「标签」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `label`（`string`，可选）：文本或 ID：「标签」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.on_tick -->
 #### `ItemDefinition:on_tick(handler_id)` {#itemdefinition-on_tick}
@@ -9095,9 +9095,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在结算」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.on_use -->
 #### `ItemDefinition:on_use(handler_id, label, description, options)` {#itemdefinition-on_use}
@@ -9105,12 +9105,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 绑定玩家使用该物品时执行的 Lua 回调函数。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：已通过 `ccb.runtime.handler` 注册的回调 ID，不能为空字符串。
-  - `label`（`string|LocalizedText`，可选）：动作菜单里显示的按钮文字；不填时默认直接显示 `handler_id`。
-  - `description`（`string|LocalizedText`，可选）：可选的动作说明文字。
-  - `options`（`ItemUseActionOptions`，可选）：可选扩展选项表（例如自定义动作 ID）。
+    - `handler_id`（`string`，**必填**）：已通过 `ccb.runtime.handler` 注册的回调 ID，不能为空字符串。
+    - `label`（`string|LocalizedText`，可选）：动作菜单里显示的按钮文字；不填时默认直接显示 `handler_id`。
+    - `description`（`string|LocalizedText`，可选）：可选的动作说明文字。
+    - `options`（`ItemUseActionOptions`，可选）：可选扩展选项表（例如自定义动作 ID）。
 - **返回值**
-  - 返回当前 `ItemDefinition` 自身，方便继续链式调用。
+    - 返回当前 `ItemDefinition` 自身，方便继续链式调用。
 - **常见用法**（给物品绑定点击使用回调）
 
   ```lua
@@ -9123,9 +9123,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「passive 附魔」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `enchantment_id`（`string`，**必填**）：文本或 ID：「附魔 ID」。
+    - `enchantment_id`（`string`，**必填**）：文本或 ID：「附魔 ID」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.place_trap -->
 #### `ItemDefinition:place_trap(options)` {#itemdefinition-place_trap}
@@ -9133,9 +9133,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地点陷阱」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemTrapPlacementOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemTrapPlacementOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.play_instrument -->
 #### `ItemDefinition:play_instrument()` {#itemdefinition-play_instrument}
@@ -9143,9 +9143,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「播放 instrument」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.price_cents -->
 #### `ItemDefinition:price_cents(cents)` {#itemdefinition-price_cents}
@@ -9153,9 +9153,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置物品灾前价格（单位：美分），必须为非负整数。
 
 - **参数**
-  - `cents`（`integer`，**必填**）：价格美分数（`>= 0`）。
+    - `cents`（`integer`，**必填**）：价格美分数（`>= 0`）。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 
 <!-- ccb-lua-function:ItemDefinition.price_postapoc_cents -->
 #### `ItemDefinition:price_postapoc_cents(cents)` {#itemdefinition-price_postapoc_cents}
@@ -9163,9 +9163,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「价格 postapoc cents」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `cents`（`integer`，**必填**）：数值配置：「cents」。
+    - `cents`（`integer`，**必填**）：数值配置：「cents」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.quality -->
 #### `ItemDefinition:quality(id, level, speed)` {#itemdefinition-quality}
@@ -9173,11 +9173,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给物品赋予工具品质（例如 3 级切割 `"CUT"`）。
 
 - **参数**
-  - `id`（`string`，**必填**）：工具品质 ID。
-  - `level`（`integer`，**必填**）：品质等级整数。
-  - `speed`（`number`，可选）：可选的作业速度倍率，不填时默认 `1.0`。
+    - `id`（`string`，**必填**）：工具品质 ID。
+    - `level`（`integer`，**必填**）：品质等级整数。
+    - `speed`（`number`，可选）：可选的作业速度倍率，不填时默认 `1.0`。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 - **常见用法**（赋予物品 3 级切割工具品质）
 
   ```lua
@@ -9191,10 +9191,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「替换材质」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `original`（`string`，**必填**）：文本或 ID：「original」。
-  - `replacement`（`string`，**必填**）：文本或 ID：「replacement」。
+    - `original`（`string`，**必填**）：文本或 ID：「original」。
+    - `replacement`（`string`，**必填**）：文本或 ID：「replacement」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.reveal_map -->
 #### `ItemDefinition:reveal_map(options)` {#itemdefinition-reveal_map}
@@ -9202,9 +9202,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「reveal 地图」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemMapRevealOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemMapRevealOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.sound_on_tick -->
 #### `ItemDefinition:sound_on_tick(options)` {#itemdefinition-sound_on_tick}
@@ -9212,9 +9212,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「音效在结算」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemTickSoundOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemTickSoundOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.teach_spells -->
 #### `ItemDefinition:teach_spells(spells)` {#itemdefinition-teach_spells}
@@ -9222,9 +9222,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「teach 法术」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `spells`（`string[]`，**必填**）：列表数组：「法术」。
+    - `spells`（`string[]`，**必填**）：列表数组：「法术」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.throw_correction -->
 #### `ItemDefinition:throw_correction(options)` {#itemdefinition-throw_correction}
@@ -9232,9 +9232,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「投掷 correction」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemThrowCorrection`，可选）：字段：「选项」。
+    - `options`（`ItemThrowCorrection`，可选）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.throwing_damage -->
 #### `ItemDefinition:throwing_damage(entries)` {#itemdefinition-throwing_damage}
@@ -9242,9 +9242,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「throwing 伤害」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `entries`（`ItemDamageEntry[]`，**必填**）：列表数组：「条目」。
+    - `entries`（`ItemDamageEntry[]`，**必填**）：列表数组：「条目」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.tool -->
 #### `ItemDefinition:tool(options)` {#itemdefinition-tool}
@@ -9252,9 +9252,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ToolDefinitionOptions`，可选）：字段：「选项」。
+    - `options`（`ToolDefinitionOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.transform_into -->
 #### `ItemDefinition:transform_into(result)` {#itemdefinition-transform_into}
@@ -9262,9 +9262,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「变形 into」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `result`（`ItemTransformationOptions`，**必填**）：字段：「结果」。
+    - `result`（`ItemTransformationOptions`，**必填**）：字段：「结果」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.transform_on_tick -->
 #### `ItemDefinition:transform_on_tick(options)` {#itemdefinition-transform_on_tick}
@@ -9272,9 +9272,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「变形在结算」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemUseTransformationOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemUseTransformationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.transform_on_use -->
 #### `ItemDefinition:transform_on_use(options)` {#itemdefinition-transform_on_use}
@@ -9282,9 +9282,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「变形在使用」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemUseTransformationOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemUseTransformationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.variants -->
 #### `ItemDefinition:variants(variants)` {#itemdefinition-variants}
@@ -9292,9 +9292,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「variants」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `variants`（`ItemVariantDefinitionOptions[]`，**必填**）：列表数组：「variants」。
+    - `variants`（`ItemVariantDefinitionOptions[]`，**必填**）：列表数组：「variants」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.vitamin -->
 #### `ItemDefinition:vitamin(vitamin_id, amount)` {#itemdefinition-vitamin}
@@ -9302,10 +9302,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「维生素」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `vitamin_id`（`string`，**必填**）：文本或 ID：「维生素 ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `vitamin_id`（`string`，**必填**）：文本或 ID：「维生素 ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `ItemDefinition`：字段。
+    - `ItemDefinition`：字段。
 
 <!-- ccb-lua-function:ItemDefinition.volume_ml -->
 #### `ItemDefinition:volume_ml(milliliters)` {#itemdefinition-volume_ml}
@@ -9313,9 +9313,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 设置物品体积（单位：毫升），必须为非负整数。
 
 - **参数**
-  - `milliliters`（`integer`，**必填**）：数值配置：「milliliters」。
+    - `milliliters`（`integer`，**必填**）：数值配置：「milliliters」。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 
 ### ItemDefinitionOptions
 
@@ -9398,9 +9398,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条目」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`ItemGroupEntryOptions`，**必填**）：字段：「选项」。
+    - `options`（`ItemGroupEntryOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `ItemGroupDefinition`：字段。
+    - `ItemGroupDefinition`：字段。
 
 <!-- ccb-lua-function:ItemGroupDefinition.group -->
 #### `ItemGroupDefinition:group(group_id, probability)` {#itemgroupdefinition-group}
@@ -9408,10 +9408,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「分组」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
-  - `probability`（`integer`，可选）：数值配置：「probability」。
+    - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
+    - `probability`（`integer`，可选）：数值配置：「probability」。
 - **返回值**
-  - `ItemGroupDefinition`：字段。
+    - `ItemGroupDefinition`：字段。
 
 <!-- ccb-lua-function:ItemGroupDefinition.item -->
 #### `ItemGroupDefinition:item(item_id, probability, variant)` {#itemgroupdefinition-item}
@@ -9419,11 +9419,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物品」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `probability`（`integer`，可选）：数值配置：「probability」。
-  - `variant`（`string`，可选）：文本或 ID：「variant」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `probability`（`integer`，可选）：数值配置：「probability」。
+    - `variant`（`string`，可选）：文本或 ID：「variant」。
 - **返回值**
-  - `ItemGroupDefinition`：字段。
+    - `ItemGroupDefinition`：字段。
 
 ### ItemGroupDefinitionOptions
 
@@ -9515,9 +9515,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「conflicts 带」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `JsonFlagDefinition`：字段。
+    - `JsonFlagDefinition`：字段。
 
 ### JsonFlagDefinitionOptions
 
@@ -9604,9 +9604,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「cannot 施放条件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `MagicTypeDefinition`：字段。
+    - `MagicTypeDefinition`：字段。
 
 <!-- ccb-lua-function:MagicTypeDefinition.casting_experience -->
 #### `MagicTypeDefinition:casting_experience(handler_id)` {#magictypedefinition-casting_experience}
@@ -9614,9 +9614,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「casting experience」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MagicTypeDefinition`：字段。
+    - `MagicTypeDefinition`：字段。
 
 <!-- ccb-lua-function:MagicTypeDefinition.failure_chance -->
 #### `MagicTypeDefinition:failure_chance(handler_id)` {#magictypedefinition-failure_chance}
@@ -9624,9 +9624,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「failure 概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MagicTypeDefinition`：字段。
+    - `MagicTypeDefinition`：字段。
 
 <!-- ccb-lua-function:MagicTypeDefinition.failure_cost -->
 #### `MagicTypeDefinition:failure_cost(handler_id)` {#magictypedefinition-failure_cost}
@@ -9634,9 +9634,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「failure 消耗」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MagicTypeDefinition`：字段。
+    - `MagicTypeDefinition`：字段。
 
 <!-- ccb-lua-function:MagicTypeDefinition.failure_experience -->
 #### `MagicTypeDefinition:failure_experience(handler_id)` {#magictypedefinition-failure_experience}
@@ -9644,9 +9644,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「failure experience」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MagicTypeDefinition`：字段。
+    - `MagicTypeDefinition`：字段。
 
 <!-- ccb-lua-function:MagicTypeDefinition.on_failure -->
 #### `MagicTypeDefinition:on_failure(handler_id)` {#magictypedefinition-on_failure}
@@ -9654,9 +9654,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在 failure」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MagicTypeDefinition`：字段。
+    - `MagicTypeDefinition`：字段。
 
 <!-- ccb-lua-function:MagicTypeDefinition.progression -->
 #### `MagicTypeDefinition:progression(level_for_experience_handler, experience_for_level_handler)` {#magictypedefinition-progression}
@@ -9664,10 +9664,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「进度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `level_for_experience_handler`（`string`，**必填**）：文本或 ID：「等级对应 experience 回调」。
-  - `experience_for_level_handler`（`string`，**必填**）：文本或 ID：「experience 对应等级回调」。
+    - `level_for_experience_handler`（`string`，**必填**）：文本或 ID：「等级对应 experience 回调」。
+    - `experience_for_level_handler`（`string`，**必填**）：文本或 ID：「experience 对应等级回调」。
 - **返回值**
-  - `MagicTypeDefinition`：字段。
+    - `MagicTypeDefinition`：字段。
 
 ### MagicTypeDefinitionOptions
 
@@ -9710,10 +9710,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「额外」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `map_extra_id`（`string`，**必填**）：文本或 ID：「地图额外 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `map_extra_id`（`string`，**必填**）：文本或 ID：「地图额外 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `MapExtraCollectionDefinition`：字段。
+    - `MapExtraCollectionDefinition`：字段。
 
 ### MapExtraCollectionDefinitionOptions
 
@@ -9750,9 +9750,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `MapExtraDefinition`：字段。
+    - `MapExtraDefinition`：字段。
 
 ### MapExtraDefinitionOptions
 
@@ -9867,10 +9867,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「自动学会」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `MartialArtDefinition`：字段。
+    - `MartialArtDefinition`：字段。
 
 <!-- ccb-lua-function:MartialArtDefinition.on -->
 #### `MartialArtDefinition:on(phase, handler_id)` {#martialartdefinition-on}
@@ -9878,10 +9878,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `phase`（`CcbMartialArtPhase`，**必填**）：字段：「阶段」。
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `phase`（`CcbMartialArtPhase`，**必填**）：字段：「阶段」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MartialArtDefinition`：字段。
+    - `MartialArtDefinition`：字段。
 
 <!-- ccb-lua-function:MartialArtDefinition.technique -->
 #### `MartialArtDefinition:technique(technique_id)` {#martialartdefinition-technique}
@@ -9889,9 +9889,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「招式」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `technique_id`（`string`，**必填**）：文本或 ID：「招式 ID」。
+    - `technique_id`（`string`，**必填**）：文本或 ID：「招式 ID」。
 - **返回值**
-  - `MartialArtDefinition`：字段。
+    - `MartialArtDefinition`：字段。
 
 <!-- ccb-lua-function:MartialArtDefinition.weapon -->
 #### `MartialArtDefinition:weapon(item_id)` {#martialartdefinition-weapon}
@@ -9899,9 +9899,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「武器」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
 - **返回值**
-  - `MartialArtDefinition`：字段。
+    - `MartialArtDefinition`：字段。
 
 <!-- ccb-lua-function:MartialArtDefinition.weapon_category -->
 #### `MartialArtDefinition:weapon_category(category_id)` {#martialartdefinition-weapon_category}
@@ -9909,9 +9909,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「武器分类」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `category_id`（`string`，**必填**）：文本或 ID：「分类 ID」。
+    - `category_id`（`string`，**必填**）：文本或 ID：「分类 ID」。
 - **返回值**
-  - `MartialArtDefinition`：字段。
+    - `MartialArtDefinition`：字段。
 
 ### MartialArtDefinitionOptions
 
@@ -9964,14 +9964,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「burn」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `intensity`（`integer`，**必填**）：数值配置：「强度」。
-  - `immune`（`boolean`，**必填**）：布尔开关：「immune」。
-  - `volume_ml_per_turn`（`integer`，**必填**）：数值配置：「体积毫升 per 回合」。
-  - `fuel`（`number`，**必填**）：数值配置：「燃料」。
-  - `smoke`（`number`，**必填**）：数值配置：「smoke」。
-  - `burned`（`number`，**必填**）：数值配置：「burned」。
+    - `intensity`（`integer`，**必填**）：数值配置：「强度」。
+    - `immune`（`boolean`，**必填**）：布尔开关：「immune」。
+    - `volume_ml_per_turn`（`integer`，**必填**）：数值配置：「体积毫升 per 回合」。
+    - `fuel`（`number`，**必填**）：数值配置：「燃料」。
+    - `smoke`（`number`，**必填**）：数值配置：「smoke」。
+    - `burned`（`number`，**必填**）：数值配置：「burned」。
 - **返回值**
-  - `MaterialDefinition`：字段。
+    - `MaterialDefinition`：字段。
 
 <!-- ccb-lua-function:MaterialDefinition.burn_product -->
 #### `MaterialDefinition:burn_product(item_id, efficiency)` {#materialdefinition-burn_product}
@@ -9979,10 +9979,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「burn product」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `efficiency`（`number`，**必填**）：数值配置：「efficiency」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `efficiency`（`number`，**必填**）：数值配置：「efficiency」。
 - **返回值**
-  - `MaterialDefinition`：字段。
+    - `MaterialDefinition`：字段。
 
 <!-- ccb-lua-function:MaterialDefinition.damage_adjective -->
 #### `MaterialDefinition:damage_adjective(level, text)` {#materialdefinition-damage_adjective}
@@ -9990,10 +9990,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「伤害 adjective」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
-  - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
 - **返回值**
-  - `MaterialDefinition`：字段。
+    - `MaterialDefinition`：字段。
 
 <!-- ccb-lua-function:MaterialDefinition.fuel -->
 #### `MaterialDefinition:fuel(energy_kilojoules, pump_terrain, perpetual)` {#materialdefinition-fuel}
@@ -10001,11 +10001,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「燃料」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `energy_kilojoules`（`integer`，**必填**）：数值配置：「能量 kilojoules」。
-  - `pump_terrain`（`string`，可选）：文本或 ID：「pump 地形」。
-  - `perpetual`（`boolean`，可选）：布尔开关：「perpetual」。
+    - `energy_kilojoules`（`integer`，**必填**）：数值配置：「能量 kilojoules」。
+    - `pump_terrain`（`string`，可选）：文本或 ID：「pump 地形」。
+    - `perpetual`（`boolean`，可选）：布尔开关：「perpetual」。
 - **返回值**
-  - `MaterialDefinition`：字段。
+    - `MaterialDefinition`：字段。
 
 <!-- ccb-lua-function:MaterialDefinition.fuel_explosion -->
 #### `MaterialDefinition:fuel_explosion(chance_hot, chance_cold, factor, fiery, size_factor)` {#materialdefinition-fuel_explosion}
@@ -10013,13 +10013,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「燃料爆炸」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `chance_hot`（`integer`，**必填**）：数值配置：「概率 hot」。
-  - `chance_cold`（`integer`，**必填**）：数值配置：「概率 cold」。
-  - `factor`（`number`，**必填**）：数值配置：「系数」。
-  - `fiery`（`boolean`，**必填**）：布尔开关：「fiery」。
-  - `size_factor`（`number`，**必填**）：数值配置：「大小系数」。
+    - `chance_hot`（`integer`，**必填**）：数值配置：「概率 hot」。
+    - `chance_cold`（`integer`，**必填**）：数值配置：「概率 cold」。
+    - `factor`（`number`，**必填**）：数值配置：「系数」。
+    - `fiery`（`boolean`，**必填**）：布尔开关：「fiery」。
+    - `size_factor`（`number`，**必填**）：数值配置：「大小系数」。
 - **返回值**
-  - `MaterialDefinition`：字段。
+    - `MaterialDefinition`：字段。
 
 <!-- ccb-lua-function:MaterialDefinition.resistance -->
 #### `MaterialDefinition:resistance(damage_type_id, amount)` {#materialdefinition-resistance}
@@ -10027,10 +10027,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「抗性」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type_id`（`string`，**必填**）：文本或 ID：「伤害类型 ID」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `damage_type_id`（`string`，**必填**）：文本或 ID：「伤害类型 ID」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `MaterialDefinition`：字段。
+    - `MaterialDefinition`：字段。
 
 <!-- ccb-lua-function:MaterialDefinition.vitamin -->
 #### `MaterialDefinition:vitamin(vitamin_id, amount)` {#materialdefinition-vitamin}
@@ -10038,10 +10038,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「维生素」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `vitamin_id`（`string`，**必填**）：文本或 ID：「维生素 ID」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `vitamin_id`（`string`，**必填**）：文本或 ID：「维生素 ID」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `MaterialDefinition`：字段。
+    - `MaterialDefinition`：字段。
 
 ### MaterialDefinitionOptions
 
@@ -10126,9 +10126,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「失败带」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MissionDefinition`：字段。
+    - `MissionDefinition`：字段。
 
 <!-- ccb-lua-function:MissionDefinition.finish_with -->
 #### `MissionDefinition:finish_with(handler_id)` {#missiondefinition-finish_with}
@@ -10136,9 +10136,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「完成带」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MissionDefinition`：字段。
+    - `MissionDefinition`：字段。
 
 <!-- ccb-lua-function:MissionDefinition.reward -->
 #### `MissionDefinition:reward(value, item, quantity_variable)` {#missiondefinition-reward}
@@ -10146,11 +10146,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「reward」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`number`，**必填**）：数值配置：「值」。
-  - `item`（`string`，**必填**）：文本或 ID：「物品」。
-  - `quantity_variable`（`string`，可选）：文本或 ID：「数量变量」。
+    - `value`（`number`，**必填**）：数值配置：「值」。
+    - `item`（`string`，**必填**）：文本或 ID：「物品」。
+    - `quantity_variable`（`string`，可选）：文本或 ID：「数量变量」。
 - **返回值**
-  - `MissionDefinition`：字段。
+    - `MissionDefinition`：字段。
 
 <!-- ccb-lua-function:MissionDefinition.start_with -->
 #### `MissionDefinition:start_with(handler_id)` {#missiondefinition-start_with}
@@ -10158,9 +10158,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「开始带」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MissionDefinition`：字段。
+    - `MissionDefinition`：字段。
 
 ### MissionDefinitionOptions
 
@@ -10245,9 +10245,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「近战」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`MonsterMeleeAttackOptions`，**必填**）：字段：「选项」。
+    - `options`（`MonsterMeleeAttackOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MonsterAttackDefinition`：字段。
+    - `MonsterAttackDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterAttackDefinition.on_hit -->
 #### `MonsterAttackDefinition:on_hit(handler_id)` {#monsterattackdefinition-on_hit}
@@ -10255,9 +10255,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在 hit」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MonsterAttackDefinition`：字段。
+    - `MonsterAttackDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterAttackDefinition.policy -->
 #### `MonsterAttackDefinition:policy(handler_id)` {#monsterattackdefinition-policy}
@@ -10265,9 +10265,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「策略」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MonsterAttackDefinition`：字段。
+    - `MonsterAttackDefinition`：字段。
 
 ### MonsterAttackDefinitionOptions
 
@@ -10322,9 +10322,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「愤怒触发」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
+    - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.armor -->
 #### `MonsterDefinition:armor(damage_type, amount)` {#monsterdefinition-armor}
@@ -10332,10 +10332,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「护甲」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.attack -->
 #### `MonsterDefinition:attack(attack_id, cooldown)` {#monsterdefinition-attack}
@@ -10343,10 +10343,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「攻击」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `attack_id`（`string`，**必填**）：文本或 ID：「攻击 ID」。
-  - `cooldown`（`number`，可选）：数值配置：「冷却」。
+    - `attack_id`（`string`，**必填**）：文本或 ID：「攻击 ID」。
+    - `cooldown`（`number`，可选）：数值配置：「冷却」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.category -->
 #### `MonsterDefinition:category(category)` {#monsterdefinition-category}
@@ -10354,9 +10354,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「分类」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `category`（`string`，**必填**）：文本或 ID：「分类」。
+    - `category`（`string`，**必填**）：文本或 ID：「分类」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.emission -->
 #### `MonsterDefinition:emission(emission_id, interval_turns)` {#monsterdefinition-emission}
@@ -10364,10 +10364,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「释放物」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `emission_id`（`string`，**必填**）：文本或 ID：「释放物 ID」。
-  - `interval_turns`（`integer`，**必填**）：数值配置：「间隔回合数」。
+    - `emission_id`（`string`，**必填**）：文本或 ID：「释放物 ID」。
+    - `interval_turns`（`integer`，**必填**）：数值配置：「间隔回合数」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.fear_trigger -->
 #### `MonsterDefinition:fear_trigger(trigger)` {#monsterdefinition-fear_trigger}
@@ -10375,9 +10375,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「恐惧触发」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
+    - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.flag -->
 #### `MonsterDefinition:flag(flag_id)` {#monsterdefinition-flag}
@@ -10385,9 +10385,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.goal -->
 #### `MonsterDefinition:goal(behavior_id)` {#monsterdefinition-goal}
@@ -10395,9 +10395,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「goal」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `behavior_id`（`string`，**必填**）：文本或 ID：「行为 ID」。
+    - `behavior_id`（`string`，**必填**）：文本或 ID：「行为 ID」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.ignore_scent -->
 #### `MonsterDefinition:ignore_scent(scent_id)` {#monsterdefinition-ignore_scent}
@@ -10405,9 +10405,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「ignore scent」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `scent_id`（`string`，**必填**）：文本或 ID：「scent ID」。
+    - `scent_id`（`string`，**必填**）：文本或 ID：「scent ID」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.material -->
 #### `MonsterDefinition:material(material_id, portions)` {#monsterdefinition-material}
@@ -10415,10 +10415,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「材质」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `material_id`（`string`，**必填**）：文本或 ID：「材质 ID」。
-  - `portions`（`integer`，可选）：数值配置：「portions」。
+    - `material_id`（`string`，**必填**）：文本或 ID：「材质 ID」。
+    - `portions`（`integer`，可选）：数值配置：「portions」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.melee_damage -->
 #### `MonsterDefinition:melee_damage(damage_type, amount, armor_penetration)` {#monsterdefinition-melee_damage}
@@ -10426,11 +10426,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「近战伤害」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
-  - `armor_penetration`（`number`，可选）：数值配置：「护甲 penetration」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `armor_penetration`（`number`，可选）：数值配置：「护甲 penetration」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.on_attack -->
 #### `MonsterDefinition:on_attack(handler_id)` {#monsterdefinition-on_attack}
@@ -10438,9 +10438,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在攻击」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.on_death -->
 #### `MonsterDefinition:on_death(handler_id)` {#monsterdefinition-on_death}
@@ -10448,9 +10448,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在死亡」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.placate_trigger -->
 #### `MonsterDefinition:placate_trigger(trigger)` {#monsterdefinition-placate_trigger}
@@ -10458,9 +10458,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「placate 触发」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
+    - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.regeneration_modifier -->
 #### `MonsterDefinition:regeneration_modifier(effect_id, amount)` {#monsterdefinition-regeneration_modifier}
@@ -10468,10 +10468,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「regeneration 修正值」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `effect_id`（`string`，**必填**）：文本或 ID：「状态效果 ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `effect_id`（`string`，**必填**）：文本或 ID：「状态效果 ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.species -->
 #### `MonsterDefinition:species(species_id)` {#monsterdefinition-species}
@@ -10479,9 +10479,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「物种」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `species_id`（`string`，**必填**）：文本或 ID：「物种 ID」。
+    - `species_id`（`string`，**必填**）：文本或 ID：「物种 ID」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.starting_ammo -->
 #### `MonsterDefinition:starting_ammo(item_id, amount)` {#monsterdefinition-starting_ammo}
@@ -10489,10 +10489,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「starting 弹药」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `amount`（`integer`，**必填**）：数值配置：「数量」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `amount`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.track_scent -->
 #### `MonsterDefinition:track_scent(scent_id)` {#monsterdefinition-track_scent}
@@ -10500,9 +10500,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「track scent」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `scent_id`（`string`，**必填**）：文本或 ID：「scent ID」。
+    - `scent_id`（`string`，**必填**）：文本或 ID：「scent ID」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.weakpoint_family -->
 #### `MonsterDefinition:weakpoint_family(proficiency, options)` {#monsterdefinition-weakpoint_family}
@@ -10510,10 +10510,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「weakpoint family」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `proficiency`（`string`，**必填**）：文本或 ID：「专长」。
-  - `options`（`MonsterWeakpointFamilyOptions`，可选）：字段：「选项」。
+    - `proficiency`（`string`，**必填**）：文本或 ID：「专长」。
+    - `options`（`MonsterWeakpointFamilyOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterDefinition.weakpoint_set -->
 #### `MonsterDefinition:weakpoint_set(set_id)` {#monsterdefinition-weakpoint_set}
@@ -10521,9 +10521,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「weakpoint 设置」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `set_id`（`string`，**必填**）：文本或 ID：「设置 ID」。
+    - `set_id`（`string`，**必填**）：文本或 ID：「设置 ID」。
 - **返回值**
-  - `MonsterDefinition`：字段。
+    - `MonsterDefinition`：字段。
 
 ### MonsterDefinitionOptions
 
@@ -10602,10 +10602,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「态度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `kind`（`'by_mood'|'neutral'|'friendly'|'hate'`，**必填**）：选项取值：「类型」。
-  - `target`（`string`，**必填**）：文本或 ID：「目标」。
+    - `kind`（`'by_mood'|'neutral'|'friendly'|'hate'`，**必填**）：选项取值：「类型」。
+    - `target`（`string`，**必填**）：文本或 ID：「目标」。
 - **返回值**
-  - `MonsterFactionDefinition`：字段。
+    - `MonsterFactionDefinition`：字段。
 
 ### MonsterFactionDefinitionOptions
 
@@ -10668,14 +10668,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「分组」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
-  - `cost_multiplier`（`integer`，**必填**）：数值配置：「消耗倍率」。
-  - `pack_minimum`（`integer`，**必填**）：数值配置：「包最小」。
-  - `pack_maximum`（`integer`，**必填**）：数值配置：「包最大」。
-  - `options`（`MonsterGroupSpawnOptions`，可选）：字段：「选项」。
+    - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `cost_multiplier`（`integer`，**必填**）：数值配置：「消耗倍率」。
+    - `pack_minimum`（`integer`，**必填**）：数值配置：「包最小」。
+    - `pack_maximum`（`integer`，**必填**）：数值配置：「包最大」。
+    - `options`（`MonsterGroupSpawnOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `MonsterGroupDefinition`：字段。
+    - `MonsterGroupDefinition`：字段。
 
 <!-- ccb-lua-function:MonsterGroupDefinition.monster -->
 #### `MonsterGroupDefinition:monster(monster_id, weight, cost_multiplier, pack_minimum, pack_maximum, options)` {#monstergroupdefinition-monster}
@@ -10683,14 +10683,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「怪物」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
-  - `cost_multiplier`（`integer`，**必填**）：数值配置：「消耗倍率」。
-  - `pack_minimum`（`integer`，**必填**）：数值配置：「包最小」。
-  - `pack_maximum`（`integer`，**必填**）：数值配置：「包最大」。
-  - `options`（`MonsterGroupSpawnOptions`，可选）：字段：「选项」。
+    - `monster_id`（`string`，**必填**）：文本或 ID：「怪物 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `cost_multiplier`（`integer`，**必填**）：数值配置：「消耗倍率」。
+    - `pack_minimum`（`integer`，**必填**）：数值配置：「包最小」。
+    - `pack_maximum`（`integer`，**必填**）：数值配置：「包最大」。
+    - `options`（`MonsterGroupSpawnOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `MonsterGroupDefinition`：字段。
+    - `MonsterGroupDefinition`：字段。
 
 ### MonsterGroupDefinitionOptions
 
@@ -10730,10 +10730,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「值」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `score`（`integer`，**必填**）：数值配置：「得分」。
-  - `face`（`string`，**必填**）：文本或 ID：「face」。
+    - `score`（`integer`，**必填**）：数值配置：「得分」。
+    - `face`（`string`，**必填**）：文本或 ID：「face」。
 - **返回值**
-  - `MoodFaceDefinition`：字段。
+    - `MoodFaceDefinition`：字段。
 
 ### MoodFaceDefinitionOptions
 
@@ -10798,10 +10798,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「消息」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `steed`（`'none'|'animal'|'mech'`，**必填**）：选项取值：「steed」。
-  - `options`（`MovementModeMessageOptions`，**必填**）：字段：「选项」。
+    - `steed`（`'none'|'animal'|'mech'`，**必填**）：选项取值：「steed」。
+    - `options`（`MovementModeMessageOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `MovementModeDefinition`：字段。
+    - `MovementModeDefinition`：字段。
 
 ### MovementModeDefinitionOptions
 
@@ -10995,10 +10995,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「配方」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `recipe_id`（`string`，**必填**）：文本或 ID：「配方 ID」。
-  - `optional`（`boolean`，可选）：布尔开关：「可选」。
+    - `recipe_id`（`string`，**必填**）：文本或 ID：「配方 ID」。
+    - `optional`（`boolean`，可选）：布尔开关：「可选」。
 - **返回值**
-  - `NestedRecipeCategoryDefinition`：字段。
+    - `NestedRecipeCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:NestedRecipeCategoryDefinition.requires_skill -->
 #### `NestedRecipeCategoryDefinition:requires_skill(skill, level)` {#nestedrecipecategorydefinition-requires_skill}
@@ -11006,10 +11006,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要技能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `skill`（`string`，**必填**）：文本或 ID：「技能」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `skill`（`string`，**必填**）：文本或 ID：「技能」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `NestedRecipeCategoryDefinition`：字段。
+    - `NestedRecipeCategoryDefinition`：字段。
 
 ### NestedRecipeCategoryDefinitionOptions
 
@@ -11137,9 +11137,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「网格」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `values`（`string[]`，**必填**）：列表数组：「数值」。
+    - `values`（`string[]`，**必填**）：列表数组：「数值」。
 - **返回值**
-  - `OmtPlaceholderDefinition`：字段。
+    - `OmtPlaceholderDefinition`：字段。
 
 ### OmtPlaceholderDefinitionOptions
 
@@ -11176,9 +11176,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「上下文」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `OptionSliderDefinition`：字段。
+    - `OptionSliderDefinition`：字段。
 
 <!-- ccb-lua-function:OptionSliderDefinition.default_level -->
 #### `OptionSliderDefinition:default_level(value)` {#optionsliderdefinition-default_level}
@@ -11186,9 +11186,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「默认等级」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `OptionSliderDefinition`：字段。
+    - `OptionSliderDefinition`：字段。
 
 <!-- ccb-lua-function:OptionSliderDefinition.level -->
 #### `OptionSliderDefinition:level(value)` {#optionsliderdefinition-level}
@@ -11196,9 +11196,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「等级」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`OptionSliderLevel`，**必填**）：字段：「值」。
+    - `value`（`OptionSliderLevel`，**必填**）：字段：「值」。
 - **返回值**
-  - `OptionSliderDefinition`：字段。
+    - `OptionSliderDefinition`：字段。
 
 <!-- ccb-lua-function:OptionSliderDefinition.levels -->
 #### `OptionSliderDefinition:levels(values)` {#optionsliderdefinition-levels}
@@ -11206,9 +11206,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「等级」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `values`（`OptionSliderLevel[]`，**必填**）：列表数组：「数值」。
+    - `values`（`OptionSliderLevel[]`，**必填**）：列表数组：「数值」。
 - **返回值**
-  - `OptionSliderDefinition`：字段。
+    - `OptionSliderDefinition`：字段。
 
 <!-- ccb-lua-function:OptionSliderDefinition.name -->
 #### `OptionSliderDefinition:name(value)` {#optionsliderdefinition-name}
@@ -11216,9 +11216,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「名称」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `OptionSliderDefinition`：字段。
+    - `OptionSliderDefinition`：字段。
 
 ### OptionSliderDefinitionOptions
 
@@ -11576,10 +11576,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「突变」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `mutation_id`（`string`，**必填**）：文本或 ID：「突变 ID」。
-  - `order`（`integer`，**必填**）：数值配置：「顺序」。
+    - `mutation_id`（`string`，**必填**）：文本或 ID：「突变 ID」。
+    - `order`（`integer`，**必填**）：数值配置：「顺序」。
 - **返回值**
-  - `OverlayOrderDefinition`：字段。
+    - `OverlayOrderDefinition`：字段。
 
 ### OvermapConnectionDefinition
 
@@ -11602,13 +11602,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「subtype」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
-  - `basic_cost`（`integer`，**必填**）：数值配置：「basic 消耗」。
-  - `locations`（`string[]`，**必填**）：列表数组：「locations」。
-  - `orthogonal`（`boolean`，**必填**）：布尔开关：「orthogonal」。
-  - `perpendicular_crossing`（`boolean`，**必填**）：布尔开关：「perpendicular crossing」。
+    - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
+    - `basic_cost`（`integer`，**必填**）：数值配置：「basic 消耗」。
+    - `locations`（`string[]`，**必填**）：列表数组：「locations」。
+    - `orthogonal`（`boolean`，**必填**）：布尔开关：「orthogonal」。
+    - `perpendicular_crossing`（`boolean`，**必填**）：布尔开关：「perpendicular crossing」。
 - **返回值**
-  - `OvermapConnectionDefinition`：字段。
+    - `OvermapConnectionDefinition`：字段。
 
 ### OvermapConnectionDefinitionOptions
 
@@ -11675,9 +11675,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地形」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain_type_id`（`string`，**必填**）：文本或 ID：「地形类型 ID」。
+    - `terrain_type_id`（`string`，**必填**）：文本或 ID：「地形类型 ID」。
 - **返回值**
-  - `OvermapLocationDefinition`：字段。
+    - `OvermapLocationDefinition`：字段。
 
 <!-- ccb-lua-function:OvermapLocationDefinition.terrain_flag -->
 #### `OvermapLocationDefinition:terrain_flag(flag)` {#overmaplocationdefinition-terrain_flag}
@@ -11685,9 +11685,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地形标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `OvermapLocationDefinition`：字段。
+    - `OvermapLocationDefinition`：字段。
 
 ### OvermapLocationDefinitionOptions
 
@@ -11821,9 +11821,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「appearance」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`OvermapVisionAppearanceOptions`，**必填**）：字段：「选项」。
+    - `options`（`OvermapVisionAppearanceOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `OvermapVisionDefinition`：字段。
+    - `OvermapVisionDefinition`：字段。
 
 <!-- ccb-lua-function:OvermapVisionDefinition.blend_adjacent -->
 #### `OvermapVisionDefinition:blend_adjacent()` {#overmapvisiondefinition-blend_adjacent}
@@ -11831,9 +11831,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「blend adjacent」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `OvermapVisionDefinition`：字段。
+    - `OvermapVisionDefinition`：字段。
 
 ### OvermapVisionDefinitionOptions
 
@@ -11883,10 +11883,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「track」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `relative_file`（`string`，**必填**）：文本或 ID：「relative 文件」。
-  - `volume`（`integer`，可选）：数值配置：「体积」。
+    - `relative_file`（`string`，**必填**）：文本或 ID：「relative 文件」。
+    - `volume`（`integer`，可选）：数值配置：「体积」。
 - **返回值**
-  - `PlaylistDefinition`：字段。
+    - `PlaylistDefinition`：字段。
 
 ### PlaylistDefinitionOptions
 
@@ -11987,9 +11987,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「职业」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `profession_id`（`string`，**必填**）：文本或 ID：「职业 ID」。
+    - `profession_id`（`string`，**必填**）：文本或 ID：「职业 ID」。
 - **返回值**
-  - `ProfessionGroupDefinition`：字段。
+    - `ProfessionGroupDefinition`：字段。
 
 ### ProfessionGroupDefinitionOptions
 
@@ -12081,11 +12081,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「加成」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `category`（`string`，**必填**）：文本或 ID：「分类」。
-  - `attribute`（`'strength'|'dexterity'|'intelligence'|'perception'|'stamina'`，**必填**）：选项取值：「属性」。
-  - `value`（`number`，**必填**）：数值配置：「值」。
+    - `category`（`string`，**必填**）：文本或 ID：「分类」。
+    - `attribute`（`'strength'|'dexterity'|'intelligence'|'perception'|'stamina'`，**必填**）：选项取值：「属性」。
+    - `value`（`number`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `ProficiencyDefinition`：字段。
+    - `ProficiencyDefinition`：字段。
 
 <!-- ccb-lua-function:ProficiencyDefinition.requires -->
 #### `ProficiencyDefinition:requires(proficiency_id)` {#proficiencydefinition-requires}
@@ -12093,9 +12093,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `proficiency_id`（`string`，**必填**）：文本或 ID：「专长 ID」。
+    - `proficiency_id`（`string`，**必填**）：文本或 ID：「专长 ID」。
 - **返回值**
-  - `ProficiencyDefinition`：字段。
+    - `ProficiencyDefinition`：字段。
 
 ### ProficiencyDefinitionOptions
 
@@ -12142,9 +12142,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「子分类」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `RecipeCategoryDefinition`：字段。
+    - `RecipeCategoryDefinition`：字段。
 
 ### RecipeCategoryDefinitionOptions
 
@@ -12184,10 +12184,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「批量折扣」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `maximum_percent`（`number`，**必填**）：数值配置：「最大 percent」。
-  - `at_batch`（`integer`，**必填**）：数值配置：「at 批量」。
+    - `maximum_percent`（`number`，**必填**）：数值配置：「最大 percent」。
+    - `at_batch`（`integer`，**必填**）：数值配置：「at 批量」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.batch_setup -->
 #### `RecipeDefinition:batch_setup(setup_moves, max_batch)` {#recipedefinition-batch_setup}
@@ -12195,10 +12195,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「批量初始化」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `setup_moves`（`integer`，**必填**）：数值配置：「初始化耗时」。
-  - `max_batch`（`integer`，可选）：数值配置：「最大批量」。
+    - `setup_moves`（`integer`，**必填**）：数值配置：「初始化耗时」。
+    - `max_batch`（`integer`，可选）：数值配置：「最大批量」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.book -->
 #### `RecipeDefinition:book(item_id, skill_level, options)` {#recipedefinition-book}
@@ -12206,11 +12206,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「书籍」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `skill_level`（`integer`，可选）：数值配置：「技能等级」。
-  - `options`（`RecipeBookOptions`，可选）：字段：「选项」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `skill_level`（`integer`，可选）：数值配置：「技能等级」。
+    - `options`（`RecipeBookOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.byproduct -->
 #### `RecipeDefinition:byproduct(item_id, count)` {#recipedefinition-byproduct}
@@ -12218,10 +12218,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「副产物」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.byproducts_from_group -->
 #### `RecipeDefinition:byproducts_from_group(item_group_id)` {#recipedefinition-byproducts_from_group}
@@ -12229,9 +12229,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「副产物起始分组」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_group_id`（`string`，**必填**）：文本或 ID：「物品分组 ID」。
+    - `item_group_id`（`string`，**必填**）：文本或 ID：「物品分组 ID」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.camp_blueprint -->
 #### `RecipeDefinition:camp_blueprint(options)` {#recipedefinition-camp_blueprint}
@@ -12239,9 +12239,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「营地蓝图」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`CampBlueprintOptions`，**必填**）：字段：「选项」。
+    - `options`（`CampBlueprintOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.component -->
 #### `RecipeDefinition:component(id, count, requirement, recoverable)` {#recipedefinition-component}
@@ -12249,12 +12249,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给配方添加一项必选材料（若想让玩家“几选一”，用 `:component_any`）。
 
 - **参数**
-  - `id`（`string`，**必填**）：材料物品 ID 或材料需求包 ID。
-  - `count`（`integer`，**必填**）：所需数量。
-  - `requirement`（`boolean`，可选）：可选，为 `true` 时表示 `id` 指向 `Requirement` 需求包。
-  - `recoverable`（`boolean`，可选）：可选，拆解时能否回收此材料，默认 `true`。
+    - `id`（`string`，**必填**）：材料物品 ID 或材料需求包 ID。
+    - `count`（`integer`，**必填**）：所需数量。
+    - `requirement`（`boolean`，可选）：可选，为 `true` 时表示 `id` 指向 `Requirement` 需求包。
+    - `recoverable`（`boolean`，可选）：可选，拆解时能否回收此材料，默认 `true`。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 
 <!-- ccb-lua-function:RecipeDefinition.component_any -->
 #### `RecipeDefinition:component_any(choices)` {#recipedefinition-component_any}
@@ -12262,9 +12262,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给配方添加一组“满足其中任意一项即可”的材料选项（最多 128 项）。
 
 - **参数**
-  - `choices`（`RecipeComponentAlternative[]`，**必填**）：选项数组，每项含 `id`、可选 `count`（默认 `1`）与可选 `recoverable`（默认 `true`）。
+    - `choices`（`RecipeComponentAlternative[]`，**必填**）：选项数组，每项含 `id`、可选 `count`（默认 `1`）与可选 `recoverable`（默认 `true`）。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 - **常见用法**（任选一种金属材料）
 
   ```lua
@@ -12280,9 +12280,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「时长耗时」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `moves`（`integer`，**必填**）：数值配置：「耗时」。
+    - `moves`（`integer`，**必填**）：数值配置：「耗时」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.learn_automatically -->
 #### `RecipeDefinition:learn_automatically(skill_id, level)` {#recipedefinition-learn_automatically}
@@ -12290,10 +12290,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「学习 automatically」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.learn_by_disassembly -->
 #### `RecipeDefinition:learn_by_disassembly(skill_id, level)` {#recipedefinition-learn_by_disassembly}
@@ -12301,10 +12301,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「学习按拆解」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.on_complete -->
 #### `RecipeDefinition:on_complete(handler_id)` {#recipedefinition-on_complete}
@@ -12312,9 +12312,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在完成」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.proficiency -->
 #### `RecipeDefinition:proficiency(proficiency_id, options)` {#recipedefinition-proficiency}
@@ -12322,10 +12322,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「专长」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `proficiency_id`（`string`，**必填**）：文本或 ID：「专长 ID」。
-  - `options`（`RecipeProficiencyOptions`，可选）：字段：「选项」。
+    - `proficiency_id`（`string`，**必填**）：文本或 ID：「专长 ID」。
+    - `options`（`RecipeProficiencyOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.quality -->
 #### `RecipeDefinition:quality(id, level, count)` {#recipedefinition-quality}
@@ -12333,11 +12333,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具品质」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.quality_any -->
 #### `RecipeDefinition:quality_any(choices)` {#recipedefinition-quality_any}
@@ -12345,9 +12345,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具品质 any」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `choices`（`RequirementQualityAlternative[]`，**必填**）：列表数组：「选项」。
+    - `choices`（`RequirementQualityAlternative[]`，**必填**）：列表数组：「选项」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.remove_result_flag -->
 #### `RecipeDefinition:remove_result_flag(flag_id)` {#recipedefinition-remove_result_flag}
@@ -12355,9 +12355,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「移除结果标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.requirement -->
 #### `RecipeDefinition:requirement(requirement_id, multiplier)` {#recipedefinition-requirement}
@@ -12365,10 +12365,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「材料需求」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `requirement_id`（`string`，**必填**）：文本或 ID：「材料需求 ID」。
-  - `multiplier`（`integer`，**必填**）：数值配置：「倍率」。
+    - `requirement_id`（`string`，**必填**）：文本或 ID：「材料需求 ID」。
+    - `multiplier`（`integer`，**必填**）：数值配置：「倍率」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.requires_skill -->
 #### `RecipeDefinition:requires_skill(id, level)` {#recipedefinition-requires_skill}
@@ -12376,10 +12376,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要技能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.requires_stat -->
 #### `RecipeDefinition:requires_stat(name, minimum)` {#recipedefinition-requires_stat}
@@ -12387,10 +12387,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要属性」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `name`（`"strength"|"dexterity"|"intelligence"|"perception"`，**必填**）：选项取值：「名称」。
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `name`（`"strength"|"dexterity"|"intelligence"|"perception"`，**必填**）：选项取值：「名称」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.result_charges -->
 #### `RecipeDefinition:result_charges(charges)` {#recipedefinition-result_charges}
@@ -12398,9 +12398,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「结果充能次数」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.step -->
 #### `RecipeDefinition:step(options)` {#recipedefinition-step}
@@ -12408,9 +12408,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「步骤」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`RecipeStepOptions`，**必填**）：字段：「选项」。
+    - `options`（`RecipeStepOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.tool -->
 #### `RecipeDefinition:tool(id, count, requirement)` {#recipedefinition-tool}
@@ -12418,11 +12418,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
-  - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeDefinition.tool_any -->
 #### `RecipeDefinition:tool_any(choices)` {#recipedefinition-tool_any}
@@ -12430,9 +12430,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 给配方添加一组“任选其一”的工具选项（`count` 与 `charges` 不能同时填写）。
 
 - **参数**
-  - `choices`（`RecipeToolAlternative[]`，**必填**）：工具选项数组，最多 128 项。
+    - `choices`（`RecipeToolAlternative[]`，**必填**）：工具选项数组，最多 128 项。
 - **返回值**
-  - 返回自身以便链式调用。
+    - 返回自身以便链式调用。
 - **常见用法**（任选一种敲击工具）
 
   ```lua
@@ -12448,11 +12448,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具充能次数」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
-  - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
 - **返回值**
-  - `RecipeDefinition`：字段。
+    - `RecipeDefinition`：字段。
 
 ### RecipeDefinitionOptions
 
@@ -12515,10 +12515,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「配方」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `recipe_id`（`string`，**必填**）：文本或 ID：「配方 ID」。
-  - `description`（`string|LocalizedText`，**必填**）：可翻译文本：「说明」。
+    - `recipe_id`（`string`，**必填**）：文本或 ID：「配方 ID」。
+    - `description`（`string|LocalizedText`，**必填**）：可翻译文本：「说明」。
 - **返回值**
-  - `RecipeGroupDefinition`：字段。
+    - `RecipeGroupDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeGroupDefinition.terrain -->
 #### `RecipeGroupDefinition:terrain(recipe_id, overmap_terrain, match_type)` {#recipegroupdefinition-terrain}
@@ -12526,11 +12526,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地形」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `recipe_id`（`string`，**必填**）：文本或 ID：「配方 ID」。
-  - `overmap_terrain`（`string`，**必填**）：文本或 ID：「大地图地形」。
-  - `match_type`（`'EXACT'|'TYPE'|'SUBTYPE'|'PREFIX'|'CONTAINS'`，**必填**）：选项取值：「match 类型」。
+    - `recipe_id`（`string`，**必填**）：文本或 ID：「配方 ID」。
+    - `overmap_terrain`（`string`，**必填**）：文本或 ID：「大地图地形」。
+    - `match_type`（`'EXACT'|'TYPE'|'SUBTYPE'|'PREFIX'|'CONTAINS'`，**必填**）：选项取值：「match 类型」。
 - **返回值**
-  - `RecipeGroupDefinition`：字段。
+    - `RecipeGroupDefinition`：字段。
 
 <!-- ccb-lua-function:RecipeGroupDefinition.terrain_parameter -->
 #### `RecipeGroupDefinition:terrain_parameter(recipe_id, parameter, values)` {#recipegroupdefinition-terrain_parameter}
@@ -12538,11 +12538,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地形 parameter」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `recipe_id`（`string`，**必填**）：文本或 ID：「配方 ID」。
-  - `parameter`（`string`，**必填**）：文本或 ID：「parameter」。
-  - `values`（`string[]`，**必填**）：列表数组：「数值」。
+    - `recipe_id`（`string`，**必填**）：文本或 ID：「配方 ID」。
+    - `parameter`（`string`，**必填**）：文本或 ID：「parameter」。
+    - `values`（`string[]`，**必填**）：列表数组：「数值」。
 - **返回值**
-  - `RecipeGroupDefinition`：字段。
+    - `RecipeGroupDefinition`：字段。
 
 ### RecipeGroupDefinitionOptions
 
@@ -12579,10 +12579,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加 house」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.add_park -->
 #### `RegionSettingsCityDefinition:add_park(special_id, weight)` {#regionsettingscitydefinition-add_park}
@@ -12590,10 +12590,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加 park」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.add_shop -->
 #### `RegionSettingsCityDefinition:add_shop(special_id, weight)` {#regionsettingscitydefinition-add_shop}
@@ -12601,10 +12601,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加商店」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.city_size -->
 #### `RegionSettingsCityDefinition:city_size(value)` {#regionsettingscitydefinition-city_size}
@@ -12612,9 +12612,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「城市大小」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.city_spacing -->
 #### `RegionSettingsCityDefinition:city_spacing(value)` {#regionsettingscitydefinition-city_spacing}
@@ -12622,9 +12622,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「城市 spacing」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.house -->
 #### `RegionSettingsCityDefinition:house(special_id, weight)` {#regionsettingscitydefinition-house}
@@ -12632,10 +12632,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「house」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.houses -->
 #### `RegionSettingsCityDefinition:houses(table)` {#regionsettingscitydefinition-houses}
@@ -12643,9 +12643,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「houses」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `table`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「表」。
+    - `table`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「表」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.is_megacity -->
 #### `RegionSettingsCityDefinition:is_megacity(value)` {#regionsettingscitydefinition-is_megacity}
@@ -12653,9 +12653,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 检查当前构建器的「是否 megacity」。
 
 - **参数**
-  - `value`（`boolean`，**必填**）：布尔开关：「值」。
+    - `value`（`boolean`，**必填**）：布尔开关：「值」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.name_snippet -->
 #### `RegionSettingsCityDefinition:name_snippet(value)` {#regionsettingscitydefinition-name_snippet}
@@ -12663,9 +12663,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「名称文本片段」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.park -->
 #### `RegionSettingsCityDefinition:park(special_id, weight)` {#regionsettingscitydefinition-park}
@@ -12673,10 +12673,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「park」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.park_radius -->
 #### `RegionSettingsCityDefinition:park_radius(value)` {#regionsettingscitydefinition-park_radius}
@@ -12684,9 +12684,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「park 半径」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.park_sigma -->
 #### `RegionSettingsCityDefinition:park_sigma(value)` {#regionsettingscitydefinition-park_sigma}
@@ -12694,9 +12694,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「park sigma」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.parks -->
 #### `RegionSettingsCityDefinition:parks(table)` {#regionsettingscitydefinition-parks}
@@ -12704,9 +12704,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「parks」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `table`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「表」。
+    - `table`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「表」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.shop -->
 #### `RegionSettingsCityDefinition:shop(special_id, weight)` {#regionsettingscitydefinition-shop}
@@ -12714,10 +12714,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「商店」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.shop_radius -->
 #### `RegionSettingsCityDefinition:shop_radius(value)` {#regionsettingscitydefinition-shop_radius}
@@ -12725,9 +12725,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「商店半径」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.shop_sigma -->
 #### `RegionSettingsCityDefinition:shop_sigma(value)` {#regionsettingscitydefinition-shop_sigma}
@@ -12735,9 +12735,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「商店 sigma」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsCityDefinition.shops -->
 #### `RegionSettingsCityDefinition:shops(table)` {#regionsettingscitydefinition-shops}
@@ -12745,9 +12745,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「shops」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `table`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「表」。
+    - `table`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「表」。
 - **返回值**
-  - `RegionSettingsCityDefinition`：字段。
+    - `RegionSettingsCityDefinition`：字段。
 
 ### RegionSettingsCityDefinitionOptions
 
@@ -12798,9 +12798,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「cities」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.default_groundcover -->
 #### `RegionSettingsDefinition:default_groundcover(values)` {#regionsettingsdefinition-default_groundcover}
@@ -12808,9 +12808,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「默认 groundcover」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `values`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「数值」。
+    - `values`（`PlatformWeightedEntry[]`，**必填**）：列表数组：「数值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.default_oter -->
 #### `RegionSettingsDefinition:default_oter(values)` {#regionsettingsdefinition-default_oter}
@@ -12818,9 +12818,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「默认 oter」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `values`（`string[]`，**必填**）：列表数组：「数值」。
+    - `values`（`string[]`，**必填**）：列表数组：「数值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.feature_blacklisted -->
 #### `RegionSettingsDefinition:feature_blacklisted(flag)` {#regionsettingsdefinition-feature_blacklisted}
@@ -12828,9 +12828,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「feature blacklisted」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.feature_whitelisted -->
 #### `RegionSettingsDefinition:feature_whitelisted(flag)` {#regionsettingsdefinition-feature_whitelisted}
@@ -12838,9 +12838,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「feature whitelisted」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.forest_composition -->
 #### `RegionSettingsDefinition:forest_composition(value)` {#regionsettingsdefinition-forest_composition}
@@ -12848,9 +12848,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「森林 composition」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.forest_trails -->
 #### `RegionSettingsDefinition:forest_trails(value)` {#regionsettingsdefinition-forest_trails}
@@ -12858,9 +12858,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「森林 trails」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|false`，**必填**）：选项取值：「值」。
+    - `value`（`string|false`，**必填**）：选项取值：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.forests -->
 #### `RegionSettingsDefinition:forests(value)` {#regionsettingsdefinition-forests}
@@ -12868,9 +12868,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「forests」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|false`，**必填**）：选项取值：「值」。
+    - `value`（`string|false`，**必填**）：选项取值：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.groundcover -->
 #### `RegionSettingsDefinition:groundcover(terrain_id, weight)` {#regionsettingsdefinition-groundcover}
@@ -12878,10 +12878,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「groundcover」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.highways -->
 #### `RegionSettingsDefinition:highways(value)` {#regionsettingsdefinition-highways}
@@ -12889,9 +12889,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「highways」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|false`，**必填**）：选项取值：「值」。
+    - `value`（`string|false`，**必填**）：选项取值：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.inter_city_road_connection -->
 #### `RegionSettingsDefinition:inter_city_road_connection(value)` {#regionsettingsdefinition-inter_city_road_connection}
@@ -12899,9 +12899,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「inter 城市 road connection」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.intra_city_road_connection -->
 #### `RegionSettingsDefinition:intra_city_road_connection(value)` {#regionsettingsdefinition-intra_city_road_connection}
@@ -12909,9 +12909,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「intra 城市 road connection」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.lakes -->
 #### `RegionSettingsDefinition:lakes(value)` {#regionsettingsdefinition-lakes}
@@ -12919,9 +12919,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「lakes」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|false`，**必填**）：选项取值：「值」。
+    - `value`（`string|false`，**必填**）：选项取值：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.map_extras -->
 #### `RegionSettingsDefinition:map_extras(value)` {#regionsettingsdefinition-map_extras}
@@ -12929,9 +12929,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地图 extras」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.max_urbanity -->
 #### `RegionSettingsDefinition:max_urbanity(value)` {#regionsettingsdefinition-max_urbanity}
@@ -12939,9 +12939,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「最大 urbanity」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`number`，**必填**）：数值配置：「值」。
+    - `value`（`number`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.neighbor_connections -->
 #### `RegionSettingsDefinition:neighbor_connections(value)` {#regionsettingsdefinition-neighbor_connections}
@@ -12949,9 +12949,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「neighbor connections」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`boolean`，**必填**）：布尔开关：「值」。
+    - `value`（`boolean`，**必填**）：布尔开关：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.ocean -->
 #### `RegionSettingsDefinition:ocean(value)` {#regionsettingsdefinition-ocean}
@@ -12959,9 +12959,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「海洋」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|false`，**必填**）：选项取值：「值」。
+    - `value`（`string|false`，**必填**）：选项取值：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_railroads -->
 #### `RegionSettingsDefinition:place_railroads(value)` {#regionsettingsdefinition-place_railroads}
@@ -12969,9 +12969,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地点 railroads」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`boolean`，**必填**）：布尔开关：「值」。
+    - `value`（`boolean`，**必填**）：布尔开关：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_railroads_before_roads -->
 #### `RegionSettingsDefinition:place_railroads_before_roads(value)` {#regionsettingsdefinition-place_railroads_before_roads}
@@ -12979,9 +12979,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地点 railroads 之前 roads」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`boolean`，**必填**）：布尔开关：「值」。
+    - `value`（`boolean`，**必填**）：布尔开关：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_roads -->
 #### `RegionSettingsDefinition:place_roads(value)` {#regionsettingsdefinition-place_roads}
@@ -12989,9 +12989,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地点 roads」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`boolean`，**必填**）：布尔开关：「值」。
+    - `value`（`boolean`，**必填**）：布尔开关：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_specials -->
 #### `RegionSettingsDefinition:place_specials(value)` {#regionsettingsdefinition-place_specials}
@@ -12999,9 +12999,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地点 specials」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`boolean`，**必填**）：布尔开关：「值」。
+    - `value`（`boolean`，**必填**）：布尔开关：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.place_swamps -->
 #### `RegionSettingsDefinition:place_swamps(value)` {#regionsettingsdefinition-place_swamps}
@@ -13009,9 +13009,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地点 swamps」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`boolean`，**必填**）：布尔开关：「值」。
+    - `value`（`boolean`，**必填**）：布尔开关：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.rail_connection -->
 #### `RegionSettingsDefinition:rail_connection(value)` {#regionsettingsdefinition-rail_connection}
@@ -13019,9 +13019,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「rail connection」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.ravines -->
 #### `RegionSettingsDefinition:ravines(value)` {#regionsettingsdefinition-ravines}
@@ -13029,9 +13029,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「ravines」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|false`，**必填**）：选项取值：「值」。
+    - `value`（`string|false`，**必填**）：选项取值：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.rivers -->
 #### `RegionSettingsDefinition:rivers(value)` {#regionsettingsdefinition-rivers}
@@ -13039,9 +13039,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「rivers」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string|false`，**必填**）：选项取值：「值」。
+    - `value`（`string|false`，**必填**）：选项取值：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.sewer_connection -->
 #### `RegionSettingsDefinition:sewer_connection(value)` {#regionsettingsdefinition-sewer_connection}
@@ -13049,9 +13049,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「sewer connection」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.subway_connection -->
 #### `RegionSettingsDefinition:subway_connection(value)` {#regionsettingsdefinition-subway_connection}
@@ -13059,9 +13059,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「subway connection」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.terrain_furniture -->
 #### `RegionSettingsDefinition:terrain_furniture(value)` {#regionsettingsdefinition-terrain_furniture}
@@ -13069,9 +13069,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地形家具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.trail_connection -->
 #### `RegionSettingsDefinition:trail_connection(value)` {#regionsettingsdefinition-trail_connection}
@@ -13079,9 +13079,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「小径 connection」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.urbanity_increase -->
 #### `RegionSettingsDefinition:urbanity_increase(values)` {#regionsettingsdefinition-urbanity_increase}
@@ -13089,9 +13089,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「urbanity increase」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `values`（`number[]`，**必填**）：列表数组：「数值」。
+    - `values`（`number[]`，**必填**）：列表数组：「数值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsDefinition.weather -->
 #### `RegionSettingsDefinition:weather(value)` {#regionsettingsdefinition-weather}
@@ -13099,9 +13099,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「天气」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsDefinition`：字段。
+    - `RegionSettingsDefinition`：字段。
 
 ### RegionSettingsDefinitionOptions
 
@@ -13163,9 +13163,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「森林阈值 increase」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `increase`（`number[]`，**必填**）：列表数组：「increase」。
+    - `increase`（`number[]`，**必填**）：列表数组：「increase」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.forest_threshold_limit -->
 #### `RegionSettingsForestDefinition:forest_threshold_limit(limit)` {#regionsettingsforestdefinition-forest_threshold_limit}
@@ -13173,9 +13173,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「森林阈值上限」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `limit`（`number`，**必填**）：数值配置：「上限」。
+    - `limit`（`number`，**必填**）：数值配置：「上限」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.noise_threshold_forest -->
 #### `RegionSettingsForestDefinition:noise_threshold_forest(threshold)` {#regionsettingsforestdefinition-noise_threshold_forest}
@@ -13183,9 +13183,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「noise 阈值森林」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `threshold`（`number`，**必填**）：数值配置：「阈值」。
+    - `threshold`（`number`，**必填**）：数值配置：「阈值」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.noise_threshold_forest_thick -->
 #### `RegionSettingsForestDefinition:noise_threshold_forest_thick(threshold)` {#regionsettingsforestdefinition-noise_threshold_forest_thick}
@@ -13193,9 +13193,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「noise 阈值森林 thick」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `threshold`（`number`，**必填**）：数值配置：「阈值」。
+    - `threshold`（`number`，**必填**）：数值配置：「阈值」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.noise_threshold_swamp_adjacent_water -->
 #### `RegionSettingsForestDefinition:noise_threshold_swamp_adjacent_water(threshold)` {#regionsettingsforestdefinition-noise_threshold_swamp_adjacent_water}
@@ -13203,9 +13203,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「noise 阈值 swamp adjacent 水」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `threshold`（`number`，**必填**）：数值配置：「阈值」。
+    - `threshold`（`number`，**必填**）：数值配置：「阈值」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.noise_threshold_swamp_isolated -->
 #### `RegionSettingsForestDefinition:noise_threshold_swamp_isolated(threshold)` {#regionsettingsforestdefinition-noise_threshold_swamp_isolated}
@@ -13213,9 +13213,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「noise 阈值 swamp isolated」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `threshold`（`number`，**必填**）：数值配置：「阈值」。
+    - `threshold`（`number`，**必填**）：数值配置：「阈值」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.river_floodplain_buffer_distance_max -->
 #### `RegionSettingsForestDefinition:river_floodplain_buffer_distance_max(distance)` {#regionsettingsforestdefinition-river_floodplain_buffer_distance_max}
@@ -13223,9 +13223,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「river floodplain buffer 距离最大」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `distance`（`integer`，**必填**）：数值配置：「距离」。
+    - `distance`（`integer`，**必填**）：数值配置：「距离」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestDefinition.river_floodplain_buffer_distance_min -->
 #### `RegionSettingsForestDefinition:river_floodplain_buffer_distance_min(distance)` {#regionsettingsforestdefinition-river_floodplain_buffer_distance_min}
@@ -13233,9 +13233,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「river floodplain buffer 距离最小」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `distance`（`integer`，**必填**）：数值配置：「距离」。
+    - `distance`（`integer`，**必填**）：数值配置：「距离」。
 - **返回值**
-  - `RegionSettingsForestDefinition`：字段。
+    - `RegionSettingsForestDefinition`：字段。
 
 ### RegionSettingsForestDefinitionOptions
 
@@ -13280,9 +13280,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「生物群系」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `biome_id`（`string`，**必填**）：文本或 ID：「生物群系 ID」。
+    - `biome_id`（`string`，**必填**）：文本或 ID：「生物群系 ID」。
 - **返回值**
-  - `RegionSettingsForestMapgenDefinition`：字段。
+    - `RegionSettingsForestMapgenDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestMapgenDefinition.biomes -->
 #### `RegionSettingsForestMapgenDefinition:biomes(biomes)` {#regionsettingsforestmapgendefinition-biomes}
@@ -13290,9 +13290,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「biomes」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `biomes`（`string[]`，**必填**）：列表数组：「biomes」。
+    - `biomes`（`string[]`，**必填**）：列表数组：「biomes」。
 - **返回值**
-  - `RegionSettingsForestMapgenDefinition`：字段。
+    - `RegionSettingsForestMapgenDefinition`：字段。
 
 ### RegionSettingsForestMapgenDefinitionOptions
 
@@ -13329,10 +13329,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「添加 trailhead」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.border_point_chance -->
 #### `RegionSettingsForestTrailDefinition:border_point_chance(value)` {#regionsettingsforesttraildefinition-border_point_chance}
@@ -13340,9 +13340,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「border 点概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.chance -->
 #### `RegionSettingsForestTrailDefinition:chance(value)` {#regionsettingsforesttraildefinition-chance}
@@ -13350,9 +13350,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.minimum_forest_size -->
 #### `RegionSettingsForestTrailDefinition:minimum_forest_size(value)` {#regionsettingsforesttraildefinition-minimum_forest_size}
@@ -13360,9 +13360,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「最小森林大小」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.random_point_max -->
 #### `RegionSettingsForestTrailDefinition:random_point_max(value)` {#regionsettingsforesttraildefinition-random_point_max}
@@ -13370,9 +13370,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「随机点最大」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.random_point_min -->
 #### `RegionSettingsForestTrailDefinition:random_point_min(value)` {#regionsettingsforesttraildefinition-random_point_min}
@@ -13380,9 +13380,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「随机点最小」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.random_point_size_scalar -->
 #### `RegionSettingsForestTrailDefinition:random_point_size_scalar(value)` {#regionsettingsforesttraildefinition-random_point_size_scalar}
@@ -13390,9 +13390,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「随机点大小 scalar」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.trailhead -->
 #### `RegionSettingsForestTrailDefinition:trailhead(special_id, weight)` {#regionsettingsforesttraildefinition-trailhead}
@@ -13400,10 +13400,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「trailhead」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.trailhead_chance -->
 #### `RegionSettingsForestTrailDefinition:trailhead_chance(value)` {#regionsettingsforesttraildefinition-trailhead_chance}
@@ -13411,9 +13411,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「trailhead 概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsForestTrailDefinition.trailhead_road_distance -->
 #### `RegionSettingsForestTrailDefinition:trailhead_road_distance(value)` {#regionsettingsforesttraildefinition-trailhead_road_distance}
@@ -13421,9 +13421,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「trailhead road 距离」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsForestTrailDefinition`：字段。
+    - `RegionSettingsForestTrailDefinition`：字段。
 
 ### RegionSettingsForestTrailDefinitionOptions
 
@@ -13468,10 +13468,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「bend」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.clockwise_slant_special -->
 #### `RegionSettingsHighwayDefinition:clockwise_slant_special(value)` {#regionsettingshighwaydefinition-clockwise_slant_special}
@@ -13479,9 +13479,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「clockwise slant 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.counterclockwise_slant_special -->
 #### `RegionSettingsHighwayDefinition:counterclockwise_slant_special(value)` {#regionsettingshighwaydefinition-counterclockwise_slant_special}
@@ -13489,9 +13489,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「counterclockwise slant 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_bend_special -->
 #### `RegionSettingsHighwayDefinition:fallback_bend_special(value)` {#regionsettingshighwaydefinition-fallback_bend_special}
@@ -13499,9 +13499,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「默认值 bend 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_four_way_intersection_special -->
 #### `RegionSettingsHighwayDefinition:fallback_four_way_intersection_special(value)` {#regionsettingshighwaydefinition-fallback_four_way_intersection_special}
@@ -13509,9 +13509,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「默认值 four way intersection 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_onramp_special -->
 #### `RegionSettingsHighwayDefinition:fallback_onramp_special(value)` {#regionsettingshighwaydefinition-fallback_onramp_special}
@@ -13519,9 +13519,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「默认值 onramp 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_supports -->
 #### `RegionSettingsHighwayDefinition:fallback_supports(value)` {#regionsettingshighwaydefinition-fallback_supports}
@@ -13529,9 +13529,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「默认值 supports」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.fallback_three_way_intersection_special -->
 #### `RegionSettingsHighwayDefinition:fallback_three_way_intersection_special(value)` {#regionsettingshighwaydefinition-fallback_three_way_intersection_special}
@@ -13539,9 +13539,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「默认值 three way intersection 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.four_way_intersection -->
 #### `RegionSettingsHighwayDefinition:four_way_intersection(special_id, weight)` {#regionsettingshighwaydefinition-four_way_intersection}
@@ -13549,10 +13549,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「four way intersection」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.interchange -->
 #### `RegionSettingsHighwayDefinition:interchange(special_id, weight)` {#regionsettingshighwaydefinition-interchange}
@@ -13560,10 +13560,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「interchange」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.reserved_terrain_id -->
 #### `RegionSettingsHighwayDefinition:reserved_terrain_id(value)` {#regionsettingshighwaydefinition-reserved_terrain_id}
@@ -13571,9 +13571,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「reserved 地形 ID」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.reserved_terrain_water_id -->
 #### `RegionSettingsHighwayDefinition:reserved_terrain_water_id(value)` {#regionsettingshighwaydefinition-reserved_terrain_water_id}
@@ -13581,9 +13581,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「reserved 地形水 ID」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.road_connection -->
 #### `RegionSettingsHighwayDefinition:road_connection(special_id, weight)` {#regionsettingshighwaydefinition-road_connection}
@@ -13591,10 +13591,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「road connection」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_bridge_special -->
 #### `RegionSettingsHighwayDefinition:segment_bridge_special(value)` {#regionsettingshighwaydefinition-segment_bridge_special}
@@ -13602,9 +13602,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「segment bridge 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_bridge_supports_special -->
 #### `RegionSettingsHighwayDefinition:segment_bridge_supports_special(value)` {#regionsettingshighwaydefinition-segment_bridge_supports_special}
@@ -13612,9 +13612,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「segment bridge supports 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_flat_special -->
 #### `RegionSettingsHighwayDefinition:segment_flat_special(value)` {#regionsettingshighwaydefinition-segment_flat_special}
@@ -13622,9 +13622,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「segment flat 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_overpass_special -->
 #### `RegionSettingsHighwayDefinition:segment_overpass_special(value)` {#regionsettingshighwaydefinition-segment_overpass_special}
@@ -13632,9 +13632,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「segment overpass 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_ramp_special -->
 #### `RegionSettingsHighwayDefinition:segment_ramp_special(value)` {#regionsettingshighwaydefinition-segment_ramp_special}
@@ -13642,9 +13642,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「segment 斜坡特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.segment_road_bridge_special -->
 #### `RegionSettingsHighwayDefinition:segment_road_bridge_special(value)` {#regionsettingshighwaydefinition-segment_road_bridge_special}
@@ -13652,9 +13652,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「segment road bridge 特殊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.straightness_chance -->
 #### `RegionSettingsHighwayDefinition:straightness_chance(value)` {#regionsettingshighwaydefinition-straightness_chance}
@@ -13662,9 +13662,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「straightness 概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`number`，**必填**）：数值配置：「值」。
+    - `value`（`number`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.three_way_intersection -->
 #### `RegionSettingsHighwayDefinition:three_way_intersection(special_id, weight)` {#regionsettingshighwaydefinition-three_way_intersection}
@@ -13672,10 +13672,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「three way intersection」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `special_id`（`string`，**必填**）：文本或 ID：「特殊 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsHighwayDefinition.width_of_segments -->
 #### `RegionSettingsHighwayDefinition:width_of_segments(value)` {#regionsettingshighwaydefinition-width_of_segments}
@@ -13683,9 +13683,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「宽度的 segments」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`integer`，**必填**）：数值配置：「值」。
+    - `value`（`integer`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `RegionSettingsHighwayDefinition`：字段。
+    - `RegionSettingsHighwayDefinition`：字段。
 
 ### RegionSettingsHighwayDefinitionOptions
 
@@ -13743,9 +13743,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「bed ter」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
+    - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.interior_ter -->
 #### `RegionSettingsLakeDefinition:interior_ter(terrain)` {#regionsettingslakedefinition-interior_ter}
@@ -13753,9 +13753,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「interior ter」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
+    - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.invert_lakes -->
 #### `RegionSettingsLakeDefinition:invert_lakes(invert)` {#regionsettingslakedefinition-invert_lakes}
@@ -13763,9 +13763,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「invert lakes」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `invert`（`boolean`，**必填**）：布尔开关：「invert」。
+    - `invert`（`boolean`，**必填**）：布尔开关：「invert」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.lake_depth -->
 #### `RegionSettingsLakeDefinition:lake_depth(depth)` {#regionsettingslakedefinition-lake_depth}
@@ -13773,9 +13773,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「湖泊深度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `depth`（`integer`，**必填**）：数值配置：「深度」。
+    - `depth`（`integer`，**必填**）：数值配置：「深度」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.lake_size_min -->
 #### `RegionSettingsLakeDefinition:lake_size_min(size)` {#regionsettingslakedefinition-lake_size_min}
@@ -13783,9 +13783,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「湖泊大小最小」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `size`（`integer`，**必填**）：数值配置：「大小」。
+    - `size`（`integer`，**必填**）：数值配置：「大小」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.noise_threshold_lake -->
 #### `RegionSettingsLakeDefinition:noise_threshold_lake(threshold)` {#regionsettingslakedefinition-noise_threshold_lake}
@@ -13793,9 +13793,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「noise 阈值湖泊」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `threshold`（`number`，**必填**）：数值配置：「阈值」。
+    - `threshold`（`number`，**必填**）：数值配置：「阈值」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.shore_extendable_alias -->
 #### `RegionSettingsLakeDefinition:shore_extendable_alias(options_or_terrain, alias, match_type)` {#regionsettingslakedefinition-shore_extendable_alias}
@@ -13803,11 +13803,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「shore extendable alias」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options_or_terrain`（`RegionSettingsLakeAliasOptions|string`，**必填**）：选项取值：「选项 or 地形」。
-  - `alias`（`string`，可选）：文本或 ID：「alias」。
-  - `match_type`（`'exact'|'type'|'subtype'|'prefix'|'contains'`，可选）：选项取值：「match 类型」。
+    - `options_or_terrain`（`RegionSettingsLakeAliasOptions|string`，**必填**）：选项取值：「选项 or 地形」。
+    - `alias`（`string`，可选）：文本或 ID：「alias」。
+    - `match_type`（`'exact'|'type'|'subtype'|'prefix'|'contains'`，可选）：选项取值：「match 类型」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.shore_extendable_terrain -->
 #### `RegionSettingsLakeDefinition:shore_extendable_terrain(terrain)` {#regionsettingslakedefinition-shore_extendable_terrain}
@@ -13815,9 +13815,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「shore extendable 地形」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
+    - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.shore_ter -->
 #### `RegionSettingsLakeDefinition:shore_ter(terrain)` {#regionsettingslakedefinition-shore_ter}
@@ -13825,9 +13825,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「shore ter」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
+    - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsLakeDefinition.surface_ter -->
 #### `RegionSettingsLakeDefinition:surface_ter(terrain)` {#regionsettingslakedefinition-surface_ter}
@@ -13835,9 +13835,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「surface ter」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
+    - `terrain`（`string`，**必填**）：文本或 ID：「地形」。
 - **返回值**
-  - `RegionSettingsLakeDefinition`：字段。
+    - `RegionSettingsLakeDefinition`：字段。
 
 ### RegionSettingsLakeDefinitionOptions
 
@@ -13887,9 +13887,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「额外」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `extra_id`（`string`，**必填**）：文本或 ID：「额外 ID」。
+    - `extra_id`（`string`，**必填**）：文本或 ID：「额外 ID」。
 - **返回值**
-  - `RegionSettingsMapExtrasDefinition`：字段。
+    - `RegionSettingsMapExtrasDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsMapExtrasDefinition.extras -->
 #### `RegionSettingsMapExtrasDefinition:extras(extras)` {#regionsettingsmapextrasdefinition-extras}
@@ -13897,9 +13897,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「extras」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `extras`（`string[]`，**必填**）：列表数组：「extras」。
+    - `extras`（`string[]`，**必填**）：列表数组：「extras」。
 - **返回值**
-  - `RegionSettingsMapExtrasDefinition`：字段。
+    - `RegionSettingsMapExtrasDefinition`：字段。
 
 ### RegionSettingsMapExtrasDefinitionOptions
 
@@ -13936,9 +13936,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「noise 阈值海洋」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `threshold`（`number`，**必填**）：数值配置：「阈值」。
+    - `threshold`（`number`，**必填**）：数值配置：「阈值」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_depth -->
 #### `RegionSettingsOceanDefinition:ocean_depth(depth)` {#regionsettingsoceandefinition-ocean_depth}
@@ -13946,9 +13946,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「海洋深度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `depth`（`integer`，**必填**）：数值配置：「深度」。
+    - `depth`（`integer`，**必填**）：数值配置：「深度」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_size_min -->
 #### `RegionSettingsOceanDefinition:ocean_size_min(size)` {#regionsettingsoceandefinition-ocean_size_min}
@@ -13956,9 +13956,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「海洋大小最小」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `size`（`integer`，**必填**）：数值配置：「大小」。
+    - `size`（`integer`，**必填**）：数值配置：「大小」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_start_east -->
 #### `RegionSettingsOceanDefinition:ocean_start_east(distance)` {#regionsettingsoceandefinition-ocean_start_east}
@@ -13966,9 +13966,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「海洋开始 east」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `distance`（`integer|nil`，**必填**）：选项取值：「距离」。
+    - `distance`（`integer|nil`，**必填**）：选项取值：「距离」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_start_north -->
 #### `RegionSettingsOceanDefinition:ocean_start_north(distance)` {#regionsettingsoceandefinition-ocean_start_north}
@@ -13976,9 +13976,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「海洋开始 north」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `distance`（`integer|nil`，**必填**）：选项取值：「距离」。
+    - `distance`（`integer|nil`，**必填**）：选项取值：「距离」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_start_south -->
 #### `RegionSettingsOceanDefinition:ocean_start_south(distance)` {#regionsettingsoceandefinition-ocean_start_south}
@@ -13986,9 +13986,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「海洋开始 south」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `distance`（`integer|nil`，**必填**）：选项取值：「距离」。
+    - `distance`（`integer|nil`，**必填**）：选项取值：「距离」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.ocean_start_west -->
 #### `RegionSettingsOceanDefinition:ocean_start_west(distance)` {#regionsettingsoceandefinition-ocean_start_west}
@@ -13996,9 +13996,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「海洋开始 west」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `distance`（`integer|nil`，**必填**）：选项取值：「距离」。
+    - `distance`（`integer|nil`，**必填**）：选项取值：「距离」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsOceanDefinition.sandy_beach_width -->
 #### `RegionSettingsOceanDefinition:sandy_beach_width(width)` {#regionsettingsoceandefinition-sandy_beach_width}
@@ -14006,9 +14006,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「sandy beach 宽度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `width`（`integer`，**必填**）：数值配置：「宽度」。
+    - `width`（`integer`，**必填**）：数值配置：「宽度」。
 - **返回值**
-  - `RegionSettingsOceanDefinition`：字段。
+    - `RegionSettingsOceanDefinition`：字段。
 
 ### RegionSettingsOceanDefinitionOptions
 
@@ -14052,9 +14052,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「数值 ravines」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `RegionSettingsRavineDefinition`：字段。
+    - `RegionSettingsRavineDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsRavineDefinition.ravine_depth -->
 #### `RegionSettingsRavineDefinition:ravine_depth(depth)` {#regionsettingsravinedefinition-ravine_depth}
@@ -14062,9 +14062,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「ravine 深度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `depth`（`integer`，**必填**）：数值配置：「深度」。
+    - `depth`（`integer`，**必填**）：数值配置：「深度」。
 - **返回值**
-  - `RegionSettingsRavineDefinition`：字段。
+    - `RegionSettingsRavineDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsRavineDefinition.ravine_range -->
 #### `RegionSettingsRavineDefinition:ravine_range(range)` {#regionsettingsravinedefinition-ravine_range}
@@ -14072,9 +14072,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「ravine 范围」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `range`（`integer`，**必填**）：数值配置：「范围」。
+    - `range`（`integer`，**必填**）：数值配置：「范围」。
 - **返回值**
-  - `RegionSettingsRavineDefinition`：字段。
+    - `RegionSettingsRavineDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsRavineDefinition.ravine_width -->
 #### `RegionSettingsRavineDefinition:ravine_width(width)` {#regionsettingsravinedefinition-ravine_width}
@@ -14082,9 +14082,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「ravine 宽度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `width`（`integer`，**必填**）：数值配置：「宽度」。
+    - `width`（`integer`，**必填**）：数值配置：「宽度」。
 - **返回值**
-  - `RegionSettingsRavineDefinition`：字段。
+    - `RegionSettingsRavineDefinition`：字段。
 
 ### RegionSettingsRavineDefinitionOptions
 
@@ -14124,9 +14124,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「river branch 概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `chance`（`number`，**必填**）：数值配置：「概率」。
+    - `chance`（`number`，**必填**）：数值配置：「概率」。
 - **返回值**
-  - `RegionSettingsRiverDefinition`：字段。
+    - `RegionSettingsRiverDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsRiverDefinition.river_branch_remerge_chance -->
 #### `RegionSettingsRiverDefinition:river_branch_remerge_chance(chance)` {#regionsettingsriverdefinition-river_branch_remerge_chance}
@@ -14134,9 +14134,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「river branch remerge 概率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `chance`（`number`，**必填**）：数值配置：「概率」。
+    - `chance`（`number`，**必填**）：数值配置：「概率」。
 - **返回值**
-  - `RegionSettingsRiverDefinition`：字段。
+    - `RegionSettingsRiverDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsRiverDefinition.river_branch_scale_decrease -->
 #### `RegionSettingsRiverDefinition:river_branch_scale_decrease(decrease)` {#regionsettingsriverdefinition-river_branch_scale_decrease}
@@ -14144,9 +14144,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「river branch 比例尺 decrease」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `decrease`（`number`，**必填**）：数值配置：「decrease」。
+    - `decrease`（`number`，**必填**）：数值配置：「decrease」。
 - **返回值**
-  - `RegionSettingsRiverDefinition`：字段。
+    - `RegionSettingsRiverDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsRiverDefinition.river_frequency -->
 #### `RegionSettingsRiverDefinition:river_frequency(frequency)` {#regionsettingsriverdefinition-river_frequency}
@@ -14154,9 +14154,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「river 频率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `frequency`（`number`，**必填**）：数值配置：「频率」。
+    - `frequency`（`number`，**必填**）：数值配置：「频率」。
 - **返回值**
-  - `RegionSettingsRiverDefinition`：字段。
+    - `RegionSettingsRiverDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsRiverDefinition.river_scale -->
 #### `RegionSettingsRiverDefinition:river_scale(scale)` {#regionsettingsriverdefinition-river_scale}
@@ -14164,9 +14164,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「river 比例尺」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `scale`（`integer`，**必填**）：数值配置：「比例尺」。
+    - `scale`（`integer`，**必填**）：数值配置：「比例尺」。
 - **返回值**
-  - `RegionSettingsRiverDefinition`：字段。
+    - `RegionSettingsRiverDefinition`：字段。
 
 ### RegionSettingsRiverDefinitionOptions
 
@@ -14207,9 +14207,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「ter furn」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `ter_furn`（`string[]`，**必填**）：列表数组：「ter furn」。
+    - `ter_furn`（`string[]`，**必填**）：列表数组：「ter furn」。
 - **返回值**
-  - `RegionSettingsTerrainFurnitureDefinition`：字段。
+    - `RegionSettingsTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:RegionSettingsTerrainFurnitureDefinition.terrain_furniture -->
 #### `RegionSettingsTerrainFurnitureDefinition:terrain_furniture(tf_id)` {#regionsettingsterrainfurnituredefinition-terrain_furniture}
@@ -14217,9 +14217,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地形家具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `tf_id`（`string`，**必填**）：文本或 ID：「tf ID」。
+    - `tf_id`（`string`，**必填**）：文本或 ID：「tf ID」。
 - **返回值**
-  - `RegionSettingsTerrainFurnitureDefinition`：字段。
+    - `RegionSettingsTerrainFurnitureDefinition`：字段。
 
 ### RegionSettingsTerrainFurnitureDefinitionOptions
 
@@ -14256,9 +14256,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「furn ID」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionTerrainFurnitureDefinition`：字段。
+    - `RegionTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.replace_furniture -->
 #### `RegionTerrainFurnitureDefinition:replace_furniture(furniture_id, weight)` {#regionterrainfurnituredefinition-replace_furniture}
@@ -14266,10 +14266,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「替换家具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionTerrainFurnitureDefinition`：字段。
+    - `RegionTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.replace_terrain -->
 #### `RegionTerrainFurnitureDefinition:replace_terrain(terrain_id, weight)` {#regionterrainfurnituredefinition-replace_terrain}
@@ -14277,10 +14277,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「替换地形」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionTerrainFurnitureDefinition`：字段。
+    - `RegionTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.replace_with_furniture -->
 #### `RegionTerrainFurnitureDefinition:replace_with_furniture(furniture_id, weight)` {#regionterrainfurnituredefinition-replace_with_furniture}
@@ -14288,10 +14288,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「替换带家具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `furniture_id`（`string`，**必填**）：文本或 ID：「家具 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionTerrainFurnitureDefinition`：字段。
+    - `RegionTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.replace_with_terrain -->
 #### `RegionTerrainFurnitureDefinition:replace_with_terrain(terrain_id, weight)` {#regionterrainfurnituredefinition-replace_with_terrain}
@@ -14299,10 +14299,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「替换带地形」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `RegionTerrainFurnitureDefinition`：字段。
+    - `RegionTerrainFurnitureDefinition`：字段。
 
 <!-- ccb-lua-function:RegionTerrainFurnitureDefinition.ter_id -->
 #### `RegionTerrainFurnitureDefinition:ter_id(value)` {#regionterrainfurnituredefinition-ter_id}
@@ -14310,9 +14310,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「ter ID」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `value`（`string`，**必填**）：文本或 ID：「值」。
+    - `value`（`string`，**必填**）：文本或 ID：「值」。
 - **返回值**
-  - `RegionTerrainFurnitureDefinition`：字段。
+    - `RegionTerrainFurnitureDefinition`：字段。
 
 ### RegionTerrainFurnitureDefinitionOptions
 
@@ -14373,11 +14373,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「材料」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
-  - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
 - **返回值**
-  - `RequirementDefinition`：字段。
+    - `RequirementDefinition`：字段。
 
 <!-- ccb-lua-function:RequirementDefinition.component_any -->
 #### `RequirementDefinition:component_any(choices)` {#requirementdefinition-component_any}
@@ -14385,9 +14385,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「材料 any」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `choices`（`RequirementAlternative[]`，**必填**）：列表数组：「选项」。
+    - `choices`（`RequirementAlternative[]`，**必填**）：列表数组：「选项」。
 - **返回值**
-  - `RequirementDefinition`：字段。
+    - `RequirementDefinition`：字段。
 
 <!-- ccb-lua-function:RequirementDefinition.quality -->
 #### `RequirementDefinition:quality(quality_id, level, count)` {#requirementdefinition-quality}
@@ -14395,11 +14395,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具品质」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `quality_id`（`string`，**必填**）：文本或 ID：「工具品质 ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `quality_id`（`string`，**必填**）：文本或 ID：「工具品质 ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `RequirementDefinition`：字段。
+    - `RequirementDefinition`：字段。
 
 <!-- ccb-lua-function:RequirementDefinition.quality_any -->
 #### `RequirementDefinition:quality_any(choices)` {#requirementdefinition-quality_any}
@@ -14407,9 +14407,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具品质 any」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `choices`（`RequirementQualityAlternative[]`，**必填**）：列表数组：「选项」。
+    - `choices`（`RequirementQualityAlternative[]`，**必填**）：列表数组：「选项」。
 - **返回值**
-  - `RequirementDefinition`：字段。
+    - `RequirementDefinition`：字段。
 
 <!-- ccb-lua-function:RequirementDefinition.tool -->
 #### `RequirementDefinition:tool(item_id, count, requirement)` {#requirementdefinition-tool}
@@ -14417,11 +14417,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
-  - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
 - **返回值**
-  - `RequirementDefinition`：字段。
+    - `RequirementDefinition`：字段。
 
 <!-- ccb-lua-function:RequirementDefinition.tool_any -->
 #### `RequirementDefinition:tool_any(choices)` {#requirementdefinition-tool_any}
@@ -14429,9 +14429,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具 any」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `choices`（`RecipeToolAlternative[]`，**必填**）：列表数组：「选项」。
+    - `choices`（`RecipeToolAlternative[]`，**必填**）：列表数组：「选项」。
 - **返回值**
-  - `RequirementDefinition`：字段。
+    - `RequirementDefinition`：字段。
 
 <!-- ccb-lua-function:RequirementDefinition.tool_charges -->
 #### `RequirementDefinition:tool_charges(item_id, charges, requirement)` {#requirementdefinition-tool_charges}
@@ -14439,11 +14439,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「工具充能次数」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
-  - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `charges`（`integer`，**必填**）：数值配置：「充能次数」。
+    - `requirement`（`boolean`，可选）：布尔开关：「材料需求」。
 - **返回值**
-  - `RequirementDefinition`：字段。
+    - `RequirementDefinition`：字段。
 
 ### RequirementDefinitionOptions
 
@@ -14506,9 +14506,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「允许特性」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
+    - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
 - **返回值**
-  - `ScenarioDefinition`：字段。
+    - `ScenarioDefinition`：字段。
 
 <!-- ccb-lua-function:ScenarioDefinition.flag -->
 #### `ScenarioDefinition:flag(name)` {#scenariodefinition-flag}
@@ -14516,9 +14516,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `name`（`string`，**必填**）：文本或 ID：「名称」。
+    - `name`（`string`，**必填**）：文本或 ID：「名称」。
 - **返回值**
-  - `ScenarioDefinition`：字段。
+    - `ScenarioDefinition`：字段。
 
 <!-- ccb-lua-function:ScenarioDefinition.forbidden_trait -->
 #### `ScenarioDefinition:forbidden_trait(trait_id)` {#scenariodefinition-forbidden_trait}
@@ -14526,9 +14526,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「forbidden 特性」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
+    - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
 - **返回值**
-  - `ScenarioDefinition`：字段。
+    - `ScenarioDefinition`：字段。
 
 <!-- ccb-lua-function:ScenarioDefinition.forced_trait -->
 #### `ScenarioDefinition:forced_trait(trait_id)` {#scenariodefinition-forced_trait}
@@ -14536,9 +14536,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「forced 特性」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
+    - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
 - **返回值**
-  - `ScenarioDefinition`：字段。
+    - `ScenarioDefinition`：字段。
 
 <!-- ccb-lua-function:ScenarioDefinition.location -->
 #### `ScenarioDefinition:location(location_id)` {#scenariodefinition-location}
@@ -14546,9 +14546,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「位置」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `location_id`（`string`，**必填**）：文本或 ID：「位置 ID」。
+    - `location_id`（`string`，**必填**）：文本或 ID：「位置 ID」。
 - **返回值**
-  - `ScenarioDefinition`：字段。
+    - `ScenarioDefinition`：字段。
 
 <!-- ccb-lua-function:ScenarioDefinition.on_start -->
 #### `ScenarioDefinition:on_start(handler_id)` {#scenariodefinition-on_start}
@@ -14556,9 +14556,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在开始」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `ScenarioDefinition`：字段。
+    - `ScenarioDefinition`：字段。
 
 <!-- ccb-lua-function:ScenarioDefinition.profession -->
 #### `ScenarioDefinition:profession(profession_id)` {#scenariodefinition-profession}
@@ -14566,9 +14566,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「职业」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `profession_id`（`string`，**必填**）：文本或 ID：「职业 ID」。
+    - `profession_id`（`string`，**必填**）：文本或 ID：「职业 ID」。
 - **返回值**
-  - `ScenarioDefinition`：字段。
+    - `ScenarioDefinition`：字段。
 
 <!-- ccb-lua-function:ScenarioDefinition.requirement -->
 #### `ScenarioDefinition:requirement(achievement_id)` {#scenariodefinition-requirement}
@@ -14576,9 +14576,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「材料需求」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `achievement_id`（`string`，**必填**）：文本或 ID：「成就 ID」。
+    - `achievement_id`（`string`，**必填**）：文本或 ID：「成就 ID」。
 - **返回值**
-  - `ScenarioDefinition`：字段。
+    - `ScenarioDefinition`：字段。
 
 ### ScenarioDefinitionOptions
 
@@ -14637,9 +14637,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「receptive 物种」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `species_id`（`string`，**必填**）：文本或 ID：「物种 ID」。
+    - `species_id`（`string`，**必填**）：文本或 ID：「物种 ID」。
 - **返回值**
-  - `ScentTypeDefinition`：字段。
+    - `ScentTypeDefinition`：字段。
 
 ### ScentTypeDefinitionOptions
 
@@ -14703,14 +14703,14 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条目」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item`（`string`，**必填**）：文本或 ID：「物品」。
-  - `category`（`string`，**必填**）：文本或 ID：「分类」。
-  - `item_group`（`string`，**必填**）：文本或 ID：「物品分组」。
-  - `message`（`string|LocalizedText`，**必填**）：可翻译文本：「消息」。
-  - `rate`（`integer`，可选）：数值配置：「rate」。
-  - `condition_handler`（`string`，可选）：文本或 ID：「条件回调」。
+    - `item`（`string`，**必填**）：文本或 ID：「物品」。
+    - `category`（`string`，**必填**）：文本或 ID：「分类」。
+    - `item_group`（`string`，**必填**）：文本或 ID：「物品分组」。
+    - `message`（`string|LocalizedText`，**必填**）：可翻译文本：「消息」。
+    - `rate`（`integer`，可选）：数值配置：「rate」。
+    - `condition_handler`（`string`，可选）：文本或 ID：「条件回调」。
 - **返回值**
-  - `ShopkeeperDefinition`：字段。
+    - `ShopkeeperDefinition`：字段。
 
 ### ShopkeeperDefinitionOptions
 
@@ -14750,11 +14750,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「攻击时间」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `base`（`integer`，**必填**）：数值配置：「基础」。
-  - `reduction_per_level`（`integer`，**必填**）：数值配置：「reduction per 等级」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `base`（`integer`，**必填**）：数值配置：「基础」。
+    - `reduction_per_level`（`integer`，**必填**）：数值配置：「reduction per 等级」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 <!-- ccb-lua-function:SkillDefinition.companion_practice -->
 #### `SkillDefinition:companion_practice(practice_id, weight)` {#skilldefinition-companion_practice}
@@ -14762,10 +14762,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「companion 练习」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `practice_id`（`string`，**必填**）：文本或 ID：「练习 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `practice_id`（`string`，**必填**）：文本或 ID：「练习 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 <!-- ccb-lua-function:SkillDefinition.companion_rank_factors -->
 #### `SkillDefinition:companion_rank_factors(combat, survival, industry)` {#skilldefinition-companion_rank_factors}
@@ -14773,11 +14773,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「companion rank factors」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `combat`（`integer`，**必填**）：数值配置：「战斗」。
-  - `survival`（`integer`，**必填**）：数值配置：「survival」。
-  - `industry`（`integer`，**必填**）：数值配置：「industry」。
+    - `combat`（`integer`，**必填**）：数值配置：「战斗」。
+    - `survival`（`integer`，**必填**）：数值配置：「survival」。
+    - `industry`（`integer`，**必填**）：数值配置：「industry」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 <!-- ccb-lua-function:SkillDefinition.level_description -->
 #### `SkillDefinition:level_description(level, theory, practice)` {#skilldefinition-level_description}
@@ -14785,11 +14785,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「等级说明」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
-  - `theory`（`string|LocalizedText`，**必填**）：可翻译文本：「theory」。
-  - `practice`（`string|LocalizedText`，可选）：可翻译文本：「练习」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `theory`（`string|LocalizedText`，**必填**）：可翻译文本：「theory」。
+    - `practice`（`string|LocalizedText`，可选）：可翻译文本：「练习」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 <!-- ccb-lua-function:SkillDefinition.level_description_practice -->
 #### `SkillDefinition:level_description_practice(level, practice)` {#skilldefinition-level_description_practice}
@@ -14797,10 +14797,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「等级说明练习」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
-  - `practice`（`string|LocalizedText`，**必填**）：可翻译文本：「练习」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `practice`（`string|LocalizedText`，**必填**）：可翻译文本：「练习」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 <!-- ccb-lua-function:SkillDefinition.requires_all_trait -->
 #### `SkillDefinition:requires_all_trait(trait_id)` {#skilldefinition-requires_all_trait}
@@ -14808,9 +14808,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要 all 特性」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
+    - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 <!-- ccb-lua-function:SkillDefinition.requires_any_trait -->
 #### `SkillDefinition:requires_any_trait(trait_id)` {#skilldefinition-requires_any_trait}
@@ -14818,9 +14818,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要 any 特性」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
+    - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 <!-- ccb-lua-function:SkillDefinition.tag -->
 #### `SkillDefinition:tag(tag)` {#skilldefinition-tag}
@@ -14828,9 +14828,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标签」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `tag`（`string`，**必填**）：文本或 ID：「标签」。
+    - `tag`（`string`，**必填**）：文本或 ID：「标签」。
 - **返回值**
-  - `SkillDefinition`：字段。
+    - `SkillDefinition`：字段。
 
 ### SkillDefinitionOptions
 
@@ -14900,9 +14900,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条目」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`SnippetEntryOptions`，**必填**）：字段：「选项」。
+    - `options`（`SnippetEntryOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `SnippetCategoryDefinition`：字段。
+    - `SnippetCategoryDefinition`：字段。
 
 <!-- ccb-lua-function:SnippetCategoryDefinition.text -->
 #### `SnippetCategoryDefinition:text(text, weight)` {#snippetcategorydefinition-text}
@@ -14910,10 +14910,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「文本」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
-  - `weight`（`integer`，可选）：数值配置：「重量」。
+    - `text`（`string|LocalizedText`，**必填**）：可翻译文本：「文本」。
+    - `weight`（`integer`，可选）：数值配置：「重量」。
 - **返回值**
-  - `SnippetCategoryDefinition`：字段。
+    - `SnippetCategoryDefinition`：字段。
 
 ### SnippetCategoryDefinitionOptions
 
@@ -14949,9 +14949,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「文件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `relative_file`（`string`，**必填**）：文本或 ID：「relative 文件」。
+    - `relative_file`（`string`，**必填**）：文本或 ID：「relative 文件」。
 - **返回值**
-  - `SoundEffectDefinition`：字段。
+    - `SoundEffectDefinition`：字段。
 
 ### SoundEffectDefinitionOptions
 
@@ -15011,9 +15011,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「愤怒」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
+    - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
 - **返回值**
-  - `SpeciesDefinition`：字段。
+    - `SpeciesDefinition`：字段。
 
 <!-- ccb-lua-function:SpeciesDefinition.fear -->
 #### `SpeciesDefinition:fear(trigger)` {#speciesdefinition-fear}
@@ -15021,9 +15021,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「恐惧」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
+    - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
 - **返回值**
-  - `SpeciesDefinition`：字段。
+    - `SpeciesDefinition`：字段。
 
 <!-- ccb-lua-function:SpeciesDefinition.flag -->
 #### `SpeciesDefinition:flag(flag_id)` {#speciesdefinition-flag}
@@ -15031,9 +15031,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `SpeciesDefinition`：字段。
+    - `SpeciesDefinition`：字段。
 
 <!-- ccb-lua-function:SpeciesDefinition.placate -->
 #### `SpeciesDefinition:placate(trigger)` {#speciesdefinition-placate}
@@ -15041,9 +15041,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「placate」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
+    - `trigger`（`'STALK'|'PLAYER_WEAK'|'PLAYER_CLOSE'|'HOSTILE_SEEN'|'HURT'|'FIRE'|'FRIEND_DIED'|'FRIEND_ATTACKED'|'SOUND'|'PLAYER_NEAR_BABY'|'MATING_SEASON'|'BRIGHT_LIGHT'`，**必填**）：选项取值：「触发」。
 - **返回值**
-  - `SpeciesDefinition`：字段。
+    - `SpeciesDefinition`：字段。
 
 ### SpeciesDefinitionOptions
 
@@ -15082,10 +15082,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「连线」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `sound`（`string|LocalizedText`，**必填**）：可翻译文本：「音效」。
-  - `volume`（`integer`，**必填**）：数值配置：「体积」。
+    - `sound`（`string|LocalizedText`，**必填**）：可翻译文本：「音效」。
+    - `volume`（`integer`，**必填**）：数值配置：「体积」。
 - **返回值**
-  - `SpeechPoolDefinition`：字段。
+    - `SpeechPoolDefinition`：字段。
 
 ### SpeechPoolDefinitionOptions
 
@@ -15121,10 +15121,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「值」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `threshold`（`number`，**必填**）：数值配置：「阈值」。
-  - `descriptions`（`string[]`，**必填**）：列表数组：「descriptions」。
+    - `threshold`（`number`，**必填**）：数值配置：「阈值」。
+    - `descriptions`（`string[]`，**必填**）：列表数组：「descriptions」。
 - **返回值**
-  - `SpeedDescriptionDefinition`：字段。
+    - `SpeedDescriptionDefinition`：字段。
 
 ### SpeedDescriptionDefinitionOptions
 
@@ -15210,10 +15210,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「城市距离」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，**必填**）：数值配置：「最大」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，**必填**）：数值配置：「最大」。
 - **返回值**
-  - `StartLocationDefinition`：字段。
+    - `StartLocationDefinition`：字段。
 
 <!-- ccb-lua-function:StartLocationDefinition.city_size -->
 #### `StartLocationDefinition:city_size(minimum, maximum)` {#startlocationdefinition-city_size}
@@ -15221,10 +15221,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「城市大小」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，**必填**）：数值配置：「最大」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，**必填**）：数值配置：「最大」。
 - **返回值**
-  - `StartLocationDefinition`：字段。
+    - `StartLocationDefinition`：字段。
 
 <!-- ccb-lua-function:StartLocationDefinition.flag -->
 #### `StartLocationDefinition:flag(flag_id)` {#startlocationdefinition-flag}
@@ -15232,9 +15232,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `StartLocationDefinition`：字段。
+    - `StartLocationDefinition`：字段。
 
 <!-- ccb-lua-function:StartLocationDefinition.terrain -->
 #### `StartLocationDefinition:terrain(terrain_id, options)` {#startlocationdefinition-terrain}
@@ -15242,10 +15242,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「地形」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
-  - `options`（`StartLocationTerrainOptions`，可选）：字段：「选项」。
+    - `terrain_id`（`string`，**必填**）：文本或 ID：「地形 ID」。
+    - `options`（`StartLocationTerrainOptions`，可选）：字段：「选项」。
 - **返回值**
-  - `StartLocationDefinition`：字段。
+    - `StartLocationDefinition`：字段。
 
 <!-- ccb-lua-function:StartLocationDefinition.z_levels -->
 #### `StartLocationDefinition:z_levels(minimum, maximum)` {#startlocationdefinition-z_levels}
@@ -15253,10 +15253,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「z 等级」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `minimum`（`integer`，**必填**）：数值配置：「最小」。
-  - `maximum`（`integer`，**必填**）：数值配置：「最大」。
+    - `minimum`（`integer`，**必填**）：数值配置：「最小」。
+    - `maximum`（`integer`，**必填**）：数值配置：「最大」。
 - **返回值**
-  - `StartLocationDefinition`：字段。
+    - `StartLocationDefinition`：字段。
 
 ### StartLocationDefinitionOptions
 
@@ -15325,9 +15325,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「位置 under」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `sub_body_part_id`（`string`，**必填**）：文本或 ID：「子身体部件 ID」。
+    - `sub_body_part_id`（`string`，**必填**）：文本或 ID：「子身体部件 ID」。
 - **返回值**
-  - `SubBodyPartDefinition`：字段。
+    - `SubBodyPartDefinition`：字段。
 
 <!-- ccb-lua-function:SubBodyPartDefinition.unarmed_damage -->
 #### `SubBodyPartDefinition:unarmed_damage(damage_type, amount)` {#subbodypartdefinition-unarmed_damage}
@@ -15335,10 +15335,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「unarmed 伤害」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `amount`（`number`，**必填**）：数值配置：「数量」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `amount`（`number`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `SubBodyPartDefinition`：字段。
+    - `SubBodyPartDefinition`：字段。
 
 ### SubBodyPartDefinitionOptions
 
@@ -15383,9 +15383,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「accuracy 加成」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `bonus`（`number`，**必填**）：数值配置：「加成」。
+    - `bonus`（`number`，**必填**）：数值配置：「加成」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.active_when -->
 #### `TechniqueDefinition:active_when(handler_id)` {#techniquedefinition-active_when}
@@ -15393,9 +15393,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「启用条件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.attack_vector -->
 #### `TechniqueDefinition:attack_vector(attack_vector_id)` {#techniquedefinition-attack_vector}
@@ -15403,9 +15403,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「攻击 vector」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `attack_vector_id`（`string`，**必填**）：文本或 ID：「攻击 vector ID」。
+    - `attack_vector_id`（`string`，**必填**）：文本或 ID：「攻击 vector ID」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.charge_damage -->
 #### `TechniqueDefinition:charge_damage(handler_id)` {#techniquedefinition-charge_damage}
@@ -15413,9 +15413,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「充能伤害」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.cooldown_duration -->
 #### `TechniqueDefinition:cooldown_duration(handler_id)` {#techniquedefinition-cooldown_duration}
@@ -15423,9 +15423,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「冷却时长」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.damage_multiplier -->
 #### `TechniqueDefinition:damage_multiplier(damage_type, multiplier)` {#techniquedefinition-damage_multiplier}
@@ -15433,10 +15433,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「伤害倍率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.flag -->
 #### `TechniqueDefinition:flag(flag_id)` {#techniquedefinition-flag}
@@ -15444,9 +15444,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.move_cost_multiplier -->
 #### `TechniqueDefinition:move_cost_multiplier(multiplier)` {#techniquedefinition-move_cost_multiplier}
@@ -15454,9 +15454,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「移动消耗倍率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
+    - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.on_apply -->
 #### `TechniqueDefinition:on_apply(handler_id)` {#techniquedefinition-on_apply}
@@ -15464,9 +15464,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在应用」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.requires_skill -->
 #### `TechniqueDefinition:requires_skill(skill_id, level)` {#techniquedefinition-requires_skill}
@@ -15474,10 +15474,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要技能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `skill_id`（`string`，**必填**）：文本或 ID：「技能 ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.style -->
 #### `TechniqueDefinition:style(style_id)` {#techniquedefinition-style}
@@ -15485,9 +15485,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「style」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `style_id`（`string`，**必填**）：文本或 ID：「style ID」。
+    - `style_id`（`string`，**必填**）：文本或 ID：「style ID」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 <!-- ccb-lua-function:TechniqueDefinition.weapon_category -->
 #### `TechniqueDefinition:weapon_category(category_id)` {#techniquedefinition-weapon_category}
@@ -15495,9 +15495,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「武器分类」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `category_id`（`string`，**必填**）：文本或 ID：「分类 ID」。
+    - `category_id`（`string`，**必填**）：文本或 ID：「分类 ID」。
 - **返回值**
-  - `TechniqueDefinition`：字段。
+    - `TechniqueDefinition`：字段。
 
 ### TechniqueDefinitionOptions
 
@@ -15576,9 +15576,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `TerrainDefinition`：字段。
+    - `TerrainDefinition`：字段。
 
 <!-- ccb-lua-function:TerrainDefinition.on_examine -->
 #### `TerrainDefinition:on_examine(handler_id)` {#terraindefinition-on_examine}
@@ -15586,9 +15586,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在查看」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `TerrainDefinition`：字段。
+    - `TerrainDefinition`：字段。
 
 ### TerrainDefinitionOptions
 
@@ -15687,10 +15687,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「usage」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
-  - `text`（`string`，**必填**）：文本或 ID：「文本」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `text`（`string`，**必填**）：文本或 ID：「文本」。
 - **返回值**
-  - `ToolQualityDefinition`：字段。
+    - `ToolQualityDefinition`：字段。
 
 ### ToolQualityDefinitionOptions
 
@@ -15727,10 +15727,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「分组」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `group_id`（`string`，**必填**）：文本或 ID：「分组 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `TraitGroupDefinition`：字段。
+    - `TraitGroupDefinition`：字段。
 
 <!-- ccb-lua-function:TraitGroupDefinition.trait -->
 #### `TraitGroupDefinition:trait(trait_id, weight, variant)` {#traitgroupdefinition-trait}
@@ -15738,11 +15738,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「特性」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
-  - `variant`（`string`，可选）：文本或 ID：「variant」。
+    - `trait_id`（`string`，**必填**）：文本或 ID：「特性 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `variant`（`string`，可选）：文本或 ID：「variant」。
 - **返回值**
-  - `TraitGroupDefinition`：字段。
+    - `TraitGroupDefinition`：字段。
 
 ### TraitGroupDefinitionOptions
 
@@ -15778,11 +15778,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「丢弃」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
-  - `quantity`（`integer`，可选）：数值配置：「数量」。
-  - `charges`（`integer`，可选）：数值配置：「充能次数」。
+    - `item_id`（`string`，**必填**）：文本或 ID：「物品 ID」。
+    - `quantity`（`integer`，可选）：数值配置：「数量」。
+    - `charges`（`integer`，可选）：数值配置：「充能次数」。
 - **返回值**
-  - `TrapDefinition`：字段。
+    - `TrapDefinition`：字段。
 
 <!-- ccb-lua-function:TrapDefinition.flag -->
 #### `TrapDefinition:flag(flag_id)` {#trapdefinition-flag}
@@ -15790,9 +15790,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
+    - `flag_id`（`string`，**必填**）：文本或 ID：「标记 ID」。
 - **返回值**
-  - `TrapDefinition`：字段。
+    - `TrapDefinition`：字段。
 
 <!-- ccb-lua-function:TrapDefinition.on_trigger -->
 #### `TrapDefinition:on_trigger(handler_id)` {#trapdefinition-on_trigger}
@@ -15800,9 +15800,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「在触发」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `TrapDefinition`：字段。
+    - `TrapDefinition`：字段。
 
 ### TrapDefinitionOptions
 
@@ -15858,10 +15858,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「分组」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `fuzzy_ids`（`string[]`，**必填**）：列表数组：「fuzzy ID 列表」。
-  - `colors`（`table[]`，**必填**）：列表数组：「colors」。
+    - `fuzzy_ids`（`string[]`，**必填**）：列表数组：「fuzzy ID 列表」。
+    - `colors`（`table[]`，**必填**）：列表数组：「colors」。
 - **返回值**
-  - `VehicleColorPaletteDefinition`：字段。
+    - `VehicleColorPaletteDefinition`：字段。
 
 ### VehicleColorPaletteDefinitionOptions
 
@@ -15937,10 +15937,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「载具」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `vehicle_id`（`string`，**必填**）：文本或 ID：「载具 ID」。
-  - `weight`（`integer`，**必填**）：数值配置：「重量」。
+    - `vehicle_id`（`string`，**必填**）：文本或 ID：「载具 ID」。
+    - `weight`（`integer`，**必填**）：数值配置：「重量」。
 - **返回值**
-  - `VehicleGroupDefinition`：字段。
+    - `VehicleGroupDefinition`：字段。
 
 ### VehicleGroupDefinitionOptions
 
@@ -16142,10 +16142,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「decays into」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `vitamin_id`（`string`，**必填**）：文本或 ID：「维生素 ID」。
-  - `rate`（`integer`，**必填**）：数值配置：「rate」。
+    - `vitamin_id`（`string`，**必填**）：文本或 ID：「维生素 ID」。
+    - `rate`（`integer`，**必填**）：数值配置：「rate」。
 - **返回值**
-  - `VitaminDefinition`：字段。
+    - `VitaminDefinition`：字段。
 
 <!-- ccb-lua-function:VitaminDefinition.deficiency_range -->
 #### `VitaminDefinition:deficiency_range(start, finish)` {#vitamindefinition-deficiency_range}
@@ -16153,10 +16153,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「deficiency 范围」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `start`（`integer`，**必填**）：数值配置：「开始」。
-  - `finish`（`integer`，**必填**）：数值配置：「完成」。
+    - `start`（`integer`，**必填**）：数值配置：「开始」。
+    - `finish`（`integer`，**必填**）：数值配置：「完成」。
 - **返回值**
-  - `VitaminDefinition`：字段。
+    - `VitaminDefinition`：字段。
 
 <!-- ccb-lua-function:VitaminDefinition.excess_range -->
 #### `VitaminDefinition:excess_range(start, finish)` {#vitamindefinition-excess_range}
@@ -16164,10 +16164,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「excess 范围」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `start`（`integer`，**必填**）：数值配置：「开始」。
-  - `finish`（`integer`，**必填**）：数值配置：「完成」。
+    - `start`（`integer`，**必填**）：数值配置：「开始」。
+    - `finish`（`integer`，**必填**）：数值配置：「完成」。
 - **返回值**
-  - `VitaminDefinition`：字段。
+    - `VitaminDefinition`：字段。
 
 <!-- ccb-lua-function:VitaminDefinition.flag -->
 #### `VitaminDefinition:flag(flag)` {#vitamindefinition-flag}
@@ -16175,9 +16175,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「标记」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `flag`（`string`，**必填**）：文本或 ID：「标记」。
+    - `flag`（`string`，**必填**）：文本或 ID：「标记」。
 - **返回值**
-  - `VitaminDefinition`：字段。
+    - `VitaminDefinition`：字段。
 
 <!-- ccb-lua-function:VitaminDefinition.weight_micrograms -->
 #### `VitaminDefinition:weight_micrograms(micrograms)` {#vitamindefinition-weight_micrograms}
@@ -16185,9 +16185,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「重量 micrograms」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `micrograms`（`integer`，**必填**）：数值配置：「micrograms」。
+    - `micrograms`（`integer`，**必填**）：数值配置：「micrograms」。
 - **返回值**
-  - `VitaminDefinition`：字段。
+    - `VitaminDefinition`：字段。
 
 ### VitaminDefinitionOptions
 
@@ -16247,11 +16247,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「护甲倍率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `value`（`number`，**必填**）：数值配置：「值」。
+    - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `value`（`number`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `WeakpointSetDefinition`：字段。
+    - `WeakpointSetDefinition`：字段。
 
 <!-- ccb-lua-function:WeakpointSetDefinition.armor_penalty -->
 #### `WeakpointSetDefinition:armor_penalty(weakpoint_id, damage_type, value)` {#weakpointsetdefinition-armor_penalty}
@@ -16259,11 +16259,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「护甲 penalty」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `value`（`number`，**必填**）：数值配置：「值」。
+    - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `value`（`number`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `WeakpointSetDefinition`：字段。
+    - `WeakpointSetDefinition`：字段。
 
 <!-- ccb-lua-function:WeakpointSetDefinition.critical_multiplier -->
 #### `WeakpointSetDefinition:critical_multiplier(weakpoint_id, damage_type, value)` {#weakpointsetdefinition-critical_multiplier}
@@ -16271,11 +16271,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「critical 倍率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `value`（`number`，**必填**）：数值配置：「值」。
+    - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `value`（`number`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `WeakpointSetDefinition`：字段。
+    - `WeakpointSetDefinition`：字段。
 
 <!-- ccb-lua-function:WeakpointSetDefinition.damage_multiplier -->
 #### `WeakpointSetDefinition:damage_multiplier(weakpoint_id, damage_type, value)` {#weakpointsetdefinition-damage_multiplier}
@@ -16283,11 +16283,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「伤害倍率」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
-  - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
-  - `value`（`number`，**必填**）：数值配置：「值」。
+    - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
+    - `damage_type`（`string`，**必填**）：文本或 ID：「伤害类型」。
+    - `value`（`number`，**必填**）：数值配置：「值」。
 - **返回值**
-  - `WeakpointSetDefinition`：字段。
+    - `WeakpointSetDefinition`：字段。
 
 <!-- ccb-lua-function:WeakpointSetDefinition.effect -->
 #### `WeakpointSetDefinition:effect(weakpoint_id, options)` {#weakpointsetdefinition-effect}
@@ -16295,10 +16295,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
-  - `options`（`WeakpointEffectOptions`，**必填**）：字段：「选项」。
+    - `weakpoint_id`（`string`，**必填**）：文本或 ID：「weakpoint ID」。
+    - `options`（`WeakpointEffectOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeakpointSetDefinition`：字段。
+    - `WeakpointSetDefinition`：字段。
 
 <!-- ccb-lua-function:WeakpointSetDefinition.weakpoint -->
 #### `WeakpointSetDefinition:weakpoint(options)` {#weakpointsetdefinition-weakpoint}
@@ -16306,9 +16306,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「weakpoint」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`WeakpointDefinitionOptions`，**必填**）：字段：「选项」。
+    - `options`（`WeakpointDefinitionOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeakpointSetDefinition`：字段。
+    - `WeakpointSetDefinition`：字段。
 
 ### WeakpointSetDefinitionOptions
 
@@ -16344,9 +16344,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「专长」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `proficiency_id`（`string`，**必填**）：文本或 ID：「专长 ID」。
+    - `proficiency_id`（`string`，**必填**）：文本或 ID：「专长 ID」。
 - **返回值**
-  - `WeaponCategoryDefinition`：字段。
+    - `WeaponCategoryDefinition`：字段。
 
 ### WeaponCategoryDefinitionOptions
 
@@ -16383,9 +16383,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「blacklisted 天气」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `weather_id`（`string`，**必填**）：文本或 ID：「天气 ID」。
+    - `weather_id`（`string`，**必填**）：文本或 ID：「天气 ID」。
 - **返回值**
-  - `WeatherGeneratorDefinition`：字段。
+    - `WeatherGeneratorDefinition`：字段。
 
 <!-- ccb-lua-function:WeatherGeneratorDefinition.clear_blacklist -->
 #### `WeatherGeneratorDefinition:clear_blacklist()` {#weathergeneratordefinition-clear_blacklist}
@@ -16393,9 +16393,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「清除黑名单」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `WeatherGeneratorDefinition`：字段。
+    - `WeatherGeneratorDefinition`：字段。
 
 <!-- ccb-lua-function:WeatherGeneratorDefinition.clear_whitelist -->
 #### `WeatherGeneratorDefinition:clear_whitelist()` {#weathergeneratordefinition-clear_whitelist}
@@ -16403,9 +16403,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「清除白名单」属性，并返回自身以便链式调用。
 
 - **参数**
-  - 无需传参
+    - 无需传参
 - **返回值**
-  - `WeatherGeneratorDefinition`：字段。
+    - `WeatherGeneratorDefinition`：字段。
 
 <!-- ccb-lua-function:WeatherGeneratorDefinition.whitelisted_weather -->
 #### `WeatherGeneratorDefinition:whitelisted_weather(weather_id)` {#weathergeneratordefinition-whitelisted_weather}
@@ -16413,9 +16413,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「whitelisted 天气」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `weather_id`（`string`，**必填**）：文本或 ID：「天气 ID」。
+    - `weather_id`（`string`，**必填**）：文本或 ID：「天气 ID」。
 - **返回值**
-  - `WeatherGeneratorDefinition`：字段。
+    - `WeatherGeneratorDefinition`：字段。
 
 ### WeatherGeneratorDefinitionOptions
 
@@ -16467,9 +16467,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「animation」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`WeatherAnimationOptions`，**必填**）：字段：「选项」。
+    - `options`（`WeatherAnimationOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeatherTypeDefinition`：字段。
+    - `WeatherTypeDefinition`：字段。
 
 <!-- ccb-lua-function:WeatherTypeDefinition.condition -->
 #### `WeatherTypeDefinition:condition(handler_id)` {#weathertypedefinition-condition}
@@ -16477,9 +16477,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「条件」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
+    - `handler_id`（`string`，**必填**）：文本或 ID：「回调 ID」。
 - **返回值**
-  - `WeatherTypeDefinition`：字段。
+    - `WeatherTypeDefinition`：字段。
 
 <!-- ccb-lua-function:WeatherTypeDefinition.debug_actions -->
 #### `WeatherTypeDefinition:debug_actions(options)` {#weathertypedefinition-debug_actions}
@@ -16487,9 +16487,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「调试动作」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`WeatherDebugActionsOptions`，**必填**）：字段：「选项」。
+    - `options`（`WeatherDebugActionsOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeatherTypeDefinition`：字段。
+    - `WeatherTypeDefinition`：字段。
 
 <!-- ccb-lua-function:WeatherTypeDefinition.duration -->
 #### `WeatherTypeDefinition:duration(minimum_turns, maximum_turns)` {#weathertypedefinition-duration}
@@ -16497,10 +16497,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「时长」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `minimum_turns`（`integer`，**必填**）：数值配置：「最小回合数」。
-  - `maximum_turns`（`integer`，**必填**）：数值配置：「最大回合数」。
+    - `minimum_turns`（`integer`，**必填**）：数值配置：「最小回合数」。
+    - `maximum_turns`（`integer`，**必填**）：数值配置：「最大回合数」。
 - **返回值**
-  - `WeatherTypeDefinition`：字段。
+    - `WeatherTypeDefinition`：字段。
 
 <!-- ccb-lua-function:WeatherTypeDefinition.passive_effect -->
 #### `WeatherTypeDefinition:passive_effect(options)` {#weathertypedefinition-passive_effect}
@@ -16508,9 +16508,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「passive 状态效果」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`WeatherPassiveEffectOptions`，**必填**）：字段：「选项」。
+    - `options`（`WeatherPassiveEffectOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeatherTypeDefinition`：字段。
+    - `WeatherTypeDefinition`：字段。
 
 <!-- ccb-lua-function:WeatherTypeDefinition.requires -->
 #### `WeatherTypeDefinition:requires(weather_id)` {#weathertypedefinition-requires}
@@ -16518,9 +16518,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `weather_id`（`string`，**必填**）：文本或 ID：「天气 ID」。
+    - `weather_id`（`string`，**必填**）：文本或 ID：「天气 ID」。
 - **返回值**
-  - `WeatherTypeDefinition`：字段。
+    - `WeatherTypeDefinition`：字段。
 
 <!-- ccb-lua-function:WeatherTypeDefinition.tint -->
 #### `WeatherTypeDefinition:tint(options)` {#weathertypedefinition-tint}
@@ -16528,9 +16528,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「tint」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `options`（`WeatherTintOptions`，**必填**）：字段：「选项」。
+    - `options`（`WeatherTintOptions`，**必填**）：字段：「选项」。
 - **返回值**
-  - `WeatherTypeDefinition`：字段。
+    - `WeatherTypeDefinition`：字段。
 
 ### WeatherTypeDefinitionOptions
 
@@ -16648,9 +16648,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「伤害类型」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `WoundDefinition`：字段。
+    - `WoundDefinition`：字段。
 
 <!-- ccb-lua-function:WoundDefinition.forbid_body_part_type -->
 #### `WoundDefinition:forbid_body_part_type(kind)` {#wounddefinition-forbid_body_part_type}
@@ -16658,9 +16658,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「forbid 身体部件类型」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `kind`（`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`，**必填**）：选项取值：「类型」。
+    - `kind`（`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`，**必填**）：选项取值：「类型」。
 - **返回值**
-  - `WoundDefinition`：字段。
+    - `WoundDefinition`：字段。
 
 <!-- ccb-lua-function:WoundDefinition.limb_score -->
 #### `WoundDefinition:limb_score(id, penalty)` {#wounddefinition-limb_score}
@@ -16668,10 +16668,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「limb 得分」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `penalty`（`number`，**必填**）：数值配置：「penalty」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `penalty`（`number`，**必填**）：数值配置：「penalty」。
 - **返回值**
-  - `WoundDefinition`：字段。
+    - `WoundDefinition`：字段。
 
 <!-- ccb-lua-function:WoundDefinition.progression -->
 #### `WoundDefinition:progression(id, chance)` {#wounddefinition-progression}
@@ -16679,10 +16679,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「进度」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `chance`（`integer`，**必填**）：数值配置：「概率」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `chance`（`integer`，**必填**）：数值配置：「概率」。
 - **返回值**
-  - `WoundDefinition`：字段。
+    - `WoundDefinition`：字段。
 
 <!-- ccb-lua-function:WoundDefinition.require_body_part_type -->
 #### `WoundDefinition:require_body_part_type(kind)` {#wounddefinition-require_body_part_type}
@@ -16690,9 +16690,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「要求身体部件类型」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `kind`（`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`，**必填**）：选项取值：「类型」。
+    - `kind`（`'head'|'torso'|'sensor'|'mouth'|'arm'|'hand'|'leg'|'foot'|'wing'|'tail'|'other'`，**必填**）：选项取值：「类型」。
 - **返回值**
-  - `WoundDefinition`：字段。
+    - `WoundDefinition`：字段。
 
 ### WoundDefinitionOptions
 
@@ -16744,9 +16744,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「adds」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `WoundFixDefinition`：字段。
+    - `WoundFixDefinition`：字段。
 
 <!-- ccb-lua-function:WoundFixDefinition.proficiency -->
 #### `WoundFixDefinition:proficiency(id, multiplier, mandatory)` {#woundfixdefinition-proficiency}
@@ -16754,11 +16754,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「专长」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
-  - `mandatory`（`boolean`，**必填**）：布尔开关：「mandatory」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `multiplier`（`number`，**必填**）：数值配置：「倍率」。
+    - `mandatory`（`boolean`，**必填**）：布尔开关：「mandatory」。
 - **返回值**
-  - `WoundFixDefinition`：字段。
+    - `WoundFixDefinition`：字段。
 
 <!-- ccb-lua-function:WoundFixDefinition.removes -->
 #### `WoundFixDefinition:removes(id)` {#woundfixdefinition-removes}
@@ -16766,9 +16766,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「removes」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
 - **返回值**
-  - `WoundFixDefinition`：字段。
+    - `WoundFixDefinition`：字段。
 
 <!-- ccb-lua-function:WoundFixDefinition.requires -->
 #### `WoundFixDefinition:requires(id, count)` {#woundfixdefinition-requires}
@@ -16776,10 +16776,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「需要」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `count`（`integer`，**必填**）：数值配置：「数量」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `count`（`integer`，**必填**）：数值配置：「数量」。
 - **返回值**
-  - `WoundFixDefinition`：字段。
+    - `WoundFixDefinition`：字段。
 
 <!-- ccb-lua-function:WoundFixDefinition.skill -->
 #### `WoundFixDefinition:skill(id, level)` {#woundfixdefinition-skill}
@@ -16787,10 +16787,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 配置当前构建器的「技能」属性，并返回自身以便链式调用。
 
 - **参数**
-  - `id`（`string`，**必填**）：文本或 ID：「ID」。
-  - `level`（`integer`，**必填**）：数值配置：「等级」。
+    - `id`（`string`，**必填**）：文本或 ID：「ID」。
+    - `level`（`integer`，**必填**）：数值配置：「等级」。
 - **返回值**
-  - `WoundFixDefinition`：字段。
+    - `WoundFixDefinition`：字段。
 
 ### WoundFixDefinitionOptions
 

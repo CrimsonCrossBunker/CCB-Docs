@@ -16,27 +16,27 @@ reviewers:
 review_interval_days: 90
 last_human_reviewer: Pending human review
 source_paths:
-- src/ui_manager.h
-- src/input_context.cpp
-- src/sdltiles.h
+- src/legacy_frontends/menus/ui_manager.h
+- src/legacy_frontends/input/input_context.cpp
+- src/legacy_frontends/sdl/sdltiles.h
 - android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java
-- src/sdltiles.cpp
+- src/legacy_frontends/sdltiles.cpp
 - data/lua/LUA_FIRST_PLATFORM.md
 source_symbols:
 - class ui_adaptor
 - android_ui_mode::is_new_ui_build()
 source_queries: []
-source_fingerprint: 8ff82f8da6559a83a43ed66a2f15903cfbda4407649fc32625f4c92975cbd4da
+source_fingerprint: 5715d814da90f8e8e0d5af2a27a42679cad3ce0ab0d260f9bea7e22a457c01ed
 authority: source-and-tests
-verified_commit: 27d8ba1776f0cda979048c562a2379d4393beb80
-verified_at: '2026-11-14'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e85b9ba1dedcdcca998c3e32faf198907e9adc17ffd10f09dbe5c9d43685419b
+translation_source_fingerprint: ddbc2524aeaeb1be461b63456e158a5f83a49d997beab2557fde3ed3dcdfce12
 prerequisites:
 - cpp.ui
 - cpp.input
@@ -62,61 +62,70 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/ui/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/ui/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/27d8ba1776f0cda979048c562a2379d4393beb80
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
-- path: src/ui_manager.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/src/ui_manager.h
-- path: src/input_context.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/src/input_context.cpp
-- path: src/sdltiles.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/src/sdltiles.h
+- path: src/legacy_frontends/menus/ui_manager.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/menus/ui_manager.h
+- path: src/legacy_frontends/input/input_context.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/input/input_context.cpp
+- path: src/legacy_frontends/sdl/sdltiles.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/sdl/sdltiles.h
 - path: android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java
-- path: src/sdltiles.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/src/sdltiles.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidUiMode.java
+- path: src/legacy_frontends/sdltiles.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/legacy_frontends/sdltiles.cpp
 - path: data/lua/LUA_FIRST_PLATFORM.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/data/lua/LUA_FIRST_PLATFORM.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.ui%29%3A+&body=Document+ID%3A+platforms.ui%0ALanguage%3A+en%0AVerified+commit%3A+27d8ba1776f0cda979048c562a2379d4393beb80%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/LUA_FIRST_PLATFORM.md
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.ui%29%3A+&body=Document+ID%3A+platforms.ui%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# UI platform matrix
+# Multi-Platform UI: How Desktop, Android, and Lua Share One Model
 
-CCB's UI is one semantic action and view-model layer presented through several rendering and
-input routes. Every UI change must name which routes were exercised.
+CCB keeps game rules separate from drawing: **simulation emits semantic actions and view data, and each platform frontend renders them.** Every UI change must state which paths were actually tested.
 
-## Routes
+## 1. Active UI Paths
 
-| Route | Build/runtime boundary | Evidence to collect |
+| Path | Responsibility | Evidence to Collect |
 | --- | --- | --- |
-| Curses (frozen/retired) | legacy terminal route; historical reference only, not an active build target | — |
-| SDL3 tiles | SDL3 renderer/GPU shader and recovery path | GPU/backend, artifact format, recovery |
-| Native UI | `ui_adaptor`, `input_context` (hosted on SDL3 backend) | resize/redraw and input actions |
-| Lua UI/ImGui | sole Lua Platform v1 and native ImGui integration | Platform v1 contract, actions, native fallback |
-| Android | Java HUD/touch/text input plus SDL3 native runtime | device/API, UI mode, orientation, touch |
+| SDL3 tiles | Desktop rendering, shaders, and recovery | GPU backend (`SDL_GPU_DRIVER`), shaders, recovery |
+| Desktop native UI | `ui_adaptor` & `input_context` hosted on SDL3 | Resize/redraw and input actions |
+| Lua UI / ImGui | Lua Platform v1 panels & native ImGui | API contract, actions, native fallback |
+| Android | Java touch HUD, text input, SDL3 native core | Device/API, UI mode, orientation, touch mapping |
+| Terminal (frozen/retired) | Legacy `CURSES` / `ImTui`, historical only | Not an active build target |
 
-## Shared invariants
+## 2. Five Rules Every UI Path Shares
 
-Semantic action IDs remain stable; cell and pixel coordinates are converted at explicit
-boundaries; resize establishes layout before redraw; renderer recreation invalidates GPU
-resources; translated text and font fallback cannot assume a fixed byte or glyph width; and a
-new UI remains operable at narrow sizes.
+1. Keep semantic action IDs stable even when labels change.
+2. Convert between cell and pixel coordinates only at explicit boundaries.
+3. Rebuild layout before redrawing after any resize.
+4. Invalidate GPU resources whenever the renderer is recreated.
+5. Never assume fixed byte or glyph widths—localized strings and fallback fonts must remain usable in narrow viewports.
 
-## Validation matrix
+## 3. Run the Matching Check
 
-At minimum exercise keyboard navigation, cancel/confirm, resize, narrow viewport, translation,
-and the route directly changed. Renderer or coordinate changes cover SDL3 software, OpenGL,
-and GPU routes plus Android where platform input differs. Record the SDK, renderer, integer
-scale, and viewport; linked SDK identity does not prove device input or audible sound.
-Lua UI work also validates the disabled/native fallback build.
+Desktop UI test:
 
-## Accessibility and failure evidence
+```sh
+# validation: cpp-tests
+ctest --test-dir out/build/dev-tests --output-on-failure -R "ui_profile"
+```
 
-Preserve visible focus, understandable action names, non-color-only state, readable contrast,
-and keyboard operation. Capture route, mode, resolution/scale, locale, input device, screenshot
-or recording, and the first debug log around a stale frame, bad coordinate, or lost input.
+Android HUD unit tests:
 
-## Generated and local data
+```sh
+# validation: android-unit
+cd android && ./gradlew test
+```
 
-Screenshots, recordings, renderer captures, and local UI profiles are evidence artifacts unless
-the task explicitly adds a checked fixture. Never commit user keybindings or device-specific
-layout state as project defaults without policy review.
+Lua UI contract checks:
+
+```sh
+# validation: lua-contract
+python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
+```
+
+## 4. Accessibility and Failure Evidence
+
+- **Accessibility**: Keep focus visible, action names clear, status readable without relying on color alone, strong contrast, and full keyboard usability.
+- **Coverage**: Test keyboard navigation, confirm/cancel, resize, narrow viewports, and translated text. For renderer or coordinate changes, note software/OpenGL/GPU backend, integer scale, and viewport (linking an SDK does not prove device input or audio worked).
+- **Evidence**: Record route, mode, resolution/scale, locale, input device, screenshot or clip, and the first relevant lines of `debug.log`. Treat captures as temporary evidence—do not commit personal keybindings or device layouts without review.

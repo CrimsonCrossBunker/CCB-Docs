@@ -42,7 +42,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8c0130ab6879a953718aacf0153dff5379d47cb9f012993d71f3efd39cfb91cd
+translation_source_fingerprint: a12c36e7b93f015ac980e6c3f17d536314066b5d2427977a2bc4aa0520921496
 prerequisites:
 - cpp.lua-bridge
 depends_on: []
@@ -90,30 +90,39 @@ search:
 
 # Draft: crafting reservations and temporary inventory synchronization
 
-This page records the crafting synchronization merged in CCB #998. Source and tests define behavior. Compilation of the combined version, Mod loading and platform CI are still pending.
+> This draft records the crafting synchronization merged in CCB #998 (not yet part of the main navigation). For current architecture and file paths, see the [Crafting subsystem](crafting.md); combined-branch compilation, mod loading, and platform CI acceptance were still pending when this note was written.
 
-## Reservation units
+## Reservation granularity
 
-Unattended steps reserve actual item identities and relevant power resources. Other automation skips reserved objects. Pauses retain their reason, so repeated checks do not repeat the same warning.
+Unattended crafting steps reserve concrete item identities, materials, and related power sources so other automation skips reserved objects. Pauses keep their reason, preventing repeated checks from spamming duplicate warnings.
 
-CCB worn storage differs from upstream legacy inventory. Independent items in storage pockets form separate provider units, while magazine and modification pockets remain part of their tool. Reserving one tool does not hide every independent tool in its backpack. Moving a container holding reserved objects remains protected as a whole.
+CCB's worn storage differs from upstream legacy inventory: independent items stored inside pockets act as separate tool units, while magazines and mods attached to a tool stay part of that tool's unit. Reserving one tool does not hide other independent tools in the same backpack; moving a container holding reserved items remains protected as a whole.
 
 ## Temporary inventory and Lua
 
-Temporary crafting inventory holds references plus necessary pseudo-items or copies. It is not persistent character inventory. References must remain valid during queries; snapshots cannot change ownership or bypass reservations.
+Temporary crafting inventory holds references to existing items plus necessary pseudo-tools or copies—it is not persistent player inventory. Referenced items must stay valid during queries, and snapshots may never change ownership or bypass reservations.
 
-Lua continues through existing Platform v1 crafting, item and task services. Camp and Lua queries use the new inventory type while retaining escrow, refunds, identity checks and duplicate-settlement prevention. No second Lua interface is added.
+Lua continues to use existing Platform v1 crafting, item, and task services. This adaptation updated camp and Lua inventory query types while keeping escrow, refunds, identity checks, and duplicate-settlement guards intact, without adding a second Lua API.
 
 ## Vehicle installation and zone sorting
 
-Installation checks take one snapshot of available component types, reject impossible groups, then perform full quantity, quality and actor checks. Temporary inventory must not cause every part to rescan thousands of items.
+The vehicle installation menu takes a single snapshot of available component types to rule out impossible parts before running full quantity, tool quality, and actor checks, preventing thousands of redundant inventory scans per part.
 
-Zone sorting retains CCB direct delivery and batch handling costs. A refused cart load can fall back to character carrying. Zero-move dispatches are bounded per turn and their count is cleared before routing hands off activity state.
+Zone sorting retains CCB's direct delivery flow and batch handling costs. When a cart refuses further loading, sorting can fall back to character carrying; zero-move dispatches are bounded per turn and reset before handing off routes.
 
-## Acceptance limits
+## Acceptance limits and contract check
 
-All 288 cases have passing evidence: one domain run passed 287; the corrected final fixture separately passed 26 assertions. Another focused run passed eight cases and 89 assertions. Coverage includes reservations, temporary inventory, finite water, installation queries, zone sorting and Lua escrow recovery. This does not establish acceptance of the combined version, every platform or all old saves.
+The `288` test cases in this set had passing evidence at the time: one domain run passed `287`, and the corrected final fixture passed `26` assertions separately; a second focused run passed `8` cases and `89` assertions. Coverage spanned reservations, temporary inventory, finite water, installation queries, zone sorting, and Lua escrow recovery. Do not extrapolate those bounded results as full acceptance of the combined build, every platform, or all old saves.
 
-CMake owns the version header. An unchanged version preserves its timestamp instead of repeatedly triggering compilation. A real-generator regression failed before the fix and passed afterward.
+CMake owns the version header. When the version value is unchanged, its timestamp stays untouched to avoid redundant rebuilds; a real-generator regression failed before the fix and passed afterward.
 
-Sources and attribution: [CDDA #88559](https://github.com/CleverRaven/Cataclysm-DDA/pull/88559): dobbry-vechur; [CDDA #88647](https://github.com/CleverRaven/Cataclysm-DDA/pull/88647): dobbry-vechur; [CDDA #88606](https://github.com/CleverRaven/Cataclysm-DDA/pull/88606): Curtis Merrill; [CDDA #88656](https://github.com/CleverRaven/Cataclysm-DDA/pull/88656): dobbry-vechur; [CDDA #88767](https://github.com/CleverRaven/Cataclysm-DDA/pull/88767): dobbry-vechur. Responsible human: LYHGLYTX.
+Run the following command from the CCB repository root to verify the Lua platform contract checks:
+
+```sh
+# validation: lua-contract
+python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
+```
+
+## Sources and attribution
+
+[CDDA #88559](https://github.com/CleverRaven/Cataclysm-DDA/pull/88559): dobbry-vechur; [CDDA #88647](https://github.com/CleverRaven/Cataclysm-DDA/pull/88647): dobbry-vechur; [CDDA #88606](https://github.com/CleverRaven/Cataclysm-DDA/pull/88606): Curtis Merrill; [CDDA #88656](https://github.com/CleverRaven/Cataclysm-DDA/pull/88656): dobbry-vechur; [CDDA #88767](https://github.com/CleverRaven/Cataclysm-DDA/pull/88767): dobbry-vechur. Responsible human: LYHGLYTX.

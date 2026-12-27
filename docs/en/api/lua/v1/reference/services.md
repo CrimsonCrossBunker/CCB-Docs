@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f6f165b076551a8801880b45703bf87ccb4ce22155089603c63f0f22b776ea55
+translation_source_fingerprint: 98e575cb41147b0c0de408f623e7642ad79735121d74908eab4cf4b219be7b4e
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -254,10 +254,10 @@ Data structure for ccb platform services.
 Perform the activity snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `limit` (`integer`, optional): Value for limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `limit` (`integer`, optional): Value for limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded activity snapshot.
+    - `CcbResult`: result `value` is a detached bounded activity snapshot.
 
 <!-- ccb-lua-function:CcbPlatformServices.bionics_snapshot -->
 #### `ccb.services.bionics_snapshot(character, limit)` {#ccbplatformservices-bionics_snapshot}
@@ -265,10 +265,10 @@ Perform the activity snapshot operation on `CcbPlatformServices`.
 Perform the bionics snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `limit` (`integer`, optional): Value for limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `limit` (`integer`, optional): Value for limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded bionic list.
+    - `CcbResult`: result `value` is a detached bounded bionic list.
 
 <!-- ccb-lua-function:CcbPlatformServices.character_snapshot -->
 #### `ccb.services.character_snapshot(character)` {#ccbplatformservices-character_snapshot}
@@ -276,9 +276,9 @@ Perform the bionics snapshot operation on `CcbPlatformServices`.
 Perform the character snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle; no implicit avatar is selected.
+    - `character` (`GameHandle`, **required**): Exact live Character handle; no implicit avatar is selected.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbCharacterSnapshot.
+    - `CcbResult`: result `value` is a detached CcbCharacterSnapshot.
 
 <!-- ccb-lua-function:CcbPlatformServices.current_tile_snapshot -->
 #### `ccb.services.current_tile_snapshot(character, field_limit)` {#ccbplatformservices-current_tile_snapshot}
@@ -286,10 +286,10 @@ Perform the character snapshot operation on `CcbPlatformServices`.
 Perform the current tile snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `field_limit` (`integer`, optional): Value for field limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `field_limit` (`integer`, optional): Value for field limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded tile snapshot.
+    - `CcbResult`: result `value` is a detached bounded tile snapshot.
 
 <!-- ccb-lua-function:CcbPlatformServices.diagnostic -->
 #### `ccb.services.diagnostic(text)` {#ccbplatformservices-diagnostic}
@@ -297,9 +297,9 @@ Perform the current tile snapshot operation on `CcbPlatformServices`.
 Report an explicit developer diagnostic through the native debug-message facility. Requires an active world callback; does not evaluate an expression or change gameplay state.
 
 - **Parameters**
-  - `text` (`string`, **required**): Diagnostic text, with no additional byte limit.
+    - `text` (`string`, **required**): Diagnostic text, with no additional byte limit.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformServices.effects_snapshot -->
 #### `ccb.services.effects_snapshot(character, limit)` {#ccbplatformservices-effects_snapshot}
@@ -307,10 +307,10 @@ Report an explicit developer diagnostic through the native debug-message facilit
 Perform the effects snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `limit` (`integer`, optional): Value for limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `limit` (`integer`, optional): Value for limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded effect list.
+    - `CcbResult`: result `value` is a detached bounded effect list.
 
 <!-- ccb-lua-function:CcbPlatformServices.equipment_snapshot -->
 #### `ccb.services.equipment_snapshot(character, limit)` {#ccbplatformservices-equipment_snapshot}
@@ -318,10 +318,10 @@ Perform the effects snapshot operation on `CcbPlatformServices`.
 Perform the equipment snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `limit` (`integer`, optional): Value for limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `limit` (`integer`, optional): Value for limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded equipment snapshot.
+    - `CcbResult`: result `value` is a detached bounded equipment snapshot.
 
 <!-- ccb-lua-function:CcbPlatformServices.format -->
 #### `ccb.services.format(text, arguments)` {#ccbplatformservices-format}
@@ -329,10 +329,10 @@ Perform the equipment snapshot operation on `CcbPlatformServices`.
 Format text with the game's native printf syntax, including positional %1$s arguments. Available after world_ready. Pass translated text from translate/translate_plural when needed. Arguments are a dense array; NUL text/strings, unsupported values and format mismatches raise errors.
 
 - **Parameters**
-  - `text` (`string`, **required**): Native printf format string.
-  - `arguments` (`(string|number|boolean)[]`, **required**): Dense ordered arguments; use an empty array for no arguments.
+    - `text` (`string`, **required**): Native printf format string.
+    - `arguments` (`(string|number|boolean)[]`, **required**): Dense ordered arguments; use an empty array for no arguments.
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:CcbPlatformServices.inventory_snapshot -->
 #### `ccb.services.inventory_snapshot(character, limit)` {#ccbplatformservices-inventory_snapshot}
@@ -340,11 +340,11 @@ Format text with the game's native printf syntax, including positional %1$s argu
 Perform the inventory snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `limit` (`integer`, optional): Value for limit.
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `limit` (`integer`, optional): Value for limit.
+    - `limit` (`integer`, optional): Value for limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `limit` (`integer`, optional): Value for limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbBoundedItemList.
+    - `CcbResult`: result `value` is a detached CcbBoundedItemList.
 
 <!-- ccb-lua-function:CcbPlatformServices.item_contents_snapshot -->
 #### `ccb.services.item_contents_snapshot(character, item_handle, offset, limit)` {#ccbplatformservices-item_contents_snapshot}
@@ -352,12 +352,12 @@ Perform the inventory snapshot operation on `CcbPlatformServices`.
 Perform the item contents snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle owning the searched inventory.
-  - `item_handle` (`GameHandle`, **required**): Exact item handle owned by `character`; no UID search is performed.
-  - `offset` (`integer`, optional): Non-negative bounded page offset.
-  - `limit` (`integer`, optional): Positive bounded page size.
+    - `character` (`GameHandle`, **required**): Exact live Character handle owning the searched inventory.
+    - `item_handle` (`GameHandle`, **required**): Exact item handle owned by `character`; no UID search is performed.
+    - `offset` (`integer`, optional): Non-negative bounded page offset.
+    - `limit` (`integer`, optional): Positive bounded page size.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded contents snapshot.
+    - `CcbResult`: result `value` is a detached bounded contents snapshot.
 
 <!-- ccb-lua-function:CcbPlatformServices.message -->
 #### `ccb.services.message(text)` {#ccbplatformservices-message}
@@ -365,9 +365,9 @@ Perform the item contents snapshot operation on `CcbPlatformServices`.
 Perform the message operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `text` (**required**): Value for text.
+    - `text` (**required**): Value for text.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 - **Example** (Post a message to the log)
 
   ```lua
@@ -381,10 +381,10 @@ Perform the message operation on `CcbPlatformServices`.
 Perform the missions snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `limit` (`integer`, optional): Value for limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `limit` (`integer`, optional): Value for limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded mission list.
+    - `CcbResult`: result `value` is a detached bounded mission list.
 
 <!-- ccb-lua-function:CcbPlatformServices.movement_modes_snapshot -->
 #### `ccb.services.movement_modes_snapshot(character)` {#ccbplatformservices-movement_modes_snapshot}
@@ -392,9 +392,9 @@ Perform the missions snapshot operation on `CcbPlatformServices`.
 Perform the movement modes snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbMovementModesSnapshot.
+    - `CcbResult`: result `value` is a detached CcbMovementModesSnapshot.
 
 <!-- ccb-lua-function:CcbPlatformServices.mutations_snapshot -->
 #### `ccb.services.mutations_snapshot(character, limit)` {#ccbplatformservices-mutations_snapshot}
@@ -402,10 +402,10 @@ Perform the movement modes snapshot operation on `CcbPlatformServices`.
 Perform the mutations snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `limit` (`integer`, optional): Value for limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `limit` (`integer`, optional): Value for limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded mutation list.
+    - `CcbResult`: result `value` is a detached bounded mutation list.
 
 <!-- ccb-lua-function:CcbPlatformServices.nearby_creatures_snapshot -->
 #### `ccb.services.nearby_creatures_snapshot(character, radius, limit)` {#ccbplatformservices-nearby_creatures_snapshot}
@@ -413,11 +413,11 @@ Perform the mutations snapshot operation on `CcbPlatformServices`.
 Perform the nearby creatures snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle used as the observer.
-  - `radius` (`integer`, optional): Value for radius.
-  - `limit` (`integer`, optional): Value for limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle used as the observer.
+    - `radius` (`integer`, optional): Value for radius.
+    - `limit` (`integer`, optional): Value for limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded creature list.
+    - `CcbResult`: result `value` is a detached bounded creature list.
 
 <!-- ccb-lua-function:CcbPlatformServices.skills_snapshot -->
 #### `ccb.services.skills_snapshot(character, limit)` {#ccbplatformservices-skills_snapshot}
@@ -425,10 +425,10 @@ Perform the nearby creatures snapshot operation on `CcbPlatformServices`.
 Perform the skills snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `limit` (`integer`, optional): Value for limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `limit` (`integer`, optional): Value for limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded skill list.
+    - `CcbResult`: result `value` is a detached bounded skill list.
 
 <!-- ccb-lua-function:CcbPlatformServices.time_snapshot -->
 #### `ccb.services.time_snapshot()` {#ccbplatformservices-time_snapshot}
@@ -436,9 +436,9 @@ Perform the skills snapshot operation on `CcbPlatformServices`.
 Perform the time snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbTimeSnapshot`
+    - `CcbTimeSnapshot`
 
 <!-- ccb-lua-function:CcbPlatformServices.translate -->
 #### `ccb.services.translate(text, context)` {#ccbplatformservices-translate}
@@ -446,10 +446,10 @@ Perform the time snapshot operation on `CcbPlatformServices`.
 Translate runtime text using the current game language. Available after world_ready. Uses native translation-object semantics: empty text stays empty without a catalog lookup. Text and context accept embedded NUL and have no imposed byte limit. Context lookup uses C-string prefixes; without context, disabled localization preserves all source bytes. Missing translations return the native source text (or its C-string prefix). The lookup runs when called, so dialogue callbacks can compose separately translated fragments.
 
 - **Parameters**
-  - `text` (`string`, **required**): Literal source text for extraction.
-  - `context` (`string`, optional): Literal disambiguation context.
+    - `text` (`string`, **required**): Literal source text for extraction.
+    - `context` (`string`, optional): Literal disambiguation context.
 - **Returns**
-  - `string`
+    - `string`
 - **Example** (Translate text with context)
 
   ```lua
@@ -463,12 +463,12 @@ Translate runtime text using the current game language. Available after world_re
 Translate runtime plural text using the native catalog's plural rules. Without a translation, count 1 selects singular; other counts select plural. Available after world_ready. Text/context must not contain NUL.
 
 - **Parameters**
-  - `singular` (`string`, **required**): Literal singular source text.
-  - `plural` (`string`, **required**): Literal plural source text.
-  - `count` (`integer`, **required**): Nonnegative and representable by the target's native size_t.
-  - `context` (`string`, optional): Literal disambiguation context.
+    - `singular` (`string`, **required**): Literal singular source text.
+    - `plural` (`string`, **required**): Literal plural source text.
+    - `count` (`integer`, **required**): Nonnegative and representable by the target's native size_t.
+    - `context` (`string`, optional): Literal disambiguation context.
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:CcbPlatformServices.turn -->
 #### `ccb.services.turn()` {#ccbplatformservices-turn}
@@ -476,9 +476,9 @@ Translate runtime plural text using the native catalog's plural rules. Without a
 Perform the turn operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`
+    - `integer`
 - **Example** (Read the current turn number)
 
   ```lua
@@ -492,9 +492,9 @@ Perform the turn operation on `CcbPlatformServices`.
 Return the current turn using the native int conversion used by legacy effects.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:CcbPlatformServices.weather_snapshot -->
 #### `ccb.services.weather_snapshot()` {#ccbplatformservices-weather_snapshot}
@@ -502,9 +502,9 @@ Return the current turn using the native int conversion used by legacy effects.
 Perform the weather snapshot operation on `CcbPlatformServices`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbWeatherSnapshot`
+    - `CcbWeatherSnapshot`
 
 ### CampBlueprintNeeds
 
@@ -650,9 +650,9 @@ Data structure for ccb achievements api.
 Perform the definition operation on `CcbAchievementsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;achievement&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;achievement&gt;.
 - **Returns**
-  - `table`: Detached achievement definition snapshot.
+    - `table`: Detached achievement definition snapshot.
 
 <!-- ccb-lua-function:CcbAchievementsApi.definitions -->
 #### `CcbAchievementsApi.definitions(options)` {#ccbachievementsapi-definitions}
@@ -660,9 +660,9 @@ Perform the definition operation on `CcbAchievementsApi`.
 Perform the definitions operation on `CcbAchievementsApi`.
 
 - **Parameters**
-  - `options` (`CcbAchievementQueryOptions`, optional): Value for options.
+    - `options` (`CcbAchievementQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of achievement definitions.
+    - `table`: Detached bounded page of achievement definitions.
 
 <!-- ccb-lua-function:CcbAchievementsApi.get -->
 #### `CcbAchievementsApi.get(id)` {#ccbachievementsapi-get}
@@ -670,9 +670,9 @@ Perform the definitions operation on `CcbAchievementsApi`.
 Perform the get operation on `CcbAchievementsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;achievement&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;achievement&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is a detached live achievement state snapshot.
+    - `CcbResult`: result `value` is a detached live achievement state snapshot.
 
 <!-- ccb-lua-function:CcbAchievementsApi.list -->
 #### `CcbAchievementsApi.list(options)` {#ccbachievementsapi-list}
@@ -680,9 +680,9 @@ Perform the get operation on `CcbAchievementsApi`.
 Perform the list operation on `CcbAchievementsApi`.
 
 - **Parameters**
-  - `options` (`CcbAchievementQueryOptions`, optional): Value for options.
+    - `options` (`CcbAchievementQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of live achievement state snapshots.
+    - `CcbResult`: result `value` is a bounded page of live achievement state snapshots.
 
 <!-- ccb-lua-function:CcbAchievementsApi.report -->
 #### `CcbAchievementsApi.report(id, completion)` {#ccbachievementsapi-report}
@@ -690,10 +690,10 @@ Perform the list operation on `CcbAchievementsApi`.
 Perform the report operation on `CcbAchievementsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;achievement&gt;.
-  - `completion` (`string`, **required**): Completion status reported for a manual achievement.
+    - `id` (`GameId`, **required**): GameId&lt;achievement&gt;.
+    - `completion` (`string`, **required**): Completion status reported for a manual achievement.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbAchievementsApi.reset -->
 #### `CcbAchievementsApi.reset(id)` {#ccbachievementsapi-reset}
@@ -701,9 +701,9 @@ Perform the report operation on `CcbAchievementsApi`.
 Perform the reset operation on `CcbAchievementsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;achievement&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;achievement&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbAchievementsApi.set_enabled -->
 #### `CcbAchievementsApi.set_enabled(enabled)` {#ccbachievementsapi-set_enabled}
@@ -711,9 +711,9 @@ Perform the reset operation on `CcbAchievementsApi`.
 Perform the set enabled operation on `CcbAchievementsApi`.
 
 - **Parameters**
-  - `enabled` (`boolean`, **required**): Enable or disable achievement tracking.
+    - `enabled` (`boolean`, **required**): Enable or disable achievement tracking.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbAddictionQueryOptions
 
@@ -759,9 +759,9 @@ Data structure for ccb addictions api.
 Perform the definition operation on `CcbAddictionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
 - **Returns**
-  - `table`: Detached addiction definition snapshot.
+    - `table`: Detached addiction definition snapshot.
 
 <!-- ccb-lua-function:CcbAddictionsApi.definitions -->
 #### `CcbAddictionsApi.definitions(options)` {#ccbaddictionsapi-definitions}
@@ -769,9 +769,9 @@ Perform the definition operation on `CcbAddictionsApi`.
 Perform the definitions operation on `CcbAddictionsApi`.
 
 - **Parameters**
-  - `options` (`CcbAddictionQueryOptions`, optional): Value for options.
+    - `options` (`CcbAddictionQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of registered addiction definitions.
+    - `table`: Detached bounded page of registered addiction definitions.
 
 <!-- ccb-lua-function:CcbAddictionsApi.expose -->
 #### `CcbAddictionsApi.expose(character, id, strength)` {#ccbaddictionsapi-expose}
@@ -779,11 +779,11 @@ Perform the definitions operation on `CcbAddictionsApi`.
 Perform the expose operation on `CcbAddictionsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
-  - `strength` (`integer`, **required**): Exposure strength.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
+    - `strength` (`integer`, **required**): Exposure strength.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbAddictionsApi.get -->
 #### `CcbAddictionsApi.get(character, id)` {#ccbaddictionsapi-get}
@@ -791,10 +791,10 @@ Perform the expose operation on `CcbAddictionsApi`.
 Perform the get operation on `CcbAddictionsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is a detached addiction state snapshot.
+    - `CcbResult`: result `value` is a detached addiction state snapshot.
 
 <!-- ccb-lua-function:CcbAddictionsApi.list -->
 #### `CcbAddictionsApi.list(character, options)` {#ccbaddictionsapi-list}
@@ -802,10 +802,10 @@ Perform the get operation on `CcbAddictionsApi`.
 Perform the list operation on `CcbAddictionsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `options` (`CcbAddictionQueryOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `options` (`CcbAddictionQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of active addiction snapshots.
+    - `CcbResult`: result `value` is a bounded page of active addiction snapshots.
 
 <!-- ccb-lua-function:CcbAddictionsApi.remove -->
 #### `CcbAddictionsApi.remove(character, id)` {#ccbaddictionsapi-remove}
@@ -813,10 +813,10 @@ Perform the list operation on `CcbAddictionsApi`.
 Perform the remove operation on `CcbAddictionsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbAddictionsApi.run_effect -->
 #### `CcbAddictionsApi.run_effect(character, id)` {#ccbaddictionsapi-run_effect}
@@ -824,10 +824,10 @@ Perform the remove operation on `CcbAddictionsApi`.
 Perform the run effect operation on `CcbAddictionsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbAddictionsApi.set -->
 #### `CcbAddictionsApi.set(character, id, adjustments)` {#ccbaddictionsapi-set}
@@ -835,11 +835,11 @@ Perform the run effect operation on `CcbAddictionsApi`.
 Perform the set operation on `CcbAddictionsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
-  - `adjustments` (`CcbAddictionSetAdjustments`, **required**): Value for adjustments.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;addiction&gt;.
+    - `adjustments` (`CcbAddictionSetAdjustments`, **required**): Value for adjustments.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbAvatarTeleportOptions
 
@@ -945,9 +945,9 @@ Data structure for ccb bionics api.
 Perform the definition operation on `CcbBionicsApi`.
 
 - **Parameters**
-  - `bionic` (`GameId`, **required**): GameId&lt;bionic&gt;.
+    - `bionic` (`GameId`, **required**): GameId&lt;bionic&gt;.
 - **Returns**
-  - `CcbBionicDefinition`: detached definition snapshot.
+    - `CcbBionicDefinition`: detached definition snapshot.
 
 <!-- ccb-lua-function:CcbBionicsApi.grant -->
 #### `CcbBionicsApi.grant(character, bionic)` {#ccbbionicsapi-grant}
@@ -955,10 +955,10 @@ Perform the definition operation on `CcbBionicsApi`.
 Grant directly through native Character rules, including storage capacity and duplicates.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Value for character.
-  - `bionic` (`GameId`, **required**): GameId&lt;bionic&gt;.
+    - `character` (`GameHandle`, **required**): Value for character.
+    - `bionic` (`GameId`, **required**): GameId&lt;bionic&gt;.
 - **Returns**
-  - `CcbResult`: result `value` contains changed, uid and count.
+    - `CcbResult`: result `value` contains changed, uid and count.
 
 <!-- ccb-lua-function:CcbBionicsApi.has -->
 #### `CcbBionicsApi.has(character, bionic)` {#ccbbionicsapi-has}
@@ -966,10 +966,10 @@ Grant directly through native Character rules, including storage capacity and du
 Query one concrete bionic type; ANY is not a bionic GameId.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Value for character.
-  - `bionic` (`GameId`, **required**): GameId&lt;bionic&gt;.
+    - `character` (`GameHandle`, **required**): Value for character.
+    - `bionic` (`GameId`, **required**): GameId&lt;bionic&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbBionicsApi.remove_type -->
 #### `CcbBionicsApi.remove_type(character, bionic)` {#ccbbionicsapi-remove_type}
@@ -977,10 +977,10 @@ Query one concrete bionic type; ANY is not a bionic GameId.
 Remove the first matching native instance; absent types are harmless.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Value for character.
-  - `bionic` (`GameId`, **required**): GameId&lt;bionic&gt;.
+    - `character` (`GameHandle`, **required**): Value for character.
+    - `bionic` (`GameId`, **required**): GameId&lt;bionic&gt;.
 - **Returns**
-  - `CcbResult`: result `value` contains changed and count.
+    - `CcbResult`: result `value` contains changed and count.
 
 <!-- ccb-lua-function:CcbBionicsApi.summary -->
 #### `CcbBionicsApi.summary(character)` {#ccbbionicsapi-summary}
@@ -988,9 +988,9 @@ Remove the first matching native instance; absent types are harmless.
 Inspect native installed count, stored power, maximum power and capacity independently.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
 - **Returns**
-  - `CcbResult`: result `value` contains installed_count, power, maximum_power and has_capacity.
+    - `CcbResult`: result `value` contains installed_count, power, maximum_power and has_capacity.
 
 ### CcbBodyPartIdResult
 
@@ -1134,13 +1134,13 @@ Data structure for ccb camp expansions api.
 Perform the create operation on `CcbCampExpansionsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `position` (`TripointCoord`, **required**): Explicit absolute OMT expansion position in the camp domain.
-  - `type` (`string`, **required**): Valid Platform camp expansion type.
-  - `name` (`string`, **required**): Bounded detached expansion name.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `position` (`TripointCoord`, **required**): Explicit absolute OMT expansion position in the camp domain.
+    - `type` (`string`, **required**): Valid Platform camp expansion type.
+    - `name` (`string`, **required**): Bounded detached expansion name.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbCampExpansionSnapshot with a stable token.
+    - `CcbResult`: result `value` is a CcbCampExpansionSnapshot with a stable token.
 
 <!-- ccb-lua-function:CcbCampExpansionsApi.get -->
 #### `CcbCampExpansionsApi.get(camp, manager, token)` {#ccbcampexpansionsapi-get}
@@ -1148,11 +1148,11 @@ Perform the create operation on `CcbCampExpansionsApi`.
 Perform the get operation on `CcbCampExpansionsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `token` (`CampExpansionToken`, **required**): Exact token for this camp and owner generation.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `token` (`CampExpansionToken`, **required**): Exact token for this camp and owner generation.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbCampExpansionSnapshot.
+    - `CcbResult`: result `value` is a detached CcbCampExpansionSnapshot.
 
 <!-- ccb-lua-function:CcbCampExpansionsApi.list -->
 #### `CcbCampExpansionsApi.list(camp, manager, options)` {#ccbcampexpansionsapi-list}
@@ -1160,11 +1160,11 @@ Perform the get operation on `CcbCampExpansionsApi`.
 Perform the list operation on `CcbCampExpansionsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `options` (`CcbCampExpansionPageOptions`, optional): Value for options.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `options` (`CcbCampExpansionPageOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded CcbCampExpansionPage.
+    - `CcbResult`: result `value` is a bounded CcbCampExpansionPage.
 
 <!-- ccb-lua-function:CcbCampExpansionsApi.remove -->
 #### `CcbCampExpansionsApi.remove(camp, manager, token)` {#ccbcampexpansionsapi-remove}
@@ -1172,11 +1172,11 @@ Perform the list operation on `CcbCampExpansionsApi`.
 Perform the remove operation on `CcbCampExpansionsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `token` (`CampExpansionToken`, **required**): Exact token for this camp and owner generation.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `token` (`CampExpansionToken`, **required**): Exact token for this camp and owner generation.
 - **Returns**
-  - `CcbResult`: result `value` contains the retired expansion identity.
+    - `CcbResult`: result `value` contains the retired expansion identity.
 
 ### CcbCampFoodApi
 
@@ -1193,11 +1193,11 @@ Data structure for ccb camp food api.
 Perform the add operation on `CcbCampFoodApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `kcal` (`integer`, **required**): Positive bounded calorie quantity.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `kcal` (`integer`, **required**): Positive bounded calorie quantity.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbCampFoodMutation.
+    - `CcbResult`: result `value` is a CcbCampFoodMutation.
 
 <!-- ccb-lua-function:CcbCampFoodApi.consume -->
 #### `CcbCampFoodApi.consume(camp, manager, kcal)` {#ccbcampfoodapi-consume}
@@ -1205,11 +1205,11 @@ Perform the add operation on `CcbCampFoodApi`.
 Perform the consume operation on `CcbCampFoodApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `kcal` (`integer`, **required**): Positive bounded calorie quantity.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `kcal` (`integer`, **required**): Positive bounded calorie quantity.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbCampFoodMutation.
+    - `CcbResult`: result `value` is a CcbCampFoodMutation.
 
 ### CcbCampFoodMutation
 
@@ -1259,11 +1259,11 @@ Data structure for ccb camp inventory api.
 Perform the storage tiles operation on `CcbCampInventoryApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `options` (`table<string, integer>`, optional): Bounded `offset` and `limit`.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `options` (`table<string, integer>`, optional): Bounded `offset` and `limit`.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbCampStorageTilePage; call services.items.page for live items.
+    - `CcbResult`: result `value` is a CcbCampStorageTilePage; call services.items.page for live items.
 
 ### CcbCampListOptions
 
@@ -1513,12 +1513,12 @@ Data structure for ccb camp resources api.
 Perform the add operation on `CcbCampResourcesApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `resource_id` (`GameId`, **required**): GameId&lt;item&gt; existing camp resource fake id.
-  - `amount` (`integer`, **required**): Positive bounded native quantity.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `resource_id` (`GameId`, **required**): GameId&lt;item&gt; existing camp resource fake id.
+    - `amount` (`integer`, **required**): Positive bounded native quantity.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbCampResourcesApi.adjust -->
 #### `CcbCampResourcesApi.adjust(camp, manager, changes)` {#ccbcampresourcesapi-adjust}
@@ -1526,11 +1526,11 @@ Perform the add operation on `CcbCampResourcesApi`.
 Perform the adjust operation on `CcbCampResourcesApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `changes` (`CcbCampResourceChange[]`, **required**): Dense typed resource changes; all are checked before commit.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `changes` (`CcbCampResourceChange[]`, **required**): Dense typed resource changes; all are checked before commit.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbCampResourcesApi.consume -->
 #### `CcbCampResourcesApi.consume(camp, manager, resource_id, amount)` {#ccbcampresourcesapi-consume}
@@ -1538,12 +1538,12 @@ Perform the adjust operation on `CcbCampResourcesApi`.
 Perform the consume operation on `CcbCampResourcesApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `resource_id` (`GameId`, **required**): GameId&lt;item&gt; existing camp resource fake id.
-  - `amount` (`integer`, **required**): Positive bounded native quantity.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `resource_id` (`GameId`, **required**): GameId&lt;item&gt; existing camp resource fake id.
+    - `amount` (`integer`, **required**): Positive bounded native quantity.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbCampResourcesApi.snapshot -->
 #### `CcbCampResourcesApi.snapshot(camp, manager, options)` {#ccbcampresourcesapi-snapshot}
@@ -1551,11 +1551,11 @@ Perform the consume operation on `CcbCampResourcesApi`.
 Perform the snapshot operation on `CcbCampResourcesApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `options` (`table<string, integer>`, optional): Bounded `offset` and `limit`.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `options` (`table<string, integer>`, optional): Bounded `offset` and `limit`.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbCampResourcePage.
+    - `CcbResult`: result `value` is a CcbCampResourcePage.
 
 ### CcbCampSnapshot
 
@@ -1701,12 +1701,12 @@ Data structure for ccb camp tasks api.
 Perform the cancel operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
-  - `token` (`CampTaskToken`, **required**): Exact active task token.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
+    - `token` (`CampTaskToken`, **required**): Exact active task token.
 - **Returns**
-  - `CcbResult`: result `value` is a cancelled or `refund_pending` CcbCampTaskSnapshot; recipe/upgrade escrow is never silently dropped.
+    - `CcbResult`: result `value` is a cancelled or `refund_pending` CcbCampTaskSnapshot; recipe/upgrade escrow is never silently dropped.
 
 <!-- ccb-lua-function:CcbCampTasksApi.claim -->
 #### `CcbCampTasksApi.claim(camp, manager, worker, token, destination_holder)` {#ccbcamptasksapi-claim}
@@ -1714,13 +1714,13 @@ Perform the cancel operation on `CcbCampTasksApi`.
 Perform the claim operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact worker identity carried by the token; recoverable escrow may use a stale unloaded handle.
-  - `token` (`CampTaskToken`, **required**): Exact refund_pending or completed_unclaimed token.
-  - `destination_holder` (`CcbCampRecipeHolder`, **required**): Explicit Character destination for recipe/upgrade escrow; all values must fit atomically.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact worker identity carried by the token; recoverable escrow may use a stale unloaded handle.
+    - `token` (`CampTaskToken`, **required**): Exact refund_pending or completed_unclaimed token.
+    - `destination_holder` (`CcbCampRecipeHolder`, **required**): Explicit Character destination for recipe/upgrade escrow; all values must fit atomically.
 - **Returns**
-  - `CcbResult`: result `value` is a retired CcbCampTaskSnapshot after successful claim.
+    - `CcbResult`: result `value` is a retired CcbCampTaskSnapshot after successful claim.
 
 <!-- ccb-lua-function:CcbCampTasksApi.complete -->
 #### `CcbCampTasksApi.complete(camp, manager, worker, token)` {#ccbcamptasksapi-complete}
@@ -1728,12 +1728,12 @@ Perform the claim operation on `CcbCampTasksApi`.
 Perform the complete operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
-  - `token` (`CampTaskToken`, **required**): Exact due running task token.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
+    - `token` (`CampTaskToken`, **required**): Exact due running task token.
 - **Returns**
-  - `CcbResult`: result `value` is a `completed_unclaimed` CcbCampTaskSnapshot for recipe_work or upgrade_work when escrow remains, or a completed snapshot otherwise.
+    - `CcbResult`: result `value` is a `completed_unclaimed` CcbCampTaskSnapshot for recipe_work or upgrade_work when escrow remains, or a completed snapshot otherwise.
 
 <!-- ccb-lua-function:CcbCampTasksApi.create -->
 #### `CcbCampTasksApi.create(camp, manager, worker, kind, descriptor)` {#ccbcamptasksapi-create}
@@ -1741,13 +1741,13 @@ Perform the complete operation on `CcbCampTasksApi`.
 Perform the create operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle; no selected/current worker is used.
-  - `kind` (`CcbCampTaskKind`, **required**): Registered task kind; unsupported kinds fail closed.
-  - `descriptor` (`CcbCampResourceWorkDescriptor|CcbCampRecipeWorkDescriptor|CcbCampUpgradeWorkDescriptor`, optional): Required for typed task kinds; forbidden for `worker_reservation`.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle; no selected/current worker is used.
+    - `kind` (`CcbCampTaskKind`, **required**): Registered task kind; unsupported kinds fail closed.
+    - `descriptor` (`CcbCampResourceWorkDescriptor|CcbCampRecipeWorkDescriptor|CcbCampUpgradeWorkDescriptor`, optional): Required for typed task kinds; forbidden for `worker_reservation`.
 - **Returns**
-  - `CcbResult`: result `value` is a pending CcbCampTaskSnapshot with a CampTaskToken.
+    - `CcbResult`: result `value` is a pending CcbCampTaskSnapshot with a CampTaskToken.
 
 <!-- ccb-lua-function:CcbCampTasksApi.get -->
 #### `CcbCampTasksApi.get(camp, manager, worker, token)` {#ccbcamptasksapi-get}
@@ -1755,12 +1755,12 @@ Perform the create operation on `CcbCampTasksApi`.
 Perform the get operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
-  - `token` (`CampTaskToken`, **required**): Exact task token bound to all three handles.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
+    - `token` (`CampTaskToken`, **required**): Exact task token bound to all three handles.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbCampTaskSnapshot.
+    - `CcbResult`: result `value` is a CcbCampTaskSnapshot.
 
 <!-- ccb-lua-function:CcbCampTasksApi.page -->
 #### `CcbCampTasksApi.page(camp, manager, worker, options)` {#ccbcamptasksapi-page}
@@ -1768,12 +1768,12 @@ Perform the get operation on `CcbCampTasksApi`.
 Perform the page operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
-  - `options` (`table<string, integer>`, optional): Bounded `offset` and `limit`.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
+    - `options` (`table<string, integer>`, optional): Bounded `offset` and `limit`.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbCampTaskPage.
+    - `CcbResult`: result `value` is a CcbCampTaskPage.
 
 <!-- ccb-lua-function:CcbCampTasksApi.recall -->
 #### `CcbCampTasksApi.recall(camp, manager, worker, token)` {#ccbcamptasksapi-recall}
@@ -1781,12 +1781,12 @@ Perform the page operation on `CcbCampTasksApi`.
 Perform the recall operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
-  - `token` (`CampTaskToken`, **required**): Exact active task token.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
+    - `token` (`CampTaskToken`, **required**): Exact active task token.
 - **Returns**
-  - `CcbResult`: result `value` is a cancelled or `refund_pending` CcbCampTaskSnapshot; recipe/upgrade escrow is never silently dropped.
+    - `CcbResult`: result `value` is a cancelled or `refund_pending` CcbCampTaskSnapshot; recipe/upgrade escrow is never silently dropped.
 
 <!-- ccb-lua-function:CcbCampTasksApi.resolve -->
 #### `CcbCampTasksApi.resolve(camp, manager, worker, token, destination_holder)` {#ccbcamptasksapi-resolve}
@@ -1794,13 +1794,13 @@ Perform the recall operation on `CcbCampTasksApi`.
 Perform the resolve operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
-  - `token` (`CampTaskToken`, **required**): Exact task token bound to all three handles.
-  - `destination_holder` (`CcbCampRecipeHolder`, optional): Explicit Character destination for recipe/upgrade `refund_pending` or `completed_unclaimed` escrow; omitted means detached read only.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
+    - `token` (`CampTaskToken`, **required**): Exact task token bound to all three handles.
+    - `destination_holder` (`CcbCampRecipeHolder`, optional): Explicit Character destination for recipe/upgrade `refund_pending` or `completed_unclaimed` escrow; omitted means detached read only.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbCampTaskSnapshot.
+    - `CcbResult`: result `value` is a CcbCampTaskSnapshot.
 
 <!-- ccb-lua-function:CcbCampTasksApi.retry -->
 #### `CcbCampTasksApi.retry(camp, manager, worker, token, destination_holder)` {#ccbcamptasksapi-retry}
@@ -1808,13 +1808,13 @@ Perform the resolve operation on `CcbCampTasksApi`.
 Perform the retry operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact worker identity carried by the token; recoverable escrow may use a stale unloaded handle.
-  - `token` (`CampTaskToken`, **required**): Exact retryable refund_pending or completed_unclaimed token.
-  - `destination_holder` (`CcbCampRecipeHolder`, **required**): Explicit fallback holder for recipe/upgrade escrow; failure keeps escrow and token intact.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact worker identity carried by the token; recoverable escrow may use a stale unloaded handle.
+    - `token` (`CampTaskToken`, **required**): Exact retryable refund_pending or completed_unclaimed token.
+    - `destination_holder` (`CcbCampRecipeHolder`, **required**): Explicit fallback holder for recipe/upgrade escrow; failure keeps escrow and token intact.
 - **Returns**
-  - `CcbResult`: result `value` is a retired CcbCampTaskSnapshot after successful retry.
+    - `CcbResult`: result `value` is a retired CcbCampTaskSnapshot after successful retry.
 
 <!-- ccb-lua-function:CcbCampTasksApi.start -->
 #### `CcbCampTasksApi.start(camp, manager, worker, token, requests_or_duration, duration_turns)` {#ccbcamptasksapi-start}
@@ -1822,14 +1822,14 @@ Perform the retry operation on `CcbCampTasksApi`.
 Perform the start operation on `CcbCampTasksApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
-  - `token` (`CampTaskToken`, **required**): Exact pending task token.
-  - `requests_or_duration` (`CcbCampRecipeItemRequest[]|integer`, optional): Typed recipe/upgrade Item requests, or the existing duration integer for worker/resource tasks.
-  - `duration_turns` (`integer`, optional): Optional second duration; recipe/upgrade/resource descriptors must match it exactly.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
+    - `token` (`CampTaskToken`, **required**): Exact pending task token.
+    - `requests_or_duration` (`CcbCampRecipeItemRequest[]|integer`, optional): Typed recipe/upgrade Item requests, or the existing duration integer for worker/resource tasks.
+    - `duration_turns` (`integer`, optional): Optional second duration; recipe/upgrade/resource descriptors must match it exactly.
 - **Returns**
-  - `CcbResult`: result `value` is a running CcbCampTaskSnapshot with task-owned escrow for recipe_work or upgrade_work.
+    - `CcbResult`: result `value` is a running CcbCampTaskSnapshot with task-owned escrow for recipe_work or upgrade_work.
 
 ### CcbCampUpgradeCoreTarget
 
@@ -1975,11 +1975,11 @@ Data structure for ccb camps api.
 Perform the assign worker operation on `CcbCampsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
 - **Returns**
-  - `CcbResult`: result `value` contains current camp/worker handles and assignment state.
+    - `CcbResult`: result `value` contains current camp/worker handles and assignment state.
 
 <!-- ccb-lua-function:CcbCampsApi.create -->
 #### `CcbCampsApi.create(owner_faction, manager, omt_position, name, options)` {#ccbcampsapi-create}
@@ -1987,13 +1987,13 @@ Perform the assign worker operation on `CcbCampsApi`.
 Perform the create operation on `CcbCampsApi`.
 
 - **Parameters**
-  - `owner_faction` (`GameId`, **required**): Explicit faction owner; no player/avatar owner is inferred.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character belonging to owner_faction.
-  - `omt_position` (`TripointCoord`, **required**): Explicit absolute OMT position.
-  - `name` (`string`, **required**): Bounded camp name.
-  - `options` (`CcbCampCreateOptions`, **required**): Explicit camp type options.
+    - `owner_faction` (`GameId`, **required**): Explicit faction owner; no player/avatar owner is inferred.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character belonging to owner_faction.
+    - `omt_position` (`TripointCoord`, **required**): Explicit absolute OMT position.
+    - `name` (`string`, **required**): Bounded camp name.
+    - `options` (`CcbCampCreateOptions`, **required**): Explicit camp type options.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbCampSnapshot with a new camp handle.
+    - `CcbResult`: result `value` is a detached CcbCampSnapshot with a new camp handle.
 
 <!-- ccb-lua-function:CcbCampsApi.get -->
 #### `CcbCampsApi.get(camp, manager)` {#ccbcampsapi-get}
@@ -2001,10 +2001,10 @@ Perform the create operation on `CcbCampsApi`.
 Perform the get operation on `CcbCampsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbCampSnapshot.
+    - `CcbResult`: result `value` is a detached CcbCampSnapshot.
 
 <!-- ccb-lua-function:CcbCampsApi.has_player_owned_camp -->
 #### `CcbCampsApi.has_player_owned_camp()` {#ccbcampsapi-has_player_owned_camp}
@@ -2012,9 +2012,9 @@ Perform the get operation on `CcbCampsApi`.
 Perform the has player owned camp operation on `CcbCampsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbResult`: result `value` is a boolean from the native global player camp-list and current-faction ownership query.
+    - `CcbResult`: result `value` is a boolean from the native global player camp-list and current-faction ownership query.
 
 <!-- ccb-lua-function:CcbCampsApi.list -->
 #### `CcbCampsApi.list(center, options)` {#ccbcampsapi-list}
@@ -2022,10 +2022,10 @@ Perform the has player owned camp operation on `CcbCampsApi`.
 Perform the list operation on `CcbCampsApi`.
 
 - **Parameters**
-  - `center` (`TripointCoord`, **required**): Explicit absolute overmap-terrain query center; never inferred from the avatar.
-  - `options` (`CcbCampListOptions`, optional): Value for options.
+    - `center` (`TripointCoord`, **required**): Explicit absolute overmap-terrain query center; never inferred from the avatar.
+    - `options` (`CcbCampListOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded CcbCampListPage.
+    - `CcbResult`: result `value` is a bounded CcbCampListPage.
 
 <!-- ccb-lua-function:CcbCampsApi.recall_worker -->
 #### `CcbCampsApi.recall_worker(camp, manager, worker)` {#ccbcampsapi-recall_worker}
@@ -2033,11 +2033,11 @@ Perform the list operation on `CcbCampsApi`.
 Perform the recall worker operation on `CcbCampsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `worker` (`GameHandle`, **required**): Exact live NPC worker handle.
 - **Returns**
-  - `CcbResult`: result `value` contains current camp/worker handles and assignment state.
+    - `CcbResult`: result `value` contains current camp/worker handles and assignment state.
 
 <!-- ccb-lua-function:CcbCampsApi.remove -->
 #### `CcbCampsApi.remove(camp, manager)` {#ccbcampsapi-remove}
@@ -2045,10 +2045,10 @@ Perform the recall worker operation on `CcbCampsApi`.
 Perform the remove operation on `CcbCampsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
 - **Returns**
-  - `CcbResult`: result `value` contains the retired camp handle and stable id.
+    - `CcbResult`: result `value` contains the retired camp handle and stable id.
 
 <!-- ccb-lua-function:CcbCampsApi.rename -->
 #### `CcbCampsApi.rename(camp, manager, name)` {#ccbcampsapi-rename}
@@ -2056,11 +2056,11 @@ Perform the remove operation on `CcbCampsApi`.
 Perform the rename operation on `CcbCampsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `name` (`string`, **required**): New bounded camp name.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `name` (`string`, **required**): New bounded camp name.
 - **Returns**
-  - `CcbResult`: result `value` contains the current camp handle and before/after names.
+    - `CcbResult`: result `value` contains the current camp handle and before/after names.
 
 <!-- ccb-lua-function:CcbCampsApi.set_board_position -->
 #### `CcbCampsApi.set_board_position(camp, manager, position)` {#ccbcampsapi-set_board_position}
@@ -2068,11 +2068,11 @@ Perform the rename operation on `CcbCampsApi`.
 Perform the set board position operation on `CcbCampsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `position` (`TripointCoord`, **required**): Explicit absolute map-square board position inside this camp.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `position` (`TripointCoord`, **required**): Explicit absolute map-square board position inside this camp.
 - **Returns**
-  - `CcbResult`: result `value` contains the current camp handle and before/after positions.
+    - `CcbResult`: result `value` contains the current camp handle and before/after positions.
 
 <!-- ccb-lua-function:CcbCampsApi.set_owner -->
 #### `CcbCampsApi.set_owner(camp, manager, owner)` {#ccbcampsapi-set_owner}
@@ -2080,11 +2080,11 @@ Perform the set board position operation on `CcbCampsApi`.
 Perform the set owner operation on `CcbCampsApi`.
 
 - **Parameters**
-  - `camp` (`GameHandle`, **required**): Exact live camp handle.
-  - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
-  - `owner` (`GameId`, **required**): Faction owner.
+    - `camp` (`GameHandle`, **required**): Exact live camp handle.
+    - `manager` (`GameHandle`, **required**): Exact live avatar or NPC Character authorized for the camp.
+    - `owner` (`GameId`, **required**): Faction owner.
 - **Returns**
-  - `CcbResult`: result `value` contains the current camp handle and before/after owner.
+    - `CcbResult`: result `value` contains the current camp handle and before/after owner.
 
 ### CcbCharacterActivityStateSnapshot
 
@@ -2792,10 +2792,10 @@ Data structure for ccb characters api.
 Add an integer trust delta to the exact Character's faction.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle with a faction.
-  - `amount` (`integer`, **required**): Integer delta in -1000000..1000000.
+    - `character` (`GameHandle`, **required**): Exact live Character handle with a faction.
+    - `amount` (`integer`, **required**): Integer delta in -1000000..1000000.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.add_memorial -->
 #### `CcbCharactersApi.add_memorial(character, male, female)` {#ccbcharactersapi-add_memorial}
@@ -2803,11 +2803,11 @@ Add an integer trust delta to the exact Character's faction.
 Perform the add memorial operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `male` (`string`, **required**): Translated text for a male avatar.
-  - `female` (`string`, **required**): Translated text for a female avatar.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `male` (`string`, **required**): Translated text for a male avatar.
+    - `female` (`string`, **required**): Translated text for a female avatar.
 - **Returns**
-  - `CcbResult`: result value is false for a non-avatar Character.
+    - `CcbResult`: result value is false for a non-avatar Character.
 
 <!-- ccb-lua-function:CcbCharactersApi.add_msg_if_player -->
 #### `CcbCharactersApi.add_msg_if_player(character, translated_format, argument)` {#ccbcharactersapi-add_msg_if_player}
@@ -2815,11 +2815,11 @@ Perform the add memorial operation on `CcbCharactersApi`.
 Send one string argument through the exact Character's native player-only message hook. The format string must already be translated and follows native add_msg_if_player(format, argument) semantics. NPC hooks are no-ops; messages are not broadcast through the global messages service.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `translated_format` (`string`, **required**): Already translated format string, at most 8192 UTF-8 bytes.
-  - `argument` (`string`, **required**): Single string formatting argument, at most 8192 UTF-8 bytes.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `translated_format` (`string`, **required**): Already translated format string, at most 8192 UTF-8 bytes.
+    - `argument` (`string`, **required**): Single string formatting argument, at most 8192 UTF-8 bytes.
 - **Returns**
-  - `CcbResult`: result value is true when the exact Character accepted the native call.
+    - `CcbResult`: result value is true when the exact Character accepted the native call.
 
 <!-- ccb-lua-function:CcbCharactersApi.add_wet -->
 #### `CcbCharactersApi.add_wet(character, amount)` {#ccbcharactersapi-add_wet}
@@ -2827,10 +2827,10 @@ Send one string argument through the exact Character's native player-only messag
 Apply native wetness rules, including rain protection and periodic checks.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle; monsters are rejected.
-  - `amount` (`integer`, **required**): Native int amount after dbl_or_var truncation; service range is -1000000..1000000.
+    - `character` (`GameHandle`, **required**): Exact live Character handle; monsters are rejected.
+    - `amount` (`integer`, **required**): Native int amount after dbl_or_var truncation; service range is -1000000..1000000.
 - **Returns**
-  - `CcbResult`: result `value` is true when the native wetness routine ran.
+    - `CcbResult`: result `value` is true when the native wetness routine ran.
 
 <!-- ccb-lua-function:CcbCharactersApi.adjust -->
 #### `CcbCharactersApi.adjust(character, adjustments)` {#ccbcharactersapi-adjust}
@@ -2838,10 +2838,10 @@ Apply native wetness rules, including rain protection and periodic checks.
 Apply bounded integer deltas to an exact live Character.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `adjustments` (`CcbCharacterAdjustments`, **required**): Value for adjustments.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `adjustments` (`CcbCharacterAdjustments`, **required**): Value for adjustments.
 - **Returns**
-  - `CcbCharacterAdjustmentResult`: result
+    - `CcbCharacterAdjustmentResult`: result
 
 <!-- ccb-lua-function:CcbCharactersApi.armor -->
 #### `CcbCharactersApi.armor(character, damage_type, body_part)` {#ccbcharactersapi-armor}
@@ -2849,11 +2849,11 @@ Apply bounded integer deltas to an exact live Character.
 Perform the armor operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `damage_type` (`GameId`, **required**): GameId&lt;damage_type&gt;.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `damage_type` (`GameId`, **required**): GameId&lt;damage_type&gt;.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is the native armor protection value.
+    - `CcbResult`: result `value` is the native armor protection value.
 
 <!-- ccb-lua-function:CcbCharactersApi.attack -->
 #### `CcbCharactersApi.attack(attacker, target, technique, options)` {#ccbcharactersapi-attack}
@@ -2861,12 +2861,12 @@ Perform the armor operation on `CcbCharactersApi`.
 Perform the attack operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `attacker` (`GameHandle`, **required**): Character handle performing the attack.
-  - `target` (`GameHandle`, **required**): Any live Creature handle to attack.
-  - `technique` (`string`, **required**): Literal martial-art technique id; empty means no forced technique.
-  - `options` (`CcbCharacterAttackOptions`, optional): Value for options.
+    - `attacker` (`GameHandle`, **required**): Character handle performing the attack.
+    - `target` (`GameHandle`, **required**): Any live Creature handle to attack.
+    - `technique` (`string`, **required**): Literal martial-art technique id; empty means no forced technique.
+    - `options` (`CcbCharacterAttackOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.avatar -->
 #### `CcbCharactersApi.avatar()` {#ccbcharactersapi-avatar}
@@ -2874,9 +2874,9 @@ Perform the attack operation on `CcbCharactersApi`.
 Return the actual game avatar, independently of dialogue participants.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameHandle`: player Generation-checked player handle.
+    - `GameHandle`: player Generation-checked player handle.
 
 <!-- ccb-lua-function:CcbCharactersApi.body_parts -->
 #### `CcbCharactersApi.body_parts(character)` {#ccbcharactersapi-body_parts}
@@ -2884,9 +2884,9 @@ Return the actual game avatar, independently of dialogue participants.
 Return a detached complete list without sorting or truncation; the unqualified part is not included.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
 - **Returns**
-  - `CcbBodyPartsResult`
+    - `CcbBodyPartsResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.by_id -->
 #### `CcbCharactersApi.by_id(id)` {#ccbcharactersapi-by_id}
@@ -2894,9 +2894,9 @@ Return a detached complete list without sorting or truncation; the unqualified p
 Perform the by id operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `id` (`integer`, **required**): Stable native character_id integer.
+    - `id` (`integer`, **required**): Stable native character_id integer.
 - **Returns**
-  - `CcbResult`: result `value` is the matching live Character GameHandle.
+    - `CcbResult`: result `value` is the matching live Character GameHandle.
 
 <!-- ccb-lua-function:CcbCharactersApi.can_see_location -->
 #### `CcbCharactersApi.can_see_location(observer, position)` {#ccbcharactersapi-can_see_location}
@@ -2904,10 +2904,10 @@ Perform the by id operation on `CcbCharactersApi`.
 Perform the can see location operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `observer` (`GameHandle`, **required**): Exact live Character observer handle.
-  - `position` (`TripointCoord`, **required**): Absolute map-square position to check visibility for.
+    - `observer` (`GameHandle`, **required**): Exact live Character observer handle.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position to check visibility for.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbCharactersApi.cast_spell -->
 #### `CcbCharactersApi.cast_spell(character, spell, options)` {#ccbcharactersapi-cast_spell}
@@ -2915,11 +2915,11 @@ Perform the can see location operation on `CcbCharactersApi`.
 Perform the cast spell operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character caster.
-  - `spell` (`GameId`, **required**): GameId&lt;spell&gt; to construct as a native fake spell.
-  - `options` (`CcbCharacterCastSpellOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Character caster.
+    - `spell` (`GameId`, **required**): GameId&lt;spell&gt; to construct as a native fake spell.
+    - `options` (`CcbCharacterCastSpellOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.choose_body_part -->
 #### `CcbCharactersApi.choose_body_part(character, options)` {#ccbcharactersapi-choose_body_part}
@@ -2927,10 +2927,10 @@ Perform the cast spell operation on `CcbCharactersApi`.
 Perform the choose body part operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `options` (`CcbCharacterBodyPartChoiceOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `options` (`CcbCharacterBodyPartChoiceOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` contains the chosen body-part GameId or cancellation state.
+    - `CcbResult`: result `value` contains the chosen body-part GameId or cancellation state.
 
 <!-- ccb-lua-function:CcbCharactersApi.choose_technique -->
 #### `CcbCharactersApi.choose_technique(attacker, target, options)` {#ccbcharactersapi-choose_technique}
@@ -2938,11 +2938,11 @@ Perform the choose body part operation on `CcbCharactersApi`.
 Select through native combat rules in an active write callback; does not execute the attack.
 
 - **Parameters**
-  - `attacker` (`GameHandle`, **required**): Exact live Character.
-  - `target` (`GameHandle`, **required**): Exact live Creature.
-  - `options` (`CcbTechniqueChoiceOptions`, optional): Value for options.
+    - `attacker` (`GameHandle`, **required**): Exact live Character.
+    - `target` (`GameHandle`, **required**): Exact live Creature.
+    - `options` (`CcbTechniqueChoiceOptions`, optional): Value for options.
 - **Returns**
-  - `CcbTechniqueChoiceResult`
+    - `CcbTechniqueChoiceResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.consumption_count -->
 #### `CcbCharactersApi.consumption_count(character, item, window)` {#ccbcharactersapi-consumption_count}
@@ -2950,11 +2950,11 @@ Select through native combat rules in an active write callback; does not execute
 Count recorded consumption events in the native history window. Item matching includes eats_like aliases.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `item` (`GameId`, optional): GameId&lt;item&gt;. Omit to count all items.
-  - `window` (`TimeDuration`, optional): Defaults to 48 hours.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `item` (`GameId`, optional): GameId&lt;item&gt;. Omit to count all items.
+    - `window` (`TimeDuration`, optional): Defaults to 48 hours.
 - **Returns**
-  - `CcbResult`: result value is the number of matching events.
+    - `CcbResult`: result value is the number of matching events.
 
 <!-- ccb-lua-function:CcbCharactersApi.count_nearby -->
 #### `CcbCharactersApi.count_nearby(origin, observer, options)` {#ccbcharactersapi-count_nearby}
@@ -2962,11 +2962,11 @@ Count recorded consumption events in the native history window. Item matching in
 Perform the count nearby operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Absolute map-square center.
-  - `observer` (`GameHandle`, optional): Optional observer Character handle for attitude filtering.
-  - `options` (`CcbCharacterCountNearbyOptions`, optional): Value for options.
+    - `origin` (`TripointCoord`, **required**): Absolute map-square center.
+    - `observer` (`GameHandle`, optional): Optional observer Character handle for attitude filtering.
+    - `options` (`CcbCharacterCountNearbyOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is the integer count of matching nearby characters.
+    - `CcbResult`: result `value` is the integer count of matching nearby characters.
 
 <!-- ccb-lua-function:CcbCharactersApi.coverage -->
 #### `CcbCharactersApi.coverage(character, body_part)` {#ccbcharactersapi-coverage}
@@ -2974,10 +2974,10 @@ Perform the count nearby operation on `CcbCharactersApi`.
 Perform the coverage operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is the native armor coverage percentage.
+    - `CcbResult`: result `value` is the native armor coverage percentage.
 
 <!-- ccb-lua-function:CcbCharactersApi.damage -->
 #### `CcbCharactersApi.damage(character, damage_type, amount, options)` {#ccbcharactersapi-damage}
@@ -2985,12 +2985,12 @@ Perform the coverage operation on `CcbCharactersApi`.
 Perform the damage operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character; native damage source is the Character itself.
-  - `damage_type` (`GameId`, **required**): GameId&lt;damage_type&gt;
-  - `amount` (`number`, **required**): Finite -1000000..1000000.
-  - `options` (`CcbCharacterDamageOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character; native damage source is the Character itself.
+    - `damage_type` (`GameId`, **required**): GameId&lt;damage_type&gt;
+    - `amount` (`number`, **required**): Finite -1000000..1000000.
+    - `options` (`CcbCharacterDamageOptions`, optional): Value for options.
 - **Returns**
-  - `CcbDamageResult`
+    - `CcbDamageResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.die -->
 #### `CcbCharactersApi.die(character, options)` {#ccbcharactersapi-die}
@@ -2998,10 +2998,10 @@ Perform the damage operation on `CcbCharactersApi`.
 Perform the die operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character to kill through native death rules.
-  - `options` (`CcbCharacterDieOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Character to kill through native death rules.
+    - `options` (`CcbCharacterDieOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.drop_weapon -->
 #### `CcbCharactersApi.drop_weapon(character)` {#ccbcharactersapi-drop_weapon}
@@ -3009,9 +3009,9 @@ Perform the die operation on `CcbCharactersApi`.
 Immediately drop this exact avatar's wielded item with the native deliberate-drop behavior.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar Character handle.
+    - `character` (`GameHandle`, **required**): Exact avatar Character handle.
 - **Returns**
-  - `CcbResult`: result `value.dropped` is true when a physical wielded item was present.
+    - `CcbResult`: result `value.dropped` is true when a physical wielded item was present.
 
 <!-- ccb-lua-function:CcbCharactersApi.emit -->
 #### `CcbCharactersApi.emit(character, emission, chance)` {#ccbcharactersapi-emit}
@@ -3019,11 +3019,11 @@ Immediately drop this exact avatar's wielded item with the native deliberate-dro
 Perform the emit operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character whose tile receives the emission.
-  - `emission` (`string`, **required**): Valid native emission id.
-  - `chance` (`number`, optional): Finite multiplier from 0 through 1000; defaults to 1.
+    - `character` (`GameHandle`, **required**): Character whose tile receives the emission.
+    - `emission` (`string`, **required**): Valid native emission id.
+    - `chance` (`number`, optional): Finite multiplier from 0 through 1000; defaults to 1.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.enchantment_value -->
 #### `CcbCharactersApi.enchantment_value(character, key, base)` {#ccbcharactersapi-enchantment_value}
@@ -3031,11 +3031,11 @@ Perform the emit operation on `CcbCharactersApi`.
 Read the current native enchantment cache's custom value for this character.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `key` (`string`, **required**): Nonempty native custom value key, at most 256 bytes.
-  - `base` (`number`, optional): Value before the native modifier is applied. Defaults to zero.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `key` (`string`, **required**): Nonempty native custom value key, at most 256 bytes.
+    - `base` (`number`, optional): Value before the native modifier is applied. Defaults to zero.
 - **Returns**
-  - `CcbResult`: result `value` is the modified number.
+    - `CcbResult`: result `value` is the modified number.
 
 <!-- ccb-lua-function:CcbCharactersApi.explosion -->
 #### `CcbCharactersApi.explosion(character, options)` {#ccbcharactersapi-explosion}
@@ -3043,10 +3043,10 @@ Read the current native enchantment cache's custom value for this character.
 Perform the explosion operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character supplying the explosion source and default position.
-  - `options` (`CcbCharacterExplosionOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Character supplying the explosion source and default position.
+    - `options` (`CcbCharacterExplosionOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.get_gender -->
 #### `CcbCharactersApi.get_gender(character)` {#ccbcharactersapi-get_gender}
@@ -3054,9 +3054,9 @@ Perform the explosion operation on `CcbCharactersApi`.
 Read the exact live Character's gender.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Value for character.
+    - `character` (`GameHandle`, **required**): Value for character.
 - **Returns**
-  - `CcbCharacterGenderResult`
+    - `CcbCharacterGenderResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.has_flag -->
 #### `CcbCharactersApi.has_flag(character, flag)` {#ccbcharactersapi-has_flag}
@@ -3064,10 +3064,10 @@ Read the exact live Character's gender.
 Perform the has flag operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;. MUTATION_THRESHOLD checks the native threshold state.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;. MUTATION_THRESHOLD checks the native threshold state.
 - **Returns**
-  - `CcbResult`: result `value` is the native flag membership.
+    - `CcbResult`: result `value` is the native flag membership.
 
 <!-- ccb-lua-function:CcbCharactersApi.has_part_temp -->
 #### `CcbCharactersApi.has_part_temp(character, body_part, minimum)` {#ccbcharactersapi-has_part_temp}
@@ -3075,11 +3075,11 @@ Perform the has flag operation on `CcbCharactersApi`.
 Perform the has part temp operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;.
-  - `minimum` (`number`, **required**): Minimum temperature threshold.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;.
+    - `minimum` (`number`, **required**): Minimum temperature threshold.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbCharactersApi.has_profession -->
 #### `CcbCharactersApi.has_profession(character, profession_id)` {#ccbcharactersapi-has_profession}
@@ -3087,10 +3087,10 @@ Perform the has part temp operation on `CcbCharactersApi`.
 Tests the Character's profession or a matching hobby.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `profession_id` (`string`, **required**): Native profession id.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `profession_id` (`string`, **required**): Native profession id.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbCharactersApi.heal -->
 #### `CcbCharactersApi.heal(character, body_part, amount)` {#ccbcharactersapi-heal}
@@ -3098,11 +3098,11 @@ Tests the Character's profession or a matching hobby.
 Perform the heal operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt; present on the Character.
-  - `amount` (`integer`, **required**): 1..10000.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt; present on the Character.
+    - `amount` (`integer`, **required**): 1..10000.
 - **Returns**
-  - `CcbHealingResult`
+    - `CcbHealingResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.heal_all -->
 #### `CcbCharactersApi.heal_all(character, amount)` {#ccbcharactersapi-heal_all}
@@ -3110,10 +3110,10 @@ Perform the heal operation on `CcbCharactersApi`.
 Perform the heal all operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `amount` (`integer`, **required**): Native healing amount applied to all body parts.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `amount` (`integer`, **required**): Native healing amount applied to all body parts.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 - **Example** (Heal all body parts by 10 HP)
 
   ```lua
@@ -3130,10 +3130,10 @@ Perform the heal all operation on `CcbCharactersApi`.
 Perform the hp operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `body_part` (`GameId`, **required**): Registered GameId&lt;body_part&gt;; current anatomy membership is not required.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `body_part` (`GameId`, **required**): Registered GameId&lt;body_part&gt;; current anatomy membership is not required.
 - **Returns**
-  - `CcbResult`: result value is the native current HP, including the native null-body-part result when this Character lacks the registered part.
+    - `CcbResult`: result value is the native current HP, including the native null-body-part result when this Character lacks the registered part.
 
 <!-- ccb-lua-function:CcbCharactersApi.hp_group -->
 #### `CcbCharactersApi.hp_group(character, group)` {#ccbcharactersapi-hp_group}
@@ -3141,10 +3141,10 @@ Perform the hp operation on `CcbCharactersApi`.
 Read the native raw HP sum for all, major or minor body parts.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `group` (`'ALL'|'ALL_MAJOR'|'ALL_MINOR'`, **required**): Value for group.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `group` (`'ALL'|'ALL_MAJOR'|'ALL_MINOR'`, **required**): Value for group.
 - **Returns**
-  - `CcbResult`: result `value` is the integer HP sum.
+    - `CcbResult`: result `value` is the integer HP sum.
 
 <!-- ccb-lua-function:CcbCharactersApi.hp_max -->
 #### `CcbCharactersApi.hp_max(character, body_part)` {#ccbcharactersapi-hp_max}
@@ -3152,10 +3152,10 @@ Read the native raw HP sum for all, major or minor body parts.
 Perform the hp max operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `body_part` (`GameId`, **required**): Registered GameId&lt;body_part&gt;; current anatomy membership is not required.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `body_part` (`GameId`, **required**): Registered GameId&lt;body_part&gt;; current anatomy membership is not required.
 - **Returns**
-  - `CcbResult`: result value is the native maximum HP for the requested part.
+    - `CcbResult`: result value is the native maximum HP for the requested part.
 
 <!-- ccb-lua-function:CcbCharactersApi.hurt_all -->
 #### `CcbCharactersApi.hurt_all(character, amount)` {#ccbcharactersapi-hurt_all}
@@ -3163,10 +3163,10 @@ Perform the hp max operation on `CcbCharactersApi`.
 Perform the hurt all operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `amount` (`integer`, **required**): Native damage amount applied to all body parts without an attacker.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `amount` (`integer`, **required**): Native damage amount applied to all body parts without an attacker.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.intimidation -->
 #### `CcbCharactersApi.intimidation(character)` {#ccbcharactersapi-intimidation}
@@ -3174,9 +3174,9 @@ Perform the hurt all operation on `CcbCharactersApi`.
 Read native intimidation, including weapons, stimulants, drunkenness and enchantment modifiers.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character; no implicit dialogue participant.
+    - `character` (`GameHandle`, **required**): Exact live Character; no implicit dialogue participant.
 - **Returns**
-  - `CcbResult`: result `value` is the current integer score; unavailable/stale handles return an error.
+    - `CcbResult`: result `value` is the current integer score; unavailable/stale handles return an error.
 
 <!-- ccb-lua-function:CcbCharactersApi.is_alive -->
 #### `CcbCharactersApi.is_alive(character)` {#ccbcharactersapi-is_alive}
@@ -3184,9 +3184,9 @@ Read native intimidation, including weapons, stimulants, drunkenness and enchant
 Perform the is alive operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbCharactersApi.is_in_vehicle -->
 #### `CcbCharactersApi.is_in_vehicle(character)` {#ccbcharactersapi-is_in_vehicle}
@@ -3194,9 +3194,9 @@ Perform the is alive operation on `CcbCharactersApi`.
 Query vehicle occupancy at the Character's current map square, matching the native vehicle-at-position lookup. This may differ from snapshot movement.in_vehicle, which is a cached passenger flag.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is true when a vehicle occupies character.pos_bub().
+    - `CcbResult`: result `value` is true when a vehicle occupies character.pos_bub().
 
 <!-- ccb-lua-function:CcbCharactersApi.is_safe -->
 #### `CcbCharactersApi.is_safe(character)` {#ccbcharactersapi-is_safe}
@@ -3204,9 +3204,9 @@ Query vehicle occupancy at the Character's current map square, matching the nati
 Perform the is safe operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is the NPC danger-cache safety result; non-NPC Characters return true.
+    - `CcbResult`: result `value` is the NPC danger-cache safety result; non-NPC Characters return true.
 
 <!-- ccb-lua-function:CcbCharactersApi.is_underwater -->
 #### `CcbCharactersApi.is_underwater(character)` {#ccbcharactersapi-is_underwater}
@@ -3214,9 +3214,9 @@ Perform the is safe operation on `CcbCharactersApi`.
 Perform the is underwater operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbCharactersApi.kill_experience -->
 #### `CcbCharactersApi.kill_experience(character)` {#ccbcharactersapi-kill_experience}
@@ -3224,9 +3224,9 @@ Perform the is underwater operation on `CcbCharactersApi`.
 Perform the kill experience operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
+    - `character` (`GameHandle`, **required**): Exact live Character.
 - **Returns**
-  - `CcbResult`: result value is the Character's native signed kill-experience counter.
+    - `CcbResult`: result value is the Character's native signed kill-experience counter.
 
 <!-- ccb-lua-function:CcbCharactersApi.knockback -->
 #### `CcbCharactersApi.knockback(creature, options)` {#ccbcharactersapi-knockback}
@@ -3234,10 +3234,10 @@ Perform the kill experience operation on `CcbCharactersApi`.
 Perform the knockback operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle (Character or monster) to knock back.
-  - `options` (`CcbCharacterKnockbackOptions`, optional): Value for options.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle (Character or monster) to knock back.
+    - `options` (`CcbCharacterKnockbackOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.limb_score -->
 #### `CcbCharactersApi.limb_score(character, score, body_part_type)` {#ccbcharactersapi-limb_score}
@@ -3245,11 +3245,11 @@ Perform the knockback operation on `CcbCharactersApi`.
 Perform the limb score operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `score` (`GameId`, **required**): GameId&lt;limb_score&gt;.
-  - `body_part_type` (`string`, optional): Optional body-part type filter.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `score` (`GameId`, **required**): GameId&lt;limb_score&gt;.
+    - `body_part_type` (`string`, optional): Optional body-part type filter.
 - **Returns**
-  - `CcbResult`: result `value` is the effective limb score number.
+    - `CcbResult`: result `value` is the effective limb score number.
 
 <!-- ccb-lua-function:CcbCharactersApi.modify_attributes -->
 #### `CcbCharactersApi.modify_attributes(character, deltas)` {#ccbcharactersapi-modify_attributes}
@@ -3257,10 +3257,10 @@ Perform the limb score operation on `CcbCharactersApi`.
 Perform the modify attributes operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `deltas` (`CcbCharacterAttributeMutation`, **required**): Value for deltas.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `deltas` (`CcbCharacterAttributeMutation`, **required**): Value for deltas.
 - **Returns**
-  - `CcbResult`: result `value` contains before and after attribute snapshots.
+    - `CcbResult`: result `value` contains before and after attribute snapshots.
 
 <!-- ccb-lua-function:CcbCharactersApi.modify_kill_xp -->
 #### `CcbCharactersApi.modify_kill_xp(character, delta)` {#ccbcharactersapi-modify_kill_xp}
@@ -3268,10 +3268,10 @@ Perform the modify attributes operation on `CcbCharactersApi`.
 Perform the modify kill xp operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `delta` (`integer`, **required**): Signed kill XP delta.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `delta` (`integer`, **required**): Signed kill XP delta.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.nearby -->
 #### `CcbCharactersApi.nearby(observer, options)` {#ccbcharactersapi-nearby}
@@ -3279,10 +3279,10 @@ Perform the modify kill xp operation on `CcbCharactersApi`.
 Perform the nearby operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `observer` (`GameHandle`, **required**): Exact live Character observer handle.
-  - `options` (`CcbCharacterNearbyOptions`, optional): Value for options.
+    - `observer` (`GameHandle`, **required**): Exact live Character observer handle.
+    - `options` (`CcbCharacterNearbyOptions`, optional): Value for options.
 - **Returns**
-  - `CcbCharacterNearbyPage|CcbResult`: page Returns a bare CcbCharacterNearbyPage on valid handle, or a CcbResult error envelope (`ok = false`) on invalid handle.
+    - `CcbCharacterNearbyPage|CcbResult`: page Returns a bare CcbCharacterNearbyPage on valid handle, or a CcbResult error envelope (`ok = false`) on invalid handle.
 
 <!-- ccb-lua-function:CcbCharactersApi.open_topic -->
 #### `CcbCharactersApi.open_topic(character, topic)` {#ccbcharactersapi-open_topic}
@@ -3290,10 +3290,10 @@ Perform the nearby operation on `CcbCharactersApi`.
 Open a native topic-only conversation for the exact Avatar. NPC Characters keep the native no-op behavior. No dialogue participant or Avatar fallback is inferred for a stale or invalid handle.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `topic` (`string`, **required**): Nonempty native dialogue-topic id, with no extra byte limit.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `topic` (`string`, **required**): Nonempty native dialogue-topic id, with no extra byte limit.
 - **Returns**
-  - `CcbResult`: result value is true when the topic conversation opened, false for a non-Avatar Character.
+    - `CcbResult`: result value is true when the topic conversation opened, false for a non-Avatar Character.
 
 <!-- ccb-lua-function:CcbCharactersApi.pick_body_part -->
 #### `CcbCharactersApi.pick_body_part(character, options)` {#ccbcharactersapi-pick_body_part}
@@ -3301,10 +3301,10 @@ Open a native topic-only conversation for the exact Avatar. NPC Characters keep 
 Select a uniform random main body part without opening a UI; an empty candidate set returns `no_match`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `options` (`CcbCharacterBodyPartPickOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `options` (`CcbCharacterBodyPartPickOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` contains accepted, cancelled, body_part, candidates, interactive and optional wounded.
+    - `CcbResult`: result `value` contains accepted, cancelled, body_part, candidates, interactive and optional wounded.
 
 <!-- ccb-lua-function:CcbCharactersApi.prevent_death -->
 #### `CcbCharactersApi.prevent_death(character)` {#ccbcharactersapi-prevent_death}
@@ -3312,9 +3312,9 @@ Select a uniform random main body part without opening a UI; an empty candidate 
 Perform the prevent death operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character whose vital parts should be restored through the virtual hook.
+    - `character` (`GameHandle`, **required**): Character whose vital parts should be restored through the virtual hook.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.random_body_part -->
 #### `CcbCharactersApi.random_body_part(character, main_parts_only)` {#ccbcharactersapi-random_body_part}
@@ -3322,10 +3322,10 @@ Perform the prevent death operation on `CcbCharactersApi`.
 Select using the character anatomy weights. Unlike pick_body_part, this is not uniform over parts.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `main_parts_only` (`boolean`, optional): Map the weighted selection to its main part; defaults to false.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `main_parts_only` (`boolean`, optional): Map the weighted selection to its main part; defaults to false.
 - **Returns**
-  - `CcbBodyPartIdResult`
+    - `CcbBodyPartIdResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.ranged_attack -->
 #### `CcbCharactersApi.ranged_attack(attacker, target)` {#ccbcharactersapi-ranged_attack}
@@ -3333,10 +3333,10 @@ Select using the character anatomy weights. Unlike pick_body_part, this is not u
 Perform the ranged attack operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `attacker` (`GameHandle`, **required**): Character handle with the wielded firearm.
-  - `target` (`GameHandle`, **required**): Any live Creature handle at which to fire.
+    - `attacker` (`GameHandle`, **required**): Character handle with the wielded firearm.
+    - `target` (`GameHandle`, **required**): Any live Creature handle at which to fire.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.recalculate_enchantments -->
 #### `CcbCharactersApi.recalculate_enchantments(character)` {#ccbcharactersapi-recalculate_enchantments}
@@ -3344,9 +3344,9 @@ Perform the ranged attack operation on `CcbCharactersApi`.
 Perform the recalculate enchantments operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character whose native enchantment cache should be rebuilt.
+    - `character` (`GameHandle`, **required**): Character whose native enchantment cache should be rebuilt.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.set_attributes -->
 #### `CcbCharactersApi.set_attributes(character, values)` {#ccbcharactersapi-set_attributes}
@@ -3354,10 +3354,10 @@ Perform the recalculate enchantments operation on `CcbCharactersApi`.
 Perform the set attributes operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `values` (`CcbCharacterAttributeMutation`, **required**): Value for values.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `values` (`CcbCharacterAttributeMutation`, **required**): Value for values.
 - **Returns**
-  - `CcbResult`: result `value` contains before and after attribute snapshots.
+    - `CcbResult`: result `value` contains before and after attribute snapshots.
 
 <!-- ccb-lua-function:CcbCharactersApi.set_demographics -->
 #### `CcbCharactersApi.set_demographics(character, updates)` {#ccbcharactersapi-set_demographics}
@@ -3365,10 +3365,10 @@ Perform the set attributes operation on `CcbCharactersApi`.
 Update age, base height or the saved gender flag of an exact Character.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `updates` (`CcbCharacterDemographicsUpdate`, **required**): At least one field is required.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `updates` (`CcbCharacterDemographicsUpdate`, **required**): At least one field is required.
 - **Returns**
-  - `CcbResult`: result `value.before` and `value.after` contain demographic snapshots.
+    - `CcbResult`: result `value.before` and `value.after` contain demographic snapshots.
 
 <!-- ccb-lua-function:CcbCharactersApi.set_faction_relationship -->
 #### `CcbCharactersApi.set_faction_relationship(source, target, relationship, enabled)` {#ccbcharactersapi-set_faction_relationship}
@@ -3376,12 +3376,12 @@ Update age, base height or the saved gender flag of an exact Character.
 Perform the set faction relationship operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `source` (`GameHandle`, **required**): Exact live source Character handle.
-  - `target` (`GameHandle`, **required**): Exact live target Character handle.
-  - `relationship` (`string`, **required**): Native faction relationship rule id.
-  - `enabled` (`boolean`, **required**): Value for enabled.
+    - `source` (`GameHandle`, **required**): Exact live source Character handle.
+    - `target` (`GameHandle`, **required**): Exact live target Character handle.
+    - `relationship` (`string`, **required**): Native faction relationship rule id.
+    - `enabled` (`boolean`, **required**): Value for enabled.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.set_gender -->
 #### `CcbCharactersApi.set_gender(character, gender)` {#ccbcharactersapi-set_gender}
@@ -3389,10 +3389,10 @@ Perform the set faction relationship operation on `CcbCharactersApi`.
 Set the exact live Character's gender and notify on changes only. Returns a handle error if an observer removes or invalidates the Character.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Value for character.
-  - `gender` (`CcbCharacterGender`, **required**): Only 'male' and 'female' are accepted.
+    - `character` (`GameHandle`, **required**): Value for character.
+    - `gender` (`CcbCharacterGender`, **required**): Only 'male' and 'female' are accepted.
 - **Returns**
-  - `CcbCharacterSetGenderResult`
+    - `CcbCharacterSetGenderResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.set_hp -->
 #### `CcbCharactersApi.set_hp(character, body_part, hp, native_fallback)` {#ccbcharactersapi-set_hp}
@@ -3400,12 +3400,12 @@ Set the exact live Character's gender and notify on changes only. Returns a hand
 Assign raw HP directly without healing, affliction removal or a maximum-HP clamp.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `body_part` (`GameId`, **required**): Registered GameId&lt;body_part&gt;; must be present unless native_fallback is true.
-  - `hp` (`integer`, **required**): Native signed-int HP value.
-  - `native_fallback` (`boolean`, optional): Use the native best-match anatomy lookup, including equivalent or secondary parts.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `body_part` (`GameId`, **required**): Registered GameId&lt;body_part&gt;; must be present unless native_fallback is true.
+    - `hp` (`integer`, **required**): Native signed-int HP value.
+    - `native_fallback` (`boolean`, optional): Use the native best-match anatomy lookup, including equivalent or secondary parts.
 - **Returns**
-  - `CcbResult`: result value contains body_part, before, after, maximum and changed.
+    - `CcbResult`: result value contains body_part, before, after, maximum and changed.
 
 <!-- ccb-lua-function:CcbCharactersApi.set_hp_group -->
 #### `CcbCharactersApi.set_hp_group(character, group, hp)` {#ccbcharactersapi-set_hp_group}
@@ -3413,11 +3413,11 @@ Assign raw HP directly without healing, affliction removal or a maximum-HP clamp
 Set each selected body's raw HP to the same value; this does not clamp to maximum HP or add a healing delta.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `group` (`'ALL'|'ALL_MAJOR'|'ALL_MINOR'`, **required**): Value for group.
-  - `hp` (`integer`, **required**): Native signed-int raw HP value.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `group` (`'ALL'|'ALL_MAJOR'|'ALL_MINOR'`, **required**): Value for group.
+    - `hp` (`integer`, **required**): Native signed-int raw HP value.
 - **Returns**
-  - `CcbResult`: result `value` includes group, value_per_part, parts, before and after.
+    - `CcbResult`: result `value` includes group, value_per_part, parts, before and after.
 
 <!-- ccb-lua-function:CcbCharactersApi.set_kill_xp -->
 #### `CcbCharactersApi.set_kill_xp(character, value)` {#ccbcharactersapi-set_kill_xp}
@@ -3425,10 +3425,10 @@ Set each selected body's raw HP to the same value; this does not clamp to maximu
 Perform the set kill xp operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `value` (`integer`, **required**): Target kill XP value.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `value` (`integer`, **required**): Target kill XP value.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.set_movement_mode -->
 #### `CcbCharactersApi.set_movement_mode(character, mode)` {#ccbcharactersapi-set_movement_mode}
@@ -3436,10 +3436,10 @@ Perform the set kill xp operation on `CcbCharactersApi`.
 Perform the set movement mode operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `mode` (`GameId`, **required**): GameId&lt;movement_mode&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `mode` (`GameId`, **required**): GameId&lt;movement_mode&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbCharactersApi.snapshot -->
 #### `CcbCharactersApi.snapshot(character, body_part_limit)` {#ccbcharactersapi-snapshot}
@@ -3447,10 +3447,10 @@ Perform the set movement mode operation on `CcbCharactersApi`.
 Perform the snapshot operation on `CcbCharactersApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle; subtype and lifecycle are checked before access.
-  - `body_part_limit` (`integer`, optional): Value for body part limit.
+    - `character` (`GameHandle`, **required**): Exact live Character handle; subtype and lifecycle are checked before access.
+    - `body_part_limit` (`integer`, optional): Value for body part limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbCharacterSnapshot.
+    - `CcbResult`: result `value` is a detached CcbCharacterSnapshot.
 - **Example** (Safely read a character snapshot)
 
   ```lua
@@ -3469,10 +3469,10 @@ Perform the snapshot operation on `CcbCharactersApi`.
 Query native offers between two exact Character handles; counts are complete even if lists are truncated.
 
 - **Parameters**
-  - `trainer` (`GameHandle`, **required**): Exact live trainer Character handle.
-  - `student` (`GameHandle`, **required**): Exact live student Character handle.
+    - `trainer` (`GameHandle`, **required**): Exact live trainer Character handle.
+    - `student` (`GameHandle`, **required**): Exact live student Character handle.
 - **Returns**
-  - `CcbCharacterTrainingOffersResult`
+    - `CcbCharacterTrainingOffersResult`
 
 ### CcbColorGradingMask
 
@@ -3504,9 +3504,9 @@ Data structure for ccb constants api.
 Perform the snapshot operation on `CcbConstantsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `table`: Detached engine constants snapshot (map sizes, z-levels, coordinate scales, timing).
+    - `table`: Detached engine constants snapshot (map sizes, z-levels, coordinate scales, timing).
 
 ### CcbCoordsApi
 
@@ -3529,11 +3529,11 @@ Data structure for ccb coords api.
 Perform the box operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `from` (`TripointCoord`, **required**): Inclusive box corner.
-  - `to` (`TripointCoord`, **required**): Inclusive opposite corner in the same frame.
-  - `max_points` (`integer`, **required**): Positive cap bounded by max_range_points.
+    - `from` (`TripointCoord`, **required**): Inclusive box corner.
+    - `to` (`TripointCoord`, **required**): Inclusive opposite corner in the same frame.
+    - `max_points` (`integer`, **required**): Positive cap bounded by max_range_points.
 - **Returns**
-  - `TripointCoord[]`
+    - `TripointCoord[]`
 
 <!-- ccb-lua-function:CcbCoordsApi.kinds -->
 #### `CcbCoordsApi.kinds()` {#ccbcoordsapi-kinds}
@@ -3541,9 +3541,9 @@ Perform the box operation on `CcbCoordsApi`.
 Perform the kinds operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string[]`: Supported named coordinate frame tags.
+    - `string[]`: Supported named coordinate frame tags.
 
 <!-- ccb-lua-function:CcbCoordsApi.line -->
 #### `CcbCoordsApi.line(from, to, max_points)` {#ccbcoordsapi-line}
@@ -3551,11 +3551,11 @@ Perform the kinds operation on `CcbCoordsApi`.
 Perform the line operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `from` (`PointCoord|TripointCoord`, **required**): Inclusive line start.
-  - `to` (`PointCoord|TripointCoord`, **required**): Inclusive line end in the same frame.
-  - `max_points` (`integer`, **required**): Positive cap bounded by max_range_points.
+    - `from` (`PointCoord|TripointCoord`, **required**): Inclusive line start.
+    - `to` (`PointCoord|TripointCoord`, **required**): Inclusive line end in the same frame.
+    - `max_points` (`integer`, **required**): Positive cap bounded by max_range_points.
 - **Returns**
-  - `(PointCoord|TripointCoord)[]`
+    - `(PointCoord|TripointCoord)[]`
 
 <!-- ccb-lua-function:CcbCoordsApi.point -->
 #### `CcbCoordsApi.point(origin, scale, x, y)` {#ccbcoordsapi-point}
@@ -3563,12 +3563,12 @@ Perform the line operation on `CcbCoordsApi`.
 Perform the point operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `origin` (`string`, **required**): Coordinate origin tag (e.g. 'abs', 'rel', 'bub', 'om', 'omt', 'sm').
-  - `scale` (`string`, **required**): Coordinate scale tag (e.g. 'ms', 'sm', 'omt', 'om', 'seg').
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `origin` (`string`, **required**): Coordinate origin tag (e.g. 'abs', 'rel', 'bub', 'om', 'omt', 'sm').
+    - `scale` (`string`, **required**): Coordinate scale tag (e.g. 'ms', 'sm', 'omt', 'om', 'seg').
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_ms -->
 #### `CcbCoordsApi.point_abs_ms(x, y)` {#ccbcoordsapi-point_abs_ms}
@@ -3576,10 +3576,10 @@ Perform the point operation on `CcbCoordsApi`.
 Perform the point abs ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_om -->
 #### `CcbCoordsApi.point_abs_om(x, y)` {#ccbcoordsapi-point_abs_om}
@@ -3587,10 +3587,10 @@ Perform the point abs ms operation on `CcbCoordsApi`.
 Perform the point abs om operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_omt -->
 #### `CcbCoordsApi.point_abs_omt(x, y)` {#ccbcoordsapi-point_abs_omt}
@@ -3598,10 +3598,10 @@ Perform the point abs om operation on `CcbCoordsApi`.
 Perform the point abs omt operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_seg -->
 #### `CcbCoordsApi.point_abs_seg(x, y)` {#ccbcoordsapi-point_abs_seg}
@@ -3609,10 +3609,10 @@ Perform the point abs omt operation on `CcbCoordsApi`.
 Perform the point abs seg operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_abs_sm -->
 #### `CcbCoordsApi.point_abs_sm(x, y)` {#ccbcoordsapi-point_abs_sm}
@@ -3620,10 +3620,10 @@ Perform the point abs seg operation on `CcbCoordsApi`.
 Perform the point abs sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_bub_ms -->
 #### `CcbCoordsApi.point_bub_ms(x, y)` {#ccbcoordsapi-point_bub_ms}
@@ -3631,10 +3631,10 @@ Perform the point abs sm operation on `CcbCoordsApi`.
 Perform the point bub ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_bub_sm -->
 #### `CcbCoordsApi.point_bub_sm(x, y)` {#ccbcoordsapi-point_bub_sm}
@@ -3642,10 +3642,10 @@ Perform the point bub ms operation on `CcbCoordsApi`.
 Perform the point bub sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_om_ms -->
 #### `CcbCoordsApi.point_om_ms(x, y)` {#ccbcoordsapi-point_om_ms}
@@ -3653,10 +3653,10 @@ Perform the point bub sm operation on `CcbCoordsApi`.
 Perform the point om ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_om_omt -->
 #### `CcbCoordsApi.point_om_omt(x, y)` {#ccbcoordsapi-point_om_omt}
@@ -3664,10 +3664,10 @@ Perform the point om ms operation on `CcbCoordsApi`.
 Perform the point om omt operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_om_sm -->
 #### `CcbCoordsApi.point_om_sm(x, y)` {#ccbcoordsapi-point_om_sm}
@@ -3675,10 +3675,10 @@ Perform the point om omt operation on `CcbCoordsApi`.
 Perform the point om sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_omt_ms -->
 #### `CcbCoordsApi.point_omt_ms(x, y)` {#ccbcoordsapi-point_omt_ms}
@@ -3686,10 +3686,10 @@ Perform the point om sm operation on `CcbCoordsApi`.
 Perform the point omt ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_omt_sm -->
 #### `CcbCoordsApi.point_omt_sm(x, y)` {#ccbcoordsapi-point_omt_sm}
@@ -3697,10 +3697,10 @@ Perform the point omt ms operation on `CcbCoordsApi`.
 Perform the point omt sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_ms -->
 #### `CcbCoordsApi.point_rel_ms(x, y)` {#ccbcoordsapi-point_rel_ms}
@@ -3708,10 +3708,10 @@ Perform the point omt sm operation on `CcbCoordsApi`.
 Perform the point rel ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_om -->
 #### `CcbCoordsApi.point_rel_om(x, y)` {#ccbcoordsapi-point_rel_om}
@@ -3719,10 +3719,10 @@ Perform the point rel ms operation on `CcbCoordsApi`.
 Perform the point rel om operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_omt -->
 #### `CcbCoordsApi.point_rel_omt(x, y)` {#ccbcoordsapi-point_rel_omt}
@@ -3730,10 +3730,10 @@ Perform the point rel om operation on `CcbCoordsApi`.
 Perform the point rel omt operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_seg -->
 #### `CcbCoordsApi.point_rel_seg(x, y)` {#ccbcoordsapi-point_rel_seg}
@@ -3741,10 +3741,10 @@ Perform the point rel omt operation on `CcbCoordsApi`.
 Perform the point rel seg operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_rel_sm -->
 #### `CcbCoordsApi.point_rel_sm(x, y)` {#ccbcoordsapi-point_rel_sm}
@@ -3752,10 +3752,10 @@ Perform the point rel seg operation on `CcbCoordsApi`.
 Perform the point rel sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.point_sm_ms -->
 #### `CcbCoordsApi.point_sm_ms(x, y)` {#ccbcoordsapi-point_sm_ms}
@@ -3763,10 +3763,10 @@ Perform the point rel sm operation on `CcbCoordsApi`.
 Perform the point sm ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
 - **Returns**
-  - `PointCoord`
+    - `PointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.project_combine -->
 #### `CcbCoordsApi.project_combine(coarse, remainder)` {#ccbcoordsapi-project_combine}
@@ -3774,10 +3774,10 @@ Perform the point sm ms operation on `CcbCoordsApi`.
 Perform the project combine operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `coarse` (`PointCoord|TripointCoord`, **required**): Coarse coordinate.
-  - `remainder` (`PointCoord|TripointCoord`, **required**): Fine remainder coordinate matching the coarse scale.
+    - `coarse` (`PointCoord|TripointCoord`, **required**): Coarse coordinate.
+    - `remainder` (`PointCoord|TripointCoord`, **required**): Fine remainder coordinate matching the coarse scale.
 - **Returns**
-  - `PointCoord|TripointCoord`: Combined fine coordinate.
+    - `PointCoord|TripointCoord`: Combined fine coordinate.
 
 <!-- ccb-lua-function:CcbCoordsApi.project_remain -->
 #### `CcbCoordsApi.project_remain(value, scale)` {#ccbcoordsapi-project_remain}
@@ -3785,10 +3785,10 @@ Perform the project combine operation on `CcbCoordsApi`.
 Perform the project remain operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `value` (`PointCoord|TripointCoord`, **required**): Value for value.
-  - `scale` (`string`, **required**): Target coarse coordinate scale.
+    - `value` (`PointCoord|TripointCoord`, **required**): Value for value.
+    - `scale` (`string`, **required**): Target coarse coordinate scale.
 - **Returns**
-  - `PointCoord|TripointCoord`: Remainder coordinate within the target scale.
+    - `PointCoord|TripointCoord`: Remainder coordinate within the target scale.
 
 <!-- ccb-lua-function:CcbCoordsApi.project_to -->
 #### `CcbCoordsApi.project_to(value, scale)` {#ccbcoordsapi-project_to}
@@ -3796,10 +3796,10 @@ Perform the project remain operation on `CcbCoordsApi`.
 Perform the project to operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `value` (`PointCoord|TripointCoord`, **required**): Value for value.
-  - `scale` (`string`, **required**): Target coordinate scale.
+    - `value` (`PointCoord|TripointCoord`, **required**): Value for value.
+    - `scale` (`string`, **required**): Target coordinate scale.
 - **Returns**
-  - `PointCoord|TripointCoord`
+    - `PointCoord|TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.rectangle -->
 #### `CcbCoordsApi.rectangle(from, to, max_points)` {#ccbcoordsapi-rectangle}
@@ -3807,11 +3807,11 @@ Perform the project to operation on `CcbCoordsApi`.
 Perform the rectangle operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `from` (`PointCoord`, **required**): Inclusive rectangle corner.
-  - `to` (`PointCoord`, **required**): Inclusive opposite corner in the same frame.
-  - `max_points` (`integer`, **required**): Positive cap bounded by max_range_points.
+    - `from` (`PointCoord`, **required**): Inclusive rectangle corner.
+    - `to` (`PointCoord`, **required**): Inclusive opposite corner in the same frame.
+    - `max_points` (`integer`, **required**): Positive cap bounded by max_range_points.
 - **Returns**
-  - `PointCoord[]`
+    - `PointCoord[]`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint -->
 #### `CcbCoordsApi.tripoint(origin, scale, x, y, z)` {#ccbcoordsapi-tripoint}
@@ -3819,13 +3819,13 @@ Perform the rectangle operation on `CcbCoordsApi`.
 Perform the tripoint operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `origin` (`string`, **required**): Coordinate origin tag.
-  - `scale` (`string`, **required**): Coordinate scale tag.
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `origin` (`string`, **required**): Coordinate origin tag.
+    - `scale` (`string`, **required**): Coordinate scale tag.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_ms -->
 #### `CcbCoordsApi.tripoint_abs_ms(x, y, z)` {#ccbcoordsapi-tripoint_abs_ms}
@@ -3833,11 +3833,11 @@ Perform the tripoint operation on `CcbCoordsApi`.
 Perform the tripoint abs ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`: Absolute map-square coordinate.
+    - `TripointCoord`: Absolute map-square coordinate.
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_om -->
 #### `CcbCoordsApi.tripoint_abs_om(x, y, z)` {#ccbcoordsapi-tripoint_abs_om}
@@ -3845,11 +3845,11 @@ Perform the tripoint abs ms operation on `CcbCoordsApi`.
 Perform the tripoint abs om operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_omt -->
 #### `CcbCoordsApi.tripoint_abs_omt(x, y, z)` {#ccbcoordsapi-tripoint_abs_omt}
@@ -3857,11 +3857,11 @@ Perform the tripoint abs om operation on `CcbCoordsApi`.
 Perform the tripoint abs omt operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`: Absolute overmap-terrain coordinate.
+    - `TripointCoord`: Absolute overmap-terrain coordinate.
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_seg -->
 #### `CcbCoordsApi.tripoint_abs_seg(x, y, z)` {#ccbcoordsapi-tripoint_abs_seg}
@@ -3869,11 +3869,11 @@ Perform the tripoint abs omt operation on `CcbCoordsApi`.
 Perform the tripoint abs seg operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_abs_sm -->
 #### `CcbCoordsApi.tripoint_abs_sm(x, y, z)` {#ccbcoordsapi-tripoint_abs_sm}
@@ -3881,11 +3881,11 @@ Perform the tripoint abs seg operation on `CcbCoordsApi`.
 Perform the tripoint abs sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_bub_ms -->
 #### `CcbCoordsApi.tripoint_bub_ms(x, y, z)` {#ccbcoordsapi-tripoint_bub_ms}
@@ -3893,11 +3893,11 @@ Perform the tripoint abs sm operation on `CcbCoordsApi`.
 Perform the tripoint bub ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_bub_sm -->
 #### `CcbCoordsApi.tripoint_bub_sm(x, y, z)` {#ccbcoordsapi-tripoint_bub_sm}
@@ -3905,11 +3905,11 @@ Perform the tripoint bub ms operation on `CcbCoordsApi`.
 Perform the tripoint bub sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_om_ms -->
 #### `CcbCoordsApi.tripoint_om_ms(x, y, z)` {#ccbcoordsapi-tripoint_om_ms}
@@ -3917,11 +3917,11 @@ Perform the tripoint bub sm operation on `CcbCoordsApi`.
 Perform the tripoint om ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_om_omt -->
 #### `CcbCoordsApi.tripoint_om_omt(x, y, z)` {#ccbcoordsapi-tripoint_om_omt}
@@ -3929,11 +3929,11 @@ Perform the tripoint om ms operation on `CcbCoordsApi`.
 Perform the tripoint om omt operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_om_sm -->
 #### `CcbCoordsApi.tripoint_om_sm(x, y, z)` {#ccbcoordsapi-tripoint_om_sm}
@@ -3941,11 +3941,11 @@ Perform the tripoint om omt operation on `CcbCoordsApi`.
 Perform the tripoint om sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_omt_ms -->
 #### `CcbCoordsApi.tripoint_omt_ms(x, y, z)` {#ccbcoordsapi-tripoint_omt_ms}
@@ -3953,11 +3953,11 @@ Perform the tripoint om sm operation on `CcbCoordsApi`.
 Perform the tripoint omt ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_omt_sm -->
 #### `CcbCoordsApi.tripoint_omt_sm(x, y, z)` {#ccbcoordsapi-tripoint_omt_sm}
@@ -3965,11 +3965,11 @@ Perform the tripoint omt ms operation on `CcbCoordsApi`.
 Perform the tripoint omt sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_ms -->
 #### `CcbCoordsApi.tripoint_rel_ms(x, y, z)` {#ccbcoordsapi-tripoint_rel_ms}
@@ -3977,11 +3977,11 @@ Perform the tripoint omt sm operation on `CcbCoordsApi`.
 Perform the tripoint rel ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`: Relative map-square offset.
+    - `TripointCoord`: Relative map-square offset.
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_om -->
 #### `CcbCoordsApi.tripoint_rel_om(x, y, z)` {#ccbcoordsapi-tripoint_rel_om}
@@ -3989,11 +3989,11 @@ Perform the tripoint rel ms operation on `CcbCoordsApi`.
 Perform the tripoint rel om operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_omt -->
 #### `CcbCoordsApi.tripoint_rel_omt(x, y, z)` {#ccbcoordsapi-tripoint_rel_omt}
@@ -4001,11 +4001,11 @@ Perform the tripoint rel om operation on `CcbCoordsApi`.
 Perform the tripoint rel omt operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`: Relative overmap-terrain offset.
+    - `TripointCoord`: Relative overmap-terrain offset.
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_seg -->
 #### `CcbCoordsApi.tripoint_rel_seg(x, y, z)` {#ccbcoordsapi-tripoint_rel_seg}
@@ -4013,11 +4013,11 @@ Perform the tripoint rel omt operation on `CcbCoordsApi`.
 Perform the tripoint rel seg operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_rel_sm -->
 #### `CcbCoordsApi.tripoint_rel_sm(x, y, z)` {#ccbcoordsapi-tripoint_rel_sm}
@@ -4025,11 +4025,11 @@ Perform the tripoint rel seg operation on `CcbCoordsApi`.
 Perform the tripoint rel sm operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 <!-- ccb-lua-function:CcbCoordsApi.tripoint_sm_ms -->
 #### `CcbCoordsApi.tripoint_sm_ms(x, y, z)` {#ccbcoordsapi-tripoint_sm_ms}
@@ -4037,11 +4037,11 @@ Perform the tripoint rel sm operation on `CcbCoordsApi`.
 Perform the tripoint sm ms operation on `CcbCoordsApi`.
 
 - **Parameters**
-  - `x` (`integer`, **required**): Value for x.
-  - `y` (`integer`, **required**): Value for y.
-  - `z` (`integer`, **required**): Value for z.
+    - `x` (`integer`, **required**): Value for x.
+    - `y` (`integer`, **required**): Value for y.
+    - `z` (`integer`, **required**): Value for z.
 - **Returns**
-  - `TripointCoord`
+    - `TripointCoord`
 
 ### CcbCraftingApi
 
@@ -4058,12 +4058,12 @@ Data structure for ccb crafting api.
 Perform the start operation on `CcbCraftingApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar; NPC crafting uses activities.assign_npc_job.
-  - `recipe` (`GameId`, **required**): GameId&lt;recipe&gt; currently available to the avatar.
-  - `batch` (`integer`, optional): 1..1000; defaults to 1.
-  - `continue_while_possible` (`boolean`, optional): Defaults to false.
+    - `character` (`GameHandle`, **required**): Exact avatar; NPC crafting uses activities.assign_npc_job.
+    - `recipe` (`GameId`, **required**): GameId&lt;recipe&gt; currently available to the avatar.
+    - `batch` (`integer`, optional): 1..1000; defaults to 1.
+    - `continue_while_possible` (`boolean`, optional): Defaults to false.
 - **Returns**
-  - `CcbCraftingStartResult`: result Native component selection may open prompts or be cancelled; the value reports the resulting activity.
+    - `CcbCraftingStartResult`: result Native component selection may open prompts or be cancelled; the value reports the resulting activity.
 
 ### CcbCraftingStartResult
 
@@ -4251,10 +4251,10 @@ Data structure for ccb creatures api.
 Perform the at operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square position.
-  - `allow_hallucination` (`boolean`, optional): Include hallucinations. Defaults to true.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position.
+    - `allow_hallucination` (`boolean`, optional): Include hallucinations. Defaults to true.
 - **Returns**
-  - `CcbResult`: result `value` is the live creature handle at the given position.
+    - `CcbResult`: result `value` is the live creature handle at the given position.
 
 <!-- ccb-lua-function:CcbCreaturesApi.avatar -->
 #### `CcbCreaturesApi.avatar()` {#ccbcreaturesapi-avatar}
@@ -4262,9 +4262,9 @@ Perform the at operation on `CcbCreaturesApi`.
 Perform the avatar operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `GameHandle`: Exact handle for the active avatar.
+    - `GameHandle`: Exact handle for the active avatar.
 
 <!-- ccb-lua-function:CcbCreaturesApi.can_see -->
 #### `CcbCreaturesApi.can_see(observer, target)` {#ccbcreaturesapi-can_see}
@@ -4272,10 +4272,10 @@ Perform the avatar operation on `CcbCreaturesApi`.
 Perform the can see operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `observer` (`GameHandle`, **required**): Exact live Creature observer handle.
-  - `target` (`GameHandle`, **required**): Exact live Creature target handle.
+    - `observer` (`GameHandle`, **required**): Exact live Creature observer handle.
+    - `target` (`GameHandle`, **required**): Exact live Creature target handle.
 - **Returns**
-  - `CcbResult`: result `value` is boolean, using Creature::sees.
+    - `CcbResult`: result `value` is boolean, using Creature::sees.
 
 <!-- ccb-lua-function:CcbCreaturesApi.damage -->
 #### `CcbCreaturesApi.damage(target, damage_type, amount, options)` {#ccbcreaturesapi-damage}
@@ -4283,12 +4283,12 @@ Perform the can see operation on `CcbCreaturesApi`.
 Perform the damage operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `target` (`GameHandle`, **required**): Exact live avatar, NPC or monster.
-  - `damage_type` (`GameId`, **required**): GameId&lt;damage_type&gt;
-  - `amount` (`number`, **required**): Finite -1000000..1000000.
-  - `options` (`CcbCreatureDamageOptions`, optional): Value for options.
+    - `target` (`GameHandle`, **required**): Exact live avatar, NPC or monster.
+    - `damage_type` (`GameId`, **required**): GameId&lt;damage_type&gt;
+    - `amount` (`number`, **required**): Finite -1000000..1000000.
+    - `options` (`CcbCreatureDamageOptions`, optional): Value for options.
 - **Returns**
-  - `CcbDamageResult`: result Uses native damage and virtual HP; monsters have aggregate HP.
+    - `CcbDamageResult`: result Uses native damage and virtual HP; monsters have aggregate HP.
 
 <!-- ccb-lua-function:CcbCreaturesApi.get_color_grading_mask -->
 #### `CcbCreaturesApi.get_color_grading_mask(handle)` {#ccbcreaturesapi-get_color_grading_mask}
@@ -4296,9 +4296,9 @@ Perform the damage operation on `CcbCreaturesApi`.
 Perform the get color grading mask operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live avatar, NPC or monster.
+    - `handle` (`GameHandle`, **required**): Exact live avatar, NPC or monster.
 - **Returns**
-  - `CcbResult`: result `value` is the effective CcbColorGradingMask or nil.
+    - `CcbResult`: result `value` is the effective CcbColorGradingMask or nil.
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_body_type -->
 #### `CcbCreaturesApi.has_body_type(creature, body_type)` {#ccbcreaturesapi-has_body_type}
@@ -4306,10 +4306,10 @@ Perform the get color grading mask operation on `CcbCreaturesApi`.
 Perform the has body type operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle.
-  - `body_type` (`string`, **required**): Native body type, such as human or blob.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle.
+    - `body_type` (`string`, **required**): Native body type, such as human or blob.
 - **Returns**
-  - `CcbResult`: result `value` is the native body type match.
+    - `CcbResult`: result `value` is the native body type match.
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_flag -->
 #### `CcbCreaturesApi.has_flag(creature, flag)` {#ccbcreaturesapi-has_flag}
@@ -4317,10 +4317,10 @@ Perform the has body type operation on `CcbCreaturesApi`.
 Perform the has flag operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle.
-  - `flag` (`GameId`, **required**): GameId&lt;json_flag&#124;monster_flag&gt;. Monster flags apply to monsters only.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle.
+    - `flag` (`GameId`, **required**): GameId&lt;json_flag&#124;monster_flag&gt;. Monster flags apply to monsters only.
 - **Returns**
-  - `CcbResult`: result `value` is the native flag membership.
+    - `CcbResult`: result `value` is the native flag membership.
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_flag_text -->
 #### `CcbCreaturesApi.has_flag_text(creature, flag)` {#ccbcreaturesapi-has_flag_text}
@@ -4328,10 +4328,10 @@ Perform the has flag operation on `CcbCreaturesApi`.
 Query the native flag text without requiring a definition in one flag registry. Character and Monster virtual flag routing, including Monster effect flags and unknown ids, is preserved.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle.
-  - `flag` (`string`, **required**): Raw native flag id.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle.
+    - `flag` (`string`, **required**): Raw native flag id.
 - **Returns**
-  - `CcbResult`: result value is the native flag membership.
+    - `CcbResult`: result value is the native flag membership.
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_line_of_sight -->
 #### `CcbCreaturesApi.has_line_of_sight(observer, target)` {#ccbcreaturesapi-has_line_of_sight}
@@ -4339,10 +4339,10 @@ Query the native flag text without requiring a definition in one flag registry. 
 Perform the has line of sight operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `observer` (`GameHandle`, **required**): Exact live Creature observer handle.
-  - `target` (`GameHandle`, **required**): Exact live Creature target handle.
+    - `observer` (`GameHandle`, **required**): Exact live Creature observer handle.
+    - `target` (`GameHandle`, **required**): Exact live Creature target handle.
 - **Returns**
-  - `CcbResult`: result `value` is boolean from coordinate-only map::sees at MAX_VIEW_DISTANCE.
+    - `CcbResult`: result `value` is boolean from coordinate-only map::sees at MAX_VIEW_DISTANCE.
 
 <!-- ccb-lua-function:CcbCreaturesApi.has_species -->
 #### `CcbCreaturesApi.has_species(creature, species)` {#ccbcreaturesapi-has_species}
@@ -4350,10 +4350,10 @@ Perform the has line of sight operation on `CcbCreaturesApi`.
 Perform the has species operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle.
-  - `species` (`GameId`, **required**): GameId&lt;species&gt;.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle.
+    - `species` (`GameId`, **required**): GameId&lt;species&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is the native species membership.
+    - `CcbResult`: result `value` is the native species membership.
 
 <!-- ccb-lua-function:CcbCreaturesApi.heal -->
 #### `CcbCreaturesApi.heal(target, body_part, amount)` {#ccbcreaturesapi-heal}
@@ -4361,11 +4361,11 @@ Perform the has species operation on `CcbCreaturesApi`.
 Perform the heal operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `target` (`GameHandle`, **required**): Exact live avatar, NPC or monster.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt; present on the target.
-  - `amount` (`integer`, **required**): 1..10000.
+    - `target` (`GameHandle`, **required**): Exact live avatar, NPC or monster.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt; present on the target.
+    - `amount` (`integer`, **required**): 1..10000.
 - **Returns**
-  - `CcbHealingResult`: result Uses native healing; monster healing affects aggregate HP.
+    - `CcbHealingResult`: result Uses native healing; monster healing affects aggregate HP.
 
 <!-- ccb-lua-function:CcbCreaturesApi.nearby -->
 #### `CcbCreaturesApi.nearby(observer, options)` {#ccbcreaturesapi-nearby}
@@ -4373,10 +4373,10 @@ Perform the heal operation on `CcbCreaturesApi`.
 Perform the nearby operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `observer` (`GameHandle`, **required**): Exact live Character observer handle.
-  - `options` (`CcbCreatureNearbyOptions`, optional): Query limits and filters; results contain generation-safe handles and detached values.
+    - `observer` (`GameHandle`, **required**): Exact live Character observer handle.
+    - `options` (`CcbCreatureNearbyOptions`, optional): Query limits and filters; results contain generation-safe handles and detached values.
 - **Returns**
-  - `CcbCreatureNearbyPage|CcbResult`: page Returns a bare CcbCreatureNearbyPage on valid handle, or a CcbResult error envelope (`ok = false`) on invalid handle or unavailable map.
+    - `CcbCreatureNearbyPage|CcbResult`: page Returns a bare CcbCreatureNearbyPage on valid handle, or a CcbResult error envelope (`ok = false`) on invalid handle or unavailable map.
 - **Example** (Find nearby monsters within 12 tiles)
 
   ```lua
@@ -4396,9 +4396,9 @@ Perform the nearby operation on `CcbCreaturesApi`.
 Perform the player can see operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `target` (`GameHandle`, **required**): Exact live Creature target handle.
+    - `target` (`GameHandle`, **required**): Exact live Creature target handle.
 - **Returns**
-  - `CcbResult`: result `value` is boolean from the active player view; this can differ from an avatar Creature's own vision.
+    - `CcbResult`: result `value` is boolean from the active player view; this can differ from an avatar Creature's own vision.
 
 <!-- ccb-lua-function:CcbCreaturesApi.set_color_grading_mask -->
 #### `CcbCreaturesApi.set_color_grading_mask(handle, mask)` {#ccbcreaturesapi-set_color_grading_mask}
@@ -4406,10 +4406,10 @@ Perform the player can see operation on `CcbCreaturesApi`.
 Perform the set color grading mask operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live avatar, NPC or monster.
-  - `mask` (`CcbColorGradingMask`, optional): Nil restores the type default; an empty table installs an identity override.
+    - `handle` (`GameHandle`, **required**): Exact live avatar, NPC or monster.
+    - `mask` (`CcbColorGradingMask`, optional): Nil restores the type default; an empty table installs an identity override.
 - **Returns**
-  - `CcbResult`: result `value` is the effective CcbColorGradingMask or nil after the saved instance update.
+    - `CcbResult`: result `value` is the effective CcbColorGradingMask or nil after the saved instance update.
 
 <!-- ccb-lua-function:CcbCreaturesApi.snapshot -->
 #### `CcbCreaturesApi.snapshot(handle)` {#ccbcreaturesapi-snapshot}
@@ -4417,9 +4417,9 @@ Perform the set color grading mask operation on `CcbCreaturesApi`.
 Perform the snapshot operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live Creature handle.
+    - `handle` (`GameHandle`, **required**): Exact live Creature handle.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbCreatureSnapshot; stale or dead handles fail closed.
+    - `CcbResult`: result `value` is a detached CcbCreatureSnapshot; stale or dead handles fail closed.
 
 <!-- ccb-lua-function:CcbCreaturesApi.visible_monsters -->
 #### `CcbCreaturesApi.visible_monsters(observer, direction)` {#ccbcreaturesapi-visible_monsters}
@@ -4427,10 +4427,10 @@ Perform the snapshot operation on `CcbCreaturesApi`.
 Perform the visible monsters operation on `CcbCreaturesApi`.
 
 - **Parameters**
-  - `observer` (`GameHandle`, **required**): Exact live avatar handle; NPC/monster/other Character handles fail closed.
-  - `direction` (`string`, **required**): One of N/NE/E/SE/S/SW/W/NW/L.
+    - `observer` (`GameHandle`, **required**): Exact live avatar handle; NPC/monster/other Character handles fail closed.
+    - `direction` (`string`, **required**): One of N/NE/E/SE/S/SW/W/NW/L.
 - **Returns**
-  - `CcbVisibleMonsterSummary|CcbResult`: summary Returns a bare CcbVisibleMonsterSummary on valid avatar handle, or a CcbResult error envelope (`ok = false`) on invalid/non-avatar handle.
+    - `CcbVisibleMonsterSummary|CcbResult`: summary Returns a bare CcbVisibleMonsterSummary on valid avatar handle, or a CcbResult error envelope (`ok = false`) on invalid/non-avatar handle.
 
 <!-- ccb-lua-function:CcbCreaturesApi.volume_ml -->
 #### `CcbCreaturesApi.volume_ml(creature)` {#ccbcreaturesapi-volume_ml}
@@ -4438,9 +4438,9 @@ Perform the visible monsters operation on `CcbCreaturesApi`.
 Use total volume, including carried and wielded items for Characters.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle.
 - **Returns**
-  - `CcbResult`: result `value` is native volume in milliliters.
+    - `CcbResult`: result `value` is native volume in milliliters.
 
 ### CcbDamageResult
 
@@ -4616,12 +4616,12 @@ Data structure for ccb effects api.
 Apply an effect through native Creature rules. Nonpositive duration is preserved; it still applies immediately and expires when native effect processing runs. (-2147483648 through 2147483647); effect definition applies its own maximum duration.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
-  - `effect` (`GameId`, **required**): Value for effect.
-  - `duration` (`TimeDuration`, **required**): Native signed int turn range
-  - `options` (`CcbEffectAddOptions`, optional): Value for options.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
+    - `effect` (`GameId`, **required**): Value for effect.
+    - `duration` (`TimeDuration`, **required**): Native signed int turn range
+    - `options` (`CcbEffectAddOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 - **Example** (Add a 30-turn status effect to the avatar)
 
   ```lua
@@ -4639,12 +4639,12 @@ Apply an effect through native Creature rules. Nonpositive duration is preserved
 Perform the adjust intensity operation on `CcbEffectsApi`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
-  - `effect` (`GameId`, **required**): GameId&lt;effect&gt;.
-  - `delta` (`integer`, **required**): Signed intensity delta.
-  - `body_part` (`GameId`, optional): Optional GameId&lt;body_part&gt;.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
+    - `effect` (`GameId`, **required**): GameId&lt;effect&gt;.
+    - `delta` (`integer`, **required**): Signed intensity delta.
+    - `body_part` (`GameId`, optional): Optional GameId&lt;body_part&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbEffectsApi.exact_intensity -->
 #### `CcbEffectsApi.exact_intensity(creature, effect, body_part)` {#ccbeffectsapi-exact_intensity}
@@ -4652,11 +4652,11 @@ Perform the adjust intensity operation on `CcbEffectsApi`.
 Inspect the effect for one exact body part. Omit the part for whole-body effects.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle.
-  - `effect` (`GameId`, **required**): GameId&lt;effect&gt;. Unknown effect IDs count as absent.
-  - `body_part` (`GameId`, optional): GameId&lt;body_part&gt;.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle.
+    - `effect` (`GameId`, **required**): GameId&lt;effect&gt;. Unknown effect IDs count as absent.
+    - `body_part` (`GameId`, optional): GameId&lt;body_part&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is native intensity or nil if absent.
+    - `CcbResult`: result `value` is native intensity or nil if absent.
 
 <!-- ccb-lua-function:CcbEffectsApi.get -->
 #### `CcbEffectsApi.get(creature, effect, body_part)` {#ccbeffectsapi-get}
@@ -4664,11 +4664,11 @@ Inspect the effect for one exact body part. Omit the part for whole-body effects
 Read a detached effect snapshot. Absence returns not_found; other failures must not be treated as absence.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
-  - `effect` (`GameId`, **required**): GameId&lt;effect&gt;.
-  - `body_part` (`GameId`, optional): Registered part ID; current anatomy membership is not required. Omit for native unqualified lookup.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
+    - `effect` (`GameId`, **required**): GameId&lt;effect&gt;.
+    - `body_part` (`GameId`, optional): Registered part ID; current anatomy membership is not required. Omit for native unqualified lookup.
 - **Returns**
-  - `CcbEffectSnapshotResult`
+    - `CcbEffectSnapshotResult`
 
 <!-- ccb-lua-function:CcbEffectsApi.has -->
 #### `CcbEffectsApi.has(creature, effect, body_part, intensity)` {#ccbeffectsapi-has}
@@ -4676,12 +4676,12 @@ Read a detached effect snapshot. Absence returns not_found; other failures must 
 Inspect one effect on the explicit Creature; compose any-of queries with Lua `or`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
-  - `effect` (`GameId`, **required**): Value for effect.
-  - `body_part` (`GameId`, optional): Registered part ID; current anatomy membership is not required. Omit to use native bp_null lookup, which matches effects on any body part.
-  - `intensity` (`number`, optional): Finite minimum intensity from -1000000 through 1000000.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
+    - `effect` (`GameId`, **required**): Value for effect.
+    - `body_part` (`GameId`, optional): Registered part ID; current anatomy membership is not required. Omit to use native bp_null lookup, which matches effects on any body part.
+    - `intensity` (`number`, optional): Finite minimum intensity from -1000000 through 1000000.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbEffectsApi.list -->
 #### `CcbEffectsApi.list(creature, limit)` {#ccbeffectsapi-list}
@@ -4689,10 +4689,10 @@ Inspect one effect on the explicit Creature; compose any-of queries with Lua `or
 Perform the list operation on `CcbEffectsApi`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
-  - `limit` (`integer`, optional): Maximum number of active effect snapshots returned.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
+    - `limit` (`integer`, optional): Maximum number of active effect snapshots returned.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of detached CcbEffectSnapshot entries.
+    - `CcbResult`: result `value` is a bounded page of detached CcbEffectSnapshot entries.
 
 <!-- ccb-lua-function:CcbEffectsApi.remove -->
 #### `CcbEffectsApi.remove(creature, effect, body_part)` {#ccbeffectsapi-remove}
@@ -4700,11 +4700,11 @@ Perform the list operation on `CcbEffectsApi`.
 Remove an effect by native body-part semantics; bp_null removes all instances.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
-  - `effect` (`GameId`, **required**): Value for effect.
-  - `body_part` (`GameId`, optional): Registered part ID; need not match current anatomy. Omit to use native bp_null, which removes all instances.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
+    - `effect` (`GameId`, **required**): Value for effect.
+    - `body_part` (`GameId`, optional): Registered part ID; need not match current anatomy. Omit to use native bp_null, which removes all instances.
 - **Returns**
-  - `CcbResult`: result `value` is whether any instance was removed.
+    - `CcbResult`: result `value` is whether any instance was removed.
 
 <!-- ccb-lua-function:CcbEffectsApi.remove_with_pain_delta -->
 #### `CcbEffectsApi.remove_with_pain_delta(character, effect, delta, options)` {#ccbeffectsapi-remove_with_pain_delta}
@@ -4712,12 +4712,12 @@ Remove an effect by native body-part semantics; bp_null removes all instances.
 Remove an effect and apply a coupled pain delta inside one pain reaction scope.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `effect` (`GameId`, **required**): GameId&lt;effect&gt;.
-  - `delta` (`integer`, **required**): Signed pain delta to apply.
-  - `options` (`CcbEffectRemovePainDeltaOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `effect` (`GameId`, **required**): GameId&lt;effect&gt;.
+    - `delta` (`integer`, **required**): Signed pain delta to apply.
+    - `options` (`CcbEffectRemovePainDeltaOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbEffectsApi.update -->
 #### `CcbEffectsApi.update(creature, effect, options)` {#ccbeffectsapi-update}
@@ -4725,11 +4725,11 @@ Remove an effect and apply a coupled pain delta inside one pain reaction scope.
 Perform the update operation on `CcbEffectsApi`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
-  - `effect` (`GameId`, **required**): GameId&lt;effect&gt;.
-  - `options` (`CcbEffectUpdateOptions`, **required**): Value for options.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle; Character or monster.
+    - `effect` (`GameId`, **required**): GameId&lt;effect&gt;.
+    - `options` (`CcbEffectUpdateOptions`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbEnumsApi
 
@@ -4746,9 +4746,9 @@ Data structure for ccb enums api.
 Perform the describe operation on `CcbEnumsApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Native enum kind name.
+    - `kind` (`string`, **required**): Native enum kind name.
 - **Returns**
-  - `table`: Detached descriptor for the enum kind.
+    - `table`: Detached descriptor for the enum kind.
 
 <!-- ccb-lua-function:CcbEnumsApi.has -->
 #### `CcbEnumsApi.has(kind, name)` {#ccbenumsapi-has}
@@ -4756,10 +4756,10 @@ Perform the describe operation on `CcbEnumsApi`.
 Perform the has operation on `CcbEnumsApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Native enum kind name.
-  - `name` (`string`, **required**): Enum value name to test.
+    - `kind` (`string`, **required**): Native enum kind name.
+    - `name` (`string`, **required**): Enum value name to test.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbEnumsApi.kinds -->
 #### `CcbEnumsApi.kinds()` {#ccbenumsapi-kinds}
@@ -4767,9 +4767,9 @@ Perform the has operation on `CcbEnumsApi`.
 Perform the kinds operation on `CcbEnumsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string[]`: Supported native enum kind names.
+    - `string[]`: Supported native enum kind names.
 
 <!-- ccb-lua-function:CcbEnumsApi.value -->
 #### `CcbEnumsApi.value(kind, name)` {#ccbenumsapi-value}
@@ -4777,10 +4777,10 @@ Perform the kinds operation on `CcbEnumsApi`.
 Perform the value operation on `CcbEnumsApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Native enum kind name.
-  - `name` (`string`, **required**): Enum value name.
+    - `kind` (`string`, **required**): Native enum kind name.
+    - `name` (`string`, **required**): Enum value name.
 - **Returns**
-  - `GameEnum`
+    - `GameEnum`
 
 <!-- ccb-lua-function:CcbEnumsApi.values -->
 #### `CcbEnumsApi.values(kind, offset, limit)` {#ccbenumsapi-values}
@@ -4788,11 +4788,11 @@ Perform the value operation on `CcbEnumsApi`.
 Perform the values operation on `CcbEnumsApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Native enum kind name.
-  - `offset` (`integer`, optional): Non-negative page offset.
-  - `limit` (`integer`, optional): Bounded page limit.
+    - `kind` (`string`, **required**): Native enum kind name.
+    - `offset` (`integer`, optional): Non-negative page offset.
+    - `limit` (`integer`, optional): Bounded page limit.
 - **Returns**
-  - `table`: Detached bounded page of enum value names.
+    - `table`: Detached bounded page of enum value names.
 
 ### CcbEnvironmentModelVector
 
@@ -4824,10 +4824,10 @@ Data structure for ccb environment models api.
 Gameplay approximation using D/E/F Chapman profiles; no space-weather inputs.
 
 - **Parameters**
-  - `altitude_km` (`number`, **required**): Altitude from 60 to 1000 km.
-  - `solar_elevation_deg` (`number`, **required**): Sun elevation above local horizon, from -90 to 90 degrees.
+    - `altitude_km` (`number`, **required**): Altitude from 60 to 1000 km.
+    - `solar_elevation_deg` (`number`, **required**): Sun elevation above local horizon, from -90 to 90 degrees.
 - **Returns**
-  - `CcbIonosphereSample`
+    - `CcbIonosphereSample`
 
 <!-- ccb-lua-function:CcbEnvironmentModelsApi.near_earth_orbit -->
 #### `CcbEnvironmentModelsApi.near_earth_orbit(elements, elapsed_s)` {#ccbenvironmentmodelsapi-near_earth_orbit}
@@ -4835,10 +4835,10 @@ Gameplay approximation using D/E/F Chapman profiles; no space-weather inputs.
 Two-body propagation in an Earth-centered inertial frame with +Z north and +X at zero ascending-node longitude. No drag, precession or Earth rotation.
 
 - **Parameters**
-  - `elements` (`CcbNearEarthOrbitElements`, **required**): Orbital elements at elapsed_s = 0.
-  - `elapsed_s` (`number`, **required**): Finite time offset from the supplied epoch in seconds, positive or negative.
+    - `elements` (`CcbNearEarthOrbitElements`, **required**): Orbital elements at elapsed_s = 0.
+    - `elapsed_s` (`number`, **required**): Finite time offset from the supplied epoch in seconds, positive or negative.
 - **Returns**
-  - `CcbNearEarthOrbitState`
+    - `CcbNearEarthOrbitState`
 
 <!-- ccb-lua-function:CcbEnvironmentModelsApi.troposphere -->
 #### `CcbEnvironmentModelsApi.troposphere(altitude_m, reference)` {#ccbenvironmentmodelsapi-troposphere}
@@ -4846,10 +4846,10 @@ Two-body propagation in an Earth-centered inertial frame with +Z north and +X at
 Dry hydrostatic column with a fixed lapse rate; no humidity or weather effects.
 
 - **Parameters**
-  - `altitude_m` (`number`, **required**): Altitude above mean sea level, from -500 to 11000 m.
-  - `reference` (`CcbTroposphereReference`, optional): Defaults to 0 m, 288.15 K and 101325 Pa.
+    - `altitude_m` (`number`, **required**): Altitude above mean sea level, from -500 to 11000 m.
+    - `reference` (`CcbTroposphereReference`, optional): Defaults to 0 m, 288.15 K and 101325 Pa.
 - **Returns**
-  - `CcbTroposphereSample`
+    - `CcbTroposphereSample`
 
 ### CcbEquipmentApi
 
@@ -4866,9 +4866,9 @@ Data structure for ccb equipment api.
 Perform the stow current weapon operation on `CcbEquipmentApi`.
 
 - **Parameters**
-  - `actor` (`GameHandle`, **required**): Exact live avatar, Character, or NPC actor handle; never inferred.
+    - `actor` (`GameHandle`, **required**): Exact live avatar, Character, or NPC actor handle; never inferred.
 - **Returns**
-  - `CcbEquipmentStowResult`: result Mirrors native branch order and does not preflight with inventory.weapon_state.can_stow. Native i_add does not report whether the physical Item was stored; invoked only means that native code ran.
+    - `CcbEquipmentStowResult`: result Mirrors native branch order and does not preflight with inventory.weapon_state.can_stow. Native i_add does not report whether the physical Item was stored; invoked only means that native code ran.
 
 <!-- ccb-lua-function:CcbEquipmentApi.unequip -->
 #### `CcbEquipmentApi.unequip(actor, item, destination_holder)` {#ccbequipmentapi-unequip}
@@ -4876,11 +4876,11 @@ Perform the stow current weapon operation on `CcbEquipmentApi`.
 Perform the unequip operation on `CcbEquipmentApi`.
 
 - **Parameters**
-  - `actor` (`GameHandle`, **required**): Exact live avatar, Character, or NPC actor handle; never inferred.
-  - `item` (`GameHandle`, **required**): Exact currently wielded or worn Item handle owned by `actor`.
-  - `destination_holder` (`CcbItemHolder`, **required**): Explicit Character inventory holder for the unequipped Item; capacity is preflighted atomically.
+    - `actor` (`GameHandle`, **required**): Exact live avatar, Character, or NPC actor handle; never inferred.
+    - `item` (`GameHandle`, **required**): Exact currently wielded or worn Item handle owned by `actor`.
+    - `destination_holder` (`CcbItemHolder`, **required**): Explicit Character inventory holder for the unequipped Item; capacity is preflighted atomically.
 - **Returns**
-  - `CcbEquipmentResult`: result `value` is published only after the complete unequip transaction commits; `error` preserves equipment/destination on rejection.
+    - `CcbEquipmentResult`: result `value` is published only after the complete unequip transaction commits; `error` preserves equipment/destination on rejection.
 
 <!-- ccb-lua-function:CcbEquipmentApi.wear -->
 #### `CcbEquipmentApi.wear(actor, item, source_holder, displaced_destination)` {#ccbequipmentapi-wear}
@@ -4888,12 +4888,12 @@ Perform the unequip operation on `CcbEquipmentApi`.
 Perform the wear operation on `CcbEquipmentApi`.
 
 - **Parameters**
-  - `actor` (`GameHandle`, **required**): Exact live avatar, Character, or NPC actor handle; never inferred.
-  - `item` (`GameHandle`, **required**): Exact live Item handle; never selected by type or current-item state.
-  - `source_holder` (`CcbItemHolder`, **required**): Exact holder containing `item`; Character slot must be inventory, worn, or wielded.
-  - `displaced_destination` (`CcbItemHolder`, **required**): Explicit Character inventory holder for displaced Items; capacity is preflighted atomically.
+    - `actor` (`GameHandle`, **required**): Exact live avatar, Character, or NPC actor handle; never inferred.
+    - `item` (`GameHandle`, **required**): Exact live Item handle; never selected by type or current-item state.
+    - `source_holder` (`CcbItemHolder`, **required**): Exact holder containing `item`; Character slot must be inventory, worn, or wielded.
+    - `displaced_destination` (`CcbItemHolder`, **required**): Explicit Character inventory holder for displaced Items; capacity is preflighted atomically.
 - **Returns**
-  - `CcbEquipmentResult`: result `value` is published only after the complete wear transaction commits; `error` preserves source/equipment/destination on rejection.
+    - `CcbEquipmentResult`: result `value` is published only after the complete wear transaction commits; `error` preserves source/equipment/destination on rejection.
 
 <!-- ccb-lua-function:CcbEquipmentApi.wield -->
 #### `CcbEquipmentApi.wield(actor, item, source_holder, displaced_destination)` {#ccbequipmentapi-wield}
@@ -4901,12 +4901,12 @@ Perform the wear operation on `CcbEquipmentApi`.
 Perform the wield operation on `CcbEquipmentApi`.
 
 - **Parameters**
-  - `actor` (`GameHandle`, **required**): Exact live avatar, Character, or NPC actor handle; never inferred.
-  - `item` (`GameHandle`, **required**): Exact live Item handle; never selected by type or current-item state.
-  - `source_holder` (`CcbItemHolder`, **required**): Exact holder containing `item`; Character slot must be inventory, worn, or wielded.
-  - `displaced_destination` (`CcbItemHolder`, **required**): Explicit Character inventory holder for displaced Items; capacity is preflighted atomically.
+    - `actor` (`GameHandle`, **required**): Exact live avatar, Character, or NPC actor handle; never inferred.
+    - `item` (`GameHandle`, **required**): Exact live Item handle; never selected by type or current-item state.
+    - `source_holder` (`CcbItemHolder`, **required**): Exact holder containing `item`; Character slot must be inventory, worn, or wielded.
+    - `displaced_destination` (`CcbItemHolder`, **required**): Explicit Character inventory holder for displaced Items; capacity is preflighted atomically.
 - **Returns**
-  - `CcbEquipmentResult`: result `value` is published only after the complete wield transaction commits; `error` preserves source/equipment/destination on rejection.
+    - `CcbEquipmentResult`: result `value` is published only after the complete wield transaction commits; `error` preserves source/equipment/destination on rejection.
 
 ### CcbEquipmentDisplacedItem
 
@@ -5158,10 +5158,10 @@ Data structure for ccb factions api.
 Perform the food operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `options` (`CcbFactionQueryOptions`, optional): Bounded `offset` and `limit`.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `options` (`CcbFactionQueryOptions`, optional): Bounded `offset` and `limit`.
 - **Returns**
-  - `CcbResult`: result `value` contains food and vitamin snapshots.
+    - `CcbResult`: result `value` contains food and vitamin snapshots.
 
 <!-- ccb-lua-function:CcbFactionsApi.for_character -->
 #### `CcbFactionsApi.for_character(character)` {#ccbfactionsapi-for_character}
@@ -5169,9 +5169,9 @@ Perform the food operation on `CcbFactionsApi`.
 Perform the for character operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle; no global player fallback.
+    - `character` (`GameHandle`, **required**): Exact live Character handle; no global player fallback.
 - **Returns**
-  - `CcbResult`: result `value` is the Character's faction snapshot.
+    - `CcbResult`: result `value` is the Character's faction snapshot.
 
 <!-- ccb-lua-function:CcbFactionsApi.get -->
 #### `CcbFactionsApi.get(id)` {#ccbfactionsapi-get}
@@ -5179,9 +5179,9 @@ Perform the for character operation on `CcbFactionsApi`.
 Perform the get operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
 - **Returns**
-  - `CcbResult`: result `value` is a CcbFactionSnapshot.
+    - `CcbResult`: result `value` is a CcbFactionSnapshot.
 
 <!-- ccb-lua-function:CcbFactionsApi.list -->
 #### `CcbFactionsApi.list(options)` {#ccbfactionsapi-list}
@@ -5189,9 +5189,9 @@ Perform the get operation on `CcbFactionsApi`.
 Perform the list operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `options` (`CcbFactionQueryOptions`, optional): `offset`, `limit`, and bounded text `query`.
+    - `options` (`CcbFactionQueryOptions`, optional): `offset`, `limit`, and bounded text `query`.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbFactionPage.
+    - `CcbResult`: result `value` is a CcbFactionPage.
 
 <!-- ccb-lua-function:CcbFactionsApi.members -->
 #### `CcbFactionsApi.members(id, options)` {#ccbfactionsapi-members}
@@ -5199,10 +5199,10 @@ Perform the list operation on `CcbFactionsApi`.
 Perform the members operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `options` (`CcbFactionQueryOptions`, optional): Bounded `offset` and `limit`.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `options` (`CcbFactionQueryOptions`, optional): Bounded `offset` and `limit`.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded member page.
+    - `CcbResult`: result `value` is a bounded member page.
 
 <!-- ccb-lua-function:CcbFactionsApi.modify_food -->
 #### `CcbFactionsApi.modify_food(id, kcal)` {#ccbfactionsapi-modify_food}
@@ -5210,10 +5210,10 @@ Perform the members operation on `CcbFactionsApi`.
 Perform the modify food operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `kcal` (`integer`, **required**): Bounded food delta.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `kcal` (`integer`, **required**): Bounded food delta.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbFactionsApi.modify_reputation -->
 #### `CcbFactionsApi.modify_reputation(id, deltas)` {#ccbfactionsapi-modify_reputation}
@@ -5221,10 +5221,10 @@ Perform the modify food operation on `CcbFactionsApi`.
 Perform the modify reputation operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `deltas` (`table<string, integer>`, **required**): Typed `likes`, `respects`, and/or `trusts` deltas.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `deltas` (`table<string, integer>`, **required**): Typed `likes`, `respects`, and/or `trusts` deltas.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbFactionsApi.modify_resources -->
 #### `CcbFactionsApi.modify_resources(id, deltas)` {#ccbfactionsapi-modify_resources}
@@ -5232,10 +5232,10 @@ Perform the modify reputation operation on `CcbFactionsApi`.
 Perform the modify resources operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `deltas` (`table<string, integer>`, **required**): Typed `size`, `power`, and/or `wealth` deltas.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `deltas` (`table<string, integer>`, **required**): Typed `size`, `power`, and/or `wealth` deltas.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbFactionsApi.relationship -->
 #### `CcbFactionsApi.relationship(id, target)` {#ccbfactionsapi-relationship}
@@ -5243,10 +5243,10 @@ Perform the modify resources operation on `CcbFactionsApi`.
 Perform the relationship operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `target` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `target` (`GameId`, **required**): GameId&lt;faction&gt;
 - **Returns**
-  - `CcbResult`: result `value` is the typed relationship snapshot.
+    - `CcbResult`: result `value` is the typed relationship snapshot.
 
 <!-- ccb-lua-function:CcbFactionsApi.relationships -->
 #### `CcbFactionsApi.relationships(id, options)` {#ccbfactionsapi-relationships}
@@ -5254,10 +5254,10 @@ Perform the relationship operation on `CcbFactionsApi`.
 Perform the relationships operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `options` (`CcbFactionQueryOptions`, optional): Bounded `offset` and `limit`.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `options` (`CcbFactionQueryOptions`, optional): Bounded `offset` and `limit`.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded relationship page.
+    - `CcbResult`: result `value` is a bounded relationship page.
 
 <!-- ccb-lua-function:CcbFactionsApi.rename -->
 #### `CcbFactionsApi.rename(id, name)` {#ccbfactionsapi-rename}
@@ -5265,10 +5265,10 @@ Perform the relationships operation on `CcbFactionsApi`.
 Perform the rename operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `name` (`string`, **required**): Non-empty bounded faction name.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `name` (`string`, **required**): Non-empty bounded faction name.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbFactionsApi.set_known -->
 #### `CcbFactionsApi.set_known(id, known)` {#ccbfactionsapi-set_known}
@@ -5276,10 +5276,10 @@ Perform the rename operation on `CcbFactionsApi`.
 Perform the set known operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `known` (`boolean`, **required**): Value for known.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `known` (`boolean`, **required**): Value for known.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbFactionsApi.set_policy -->
 #### `CcbFactionsApi.set_policy(id, options)` {#ccbfactionsapi-set_policy}
@@ -5287,10 +5287,10 @@ Perform the set known operation on `CcbFactionsApi`.
 Perform the set policy operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `options` (`CcbFactionPolicyOptions`, **required**): Typed `consumes_food` and/or `stealing` values.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `options` (`CcbFactionPolicyOptions`, **required**): Typed `consumes_food` and/or `stealing` values.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbFactionsApi.set_relationship -->
 #### `CcbFactionsApi.set_relationship(id, target, options)` {#ccbfactionsapi-set_relationship}
@@ -5298,11 +5298,11 @@ Perform the set policy operation on `CcbFactionsApi`.
 Perform the set relationship operation on `CcbFactionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `target` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `options` (`CcbFactionRelationshipOptions`, **required**): Typed relationship flags.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `target` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `options` (`CcbFactionRelationshipOptions`, **required**): Typed relationship flags.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbFactionsApi.set_reputation -->
 #### `CcbFactionsApi.set_reputation(id, values)` {#ccbfactionsapi-set_reputation}
@@ -5310,10 +5310,10 @@ Perform the set relationship operation on `CcbFactionsApi`.
 Sets the supplied reputation fields to absolute values and preserves omitted fields.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;faction&gt;
-  - `values` (`table<string, integer>`, **required**): Typed `likes`, `respects`, and/or `trusts` values.
+    - `id` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `values` (`table<string, integer>`, **required**): Typed `likes`, `respects`, and/or `trusts` values.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 ### CcbFakeSpellOptions
 
@@ -5347,9 +5347,9 @@ Data structure for ccb followers api.
 Perform the add operation on `CcbFollowersApi`.
 
 - **Parameters**
-  - `npc` (`GameHandle`, **required**): Exact live NPC handle to add to the follower roster.
+    - `npc` (`GameHandle`, **required**): Exact live NPC handle to add to the follower roster.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbFollowersApi.list -->
 #### `CcbFollowersApi.list()` {#ccbfollowersapi-list}
@@ -5357,9 +5357,9 @@ Perform the add operation on `CcbFollowersApi`.
 Perform the list operation on `CcbFollowersApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbResult`: result `value` is a detached list of persistent follower NPC snapshots/handles.
+    - `CcbResult`: result `value` is a detached list of persistent follower NPC snapshots/handles.
 
 <!-- ccb-lua-function:CcbFollowersApi.remove -->
 #### `CcbFollowersApi.remove(npc)` {#ccbfollowersapi-remove}
@@ -5367,9 +5367,9 @@ Perform the list operation on `CcbFollowersApi`.
 Perform the remove operation on `CcbFollowersApi`.
 
 - **Parameters**
-  - `npc` (`GameHandle`, **required**): Exact live NPC handle to remove from the follower roster.
+    - `npc` (`GameHandle`, **required**): Exact live NPC handle to remove from the follower roster.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbGameplayOptionSnapshot
 
@@ -5979,11 +5979,11 @@ Data structure for ccb hordes api.
 Perform the alert entity operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `token` (`HordeEntityToken`, **required**): Exact generation-bound entity token.
-  - `destination` (`TripointCoord`, **required**): Absolute map-square destination.
-  - `intensity` (`integer`, **required**): Tracking intensity from 0 through CcbHordeLimits.maximum_tracking_intensity.
+    - `token` (`HordeEntityToken`, **required**): Exact generation-bound entity token.
+    - `destination` (`TripointCoord`, **required**): Absolute map-square destination.
+    - `intensity` (`integer`, **required**): Tracking intensity from 0 through CcbHordeLimits.maximum_tracking_intensity.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbHordeAlertResult; the token remains valid after commit.
+    - `CcbResult`: result `value` is a CcbHordeAlertResult; the token remains valid after commit.
 
 <!-- ccb-lua-function:CcbHordesApi.broadcast_signal -->
 #### `CcbHordesApi.broadcast_signal(center, signal_power)` {#ccbhordesapi-broadcast_signal}
@@ -5991,10 +5991,10 @@ Perform the alert entity operation on `CcbHordesApi`.
 Perform the broadcast signal operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `center` (`TripointCoord`, **required**): Absolute map-square signal source; native behavior normalizes through absolute submap coordinates.
-  - `signal_power` (`integer`, **required**): Signal power from 0 through CcbHordeLimits.maximum_signal_power.
+    - `center` (`TripointCoord`, **required**): Absolute map-square signal source; native behavior normalizes through absolute submap coordinates.
+    - `signal_power` (`integer`, **required**): Signal power from 0 through CcbHordeLimits.maximum_signal_power.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbHordeSignalResult.
+    - `CcbResult`: result `value` is a CcbHordeSignalResult.
 
 <!-- ccb-lua-function:CcbHordesApi.contains -->
 #### `CcbHordesApi.contains(group, monster)` {#ccbhordesapi-contains}
@@ -6002,10 +6002,10 @@ Perform the broadcast signal operation on `CcbHordesApi`.
 Perform the contains operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `group` (`GameId`, **required**): GameId&lt;monster_group&gt; Horde definition identity.
-  - `monster` (`GameId`, **required**): GameId&lt;monster&gt; Monster identity.
+    - `group` (`GameId`, **required**): GameId&lt;monster_group&gt; Horde definition identity.
+    - `monster` (`GameId`, **required**): GameId&lt;monster&gt; Monster identity.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbHordesApi.definition -->
 #### `CcbHordesApi.definition(id, options)` {#ccbhordesapi-definition}
@@ -6013,10 +6013,10 @@ Perform the contains operation on `CcbHordesApi`.
 Perform the definition operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;monster_group&gt; Horde definition identity.
-  - `options` (`CcbHordePageOptions`, optional): Value for options.
+    - `id` (`GameId`, **required**): GameId&lt;monster_group&gt; Horde definition identity.
+    - `options` (`CcbHordePageOptions`, optional): Value for options.
 - **Returns**
-  - `CcbHordeDefinition`
+    - `CcbHordeDefinition`
 
 <!-- ccb-lua-function:CcbHordesApi.definitions -->
 #### `CcbHordesApi.definitions(options)` {#ccbhordesapi-definitions}
@@ -6024,9 +6024,9 @@ Perform the definition operation on `CcbHordesApi`.
 Perform the definitions operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `options` (`CcbHordePageOptions`, optional): Value for options.
+    - `options` (`CcbHordePageOptions`, optional): Value for options.
 - **Returns**
-  - `CcbHordeDefinitionPage`
+    - `CcbHordeDefinitionPage`
 
 <!-- ccb-lua-function:CcbHordesApi.entities -->
 #### `CcbHordesApi.entities(center, options)` {#ccbhordesapi-entities}
@@ -6034,10 +6034,10 @@ Perform the definitions operation on `CcbHordesApi`.
 Perform the entities operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `center` (`TripointCoord`, **required**): Absolute OMT query center.
-  - `options` (`CcbHordeEntityQueryOptions`, optional): Value for options.
+    - `center` (`TripointCoord`, **required**): Absolute OMT query center.
+    - `options` (`CcbHordeEntityQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbHordeEntityPage`
+    - `CcbHordeEntityPage`
 
 <!-- ccb-lua-function:CcbHordesApi.entity -->
 #### `CcbHordesApi.entity(token)` {#ccbhordesapi-entity}
@@ -6045,9 +6045,9 @@ Perform the entities operation on `CcbHordesApi`.
 Perform the entity operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `token` (`HordeEntityToken`, **required**): Exact generation-bound entity token.
+    - `token` (`HordeEntityToken`, **required**): Exact generation-bound entity token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbHordeEntitySnapshot.
+    - `CcbResult`: result `value` is a CcbHordeEntitySnapshot.
 
 <!-- ccb-lua-function:CcbHordesApi.legacy_group -->
 #### `CcbHordesApi.legacy_group(token)` {#ccbhordesapi-legacy_group}
@@ -6055,9 +6055,9 @@ Perform the entity operation on `CcbHordesApi`.
 Perform the legacy group operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `token` (`LegacyHordeToken`, **required**): Exact generation-bound legacy-group token.
+    - `token` (`LegacyHordeToken`, **required**): Exact generation-bound legacy-group token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbHordeLegacyGroupSnapshot.
+    - `CcbResult`: result `value` is a CcbHordeLegacyGroupSnapshot.
 
 <!-- ccb-lua-function:CcbHordesApi.legacy_groups -->
 #### `CcbHordesApi.legacy_groups(center, options)` {#ccbhordesapi-legacy_groups}
@@ -6065,10 +6065,10 @@ Perform the legacy group operation on `CcbHordesApi`.
 Perform the legacy groups operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `center` (`TripointCoord`, **required**): Absolute OMT query center.
-  - `options` (`CcbHordeLegacyQueryOptions`, optional): Value for options.
+    - `center` (`TripointCoord`, **required**): Absolute OMT query center.
+    - `options` (`CcbHordeLegacyQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbHordeLegacyGroupPage`
+    - `CcbHordeLegacyGroupPage`
 
 <!-- ccb-lua-function:CcbHordesApi.limits -->
 #### `CcbHordesApi.limits()` {#ccbhordesapi-limits}
@@ -6076,9 +6076,9 @@ Perform the legacy groups operation on `CcbHordesApi`.
 Perform the limits operation on `CcbHordesApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbHordeLimits`
+    - `CcbHordeLimits`
 
 <!-- ccb-lua-function:CcbHordesApi.monsters -->
 #### `CcbHordesApi.monsters(id, recursive, options)` {#ccbhordesapi-monsters}
@@ -6086,11 +6086,11 @@ Perform the limits operation on `CcbHordesApi`.
 Perform the monsters operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;monster_group&gt; Horde definition identity.
-  - `recursive` (`boolean`, optional): Include recursively referenced groups.
-  - `options` (`CcbHordeMonsterQuery`, optional): Value for options.
+    - `id` (`GameId`, **required**): GameId&lt;monster_group&gt; Horde definition identity.
+    - `recursive` (`boolean`, optional): Include recursively referenced groups.
+    - `options` (`CcbHordeMonsterQuery`, optional): Value for options.
 - **Returns**
-  - `CcbHordeMonsterPage`
+    - `CcbHordeMonsterPage`
 
 <!-- ccb-lua-function:CcbHordesApi.remove_entity -->
 #### `CcbHordesApi.remove_entity(token)` {#ccbhordesapi-remove_entity}
@@ -6098,9 +6098,9 @@ Perform the monsters operation on `CcbHordesApi`.
 Perform the remove entity operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `token` (`HordeEntityToken`, **required**): Exact generation-bound entity token.
+    - `token` (`HordeEntityToken`, **required**): Exact generation-bound entity token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbHordeEntityRemoveResult; the token is stale after commit.
+    - `CcbResult`: result `value` is a CcbHordeEntityRemoveResult; the token is stale after commit.
 
 <!-- ccb-lua-function:CcbHordesApi.remove_legacy_group -->
 #### `CcbHordesApi.remove_legacy_group(token)` {#ccbhordesapi-remove_legacy_group}
@@ -6108,9 +6108,9 @@ Perform the remove entity operation on `CcbHordesApi`.
 Perform the remove legacy group operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `token` (`LegacyHordeToken`, **required**): Exact generation-bound legacy-group token.
+    - `token` (`LegacyHordeToken`, **required**): Exact generation-bound legacy-group token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbHordeLegacyGroupRemoveResult; the token is stale after commit.
+    - `CcbResult`: result `value` is a CcbHordeLegacyGroupRemoveResult; the token is stale after commit.
 
 <!-- ccb-lua-function:CcbHordesApi.spawn_entity -->
 #### `CcbHordesApi.spawn_entity(position, monster)` {#ccbhordesapi-spawn_entity}
@@ -6118,10 +6118,10 @@ Perform the remove legacy group operation on `CcbHordesApi`.
 Perform the spawn entity operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square insertion position.
-  - `monster` (`GameId`, **required**): GameId&lt;monster&gt; to create.
+    - `position` (`TripointCoord`, **required**): Absolute map-square insertion position.
+    - `monster` (`GameId`, **required**): GameId&lt;monster&gt; to create.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbHordeEntityCreateResult; the returned token is valid.
+    - `CcbResult`: result `value` is a CcbHordeEntityCreateResult; the returned token is valid.
 
 <!-- ccb-lua-function:CcbHordesApi.spawn_legacy_group -->
 #### `CcbHordesApi.spawn_legacy_group(options)` {#ccbhordesapi-spawn_legacy_group}
@@ -6129,9 +6129,9 @@ Perform the spawn entity operation on `CcbHordesApi`.
 Perform the spawn legacy group operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `options` (`CcbHordeLegacyGroupOptions`, **required**): Value for options.
+    - `options` (`CcbHordeLegacyGroupOptions`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbHordeLegacyGroupCreateResult; the returned token is valid.
+    - `CcbResult`: result `value` is a CcbHordeLegacyGroupCreateResult; the returned token is valid.
 
 <!-- ccb-lua-function:CcbHordesApi.summary -->
 #### `CcbHordesApi.summary(position)` {#ccbhordesapi-summary}
@@ -6139,9 +6139,9 @@ Perform the spawn legacy group operation on `CcbHordesApi`.
 Perform the summary operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute OMT query center.
+    - `position` (`TripointCoord`, **required**): Absolute OMT query center.
 - **Returns**
-  - `CcbHordeSummary`
+    - `CcbHordeSummary`
 
 <!-- ccb-lua-function:CcbHordesApi.update_legacy_group -->
 #### `CcbHordesApi.update_legacy_group(token, options)` {#ccbhordesapi-update_legacy_group}
@@ -6149,10 +6149,10 @@ Perform the summary operation on `CcbHordesApi`.
 Perform the update legacy group operation on `CcbHordesApi`.
 
 - **Parameters**
-  - `token` (`LegacyHordeToken`, **required**): Exact generation-bound legacy-group token.
-  - `options` (`CcbHordeLegacyGroupUpdateOptions`, **required**): Value for options.
+    - `token` (`LegacyHordeToken`, **required**): Exact generation-bound legacy-group token.
+    - `options` (`CcbHordeLegacyGroupUpdateOptions`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbHordeLegacyGroupUpdateResult; the token remains valid after commit.
+    - `CcbResult`: result `value` is a CcbHordeLegacyGroupUpdateResult; the token remains valid after commit.
 
 ### CcbInventoryApi
 
@@ -6169,9 +6169,9 @@ Data structure for ccb inventory api.
 Return the Character's complete native inventory selection in traversal order. Includes the physical wielded item, worn items, and their nested contents.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
+    - `character` (`GameHandle`, **required**): Exact live Character.
 - **Returns**
-  - `CcbResult`: result `value` is a dense array of exact item handles.
+    - `CcbResult`: result `value` is a dense array of exact item handles.
 
 <!-- ccb-lua-function:CcbInventoryApi.category_count -->
 #### `CcbInventoryApi.category_count(character, category)` {#ccbinventoryapi-category_count}
@@ -6179,10 +6179,10 @@ Return the Character's complete native inventory selection in traversal order. I
 Perform the category count operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `category` (`GameId`, **required**): GameId&lt;item_category&gt;
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `category` (`GameId`, **required**): GameId&lt;item_category&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.choose -->
 #### `CcbInventoryApi.choose(character, candidates, title)` {#ccbinventoryapi-choose}
@@ -6190,11 +6190,11 @@ Perform the category count operation on `CcbInventoryApi`.
 Perform the choose operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `candidates` (`GameHandle[]`, **required**): Exact item handles belonging to character.
-  - `title` (`string`, optional): Value for title.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `candidates` (`GameHandle[]`, **required**): Exact item handles belonging to character.
+    - `title` (`string`, optional): Value for title.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.choose_many -->
 #### `CcbInventoryApi.choose_many(character, candidates, title)` {#ccbinventoryapi-choose_many}
@@ -6202,11 +6202,11 @@ Perform the choose operation on `CcbInventoryApi`.
 Perform the choose many operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `candidates` (`GameHandle[]`, **required**): Exact item handles belonging to character.
-  - `title` (`string`, optional): Value for title.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `candidates` (`GameHandle[]`, **required**): Exact item handles belonging to character.
+    - `title` (`string`, optional): Value for title.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.choose_many_map -->
 #### `CcbInventoryApi.choose_many_map(character, candidates, options)` {#ccbinventoryapi-choose_many_map}
@@ -6214,11 +6214,11 @@ Perform the choose many operation on `CcbInventoryApi`.
 Perform the choose many map operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `candidates` (`GameHandle[]`, **required**): Exact map item handles.
-  - `options` (`CcbInventoryChoiceOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `candidates` (`GameHandle[]`, **required**): Exact map item handles.
+    - `options` (`CcbInventoryChoiceOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.choose_map -->
 #### `CcbInventoryApi.choose_map(character, candidates, options)` {#ccbinventoryapi-choose_map}
@@ -6226,11 +6226,11 @@ Perform the choose many map operation on `CcbInventoryApi`.
 Perform the choose map operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `candidates` (`GameHandle[]`, **required**): Exact map item handles.
-  - `options` (`CcbInventoryChoiceOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `candidates` (`GameHandle[]`, **required**): Exact map item handles.
+    - `options` (`CcbInventoryChoiceOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.consume -->
 #### `CcbInventoryApi.consume(character, item_type, count, charges)` {#ccbinventoryapi-consume}
@@ -6238,12 +6238,12 @@ Perform the choose map operation on `CcbInventoryApi`.
 Perform the consume operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
-  - `count` (`integer`, optional): Value for count.
-  - `charges` (`integer`, optional): Value for charges.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
+    - `count` (`integer`, optional): Value for count.
+    - `charges` (`integer`, optional): Value for charges.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.consume_by_type -->
 #### `CcbInventoryApi.consume_by_type(character, item_type, count, charges)` {#ccbinventoryapi-consume_by_type}
@@ -6251,12 +6251,12 @@ Perform the consume operation on `CcbInventoryApi`.
 Uses the native Character search, including tool charges. Unknown IDs follow the native undefined-item and missing-popup path. Insufficient charges can still fall through to the amount branch; an unmatched request opens the native missing-item popup.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt; whose type is consumed.
-  - `count` (`integer`, **required**): Native signed-int item count; negative and zero values retain native behavior.
-  - `charges` (`integer`, **required**): Native signed-int charge count; matching charges may come from tools.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt; whose type is consumed.
+    - `count` (`integer`, **required**): Native signed-int item count; negative and zero values retain native behavior.
+    - `charges` (`integer`, **required**): Native signed-int charge count; matching charges may come from tools.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbInventoryConsumeByTypeResult.
+    - `CcbResult`: result `value` is a CcbInventoryConsumeByTypeResult.
 
 <!-- ccb-lua-function:CcbInventoryApi.consume_dialogue_sum -->
 #### `CcbInventoryApi.consume_dialogue_sum(alpha, beta, participant, entries)` {#ccbinventoryapi-consume_dialogue_sum}
@@ -6264,12 +6264,12 @@ Uses the native Character search, including tool charges. Unknown IDs follow the
 Apply native u_consume_item_sum/npc_consume_item_sum inventory mutations to the selected Character. Scans owned recursive inventory, nearby map items, and loaded vehicle cargo as one unordered candidate set. Rows are processed in order with shared fractional coverage. Whole-item removal spills contents; charge stacks may be decremented in place. Mutation is incremental and has no rollback. Accepts an empty array or up to 128 dense rows with finite positive amounts <= 1000000000. Unknown item IDs are native no-match values. When the requested alpha/beta participant is absent, use the other provided participant, matching mutable dialogue::actor fallback. Native debug logging for the missing-beta fallback is not reproduced.
 
 - **Parameters**
-  - `alpha` (`GameHandle|nil`, **required**): Exact live dialogue alpha Character, when proven by the caller.
-  - `beta` (`GameHandle|nil`, **required**): Exact live dialogue beta Character, when proven by the caller.
-  - `participant` (`CcbInventoryDialogueParticipant`, **required**): Native role requested by the effect.
-  - `entries` (`CcbInventoryConsumeSumEntry[]`, **required**): Ordered dense weighted item rows.
+    - `alpha` (`GameHandle|nil`, **required**): Exact live dialogue alpha Character, when proven by the caller.
+    - `beta` (`GameHandle|nil`, **required**): Exact live dialogue beta Character, when proven by the caller.
+    - `participant` (`CcbInventoryDialogueParticipant`, **required**): Native role requested by the effect.
+    - `entries` (`CcbInventoryConsumeSumEntry[]`, **required**): Ordered dense weighted item rows.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.consume_sum -->
 #### `CcbInventoryApi.consume_sum(character, entries)` {#ccbinventoryapi-consume_sum}
@@ -6277,10 +6277,10 @@ Apply native u_consume_item_sum/npc_consume_item_sum inventory mutations to the 
 Perform the consume sum operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `entries` (`table`, **required**): Value for entries.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `entries` (`table`, **required**): Value for entries.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.contains -->
 #### `CcbInventoryApi.contains(character, item)` {#ccbinventoryapi-contains}
@@ -6288,10 +6288,10 @@ Perform the consume sum operation on `CcbInventoryApi`.
 Query ownership of this exact item instance, including nested, worn and wielded items.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `item` (`GameHandle`, **required**): Exact live Item; stale identities return the normal handle error.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `item` (`GameHandle`, **required**): Exact live Item; stale identities return the normal handle error.
 - **Returns**
-  - `CcbResult`: result value is the native Character::has_item result.
+    - `CcbResult`: result value is the native Character::has_item result.
 
 <!-- ccb-lua-function:CcbInventoryApi.give -->
 #### `CcbInventoryApi.give(character, item_type, quantity, options)` {#ccbinventoryapi-give}
@@ -6299,12 +6299,12 @@ Query ownership of this exact item instance, including nested, worn and wielded 
 Perform the give operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
-  - `quantity` (`integer`, **required**): Value for quantity.
-  - `options` (`CcbInventoryGiveOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
+    - `quantity` (`integer`, **required**): Value for quantity.
+    - `options` (`CcbInventoryGiveOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.give_group -->
 #### `CcbInventoryApi.give_group(character, group, options)` {#ccbinventoryapi-give_group}
@@ -6312,11 +6312,11 @@ Perform the give operation on `CcbInventoryApi`.
 Perform the give group operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `group` (`GameId`, **required**): GameId&lt;item_group&gt;
-  - `options` (`CcbInventoryGiveOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `group` (`GameId`, **required**): GameId&lt;item_group&gt;
+    - `options` (`CcbInventoryGiveOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.hand_in -->
 #### `CcbInventoryApi.hand_in(character, recipient, item_type, count, charges)` {#ccbinventoryapi-hand_in}
@@ -6324,13 +6324,13 @@ Perform the give group operation on `CcbInventoryApi`.
 Perform the hand in operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `recipient` (`GameHandle`, **required**): Exact live Character handle.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
-  - `count` (`integer`, optional): Value for count.
-  - `charges` (`integer`, optional): Value for charges.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `recipient` (`GameHandle`, **required**): Exact live Character handle.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
+    - `count` (`integer`, optional): Value for count.
+    - `charges` (`integer`, optional): Value for charges.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.has_item_flag -->
 #### `CcbInventoryApi.has_item_flag(character, flag)` {#ccbinventoryapi-has_item_flag}
@@ -6338,10 +6338,10 @@ Perform the hand in operation on `CcbInventoryApi`.
 Perform the has item flag operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.has_item_type_flag -->
 #### `CcbInventoryApi.has_item_type_flag(character, flag)` {#ccbinventoryapi-has_item_type_flag}
@@ -6349,10 +6349,10 @@ Perform the has item flag operation on `CcbInventoryApi`.
 Test item type flags as native u_has_item_with_flag/npc_has_item_with_flag conditions do. This checks flags declared on item types, not per-instance flags. An unknown but well-formed flag ID keeps the native cache behavior.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.has_items -->
 #### `CcbInventoryApi.has_items(character, item_type, count, charges)` {#ccbinventoryapi-has_items}
@@ -6360,12 +6360,12 @@ Test item type flags as native u_has_item_with_flag/npc_has_item_with_flag condi
 Perform the has items operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `item_type` (`GameId`, **required**): Valid GameId&lt;item&gt; queried with native u_has_items/npc_has_items count and charge rules.
-  - `count` (`integer`, **required**): Non-negative requested item count, at most 1000000000.
-  - `charges` (`integer`, **required**): Non-negative requested charge count, at most 1000000000.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `item_type` (`GameId`, **required**): Valid GameId&lt;item&gt; queried with native u_has_items/npc_has_items count and charge rules.
+    - `count` (`integer`, **required**): Non-negative requested item count, at most 1000000000.
+    - `charges` (`integer`, **required**): Non-negative requested charge count, at most 1000000000.
 - **Returns**
-  - `CcbResult`: boolean native-style item requirement result.
+    - `CcbResult`: boolean native-style item requirement result.
 
 <!-- ccb-lua-function:CcbInventoryApi.has_items_sum -->
 #### `CcbInventoryApi.has_items_sum(character, entries)` {#ccbinventoryapi-has_items_sum}
@@ -6373,10 +6373,10 @@ Perform the has items operation on `CcbInventoryApi`.
 Perform the has items sum operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle; counts its crafting inventory and all cargo of loaded vehicles owned by its faction.
-  - `entries` (`CcbInventorySumEntry[]`, **required**): Dense array of 1..128 weighted item entries.
+    - `character` (`GameHandle`, **required**): Exact live Character handle; counts its crafting inventory and all cargo of loaded vehicles owned by its faction.
+    - `entries` (`CcbInventorySumEntry[]`, **required**): Dense array of 1..128 weighted item entries.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.has_software -->
 #### `CcbInventoryApi.has_software(character, software, minimum_charges, device)` {#ccbinventoryapi-has_software}
@@ -6384,12 +6384,12 @@ Perform the has items sum operation on `CcbInventoryApi`.
 Perform the has software operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `software` (`GameId`, **required**): GameId&lt;item&gt;
-  - `minimum_charges` (`integer`, optional): Value for minimum charges.
-  - `device` (`GameId`, optional): GameId&lt;item&gt;
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `software` (`GameId`, **required**): GameId&lt;item&gt;
+    - `minimum_charges` (`integer`, optional): Value for minimum charges.
+    - `device` (`GameId`, optional): GameId&lt;item&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.has_stolen_from -->
 #### `CcbInventoryApi.has_stolen_from(holder, owner)` {#ccbinventoryapi-has_stolen_from}
@@ -6397,10 +6397,10 @@ Perform the has software operation on `CcbInventoryApi`.
 Search the holder's native inventory dump and test each item with `item:is_old_owner(owner, true)`, matching the legacy stolen-item condition. An item with no old-owner faction therefore matches, as it does natively.
 
 - **Parameters**
-  - `holder` (`GameHandle`, **required**): Exact live Character whose inventory is searched.
-  - `owner` (`GameHandle`, **required**): Exact live Character compared with each item's old owner.
+    - `holder` (`GameHandle`, **required**): Exact live Character whose inventory is searched.
+    - `owner` (`GameHandle`, **required**): Exact live Character compared with each item's old owner.
 - **Returns**
-  - `CcbResult`: result `value` is a boolean.
+    - `CcbResult`: result `value` is a boolean.
 
 <!-- ccb-lua-function:CcbInventoryApi.has_type -->
 #### `CcbInventoryApi.has_type(character, item_type)` {#ccbinventoryapi-has_type}
@@ -6408,10 +6408,10 @@ Search the holder's native inventory dump and test each item with `item:is_old_o
 Check for a carried instance or a positive native charge count of this item type.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;.
 - **Returns**
-  - `CcbResult`: result value is true when the Character has the item type.
+    - `CcbResult`: result value is true when the Character has the item type.
 
 <!-- ccb-lua-function:CcbInventoryApi.has_worn_flag -->
 #### `CcbInventoryApi.has_worn_flag(character, flag, body_part)` {#ccbinventoryapi-has_worn_flag}
@@ -6419,11 +6419,11 @@ Check for a carried instance or a positive native charge count of this item type
 Perform the has worn flag operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
-  - `body_part` (`GameId`, optional): GameId&lt;body_part&gt;
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
+    - `body_part` (`GameId`, optional): GameId&lt;body_part&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.is_wearing -->
 #### `CcbInventoryApi.is_wearing(character, item_type)` {#ccbinventoryapi-is_wearing}
@@ -6431,10 +6431,10 @@ Perform the has worn flag operation on `CcbInventoryApi`.
 Perform the is wearing operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.item_radiation -->
 #### `CcbInventoryApi.item_radiation(character, flag, aggregate)` {#ccbinventoryapi-item_radiation}
@@ -6442,11 +6442,11 @@ Perform the is wearing operation on `CcbInventoryApi`.
 Perform the item radiation operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
-  - `aggregate` (`'first'|'last'|'min'|'max'|'sum'|'average'`, optional): Value for aggregate.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
+    - `aggregate` (`'first'|'last'|'min'|'max'|'sum'|'average'`, optional): Value for aggregate.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.items_of_type -->
 #### `CcbInventoryApi.items_of_type(character, item_type, shuffle)` {#ccbinventoryapi-items_of_type}
@@ -6454,11 +6454,11 @@ Perform the item radiation operation on `CcbInventoryApi`.
 Capture all exact matches in native carried-item order, including wielded, worn and nested items.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;.
-  - `shuffle` (`boolean`, optional): Shuffle the matches with the native shared game RNG inside a writable callback.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;.
+    - `shuffle` (`boolean`, optional): Shuffle the matches with the native shared game RNG inside a writable callback.
 - **Returns**
-  - `CcbResult`: result value is a dense array of live item handles.
+    - `CcbResult`: result value is a dense array of live item handles.
 
 <!-- ccb-lua-function:CcbInventoryApi.items_with_flag -->
 #### `CcbInventoryApi.items_with_flag(character, flag)` {#ccbinventoryapi-items_with_flag}
@@ -6466,10 +6466,10 @@ Capture all exact matches in native carried-item order, including wielded, worn 
 Capture all carried items with the effective native flag, in native traversal order.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;.
 - **Returns**
-  - `CcbResult`: result value is a dense array of live item handles.
+    - `CcbResult`: result value is a dense array of live item handles.
 
 <!-- ccb-lua-function:CcbInventoryApi.receive_group -->
 #### `CcbInventoryApi.receive_group(character, group, options)` {#ccbinventoryapi-receive_group}
@@ -6477,11 +6477,11 @@ Capture all carried items with the effective native flag, in native traversal or
 Perform the receive group operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `group` (`GameId`, **required**): GameId&lt;item_group&gt;.
-  - `options` (`CcbInventoryReceiptOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `group` (`GameId`, **required**): GameId&lt;item_group&gt;.
+    - `options` (`CcbInventoryReceiptOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result value contains id, attempted_instances and accepted_instances. Uses native group generation and drop fallback.
+    - `CcbResult`: result value contains id, attempted_instances and accepted_instances. Uses native group generation and drop fallback.
 
 <!-- ccb-lua-function:CcbInventoryApi.receive_item -->
 #### `CcbInventoryApi.receive_item(character, item_type, quantity, options)` {#ccbinventoryapi-receive_item}
@@ -6489,12 +6489,12 @@ Perform the receive group operation on `CcbInventoryApi`.
 Deliver native-default items through native i_add_or_drop, including drop fallback. Preserves default ammunition and PRESERVE_SPAWN_LOC; charge-counted items use quantity as their charges.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;.
-  - `quantity` (`integer`, **required**): Native signed-int quantity, including zero and negative values.
-  - `options` (`CcbInventoryReceiptOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;.
+    - `quantity` (`integer`, **required**): Native signed-int quantity, including zero and negative values.
+    - `options` (`CcbInventoryReceiptOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result value contains id, name, attempted_instances and accepted_instances. Name is the native display text of the prepared item or container.
+    - `CcbResult`: result value contains id, name, attempted_instances and accepted_instances. Name is the native display text of the prepared item or container.
 
 <!-- ccb-lua-function:CcbInventoryApi.remove_type -->
 #### `CcbInventoryApi.remove_type(character, item_type)` {#ccbinventoryapi-remove_type}
@@ -6502,10 +6502,10 @@ Deliver native-default items through native i_add_or_drop, including drop fallba
 Removes matching items from inventory, worn equipment, wielded item, and nested contents.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
 - **Returns**
-  - `CcbResult`: result `value` contains the item id and matching-item removal count.
+    - `CcbResult`: result `value` contains the item id and matching-item removal count.
 
 <!-- ccb-lua-function:CcbInventoryApi.resources -->
 #### `CcbInventoryApi.resources(character, item_type, quantity)` {#ccbinventoryapi-resources}
@@ -6513,11 +6513,11 @@ Removes matching items from inventory, worn equipment, wielded item, and nested 
 Perform the resources operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
-  - `quantity` (`integer`, **required**): Value for quantity.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
+    - `quantity` (`integer`, **required**): Value for quantity.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.transfer_by_type -->
 #### `CcbInventoryApi.transfer_by_type(character, recipient, item_type, count)` {#ccbinventoryapi-transfer_by_type}
@@ -6525,12 +6525,12 @@ Perform the resources operation on `CcbInventoryApi`.
 Perform the transfer by type operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character inventory source.
-  - `recipient` (`GameHandle`, **required**): Exact live Character recipient; transferred fragments receive this Character's faction as owner.
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
-  - `count` (`integer`, **required**): Positive quantity within 1..1000000000; charge-counted items transfer matching charges first, then native item-count fallback.
+    - `character` (`GameHandle`, **required**): Exact live Character inventory source.
+    - `recipient` (`GameHandle`, **required**): Exact live Character recipient; transferred fragments receive this Character's faction as owner.
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
+    - `count` (`integer`, **required**): Positive quantity within 1..1000000000; charge-counted items transfer matching charges first, then native item-count fallback.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbInventoryTransferByTypeResult. An insufficient-stock request is a successful service call with `matched = false` and no inventory mutation.
+    - `CcbResult`: result `value` is a CcbInventoryTransferByTypeResult. An insufficient-stock request is a successful service call with `matched = false` and no inventory mutation.
 
 <!-- ccb-lua-function:CcbInventoryApi.weapon_state -->
 #### `CcbInventoryApi.weapon_state(character)` {#ccbinventoryapi-weapon_state}
@@ -6538,9 +6538,9 @@ Perform the transfer by type operation on `CcbInventoryApi`.
 Read native weapon state without changing equipment. `can_stow` is false when the Character has no selected wielded weapon.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbInventoryWeaponState.
+    - `CcbResult`: result `value` is a detached CcbInventoryWeaponState.
 
 <!-- ccb-lua-function:CcbInventoryApi.wielded_matches -->
 #### `CcbInventoryApi.wielded_matches(character, criterion)` {#ccbinventoryapi-wielded_matches}
@@ -6548,10 +6548,10 @@ Read native weapon state without changing equipment. `can_stow` is false when th
 Perform the wielded matches operation on `CcbInventoryApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `criterion` (`GameId`, **required**): A json_flag, weapon_category, skill, ammunition, or material. Material matches a positive native material portion.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `criterion` (`GameId`, **required**): A json_flag, weapon_category, skill, ammunition, or material. Material matches a positive native material portion.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbInventoryApi.worn_items -->
 #### `CcbInventoryApi.worn_items(character)` {#ccbinventoryapi-worn_items}
@@ -6559,9 +6559,9 @@ Perform the wielded matches operation on `CcbInventoryApi`.
 Capture all directly worn items in native carried-item order.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
+    - `character` (`GameHandle`, **required**): Exact live Character.
 - **Returns**
-  - `CcbResult`: result value is a dense array of live item handles.
+    - `CcbResult`: result value is a dense array of live item handles.
 
 ### CcbInventoryChoiceOptions
 
@@ -6763,10 +6763,10 @@ Data structure for ccb item categories api.
 Perform the set spawn rate operation on `CcbItemCategoriesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;item_category&gt; Existing native item category.
-  - `rate` (`number`, **required**): Finite multiplier in the inclusive range 0..1000000.
+    - `id` (`GameId`, **required**): GameId&lt;item_category&gt; Existing native item category.
+    - `rate` (`number`, **required**): Finite multiplier in the inclusive range 0..1000000.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbItemCategorySpawnRateResult.
+    - `CcbResult`: result `value` is a CcbItemCategorySpawnRateResult.
 
 <!-- ccb-lua-function:CcbItemCategoriesApi.set_spawn_rates -->
 #### `CcbItemCategoriesApi.set_spawn_rates(updates)` {#ccbitemcategoriesapi-set_spawn_rates}
@@ -6774,9 +6774,9 @@ Perform the set spawn rate operation on `CcbItemCategoriesApi`.
 Perform the set spawn rates operation on `CcbItemCategoriesApi`.
 
 - **Parameters**
-  - `updates` (`CcbItemCategorySpawnRateOptions[]`, **required**): Dense one-based array of at most 256 unique category updates; all entries are validated before the commit.
+    - `updates` (`CcbItemCategorySpawnRateOptions[]`, **required**): Dense one-based array of at most 256 unique category updates; all entries are validated before the commit.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbItemCategorySpawnRateBatchResult.
+    - `CcbResult`: result `value` is a CcbItemCategorySpawnRateBatchResult.
 
 <!-- ccb-lua-function:CcbItemCategoriesApi.spawn_rate -->
 #### `CcbItemCategoriesApi.spawn_rate(id)` {#ccbitemcategoriesapi-spawn_rate}
@@ -6784,9 +6784,9 @@ Perform the set spawn rates operation on `CcbItemCategoriesApi`.
 Perform the spawn rate operation on `CcbItemCategoriesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;item_category&gt; Existing native item category.
+    - `id` (`GameId`, **required**): GameId&lt;item_category&gt; Existing native item category.
 - **Returns**
-  - `CcbResult`: result `value` is the current runtime spawn-rate number.
+    - `CcbResult`: result `value` is the current runtime spawn-rate number.
 
 ### CcbItemCategorySpawnRateBatchResult
 
@@ -7037,12 +7037,12 @@ Data structure for ccb items api.
 Perform the activate operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `item_handle` (`GameHandle`, **required**): Exact live item handle.
-  - `character_handle` (`GameHandle`, **required**): Exact live Character holder.
-  - `method` (`string`, **required**): Value for method.
-  - `options` (`CcbItemActivationOptions`, **required**): Required explicit target; no current-tile fallback.
+    - `item_handle` (`GameHandle`, **required**): Exact live item handle.
+    - `character_handle` (`GameHandle`, **required**): Exact live Character holder.
+    - `method` (`string`, **required**): Value for method.
+    - `options` (`CcbItemActivationOptions`, **required**): Required explicit target; no current-tile fallback.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbItemActivationResult.
+    - `CcbResult`: result `value` is a CcbItemActivationResult.
 
 <!-- ccb-lua-function:CcbItemsApi.ammo_sufficient -->
 #### `CcbItemsApi.ammo_sufficient(item_handle, character, method, quantity)` {#ccbitemsapi-ammo_sufficient}
@@ -7050,12 +7050,12 @@ Perform the activate operation on `CcbItemsApi`.
 Perform the ammo sufficient operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `item_handle` (`GameHandle`, **required**): Exact live item handle.
-  - `character` (`GameHandle`, **required**): Exact live Character holder; no avatar fallback.
-  - `method` (`string`, optional): Value for method.
-  - `quantity` (`integer`, optional): Value for quantity.
+    - `item_handle` (`GameHandle`, **required**): Exact live item handle.
+    - `character` (`GameHandle`, **required**): Exact live Character holder; no avatar fallback.
+    - `method` (`string`, optional): Value for method.
+    - `quantity` (`integer`, optional): Value for quantity.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.clear_old_owner -->
 #### `CcbItemsApi.clear_old_owner(item_handle)` {#ccbitemsapi-clear_old_owner}
@@ -7063,9 +7063,9 @@ Perform the ammo sufficient operation on `CcbItemsApi`.
 Perform the clear old owner operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `item_handle` (`GameHandle`, **required**): Exact live item handle.
+    - `item_handle` (`GameHandle`, **required**): Exact live item handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.clear_owner -->
 #### `CcbItemsApi.clear_owner(item_handle, remember_previous)` {#ccbitemsapi-clear_owner}
@@ -7073,10 +7073,10 @@ Perform the clear old owner operation on `CcbItemsApi`.
 Perform the clear owner operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `item_handle` (`GameHandle`, **required**): Exact live item handle.
-  - `remember_previous` (`boolean`, optional): Value for remember previous.
+    - `item_handle` (`GameHandle`, **required**): Exact live item handle.
+    - `remember_previous` (`boolean`, optional): Value for remember previous.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.erase_var -->
 #### `CcbItemsApi.erase_var(handle, key)` {#ccbitemsapi-erase_var}
@@ -7084,10 +7084,10 @@ Perform the clear owner operation on `CcbItemsApi`.
 Perform the erase var operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `key` (`string`, **required**): Value for key.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.food_fun -->
 #### `CcbItemsApi.food_fun(id)` {#ccbitemsapi-food_fun}
@@ -7095,9 +7095,9 @@ Perform the erase var operation on `CcbItemsApi`.
 Perform the food fun operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;item&gt;
+    - `id` (`GameId`, **required**): GameId&lt;item&gt;
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:CcbItemsApi.get_color_grading_mask -->
 #### `CcbItemsApi.get_color_grading_mask(handle)` {#ccbitemsapi-get_color_grading_mask}
@@ -7105,9 +7105,9 @@ Perform the food fun operation on `CcbItemsApi`.
 Perform the get color grading mask operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
 - **Returns**
-  - `CcbResult`: result `value` is the effective CcbColorGradingMask or nil.
+    - `CcbResult`: result `value` is the effective CcbColorGradingMask or nil.
 
 <!-- ccb-lua-function:CcbItemsApi.get_var -->
 #### `CcbItemsApi.get_var(handle, key)` {#ccbitemsapi-get_var}
@@ -7115,10 +7115,10 @@ Perform the get color grading mask operation on `CcbItemsApi`.
 Perform the get var operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `key` (`string`, **required**): Value for key.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.gun_damage -->
 #### `CcbItemsApi.gun_damage(handle, damage_type, with_ammo)` {#ccbitemsapi-gun_damage}
@@ -7126,11 +7126,11 @@ Perform the get var operation on `CcbItemsApi`.
 Perform the gun damage operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `damage_type` (`GameId`, optional): GameId&lt;damage_type&gt;
-  - `with_ammo` (`boolean`, optional): Value for with ammo.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `damage_type` (`GameId`, optional): GameId&lt;damage_type&gt;
+    - `with_ammo` (`boolean`, optional): Value for with ammo.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.has_ammo -->
 #### `CcbItemsApi.has_ammo(item_handle, character)` {#ccbitemsapi-has_ammo}
@@ -7138,10 +7138,10 @@ Perform the gun damage operation on `CcbItemsApi`.
 Perform the has ammo operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `item_handle` (`GameHandle`, **required**): Exact live item talker handle; may be outside the Character's inventory.
-  - `character` (`GameHandle`, **required**): Exact live alpha Character; queried as the carrier for native has_ammo semantics.
+    - `item_handle` (`GameHandle`, **required**): Exact live item talker handle; may be outside the Character's inventory.
+    - `character` (`GameHandle`, **required**): Exact live alpha Character; queried as the carrier for native has_ammo semantics.
 - **Returns**
-  - `CcbResult`: boolean matching the native has_ammo condition.
+    - `CcbResult`: boolean matching the native has_ammo condition.
 
 <!-- ccb-lua-function:CcbItemsApi.has_flag -->
 #### `CcbItemsApi.has_flag(handle, flag)` {#ccbitemsapi-has_flag}
@@ -7149,10 +7149,10 @@ Perform the has ammo operation on `CcbItemsApi`.
 Perform the has flag operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.has_technique -->
 #### `CcbItemsApi.has_technique(handle, technique)` {#ccbitemsapi-has_technique}
@@ -7160,10 +7160,10 @@ Perform the has flag operation on `CcbItemsApi`.
 Perform the has technique operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `technique` (`GameId`, **required**): GameId&lt;martial_art_technique&gt;
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `technique` (`GameId`, **required**): GameId&lt;martial_art_technique&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.melee_damage -->
 #### `CcbItemsApi.melee_damage(handle, damage_type)` {#ccbitemsapi-melee_damage}
@@ -7171,10 +7171,10 @@ Perform the has technique operation on `CcbItemsApi`.
 Perform the melee damage operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `damage_type` (`GameId`, optional): GameId&lt;damage_type&gt;
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `damage_type` (`GameId`, optional): GameId&lt;damage_type&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.modify_battery_charges -->
 #### `CcbItemsApi.modify_battery_charges(handle, delta)` {#ccbitemsapi-modify_battery_charges}
@@ -7182,10 +7182,10 @@ Perform the melee damage operation on `CcbItemsApi`.
 Change battery ammunition on an exact item, clamped between zero and its native battery capacity.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item.
-  - `delta` (`integer`, **required**): Signed native integer change.
+    - `handle` (`GameHandle`, **required**): Exact live item.
+    - `delta` (`integer`, **required**): Signed native integer change.
 - **Returns**
-  - `CcbResult`: result value contains before and after charge counts.
+    - `CcbResult`: result value contains before and after charge counts.
 
 <!-- ccb-lua-function:CcbItemsApi.on_map -->
 #### `CcbItemsApi.on_map(center, minimum, maximum)` {#ccbitemsapi-on_map}
@@ -7193,11 +7193,11 @@ Change battery ammunition on an exact item, clamped between zero and its native 
 Capture all top-level loaded map items in native map::points_in_radius and map-stack order. Search is a same-z square clipped to the active map; the minimum exclusion uses native game distance. Nested contents are part of their container item, not separate returned handles. No snapshot or page limit applies.
 
 - **Parameters**
-  - `center` (`TripointCoord`, **required**): Explicit absolute map-square search center.
-  - `minimum` (`integer`, **required**): Non-negative native signed-int minimum game distance.
-  - `maximum` (`integer`, **required**): Non-negative native signed-int square radius.
+    - `center` (`TripointCoord`, **required**): Explicit absolute map-square search center.
+    - `minimum` (`integer`, **required**): Non-negative native signed-int minimum game distance.
+    - `maximum` (`integer`, **required**): Non-negative native signed-int square radius.
 - **Returns**
-  - `CcbResult`: result value is a dense GameHandle array captured before caller mutations.
+    - `CcbResult`: result value is a dense GameHandle array captured before caller mutations.
 
 <!-- ccb-lua-function:CcbItemsApi.page -->
 #### `CcbItemsApi.page(holder, options, continuation)` {#ccbitemsapi-page}
@@ -7205,11 +7205,11 @@ Capture all top-level loaded map items in native map::points_in_radius and map-s
 Perform the page operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `holder` (`CcbItemHolder`, **required**): Explicit Character, map-tile, container-pocket, or vehicle-cargo root.
-  - `options` (`table<string, integer|boolean>`, optional): `page_size` defaults to 64 (max 256); `max_depth` defaults to 8 (max 64); `recursive` defaults to true.
-  - `continuation` (`CcbItemPageContinuation`, optional): Single-use cursor returned by the prior page; holder/options must match exactly.
+    - `holder` (`CcbItemHolder`, **required**): Explicit Character, map-tile, container-pocket, or vehicle-cargo root.
+    - `options` (`table<string, integer|boolean>`, optional): `page_size` defaults to 64 (max 256); `max_depth` defaults to 8 (max 64); `recursive` defaults to true.
+    - `continuation` (`CcbItemPageContinuation`, optional): Single-use cursor returned by the prior page; holder/options must match exactly.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbItemPageResult; no total is claimed unless `complete` is true.
+    - `CcbResult`: result `value` is a CcbItemPageResult; no total is claimed unless `complete` is true.
 
 <!-- ccb-lua-function:CcbItemsApi.possible_from_group -->
 #### `CcbItemsApi.possible_from_group(group, options)` {#ccbitemsapi-possible_from_group}
@@ -7217,10 +7217,10 @@ Perform the page operation on `CcbItemsApi`.
 Perform the possible from group operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `group` (`GameId`, **required**): GameId&lt;item_group&gt;
-  - `options` (`{order?: "id"|"native"}`, optional): Default ID sorting; native preserves current item-group enumeration order.
+    - `group` (`GameId`, **required**): GameId&lt;item_group&gt;
+    - `options` (`{order?: "id"|"native"}`, optional): Default ID sorting; native preserves current item-group enumeration order.
 - **Returns**
-  - `table`
+    - `table`
 
 <!-- ccb-lua-function:CcbItemsApi.quality -->
 #### `CcbItemsApi.quality(handle, quality, strict)` {#ccbitemsapi-quality}
@@ -7228,11 +7228,11 @@ Perform the possible from group operation on `CcbItemsApi`.
 Perform the quality operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `quality` (`GameId`, **required**): GameId&lt;quality&gt;
-  - `strict` (`boolean`, optional): Value for strict.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `quality` (`GameId`, **required**): GameId&lt;quality&gt;
+    - `strict` (`boolean`, optional): Value for strict.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.set_color_grading_mask -->
 #### `CcbItemsApi.set_color_grading_mask(handle, mask)` {#ccbitemsapi-set_color_grading_mask}
@@ -7240,10 +7240,10 @@ Perform the quality operation on `CcbItemsApi`.
 Perform the set color grading mask operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `mask` (`CcbColorGradingMask`, optional): Nil restores the type default; an empty table installs an identity override.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `mask` (`CcbColorGradingMask`, optional): Nil restores the type default; an empty table installs an identity override.
 - **Returns**
-  - `CcbResult`: result `value` is the effective CcbColorGradingMask or nil after the saved instance update.
+    - `CcbResult`: result `value` is the effective CcbColorGradingMask or nil after the saved instance update.
 
 <!-- ccb-lua-function:CcbItemsApi.set_fault -->
 #### `CcbItemsApi.set_fault(handle, fault, options)` {#ccbitemsapi-set_fault}
@@ -7251,11 +7251,11 @@ Perform the set color grading mask operation on `CcbItemsApi`.
 Perform the set fault operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `fault` (`GameId`, **required**): GameId&lt;fault&gt;
-  - `options` (`CcbItemFaultOptions`, optional): Value for options.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `fault` (`GameId`, **required**): GameId&lt;fault&gt;
+    - `options` (`CcbItemFaultOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.set_flag -->
 #### `CcbItemsApi.set_flag(handle, flag, enabled)` {#ccbitemsapi-set_flag}
@@ -7263,11 +7263,11 @@ Perform the set fault operation on `CcbItemsApi`.
 Perform the set flag operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
-  - `enabled` (`boolean`, **required**): Value for enabled.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `flag` (`GameId`, **required**): GameId&lt;json_flag&gt;
+    - `enabled` (`boolean`, **required**): Value for enabled.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.set_owner -->
 #### `CcbItemsApi.set_owner(item_handle, owner, remember_previous)` {#ccbitemsapi-set_owner}
@@ -7275,11 +7275,11 @@ Perform the set flag operation on `CcbItemsApi`.
 Perform the set owner operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `item_handle` (`GameHandle`, **required**): Exact live item handle.
-  - `owner` (`GameHandle`, **required**): Exact Character owner.
-  - `remember_previous` (`boolean`, optional): Value for remember previous.
+    - `item_handle` (`GameHandle`, **required**): Exact live item handle.
+    - `owner` (`GameHandle`, **required**): Exact Character owner.
+    - `remember_previous` (`boolean`, optional): Value for remember previous.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.set_random_fault -->
 #### `CcbItemsApi.set_random_fault(handle, fault_type, options)` {#ccbitemsapi-set_random_fault}
@@ -7287,11 +7287,11 @@ Perform the set owner operation on `CcbItemsApi`.
 Perform the set random fault operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `fault_type` (`string`, **required**): Value for fault type.
-  - `options` (`CcbItemFaultOptions`, optional): Value for options.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `fault_type` (`string`, **required**): Value for fault type.
+    - `options` (`CcbItemFaultOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.set_technique -->
 #### `CcbItemsApi.set_technique(handle, technique, enabled)` {#ccbitemsapi-set_technique}
@@ -7299,11 +7299,11 @@ Perform the set random fault operation on `CcbItemsApi`.
 Perform the set technique operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `technique` (`GameId`, **required**): GameId&lt;martial_art_technique&gt;
-  - `enabled` (`boolean`, **required**): Value for enabled.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `technique` (`GameId`, **required**): GameId&lt;martial_art_technique&gt;
+    - `enabled` (`boolean`, **required**): Value for enabled.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.set_var -->
 #### `CcbItemsApi.set_var(handle, key, value)` {#ccbitemsapi-set_var}
@@ -7311,11 +7311,11 @@ Perform the set technique operation on `CcbItemsApi`.
 Perform the set var operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `key` (`string`, **required**): Value for key.
-  - `value` (`string|number|TripointCoord`, **required**): Value for value.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `key` (`string`, **required**): Value for key.
+    - `value` (`string|number|TripointCoord`, **required**): Value for value.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbItemsApi.snapshot -->
 #### `CcbItemsApi.snapshot(handle, relation_limit)` {#ccbitemsapi-snapshot}
@@ -7323,10 +7323,10 @@ Perform the set var operation on `CcbItemsApi`.
 Perform the snapshot operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `relation_limit` (`integer`, optional): Value for relation limit.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `relation_limit` (`integer`, optional): Value for relation limit.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bounded item snapshot, including optional effective `color_grading_mask` (CcbColorGradingMask).
+    - `CcbResult`: result `value` is a detached bounded item snapshot, including optional effective `color_grading_mask` (CcbColorGradingMask).
 
 <!-- ccb-lua-function:CcbItemsApi.transfer -->
 #### `CcbItemsApi.transfer(item_handle, source_holder, destination_holder, quantity)` {#ccbitemsapi-transfer}
@@ -7334,12 +7334,12 @@ Perform the snapshot operation on `CcbItemsApi`.
 Perform the transfer operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `item_handle` (`GameHandle`, **required**): Exact live source Item handle; no same-id lookup.
-  - `source_holder` (`CcbItemHolder`, **required**): Exact current holder descriptor for the source.
-  - `destination_holder` (`CcbItemHolder`, **required**): Explicit destination holder descriptor.
-  - `quantity` (`integer`, optional): Whole item count or bounded charge count; defaults to the complete source item. Partial transfer of a container stack with contents returns unsupported_transfer.
+    - `item_handle` (`GameHandle`, **required**): Exact live source Item handle; no same-id lookup.
+    - `source_holder` (`CcbItemHolder`, **required**): Exact current holder descriptor for the source.
+    - `destination_holder` (`CcbItemHolder`, **required**): Explicit destination holder descriptor.
+    - `quantity` (`integer`, optional): Whole item count or bounded charge count; defaults to the complete source item. Partial transfer of a container stack with contents returns unsupported_transfer.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbItemTransferResult; destination rejection leaves the source unchanged.
+    - `CcbResult`: result `value` is a CcbItemTransferResult; destination rejection leaves the source unchanged.
 
 <!-- ccb-lua-function:CcbItemsApi.transform -->
 #### `CcbItemsApi.transform(handle, target, options)` {#ccbitemsapi-transform}
@@ -7347,11 +7347,11 @@ Perform the transfer operation on `CcbItemsApi`.
 Perform the transform operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `target` (`GameId`, **required**): GameId&lt;item&gt;
-  - `options` (`CcbItemTransformOptions`, optional): Value for options.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `target` (`GameId`, **required**): GameId&lt;item&gt;
+    - `options` (`CcbItemTransformOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbItemTransformResult; the old handle is always retired.
+    - `CcbResult`: result `value` is a CcbItemTransformResult; the old handle is always retired.
 
 <!-- ccb-lua-function:CcbItemsApi.update -->
 #### `CcbItemsApi.update(handle, updates)` {#ccbitemsapi-update}
@@ -7359,10 +7359,10 @@ Perform the transform operation on `CcbItemsApi`.
 Perform the update operation on `CcbItemsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live item handle.
-  - `updates` (`CcbItemUpdateOptions`, **required**): Value for updates.
+    - `handle` (`GameHandle`, **required**): Exact live item handle.
+    - `updates` (`CcbItemUpdateOptions`, **required**): Value for updates.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbMapApi
 
@@ -7379,11 +7379,11 @@ Data structure for ccb map api.
 Perform the edit operation on `CcbMapApi`.
 
 - **Parameters**
-  - `tile` (`MapTileToken`, **required**): Exact token for a currently loaded map tile.
-  - `expected_revision` (`integer`, **required**): Platform map revision captured by a prior snapshot.
-  - `changes` (`CcbMapTileChanges`, **required**): Bounded tile-state changes; emit/event state is not accepted.
+    - `tile` (`MapTileToken`, **required**): Exact token for a currently loaded map tile.
+    - `expected_revision` (`integer`, **required**): Platform map revision captured by a prior snapshot.
+    - `changes` (`CcbMapTileChanges`, **required**): Bounded tile-state changes; emit/event state is not accepted.
 - **Returns**
-  - `CcbResult`: result `value` is the committed CcbMapTileSnapshot.
+    - `CcbResult`: result `value` is the committed CcbMapTileSnapshot.
 
 <!-- ccb-lua-function:CcbMapApi.snapshot -->
 #### `CcbMapApi.snapshot(tile, options)` {#ccbmapapi-snapshot}
@@ -7391,10 +7391,10 @@ Perform the edit operation on `CcbMapApi`.
 Perform the snapshot operation on `CcbMapApi`.
 
 - **Parameters**
-  - `tile` (`MapTileToken`, **required**): Exact token for a currently loaded map tile.
-  - `options` (`CcbMapSnapshotOptions`, optional): Bounded detached snapshot limits.
+    - `tile` (`MapTileToken`, **required**): Exact token for a currently loaded map tile.
+    - `options` (`CcbMapSnapshotOptions`, optional): Bounded detached snapshot limits.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMapTileSnapshot.
+    - `CcbResult`: result `value` is a CcbMapTileSnapshot.
 
 <!-- ccb-lua-function:CcbMapApi.tile -->
 #### `CcbMapApi.tile(position)` {#ccbmapapi-tile}
@@ -7402,9 +7402,9 @@ Perform the snapshot operation on `CcbMapApi`.
 Perform the tile operation on `CcbMapApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute map-square coordinate; local/OMT/raw tables are rejected.
+    - `position` (`TripointCoord`, **required**): Explicit absolute map-square coordinate; local/OMT/raw tables are rejected.
 - **Returns**
-  - `CcbResult`: result `value` is a generation-bound MapTileToken.
+    - `CcbResult`: result `value` is a generation-bound MapTileToken.
 
 <!-- ccb-lua-function:CcbMapApi.trap_set -->
 #### `CcbMapApi.trap_set(tile, expected_revision, trap)` {#ccbmapapi-trap_set}
@@ -7412,11 +7412,11 @@ Perform the tile operation on `CcbMapApi`.
 Calls the native setter even when the same trap id is already present; built-in terrain traps keep native no-op behavior.
 
 - **Parameters**
-  - `tile` (`MapTileToken`, **required**): Exact token for a currently loaded map tile.
-  - `expected_revision` (`integer`, **required**): Map revision captured by a prior snapshot.
-  - `trap` (`GameId`, **required**): GameId&lt;trap&gt; Native trap id to apply through `map::trap_set`.
+    - `tile` (`MapTileToken`, **required**): Exact token for a currently loaded map tile.
+    - `expected_revision` (`integer`, **required**): Map revision captured by a prior snapshot.
+    - `trap` (`GameId`, **required**): GameId&lt;trap&gt; Native trap id to apply through `map::trap_set`.
 - **Returns**
-  - `CcbResult`: result `value` is the resulting CcbMapTileSnapshot.
+    - `CcbResult`: result `value` is the resulting CcbMapTileSnapshot.
 
 ### CcbMapColorGradingMask
 
@@ -7524,11 +7524,11 @@ Data structure for ccb mapgen api.
 Perform the apply operation on `CcbMapgenApi`.
 
 - **Parameters**
-  - `target` (`OvermapTileToken`, **required**): Exact target absolute OMT token.
-  - `update` (`MapgenUpdateToken`, **required**): Exact value-only update-mapgen token.
-  - `options` (`CcbMapgenApplyOptions`, optional): Optional strict transactional mapgen options.
+    - `target` (`OvermapTileToken`, **required**): Exact target absolute OMT token.
+    - `update` (`MapgenUpdateToken`, **required**): Exact value-only update-mapgen token.
+    - `options` (`CcbMapgenApplyOptions`, optional): Optional strict transactional mapgen options.
 - **Returns**
-  - `CcbMapgenTransactionResult`: result `ok=true` only when `value.state` is `'committed'`; `rejected`, `rolled_back`, and `rollback_failed` are reported in `error`.
+    - `CcbMapgenTransactionResult`: result `ok=true` only when `value.state` is `'committed'`; `rejected`, `rolled_back`, and `rollback_failed` are reported in `error`.
 
 <!-- ccb-lua-function:CcbMapgenApi.define -->
 #### `CcbMapgenApi.define(descriptor)` {#ccbmapgenapi-define}
@@ -7536,9 +7536,9 @@ Perform the apply operation on `CcbMapgenApi`.
 Perform the define operation on `CcbMapgenApi`.
 
 - **Parameters**
-  - `descriptor` (`table`, **required**): Value for descriptor.
+    - `descriptor` (`table`, **required**): Value for descriptor.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbMapgenApi.limits -->
 #### `CcbMapgenApi.limits()` {#ccbmapgenapi-limits}
@@ -7546,9 +7546,9 @@ Perform the define operation on `CcbMapgenApi`.
 Perform the limits operation on `CcbMapgenApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbMapgenApi.on_generate -->
 #### `CcbMapgenApi.on_generate(handler_id, options)` {#ccbmapgenapi-on_generate}
@@ -7556,10 +7556,10 @@ Perform the limits operation on `CcbMapgenApi`.
 Register a primary OMT generator invoked before native missing-mapgen fallback.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Registered Platform handler receiving `{ context = ScriptMapgenContext }`.
-  - `options` (`CcbPlatformMapgenRegistrationOptions`, optional): Value for options.
+    - `handler_id` (`string`, **required**): Registered Platform handler receiving `{ context = ScriptMapgenContext }`.
+    - `options` (`CcbPlatformMapgenRegistrationOptions`, optional): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbMapgenApi.on_postprocess -->
 #### `CcbMapgenApi.on_postprocess(handler_id, options)` {#ccbmapgenapi-on_postprocess}
@@ -7567,10 +7567,10 @@ Register a primary OMT generator invoked before native missing-mapgen fallback.
 Register a generator invoked after the primary native or Platform mapgen finishes.
 
 - **Parameters**
-  - `handler_id` (`string`, **required**): Registered Platform handler receiving `{ context = ScriptMapgenContext }`.
-  - `options` (`CcbPlatformMapgenRegistrationOptions`, optional): Value for options.
+    - `handler_id` (`string`, **required**): Registered Platform handler receiving `{ context = ScriptMapgenContext }`.
+    - `options` (`CcbPlatformMapgenRegistrationOptions`, optional): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbMapgenApi.patch -->
 #### `CcbMapgenApi.patch()` {#ccbmapgenapi-patch}
@@ -7578,9 +7578,9 @@ Register a generator invoked after the primary native or Platform mapgen finishe
 Create an OMT-local map patch for immediate application after world_ready.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `MapgenPatch`
+    - `MapgenPatch`
 
 <!-- ccb-lua-function:CcbMapgenApi.register_palette -->
 #### `CcbMapgenApi.register_palette(descriptor)` {#ccbmapgenapi-register_palette}
@@ -7588,9 +7588,9 @@ Create an OMT-local map patch for immediate application after world_ready.
 Perform the register palette operation on `CcbMapgenApi`.
 
 - **Parameters**
-  - `descriptor` (`table`, **required**): Value for descriptor.
+    - `descriptor` (`table`, **required**): Value for descriptor.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbMapgenApi.run_update -->
 #### `CcbMapgenApi.run_update(target, update, options)` {#ccbmapgenapi-run_update}
@@ -7598,11 +7598,11 @@ Perform the register palette operation on `CcbMapgenApi`.
 Run one registered update or Lua patch through the native immediate mapgen path at an explicit OMT. Unlike `apply`, this operation does not use transactional preflight or rollback; external NPC, vehicle, and zone effects may be published even when the native runner reports failure. The native result is reported in `value`, while token/argument errors use the CcbResult error.
 
 - **Parameters**
-  - `target` (`OvermapTileToken`, **required**): Exact target absolute OMT token.
-  - `update` (`MapgenUpdateToken|MapgenPatch`, **required**): Registered update or Lua-authored map patch.
-  - `options` (`CcbMapgenRunOptions`, optional): Native immediate-update options.
+    - `target` (`OvermapTileToken`, **required**): Exact target absolute OMT token.
+    - `update` (`MapgenUpdateToken|MapgenPatch`, **required**): Registered update or Lua-authored map patch.
+    - `options` (`CcbMapgenRunOptions`, optional): Native immediate-update options.
 - **Returns**
-  - `CcbResult`: result `value` is the native runner's success boolean.
+    - `CcbResult`: result `value` is the native runner's success boolean.
 
 <!-- ccb-lua-function:CcbMapgenApi.schedule_update -->
 #### `CcbMapgenApi.schedule_update(target, update, delay, key)` {#ccbmapgenapi-schedule_update}
@@ -7610,12 +7610,12 @@ Run one registered update or Lua patch through the native immediate mapgen path 
 Queue one registered update through the native UPDATE_MAPGEN timed-event path. The delay must be positive. Native processing occurs one second after the requested delay, matching the EOC update_mapgen delayed branch. The selected mission is nil when the event runs. The optional key identifies the event.
 
 - **Parameters**
-  - `target` (`OvermapTileToken`, **required**): Exact target absolute OMT token.
-  - `update` (`MapgenUpdateToken`, **required**): Exact value-only update-mapgen token.
-  - `delay` (`TimeDuration`, **required**): Positive delay from the current game turn.
-  - `key` (`string`, optional): Native timed-event key.
+    - `target` (`OvermapTileToken`, **required**): Exact target absolute OMT token.
+    - `update` (`MapgenUpdateToken`, **required**): Exact value-only update-mapgen token.
+    - `delay` (`TimeDuration`, **required**): Positive delay from the current game turn.
+    - `key` (`string`, optional): Native timed-event key.
 - **Returns**
-  - `CcbResult`: result `value` is the scheduled TimePoint.
+    - `CcbResult`: result `value` is the scheduled TimePoint.
 
 <!-- ccb-lua-function:CcbMapgenApi.update_token -->
 #### `CcbMapgenApi.update_token(id)` {#ccbmapgenapi-update_token}
@@ -7623,9 +7623,9 @@ Queue one registered update through the native UPDATE_MAPGEN timed-event path. T
 Perform the update token operation on `CcbMapgenApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;update_mapgen&gt; Existing registered update-mapgen definition.
+    - `id` (`GameId`, **required**): GameId&lt;update_mapgen&gt; Existing registered update-mapgen definition.
 - **Returns**
-  - `CcbResult`: result `value` is a value-only MapgenUpdateToken.
+    - `CcbResult`: result `value` is a value-only MapgenUpdateToken.
 
 ### CcbMapgenApplyOptions
 
@@ -7732,9 +7732,9 @@ Data structure for ccb martial arts api.
 Read the selected native style, including the force-unarmed rule used by weapon predicates.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
+    - `character` (`GameHandle`, **required**): Character handle.
 - **Returns**
-  - `CcbResult`: result `value.force_unarmed` is the selected style's native value.
+    - `CcbResult`: result `value.force_unarmed` is the selected style's native value.
 
 ### CcbMissionActiveOptions
 
@@ -7873,10 +7873,10 @@ Data structure for ccb missions api.
 Perform the abandon operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact avatar owner.
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `owner` (`GameHandle`, **required**): Exact avatar owner.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionMutation.
+    - `CcbResult`: result `value` is a CcbMissionMutation.
 
 <!-- ccb-lua-function:CcbMissionsApi.active -->
 #### `CcbMissionsApi.active(owner, options)` {#ccbmissionsapi-active}
@@ -7884,10 +7884,10 @@ Perform the abandon operation on `CcbMissionsApi`.
 Perform the active operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact live Character owner; results preserve native active-vector order.
-  - `options` (`CcbMissionActiveOptions`, optional): `offset` and `limit`; continue through `has_more` to inspect every instance.
+    - `owner` (`GameHandle`, **required**): Exact live Character owner; results preserve native active-vector order.
+    - `options` (`CcbMissionActiveOptions`, optional): `offset` and `limit`; continue through `has_more` to inspect every instance.
 - **Returns**
-  - `CcbMissionActivePage`
+    - `CcbMissionActivePage`
 
 <!-- ccb-lua-function:CcbMissionsApi.assign -->
 #### `CcbMissionsApi.assign(owner, token)` {#ccbmissionsapi-assign}
@@ -7895,10 +7895,10 @@ Perform the active operation on `CcbMissionsApi`.
 Perform the assign operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact live Avatar or NPC owner.
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `owner` (`GameHandle`, **required**): Exact live Avatar or NPC owner.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionSnapshot.
+    - `CcbResult`: result `value` is a CcbMissionSnapshot.
 
 <!-- ccb-lua-function:CcbMissionsApi.cancel -->
 #### `CcbMissionsApi.cancel(token)` {#ccbmissionsapi-cancel}
@@ -7906,9 +7906,9 @@ Perform the assign operation on `CcbMissionsApi`.
 Perform the cancel operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `token` (`MissionToken`, **required**): Exact unassigned mission-instance token.
+    - `token` (`MissionToken`, **required**): Exact unassigned mission-instance token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionMutation.
+    - `CcbResult`: result `value` is a CcbMissionMutation.
 
 <!-- ccb-lua-function:CcbMissionsApi.complete -->
 #### `CcbMissionsApi.complete(owner, token, force)` {#ccbmissionsapi-complete}
@@ -7916,11 +7916,11 @@ Perform the cancel operation on `CcbMissionsApi`.
 Perform the complete operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact avatar owner.
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
-  - `force` (`boolean`, optional): Explicit completion override.
+    - `owner` (`GameHandle`, **required**): Exact avatar owner.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `force` (`boolean`, optional): Explicit completion override.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionMutation.
+    - `CcbResult`: result `value` is a CcbMissionMutation.
 
 <!-- ccb-lua-function:CcbMissionsApi.definition -->
 #### `CcbMissionsApi.definition(id)` {#ccbmissionsapi-definition}
@@ -7928,9 +7928,9 @@ Perform the complete operation on `CcbMissionsApi`.
 Perform the definition operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;mission&gt;
+    - `id` (`GameId`, **required**): GameId&lt;mission&gt;
 - **Returns**
-  - `table`: Detached mission definition.
+    - `table`: Detached mission definition.
 
 <!-- ccb-lua-function:CcbMissionsApi.definitions -->
 #### `CcbMissionsApi.definitions(options)` {#ccbmissionsapi-definitions}
@@ -7938,9 +7938,9 @@ Perform the definition operation on `CcbMissionsApi`.
 Perform the definitions operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `options` (`CcbMissionQueryOptions`, optional): `offset`, `limit`, and `status`; definitions are detached and bounded.
+    - `options` (`CcbMissionQueryOptions`, optional): `offset`, `limit`, and `status`; definitions are detached and bounded.
 - **Returns**
-  - `table`
+    - `table`
 
 <!-- ccb-lua-function:CcbMissionsApi.fail -->
 #### `CcbMissionsApi.fail(owner, token)` {#ccbmissionsapi-fail}
@@ -7948,10 +7948,10 @@ Perform the definitions operation on `CcbMissionsApi`.
 Perform the fail operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact avatar owner.
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `owner` (`GameHandle`, **required**): Exact avatar owner.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionMutation.
+    - `CcbResult`: result `value` is a CcbMissionMutation.
 
 <!-- ccb-lua-function:CcbMissionsApi.finish -->
 #### `CcbMissionsApi.finish(owner, token)` {#ccbmissionsapi-finish}
@@ -7959,10 +7959,10 @@ Perform the fail operation on `CcbMissionsApi`.
 Perform the finish operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact live Character owner.
-  - `token` (`MissionToken`, **required**): Exact active mission instance.
+    - `owner` (`GameHandle`, **required**): Exact live Character owner.
+    - `token` (`MissionToken`, **required**): Exact active mission instance.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionMutation; wraps up without querying goal completion, like native finish_mission success.
+    - `CcbResult`: result `value` is a CcbMissionMutation; wraps up without querying goal completion, like native finish_mission success.
 
 <!-- ccb-lua-function:CcbMissionsApi.get -->
 #### `CcbMissionsApi.get(token)` {#ccbmissionsapi-get}
@@ -7970,9 +7970,9 @@ Perform the finish operation on `CcbMissionsApi`.
 Perform the get operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionSnapshot.
+    - `CcbResult`: result `value` is a CcbMissionSnapshot.
 
 <!-- ccb-lua-function:CcbMissionsApi.has_active -->
 #### `CcbMissionsApi.has_active(owner, id)` {#ccbmissionsapi-has_active}
@@ -7980,10 +7980,10 @@ Perform the get operation on `CcbMissionsApi`.
 Perform the has active operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact live Avatar or NPC owner.
-  - `id` (`GameId`, **required**): GameId&lt;mission&gt;
+    - `owner` (`GameHandle`, **required**): Exact live Avatar or NPC owner.
+    - `id` (`GameId`, **required**): GameId&lt;mission&gt;
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbMissionsApi.is_complete -->
 #### `CcbMissionsApi.is_complete(owner, token, npc_id)` {#ccbmissionsapi-is_complete}
@@ -7991,11 +7991,11 @@ Perform the has active operation on `CcbMissionsApi`.
 Perform the is complete operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact avatar owner.
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
-  - `npc_id` (`integer`, optional): Explicit mission-giver id used by the native goal check.
+    - `owner` (`GameHandle`, **required**): Exact avatar owner.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `npc_id` (`integer`, optional): Explicit mission-giver id used by the native goal check.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbMissionsApi.list -->
 #### `CcbMissionsApi.list(owner, options)` {#ccbmissionsapi-list}
@@ -8003,10 +8003,10 @@ Perform the is complete operation on `CcbMissionsApi`.
 Perform the list operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact avatar owner; no ambient avatar is selected.
-  - `options` (`CcbMissionQueryOptions`, optional): `offset`, `limit`, and `status`.
+    - `owner` (`GameHandle`, **required**): Exact avatar owner; no ambient avatar is selected.
+    - `options` (`CcbMissionQueryOptions`, optional): `offset`, `limit`, and `status`.
 - **Returns**
-  - `CcbMissionPage`
+    - `CcbMissionPage`
 
 <!-- ccb-lua-function:CcbMissionsApi.random_definition -->
 #### `CcbMissionsApi.random_definition(origin, position)` {#ccbmissionsapi-random_definition}
@@ -8014,10 +8014,10 @@ Perform the list operation on `CcbMissionsApi`.
 Perform the random definition operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `origin` (`GameEnum`, **required**): GameEnum&lt;MissionOrigin&gt;
-  - `position` (`TripointCoord`, **required**): Absolute overmap-terrain position.
+    - `origin` (`GameEnum`, **required**): GameEnum&lt;MissionOrigin&gt;
+    - `position` (`TripointCoord`, **required**): Absolute overmap-terrain position.
 - **Returns**
-  - `CcbResult`: result `value` is GameId&lt;mission&gt;.
+    - `CcbResult`: result `value` is GameId&lt;mission&gt;.
 
 <!-- ccb-lua-function:CcbMissionsApi.reserve -->
 #### `CcbMissionsApi.reserve(id, npc_id)` {#ccbmissionsapi-reserve}
@@ -8025,10 +8025,10 @@ Perform the random definition operation on `CcbMissionsApi`.
 Perform the reserve operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;mission&gt;
-  - `npc_id` (`integer`, optional): Mission giver id, or nil when there is no giver.
+    - `id` (`GameId`, **required**): GameId&lt;mission&gt;
+    - `npc_id` (`integer`, optional): Mission giver id, or nil when there is no giver.
 - **Returns**
-  - `CcbResult`: result `value` is a reserved CcbMissionSnapshot.
+    - `CcbResult`: result `value` is a reserved CcbMissionSnapshot.
 
 <!-- ccb-lua-function:CcbMissionsApi.reserve_random -->
 #### `CcbMissionsApi.reserve_random(origin, position, npc_id)` {#ccbmissionsapi-reserve_random}
@@ -8036,11 +8036,11 @@ Perform the reserve operation on `CcbMissionsApi`.
 Perform the reserve random operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `origin` (`GameEnum`, **required**): GameEnum&lt;MissionOrigin&gt;
-  - `position` (`TripointCoord`, **required**): Absolute overmap-terrain position.
-  - `npc_id` (`integer`, optional): Mission giver id, or nil when there is no giver.
+    - `origin` (`GameEnum`, **required**): GameEnum&lt;MissionOrigin&gt;
+    - `position` (`TripointCoord`, **required**): Absolute overmap-terrain position.
+    - `npc_id` (`integer`, optional): Mission giver id, or nil when there is no giver.
 - **Returns**
-  - `CcbResult`: result `value` is a reserved CcbMissionSnapshot.
+    - `CcbResult`: result `value` is a reserved CcbMissionSnapshot.
 
 <!-- ccb-lua-function:CcbMissionsApi.select -->
 #### `CcbMissionsApi.select(owner, token)` {#ccbmissionsapi-select}
@@ -8048,10 +8048,10 @@ Perform the reserve random operation on `CcbMissionsApi`.
 Perform the select operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact avatar owner.
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `owner` (`GameHandle`, **required**): Exact avatar owner.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionSnapshot.
+    - `CcbResult`: result `value` is a CcbMissionSnapshot.
 
 <!-- ccb-lua-function:CcbMissionsApi.selected -->
 #### `CcbMissionsApi.selected(owner)` {#ccbmissionsapi-selected}
@@ -8059,9 +8059,9 @@ Perform the select operation on `CcbMissionsApi`.
 Perform the selected operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact avatar owner; no ambient current mission is selected.
+    - `owner` (`GameHandle`, **required**): Exact avatar owner; no ambient current mission is selected.
 - **Returns**
-  - `CcbResult`: result `value` is the owner's selected mission snapshot.
+    - `CcbResult`: result `value` is the owner's selected mission snapshot.
 
 <!-- ccb-lua-function:CcbMissionsApi.set_deadline -->
 #### `CcbMissionsApi.set_deadline(token, deadline)` {#ccbmissionsapi-set_deadline}
@@ -8069,10 +8069,10 @@ Perform the selected operation on `CcbMissionsApi`.
 Perform the set deadline operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
-  - `deadline` (`TimePoint`, optional): Value for deadline.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `deadline` (`TimePoint`, optional): Value for deadline.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionMutation.
+    - `CcbResult`: result `value` is a CcbMissionMutation.
 
 <!-- ccb-lua-function:CcbMissionsApi.set_target -->
 #### `CcbMissionsApi.set_target(owner, token, position)` {#ccbmissionsapi-set_target}
@@ -8080,11 +8080,11 @@ Perform the set deadline operation on `CcbMissionsApi`.
 Perform the set target operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact Character holding the active mission.
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
-  - `position` (`TripointCoord`, **required**): Absolute overmap-terrain target.
+    - `owner` (`GameHandle`, **required**): Exact Character holding the active mission.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `position` (`TripointCoord`, **required**): Absolute overmap-terrain target.
 - **Returns**
-  - `CcbResult`: result `value` is the assigned target position.
+    - `CcbResult`: result `value` is the assigned target position.
 
 <!-- ccb-lua-function:CcbMissionsApi.step_complete -->
 #### `CcbMissionsApi.step_complete(owner, token, step)` {#ccbmissionsapi-step_complete}
@@ -8092,11 +8092,11 @@ Perform the set target operation on `CcbMissionsApi`.
 Perform the step complete operation on `CcbMissionsApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle`, **required**): Exact avatar owner.
-  - `token` (`MissionToken`, **required**): Exact mission-instance token.
-  - `step` (`integer`, **required**): Bounded native step.
+    - `owner` (`GameHandle`, **required**): Exact avatar owner.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token.
+    - `step` (`integer`, **required**): Bounded native step.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbMissionMutation.
+    - `CcbResult`: result `value` is a CcbMissionMutation.
 
 ### CcbModsApi
 
@@ -8113,9 +8113,9 @@ Data structure for ccb mods api.
 Perform the active operation on `CcbModsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string[]`: Active mod identifiers in load order.
+    - `string[]`: Active mod identifiers in load order.
 
 <!-- ccb-lua-function:CcbModsApi.is_active -->
 #### `CcbModsApi.is_active(id)` {#ccbmodsapi-is_active}
@@ -8123,9 +8123,9 @@ Perform the active operation on `CcbModsApi`.
 Perform the is active operation on `CcbModsApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Mod identifier.
+    - `id` (`string`, **required**): Mod identifier.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 ### CcbMonsterDeathOptions
 
@@ -8219,11 +8219,11 @@ Data structure for ccb monsters api.
 Cast a native fake spell from a live monster. With no target, use the caster's tile.
 
 - **Parameters**
-  - `monster` (`GameHandle`, **required**): Exact live Monster.
-  - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `options` (`CcbCharacterCastSpellOptions`, optional): Value for options.
+    - `monster` (`GameHandle`, **required**): Exact live Monster.
+    - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `options` (`CcbCharacterCastSpellOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbMonstersApi.count_groups_nearby -->
 #### `CcbMonstersApi.count_groups_nearby(origin, groups, options)` {#ccbmonstersapi-count_groups_nearby}
@@ -8231,11 +8231,11 @@ Cast a native fake spell from a live monster. With no target, use the caster's t
 Perform the count groups nearby operation on `CcbMonstersApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Absolute map-square center.
-  - `groups` (`GameId|GameId[]`, **required**): Single GameId&lt;monster_group&gt; or dense array of monster group IDs.
-  - `options` (`CcbNearbyMonsterCountOptions`, optional): Value for options.
+    - `origin` (`TripointCoord`, **required**): Absolute map-square center.
+    - `groups` (`GameId|GameId[]`, **required**): Single GameId&lt;monster_group&gt; or dense array of monster group IDs.
+    - `options` (`CcbNearbyMonsterCountOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is the matching monster count.
+    - `CcbResult`: result `value` is the matching monster count.
 
 <!-- ccb-lua-function:CcbMonstersApi.count_nearby -->
 #### `CcbMonstersApi.count_nearby(origin, ids, options)` {#ccbmonstersapi-count_nearby}
@@ -8243,11 +8243,11 @@ Perform the count groups nearby operation on `CcbMonstersApi`.
 Count the complete native creature selection without pagination. Nil/empty IDs match every monster type.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Absolute map-square center.
-  - `ids` (`GameId[]`, optional): Dense array of at most 256 registered GameId&lt;monster&gt; values.
-  - `options` (`CcbNearbyMonsterCountOptions`, optional): Value for options.
+    - `origin` (`TripointCoord`, **required**): Absolute map-square center.
+    - `ids` (`GameId[]`, optional): Dense array of at most 256 registered GameId&lt;monster&gt; values.
+    - `options` (`CcbNearbyMonsterCountOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result value is the native selected count.
+    - `CcbResult`: result value is the native selected count.
 
 <!-- ccb-lua-function:CcbMonstersApi.count_species_nearby -->
 #### `CcbMonstersApi.count_species_nearby(origin, species, options)` {#ccbmonstersapi-count_species_nearby}
@@ -8255,11 +8255,11 @@ Count the complete native creature selection without pagination. Nil/empty IDs m
 Perform the count species nearby operation on `CcbMonstersApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Absolute map-square center.
-  - `species` (`GameId|GameId[]`, **required**): Single GameId&lt;species&gt; or dense array of species IDs.
-  - `options` (`CcbNearbyMonsterCountOptions`, optional): Value for options.
+    - `origin` (`TripointCoord`, **required**): Absolute map-square center.
+    - `species` (`GameId|GameId[]`, **required**): Single GameId&lt;species&gt; or dense array of species IDs.
+    - `options` (`CcbNearbyMonsterCountOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is the matching monster count.
+    - `CcbResult`: result `value` is the matching monster count.
 
 <!-- ccb-lua-function:CcbMonstersApi.die -->
 #### `CcbMonstersApi.die(monster, options)` {#ccbmonstersapi-die}
@@ -8267,10 +8267,10 @@ Perform the count species nearby operation on `CcbMonstersApi`.
 Enter native Monster death, including its native death callbacks and events. Storage is retained until the detached result is produced, even if a death callback removes it from the scene.
 
 - **Parameters**
-  - `monster` (`GameHandle`, **required**): Exact live Monster belonging to the active native scene.
-  - `options` (`CcbMonsterDeathOptions`, optional): Value for options.
+    - `monster` (`GameHandle`, **required**): Exact live Monster belonging to the active native scene.
+    - `options` (`CcbMonsterDeathOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result value contains dead, changed and the explicitly requested flags; no removed Monster handle is fabricated.
+    - `CcbResult`: result value contains dead, changed and the explicitly requested flags; no removed Monster handle is fabricated.
 
 <!-- ccb-lua-function:CcbMonstersApi.modify_disposition -->
 #### `CcbMonstersApi.modify_disposition(monster, deltas)` {#ccbmonstersapi-modify_disposition}
@@ -8278,10 +8278,10 @@ Enter native Monster death, including its native death callbacks and events. Sto
 Perform the modify disposition operation on `CcbMonstersApi`.
 
 - **Parameters**
-  - `monster` (`GameHandle`, **required**): Exact live monster.
-  - `deltas` (`CcbMonsterDispositionOptions`, **required**): Signed anger, morale, and friendly deltas.
+    - `monster` (`GameHandle`, **required**): Exact live monster.
+    - `deltas` (`CcbMonsterDispositionOptions`, **required**): Signed anger, morale, and friendly deltas.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbMonstersApi.nearby -->
 #### `CcbMonstersApi.nearby(origin, radius, ids)` {#ccbmonstersapi-nearby}
@@ -8289,11 +8289,11 @@ Perform the modify disposition operation on `CcbMonstersApi`.
 Return live monsters on the origin's z-level in native tracker order.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Absolute map-square center.
-  - `radius` (`integer`, **required**): Native game distance in 0..1000.
-  - `ids` (`GameId[]`, optional): Dense array of at most 256 registered GameId&lt;monster&gt; values. Nil or empty matches all.
+    - `origin` (`TripointCoord`, **required**): Absolute map-square center.
+    - `radius` (`integer`, **required**): Native game distance in 0..1000.
+    - `ids` (`GameId[]`, optional): Dense array of at most 256 registered GameId&lt;monster&gt; values. Nil or empty matches all.
 - **Returns**
-  - `CcbNearbyMonstersResult`: result
+    - `CcbNearbyMonstersResult`: result
 
 <!-- ccb-lua-function:CcbMonstersApi.seeing_position -->
 #### `CcbMonstersApi.seeing_position(position, radius)` {#ccbmonstersapi-seeing_position}
@@ -8301,10 +8301,10 @@ Return live monsters on the origin's z-level in native tracker order.
 Return same-z monsters that can see the tile, in native creature iteration order.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square position.
-  - `radius` (`integer`, **required**): Native distance, 0 through 1000.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position.
+    - `radius` (`integer`, **required**): Native distance, 0 through 1000.
 - **Returns**
-  - `GameHandle[]`: monsters
+    - `GameHandle[]`: monsters
 
 <!-- ccb-lua-function:CcbMonstersApi.set_disposition -->
 #### `CcbMonstersApi.set_disposition(monster, values)` {#ccbmonstersapi-set_disposition}
@@ -8312,10 +8312,10 @@ Return same-z monsters that can see the tile, in native creature iteration order
 Perform the set disposition operation on `CcbMonstersApi`.
 
 - **Parameters**
-  - `monster` (`GameHandle`, **required**): Exact live monster.
-  - `values` (`CcbMonsterDispositionOptions`, **required**): Value for values.
+    - `monster` (`GameHandle`, **required**): Exact live monster.
+    - `values` (`CcbMonsterDispositionOptions`, **required**): Value for values.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbMonstersApi.set_friendly -->
 #### `CcbMonstersApi.set_friendly(monster, friendly)` {#ccbmonstersapi-set_friendly}
@@ -8323,10 +8323,10 @@ Perform the set disposition operation on `CcbMonstersApi`.
 Perform the set friendly operation on `CcbMonstersApi`.
 
 - **Parameters**
-  - `monster` (`GameHandle`, **required**): Exact live monster.
-  - `friendly` (`boolean`, **required**): True sets permanent friendliness (-1); false sets 0.
+    - `monster` (`GameHandle`, **required**): Exact live monster.
+    - `friendly` (`boolean`, **required**): True sets permanent friendliness (-1); false sets 0.
 - **Returns**
-  - `CcbResult`: result
+    - `CcbResult`: result
 
 <!-- ccb-lua-function:CcbMonstersApi.set_hp -->
 #### `CcbMonstersApi.set_hp(monster, hp)` {#ccbmonstersapi-set_hp}
@@ -8334,10 +8334,10 @@ Perform the set friendly operation on `CcbMonstersApi`.
 Assign raw aggregate monster HP through the native setter, without clamping or running healing effects.
 
 - **Parameters**
-  - `monster` (`GameHandle`, **required**): Exact live Monster.
-  - `hp` (`integer`, **required**): Native signed integer.
+    - `monster` (`GameHandle`, **required**): Exact live Monster.
+    - `hp` (`integer`, **required**): Native signed integer.
 - **Returns**
-  - `CcbResult`: result The assigned HP.
+    - `CcbResult`: result The assigned HP.
 
 <!-- ccb-lua-function:CcbMonstersApi.set_summon -->
 #### `CcbMonstersApi.set_summon(monster, lifespan, summoner, temporary_drop_items)` {#ccbmonstersapi-set_summon}
@@ -8345,12 +8345,12 @@ Assign raw aggregate monster HP through the native setter, without clamping or r
 Perform the set summon operation on `CcbMonstersApi`.
 
 - **Parameters**
-  - `monster` (`GameHandle`, **required**): Exact live monster.
-  - `lifespan` (`TimeDuration`, **required**): Summon lifespan duration.
-  - `summoner` (`GameHandle`, optional): Optional summoner Creature handle.
-  - `temporary_drop_items` (`boolean`, optional): Whether the temporary summon drops items/corpse on death.
+    - `monster` (`GameHandle`, **required**): Exact live monster.
+    - `lifespan` (`TimeDuration`, **required**): Summon lifespan duration.
+    - `summoner` (`GameHandle`, optional): Optional summoner Creature handle.
+    - `temporary_drop_items` (`boolean`, optional): Whether the temporary summon drops items/corpse on death.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbMonstersApi.type_has_flag -->
 #### `CcbMonstersApi.type_has_flag(monster_type, flag)` {#ccbmonstersapi-type_has_flag}
@@ -8358,10 +8358,10 @@ Perform the set summon operation on `CcbMonstersApi`.
 Read a flag from the registered monster type, including after the individual monster's death.
 
 - **Parameters**
-  - `monster_type` (`GameId`, **required**): GameId&lt;monster&gt;.
-  - `flag` (`GameId`, **required**): GameId&lt;monster_flag&gt;.
+    - `monster_type` (`GameId`, **required**): GameId&lt;monster&gt;.
+    - `flag` (`GameId`, **required**): GameId&lt;monster_flag&gt;.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 ### CcbMoraleAddOptions
 
@@ -8393,13 +8393,13 @@ Data structure for ccb morale api.
 Add morale to the explicit Character, preserving native caps, stacking and decay.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Value for character.
-  - `morale` (`GameId`, **required**): GameId&lt;morale&gt;.
-  - `bonus` (`integer`, **required**): Native signed 32-bit amount.
-  - `max_bonus` (`integer`, **required**): Native signed 32-bit cap.
-  - `options` (`CcbMoraleAddOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Value for character.
+    - `morale` (`GameId`, **required**): GameId&lt;morale&gt;.
+    - `bonus` (`integer`, **required**): Native signed 32-bit amount.
+    - `max_bonus` (`integer`, **required**): Native signed 32-bit cap.
+    - `options` (`CcbMoraleAddOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` contains before, after and changed.
+    - `CcbResult`: result `value` contains before, after and changed.
 
 <!-- ccb-lua-function:CcbMoraleApi.remove -->
 #### `CcbMoraleApi.remove(character, morale)` {#ccbmoraleapi-remove}
@@ -8407,10 +8407,10 @@ Add morale to the explicit Character, preserving native caps, stacking and decay
 Remove one morale type. Repeated removal has no further effect.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Value for character.
-  - `morale` (`GameId`, **required**): GameId&lt;morale&gt;.
+    - `character` (`GameHandle`, **required**): Value for character.
+    - `morale` (`GameId`, **required**): GameId&lt;morale&gt;.
 - **Returns**
-  - `CcbResult`: result `value` contains before, after and changed.
+    - `CcbResult`: result `value` contains before, after and changed.
 
 ### CcbMovementModesSnapshot
 
@@ -8584,12 +8584,12 @@ Data structure for ccb mutations api.
 Count native mutation-category entries. With owned_only, count the Character's held mutations.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
-  - `category` (`GameId`, **required**): GameId&lt;mutation_category&gt;.
-  - `count_type` (`"POSITIVE"|"NEGATIVE"|"ALL"`, optional): Defaults to ALL.
-  - `owned_only` (`boolean`, optional): Count currently held mutations rather than all entries in the category; defaults to false.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `category` (`GameId`, **required**): GameId&lt;mutation_category&gt;.
+    - `count_type` (`"POSITIVE"|"NEGATIVE"|"ALL"`, optional): Defaults to ALL.
+    - `owned_only` (`boolean`, optional): Count currently held mutations rather than all entries in the category; defaults to false.
 - **Returns**
-  - `CcbResult`: result `value` is the native mutation count.
+    - `CcbResult`: result `value` is the native mutation count.
 
 <!-- ccb-lua-function:CcbMutationsApi.definition -->
 #### `CcbMutationsApi.definition(id)` {#ccbmutationsapi-definition}
@@ -8597,9 +8597,9 @@ Count native mutation-category entries. With owned_only, count the Character's h
 Perform the definition operation on `CcbMutationsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;mutation&gt;.
 - **Returns**
-  - `table`: Detached mutation definition snapshot.
+    - `table`: Detached mutation definition snapshot.
 
 <!-- ccb-lua-function:CcbMutationsApi.definitions -->
 #### `CcbMutationsApi.definitions(options)` {#ccbmutationsapi-definitions}
@@ -8607,9 +8607,9 @@ Perform the definition operation on `CcbMutationsApi`.
 Read detached mutation definitions in pages, optionally preserving native registry order.
 
 - **Parameters**
-  - `options` (`CcbMutationDefinitionQuery`, optional): Value for options.
+    - `options` (`CcbMutationDefinitionQuery`, optional): Value for options.
 - **Returns**
-  - `table`: page Contains items, total, offset, limit, returned and has_more; each item has a mutation GameId in id.
+    - `table`: page Contains items, total, offset, limit, returned and has_more; each item has a mutation GameId in id.
 
 <!-- ccb-lua-function:CcbMutationsApi.erase -->
 #### `CcbMutationsApi.erase(character, mutation)` {#ccbmutationsapi-erase}
@@ -8617,10 +8617,10 @@ Read detached mutation definitions in pages, optionally preserving native regist
 Clear native mutation state, retaining base-trait bookkeeping and adding no loss event. An absent mutation is accepted; native unset hooks and cache updates still run as applicable.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
 - **Returns**
-  - `CcbResult`: result `value` contains existed, present and base_trait.
+    - `CcbResult`: result `value` contains existed, present and base_trait.
 
 <!-- ccb-lua-function:CcbMutationsApi.get -->
 #### `CcbMutationsApi.get(character, id)` {#ccbmutationsapi-get}
@@ -8628,10 +8628,10 @@ Clear native mutation state, retaining base-trait bookkeeping and adding no loss
 Perform the get operation on `CcbMutationsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
-  - `id` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `id` (`GameId`, **required**): GameId&lt;mutation&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is a detached mutation state snapshot.
+    - `CcbResult`: result `value` is a detached mutation state snapshot.
 
 <!-- ccb-lua-function:CcbMutationsApi.grant -->
 #### `CcbMutationsApi.grant(character, mutation, variant)` {#ccbmutationsapi-grant}
@@ -8639,11 +8639,11 @@ Perform the get operation on `CcbMutationsApi`.
 Grant a new permanent mutation without clearing other mutations sharing its types. An existing mutation returns already_present; success emits gains_mutation.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
-  - `variant` (`string`, optional): Optional known variant id.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `variant` (`string`, optional): Optional known variant id.
 - **Returns**
-  - `CcbResult`: result `value` is a detached mutation state snapshot.
+    - `CcbResult`: result `value` is a detached mutation state snapshot.
 
 <!-- ccb-lua-function:CcbMutationsApi.has -->
 #### `CcbMutationsApi.has(character, mutation)` {#ccbmutationsapi-has}
@@ -8651,10 +8651,10 @@ Grant a new permanent mutation without clearing other mutations sharing its type
 Read whether the explicit Character has a mutation; compose multiple queries with Lua `or`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbMutationsApi.has_id_text -->
 #### `CcbMutationsApi.has_id_text(character, id_text)` {#ccbmutationsapi-has_id_text}
@@ -8662,10 +8662,10 @@ Read whether the explicit Character has a mutation; compose multiple queries wit
 Read a Character's mutation cache by the exact native ID text used by native `has_trait` and `has_any_trait` predicates. Unknown text returns false like Character::has_trait. Long and control-containing text is passed through unchanged.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
-  - `id_text` (`string`, **required**): Raw native mutation ID text; no GameId length or character validation is applied.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `id_text` (`string`, **required**): Raw native mutation ID text; no GameId length or character validation is applied.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbMutationsApi.invoke_activation -->
 #### `CcbMutationsApi.invoke_activation(character, mutation, active)` {#ccbmutationsapi-invoke_activation}
@@ -8673,11 +8673,11 @@ Read a Character's mutation cache by the exact native ID text used by native `ha
 Invoke the native activation/deactivation action, including repeat costs, transforms and callbacks. Does not require a permanent or activatable trait. The native action may create cached mutation state.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
-  - `active` (`boolean`, **required**): true invokes activation; false invokes deactivation.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `active` (`boolean`, **required**): true invokes activation; false invokes deactivation.
 - **Returns**
-  - `CcbResult`: result `value` contains resulting present and active flags.
+    - `CcbResult`: result `value` contains resulting present and active flags.
 
 <!-- ccb-lua-function:CcbMutationsApi.is_purifiable -->
 #### `CcbMutationsApi.is_purifiable(character, mutation)` {#ccbmutationsapi-is_purifiable}
@@ -8685,10 +8685,10 @@ Invoke the native activation/deactivation action, including repeat costs, transf
 Read the explicit Character's current purifiability, including intrinsic overrides. This is not the static mutation definition's purifiable flag.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is boolean; stale handles return an error envelope.
+    - `CcbResult`: result `value` is boolean; stale handles return an error envelope.
 
 <!-- ccb-lua-function:CcbMutationsApi.is_purifiable_id_text -->
 #### `CcbMutationsApi.is_purifiable_id_text(character, id_text)` {#ccbmutationsapi-is_purifiable_id_text}
@@ -8696,10 +8696,10 @@ Read the explicit Character's current purifiability, including intrinsic overrid
 Read purifiability with the exact native ID text used by EOC conditions. Unknown text returns false; long and control-containing text passes through unchanged. This includes the definition flag and the Character's intrinsic override.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
-  - `id_text` (`string`, **required**): Raw native mutation ID text, without GameId validation.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `id_text` (`string`, **required**): Raw native mutation ID text, without GameId validation.
 - **Returns**
-  - `CcbResult`: result `value` is boolean; stale handles return an error envelope.
+    - `CcbResult`: result `value` is boolean; stale handles return an error envelope.
 
 <!-- ccb-lua-function:CcbMutationsApi.is_visible_to -->
 #### `CcbMutationsApi.is_visible_to(observed, observer, mutation)` {#ccbmutationsapi-is_visible_to}
@@ -8707,11 +8707,11 @@ Read purifiability with the exact native ID text used by EOC conditions. Unknown
 Check a mutation's visibility to the explicit observer, including the native visibility threshold.
 
 - **Parameters**
-  - `observed` (`GameHandle`, **required**): Character whose mutation is inspected.
-  - `observer` (`GameHandle`, **required**): Character performing the observation.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `observed` (`GameHandle`, **required**): Character whose mutation is inspected.
+    - `observer` (`GameHandle`, **required**): Character performing the observation.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbMutationsApi.list -->
 #### `CcbMutationsApi.list(character, options)` {#ccbmutationsapi-list}
@@ -8719,10 +8719,10 @@ Check a mutation's visibility to the explicit observer, including the native vis
 Perform the list operation on `CcbMutationsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
-  - `options` (`CcbMutationStateQueryOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `options` (`CcbMutationStateQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of active mutation state snapshots.
+    - `CcbResult`: result `value` is a bounded page of active mutation state snapshots.
 
 <!-- ccb-lua-function:CcbMutationsApi.mutate -->
 #### `CcbMutationsApi.mutate(character, true_random_chance, use_vitamins)` {#ccbmutationsapi-mutate}
@@ -8730,11 +8730,11 @@ Perform the list operation on `CcbMutationsApi`.
 Invoke native random mutation selection for the explicit Character.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `true_random_chance` (`integer`, optional): Non-negative chance from 0 through 1000000; defaults to 0.
-  - `use_vitamins` (`boolean`, optional): Defaults to true.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `true_random_chance` (`integer`, optional): Non-negative chance from 0 through 1000000; defaults to 0.
+    - `use_vitamins` (`boolean`, optional): Defaults to true.
 - **Returns**
-  - `CcbResult`: result `value` contains changed, before_count and after_count.
+    - `CcbResult`: result `value` contains changed, before_count and after_count.
 
 <!-- ccb-lua-function:CcbMutationsApi.mutate_category -->
 #### `CcbMutationsApi.mutate_category(character, category, use_vitamins, true_random)` {#ccbmutationsapi-mutate_category}
@@ -8742,12 +8742,12 @@ Invoke native random mutation selection for the explicit Character.
 Invoke native category mutation selection for the explicit Character.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `category` (`GameId`, optional): GameId&lt;mutation_category&gt;; nil selects any category.
-  - `use_vitamins` (`boolean`, optional): Defaults to true.
-  - `true_random` (`boolean`, optional): Defaults to false.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `category` (`GameId`, optional): GameId&lt;mutation_category&gt;; nil selects any category.
+    - `use_vitamins` (`boolean`, optional): Defaults to true.
+    - `true_random` (`boolean`, optional): Defaults to false.
 - **Returns**
-  - `CcbResult`: result `value` contains changed, before_count and after_count.
+    - `CcbResult`: result `value` contains changed, before_count and after_count.
 
 <!-- ccb-lua-function:CcbMutationsApi.mutate_towards -->
 #### `CcbMutationsApi.mutate_towards(character, mutation, category, use_vitamins)` {#ccbmutationsapi-mutate_towards}
@@ -8755,12 +8755,12 @@ Invoke native category mutation selection for the explicit Character.
 Mutate the explicit Character toward a permanent mutation using native rules.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `mutation` (`GameId`, **required**): Valid GameId&lt;mutation&gt;.
-  - `category` (`GameId`, optional): Optional GameId&lt;mutation_category&gt;; nil uses native default category selection.
-  - `use_vitamins` (`boolean`, optional): Defaults to true.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `mutation` (`GameId`, **required**): Valid GameId&lt;mutation&gt;.
+    - `category` (`GameId`, optional): Optional GameId&lt;mutation_category&gt;; nil uses native default category selection.
+    - `use_vitamins` (`boolean`, optional): Defaults to true.
 - **Returns**
-  - `CcbResult`: result `value` contains changed, before_count, after_count and accepted.
+    - `CcbResult`: result `value` contains changed, before_count, after_count and accepted.
 
 <!-- ccb-lua-function:CcbMutationsApi.remove -->
 #### `CcbMutationsApi.remove(character, mutation)` {#ccbmutationsapi-remove}
@@ -8768,10 +8768,10 @@ Mutate the explicit Character toward a permanent mutation using native rules.
 Remove a permanent mutation and synchronize base-trait bookkeeping and native events. An absent permanent mutation returns not_permanent. This is not legacy unset_mutation semantics.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
 - **Returns**
-  - `CcbResult`: result `value` contains the removed snapshot and remaining present flag.
+    - `CcbResult`: result `value` contains the removed snapshot and remaining present flag.
 
 <!-- ccb-lua-function:CcbMutationsApi.remove_category -->
 #### `CcbMutationsApi.remove_category(character, category)` {#ccbmutationsapi-remove_category}
@@ -8779,10 +8779,10 @@ Remove a permanent mutation and synchronize base-trait bookkeeping and native ev
 Remove all mutations of a category using native unset semantics, without purifier downgrades.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `category` (`GameId`, **required**): Valid GameId&lt;mutation_category&gt;.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `category` (`GameId`, **required**): Valid GameId&lt;mutation_category&gt;.
 - **Returns**
-  - `CcbResult`: result `value` contains category, removed GameId&lt;mutation&gt;[] and removed_count.
+    - `CcbResult`: result `value` contains category, removed GameId&lt;mutation&gt;[] and removed_count.
 
 <!-- ccb-lua-function:CcbMutationsApi.remove_type -->
 #### `CcbMutationsApi.remove_type(character, mutation_type)` {#ccbmutationsapi-remove_type}
@@ -8790,10 +8790,10 @@ Remove all mutations of a category using native unset semantics, without purifie
 Remove all mutations of a type from the explicit avatar or NPC; runtime-callback write only. Uses native unset semantics, without purifier downgrades or restoring prerequisites. Unknown types succeed with an empty result. Invalid types raise invalid_argument; expired, wrong-kind or stale handles return the normal GameHandle error envelope.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact Character handle.
-  - `mutation_type` (`string`, **required**): Nonempty, NUL-free mutation type, at most 256 bytes.
+    - `character` (`GameHandle`, **required**): Exact Character handle.
+    - `mutation_type` (`string`, **required**): Nonempty, NUL-free mutation type, at most 256 bytes.
 - **Returns**
-  - `CcbResult`: result `value` is CcbMutationTypeRemoval.
+    - `CcbResult`: result `value` is CcbMutationTypeRemoval.
 
 <!-- ccb-lua-function:CcbMutationsApi.replace -->
 #### `CcbMutationsApi.replace(character, mutation, variant)` {#ccbmutationsapi-replace}
@@ -8801,11 +8801,11 @@ Remove all mutations of a type from the explicit avatar or NPC; runtime-callback
 Replace other mutations sharing any type, then apply the requested mutation using native set semantics. Keeps base-trait bookkeeping and adds no gain/loss events; native hooks still apply.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
-  - `variant` (`string`, optional): Native variant selection; unknown or omitted variants use native fallback.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `variant` (`string`, optional): Native variant selection; unknown or omitted variants use native fallback.
 - **Returns**
-  - `CcbResult`: result `value` contains present and variant.
+    - `CcbResult`: result `value` contains present and variant.
 
 <!-- ccb-lua-function:CcbMutationsApi.set_active -->
 #### `CcbMutationsApi.set_active(character, mutation, active, retrigger)` {#ccbmutationsapi-set_active}
@@ -8813,12 +8813,12 @@ Replace other mutations sharing any type, then apply the requested mutation usin
 Request an activatable permanent mutation's state, skipping an already-satisfied state. Not-permanent or non-activatable mutations return errors; accepted indicates the resulting state.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
-  - `active` (`boolean`, **required**): Value for active.
-  - `retrigger` (`boolean`, optional): Invoke activation/deactivation again even if already in the requested state; defaults to false. Repeated calls may consume resources or run callbacks.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle; runtime-callback write only.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `active` (`boolean`, **required**): Value for active.
+    - `retrigger` (`boolean`, optional): Invoke activation/deactivation again even if already in the requested state; defaults to false. Repeated calls may consume resources or run callbacks.
 - **Returns**
-  - `CcbResult`: result `value` contains before, after, requested, accepted and present.
+    - `CcbResult`: result `value` contains before, after, requested, accepted and present.
 
 <!-- ccb-lua-function:CcbMutationsApi.set_purifiable -->
 #### `CcbMutationsApi.set_purifiable(character, mutation, purifiable)` {#ccbmutationsapi-set_purifiable}
@@ -8826,11 +8826,11 @@ Request an activatable permanent mutation's state, skipping an already-satisfied
 Set a present mutation's intrinsic purifiability override; runtime-callback write only. Absent mutations are unchanged. The definition's own non-purifiable flag still applies.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
-  - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
-  - `purifiable` (`boolean`, **required**): Value for purifiable.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `mutation` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `purifiable` (`boolean`, **required**): Value for purifiable.
 - **Returns**
-  - `CcbResult`: result `value` contains present, before, after and changed booleans.
+    - `CcbResult`: result `value` contains present, before, after and changed booleans.
 
 <!-- ccb-lua-function:CcbMutationsApi.set_variant -->
 #### `CcbMutationsApi.set_variant(character, id, variant)` {#ccbmutationsapi-set_variant}
@@ -8838,11 +8838,11 @@ Set a present mutation's intrinsic purifiability override; runtime-callback writ
 Perform the set variant operation on `CcbMutationsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
-  - `id` (`GameId`, **required**): GameId&lt;mutation&gt;.
-  - `variant` (`string`, **required**): Variant identifier for the mutation.
+    - `character` (`GameHandle`, **required**): Exact avatar or NPC handle.
+    - `id` (`GameId`, **required**): GameId&lt;mutation&gt;.
+    - `variant` (`string`, **required**): Variant identifier for the mutation.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbNearEarthOrbitElements
 
@@ -8920,12 +8920,12 @@ Data structure for ccb needs api.
 Perform the add morale operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `type` (`GameId`, **required**): GameId&lt;morale&gt;.
-  - `bonus` (`integer`, **required**): Morale bonus magnitude.
-  - `options` (`CcbNeedsMoraleOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `type` (`GameId`, **required**): GameId&lt;morale&gt;.
+    - `bonus` (`integer`, **required**): Morale bonus magnitude.
+    - `options` (`CcbNeedsMoraleOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.clear_morale -->
 #### `CcbNeedsApi.clear_morale(character)` {#ccbneedsapi-clear_morale}
@@ -8933,9 +8933,9 @@ Perform the add morale operation on `CcbNeedsApi`.
 Perform the clear morale operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
+    - `character` (`GameHandle`, **required**): Exact live Character.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.daily_calories -->
 #### `CcbNeedsApi.daily_calories(character, day, kind)` {#ccbneedsapi-daily_calories}
@@ -8943,11 +8943,11 @@ Perform the clear morale operation on `CcbNeedsApi`.
 Perform the daily calories operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `day` (`integer`, optional): Optional day offset.
-  - `kind` (`string`, optional): Optional calorie bucket selector.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `day` (`integer`, optional): Optional day offset.
+    - `kind` (`string`, optional): Optional calorie bucket selector.
 - **Returns**
-  - `CcbResult`: result `value` is the daily calorie snapshot.
+    - `CcbResult`: result `value` is the daily calorie snapshot.
 
 <!-- ccb-lua-function:CcbNeedsApi.fall_asleep -->
 #### `CcbNeedsApi.fall_asleep(character, duration)` {#ccbneedsapi-fall_asleep}
@@ -8955,10 +8955,10 @@ Perform the daily calories operation on `CcbNeedsApi`.
 Perform the fall asleep operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `duration` (`TimeDuration`, **required**): Native requested sleep duration.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `duration` (`TimeDuration`, **required**): Native requested sleep duration.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.fill_stomach -->
 #### `CcbNeedsApi.fill_stomach(character, capacity_fraction, calories_per_ml)` {#ccbneedsapi-fill_stomach}
@@ -8966,11 +8966,11 @@ Perform the fall asleep operation on `CcbNeedsApi`.
 Perform the fill stomach operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `capacity_fraction` (`number`, **required**): Target fraction of native stomach capacity.
-  - `calories_per_ml` (`number`, **required**): Kilocalories added per additional milliliter.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `capacity_fraction` (`number`, **required**): Target fraction of native stomach capacity.
+    - `calories_per_ml` (`number`, **required**): Kilocalories added per additional milliliter.
 - **Returns**
-  - `CcbResult`: result value is the added volume in milliliters, or zero when already full enough.
+    - `CcbResult`: result value is the added volume in milliliters, or zero when already full enough.
 
 <!-- ccb-lua-function:CcbNeedsApi.get -->
 #### `CcbNeedsApi.get(character)` {#ccbneedsapi-get}
@@ -8978,9 +8978,9 @@ Perform the fill stomach operation on `CcbNeedsApi`.
 Perform the get operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
+    - `character` (`GameHandle`, **required**): Exact live Character.
 - **Returns**
-  - `CcbResult`: result value is the detached native needs snapshot, including thirst, stamina/stamina_max, oxygen/oxygen_max and stored_kcal.
+    - `CcbResult`: result value is the detached native needs snapshot, including thirst, stamina/stamina_max, oxygen/oxygen_max and stored_kcal.
 
 <!-- ccb-lua-function:CcbNeedsApi.get_base_pain -->
 #### `CcbNeedsApi.get_base_pain(creature)` {#ccbneedsapi-get_base_pain}
@@ -8988,9 +8988,9 @@ Perform the get operation on `CcbNeedsApi`.
 Read raw base pain (`Creature::get_pain()`) excluding wound pain.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle (Character or monster).
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle (Character or monster).
 - **Returns**
-  - `CcbResult`: result `value` is integer base pain.
+    - `CcbResult`: result `value` is integer base pain.
 
 <!-- ccb-lua-function:CcbNeedsApi.get_gut_calories -->
 #### `CcbNeedsApi.get_gut_calories(character)` {#ccbneedsapi-get_gut_calories}
@@ -8998,9 +8998,9 @@ Read raw base pain (`Creature::get_pain()`) excluding wound pain.
 Perform the get gut calories operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
+    - `character` (`GameHandle`, **required**): Exact live Character.
 - **Returns**
-  - `CcbResult`: result `value` is current stomach/gut kilocalories.
+    - `CcbResult`: result `value` is current stomach/gut kilocalories.
 
 <!-- ccb-lua-function:CcbNeedsApi.get_gut_vitamin -->
 #### `CcbNeedsApi.get_gut_vitamin(character, id)` {#ccbneedsapi-get_gut_vitamin}
@@ -9008,10 +9008,10 @@ Perform the get gut calories operation on `CcbNeedsApi`.
 Perform the get gut vitamin operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is stomach/gut vitamin amount.
+    - `CcbResult`: result `value` is stomach/gut vitamin amount.
 
 <!-- ccb-lua-function:CcbNeedsApi.get_vitamin -->
 #### `CcbNeedsApi.get_vitamin(character, id)` {#ccbneedsapi-get_vitamin}
@@ -9019,10 +9019,10 @@ Perform the get gut vitamin operation on `CcbNeedsApi`.
 Perform the get vitamin operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is the current vitamin amount.
+    - `CcbResult`: result `value` is the current vitamin amount.
 
 <!-- ccb-lua-function:CcbNeedsApi.modify -->
 #### `CcbNeedsApi.modify(character, deltas)` {#ccbneedsapi-modify}
@@ -9030,10 +9030,10 @@ Perform the get vitamin operation on `CcbNeedsApi`.
 Perform the modify operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `deltas` (`CcbNeedsSetOptions`, **required**): Signed need deltas to apply.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `deltas` (`CcbNeedsSetOptions`, **required**): Signed need deltas to apply.
 - **Returns**
-  - `CcbResult`: result `value` contains before and after needs snapshots.
+    - `CcbResult`: result `value` contains before and after needs snapshots.
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_base_pain -->
 #### `CcbNeedsApi.modify_base_pain(creature, delta)` {#ccbneedsapi-modify_base_pain}
@@ -9041,10 +9041,10 @@ Perform the modify operation on `CcbNeedsApi`.
 Adjust raw base pain directly, clamping at zero.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle (Character or monster).
-  - `delta` (`integer`, **required**): Signed change to base pain.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle (Character or monster).
+    - `delta` (`integer`, **required**): Signed change to base pain.
 - **Returns**
-  - `CcbResult`: result `value` is the updated base pain.
+    - `CcbResult`: result `value` is the updated base pain.
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_calories -->
 #### `CcbNeedsApi.modify_calories(character, delta, ignore_weariness)` {#ccbneedsapi-modify_calories}
@@ -9052,11 +9052,11 @@ Adjust raw base pain directly, clamping at zero.
 Adjust stored calories through native calorie accounting.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `delta` (`integer`, **required**): Signed kilocalorie change whose multiplication by 1000 fits the native signed-int calorie unit.
-  - `ignore_weariness` (`boolean`, optional): Skip the weariness adjustment when true.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `delta` (`integer`, **required**): Signed kilocalorie change whose multiplication by 1000 fits the native signed-int calorie unit.
+    - `ignore_weariness` (`boolean`, optional): Skip the weariness adjustment when true.
 - **Returns**
-  - `CcbResult`: result `value` contains before and after needs snapshots and the applied delta.
+    - `CcbResult`: result `value` contains before and after needs snapshots and the applied delta.
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_gut_calories -->
 #### `CcbNeedsApi.modify_gut_calories(character, delta)` {#ccbneedsapi-modify_gut_calories}
@@ -9064,10 +9064,10 @@ Adjust stored calories through native calorie accounting.
 Perform the modify gut calories operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `delta` (`integer`, **required**): Signed stomach/gut kilocalories delta.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `delta` (`integer`, **required**): Signed stomach/gut kilocalories delta.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_gut_vitamin -->
 #### `CcbNeedsApi.modify_gut_vitamin(character, id, delta)` {#ccbneedsapi-modify_gut_vitamin}
@@ -9075,11 +9075,11 @@ Perform the modify gut calories operation on `CcbNeedsApi`.
 Perform the modify gut vitamin operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
-  - `delta` (`integer`, **required**): Signed stomach/gut vitamin delta.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `delta` (`integer`, **required**): Signed stomach/gut vitamin delta.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_health -->
 #### `CcbNeedsApi.modify_health(character, deltas)` {#ccbneedsapi-modify_health}
@@ -9087,10 +9087,10 @@ Perform the modify gut vitamin operation on `CcbNeedsApi`.
 Apply the supplied health adjustments through native Character setters.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `deltas` (`CcbHealthDeltas`, **required**): At least one adjustment must be supplied.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `deltas` (`CcbHealthDeltas`, **required**): At least one adjustment must be supplied.
 - **Returns**
-  - `CcbResult`: result `value` contains before and after health snapshots.
+    - `CcbResult`: result `value` contains before and after health snapshots.
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_pain -->
 #### `CcbNeedsApi.modify_pain(character, delta)` {#ccbneedsapi-modify_pain}
@@ -9098,10 +9098,10 @@ Apply the supplied health adjustments through native Character setters.
 Apply a signed pain change through native Character rules, including pain resistance.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `delta` (`integer`, **required**): Native signed-int pain change.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `delta` (`integer`, **required**): Native signed-int pain change.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_raw_pain -->
 #### `CcbNeedsApi.modify_raw_pain(character, delta)` {#ccbneedsapi-modify_raw_pain}
@@ -9109,10 +9109,10 @@ Apply a signed pain change through native Character rules, including pain resist
 Adjust raw pain through the native setter, ignoring pain resistance.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `delta` (`integer`, **required**): Signed change to raw pain.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `delta` (`integer`, **required**): Signed change to raw pain.
 - **Returns**
-  - `CcbResult`: result `value` is the updated raw pain.
+    - `CcbResult`: result `value` is the updated raw pain.
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_sleep -->
 #### `CcbNeedsApi.modify_sleep(character, adjustments)` {#ccbneedsapi-modify_sleep}
@@ -9120,10 +9120,10 @@ Adjust raw pain through the native setter, ignoring pain resistance.
 Perform the modify sleep operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `adjustments` (`CcbNeedsSleepAdjustments`, **required**): Value for adjustments.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `adjustments` (`CcbNeedsSleepAdjustments`, **required**): Value for adjustments.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.modify_vitamin -->
 #### `CcbNeedsApi.modify_vitamin(character, id, delta)` {#ccbneedsapi-modify_vitamin}
@@ -9131,11 +9131,11 @@ Perform the modify sleep operation on `CcbNeedsApi`.
 Adjust one Character's vitamin level through native clamping and daily tracking.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
-  - `delta` (`integer`, **required**): Value for delta.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `delta` (`integer`, **required**): Value for delta.
 - **Returns**
-  - `CcbResult`: result `value` contains before and after vitamin levels.
+    - `CcbResult`: result `value` contains before and after vitamin levels.
 
 <!-- ccb-lua-function:CcbNeedsApi.morale -->
 #### `CcbNeedsApi.morale(character, type)` {#ccbneedsapi-morale}
@@ -9143,10 +9143,10 @@ Adjust one Character's vitamin level through native clamping and daily tracking.
 Perform the morale operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `type` (`GameId`, optional): Optional GameId&lt;morale&gt;; omitted returns aggregate morale state.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `type` (`GameId`, optional): Optional GameId&lt;morale&gt;; omitted returns aggregate morale state.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.relieve_pain -->
 #### `CcbNeedsApi.relieve_pain(character, amount, thermal_relief, duration)` {#ccbneedsapi-relieve_pain}
@@ -9154,12 +9154,12 @@ Perform the morale operation on `CcbNeedsApi`.
 Relieve character pain using a budget that lowers base pain first and spills remainder into a thermal pain relief effect.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `amount` (`integer`, **required**): Non-negative pain relief budget.
-  - `thermal_relief` (`GameId`, **required**): GameId&lt;effect&gt; of the thermal pain relief effect.
-  - `duration` (`TimeDuration`, **required**): Duration for any applied thermal pain relief effect.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `amount` (`integer`, **required**): Non-negative pain relief budget.
+    - `thermal_relief` (`GameId`, **required**): GameId&lt;effect&gt; of the thermal pain relief effect.
+    - `duration` (`TimeDuration`, **required**): Duration for any applied thermal pain relief effect.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbNeedsApi.remove_morale -->
 #### `CcbNeedsApi.remove_morale(character, type)` {#ccbneedsapi-remove_morale}
@@ -9167,10 +9167,10 @@ Relieve character pain using a budget that lowers base pain first and spills rem
 Perform the remove morale operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `type` (`GameId`, **required**): GameId&lt;morale&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `type` (`GameId`, **required**): GameId&lt;morale&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.reset_sleep -->
 #### `CcbNeedsApi.reset_sleep(character, scope)` {#ccbneedsapi-reset_sleep}
@@ -9178,10 +9178,10 @@ Perform the remove morale operation on `CcbNeedsApi`.
 Perform the reset sleep operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `scope` (`string`, **required**): Sleep counter scope to reset ('daily', 'continuous', or 'all').
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `scope` (`string`, **required**): Sleep counter scope to reset ('daily', 'continuous', or 'all').
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.set -->
 #### `CcbNeedsApi.set(character, values)` {#ccbneedsapi-set}
@@ -9189,10 +9189,10 @@ Perform the reset sleep operation on `CcbNeedsApi`.
 Assign the supplied fields through their native setters. At least one field is required; native clamps still apply.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `values` (`CcbNeedsSetOptions`, **required**): Value for values.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `values` (`CcbNeedsSetOptions`, **required**): Value for values.
 - **Returns**
-  - `CcbResult`: result value contains before and after needs snapshots.
+    - `CcbResult`: result value contains before and after needs snapshots.
 
 <!-- ccb-lua-function:CcbNeedsApi.set_base_pain -->
 #### `CcbNeedsApi.set_base_pain(creature, amount)` {#ccbneedsapi-set_base_pain}
@@ -9200,10 +9200,10 @@ Assign the supplied fields through their native setters. At least one field is r
 Assign raw base pain directly via native `Creature::set_pain()`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle (Character or monster).
-  - `amount` (`integer`, **required**): Target non-negative base pain.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle (Character or monster).
+    - `amount` (`integer`, **required**): Target non-negative base pain.
 - **Returns**
-  - `CcbResult`: result `value` is the updated base pain.
+    - `CcbResult`: result `value` is the updated base pain.
 
 <!-- ccb-lua-function:CcbNeedsApi.set_calories -->
 #### `CcbNeedsApi.set_calories(character, kcal)` {#ccbneedsapi-set_calories}
@@ -9211,10 +9211,10 @@ Assign raw base pain directly via native `Creature::set_pain()`.
 Perform the set calories operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `kcal` (`integer`, **required**): Target stored kilocalories.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `kcal` (`integer`, **required**): Target stored kilocalories.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.set_gut_calories -->
 #### `CcbNeedsApi.set_gut_calories(character, kcal)` {#ccbneedsapi-set_gut_calories}
@@ -9222,10 +9222,10 @@ Perform the set calories operation on `CcbNeedsApi`.
 Perform the set gut calories operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `kcal` (`integer`, **required**): Target stomach/gut kilocalories.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `kcal` (`integer`, **required**): Target stomach/gut kilocalories.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.set_gut_vitamin -->
 #### `CcbNeedsApi.set_gut_vitamin(character, id, amount)` {#ccbneedsapi-set_gut_vitamin}
@@ -9233,11 +9233,11 @@ Perform the set gut calories operation on `CcbNeedsApi`.
 Perform the set gut vitamin operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
-  - `amount` (`integer`, **required**): Target stomach/gut vitamin amount.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `amount` (`integer`, **required**): Target stomach/gut vitamin amount.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.set_health -->
 #### `CcbNeedsApi.set_health(character, adjustments)` {#ccbneedsapi-set_health}
@@ -9245,10 +9245,10 @@ Perform the set gut vitamin operation on `CcbNeedsApi`.
 Perform the set health operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `adjustments` (`CcbNeedsHealthAdjustments`, **required**): Value for adjustments.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `adjustments` (`CcbNeedsHealthAdjustments`, **required**): Value for adjustments.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNeedsApi.set_vitamin -->
 #### `CcbNeedsApi.set_vitamin(character, id, amount)` {#ccbneedsapi-set_vitamin}
@@ -9256,11 +9256,11 @@ Perform the set health operation on `CcbNeedsApi`.
 Perform the set vitamin operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
-  - `amount` (`integer`, **required**): Requested vitamin level before native clamping.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `amount` (`integer`, **required**): Requested vitamin level before native clamping.
 - **Returns**
-  - `CcbResult`: result `value` contains before and after vitamin levels.
+    - `CcbResult`: result `value` contains before and after vitamin levels.
 
 <!-- ccb-lua-function:CcbNeedsApi.vomit -->
 #### `CcbNeedsApi.vomit(character)` {#ccbneedsapi-vomit}
@@ -9268,9 +9268,9 @@ Perform the set vitamin operation on `CcbNeedsApi`.
 Perform the vomit operation on `CcbNeedsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
+    - `character` (`GameHandle`, **required**): Exact live Character.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbNeedsHealthAdjustments
 
@@ -9424,11 +9424,11 @@ Data structure for ccb npc grooming api.
 Perform the open style operation on `CcbNpcGroomingApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
-  - `client` (`GameHandle`, **required**): Exact active avatar handle; required, no fallback.
-  - `area` (`'hair'|'beard'`, **required**): Value for area.
+    - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
+    - `client` (`GameHandle`, **required**): Exact active avatar handle; required, no fallback.
+    - `area` (`'hair'|'beard'`, **required**): Value for area.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcGroomingApi.provide -->
 #### `CcbNpcGroomingApi.provide(provider, client, service)` {#ccbnpcgroomingapi-provide}
@@ -9436,11 +9436,11 @@ Perform the open style operation on `CcbNpcGroomingApi`.
 Perform the provide operation on `CcbNpcGroomingApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
-  - `client` (`GameHandle`, **required**): Exact active avatar handle; required, no fallback.
-  - `service` (`'haircut'|'shave'`, **required**): Value for service.
+    - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
+    - `client` (`GameHandle`, **required**): Exact active avatar handle; required, no fallback.
+    - `service` (`'haircut'|'shave'`, **required**): Value for service.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbNpcMedicalApi
 
@@ -9457,11 +9457,11 @@ Data structure for ccb npc medical api.
 Perform the open bionic service operation on `CcbNpcMedicalApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
-  - `operation` (`'install'|'remove'`, **required**): Value for operation.
-  - `patient` (`GameHandle`, **required**): Exact Character handle, including the provider; no ally restriction or implicit avatar fallback.
+    - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
+    - `operation` (`'install'|'remove'`, **required**): Value for operation.
+    - `patient` (`GameHandle`, **required**): Exact Character handle, including the provider; no ally restriction or implicit avatar fallback.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcMedicalApi.provide_aid -->
 #### `CcbNpcMedicalApi.provide_aid(provider, patient, level, include_allies)` {#ccbnpcmedicalapi-provide_aid}
@@ -9469,12 +9469,12 @@ Perform the open bionic service operation on `CcbNpcMedicalApi`.
 Perform the provide aid operation on `CcbNpcMedicalApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
-  - `patient` (`GameHandle`, **required**): Exact active avatar handle; required, no avatar fallback.
-  - `level` (`'basic'|'advanced'`, optional): Value for level.
-  - `include_allies` (`boolean`, optional): Value for include allies.
+    - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
+    - `patient` (`GameHandle`, **required**): Exact active avatar handle; required, no avatar fallback.
+    - `level` (`'basic'|'advanced'`, optional): Value for level.
+    - `include_allies` (`boolean`, optional): Value for include allies.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcMedicalApi.repair_bionic_limbs -->
 #### `CcbNpcMedicalApi.repair_bionic_limbs(provider, patient)` {#ccbnpcmedicalapi-repair_bionic_limbs}
@@ -9482,10 +9482,10 @@ Perform the provide aid operation on `CcbNpcMedicalApi`.
 Perform the repair bionic limbs operation on `CcbNpcMedicalApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
-  - `patient` (`GameHandle`, **required**): Exact active avatar handle; required, no fallback.
+    - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
+    - `patient` (`GameHandle`, **required**): Exact active avatar handle; required, no fallback.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbNpcMissionActionResult
 
@@ -9592,11 +9592,11 @@ Data structure for ccb npc missions api.
 Perform the add assigned operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `owner` (`GameHandle`, **required**): Exact avatar owner handle; no ambient avatar is selected.
-  - `mission` (`GameId`, **required**): GameId&lt;mission&gt; definition to reserve and assign.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `owner` (`GameHandle`, **required**): Exact avatar owner handle; no ambient avatar is selected.
+    - `mission` (`GameId`, **required**): GameId&lt;mission&gt; definition to reserve and assign.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcMissionAssignmentResult.
+    - `CcbResult`: result `value` is a CcbNpcMissionAssignmentResult.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.assign_selected -->
 #### `CcbNpcMissionsApi.assign_selected(provider, owner)` {#ccbnpcmissionsapi-assign_selected}
@@ -9604,10 +9604,10 @@ Perform the add assigned operation on `CcbNpcMissionsApi`.
 Perform the assign selected operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcMissionActionResult.
+    - `CcbResult`: result `value` is a CcbNpcMissionActionResult.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.assigned_for_owner -->
 #### `CcbNpcMissionsApi.assigned_for_owner(provider, owner)` {#ccbnpcmissionsapi-assigned_for_owner}
@@ -9615,10 +9615,10 @@ Perform the assign selected operation on `CcbNpcMissionsApi`.
 Perform the assigned for owner operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
 - **Returns**
-  - `CcbResult`: result `value` is the owner's assigned CcbNpcMissionPage, matching native dialogue mission ownership.
+    - `CcbResult`: result `value` is the owner's assigned CcbNpcMissionPage, matching native dialogue mission ownership.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.available_count -->
 #### `CcbNpcMissionsApi.available_count(provider)` {#ccbnpcmissionsapi-available_count}
@@ -9626,9 +9626,9 @@ Perform the assigned for owner operation on `CcbNpcMissionsApi`.
 Perform the available count operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
 - **Returns**
-  - `CcbResult`: result `value` counts live, unassigned missions offered by this NPC, matching native dialogue filtering.
+    - `CcbResult`: result `value` counts live, unassigned missions offered by this NPC, matching native dialogue filtering.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.claim_selected_reward -->
 #### `CcbNpcMissionsApi.claim_selected_reward(provider, owner)` {#ccbnpcmissionsapi-claim_selected_reward}
@@ -9636,10 +9636,10 @@ Perform the available count operation on `CcbNpcMissionsApi`.
 Perform the claim selected reward operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcMissionActionResult; `error.code` is `no_generic_reward`, `already_claimed`, `not_successful`, or `reward_overflow` when claim preflight rejects.
+    - `CcbResult`: result `value` is a CcbNpcMissionActionResult; `error.code` is `no_generic_reward`, `already_claimed`, `not_successful`, or `reward_overflow` when claim preflight rejects.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.clear_selected -->
 #### `CcbNpcMissionsApi.clear_selected(provider, owner)` {#ccbnpcmissionsapi-clear_selected}
@@ -9647,10 +9647,10 @@ Perform the claim selected reward operation on `CcbNpcMissionsApi`.
 Perform the clear selected operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcMissionActionResult.
+    - `CcbResult`: result `value` is a CcbNpcMissionActionResult.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.fail_selected -->
 #### `CcbNpcMissionsApi.fail_selected(provider, owner)` {#ccbnpcmissionsapi-fail_selected}
@@ -9658,10 +9658,10 @@ Perform the clear selected operation on `CcbNpcMissionsApi`.
 Perform the fail selected operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcMissionActionResult.
+    - `CcbResult`: result `value` is a CcbNpcMissionActionResult.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.offer -->
 #### `CcbNpcMissionsApi.offer(provider, mission)` {#ccbnpcmissionsapi-offer}
@@ -9669,10 +9669,10 @@ Perform the fail selected operation on `CcbNpcMissionsApi`.
 Perform the offer operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `mission` (`GameId`, **required**): GameId&lt;mission&gt; definition to reserve and offer.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `mission` (`GameId`, **required**): GameId&lt;mission&gt; definition to reserve and offer.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcMissionOfferResult.
+    - `CcbResult`: result `value` is a CcbNpcMissionOfferResult.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.open_selected_reward_trade -->
 #### `CcbNpcMissionsApi.open_selected_reward_trade(provider, owner)` {#ccbnpcmissionsapi-open_selected_reward_trade}
@@ -9680,10 +9680,10 @@ Perform the offer operation on `CcbNpcMissionsApi`.
 Perform the open selected reward trade operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle used as native dialogue beta.
-  - `owner` (`GameHandle`, **required**): Exact active avatar or active remotely controlled dialogue participant.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle used as native dialogue beta.
+    - `owner` (`GameHandle`, **required**): Exact active avatar or active remotely controlled dialogue participant.
 - **Returns**
-  - `CcbResult`: result `value` is true when the native reward trade opens or is queued for the current dialogue. The reward is credited once. A standalone local call with a missing selection retains the native diagnostic path.
+    - `CcbResult`: result `value` is true when the native reward trade opens or is queued for the current dialogue. The reward is credited once. A standalone local call with a missing selection retains the native diagnostic path.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.select -->
 #### `CcbNpcMissionsApi.select(provider, token)` {#ccbnpcmissionsapi-select}
@@ -9691,10 +9691,10 @@ Perform the open selected reward trade operation on `CcbNpcMissionsApi`.
 Perform the select operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `token` (`MissionToken`, **required**): Exact mission-instance token offered or assigned by this provider.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `token` (`MissionToken`, **required**): Exact mission-instance token offered or assigned by this provider.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcMissionsStateResult.
+    - `CcbResult`: result `value` is a CcbNpcMissionsStateResult.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.selected_condition -->
 #### `CcbNpcMissionsApi.selected_condition(provider, owner, predicate)` {#ccbnpcmissionsapi-selected_condition}
@@ -9702,11 +9702,11 @@ Perform the select operation on `CcbNpcMissionsApi`.
 Perform the selected condition operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant for native mission goal checks.
-  - `predicate` (`CcbNpcSelectedMissionPredicate`, **required**): Native selected-mission predicate to evaluate.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant for native mission goal checks.
+    - `predicate` (`CcbNpcSelectedMissionPredicate`, **required**): Native selected-mission predicate to evaluate.
 - **Returns**
-  - `CcbResult`: result `value` is boolean; missing or stale selections return false. Live selected pointers are evaluated even if they are not in this provider's mission collections.
+    - `CcbResult`: result `value` is boolean; missing or stale selections return false. Live selected pointers are evaluated even if they are not in this provider's mission collections.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.selected_has_generic_rewards -->
 #### `CcbNpcMissionsApi.selected_has_generic_rewards(provider)` {#ccbnpcmissionsapi-selected_has_generic_rewards}
@@ -9714,9 +9714,9 @@ Perform the selected condition operation on `CcbNpcMissionsApi`.
 Perform the selected has generic rewards operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
 - **Returns**
-  - `CcbResult`: result Boolean matches the native condition; an empty selection returns true, stale nonempty selection errors, and native debugmsg logging is omitted.
+    - `CcbResult`: result Boolean matches the native condition; an empty selection returns true, stale nonempty selection errors, and native debugmsg logging is omitted.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.selected_has_goal -->
 #### `CcbNpcMissionsApi.selected_has_goal(provider, goal)` {#ccbnpcmissionsapi-selected_has_goal}
@@ -9724,10 +9724,10 @@ Perform the selected has generic rewards operation on `CcbNpcMissionsApi`.
 Perform the selected has goal operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `goal` (`CcbNpcMissionGoal`, **required**): Native mission goal enum name.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `goal` (`CcbNpcMissionGoal`, **required**): Native mission goal enum name.
 - **Returns**
-  - `CcbResult`: result `value` is boolean; a missing or stale selection returns false.
+    - `CcbResult`: result `value` is boolean; a missing or stale selection returns false.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.state -->
 #### `CcbNpcMissionsApi.state(provider)` {#ccbnpcmissionsapi-state}
@@ -9735,9 +9735,9 @@ Perform the selected has goal operation on `CcbNpcMissionsApi`.
 Perform the state operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle; no ambient provider is selected.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle; no ambient provider is selected.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcMissionsState.
+    - `CcbResult`: result `value` is a CcbNpcMissionsState.
 
 <!-- ccb-lua-function:CcbNpcMissionsApi.succeed_selected -->
 #### `CcbNpcMissionsApi.succeed_selected(provider, owner, force)` {#ccbnpcmissionsapi-succeed_selected}
@@ -9745,11 +9745,11 @@ Perform the state operation on `CcbNpcMissionsApi`.
 Perform the succeed selected operation on `CcbNpcMissionsApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
-  - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
-  - `force` (`boolean`, optional): Explicit incomplete-goal success override.
+    - `provider` (`GameHandle`, **required**): Exact live NPC provider handle.
+    - `owner` (`GameHandle`, **required**): Exact live avatar or active remotely controlled dialogue participant.
+    - `force` (`boolean`, optional): Explicit incomplete-goal success override.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcMissionActionResult.
+    - `CcbResult`: result `value` is a CcbNpcMissionActionResult.
 
 ### CcbNpcMissionsState
 
@@ -9816,9 +9816,9 @@ Data structure for ccb npc orders api.
 Perform the choose combat style operation on `CcbNpcOrdersApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcOrdersApi.open_character_sheet -->
 #### `CcbNpcOrdersApi.open_character_sheet(handle)` {#ccbnpcordersapi-open_character_sheet}
@@ -9826,9 +9826,9 @@ Perform the choose combat style operation on `CcbNpcOrdersApi`.
 Perform the open character sheet operation on `CcbNpcOrdersApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcOrdersApi.open_pickup_rules -->
 #### `CcbNpcOrdersApi.open_pickup_rules(handle)` {#ccbnpcordersapi-open_pickup_rules}
@@ -9836,9 +9836,9 @@ Perform the open character sheet operation on `CcbNpcOrdersApi`.
 Perform the open pickup rules operation on `CcbNpcOrdersApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle; ally membership is not required.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle; ally membership is not required.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcOrdersApi.run -->
 #### `CcbNpcOrdersApi.run(handle, order)` {#ccbnpcordersapi-run}
@@ -9846,10 +9846,10 @@ Perform the open pickup rules operation on `CcbNpcOrdersApi`.
 Perform the run operation on `CcbNpcOrdersApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `order` (`'dismount'|'drop_carried_items'|'drop_weapon'|'wake'|'clear_temporary_rules'|'lead_to_safety'`, **required**): Value for order.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `order` (`'dismount'|'drop_carried_items'|'drop_weapon'|'wake'|'clear_temporary_rules'|'lead_to_safety'`, **required**): Value for order.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbNpcProviderState
 
@@ -10002,10 +10002,10 @@ Data structure for ccb npc training api.
 Perform the offerings operation on `CcbNpcTrainingApi`.
 
 - **Parameters**
-  - `teacher` (`GameHandle`, **required**): Exact Character/NPC teacher handle.
-  - `student` (`GameHandle`, **required**): Exact Character student handle.
+    - `teacher` (`GameHandle`, **required**): Exact Character/NPC teacher handle.
+    - `student` (`GameHandle`, **required**): Exact Character student handle.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbNpcTrainingOfferings snapshot.
+    - `CcbResult`: result `value` is a detached CcbNpcTrainingOfferings snapshot.
 
 <!-- ccb-lua-function:CcbNpcTrainingApi.start -->
 #### `CcbNpcTrainingApi.start(teacher, students, subject)` {#ccbnpctrainingapi-start}
@@ -10013,11 +10013,11 @@ Perform the offerings operation on `CcbNpcTrainingApi`.
 Perform the start operation on `CcbNpcTrainingApi`.
 
 - **Parameters**
-  - `teacher` (`GameHandle`, **required**): Exact Character/NPC teacher handle.
-  - `students` (`GameHandle[]`, **required**): Exact student handles.
-  - `subject` (`GameId`, **required**): GameId&lt;skill&#124;proficiency&#124;martial_art&#124;spell&gt;
+    - `teacher` (`GameHandle`, **required**): Exact Character/NPC teacher handle.
+    - `students` (`GameHandle[]`, **required**): Exact student handles.
+    - `subject` (`GameId`, **required**): GameId&lt;skill&#124;proficiency&#124;martial_art&#124;spell&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcTrainingApi.start_selected -->
 #### `CcbNpcTrainingApi.start_selected(provider, student, mode)` {#ccbnpctrainingapi-start_selected}
@@ -10025,11 +10025,11 @@ Perform the start operation on `CcbNpcTrainingApi`.
 Perform the start selected operation on `CcbNpcTrainingApi`.
 
 - **Parameters**
-  - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
-  - `student` (`GameHandle`, **required**): Exact active avatar or active remotely controlled dialogue participant. In npc mode this participant teaches the NPC.
-  - `mode` (`'player'|'seminar'|'npc'`, **required**): Uses the NPC's selected course. Seminar mode lets the initiating player choose eligible nearby followers and themselves.
+    - `provider` (`GameHandle`, **required**): Exact NPC provider handle.
+    - `student` (`GameHandle`, **required**): Exact active avatar or active remotely controlled dialogue participant. In npc mode this participant teaches the NPC.
+    - `mode` (`'player'|'seminar'|'npc'`, **required**): Uses the NPC's selected course. Seminar mode lets the initiating player choose eligible nearby followers and themselves.
 - **Returns**
-  - `CcbResult`: Activity flags describe current state. A remote seminar can queue participant selection and a paid course can queue payment before training starts.
+    - `CcbResult`: Activity flags describe current state. A remote seminar can queue participant selection and a paid course can queue payment before training starts.
 
 ### CcbNpcTrainingOfferings
 
@@ -10080,10 +10080,10 @@ Data structure for ccb npcs api.
 Perform the add debt operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `amount` (`integer`, **required**): Value for amount.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `amount` (`integer`, **required**): Value for amount.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.add_faction_rep -->
 #### `CcbNpcsApi.add_faction_rep(handle, amount)` {#ccbnpcsapi-add_faction_rep}
@@ -10091,10 +10091,10 @@ Perform the add debt operation on `CcbNpcsApi`.
 Perform the add faction rep operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `amount` (`integer`, **required**): Value for amount.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `amount` (`integer`, **required**): Value for amount.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.ai_rule_catalog -->
 #### `CcbNpcsApi.ai_rule_catalog()` {#ccbnpcsapi-ai_rule_catalog}
@@ -10102,9 +10102,9 @@ Perform the add faction rep operation on `CcbNpcsApi`.
 Perform the ai rule catalog operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `table`
+    - `table`
 
 <!-- ccb-lua-function:CcbNpcsApi.ai_rules -->
 #### `CcbNpcsApi.ai_rules(handle)` {#ccbnpcsapi-ai_rules}
@@ -10112,9 +10112,9 @@ Perform the ai rule catalog operation on `CcbNpcsApi`.
 Perform the ai rules operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcAiRulesSnapshot.
+    - `CcbResult`: result `value` is a CcbNpcAiRulesSnapshot.
 
 <!-- ccb-lua-function:CcbNpcsApi.become_hostile -->
 #### `CcbNpcsApi.become_hostile(handle)` {#ccbnpcsapi-become_hostile}
@@ -10122,9 +10122,9 @@ Perform the ai rules operation on `CcbNpcsApi`.
 Perform the become hostile operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.class -->
 #### `CcbNpcsApi.class(id)` {#ccbnpcsapi-class}
@@ -10132,9 +10132,9 @@ Perform the become hostile operation on `CcbNpcsApi`.
 Perform the class operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;npc_class&gt;
+    - `id` (`GameId`, **required**): GameId&lt;npc_class&gt;
 - **Returns**
-  - `CcbNpcClassSnapshot`: snapshot Bare detached NPC-class definition snapshot.
+    - `CcbNpcClassSnapshot`: snapshot Bare detached NPC-class definition snapshot.
 
 <!-- ccb-lua-function:CcbNpcsApi.classes -->
 #### `CcbNpcsApi.classes(options)` {#ccbnpcsapi-classes}
@@ -10142,9 +10142,9 @@ Perform the class operation on `CcbNpcsApi`.
 Perform the classes operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `options` (`CcbNpcQueryOptions`, optional): Value for options.
+    - `options` (`CcbNpcQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbNpcClassPage`: page Bare bounded NPC-class page.
+    - `CcbNpcClassPage`: page Bare bounded NPC-class page.
 
 <!-- ccb-lua-function:CcbNpcsApi.clear_stolen_item_claim -->
 #### `CcbNpcsApi.clear_stolen_item_claim(handle)` {#ccbnpcsapi-clear_stolen_item_claim}
@@ -10152,9 +10152,9 @@ Perform the classes operation on `CcbNpcsApi`.
 Perform the clear stolen item claim operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.companion_state -->
 #### `CcbNpcsApi.companion_state(handle)` {#ccbnpcsapi-companion_state}
@@ -10162,9 +10162,9 @@ Perform the clear stolen item claim operation on `CcbNpcsApi`.
 Perform the companion state operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.copy_ai_rules -->
 #### `CcbNpcsApi.copy_ai_rules(target, source)` {#ccbnpcsapi-copy_ai_rules}
@@ -10172,10 +10172,10 @@ Perform the companion state operation on `CcbNpcsApi`.
 Copies AI rules only; does not re-equip or advance the NPC. Self-copy is a no-op.
 
 - **Parameters**
-  - `target` (`GameHandle`, **required**): Exact target NPC handle.
-  - `source` (`GameHandle`, **required**): Exact source NPC handle.
+    - `target` (`GameHandle`, **required**): Exact target NPC handle.
+    - `source` (`GameHandle`, **required**): Exact source NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.count_allies -->
 #### `CcbNpcsApi.count_allies(global)` {#ccbnpcsapi-count_allies}
@@ -10183,9 +10183,9 @@ Copies AI rules only; does not re-equip or advance the NPC. Self-copy is a no-op
 Perform the count allies operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `global` (`boolean`, optional): Value for global.
+    - `global` (`boolean`, optional): Value for global.
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:CcbNpcsApi.destinations -->
 #### `CcbNpcsApi.destinations(handle)` {#ccbnpcsapi-destinations}
@@ -10193,9 +10193,9 @@ Perform the count allies operation on `CcbNpcsApi`.
 Perform the destinations operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.drop_stolen_items -->
 #### `CcbNpcsApi.drop_stolen_items(handle)` {#ccbnpcsapi-drop_stolen_items}
@@ -10203,9 +10203,9 @@ Perform the destinations operation on `CcbNpcsApi`.
 Perform the drop stolen items operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact dialogue beta NPC whose faction owns the stolen items.
+    - `handle` (`GameHandle`, **required**): Exact dialogue beta NPC whose faction owns the stolen items.
 - **Returns**
-  - `CcbResult`: result Value.dropped reports whether any matching items were returned; matching items are recursively removed from the active avatar's inventory and placed at their current tile by the native operation.
+    - `CcbResult`: result Value.dropped reports whether any matching items were returned; matching items are recursively removed from the active avatar's inventory and placed at their current tile by the native operation.
 
 <!-- ccb-lua-function:CcbNpcsApi.drop_weapon -->
 #### `CcbNpcsApi.drop_weapon(handle)` {#ccbnpcsapi-drop_weapon}
@@ -10213,9 +10213,9 @@ Perform the drop stolen items operation on `CcbNpcsApi`.
 Run the native talk-effect drop on this NPC; hallucinations are ignored and even an unarmed call passes its null weapon to the map-drop path.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`: result `value.dropped` is true only when a physical wielded item was dropped.
+    - `CcbResult`: result `value.dropped` is true only when a physical wielded item was dropped.
 
 <!-- ccb-lua-function:CcbNpcsApi.find_unique -->
 #### `CcbNpcsApi.find_unique(unique_id)` {#ccbnpcsapi-find_unique}
@@ -10223,9 +10223,9 @@ Run the native talk-effect drop on this NPC; hallucinations are ignored and even
 Perform the find unique operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `unique_id` (`string`, **required**): Explicit stable unique NPC id; no nearby/first lookup.
+    - `unique_id` (`string`, **required**): Explicit stable unique NPC id; no nearby/first lookup.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbNpcSnapshot.
+    - `CcbResult`: result `value` is a detached CcbNpcSnapshot.
 
 <!-- ccb-lua-function:CcbNpcsApi.follow -->
 #### `CcbNpcsApi.follow(follower, leader)` {#ccbnpcsapi-follow}
@@ -10233,10 +10233,10 @@ Perform the find unique operation on `CcbNpcsApi`.
 Recruit an NPC through the native follower operation, including roster, faction, goals and cash transfer.
 
 - **Parameters**
-  - `follower` (`GameHandle`, **required**): Exact live NPC.
-  - `leader` (`GameHandle`, **required**): Exact live Character leading the NPC.
+    - `follower` (`GameHandle`, **required**): Exact live NPC.
+    - `leader` (`GameHandle`, **required**): Exact live Character leading the NPC.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.follow_temporarily -->
 #### `CcbNpcsApi.follow_temporarily(handle)` {#ccbnpcsapi-follow_temporarily}
@@ -10244,9 +10244,9 @@ Recruit an NPC through the native follower operation, including roster, faction,
 Clear prior mission, destination and guard goals without joining the player faction.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.get -->
 #### `CcbNpcsApi.get(handle)` {#ccbnpcsapi-get}
@@ -10254,9 +10254,9 @@ Clear prior mission, destination and guard goals without joining the player fact
 Perform the get operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact live NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact live NPC handle.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbNpcSnapshot.
+    - `CcbResult`: result `value` is a detached CcbNpcSnapshot.
 
 <!-- ccb-lua-function:CcbNpcsApi.has_follower_nearby -->
 #### `CcbNpcsApi.has_follower_nearby(origin, class, radius)` {#ccbnpcsapi-has_follower_nearby}
@@ -10264,11 +10264,11 @@ Perform the get operation on `CcbNpcsApi`.
 Perform the has follower nearby operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `origin` (`GameHandle`, **required**): Exact observer/Character/Creature handle.
-  - `class` (`GameId`, **required**): GameId&lt;npc_class&gt;
-  - `radius` (`integer`, optional): Value for radius.
+    - `origin` (`GameHandle`, **required**): Exact observer/Character/Creature handle.
+    - `class` (`GameId`, **required**): GameId&lt;npc_class&gt;
+    - `radius` (`integer`, optional): Value for radius.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.has_role_nearby -->
 #### `CcbNpcsApi.has_role_nearby(origin, role, radius)` {#ccbnpcsapi-has_role_nearby}
@@ -10276,11 +10276,11 @@ Perform the has follower nearby operation on `CcbNpcsApi`.
 Perform the has role nearby operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `origin` (`GameHandle`, **required**): Exact observer/Character/Creature handle.
-  - `role` (`string`, **required**): Role ID of at most 256 bytes; embedded NUL is rejected.
-  - `radius` (`integer`, optional): Same-z rl_dist radius; defaults to 48 and must be within 0..1000.
+    - `origin` (`GameHandle`, **required**): Exact observer/Character/Creature handle.
+    - `role` (`string`, **required**): Role ID of at most 256 bytes; embedded NUL is rejected.
+    - `radius` (`integer`, optional): Same-z rl_dist radius; defaults to 48 and must be within 0..1000.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.join_player -->
 #### `CcbNpcsApi.join_player(handle, avatar)` {#ccbnpcsapi-join_player}
@@ -10288,10 +10288,10 @@ Perform the has role nearby operation on `CcbNpcsApi`.
 Join the player faction, transfer cash and clear previous mission, destination and guard goals.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `avatar` (`GameHandle`, **required**): Exact avatar owner handle; required, no global-player fallback.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `avatar` (`GameHandle`, **required**): Exact avatar owner handle; required, no global-player fallback.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.lead_to -->
 #### `CcbNpcsApi.lead_to(handle, goal)` {#ccbnpcsapi-lead_to}
@@ -10299,10 +10299,10 @@ Join the player faction, transfer cash and clear previous mission, destination a
 Perform the lead to operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `goal` (`TripointCoord`, **required**): Value for goal.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `goal` (`TripointCoord`, **required**): Value for goal.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.leave_player -->
 #### `CcbNpcsApi.leave_player(handle, avatar)` {#ccbnpcsapi-leave_player}
@@ -10310,10 +10310,10 @@ Perform the lead to operation on `CcbNpcsApi`.
 Perform the leave player operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `avatar` (`GameHandle`, **required**): Exact avatar owner handle; required, no global-player fallback.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `avatar` (`GameHandle`, **required**): Exact avatar owner handle; required, no global-player fallback.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.list -->
 #### `CcbNpcsApi.list(options)` {#ccbnpcsapi-list}
@@ -10321,9 +10321,9 @@ Perform the leave player operation on `CcbNpcsApi`.
 Perform the list operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `options` (`CcbNpcQueryOptions`, optional): Value for options.
+    - `options` (`CcbNpcQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded list of exact NPC snapshots.
+    - `CcbResult`: result `value` is a bounded list of exact NPC snapshots.
 
 <!-- ccb-lua-function:CcbNpcsApi.loaded -->
 #### `CcbNpcsApi.loaded()` {#ccbnpcsapi-loaded}
@@ -10331,9 +10331,9 @@ Perform the list operation on `CcbNpcsApi`.
 Complete loaded NPC snapshot in native scene iteration order, without ID sorting, visibility or allegiance filters. Capture once before moving NPCs; later position changes do not change the copied selection.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbResult`: result `value` is a dense CcbNpcSnapshot[] with exact generation-bound handles.
+    - `CcbResult`: result `value` is a dense CcbNpcSnapshot[] with exact generation-bound handles.
 
 <!-- ccb-lua-function:CcbNpcsApi.make_neutral -->
 #### `CcbNpcsApi.make_neutral(handle)` {#ccbnpcsapi-make_neutral}
@@ -10341,9 +10341,9 @@ Complete loaded NPC snapshot in native scene iteration order, without ID sorting
 Perform the make neutral operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.make_thankful -->
 #### `CcbNpcsApi.make_thankful(handle)` {#ccbnpcsapi-make_thankful}
@@ -10351,9 +10351,9 @@ Perform the make neutral operation on `CcbNpcsApi`.
 Perform the make thankful operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.modify_opinion -->
 #### `CcbNpcsApi.modify_opinion(handle, deltas)` {#ccbnpcsapi-modify_opinion}
@@ -10361,10 +10361,10 @@ Perform the make thankful operation on `CcbNpcsApi`.
 Perform the modify opinion operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `deltas` (`CcbNpcOpinion`, **required**): Value for deltas.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `deltas` (`CcbNpcOpinion`, **required**): Value for deltas.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.offer_item -->
 #### `CcbNpcsApi.offer_item(recipient, giver, item, use_item)` {#ccbnpcsapi-offer_item}
@@ -10372,12 +10372,12 @@ Perform the modify opinion operation on `CcbNpcsApi`.
 Perform the offer item operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `recipient` (`GameHandle`, **required**): Exact NPC recipient handle.
-  - `giver` (`GameHandle`, **required**): Exact Character giver handle; no avatar fallback.
-  - `item` (`GameHandle`, **required**): Exact item owned by giver.
-  - `use_item` (`boolean`, optional): Value for use item.
+    - `recipient` (`GameHandle`, **required**): Exact NPC recipient handle.
+    - `giver` (`GameHandle`, **required**): Exact Character giver handle; no avatar fallback.
+    - `item` (`GameHandle`, **required**): Exact item owned by giver.
+    - `use_item` (`boolean`, optional): Value for use item.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.open_companion_missions -->
 #### `CcbNpcsApi.open_companion_missions(handle, role)` {#ccbnpcsapi-open_companion_missions}
@@ -10385,10 +10385,10 @@ Perform the offer item operation on `CcbNpcsApi`.
 Perform the open companion missions operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `role` (`string`, optional): Value for role.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `role` (`string`, optional): Value for role.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.open_control_menu -->
 #### `CcbNpcsApi.open_control_menu(avatar)` {#ccbnpcsapi-open_control_menu}
@@ -10396,9 +10396,9 @@ Perform the open companion missions operation on `CcbNpcsApi`.
 Perform the open control menu operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `avatar` (`GameHandle`, optional): Optional exact avatar handle; when omitted, falls back to the primary active avatar.
+    - `avatar` (`GameHandle`, optional): Optional exact avatar handle; when omitted, falls back to the primary active avatar.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcControlMenuResult.
+    - `CcbResult`: result `value` is a CcbNpcControlMenuResult.
 
 <!-- ccb-lua-function:CcbNpcsApi.open_dialogue -->
 #### `CcbNpcsApi.open_dialogue(target, speaker, topic)` {#ccbnpcsapi-open_dialogue}
@@ -10406,11 +10406,11 @@ Perform the open control menu operation on `CcbNpcsApi`.
 Perform the open dialogue operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `target` (`GameHandle|CcbDialogueParticipant`, **required**): Exact NPC, talkative monster, or computer interlocutor (`GameHandle` or computer dialogue participant table).
-  - `speaker` (`GameHandle`, **required**): Exact avatar speaker; no global-avatar fallback.
-  - `topic` (`string`, optional): Optional registered topic id; when omitted, opens the target's default chat topics.
+    - `target` (`GameHandle|CcbDialogueParticipant`, **required**): Exact NPC, talkative monster, or computer interlocutor (`GameHandle` or computer dialogue participant table).
+    - `speaker` (`GameHandle`, **required**): Exact avatar speaker; no global-avatar fallback.
+    - `topic` (`string`, optional): Optional registered topic id; when omitted, opens the target's default chat topics.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbNpcDialogueResult after synchronous UI teardown; it never carries a persistent or live dialogue session token.
+    - `CcbResult`: result `value` is a detached CcbNpcDialogueResult after synchronous UI teardown; it never carries a persistent or live dialogue session token.
 
 <!-- ccb-lua-function:CcbNpcsApi.open_rules -->
 #### `CcbNpcsApi.open_rules(handle)` {#ccbnpcsapi-open_rules}
@@ -10418,9 +10418,9 @@ Perform the open dialogue operation on `CcbNpcsApi`.
 Perform the open rules operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle; ally membership is not required.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle; ally membership is not required.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.plan_travel -->
 #### `CcbNpcsApi.plan_travel(handle, goal)` {#ccbnpcsapi-plan_travel}
@@ -10428,10 +10428,10 @@ Perform the open rules operation on `CcbNpcsApi`.
 Perform the plan travel operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `goal` (`TripointCoord`, **required**): Value for goal.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `goal` (`TripointCoord`, **required**): Value for goal.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.record_refusal -->
 #### `CcbNpcsApi.record_refusal(handle, request)` {#ccbnpcsapi-record_refusal}
@@ -10439,10 +10439,10 @@ Perform the plan travel operation on `CcbNpcsApi`.
 Perform the record refusal operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `request` (`CcbNpcRefusalRequest`, **required**): Exact legacy refusal category; applies the same native effect and duration as its talk effect.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `request` (`CcbNpcRefusalRequest`, **required**): Exact legacy refusal category; applies the same native effect and duration as its talk effect.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbNpcRefusalResult; unsupported request strings are rejected.
+    - `CcbResult`: result `value` is a CcbNpcRefusalResult; unsupported request strings are rejected.
 
 <!-- ccb-lua-function:CcbNpcsApi.rename -->
 #### `CcbNpcsApi.rename(handle, name)` {#ccbnpcsapi-rename}
@@ -10450,10 +10450,10 @@ Perform the record refusal operation on `CcbNpcsApi`.
 Perform the rename operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `name` (`string`, **required**): Value for name.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `name` (`string`, **required**): Value for name.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.request_talk -->
 #### `CcbNpcsApi.request_talk(handle)` {#ccbnpcsapi-request_talk}
@@ -10461,9 +10461,9 @@ Perform the rename operation on `CcbNpcsApi`.
 Perform the request talk operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC.
+    - `handle` (`GameHandle`, **required**): Exact NPC.
 - **Returns**
-  - `CcbResult`: result Value.changed is false when already talking. Otherwise sets talk attitude and emits the native notification only when the NPC sees the avatar.
+    - `CcbResult`: result Value.changed is false when already talking. Otherwise sets talk attitude and emits the native notification only when the NPC sees the avatar.
 
 <!-- ccb-lua-function:CcbNpcsApi.set_ai_policy -->
 #### `CcbNpcsApi.set_ai_policy(handle, family, rule)` {#ccbnpcsapi-set_ai_policy}
@@ -10471,11 +10471,11 @@ Perform the request talk operation on `CcbNpcsApi`.
 Perform the set ai policy operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `family` (`'aim'|'engagement'|'cbm_recharge'|'cbm_reserve'`, **required**): Value for family.
-  - `rule` (`string`, **required**): Native rule id from the selected family's ai_rule_catalog() entry.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `family` (`'aim'|'engagement'|'cbm_recharge'|'cbm_reserve'`, **required**): Value for family.
+    - `rule` (`string`, **required**): Native rule id from the selected family's ai_rule_catalog() entry.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_ally_override -->
 #### `CcbNpcsApi.set_ally_override(handle, rule, state)` {#ccbnpcsapi-set_ally_override}
@@ -10483,11 +10483,11 @@ Perform the set ai policy operation on `CcbNpcsApi`.
 Perform the set ally override operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `rule` (`string`, **required**): Value for rule.
-  - `state` (`'inherit'|'allow'|'deny'`, **required**): Value for state.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `rule` (`string`, **required**): Value for rule.
+    - `state` (`'inherit'|'allow'|'deny'`, **required**): Value for state.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_ally_rule -->
 #### `CcbNpcsApi.set_ally_rule(handle, rule, enabled)` {#ccbnpcsapi-set_ally_rule}
@@ -10495,11 +10495,11 @@ Perform the set ally override operation on `CcbNpcsApi`.
 Perform the set ally rule operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `rule` (`string`, **required**): Native ally rule id from ai_rule_catalog().allies.
-  - `enabled` (`boolean`, optional): When omitted, toggle according to the effective rule (including overrides); before/after report the base flag.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `rule` (`string`, **required**): Native ally rule id from ai_rule_catalog().allies.
+    - `enabled` (`boolean`, optional): When omitted, toggle according to the effective rule (including overrides); before/after report the base flag.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_attitude -->
 #### `CcbNpcsApi.set_attitude(handle, attitude)` {#ccbnpcsapi-set_attitude}
@@ -10507,10 +10507,10 @@ Perform the set ally rule operation on `CcbNpcsApi`.
 Perform the set attitude operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `attitude` (`string`, **required**): Value for attitude.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `attitude` (`string`, **required**): Value for attitude.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_class -->
 #### `CcbNpcsApi.set_class(handle, class)` {#ccbnpcsapi-set_class}
@@ -10518,10 +10518,10 @@ Perform the set attitude operation on `CcbNpcsApi`.
 Perform the set class operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `class` (`GameId`, **required**): GameId&lt;npc_class&gt;
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `class` (`GameId`, **required**): GameId&lt;npc_class&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_companion_role -->
 #### `CcbNpcsApi.set_companion_role(handle, role)` {#ccbnpcsapi-set_companion_role}
@@ -10529,10 +10529,10 @@ Perform the set class operation on `CcbNpcsApi`.
 Perform the set companion role operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `role` (`string`, **required**): Value for role.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `role` (`string`, **required**): Value for role.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_faction -->
 #### `CcbNpcsApi.set_faction(handle, faction)` {#ccbnpcsapi-set_faction}
@@ -10540,10 +10540,10 @@ Perform the set companion role operation on `CcbNpcsApi`.
 Perform the set faction operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `faction` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `faction` (`GameId`, **required**): GameId&lt;faction&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_first_topic -->
 #### `CcbNpcsApi.set_first_topic(handle, topic)` {#ccbnpcsapi-set_first_topic}
@@ -10551,10 +10551,10 @@ Perform the set faction operation on `CcbNpcsApi`.
 Perform the set first topic operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `topic` (`string`, **required**): Explicit topic id.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `topic` (`string`, **required**): Explicit topic id.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_goal -->
 #### `CcbNpcsApi.set_goal(handle, goal)` {#ccbnpcsapi-set_goal}
@@ -10562,10 +10562,10 @@ Perform the set first topic operation on `CcbNpcsApi`.
 Perform the set goal operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `goal` (`TripointCoord`, **required**): Value for goal.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `goal` (`TripointCoord`, **required**): Value for goal.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_guard_position -->
 #### `CcbNpcsApi.set_guard_position(handle, position)` {#ccbnpcsapi-set_guard_position}
@@ -10573,10 +10573,10 @@ Perform the set goal operation on `CcbNpcsApi`.
 Perform the set guard position operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `position` (`TripointCoord`, **required**): Value for position.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `position` (`TripointCoord`, **required**): Value for position.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_guarding -->
 #### `CcbNpcsApi.set_guarding(handle, enabled)` {#ccbnpcsapi-set_guarding}
@@ -10584,10 +10584,10 @@ Perform the set guard position operation on `CcbNpcsApi`.
 Perform the set guarding operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `enabled` (`boolean`, **required**): Value for enabled.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `enabled` (`boolean`, **required**): Value for enabled.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.set_radio_representative -->
 #### `CcbNpcsApi.set_radio_representative(handle, avatar, enabled)` {#ccbnpcsapi-set_radio_representative}
@@ -10595,11 +10595,11 @@ Perform the set guarding operation on `CcbNpcsApi`.
 Perform the set radio representative operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
-  - `avatar` (`GameHandle`, **required**): Exact avatar owner handle; required, no global-player fallback.
-  - `enabled` (`boolean`, **required**): Value for enabled.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `avatar` (`GameHandle`, **required**): Exact avatar owner handle; required, no global-player fallback.
+    - `enabled` (`boolean`, **required**): Value for enabled.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.start_fleeing -->
 #### `CcbNpcsApi.start_fleeing(handle)` {#ccbnpcsapi-start_fleeing}
@@ -10607,9 +10607,9 @@ Perform the set radio representative operation on `CcbNpcsApi`.
 Perform the start fleeing operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.start_mugging -->
 #### `CcbNpcsApi.start_mugging(handle)` {#ccbnpcsapi-start_mugging}
@@ -10617,9 +10617,9 @@ Perform the start fleeing operation on `CcbNpcsApi`.
 Perform the start mugging operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.stop_temporary_following -->
 #### `CcbNpcsApi.stop_temporary_following(handle)` {#ccbnpcsapi-stop_temporary_following}
@@ -10627,9 +10627,9 @@ Perform the start mugging operation on `CcbNpcsApi`.
 Perform the stop temporary following operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.take_control -->
 #### `CcbNpcsApi.take_control(handle, avatar)` {#ccbnpcsapi-take_control}
@@ -10637,10 +10637,10 @@ Perform the stop temporary following operation on `CcbNpcsApi`.
 Perform the take control operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact allied NPC handle.
-  - `avatar` (`GameHandle`, **required**): Exact avatar owner handle; required, no global-player fallback.
+    - `handle` (`GameHandle`, **required**): Exact allied NPC handle.
+    - `avatar` (`GameHandle`, **required**): Exact avatar owner handle; required, no global-player fallback.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcsApi.visible_allies -->
 #### `CcbNpcsApi.visible_allies()` {#ccbnpcsapi-visible_allies}
@@ -10648,9 +10648,9 @@ Perform the take control operation on `CcbNpcsApi`.
 Loaded scene NPCs allied to the player and visible to the active player view. Preserves native scene iteration order; a complete snapshot, not the persistent follower roster.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbResult`: result `value` is a dense CcbNpcSnapshot[] with exact live handles.
+    - `CcbResult`: result `value` is a dense CcbNpcSnapshot[] with exact live handles.
 
 <!-- ccb-lua-function:CcbNpcsApi.warn_player_departure -->
 #### `CcbNpcsApi.warn_player_departure(handle)` {#ccbnpcsapi-warn_player_departure}
@@ -10658,9 +10658,9 @@ Loaded scene NPCs allied to the player and visible to the active player view. Pr
 Perform the warn player departure operation on `CcbNpcsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbOfferedSkills
 
@@ -10693,9 +10693,9 @@ Data structure for ccb options api.
 Perform the get operation on `CcbOptionsApi`.
 
 - **Parameters**
-  - `name` (`string`, **required**): Native option key name.
+    - `name` (`string`, **required**): Native option key name.
 - **Returns**
-  - `string`: Serialized native option value.
+    - `string`: Serialized native option value.
 
 ### CcbOvermapApi
 
@@ -10712,10 +10712,10 @@ Data structure for ccb overmap api.
 Perform the closest operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
-  - `options` (`CcbOvermapSearchOptions`, optional): Value for options.
+    - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
+    - `options` (`CcbOvermapSearchOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is the closest matching overmap tile snapshot or nil.
+    - `CcbResult`: result `value` is the closest matching overmap tile snapshot or nil.
 
 <!-- ccb-lua-function:CcbOvermapApi.closest_city -->
 #### `CcbOvermapApi.closest_city(origin, known)` {#ccbovermapapi-closest_city}
@@ -10723,10 +10723,10 @@ Perform the closest operation on `CcbOvermapApi`.
 Perform the closest city operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
-  - `known` (`boolean`, optional): Restrict to seen/known cities; defaults to false.
+    - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
+    - `known` (`boolean`, optional): Restrict to seen/known cities; defaults to false.
 - **Returns**
-  - `CcbResult`: result `value` is the closest city snapshot or nil.
+    - `CcbResult`: result `value` is the closest city snapshot or nil.
 
 <!-- ccb-lua-function:CcbOvermapApi.edit -->
 #### `CcbOvermapApi.edit(token, expected_revision, changes)` {#ccbovermapapi-edit}
@@ -10734,11 +10734,11 @@ Perform the closest city operation on `CcbOvermapApi`.
 Perform the edit operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `token` (`OvermapTileToken`, **required**): Exact token for the requested overmap tile.
-  - `expected_revision` (`integer`, **required**): Tile revision captured by a prior snapshot.
-  - `changes` (`CcbOvermapTileChanges`, **required**): Bounded overmap-tile changes.
+    - `token` (`OvermapTileToken`, **required**): Exact token for the requested overmap tile.
+    - `expected_revision` (`integer`, **required**): Tile revision captured by a prior snapshot.
+    - `changes` (`CcbOvermapTileChanges`, **required**): Bounded overmap-tile changes.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbOvermapEditResult.
+    - `CcbResult`: result `value` is a CcbOvermapEditResult.
 
 <!-- ccb-lua-function:CcbOvermapApi.find_target -->
 #### `CcbOvermapApi.find_target(origin, selector, options)` {#ccbovermapapi-find_target}
@@ -10746,11 +10746,11 @@ Perform the edit operation on `CcbOvermapApi`.
 Perform the find target operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
-  - `selector` (`CcbOvermapTargetSelector|string|GameId`, **required**): Static terrain selector; string and GameId forms default to native match type `type`.
-  - `options` (`CcbOvermapTargetOptions`, optional): Value for options.
+    - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
+    - `selector` (`CcbOvermapTargetSelector|string|GameId`, **required**): Static terrain selector; string and GameId forms default to native match type `type`.
+    - `options` (`CcbOvermapTargetOptions`, optional): Value for options.
 - **Returns**
-  - `TripointCoord|nil`: Selected absolute OMT with `offset` applied. A miss uses the origin by default, or nil if fallback_to_origin is false. The retry may generate overmaps and needs an active runtime callback.
+    - `TripointCoord|nil`: Selected absolute OMT with `offset` applied. A miss uses the origin by default, or nil if fallback_to_origin is false. The retry may generate overmaps and needs an active runtime callback.
 
 <!-- ccb-lua-function:CcbOvermapApi.is_camp -->
 #### `CcbOvermapApi.is_camp(position, include_legacy_terrain)` {#ccbovermapapi-is_camp}
@@ -10758,10 +10758,10 @@ Perform the find target operation on `CcbOvermapApi`.
 Perform the is camp operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
-  - `include_legacy_terrain` (`boolean`, optional): Also treat legacy camp terrain ids as camps.
+    - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
+    - `include_legacy_terrain` (`boolean`, optional): Also treat legacy camp terrain ids as camps.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbOvermapApi.is_camp_start -->
 #### `CcbOvermapApi.is_camp_start(position)` {#ccbovermapapi-is_camp_start}
@@ -10769,9 +10769,9 @@ Perform the is camp operation on `CcbOvermapApi`.
 Perform the is camp start operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
+    - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbOvermapApi.is_in_city -->
 #### `CcbOvermapApi.is_in_city(position)` {#ccbovermapapi-is_in_city}
@@ -10779,9 +10779,9 @@ Perform the is camp start operation on `CcbOvermapApi`.
 Perform the is in city operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
+    - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbOvermapApi.is_safe -->
 #### `CcbOvermapApi.is_safe(position)` {#ccbovermapapi-is_safe}
@@ -10789,9 +10789,9 @@ Perform the is in city operation on `CcbOvermapApi`.
 Perform the is safe operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
+    - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
 - **Returns**
-  - `boolean`: True when every monster group at this overmap tile is safe.
+    - `boolean`: True when every monster group at this overmap tile is safe.
 
 <!-- ccb-lua-function:CcbOvermapApi.limits -->
 #### `CcbOvermapApi.limits()` {#ccbovermapapi-limits}
@@ -10799,9 +10799,9 @@ Perform the is safe operation on `CcbOvermapApi`.
 Perform the limits operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `table`: Overmap query and mutation radius/page limits.
+    - `table`: Overmap query and mutation radius/page limits.
 
 <!-- ccb-lua-function:CcbOvermapApi.matches -->
 #### `CcbOvermapApi.matches(position, selector, match)` {#ccbovermapapi-matches}
@@ -10809,11 +10809,11 @@ Perform the limits operation on `CcbOvermapApi`.
 Perform the matches operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
-  - `selector` (`CcbOvermapTargetSelector|string|GameId`, **required**): Terrain id/text selector.
-  - `match` (`GameEnum`, optional): GameEnum&lt;OtMatchType&gt;.
+    - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate.
+    - `selector` (`CcbOvermapTargetSelector|string|GameId`, **required**): Terrain id/text selector.
+    - `match` (`GameEnum`, optional): GameEnum&lt;OtMatchType&gt;.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbOvermapApi.matches_location -->
 #### `CcbOvermapApi.matches_location(position, location_id)` {#ccbovermapapi-matches_location}
@@ -10821,10 +10821,10 @@ Perform the matches operation on `CcbOvermapApi`.
 Perform the matches location operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain position.
-  - `location_id` (`string`, **required**): Native location text (1..256 UTF-8 bytes, without control characters), `FACTION_CAMP_ANY`, or `FACTION_CAMP_START`; this query may lazily load or create/populate its overmap.
+    - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain position.
+    - `location_id` (`string`, **required**): Native location text (1..256 UTF-8 bytes, without control characters), `FACTION_CAMP_ANY`, or `FACTION_CAMP_START`; this query may lazily load or create/populate its overmap.
 - **Returns**
-  - `boolean`: Exact-tile location match used by native at-location conditions.
+    - `boolean`: Exact-tile location match used by native at-location conditions.
 
 <!-- ccb-lua-function:CcbOvermapApi.matches_location_near -->
 #### `CcbOvermapApi.matches_location_near(origin, location_id, radius)` {#ccbovermapapi-matches_location_near}
@@ -10832,11 +10832,11 @@ Perform the matches location operation on `CcbOvermapApi`.
 Perform the matches location near operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain origin.
-  - `location_id` (`string`, **required**): Native location text (1..256 UTF-8 bytes, without control characters), `FACTION_CAMP_ANY`, or `FACTION_CAMP_START`.
-  - `radius` (`integer`, **required**): Nonnegative square radius from 0 through 30.
+    - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain origin.
+    - `location_id` (`string`, **required**): Native location text (1..256 UTF-8 bytes, without control characters), `FACTION_CAMP_ANY`, or `FACTION_CAMP_START`.
+    - `radius` (`integer`, **required**): Nonnegative square radius from 0 through 30.
 - **Returns**
-  - `boolean`: Native `u_near_om_location` / `npc_near_om_location` result, preserving candidate order and origin mapgen-argument lookups.
+    - `boolean`: Native `u_near_om_location` / `npc_near_om_location` result, preserving candidate order and origin mapgen-argument lookups.
 
 <!-- ccb-lua-function:CcbOvermapApi.matches_terrain -->
 #### `CcbOvermapApi.matches_terrain(position, terrain_id)` {#ccbovermapapi-matches_terrain}
@@ -10844,10 +10844,10 @@ Perform the matches location near operation on `CcbOvermapApi`.
 Perform the matches terrain operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain position.
-  - `terrain_id` (`string`, **required**): Native terrain text (1..256 UTF-8 bytes, without control characters) compared with `oter_no_dir_or_connections`; this query may lazily load or create/populate its overmap.
+    - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain position.
+    - `terrain_id` (`string`, **required**): Native terrain text (1..256 UTF-8 bytes, without control characters) compared with `oter_no_dir_or_connections`; this query may lazily load or create/populate its overmap.
 - **Returns**
-  - `boolean`: True when the normalized native terrain id equals `terrain_id`.
+    - `boolean`: True when the normalized native terrain id equals `terrain_id`.
 
 <!-- ccb-lua-function:CcbOvermapApi.random -->
 #### `CcbOvermapApi.random(origin, options)` {#ccbovermapapi-random}
@@ -10855,10 +10855,10 @@ Perform the matches terrain operation on `CcbOvermapApi`.
 Perform the random operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
-  - `options` (`CcbOvermapSearchOptions`, optional): Value for options.
+    - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
+    - `options` (`CcbOvermapSearchOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a randomly chosen matching overmap tile snapshot or nil.
+    - `CcbResult`: result `value` is a randomly chosen matching overmap tile snapshot or nil.
 
 <!-- ccb-lua-function:CcbOvermapApi.reveal -->
 #### `CcbOvermapApi.reveal(center, radius)` {#ccbovermapapi-reveal}
@@ -10866,10 +10866,10 @@ Perform the random operation on `CcbOvermapApi`.
 Perform the reveal operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `center` (`TripointCoord`, **required**): Explicit absolute overmap-terrain center.
-  - `radius` (`integer`, **required**): Nonnegative square reveal radius from 0 through 30.
+    - `center` (`TripointCoord`, **required**): Explicit absolute overmap-terrain center.
+    - `radius` (`integer`, **required**): Nonnegative square reveal radius from 0 through 30.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbOvermapRevealResult.
+    - `CcbResult`: result `value` is a CcbOvermapRevealResult.
 
 <!-- ccb-lua-function:CcbOvermapApi.reveal_native -->
 #### `CcbOvermapApi.reveal_native(center, radius)` {#ccbovermapapi-reveal_native}
@@ -10877,10 +10877,10 @@ Perform the reveal operation on `CcbOvermapApi`.
 Perform the reveal native operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `center` (`TripointCoord`, **required**): Explicit absolute overmap-terrain center.
-  - `radius` (`integer`, **required**): Nonnegative native reveal radius, bounded to 0..36. Uses native CIRCLEDIST-aware geometry and may lazily create missing overmaps.
+    - `center` (`TripointCoord`, **required**): Explicit absolute overmap-terrain center.
+    - `radius` (`integer`, **required**): Nonnegative native reveal radius, bounded to 0..36. Uses native CIRCLEDIST-aware geometry and may lazily create missing overmaps.
 - **Returns**
-  - `boolean`: True when native overmap_buffer.reveal changes at least one tile's vision level.
+    - `boolean`: True when native overmap_buffer.reveal changes at least one tile's vision level.
 
 <!-- ccb-lua-function:CcbOvermapApi.reveal_route -->
 #### `CcbOvermapApi.reveal_route(start_abs_omt, end_abs_omt, radius, road_only)` {#ccbovermapapi-reveal_route}
@@ -10888,12 +10888,12 @@ Perform the reveal native operation on `CcbOvermapApi`.
 Perform the reveal route operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `start_abs_omt` (`TripointCoord`, **required**): Explicit absolute overmap-terrain route start; local, map-square, and raw coordinates are rejected.
-  - `end_abs_omt` (`TripointCoord`, **required**): Explicit absolute overmap-terrain route destination; native routing uses its x/y and stays on the start z-level.
-  - `radius` (`integer`, **required**): Per-path-node radius passed to native reveal (CIRCLEDIST-aware), bounded to 0..30.
-  - `road_only` (`boolean`, **required**): When true, reject terrain outside the connection guessed at the start; when false, penalize off-connection terrain and reject rivers.
+    - `start_abs_omt` (`TripointCoord`, **required**): Explicit absolute overmap-terrain route start; local, map-square, and raw coordinates are rejected.
+    - `end_abs_omt` (`TripointCoord`, **required**): Explicit absolute overmap-terrain route destination; native routing uses its x/y and stays on the start z-level.
+    - `radius` (`integer`, **required**): Per-path-node radius passed to native reveal (CIRCLEDIST-aware), bounded to 0..30.
+    - `road_only` (`boolean`, **required**): When true, reject terrain outside the connection guessed at the start; when false, penalize off-connection terrain and reject rivers.
 - **Returns**
-  - `boolean`: True when native route search found a path, even if its tiles were already fully revealed; false when the source has no connection or no route was found. Search may lazily load or generate overmap terrain.
+    - `boolean`: True when native route search found a path, even if its tiles were already fully revealed; false when the source has no connection or no route was found. Search may lazily load or generate overmap terrain.
 
 <!-- ccb-lua-function:CcbOvermapApi.search -->
 #### `CcbOvermapApi.search(origin, options)` {#ccbovermapapi-search}
@@ -10901,10 +10901,10 @@ Perform the reveal route operation on `CcbOvermapApi`.
 Perform the search operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
-  - `options` (`CcbOvermapSearchOptions`, optional): Value for options.
+    - `origin` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) search origin.
+    - `options` (`CcbOvermapSearchOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of matching overmap tile snapshots.
+    - `table`: Detached bounded page of matching overmap tile snapshots.
 
 <!-- ccb-lua-function:CcbOvermapApi.snapshot -->
 #### `CcbOvermapApi.snapshot(token)` {#ccbovermapapi-snapshot}
@@ -10912,9 +10912,9 @@ Perform the search operation on `CcbOvermapApi`.
 Perform the snapshot operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `token` (`OvermapTileToken`, **required**): Exact token for the requested overmap tile.
+    - `token` (`OvermapTileToken`, **required**): Exact token for the requested overmap tile.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbOvermapTileSnapshot.
+    - `CcbResult`: result `value` is a CcbOvermapTileSnapshot.
 
 <!-- ccb-lua-function:CcbOvermapApi.tile_token -->
 #### `CcbOvermapApi.tile_token(position)` {#ccbovermapapi-tile_token}
@@ -10922,9 +10922,9 @@ Perform the snapshot operation on `CcbOvermapApi`.
 Perform the tile token operation on `CcbOvermapApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate; local/map-square/raw tables are rejected.
+    - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain (`abs_omt`) coordinate; local/map-square/raw tables are rejected.
 - **Returns**
-  - `CcbResult`: result `value` is a generation-bound OvermapTileToken.
+    - `CcbResult`: result `value` is a generation-bound OvermapTileToken.
 
 ### CcbOvermapEditResult
 
@@ -11158,9 +11158,9 @@ Data structure for ccb platform achievements api.
 Complete any currently tracked pending achievement, matching native gameplay awards.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;achievement&gt;
+    - `id` (`GameId`, **required**): GameId&lt;achievement&gt;
 - **Returns**
-  - `CcbResult`: result `value` is true only when this call changed the completion state.
+    - `CcbResult`: result `value` is true only when this call changed the completion state.
 
 ### CcbPlatformActivitiesApi
 
@@ -11177,10 +11177,10 @@ Data structure for ccb platform activities api.
 Perform the assign npc job operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Value for handle.
-  - `job` (`string`, **required**): Native NPC job. find_mount returns no_match when no mount is available and restores the NPC if it was performing a player activity.
+    - `handle` (`GameHandle`, **required**): Value for handle.
+    - `job` (`string`, **required**): Native NPC job. find_mount returns no_match when no mount is available and restores the NPC if it was performing a player activity.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.assign_timed -->
 #### `CcbPlatformActivitiesApi.assign_timed(character, id, duration, options)` {#ccbplatformactivitiesapi-assign_timed}
@@ -11188,12 +11188,12 @@ Perform the assign npc job operation on `CcbPlatformActivitiesApi`.
 Assign a plain time-based activity through native Character assignment rules. Native actors/handlers, EOC policies, multi-activity workflows, and speed/neither budgets require dedicated services.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;activity&gt;
-  - `duration` (`TimeDuration`, **required**): Positive duration whose move budget fits the native integer range.
-  - `options` (`CcbTimedActivityOptions`, optional): Authorizes automatic-needs handling when the activity opts into it.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;activity&gt;
+    - `duration` (`TimeDuration`, **required**): Positive duration whose move budget fits the native integer range.
+    - `options` (`CcbTimedActivityOptions`, optional): Authorizes automatic-needs handling when the activity opts into it.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbPlatformActivityMutation.
+    - `CcbResult`: result `value` is a CcbPlatformActivityMutation.
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.cancel -->
 #### `CcbPlatformActivitiesApi.cancel(character)` {#ccbplatformactivitiesapi-cancel}
@@ -11201,9 +11201,9 @@ Assign a plain time-based activity through native Character assignment rules. Na
 Cancel the current activity through native cleanup, backlog, and resumption rules.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
+    - `character` (`GameHandle`, **required**): Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbPlatformActivityCancellation.
+    - `CcbResult`: result `value` is a CcbPlatformActivityCancellation.
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.clear_backlog -->
 #### `CcbPlatformActivitiesApi.clear_backlog(character_handle)` {#ccbplatformactivitiesapi-clear_backlog}
@@ -11211,9 +11211,9 @@ Cancel the current activity through native cleanup, backlog, and resumption rule
 Perform the clear backlog operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Value for character handle.
+    - `character_handle` (`GameHandle`, **required**): Value for character handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.dismount -->
 #### `CcbPlatformActivitiesApi.dismount(npc_handle)` {#ccbplatformactivitiesapi-dismount}
@@ -11221,9 +11221,9 @@ Perform the clear backlog operation on `CcbPlatformActivitiesApi`.
 Perform the dismount operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `npc_handle` (`GameHandle`, **required**): Value for npc handle.
+    - `npc_handle` (`GameHandle`, **required**): Value for npc handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.drop_item -->
 #### `CcbPlatformActivitiesApi.drop_item(character_handle, item_handle, quantity, placement, force_ground)` {#ccbplatformactivitiesapi-drop_item}
@@ -11231,13 +11231,13 @@ Perform the dismount operation on `CcbPlatformActivitiesApi`.
 Perform the drop item operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Value for character handle.
-  - `item_handle` (`GameHandle`, **required**): Value for item handle.
-  - `quantity` (`integer`, **required**): Value for quantity.
-  - `placement` (`TripointCoord`, **required**): Required explicit relative map-square placement.
-  - `force_ground` (`boolean`, optional): Value for force ground.
+    - `character_handle` (`GameHandle`, **required**): Value for character handle.
+    - `item_handle` (`GameHandle`, **required**): Value for item handle.
+    - `quantity` (`integer`, **required**): Value for quantity.
+    - `placement` (`TripointCoord`, **required**): Required explicit relative map-square placement.
+    - `force_ground` (`boolean`, optional): Value for force ground.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbItemActivityResult; the input handle is retired before scheduling.
+    - `CcbResult`: result `value` is a CcbItemActivityResult; the input handle is retired before scheduling.
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.drop_nonfavorite_items -->
 #### `CcbPlatformActivitiesApi.drop_nonfavorite_items(npc_handle)` {#ccbplatformactivitiesapi-drop_nonfavorite_items}
@@ -11245,9 +11245,9 @@ Perform the drop item operation on `CcbPlatformActivitiesApi`.
 Perform the drop nonfavorite items operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `npc_handle` (`GameHandle`, **required**): Value for npc handle.
+    - `npc_handle` (`GameHandle`, **required**): Value for npc handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.offer_interruption -->
 #### `CcbPlatformActivitiesApi.offer_interruption(reason)` {#ccbplatformactivitiesapi-offer_interruption}
@@ -11255,9 +11255,9 @@ Perform the drop nonfavorite items operation on `CcbPlatformActivitiesApi`.
 Perform the offer interruption operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `reason` (`string`, **required**): Value for reason.
+    - `reason` (`string`, **required**): Value for reason.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.offer_portal_storm_interruption -->
 #### `CcbPlatformActivitiesApi.offer_portal_storm_interruption(message)` {#ccbplatformactivitiesapi-offer_portal_storm_interruption}
@@ -11265,9 +11265,9 @@ Perform the offer interruption operation on `CcbPlatformActivitiesApi`.
 Perform the offer portal storm interruption operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Value for message.
+    - `message` (`string`, **required**): Value for message.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.pickup_at -->
 #### `CcbPlatformActivitiesApi.pickup_at(character_handle, target, options)` {#ccbplatformactivitiesapi-pickup_at}
@@ -11275,11 +11275,11 @@ Perform the offer portal storm interruption operation on `CcbPlatformActivitiesA
 Perform the pickup at operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Exact avatar or NPC whose activity receives the selected batch.
-  - `target` (`TripointCoord`, **required**): Absolute map-square target passed to the native pickup selector.
-  - `options` (`CcbPickupAtOptions`, optional): Value for options.
+    - `character_handle` (`GameHandle`, **required**): Exact avatar or NPC whose activity receives the selected batch.
+    - `target` (`TripointCoord`, **required**): Absolute map-square target passed to the native pickup selector.
+    - `options` (`CcbPickupAtOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbPickupAtResult. Requires a write phase and active callback; the native picker presents map and vehicle items at the target, then schedules one pickup activity with the selected quantities. Options constrain the picker only; the activity receives the same default pick_info as native f_pickup_items. An empty or cancelled selection leaves the character activity unchanged.
+    - `CcbResult`: result `value` is a CcbPickupAtResult. Requires a write phase and active callback; the native picker presents map and vehicle items at the target, then schedules one pickup activity with the selected quantities. Options constrain the picker only; the activity receives the same default pick_info as native f_pickup_items. An empty or cancelled selection leaves the character activity unchanged.
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.pickup_item -->
 #### `CcbPlatformActivitiesApi.pickup_item(character_handle, item_handle, quantity, autopickup)` {#ccbplatformactivitiesapi-pickup_item}
@@ -11287,12 +11287,12 @@ Perform the pickup at operation on `CcbPlatformActivitiesApi`.
 Perform the pickup item operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Value for character handle.
-  - `item_handle` (`GameHandle`, **required**): Value for item handle.
-  - `quantity` (`integer`, **required**): Value for quantity.
-  - `autopickup` (`boolean`, optional): Value for autopickup.
+    - `character_handle` (`GameHandle`, **required**): Value for character handle.
+    - `item_handle` (`GameHandle`, **required**): Value for item handle.
+    - `quantity` (`integer`, **required**): Value for quantity.
+    - `autopickup` (`boolean`, optional): Value for autopickup.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbItemActivityResult; the input handle is retired before scheduling.
+    - `CcbResult`: result `value` is a CcbItemActivityResult; the input handle is retired before scheduling.
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.read -->
 #### `CcbPlatformActivitiesApi.read(character_handle, book_handle, duration, ereader_handle, continuous, learner_handle)` {#ccbplatformactivitiesapi-read}
@@ -11300,14 +11300,14 @@ Perform the pickup item operation on `CcbPlatformActivitiesApi`.
 Perform the read operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Value for character handle.
-  - `book_handle` (`GameHandle`, **required**): Value for book handle.
-  - `duration` (`TimeDuration`, **required**): Value for duration.
-  - `ereader_handle` (`GameHandle`, optional): Value for ereader handle.
-  - `continuous` (`boolean`, optional): Value for continuous.
-  - `learner_handle` (`GameHandle`, optional): Value for learner handle.
+    - `character_handle` (`GameHandle`, **required**): Value for character handle.
+    - `book_handle` (`GameHandle`, **required**): Value for book handle.
+    - `duration` (`TimeDuration`, **required**): Value for duration.
+    - `ereader_handle` (`GameHandle`, optional): Value for ereader handle.
+    - `continuous` (`boolean`, optional): Value for continuous.
+    - `learner_handle` (`GameHandle`, optional): Value for learner handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.resume -->
 #### `CcbPlatformActivitiesApi.resume(character_handle)` {#ccbplatformactivitiesapi-resume}
@@ -11315,9 +11315,9 @@ Perform the read operation on `CcbPlatformActivitiesApi`.
 Perform the resume operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Value for character handle.
+    - `character_handle` (`GameHandle`, **required**): Value for character handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.revert_npc_job -->
 #### `CcbPlatformActivitiesApi.revert_npc_job(handle)` {#ccbplatformactivitiesapi-revert_npc_job}
@@ -11325,9 +11325,9 @@ Perform the resume operation on `CcbPlatformActivitiesApi`.
 Perform the revert npc job operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC.
+    - `handle` (`GameHandle`, **required**): Exact NPC.
 - **Returns**
-  - `CcbResult`: result Always restores native mission/attitude and clears activity, backlog and destination. value.restored is true; legacy value.changed indicates a previously active job only.
+    - `CcbResult`: result Always restores native mission/attitude and clears activity, backlog and destination. value.restored is true; legacy value.changed indicates a previously active job only.
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.snapshot -->
 #### `CcbPlatformActivitiesApi.snapshot(character)` {#ccbplatformactivitiesapi-snapshot}
@@ -11335,9 +11335,9 @@ Perform the revert npc job operation on `CcbPlatformActivitiesApi`.
 Read a detached snapshot of one Character's current native activity.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
+    - `character` (`GameHandle`, **required**): Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbPlatformCharacterActivitySnapshot.
+    - `CcbResult`: result `value` is a CcbPlatformCharacterActivitySnapshot.
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.socialize -->
 #### `CcbPlatformActivitiesApi.socialize(character_handle, partner_handle, duration)` {#ccbplatformactivitiesapi-socialize}
@@ -11345,11 +11345,11 @@ Read a detached snapshot of one Character's current native activity.
 Perform the socialize operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Value for character handle.
-  - `partner_handle` (`GameHandle`, **required**): Value for partner handle.
-  - `duration` (`TimeDuration`, **required**): Value for duration.
+    - `character_handle` (`GameHandle`, **required**): Value for character handle.
+    - `partner_handle` (`GameHandle`, **required**): Value for partner handle.
+    - `duration` (`TimeDuration`, **required**): Value for duration.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.start_training -->
 #### `CcbPlatformActivitiesApi.start_training(teacher_handle, trainee_handles, subject_id, duration)` {#ccbplatformactivitiesapi-start_training}
@@ -11357,12 +11357,12 @@ Perform the socialize operation on `CcbPlatformActivitiesApi`.
 Perform the start training operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `teacher_handle` (`GameHandle`, **required**): Value for teacher handle.
-  - `trainee_handles` (`table`, **required**): Value for trainee handles.
-  - `subject_id` (`GameId`, **required**): Value for subject id.
-  - `duration` (`TimeDuration`, **required**): Value for duration.
+    - `teacher_handle` (`GameHandle`, **required**): Value for teacher handle.
+    - `trainee_handles` (`table`, **required**): Value for trainee handles.
+    - `subject_id` (`GameId`, **required**): Value for subject id.
+    - `duration` (`TimeDuration`, **required**): Value for duration.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.suspend -->
 #### `CcbPlatformActivitiesApi.suspend(character_handle)` {#ccbplatformactivitiesapi-suspend}
@@ -11370,9 +11370,9 @@ Perform the start training operation on `CcbPlatformActivitiesApi`.
 Perform the suspend operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Value for character handle.
+    - `character_handle` (`GameHandle`, **required**): Value for character handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.target_practice -->
 #### `CcbPlatformActivitiesApi.target_practice(character_handle)` {#ccbplatformactivitiesapi-target_practice}
@@ -11380,9 +11380,9 @@ Perform the suspend operation on `CcbPlatformActivitiesApi`.
 Perform the target practice operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Value for character handle.
+    - `character_handle` (`GameHandle`, **required**): Value for character handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformActivitiesApi.wait_for_npc -->
 #### `CcbPlatformActivitiesApi.wait_for_npc(character_handle, npc_handle, duration)` {#ccbplatformactivitiesapi-wait_for_npc}
@@ -11390,11 +11390,11 @@ Perform the target practice operation on `CcbPlatformActivitiesApi`.
 Perform the wait for npc operation on `CcbPlatformActivitiesApi`.
 
 - **Parameters**
-  - `character_handle` (`GameHandle`, **required**): Value for character handle.
-  - `npc_handle` (`GameHandle`, **required**): Value for npc handle.
-  - `duration` (`TimeDuration`, **required**): Value for duration.
+    - `character_handle` (`GameHandle`, **required**): Value for character handle.
+    - `npc_handle` (`GameHandle`, **required**): Value for npc handle.
+    - `duration` (`TimeDuration`, **required**): Value for duration.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbPlatformActivityCancellation
 
@@ -11522,10 +11522,10 @@ Data structure for ccb platform bionics api.
 Perform the activate operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `uid` (`integer`, **required**): Installed bionic instance UID.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `uid` (`integer`, **required**): Installed bionic instance UID.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.configure -->
 #### `CcbPlatformBionicsApi.configure(character, uid, options)` {#ccbplatformbionicsapi-configure}
@@ -11533,11 +11533,11 @@ Perform the activate operation on `CcbPlatformBionicsApi`.
 Perform the configure operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `uid` (`integer`, **required**): Installed bionic instance UID.
-  - `options` (`CcbBionicConfigureOptions`, **required**): Value for options.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `uid` (`integer`, **required**): Installed bionic instance UID.
+    - `options` (`CcbBionicConfigureOptions`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` contains before and after bionic instance snapshots.
+    - `CcbResult`: result `value` contains before and after bionic instance snapshots.
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.deactivate -->
 #### `CcbPlatformBionicsApi.deactivate(character, uid)` {#ccbplatformbionicsapi-deactivate}
@@ -11545,10 +11545,10 @@ Perform the configure operation on `CcbPlatformBionicsApi`.
 Perform the deactivate operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `uid` (`integer`, **required**): Installed bionic instance UID.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `uid` (`integer`, **required**): Installed bionic instance UID.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.definitions -->
 #### `CcbPlatformBionicsApi.definitions(options)` {#ccbplatformbionicsapi-definitions}
@@ -11556,9 +11556,9 @@ Perform the deactivate operation on `CcbPlatformBionicsApi`.
 Perform the definitions operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `options` (`CcbBionicDefinitionQueryOptions`, optional): Value for options.
+    - `options` (`CcbBionicDefinitionQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of registered bionic definitions.
+    - `table`: Detached bounded page of registered bionic definitions.
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.get -->
 #### `CcbPlatformBionicsApi.get(character, uid)` {#ccbplatformbionicsapi-get}
@@ -11566,10 +11566,10 @@ Perform the definitions operation on `CcbPlatformBionicsApi`.
 Perform the get operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `uid` (`integer`, **required**): Installed bionic instance UID.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `uid` (`integer`, **required**): Installed bionic instance UID.
 - **Returns**
-  - `CcbResult`: result `value` is a detached bionic instance snapshot.
+    - `CcbResult`: result `value` is a detached bionic instance snapshot.
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.grant -->
 #### `CcbPlatformBionicsApi.grant(character, id)` {#ccbplatformbionicsapi-grant}
@@ -11577,10 +11577,10 @@ Perform the get operation on `CcbPlatformBionicsApi`.
 Grant a bionic through native gameplay rules without an inspection-list limit.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;bionic&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;bionic&gt;
 - **Returns**
-  - `CcbResult`: result `value.changed` reports whether the character gained instances.
+    - `CcbResult`: result `value.changed` reports whether the character gained instances.
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.install -->
 #### `CcbPlatformBionicsApi.install(character, id)` {#ccbplatformbionicsapi-install}
@@ -11588,10 +11588,10 @@ Grant a bionic through native gameplay rules without an inspection-list limit.
 Perform the install operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;bionic&gt;.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;bionic&gt;.
 - **Returns**
-  - `CcbResult`: result `value` contains the installed bionic snapshot and uid.
+    - `CcbResult`: result `value` contains the installed bionic snapshot and uid.
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.list -->
 #### `CcbPlatformBionicsApi.list(character, limit)` {#ccbplatformbionicsapi-list}
@@ -11599,10 +11599,10 @@ Perform the install operation on `CcbPlatformBionicsApi`.
 Perform the list operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `limit` (`integer`, optional): Maximum number of installed bionic snapshots returned.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `limit` (`integer`, optional): Maximum number of installed bionic snapshots returned.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of installed bionic instance snapshots.
+    - `CcbResult`: result `value` is a bounded page of installed bionic instance snapshots.
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.quote_limb_repairs -->
 #### `CcbPlatformBionicsApi.quote_limb_repairs(character)` {#ccbplatformbionicsapi-quote_limb_repairs}
@@ -11610,9 +11610,9 @@ Perform the list operation on `CcbPlatformBionicsApi`.
 Perform the quote limb repairs operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
+    - `character` (`GameHandle`, **required**): Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is a quote of bionic limb repair costs and targets.
+    - `CcbResult`: result `value` is a quote of bionic limb repair costs and targets.
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.remove -->
 #### `CcbPlatformBionicsApi.remove(character, uid)` {#ccbplatformbionicsapi-remove}
@@ -11620,10 +11620,10 @@ Perform the quote limb repairs operation on `CcbPlatformBionicsApi`.
 Perform the remove operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `uid` (`integer`, **required**): Installed bionic instance UID.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `uid` (`integer`, **required**): Installed bionic instance UID.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.remove_type -->
 #### `CcbPlatformBionicsApi.remove_type(character, id)` {#ccbplatformbionicsapi-remove_type}
@@ -11631,10 +11631,10 @@ Perform the remove operation on `CcbPlatformBionicsApi`.
 Remove the first matching bionic instance through native gameplay rules.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;bionic&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;bionic&gt;
 - **Returns**
-  - `CcbResult`: result `value.changed` reports whether an instance was removed.
+    - `CcbResult`: result `value.changed` reports whether an instance was removed.
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.repair_limbs -->
 #### `CcbPlatformBionicsApi.repair_limbs(character)` {#ccbplatformbionicsapi-repair_limbs}
@@ -11642,9 +11642,9 @@ Remove the first matching bionic instance through native gameplay rules.
 Perform the repair limbs operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
+    - `character` (`GameHandle`, **required**): Character handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.set_power -->
 #### `CcbPlatformBionicsApi.set_power(character, power)` {#ccbplatformbionicsapi-set_power}
@@ -11652,10 +11652,10 @@ Perform the repair limbs operation on `CcbPlatformBionicsApi`.
 Perform the set power operation on `CcbPlatformBionicsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `power` (`UnitValue`, **required**): Target stored bionic energy (`energy` UnitValue).
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `power` (`UnitValue`, **required**): Target stored bionic energy (`energy` UnitValue).
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformBionicsApi.summary -->
 #### `CcbPlatformBionicsApi.summary(character)` {#ccbplatformbionicsapi-summary}
@@ -11663,9 +11663,9 @@ Perform the set power operation on `CcbPlatformBionicsApi`.
 Read composable installed-count and power-capacity facts without a paginated instance scan.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
+    - `character` (`GameHandle`, **required**): Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbPlatformBionicSummary.
+    - `CcbResult`: result `value` is a CcbPlatformBionicSummary.
 
 ### CcbPlatformCharacterActivitySnapshot
 
@@ -11740,11 +11740,11 @@ Data structure for ccb platform environment queries.
 Placement uses only the active map's existing submaps and does not load maps or z-levels. Radius is capped at 32767 for bounded integer distance; larger legacy radii remain TODO.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square center; native field placement considers exactly this z-level.
-  - `field_id` (`string`, **required**): Field type id; unknown ids return 0 without placement.
-  - `options` (`CcbPlatformFieldAreaOptions`, optional): Value for options.
+    - `position` (`TripointCoord`, **required**): Absolute map-square center; native field placement considers exactly this z-level.
+    - `field_id` (`string`, **required**): Field type id; unknown ids return 0 without placement.
+    - `options` (`CcbPlatformFieldAreaOptions`, optional): Value for options.
 - **Returns**
-  - `integer`: accepted_squares Number of current-map squares whose native map::add_field call succeeded.
+    - `integer`: accepted_squares Number of current-map squares whose native map::add_field call succeeded.
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.clear_saved_dimension -->
 #### `CcbPlatformEnvironmentQueries.clear_saved_dimension(dimension)` {#ccbplatformenvironmentqueries-clear_saved_dimension}
@@ -11752,9 +11752,9 @@ Placement uses only the active map's existing submaps and does not load maps or 
 Perform the clear saved dimension operation on `CcbPlatformEnvironmentQueries`.
 
 - **Parameters**
-  - `dimension` (`string`, **required**): Value for dimension.
+    - `dimension` (`string`, **required**): Value for dimension.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.dimension -->
 #### `CcbPlatformEnvironmentQueries.dimension()` {#ccbplatformenvironmentqueries-dimension}
@@ -11762,9 +11762,9 @@ Perform the clear saved dimension operation on `CcbPlatformEnvironmentQueries`.
 Perform the dimension operation on `CcbPlatformEnvironmentQueries`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string`: dimension_id Stable id of the currently active dimension.
+    - `string`: dimension_id Stable id of the currently active dimension.
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.field_exists -->
 #### `CcbPlatformEnvironmentQueries.field_exists(position, field_id, alive_only)` {#ccbplatformenvironmentqueries-field_exists}
@@ -11772,11 +11772,11 @@ Perform the dimension operation on `CcbPlatformEnvironmentQueries`.
 Perform the field exists operation on `CcbPlatformEnvironmentQueries`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
-  - `field_id` (`string`, **required**): Bounded non-empty field type id.
-  - `alive_only` (`boolean`, optional): Defaults to true. Pass false to also inspect entries awaiting field cleanup.
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
+    - `field_id` (`string`, **required**): Bounded non-empty field type id.
+    - `alive_only` (`boolean`, optional): Defaults to true. Pass false to also inspect entries awaiting field cleanup.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.furniture_has_flag -->
 #### `CcbPlatformEnvironmentQueries.furniture_has_flag(position, flag)` {#ccbplatformenvironmentqueries-furniture_has_flag}
@@ -11784,10 +11784,10 @@ Perform the field exists operation on `CcbPlatformEnvironmentQueries`.
 positions return false.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate inside the active map.
-  - `flag` (`string`, **required**): Bounded non-empty furniture flag id; unknown ids and out-of-bounds
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate inside the active map.
+    - `flag` (`string`, **required**): Bounded non-empty furniture flag id; unknown ids and out-of-bounds
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.furniture_id -->
 #### `CcbPlatformEnvironmentQueries.furniture_id(position)` {#ccbplatformenvironmentqueries-furniture_id}
@@ -11795,9 +11795,9 @@ positions return false.
 (mirrors the legacy map_furniture_id handler, so out-of-bounds resolves to the null furniture id).
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate; no inbounds gate
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate; no inbounds gate
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_divable -->
 #### `CcbPlatformEnvironmentQueries.is_divable(position)` {#ccbplatformenvironmentqueries-is_divable}
@@ -11805,9 +11805,9 @@ positions return false.
 Check for swimmable deep water using the native map's terrain and furniture flags.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_indoor_tile -->
 #### `CcbPlatformEnvironmentQueries.is_indoor_tile(position)` {#ccbplatformenvironmentqueries-is_indoor_tile}
@@ -11815,9 +11815,9 @@ Check for swimmable deep water using the native map's terrain and furniture flag
 returns false (mirroring the legacy map_is_outside handler).
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate; out-of-bounds
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate; out-of-bounds
 - **Returns**
-  - `boolean`: True when the tile is indoors or under cover.
+    - `boolean`: True when the tile is indoors or under cover.
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_night -->
 #### `CcbPlatformEnvironmentQueries.is_night()` {#ccbplatformenvironmentqueries-is_night}
@@ -11825,9 +11825,9 @@ returns false (mirroring the legacy map_is_outside handler).
 the legacy EOC "is_day" state); ordinary Lua code may negate it directly.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`: is_night True while the sun is at or below civil dawn (i.e. it is not
+    - `boolean`: is_night True while the sun is at or below civil dawn (i.e. it is not
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_outside -->
 #### `CcbPlatformEnvironmentQueries.is_outside(position)` {#ccbplatformenvironmentqueries-is_outside}
@@ -11835,9 +11835,9 @@ the legacy EOC "is_day" state); ordinary Lua code may negate it directly.
 Perform the is outside operation on `CcbPlatformEnvironmentQueries`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate; out-of-bounds positions return true, matching map::is_outside.
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate; out-of-bounds positions return true, matching map::is_outside.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.is_passable -->
 #### `CcbPlatformEnvironmentQueries.is_passable(position)` {#ccbplatformenvironmentqueries-is_passable}
@@ -11845,9 +11845,9 @@ Perform the is outside operation on `CcbPlatformEnvironmentQueries`.
 Perform the is passable operation on `CcbPlatformEnvironmentQueries`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
 - **Returns**
-  - `boolean`: Native map passability, including furniture.
+    - `boolean`: Native map passability, including furniture.
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.line_of_sight -->
 #### `CcbPlatformEnvironmentQueries.line_of_sight(from, to, range, with_fields)` {#ccbplatformenvironmentqueries-line_of_sight}
@@ -11855,12 +11855,12 @@ Perform the is passable operation on `CcbPlatformEnvironmentQueries`.
 Perform the line of sight operation on `CcbPlatformEnvironmentQueries`.
 
 - **Parameters**
-  - `from` (`TripointCoord`, **required**): Absolute map-square coordinate; the source may be outside the active map.
-  - `to` (`TripointCoord`, **required**): Absolute map-square coordinate; map::sees returns false when the target is outside the active map.
-  - `range` (`number`, **required**): Finite value whose truncation toward zero fits native int. A negative native range disables the distance limit.
-  - `with_fields` (`boolean`, optional): Defaults to true; false ignores fields when checking transparency.
+    - `from` (`TripointCoord`, **required**): Absolute map-square coordinate; the source may be outside the active map.
+    - `to` (`TripointCoord`, **required**): Absolute map-square coordinate; map::sees returns false when the target is outside the active map.
+    - `range` (`number`, **required**): Finite value whose truncation toward zero fits native int. A negative native range disables the distance limit.
+    - `with_fields` (`boolean`, optional): Defaults to true; false ignores fields when checking transparency.
 - **Returns**
-  - `boolean`: visible
+    - `boolean`: visible
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.marlossify -->
 #### `CcbPlatformEnvironmentQueries.marlossify(position)` {#ccbplatformenvironmentqueries-marlossify}
@@ -11868,9 +11868,9 @@ Perform the line of sight operation on `CcbPlatformEnvironmentQueries`.
 Apply native Marloss fungal spread at this tile, including its game RNG draws.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.safe_mode_dangerous -->
 #### `CcbPlatformEnvironmentQueries.safe_mode_dangerous(direction)` {#ccbplatformenvironmentqueries-safe_mode_dangerous}
@@ -11878,9 +11878,9 @@ Apply native Marloss fungal spread at this tile, including its game RNG draws.
 direction dangerous (mirrors the legacy u_safe_mode_trigger handler).
 
 - **Parameters**
-  - `direction` (`string`, **required**): One of N/NE/E/SE/S/SW/W/NW (cardinal direction).
+    - `direction` (`string`, **required**): One of N/NE/E/SE/S/SW/W/NW (cardinal direction).
 - **Returns**
-  - `boolean`: Whether the avatar's safe-mode visibility marks that
+    - `boolean`: Whether the avatar's safe-mode visibility marks that
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.set_furniture -->
 #### `CcbPlatformEnvironmentQueries.set_furniture(position, furniture_id, radius, square, avoid_creatures)` {#ccbplatformenvironmentqueries-set_furniture}
@@ -11888,13 +11888,13 @@ direction dangerous (mirrors the legacy u_safe_mode_trigger handler).
 Only squares on the requested z-level are considered. Without z-level support, native map setters resolve legal non-current z writes against the active map storage. The call does not load maps or generate map data.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square center with z inside native map bounds; out-of-bounds z returns 0. set_furniture never infers a position from an EOC alpha/beta talker.
-  - `furniture_id` (`string`, **required**): Registered furniture id; use f_null to clear furniture.
-  - `radius` (`number`, optional): Defaults to 1. Finite value truncated toward zero; the result must be in 0..32767 map squares. The native EOC parser has no explicit upper bound, but larger circles can overflow its integer distance calculation.
-  - `square` (`boolean`, optional): Defaults to false; false uses the native circle rule trig_dist < radius + 0.5, true uses a square.
-  - `avoid_creatures` (`boolean`, optional): Defaults to false; true skips squares containing a creature, matching map::furn_set.
+    - `position` (`TripointCoord`, **required**): Absolute map-square center with z inside native map bounds; out-of-bounds z returns 0. set_furniture never infers a position from an EOC alpha/beta talker.
+    - `furniture_id` (`string`, **required**): Registered furniture id; use f_null to clear furniture.
+    - `radius` (`number`, optional): Defaults to 1. Finite value truncated toward zero; the result must be in 0..32767 map squares. The native EOC parser has no explicit upper bound, but larger circles can overflow its integer distance calculation.
+    - `square` (`boolean`, optional): Defaults to false; false uses the native circle rule trig_dist < radius + 0.5, true uses a square.
+    - `avoid_creatures` (`boolean`, optional): Defaults to false; true skips squares containing a creature, matching map::furn_set.
 - **Returns**
-  - `integer`: accepted_squares Number of current-map squares whose furn_set call succeeded, including unchanged furniture.
+    - `integer`: accepted_squares Number of current-map squares whose furn_set call succeeded, including unchanged furniture.
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.set_terrain -->
 #### `CcbPlatformEnvironmentQueries.set_terrain(position, terrain_id, radius, square, avoid_creatures)` {#ccbplatformenvironmentqueries-set_terrain}
@@ -11902,13 +11902,13 @@ Only squares on the requested z-level are considered. Without z-level support, n
 Only squares on the requested z-level are considered. Without z-level support, native map setters resolve legal non-current z writes against the active map storage. The call does not load maps or generate map data.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square center with z inside native map bounds; out-of-bounds z returns 0. set_terrain never infers a position from an EOC alpha/beta talker.
-  - `terrain_id` (`string`, **required**): Registered terrain id.
-  - `radius` (`number`, optional): Defaults to 1. Finite value truncated toward zero; the result must be in 0..32767 map squares. Larger radii can overflow native integer distance calculations.
-  - `square` (`boolean`, optional): Defaults to false; false uses the native circle rule trig_dist < radius + 0.5, true uses a square.
-  - `avoid_creatures` (`boolean`, optional): Defaults to false; true skips squares containing a creature, matching map::ter_set.
+    - `position` (`TripointCoord`, **required**): Absolute map-square center with z inside native map bounds; out-of-bounds z returns 0. set_terrain never infers a position from an EOC alpha/beta talker.
+    - `terrain_id` (`string`, **required**): Registered terrain id.
+    - `radius` (`number`, optional): Defaults to 1. Finite value truncated toward zero; the result must be in 0..32767 map squares. Larger radii can overflow native integer distance calculations.
+    - `square` (`boolean`, optional): Defaults to false; false uses the native circle rule trig_dist < radius + 0.5, true uses a square.
+    - `avoid_creatures` (`boolean`, optional): Defaults to false; true skips squares containing a creature, matching map::ter_set.
 - **Returns**
-  - `integer`: changed_squares Number of current-map squares whose terrain changed.
+    - `integer`: changed_squares Number of current-map squares whose terrain changed.
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.set_trap_area -->
 #### `CcbPlatformEnvironmentQueries.set_trap_area(position, trap_id, radius, square)` {#ccbplatformenvironmentqueries-set_trap_area}
@@ -11916,12 +11916,12 @@ Only squares on the requested z-level are considered. Without z-level support, n
 The call uses only active-map coordinates and never loads maps or submaps. It preserves the requested z-level and native setter behavior; out-of-map XY candidates are skipped because map::trap_set silently ignores them. The string is not length-limited or NUL-filtered.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square center; out-of-bounds z returns 0.
-  - `trap_id` (`string`, **required**): Native trap-id string. tr_null clears a placed trap; unknown byte strings retain native invalid-ID diagnostics and null-id fallback.
-  - `radius` (`number`, optional): Defaults to 1 and truncates toward zero like the native double-to-int conversion. The truncated value must fit a native int and center +/- radius must remain within native iterator arithmetic. Circle mode supports -46340..46340 because native trig_dist squares int coordinate differences; square mode may use larger native-safe radii.
-  - `square` (`boolean`, optional): Defaults to false; false uses native trig_dist < radius + 0.5, true uses a square. Negative radii visit no squares in either mode.
+    - `position` (`TripointCoord`, **required**): Absolute map-square center; out-of-bounds z returns 0.
+    - `trap_id` (`string`, **required**): Native trap-id string. tr_null clears a placed trap; unknown byte strings retain native invalid-ID diagnostics and null-id fallback.
+    - `radius` (`number`, optional): Defaults to 1 and truncates toward zero like the native double-to-int conversion. The truncated value must fit a native int and center +/- radius must remain within native iterator arithmetic. Circle mode supports -46340..46340 because native trig_dist squares int coordinate differences; square mode may use larger native-safe radii.
+    - `square` (`boolean`, optional): Defaults to false; false uses native trig_dist < radius + 0.5, true uses a square. Negative radii visit no squares in either mode.
 - **Returns**
-  - `integer`: attempted_squares Number of in-map map::trap_set calls, including same-id resets and attempts refused by built-in terrain traps.
+    - `integer`: attempted_squares Number of in-map map::trap_set calls, including same-id resets and attempts refused by built-in terrain traps.
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.terrain_has_flag -->
 #### `CcbPlatformEnvironmentQueries.terrain_has_flag(position, flag)` {#ccbplatformenvironmentqueries-terrain_has_flag}
@@ -11929,10 +11929,10 @@ The call uses only active-map coordinates and never loads maps or submaps. It pr
 Perform the terrain has flag operation on `CcbPlatformEnvironmentQueries`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
-  - `flag` (`string`, **required**): Bounded non-empty terrain flag id.
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate.
+    - `flag` (`string`, **required**): Bounded non-empty terrain flag id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformEnvironmentQueries.terrain_id -->
 #### `CcbPlatformEnvironmentQueries.terrain_id(position)` {#ccbplatformenvironmentqueries-terrain_id}
@@ -11940,9 +11940,9 @@ Perform the terrain has flag operation on `CcbPlatformEnvironmentQueries`.
 (mirrors the legacy map_terrain_id handler, so out-of-bounds resolves to the null terrain id).
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square coordinate; no inbounds gate
+    - `position` (`TripointCoord`, **required**): Absolute map-square coordinate; no inbounds gate
 - **Returns**
-  - `string`
+    - `string`
 
 ### CcbPlatformFieldAreaOptions
 
@@ -11994,9 +11994,9 @@ Data structure for ccb platform gameplay options api.
 Perform the get operation on `CcbPlatformGameplayOptionsApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing or unknown bounded native option name.
+    - `id` (`string`, **required**): Existing or unknown bounded native option name.
 - **Returns**
-  - `CcbGameplayOptionSnapshot?`: Nil when the option is unknown.
+    - `CcbGameplayOptionSnapshot?`: Nil when the option is unknown.
 
 <!-- ccb-lua-function:CcbPlatformGameplayOptionsApi.get_number -->
 #### `CcbPlatformGameplayOptionsApi.get_number(id)` {#ccbplatformgameplayoptionsapi-get_number}
@@ -12004,9 +12004,9 @@ Perform the get operation on `CcbPlatformGameplayOptionsApi`.
 Perform the get number operation on `CcbPlatformGameplayOptionsApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Raw native option name.
+    - `id` (`string`, **required**): Raw native option name.
 - **Returns**
-  - `number`: Native numeric value, including integer and boolean conversions. Unknown or incompatible options use native diagnostics and defaults.
+    - `number`: Native numeric value, including integer and boolean conversions. Unknown or incompatible options use native diagnostics and defaults.
 
 <!-- ccb-lua-function:CcbPlatformGameplayOptionsApi.get_string -->
 #### `CcbPlatformGameplayOptionsApi.get_string(id)` {#ccbplatformgameplayoptionsapi-get_string}
@@ -12014,9 +12014,9 @@ Perform the get number operation on `CcbPlatformGameplayOptionsApi`.
 Perform the get string operation on `CcbPlatformGameplayOptionsApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Raw native option name passed through without validation.
+    - `id` (`string`, **required**): Raw native option name passed through without validation.
 - **Returns**
-  - `string`: Native string slot; unknown names and non-string types retain native diagnostics.
+    - `string`: Native string slot; unknown names and non-string types retain native diagnostics.
 
 <!-- ccb-lua-function:CcbPlatformGameplayOptionsApi.has -->
 #### `CcbPlatformGameplayOptionsApi.has(id)` {#ccbplatformgameplayoptionsapi-has}
@@ -12024,9 +12024,9 @@ Perform the get string operation on `CcbPlatformGameplayOptionsApi`.
 Perform the has operation on `CcbPlatformGameplayOptionsApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformGameplayOptionsApi.value -->
 #### `CcbPlatformGameplayOptionsApi.value(id)` {#ccbplatformgameplayoptionsapi-value}
@@ -12034,9 +12034,9 @@ Perform the has operation on `CcbPlatformGameplayOptionsApi`.
 Perform the value operation on `CcbPlatformGameplayOptionsApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `string?`: Native serialized value, or nil for an unknown option.
+    - `string?`: Native serialized value, or nil for an unknown option.
 
 ### CcbPlatformInteractionApi
 
@@ -12053,10 +12053,10 @@ Data structure for ccb platform interaction api.
 In headless engine tests, required menus select the first enabled entry and optional menus cancel.
 
 - **Parameters**
-  - `entries` (`CcbPlatformInteractionChoice[]`, **required**): Nonempty dense array, limited only by native int row indices.
-  - `options` (`CcbPlatformInteractionChoiceOptions`, optional): Value for options.
+    - `entries` (`CcbPlatformInteractionChoice[]`, **required**): Nonempty dense array, limited only by native int row indices.
+    - `options` (`CcbPlatformInteractionChoiceOptions`, optional): Value for options.
 - **Returns**
-  - `CcbPlatformInteractionChoiceResult`
+    - `CcbPlatformInteractionChoiceResult`
 
 <!-- ccb-lua-function:CcbPlatformInteractionApi.confirm -->
 #### `CcbPlatformInteractionApi.confirm(message)` {#ccbplatforminteractionapi-confirm}
@@ -12064,9 +12064,9 @@ In headless engine tests, required menus select the first enabled entry and opti
 Perform the confirm operation on `CcbPlatformInteractionApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Value for message.
+    - `message` (`string`, **required**): Value for message.
 - **Returns**
-  - `boolean`: confirmed
+    - `boolean`: confirmed
 
 <!-- ccb-lua-function:CcbPlatformInteractionApi.input_number -->
 #### `CcbPlatformInteractionApi.input_number(description, default_value)` {#ccbplatforminteractionapi-input_number}
@@ -12074,10 +12074,10 @@ Perform the confirm operation on `CcbPlatformInteractionApi`.
 Perform the input number operation on `CcbPlatformInteractionApi`.
 
 - **Parameters**
-  - `description` (`string`, **required**): Value for description.
-  - `default_value` (`integer`, **required**): Value for default value.
+    - `description` (`string`, **required**): Value for description.
+    - `default_value` (`integer`, **required**): Value for default value.
 - **Returns**
-  - `PlatformInteractionNumberInputResult`: result
+    - `PlatformInteractionNumberInputResult`: result
 
 <!-- ccb-lua-function:CcbPlatformInteractionApi.input_text -->
 #### `CcbPlatformInteractionApi.input_text(title, options)` {#ccbplatforminteractionapi-input_text}
@@ -12085,10 +12085,10 @@ Perform the input number operation on `CcbPlatformInteractionApi`.
 Requires an active writable callback. Providers run synchronously in label/help/identifier order and are not retained. Input length uses the native popup default, without an additional Platform quota.
 
 - **Parameters**
-  - `title` (`string|fun():string`, **required**): Raw label or a provider evaluated once after popup construction. Empty, long and embedded-NUL strings pass through to native UI without an extra limit.
-  - `options` (`PlatformInteractionTextInputOptions`, optional): Value for options.
+    - `title` (`string|fun():string`, **required**): Raw label or a provider evaluated once after popup construction. Empty, long and embedded-NUL strings pass through to native UI without an extra limit.
+    - `options` (`PlatformInteractionTextInputOptions`, optional): Value for options.
 - **Returns**
-  - `PlatformInteractionTextInputResult`: result
+    - `PlatformInteractionTextInputResult`: result
 
 ### CcbPlatformInteractionChoice
 
@@ -12154,10 +12154,10 @@ Data structure for ccb platform inventory api.
 Test whether the Character wears an item whose exact `itype_id` equals the requested item id. Only `outfit::worn` membership is matched: the wielded item, json flags, categories, charges, and contained items are never considered, and an unknown or empty item id yields false instead of an error.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `item` (`GameId`, **required**): GameId&lt;item&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `item` (`GameId`, **required**): GameId&lt;item&gt;
 - **Returns**
-  - `CcbResult`: result `value` is true only when a worn item has the exact requested type id.
+    - `CcbResult`: result `value` is true only when a worn item has the exact requested type id.
 
 <!-- ccb-lua-function:CcbPlatformInventoryApi.wielded -->
 #### `CcbPlatformInventoryApi.wielded(character)` {#ccbplatforminventoryapi-wielded}
@@ -12165,9 +12165,9 @@ Test whether the Character wears an item whose exact `itype_id` equals the reque
 Return the Character's singular physical wielded item without scanning a page. A force-unarmed martial-art style does not hide a physically wielded item; compose that policy separately through `martial_arts.current`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
+    - `character` (`GameHandle`, **required**): Character handle.
 - **Returns**
-  - `CcbResult`: result `value` is a live item GameHandle or nil when no item is wielded.
+    - `CcbResult`: result `value` is a live item GameHandle or nil when no item is wielded.
 
 ### CcbPlatformLoreApi
 
@@ -12184,9 +12184,9 @@ Data structure for ccb platform lore api.
 Perform the known snippets operation on `CcbPlatformLoreApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformLoreApi.knows_snippet -->
 #### `CcbPlatformLoreApi.knows_snippet(id)` {#ccbplatformloreapi-knows_snippet}
@@ -12194,9 +12194,9 @@ Perform the known snippets operation on `CcbPlatformLoreApi`.
 Perform the knows snippet operation on `CcbPlatformLoreApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformLoreApi.remember_snippet -->
 #### `CcbPlatformLoreApi.remember_snippet(id)` {#ccbplatformloreapi-remember_snippet}
@@ -12204,9 +12204,9 @@ Perform the knows snippet operation on `CcbPlatformLoreApi`.
 Perform the remember snippet operation on `CcbPlatformLoreApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Existing identified snippet ID or the native "null" sentinel.
+    - `id` (`string`, **required**): Existing identified snippet ID or the native "null" sentinel.
 - **Returns**
-  - `boolean`: True if the avatar had not recorded the ID.
+    - `boolean`: True if the avatar had not recorded the ID.
 
 ### CcbPlatformMapgenRegistrationOptions
 
@@ -12238,9 +12238,9 @@ Data structure for ccb platform martial arts api.
 Perform the definition operation on `CcbPlatformMartialArtsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;.
 - **Returns**
-  - `table`: Detached martial-art definition snapshot.
+    - `table`: Detached martial-art definition snapshot.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.definitions -->
 #### `CcbPlatformMartialArtsApi.definitions(options)` {#ccbplatformmartialartsapi-definitions}
@@ -12248,9 +12248,9 @@ Perform the definition operation on `CcbPlatformMartialArtsApi`.
 Perform the definitions operation on `CcbPlatformMartialArtsApi`.
 
 - **Parameters**
-  - `options` (`CcbMartialArtQueryOptions`, optional): Value for options.
+    - `options` (`CcbMartialArtQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of registered martial-art definitions.
+    - `table`: Detached bounded page of registered martial-art definitions.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.forget -->
 #### `CcbPlatformMartialArtsApi.forget(character, id)` {#ccbplatformmartialartsapi-forget}
@@ -12258,10 +12258,10 @@ Perform the definitions operation on `CcbPlatformMartialArtsApi`.
 Forget one martial-art style through the character's native style collection. Uses the native effect's typed-id matching semantics; registry presence is not checked.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;
 - **Returns**
-  - `CcbResult`: result `value.changed` reports whether known state changed; `value.known` is the resulting state.
+    - `CcbResult`: result `value.changed` reports whether known state changed; `value.known` is the resulting state.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.get -->
 #### `CcbPlatformMartialArtsApi.get(character, id)` {#ccbplatformmartialartsapi-get}
@@ -12269,10 +12269,10 @@ Forget one martial-art style through the character's native style collection. Us
 Perform the get operation on `CcbPlatformMartialArtsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is a detached martial-art state snapshot.
+    - `CcbResult`: result `value` is a detached martial-art state snapshot.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.learn -->
 #### `CcbPlatformMartialArtsApi.learn(character, id)` {#ccbplatformmartialartsapi-learn}
@@ -12280,10 +12280,10 @@ Perform the get operation on `CcbPlatformMartialArtsApi`.
 Learn one martial-art style without coupling the mutation to presentation. Uses the native effect's typed-id storage semantics; registry presence is not checked.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;
 - **Returns**
-  - `CcbResult`: result `value.changed` reports whether known state changed; `value.known` is the resulting state.
+    - `CcbResult`: result `value.changed` reports whether known state changed; `value.known` is the resulting state.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.list -->
 #### `CcbPlatformMartialArtsApi.list(character, options)` {#ccbplatformmartialartsapi-list}
@@ -12291,10 +12291,10 @@ Learn one martial-art style without coupling the mutation to presentation. Uses 
 Perform the list operation on `CcbPlatformMartialArtsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `options` (`CcbMartialArtStateQueryOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `options` (`CcbMartialArtStateQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of known martial-art state snapshots.
+    - `CcbResult`: result `value` is a bounded page of known martial-art state snapshots.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.remove -->
 #### `CcbPlatformMartialArtsApi.remove(character, id)` {#ccbplatformmartialartsapi-remove}
@@ -12302,10 +12302,10 @@ Perform the list operation on `CcbPlatformMartialArtsApi`.
 Perform the remove operation on `CcbPlatformMartialArtsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.select -->
 #### `CcbPlatformMartialArtsApi.select(character, id)` {#ccbplatformmartialartsapi-select}
@@ -12313,10 +12313,10 @@ Perform the remove operation on `CcbPlatformMartialArtsApi`.
 Perform the select operation on `CcbPlatformMartialArtsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;martial_art&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.set_hands_free -->
 #### `CcbPlatformMartialArtsApi.set_hands_free(character, keep_hands_free)` {#ccbplatformmartialartsapi-set_hands_free}
@@ -12324,10 +12324,10 @@ Perform the select operation on `CcbPlatformMartialArtsApi`.
 Perform the set hands free operation on `CcbPlatformMartialArtsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `keep_hands_free` (`boolean`, **required**): Whether to keep hands free for unarmed styles.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `keep_hands_free` (`boolean`, **required**): Whether to keep hands free for unarmed styles.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_definition -->
 #### `CcbPlatformMartialArtsApi.technique_definition(id)` {#ccbplatformmartialartsapi-technique_definition}
@@ -12335,9 +12335,9 @@ Perform the set hands free operation on `CcbPlatformMartialArtsApi`.
 Read a detached native technique definition, including short and complete descriptions.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;martial_art_technique&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;martial_art_technique&gt;.
 - **Returns**
-  - `CcbTechniqueDefinitionSnapshot`
+    - `CcbTechniqueDefinitionSnapshot`
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_definitions -->
 #### `CcbPlatformMartialArtsApi.technique_definitions(options)` {#ccbplatformmartialartsapi-technique_definitions}
@@ -12345,9 +12345,9 @@ Read a detached native technique definition, including short and complete descri
 Perform the technique definitions operation on `CcbPlatformMartialArtsApi`.
 
 - **Parameters**
-  - `options` (`CcbMartialArtQueryOptions`, optional): Value for options.
+    - `options` (`CcbMartialArtQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of registered martial-art technique definitions.
+    - `table`: Detached bounded page of registered martial-art technique definitions.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_description -->
 #### `CcbPlatformMartialArtsApi.technique_description(id)` {#ccbplatformmartialartsapi-technique_description}
@@ -12355,9 +12355,9 @@ Perform the technique definitions operation on `CcbPlatformMartialArtsApi`.
 Read the native authored short description, translated at each call. Unknown IDs retain the native factory diagnostic and fallback definition.
 
 - **Parameters**
-  - `id` (`string`, **required**): Raw technique ID; empty, NUL-containing and long IDs are not prevalidated.
+    - `id` (`string`, **required**): Raw technique ID; empty, NUL-containing and long IDs are not prevalidated.
 - **Returns**
-  - `string`: description Localized authored short text, without generated rule text.
+    - `string`: description Localized authored short text, without generated rule text.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_name -->
 #### `CcbPlatformMartialArtsApi.technique_name(id)` {#ccbplatformmartialartsapi-technique_name}
@@ -12365,9 +12365,9 @@ Read the native authored short description, translated at each call. Unknown IDs
 Read the native technique name, translated at each call. Unknown IDs retain the native factory diagnostic and fallback definition.
 
 - **Parameters**
-  - `id` (`string`, **required**): Raw technique ID; empty, NUL-containing and long IDs are not prevalidated.
+    - `id` (`string`, **required**): Raw technique ID; empty, NUL-containing and long IDs are not prevalidated.
 - **Returns**
-  - `string`: name Localized authored name.
+    - `string`: name Localized authored name.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.technique_state -->
 #### `CcbPlatformMartialArtsApi.technique_state(character, id)` {#ccbplatformmartialartsapi-technique_state}
@@ -12375,10 +12375,10 @@ Read the native technique name, translated at each call. Unknown IDs retain the 
 Read detached character-specific availability without invoking a cooldown-duration handler.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Value for character.
-  - `id` (`GameId`, **required**): GameId&lt;martial_art_technique&gt;.
+    - `character` (`GameHandle`, **required**): Value for character.
+    - `id` (`GameId`, **required**): GameId&lt;martial_art_technique&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is CcbTechniqueState.
+    - `CcbResult`: result `value` is CcbTechniqueState.
 
 <!-- ccb-lua-function:CcbPlatformMartialArtsApi.trigger -->
 #### `CcbPlatformMartialArtsApi.trigger(character, trigger)` {#ccbplatformmartialartsapi-trigger}
@@ -12386,10 +12386,10 @@ Read detached character-specific availability without invoking a cooldown-durati
 Perform the trigger operation on `CcbPlatformMartialArtsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `trigger` (`string`, **required**): Native martial-art trigger name (e.g. 'onmove', 'onpause', 'onhit').
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `trigger` (`string`, **required**): Native martial-art trigger name (e.g. 'onmove', 'onpause', 'onhit').
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbPlatformMessagesApi
 
@@ -12406,10 +12406,10 @@ Data structure for ccb platform messages api.
 Perform the add operation on `CcbPlatformMessagesApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Value for message.
-  - `type` (`CcbPlatformMessageType`, optional): One of the native message severity names; defaults to neutral.
+    - `message` (`string`, **required**): Value for message.
+    - `type` (`CcbPlatformMessageType`, optional): One of the native message severity names; defaults to neutral.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformMessagesApi.add_from_outdoors -->
 #### `CcbPlatformMessagesApi.add_from_outdoors(message, type)` {#ccbplatformmessagesapi-add_from_outdoors}
@@ -12417,10 +12417,10 @@ Perform the add operation on `CcbPlatformMessagesApi`.
 Perform the add from outdoors operation on `CcbPlatformMessagesApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Value for message.
-  - `type` (`CcbPlatformMessageType`, optional): Value for type.
+    - `message` (`string`, **required**): Value for message.
+    - `type` (`CcbPlatformMessageType`, optional): Value for type.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformMessagesApi.add_if_audible -->
 #### `CcbPlatformMessagesApi.add_if_audible(message, type)` {#ccbplatformmessagesapi-add_if_audible}
@@ -12428,10 +12428,10 @@ Perform the add from outdoors operation on `CcbPlatformMessagesApi`.
 Perform the add if audible operation on `CcbPlatformMessagesApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Value for message.
-  - `type` (`CcbPlatformMessageType`, optional): Value for type.
+    - `message` (`string`, **required**): Value for message.
+    - `type` (`CcbPlatformMessageType`, optional): Value for type.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformMessagesApi.recent -->
 #### `CcbPlatformMessagesApi.recent(limit)` {#ccbplatformmessagesapi-recent}
@@ -12439,9 +12439,9 @@ Perform the add if audible operation on `CcbPlatformMessagesApi`.
 Perform the recent operation on `CcbPlatformMessagesApi`.
 
 - **Parameters**
-  - `limit` (`integer`, optional): Maximum recent message entries to return.
+    - `limit` (`integer`, optional): Maximum recent message entries to return.
 - **Returns**
-  - `table`: Detached recent message history entries.
+    - `table`: Detached recent message history entries.
 
 ### CcbPlatformModQueries
 
@@ -12458,9 +12458,9 @@ Data structure for ccb platform mod queries.
 Perform the is active in world operation on `CcbPlatformModQueries`.
 
 - **Parameters**
-  - `mod_id` (`string`, **required**): Bounded non-empty native Mod id; `dda` is treated as the `ccb` core alias.
+    - `mod_id` (`string`, **required**): Bounded non-empty native Mod id; `dda` is treated as the `ccb` core alias.
 - **Returns**
-  - `boolean`: True only when the canonical ID appears in the world's active Mod order.
+    - `boolean`: True only when the canonical ID appears in the world's active Mod order.
 
 <!-- ccb-lua-function:CcbPlatformModQueries.is_loaded -->
 #### `CcbPlatformModQueries.is_loaded(mod_id)` {#ccbplatformmodqueries-is_loaded}
@@ -12468,9 +12468,9 @@ Perform the is active in world operation on `CcbPlatformModQueries`.
 Perform the is loaded operation on `CcbPlatformModQueries`.
 
 - **Parameters**
-  - `mod_id` (`string`, **required**): Value for mod id.
+    - `mod_id` (`string`, **required**): Value for mod id.
 - **Returns**
-  - `boolean`: loaded Includes active Lua-first Platform Mods and the world's active Mod order.
+    - `boolean`: loaded Includes active Lua-first Platform Mods and the world's active Mod order.
 
 <!-- ccb-lua-function:CcbPlatformModQueries.load_order -->
 #### `CcbPlatformModQueries.load_order(id)` {#ccbplatformmodqueries-load_order}
@@ -12478,9 +12478,9 @@ Perform the is loaded operation on `CcbPlatformModQueries`.
 Perform the load order operation on `CcbPlatformModQueries`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 ### CcbPlatformMoraleApi
 
@@ -12497,13 +12497,13 @@ Data structure for ccb platform morale api.
 Add or combine one typed morale instance through native stacking rules.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;morale&gt;
-  - `bonus` (`integer`, **required**): Value for bonus.
-  - `max_bonus` (`integer`, **required**): Value for max bonus.
-  - `options` (`CcbPlatformMoraleOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;morale&gt;
+    - `bonus` (`integer`, **required**): Value for bonus.
+    - `max_bonus` (`integer`, **required**): Value for max bonus.
+    - `options` (`CcbPlatformMoraleOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value.before` and `value.after` are the matching net bonuses.
+    - `CcbResult`: result `value.before` and `value.after` are the matching net bonuses.
 
 <!-- ccb-lua-function:CcbPlatformMoraleApi.remove -->
 #### `CcbPlatformMoraleApi.remove(character, id)` {#ccbplatformmoraleapi-remove}
@@ -12511,10 +12511,10 @@ Add or combine one typed morale instance through native stacking rules.
 Remove all item-specific variants of one morale type.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;morale&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;morale&gt;
 - **Returns**
-  - `CcbResult`: result `value.before` and `value.after` are the matching net bonuses; `value.changed` reports whether they differ.
+    - `CcbResult`: result `value.before` and `value.after` are the matching net bonuses; `value.changed` reports whether they differ.
 
 ### CcbPlatformMoraleOptions
 
@@ -12546,11 +12546,11 @@ Data structure for ccb platform progression api.
 Select one missing progression entry with the native global game RNG and invoke its native setter. Filtering follows native talker has_* checks; for recipes this means learned recipes, not recipes merely available from books/groups. The input must be a dense ordered list of 1..64 valid GameIds of the requested kind, each at most 256 UTF-8 bytes. Duplicate IDs remain separate weighted rows. If every candidate is already present, returns granted=false without drawing. Otherwise consumes exactly one native rng(0, n-1) draw, including when only one missing row remains.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Live Character handle.
-  - `kind` (`CcbProgressionKind`, **required**): Value for kind.
-  - `ids` (`GameId[]`, **required**): Dense ordered list of same-kind typed IDs; duplicate rows contribute duplicate weight.
+    - `character` (`GameHandle`, **required**): Live Character handle.
+    - `kind` (`CcbProgressionKind`, **required**): Value for kind.
+    - `ids` (`GameId[]`, **required**): Dense ordered list of same-kind typed IDs; duplicate rows contribute duplicate weight.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbProgressionGrantMissingResult; `id` and `name` are set when `granted` is true.
+    - `CcbResult`: result `value` is a CcbProgressionGrantMissingResult; `id` and `name` are set when `granted` is true.
 
 ### CcbPlatformRandomApi
 
@@ -12567,10 +12567,10 @@ Data structure for ccb platform random api.
 Perform the chance operation on `CcbPlatformRandomApi`.
 
 - **Parameters**
-  - `numerator` (`integer`, **required**): Value for numerator.
-  - `denominator` (`integer`, **required**): Positive denominator up to 1000000000.
+    - `numerator` (`integer`, **required**): Value for numerator.
+    - `denominator` (`integer`, **required**): Positive denominator up to 1000000000.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.contested -->
 #### `CcbPlatformRandomApi.contested(check, difficulty, die_size)` {#ccbplatformrandomapi-contested}
@@ -12578,11 +12578,11 @@ Perform the chance operation on `CcbPlatformRandomApi`.
 Roll on this Mod's isolated deterministic stream; unlike native_int, this does not advance the shared game RNG.
 
 - **Parameters**
-  - `check` (`number`, **required**): Finite check value.
-  - `difficulty` (`number`, **required**): Finite difficulty value.
-  - `die_size` (`integer`, optional): Inclusive upper bound in 1..1000000000; defaults to 10.
+    - `check` (`number`, **required**): Finite check value.
+    - `difficulty` (`number`, **required**): Finite difficulty value.
+    - `die_size` (`integer`, optional): Inclusive upper bound in 1..1000000000; defaults to 10.
 - **Returns**
-  - `boolean`: success True when `random(1, die_size) + check > difficulty`.
+    - `boolean`: success True when `random(1, die_size) + check > difficulty`.
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.int -->
 #### `CcbPlatformRandomApi.int(minimum, maximum)` {#ccbplatformrandomapi-int}
@@ -12590,10 +12590,10 @@ Roll on this Mod's isolated deterministic stream; unlike native_int, this does n
 Perform the int operation on `CcbPlatformRandomApi`.
 
 - **Parameters**
-  - `minimum` (`integer`, **required**): Inclusive lower bound in native signed integer range -2147483648..2147483647.
-  - `maximum` (`integer`, **required**): Inclusive upper bound in native signed integer range -2147483648..2147483647.
+    - `minimum` (`integer`, **required**): Inclusive lower bound in native signed integer range -2147483648..2147483647.
+    - `maximum` (`integer`, **required**): Inclusive upper bound in native signed integer range -2147483648..2147483647.
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.native_float -->
 #### `CcbPlatformRandomApi.native_float(minimum, maximum)` {#ccbplatformrandomapi-native_float}
@@ -12601,10 +12601,10 @@ Perform the int operation on `CcbPlatformRandomApi`.
 Draw through native rng_float during a runtime or save-reconstruction enchantment callback. Reversed bounds are swapped. Equal finite bounds still consume a native draw. A NaN or infinite bound emits a native diagnostic and returns zero without drawing.
 
 - **Parameters**
-  - `minimum` (`number`, **required**): Native floating-point range endpoint.
-  - `maximum` (`number`, **required**): Native floating-point range endpoint.
+    - `minimum` (`number`, **required**): Native floating-point range endpoint.
+    - `maximum` (`number`, **required**): Native floating-point range endpoint.
 - **Returns**
-  - `number`
+    - `number`
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.native_int -->
 #### `CcbPlatformRandomApi.native_int(minimum, maximum)` {#ccbplatformrandomapi-native_int}
@@ -12612,10 +12612,10 @@ Draw through native rng_float during a runtime or save-reconstruction enchantmen
 Draw through the native global game RNG during a runtime or save-reconstruction enchantment callback.
 
 - **Parameters**
-  - `minimum` (`integer`, **required**): Inclusive lower bound in native signed integer range -2147483648..2147483647.
-  - `maximum` (`integer`, **required**): Inclusive upper bound in native signed integer range -2147483648..2147483647.
+    - `minimum` (`integer`, **required**): Inclusive lower bound in native signed integer range -2147483648..2147483647.
+    - `maximum` (`integer`, **required**): Inclusive upper bound in native signed integer range -2147483648..2147483647.
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.native_probability -->
 #### `CcbPlatformRandomApi.native_probability(numerator, denominator)` {#ccbplatformrandomapi-native_probability}
@@ -12623,10 +12623,10 @@ Draw through the native global game RNG during a runtime or save-reconstruction 
 Draw through native x_in_y using the shared game RNG, including in save-reconstruction enchantment callbacks. Always consumes one native floating-point draw and compares it to numerator / denominator.
 
 - **Parameters**
-  - `numerator` (`number`, **required**): Native operand, passed through without clamping.
-  - `denominator` (`number`, **required**): Native operand, passed through without clamping.
+    - `numerator` (`number`, **required**): Native operand, passed through without clamping.
+    - `denominator` (`number`, **required**): Native operand, passed through without clamping.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.one_in -->
 #### `CcbPlatformRandomApi.one_in(denominator)` {#ccbplatformrandomapi-one_in}
@@ -12634,9 +12634,9 @@ Draw through native x_in_y using the shared game RNG, including in save-reconstr
 Perform the one in operation on `CcbPlatformRandomApi`.
 
 - **Parameters**
-  - `denominator` (`number`, **required**): Truncated toward zero into -2147483648..2147483647; values at or below one always succeed.
+    - `denominator` (`number`, **required**): Truncated toward zero into -2147483648..2147483647; values at or below one always succeed.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.probability -->
 #### `CcbPlatformRandomApi.probability(numerator, denominator)` {#ccbplatformrandomapi-probability}
@@ -12644,10 +12644,10 @@ Perform the one in operation on `CcbPlatformRandomApi`.
 Perform the probability operation on `CcbPlatformRandomApi`.
 
 - **Parameters**
-  - `numerator` (`number`, **required**): Value for numerator.
-  - `denominator` (`number`, **required**): Positive finite denominator with `0 <= numerator <= denominator`.
+    - `numerator` (`number`, **required**): Value for numerator.
+    - `denominator` (`number`, **required**): Positive finite denominator with `0 <= numerator <= denominator`.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.sample_integers -->
 #### `CcbPlatformRandomApi.sample_integers(minimum, maximum, count, with_replacement)` {#ccbplatformrandomapi-sample_integers}
@@ -12655,12 +12655,12 @@ Perform the probability operation on `CcbPlatformRandomApi`.
 Perform the sample integers operation on `CcbPlatformRandomApi`.
 
 - **Parameters**
-  - `minimum` (`integer`, **required**): Inclusive lower bound.
-  - `maximum` (`integer`, **required**): Inclusive upper bound.
-  - `count` (`integer`, **required**): Number of results from 0 through 1024.
-  - `with_replacement` (`boolean`, optional): Defaults to false.
+    - `minimum` (`integer`, **required**): Inclusive lower bound.
+    - `maximum` (`integer`, **required**): Inclusive upper bound.
+    - `count` (`integer`, **required**): Number of results from 0 through 1024.
+    - `with_replacement` (`boolean`, optional): Defaults to false.
 - **Returns**
-  - `integer[]`: values Dense sampled values; unique unless replacement was requested.
+    - `integer[]`: values Dense sampled values; unique unless replacement was requested.
 
 <!-- ccb-lua-function:CcbPlatformRandomApi.weighted_index -->
 #### `CcbPlatformRandomApi.weighted_index(weights)` {#ccbplatformrandomapi-weighted_index}
@@ -12668,9 +12668,9 @@ Perform the sample integers operation on `CcbPlatformRandomApi`.
 Pick an original 1-based row using native weighted_int_list semantics and the shared game RNG. Rows with nonpositive weights are ignored. Dense rows are limited only by the native Lua integer index range, and the positive total must not exceed 2147483647. A zero-total list returns nil after one global RNG draw; a single positive row also consumes one draw.
 
 - **Parameters**
-  - `weights` (`integer[]`, **required**): Dense ordered array of native signed integers.
+    - `weights` (`integer[]`, **required**): Dense ordered array of native signed integers.
 - **Returns**
-  - `integer|nil`: index Original 1-based row selected, or nil when no row has positive weight.
+    - `integer|nil`: index Original 1-based row selected, or nil when no row has positive weight.
 
 ### CcbPlatformRecipeCategoryForget
 
@@ -12705,10 +12705,10 @@ Data structure for ccb platform recipes api.
 Perform the all operation on `CcbPlatformRecipesApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
-  - `options` (`CcbRecipeQueryOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
+    - `options` (`CcbRecipeQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbRecipePage.
+    - `CcbResult`: result `value` is a CcbRecipePage.
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.by_flag -->
 #### `CcbPlatformRecipesApi.by_flag(flag, character, options)` {#ccbplatformrecipesapi-by_flag}
@@ -12716,11 +12716,11 @@ Perform the all operation on `CcbPlatformRecipesApi`.
 Perform the by flag operation on `CcbPlatformRecipesApi`.
 
 - **Parameters**
-  - `flag` (`string`, **required**): Bounded native recipe flag.
-  - `character` (`GameHandle`, **required**): Exact live Character used for availability.
-  - `options` (`CcbRecipeQueryOptions`, optional): Value for options.
+    - `flag` (`string`, **required**): Bounded native recipe flag.
+    - `character` (`GameHandle`, **required**): Exact live Character used for availability.
+    - `options` (`CcbRecipeQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbRecipePage.
+    - `CcbResult`: result `value` is a CcbRecipePage.
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.by_skill -->
 #### `CcbPlatformRecipesApi.by_skill(skill, character, options)` {#ccbplatformrecipesapi-by_skill}
@@ -12728,11 +12728,11 @@ Perform the by flag operation on `CcbPlatformRecipesApi`.
 Perform the by skill operation on `CcbPlatformRecipesApi`.
 
 - **Parameters**
-  - `skill` (`GameId`, **required**): GameId&lt;skill&gt;
-  - `character` (`GameHandle`, **required**): Exact live Character used for availability.
-  - `options` (`CcbRecipeQueryOptions`, optional): Value for options.
+    - `skill` (`GameId`, **required**): GameId&lt;skill&gt;
+    - `character` (`GameHandle`, **required**): Exact live Character used for availability.
+    - `options` (`CcbRecipeQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbRecipePage.
+    - `CcbResult`: result `value` is a CcbRecipePage.
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.forget -->
 #### `CcbPlatformRecipesApi.forget(character, id)` {#ccbplatformrecipesapi-forget}
@@ -12740,10 +12740,10 @@ Perform the by skill operation on `CcbPlatformRecipesApi`.
 Forget one learned recipe through native character rules.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
 - **Returns**
-  - `CcbResult`: result `value.changed` reports whether learned state changed; `value.known` is the resulting state.
+    - `CcbResult`: result `value.changed` reports whether learned state changed; `value.known` is the resulting state.
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.forget_category -->
 #### `CcbPlatformRecipesApi.forget_category(character, category, subcategory)` {#ccbplatformrecipesapi-forget_category}
@@ -12751,11 +12751,11 @@ Forget one learned recipe through native character rules.
 Forget every learned recipe in one category, optionally narrowed to a subcategory. This does not enumerate or mutate recipes available only from books, helpers, or other temporary sources. Native CSC_ALL/FAVORITE/RECENT/HIDDEN selectors retain their engine selection rules.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `category` (`GameId`, **required**): GameId&lt;crafting_category&gt;
-  - `subcategory` (`string`, optional): Native subcategory id; omitted or empty selects the whole category.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `category` (`GameId`, **required**): GameId&lt;crafting_category&gt;
+    - `subcategory` (`string`, optional): Native subcategory id; omitted or empty selects the whole category.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbPlatformRecipeCategoryForget.
+    - `CcbResult`: result `value` is a CcbPlatformRecipeCategoryForget.
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.get -->
 #### `CcbPlatformRecipesApi.get(character, id, batch)` {#ccbplatformrecipesapi-get}
@@ -12763,11 +12763,11 @@ Forget every learned recipe in one category, optionally narrowed to a subcategor
 Perform the get operation on `CcbPlatformRecipesApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character used for availability.
-  - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
-  - `batch` (`integer`, optional): Value for batch.
+    - `character` (`GameHandle`, **required**): Exact live Character used for availability.
+    - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
+    - `batch` (`integer`, optional): Value for batch.
 - **Returns**
-  - `CcbResult`: result `value` is a detached recipe snapshot.
+    - `CcbResult`: result `value` is a detached recipe snapshot.
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.has_flag -->
 #### `CcbPlatformRecipesApi.has_flag(id, flag)` {#ccbplatformrecipesapi-has_flag}
@@ -12775,10 +12775,10 @@ Perform the get operation on `CcbPlatformRecipesApi`.
 Perform the has flag operation on `CcbPlatformRecipesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
-  - `flag` (`string`, **required**): Value for flag.
+    - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
+    - `flag` (`string`, **required**): Value for flag.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.knows -->
 #### `CcbPlatformRecipesApi.knows(character, id)` {#ccbplatformrecipesapi-knows}
@@ -12786,10 +12786,10 @@ Perform the has flag operation on `CcbPlatformRecipesApi`.
 Query learned knowledge rather than temporary book/helper availability.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
 - **Returns**
-  - `CcbResult`: result `value` is true only when the Character knows this recipe.
+    - `CcbResult`: result `value` is true only when the Character knows this recipe.
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.learn -->
 #### `CcbPlatformRecipesApi.learn(character, id)` {#ccbplatformrecipesapi-learn}
@@ -12797,10 +12797,10 @@ Query learned knowledge rather than temporary book/helper availability.
 Teach a recipe through native character rules, including `never_learn` policy.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
 - **Returns**
-  - `CcbResult`: result `value.changed` reports whether learned state changed; `value.known` is the resulting state.
+    - `CcbResult`: result `value.changed` reports whether learned state changed; `value.known` is the resulting state.
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.limits -->
 #### `CcbPlatformRecipesApi.limits()` {#ccbplatformrecipesapi-limits}
@@ -12808,9 +12808,9 @@ Teach a recipe through native character rules, including `never_learn` policy.
 Perform the limits operation on `CcbPlatformRecipesApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `table`: Bounded recipe query limits.
+    - `table`: Bounded recipe query limits.
 
 <!-- ccb-lua-function:CcbPlatformRecipesApi.list -->
 #### `CcbPlatformRecipesApi.list(character, options)` {#ccbplatformrecipesapi-list}
@@ -12818,10 +12818,10 @@ Perform the limits operation on `CcbPlatformRecipesApi`.
 All recipe availability queries require an exact Character handle; no avatar fallback.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
-  - `options` (`CcbRecipeQueryOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
+    - `options` (`CcbRecipeQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbRecipePage.
+    - `CcbResult`: result `value` is a CcbRecipePage.
 
 ### CcbPlatformSnippetsApi
 
@@ -12838,9 +12838,9 @@ Data structure for ccb platform snippets api.
 Perform the expand operation on `CcbPlatformSnippetsApi`.
 
 - **Parameters**
-  - `text` (`string`, **required**): Value for text.
+    - `text` (`string`, **required**): Value for text.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.get -->
 #### `CcbPlatformSnippetsApi.get(id)` {#ccbplatformsnippetsapi-get}
@@ -12848,9 +12848,9 @@ Perform the expand operation on `CcbPlatformSnippetsApi`.
 Perform the get operation on `CcbPlatformSnippetsApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.has -->
 #### `CcbPlatformSnippetsApi.has(id)` {#ccbplatformsnippetsapi-has}
@@ -12858,9 +12858,9 @@ Perform the get operation on `CcbPlatformSnippetsApi`.
 Perform the has operation on `CcbPlatformSnippetsApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.has_category -->
 #### `CcbPlatformSnippetsApi.has_category(category)` {#ccbplatformsnippetsapi-has_category}
@@ -12868,9 +12868,9 @@ Perform the has operation on `CcbPlatformSnippetsApi`.
 Perform the has category operation on `CcbPlatformSnippetsApi`.
 
 - **Parameters**
-  - `category` (`string`, **required**): Value for category.
+    - `category` (`string`, **required**): Value for category.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.native_expand -->
 #### `CcbPlatformSnippetsApi.native_expand(text)` {#ccbplatformsnippetsapi-native_expand}
@@ -12878,9 +12878,9 @@ Perform the has category operation on `CcbPlatformSnippetsApi`.
 Recursively expand native snippet tags with the shared native RNG during a live runtime callback.
 
 - **Parameters**
-  - `text` (`string`, **required**): Input text. Dialogue tags are left for the appropriate context to expand.
+    - `text` (`string`, **required**): Input text. Dialogue tags are left for the appropriate context to expand.
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.native_random -->
 #### `CcbPlatformSnippetsApi.native_random(category)` {#ccbplatformsnippetsapi-native_random}
@@ -12888,9 +12888,9 @@ Recursively expand native snippet tags with the shared native RNG during a live 
 Select and recursively expand a category with the game's shared native RNG. Available only in live runtime callbacks. Dialogue tags are left for text.expand_for.
 
 - **Parameters**
-  - `category` (`string`, **required**): Native category id, without extra byte limits.
+    - `category` (`string`, **required**): Native category id, without extra byte limits.
 - **Returns**
-  - `string|nil`: Localized expanded text; nil for a missing or empty category.
+    - `string|nil`: Localized expanded text; nil for a missing or empty category.
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.native_random_id -->
 #### `CcbPlatformSnippetsApi.native_random_id(category)` {#ccbplatformsnippetsapi-native_random_id}
@@ -12898,9 +12898,9 @@ Select and recursively expand a category with the game's shared native RNG. Avai
 Select an identified snippet using the shared native RNG during a live runtime callback.
 
 - **Parameters**
-  - `category` (`string`, **required**): Native snippet category.
+    - `category` (`string`, **required**): Native snippet category.
 - **Returns**
-  - `string`: Identified snippet ID, or the native "null" sentinel when none can be selected.
+    - `string`: Identified snippet ID, or the native "null" sentinel when none can be selected.
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.random -->
 #### `CcbPlatformSnippetsApi.random(category)` {#ccbplatformsnippetsapi-random}
@@ -12908,9 +12908,9 @@ Select an identified snippet using the shared native RNG during a live runtime c
 Perform the random operation on `CcbPlatformSnippetsApi`.
 
 - **Parameters**
-  - `category` (`string`, **required**): Value for category.
+    - `category` (`string`, **required**): Value for category.
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformSnippetsApi.random_named -->
 #### `CcbPlatformSnippetsApi.random_named(category)` {#ccbplatformsnippetsapi-random_named}
@@ -12918,9 +12918,9 @@ Perform the random operation on `CcbPlatformSnippetsApi`.
 Perform the random named operation on `CcbPlatformSnippetsApi`.
 
 - **Parameters**
-  - `category` (`string`, **required**): Value for category.
+    - `category` (`string`, **required**): Value for category.
 - **Returns**
-  - `any`
+    - `any`
 
 ### CcbPlatformSoundApi
 
@@ -12937,9 +12937,9 @@ Data structure for ccb platform sound api.
 Perform the channels operation on `CcbPlatformSoundApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string[]`: Supported ambient sound channel names.
+    - `string[]`: Supported ambient sound channel names.
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.emit -->
 #### `CcbPlatformSoundApi.emit(position, volume, category, description, ambient, id, variant)` {#ccbplatformsoundapi-emit}
@@ -12947,15 +12947,15 @@ Perform the channels operation on `CcbPlatformSoundApi`.
 Talker tags are not interpolated by this service.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Loaded absolute map-square position.
-  - `volume` (`integer`, **required**): Native gameplay sound volume, 0..1000.
-  - `category` (`CcbPlatformSoundCategory`, **required**): Native gameplay sound category.
-  - `description` (`string`, **required**): Already localized caption; non-NUL and at most 4096 bytes.
-  - `ambient` (`boolean`, optional): Whether the sound is ambient; defaults to false.
-  - `id` (`string`, optional): Optional native sound-effect id, 1..128 bytes.
-  - `variant` (`string`, optional): Optional native variant id, 1..128 bytes.
+    - `position` (`TripointCoord`, **required**): Loaded absolute map-square position.
+    - `volume` (`integer`, **required**): Native gameplay sound volume, 0..1000.
+    - `category` (`CcbPlatformSoundCategory`, **required**): Native gameplay sound category.
+    - `description` (`string`, **required**): Already localized caption; non-NUL and at most 4096 bytes.
+    - `ambient` (`boolean`, optional): Whether the sound is ambient; defaults to false.
+    - `id` (`string`, optional): Optional native sound-effect id, 1..128 bytes.
+    - `variant` (`string`, optional): Optional native variant id, 1..128 bytes.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.play -->
 #### `CcbPlatformSoundApi.play(id, variant, volume, options)` {#ccbplatformsoundapi-play}
@@ -12963,12 +12963,12 @@ Talker tags are not interpolated by this service.
 Perform the play operation on `CcbPlatformSoundApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Native sound-effect id, 1..128 bytes.
-  - `variant` (`string`, **required**): Native variant id, 1..128 bytes.
-  - `volume` (`integer`, **required**): Playback volume, 0..128.
-  - `options` (`CcbSoundPlayOptions`, optional): Value for options.
+    - `id` (`string`, **required**): Native sound-effect id, 1..128 bytes.
+    - `variant` (`string`, **required**): Native variant id, 1..128 bytes.
+    - `volume` (`integer`, **required**): Playback volume, 0..128.
+    - `options` (`CcbSoundPlayOptions`, optional): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.play_ambient -->
 #### `CcbPlatformSoundApi.play_ambient(id, variant, volume, options)` {#ccbplatformsoundapi-play_ambient}
@@ -12976,12 +12976,12 @@ Perform the play operation on `CcbPlatformSoundApi`.
 Perform the play ambient operation on `CcbPlatformSoundApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Native ambient sound-effect id, 1..128 bytes.
-  - `variant` (`string`, **required**): Native variant id, 1..128 bytes.
-  - `volume` (`integer`, **required**): Playback volume, 0..128.
-  - `options` (`CcbSoundAmbientOptions`, optional): Value for options.
+    - `id` (`string`, **required**): Native ambient sound-effect id, 1..128 bytes.
+    - `variant` (`string`, **required**): Native variant id, 1..128 bytes.
+    - `volume` (`integer`, **required**): Playback volume, 0..128.
+    - `options` (`CcbSoundAmbientOptions`, optional): Value for options.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.play_from_outdoors -->
 #### `CcbPlatformSoundApi.play_from_outdoors(id, variant, volume)` {#ccbplatformsoundapi-play_from_outdoors}
@@ -12989,11 +12989,11 @@ Perform the play ambient operation on `CcbPlatformSoundApi`.
 Below-surface playback uses the Platform positive-depth probability gate. The audio-only random direction uses this Platform runtime's RNG and does not preserve the native RNG sequence.
 
 - **Parameters**
-  - `id` (`string`, **required**): Native sound-effect id, 1..128 bytes.
-  - `variant` (`string`, **required**): Native variant id, 1..128 bytes.
-  - `volume` (`integer`, optional): Playback volume, 0..128; omission uses 80.
+    - `id` (`string`, **required**): Native sound-effect id, 1..128 bytes.
+    - `variant` (`string`, **required**): Native variant id, 1..128 bytes.
+    - `volume` (`integer`, optional): Playback volume, 0..128; omission uses 80.
 - **Returns**
-  - `boolean`: Whether playback passed the service gates; this does not confirm backend audio output.
+    - `boolean`: Whether playback passed the service gates; this does not confirm backend audio output.
 
 <!-- ccb-lua-function:CcbPlatformSoundApi.play_if_audible -->
 #### `CcbPlatformSoundApi.play_if_audible(id, variant, volume, native_direction)` {#ccbplatformsoundapi-play_if_audible}
@@ -13001,12 +13001,12 @@ Below-surface playback uses the Platform positive-depth probability gate. The au
 Perform the play if audible operation on `CcbPlatformSoundApi`.
 
 - **Parameters**
-  - `id` (`string`, **required**): Native sound-effect id, 1..128 bytes.
-  - `variant` (`string`, **required**): Native variant id, 1..128 bytes.
-  - `volume` (`integer`, optional): Playback volume, 0..128; omission uses 80.
-  - `native_direction` (`boolean`, optional): Draw the playback direction from the shared native RNG when true. Defaults to the Mod's RNG.
+    - `id` (`string`, **required**): Native sound-effect id, 1..128 bytes.
+    - `variant` (`string`, **required**): Native variant id, 1..128 bytes.
+    - `volume` (`integer`, optional): Playback volume, 0..128; omission uses 80.
+    - `native_direction` (`boolean`, optional): Draw the playback direction from the shared native RNG when true. Defaults to the Mod's RNG.
 - **Returns**
-  - `boolean`: Whether playback passed the player's hearing gate; this does not confirm backend audio output.
+    - `boolean`: Whether playback passed the player's hearing gate; this does not confirm backend audio output.
 
 ### CcbPlatformStringPredicates
 
@@ -13023,9 +13023,9 @@ Data structure for ccb platform string predicates.
 Perform the all equal operation on `CcbPlatformStringPredicates`.
 
 - **Parameters**
-  - `values` (`string[]`, **required**): At least one string.
+    - `values` (`string[]`, **required**): At least one string.
 - **Returns**
-  - `boolean`: all_match
+    - `boolean`: all_match
 
 <!-- ccb-lua-function:CcbPlatformStringPredicates.any_equal -->
 #### `CcbPlatformStringPredicates.any_equal(values)` {#ccbplatformstringpredicates-any_equal}
@@ -13033,9 +13033,9 @@ Perform the all equal operation on `CcbPlatformStringPredicates`.
 Perform the any equal operation on `CcbPlatformStringPredicates`.
 
 - **Parameters**
-  - `values` (`string[]`, **required**): At least two strings.
+    - `values` (`string[]`, **required**): At least two strings.
 - **Returns**
-  - `boolean`: duplicate_found
+    - `boolean`: duplicate_found
 
 ### CcbPlatformTextApi
 
@@ -13052,14 +13052,14 @@ Data structure for ccb platform text api.
 Perform the expand for operation on `CcbPlatformTextApi`.
 
 - **Parameters**
-  - `text` (`string`, **required**): Raw native text to expand through snippet and dialogue tags; empty, long and embedded-NUL strings are preserved without an extra byte limit.
-  - `speaker_handle` (`GameHandle`, optional): Exact native dialogue alpha/speaker; nil requires fallback_to_avatar=true.
-  - `interlocutor_handle` (`GameHandle`, optional): Exact native dialogue beta/interlocutor; nil means no beta.
-  - `item_id` (`string`, optional): Raw native item ID for item tags; omitted or empty means the native null ID. Registration and diagnostics remain with the native parser.
-  - `context` (`table<string,any>`, optional): Copied dialogue variables: raw string keys; strings, numbers, booleans as native 1/0, NullValue, absolute map-square TripointCoord, and dense arrays. Arrays may share children but cannot contain cycles. No extra text/tree byte, node or depth quota is imposed; input is not mutated.
-  - `fallback_to_avatar` (`boolean`, optional): Default false; true expands tags for missing participants through the current avatar while keeping them absent in the copied dialogue. Present invalid handles still fail and are never replaced by the avatar.
+    - `text` (`string`, **required**): Raw native text to expand through snippet and dialogue tags; empty, long and embedded-NUL strings are preserved without an extra byte limit.
+    - `speaker_handle` (`GameHandle`, optional): Exact native dialogue alpha/speaker; nil requires fallback_to_avatar=true.
+    - `interlocutor_handle` (`GameHandle`, optional): Exact native dialogue beta/interlocutor; nil means no beta.
+    - `item_id` (`string`, optional): Raw native item ID for item tags; omitted or empty means the native null ID. Registration and diagnostics remain with the native parser.
+    - `context` (`table<string,any>`, optional): Copied dialogue variables: raw string keys; strings, numbers, booleans as native 1/0, NullValue, absolute map-square TripointCoord, and dense arrays. Arrays may share children but cannot contain cycles. No extra text/tree byte, node or depth quota is imposed; input is not mutated.
+    - `fallback_to_avatar` (`boolean`, optional): Default false; true expands tags for missing participants through the current avatar while keeping them absent in the copied dialogue. Present invalid handles still fail and are never replaced by the avatar.
 - **Returns**
-  - `CcbResult`: result `value` is expanded text; snippets and dialogue tags use the native text parser once with the shared native RNG.
+    - `CcbResult`: result `value` is expanded text; snippets and dialogue tags use the native text parser once with the shared native RNG.
 
 ### CcbPlatformTilesetApi
 
@@ -13076,9 +13076,9 @@ Data structure for ccb platform tileset api.
 Perform the limits operation on `CcbPlatformTilesetApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `any`
+    - `any`
 
 <!-- ccb-lua-function:CcbPlatformTilesetApi.register -->
 #### `CcbPlatformTilesetApi.register(descriptor)` {#ccbplatformtilesetapi-register}
@@ -13086,9 +13086,9 @@ Perform the limits operation on `CcbPlatformTilesetApi`.
 Tiles and subtiles in `descriptor` accept optional `subtile_scale? boolean` alongside `rotates`, `multitile`, `animated`, `height_3d`, `fg`, `bg`, `additional_tiles`.
 
 - **Parameters**
-  - `descriptor` (`table`, **required**): Value for descriptor.
+    - `descriptor` (`table`, **required**): Value for descriptor.
 - **Returns**
-  - `any`
+    - `any`
 
 ### CcbPlatformWoundMutation
 
@@ -13138,11 +13138,11 @@ Data structure for ccb platform wounds api.
 Add or worsen one typed wound on an exact body part; runtime-callback write only. The Wound per-part limit is authoritative; reaching it returns `changed = false`. The explicit body part is authoritative: direct add bypasses the Wound's natural damage-selection body-part eligibility. A changed add immediately resynchronizes the Character's perceived-pain derived state. Wrong GameId kinds or unknown ids raise invalid_argument before mutation.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;
-  - `wound` (`GameId`, **required**): GameId&lt;wound&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;
+    - `wound` (`GameId`, **required**): GameId&lt;wound&gt;
 - **Returns**
-  - `CcbResult`: result `value` is a CcbPlatformWoundMutation with detached native-order before/after arrays.
+    - `CcbResult`: result `value` is a CcbPlatformWoundMutation with detached native-order before/after arrays.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.add_unbounded -->
 #### `CcbPlatformWoundsApi.add_unbounded(character, body_part, wound)` {#ccbplatformwoundsapi-add_unbounded}
@@ -13150,11 +13150,11 @@ Add or worsen one typed wound on an exact body part; runtime-callback write only
 Apply the native direct wound operation to the native next-best body part; runtime-callback write only. This intentionally bypasses Wound per-part limits and does not call Character::apply_wound, so it does not trigger that method's perceived-pain resynchronization. Wrong GameId kinds or unknown ids raise invalid_argument before mutation.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;; native next-best body-part fallback is used.
-  - `wound` (`GameId`, **required**): GameId&lt;wound&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;; native next-best body-part fallback is used.
+    - `wound` (`GameId`, **required**): GameId&lt;wound&gt;
 - **Returns**
-  - `CcbResult`: result `value` is a CcbPlatformWoundMutation with detached native-order before/after arrays.
+    - `CcbResult`: result `value` is a CcbPlatformWoundMutation with detached native-order before/after arrays.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.count -->
 #### `CcbPlatformWoundsApi.count(character, wound, body_part)` {#ccbplatformwoundsapi-count}
@@ -13162,11 +13162,11 @@ Apply the native direct wound operation to the native next-best body part; runti
 Count instances of one wound type across the whole body or on a single exact body part.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `wound` (`GameId`, **required**): GameId&lt;wound&gt;.
-  - `body_part` (`GameId`, optional): Optional GameId&lt;body_part&gt; to restrict counting to one part.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `wound` (`GameId`, **required**): GameId&lt;wound&gt;.
+    - `body_part` (`GameId`, optional): Optional GameId&lt;body_part&gt; to restrict counting to one part.
 - **Returns**
-  - `CcbResult`: result `value` is the integer count.
+    - `CcbResult`: result `value` is the integer count.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.record_last_damage -->
 #### `CcbPlatformWoundsApi.record_last_damage(character, body_part, amount, pain)` {#ccbplatformwoundsapi-record_last_damage}
@@ -13174,12 +13174,12 @@ Count instances of one wound type across the whole body or on a single exact bod
 Record a scripted damage event for subsequent last-damage reversal.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;.
-  - `amount` (`integer`, **required**): Damage amount.
-  - `pain` (`integer`, optional): Pain added (defaults to 0).
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;.
+    - `amount` (`integer`, **required**): Damage amount.
+    - `pain` (`integer`, optional): Pain added (defaults to 0).
 - **Returns**
-  - `CcbResult`: result `value` is the resolved recipient body-part ID string.
+    - `CcbResult`: result `value` is the resolved recipient body-part ID string.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.remove -->
 #### `CcbPlatformWoundsApi.remove(character, body_part, wound)` {#ccbplatformwoundsapi-remove}
@@ -13187,11 +13187,11 @@ Record a scripted damage event for subsequent last-damage reversal.
 Remove every instance of one wound type from an exact body part; runtime-callback write only. A changed removal immediately resynchronizes the Character's perceived-pain derived state. Wrong GameId kinds or unknown ids raise invalid_argument before mutation.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;
-  - `wound` (`GameId`, **required**): GameId&lt;wound&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;
+    - `wound` (`GameId`, **required**): GameId&lt;wound&gt;
 - **Returns**
-  - `CcbResult`: result `value` has detached native-order before/after arrays; absent instances produce `changed = false`.
+    - `CcbResult`: result `value` has detached native-order before/after arrays; absent instances produce `changed = false`.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.remove_all_direct -->
 #### `CcbPlatformWoundsApi.remove_all_direct(character, body_part, wound)` {#ccbplatformwoundsapi-remove_all_direct}
@@ -13199,11 +13199,11 @@ Remove every instance of one wound type from an exact body part; runtime-callbac
 Remove every matching wound directly from the native next-best body part; runtime-callback write only. This intentionally does not call Character::on_stat_change or resynchronize perceived pain. Wrong GameId kinds or unknown ids raise invalid_argument before mutation.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;; native next-best body-part fallback is used.
-  - `wound` (`GameId`, **required**): GameId&lt;wound&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;; native next-best body-part fallback is used.
+    - `wound` (`GameId`, **required**): GameId&lt;wound&gt;
 - **Returns**
-  - `CcbResult`: result `value` has detached native-order before/after arrays.
+    - `CcbResult`: result `value` has detached native-order before/after arrays.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.remove_all_parts -->
 #### `CcbPlatformWoundsApi.remove_all_parts(character, wound, body_part)` {#ccbplatformwoundsapi-remove_all_parts}
@@ -13211,11 +13211,11 @@ Remove every matching wound directly from the native next-best body part; runtim
 Remove all instances of one wound type from all body parts or a specific body part; resynchronizes perceived pain for thermal wounds.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `wound` (`GameId`, **required**): GameId&lt;wound&gt;.
-  - `body_part` (`GameId`, optional): Optional GameId&lt;body_part&gt;; omit to remove from all body parts.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `wound` (`GameId`, **required**): GameId&lt;wound&gt;.
+    - `body_part` (`GameId`, optional): Optional GameId&lt;body_part&gt;; omit to remove from all body parts.
 - **Returns**
-  - `CcbResult`: result `value` is boolean indicating whether any wound was removed.
+    - `CcbResult`: result `value` is boolean indicating whether any wound was removed.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.restore_thermal_snapshot -->
 #### `CcbPlatformWoundsApi.restore_thermal_snapshot(character, slot, options)` {#ccbplatformwoundsapi-restore_thermal_snapshot}
@@ -13223,11 +13223,11 @@ Remove all instances of one wound type from all body parts or a specific body pa
 Restore the character's thermal wound state from a named rewind slot.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `slot` (`string`, **required**): Named snapshot slot identifier.
-  - `options` (`CcbThermalSnapshotRestoreOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `slot` (`string`, **required**): Named snapshot slot identifier.
+    - `options` (`CcbThermalSnapshotRestoreOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` contains `restored` and `has_hp_baseline` booleans.
+    - `CcbResult`: result `value` contains `restored` and `has_hp_baseline` booleans.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.revert_last_damage -->
 #### `CcbPlatformWoundsApi.revert_last_damage(character, revert)` {#ccbplatformwoundsapi-revert_last_damage}
@@ -13235,10 +13235,10 @@ Restore the character's thermal wound state from a named rewind slot.
 Consume and revert (or discard when `revert` is false) the character's recorded last damage.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `revert` (`boolean`, **required**): True to revert and return details; false to forget the record.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `revert` (`boolean`, **required**): True to revert and return details; false to forget the record.
 - **Returns**
-  - `CcbResult`: result `value` contains `recorded`, `amount`, `pain`, `body_part`, and `burn_reverted`.
+    - `CcbResult`: result `value` contains `recorded`, `amount`, `pain`, `body_part`, and `burn_reverted`.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.save_thermal_snapshot -->
 #### `CcbPlatformWoundsApi.save_thermal_snapshot(character, slot, include_hp)` {#ccbplatformwoundsapi-save_thermal_snapshot}
@@ -13246,11 +13246,11 @@ Consume and revert (or discard when `revert` is false) the character's recorded 
 Save the character's current thermal wound state (and optionally HP baseline) into a named rewind slot.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `slot` (`string`, **required**): Named snapshot slot identifier.
-  - `include_hp` (`boolean`, optional): Whether to capture limb HP baseline alongside thermal wound state.
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `slot` (`string`, **required**): Named snapshot slot identifier.
+    - `include_hp` (`boolean`, optional): Whether to capture limb HP baseline alongside thermal wound state.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbPlatformWoundsApi.snapshot -->
 #### `CcbPlatformWoundsApi.snapshot(character, body_part)` {#ccbplatformwoundsapi-snapshot}
@@ -13258,10 +13258,10 @@ Save the character's current thermal wound state (and optionally HP baseline) in
 Read one Character's wounds on an exact current-anatomy body part. No nearest-part or other body-part fallback is performed. Wrong GameId kinds or unknown ids raise invalid_argument; handle, target, and missing-part failures use the returned CcbResult error.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Character handle.
-  - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;
+    - `character` (`GameHandle`, **required**): Character handle.
+    - `body_part` (`GameId`, **required**): GameId&lt;body_part&gt;
 - **Returns**
-  - `CcbResult`: result `value` is a dense native-order CcbPlatformWoundSnapshot array.
+    - `CcbResult`: result `value` is a dense native-order CcbPlatformWoundSnapshot array.
 
 ### CcbProficienciesApi
 
@@ -13278,9 +13278,9 @@ Data structure for ccb proficiencies api.
 Perform the categories operation on `CcbProficienciesApi`.
 
 - **Parameters**
-  - `options` (`CcbProficiencyQueryOptions`, optional): Value for options.
+    - `options` (`CcbProficiencyQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of proficiency category definitions.
+    - `table`: Detached bounded page of proficiency category definitions.
 
 <!-- ccb-lua-function:CcbProficienciesApi.category -->
 #### `CcbProficienciesApi.category(id)` {#ccbproficienciesapi-category}
@@ -13288,9 +13288,9 @@ Perform the categories operation on `CcbProficienciesApi`.
 Perform the category operation on `CcbProficienciesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;proficiency_category&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;proficiency_category&gt;.
 - **Returns**
-  - `table`: Detached proficiency category snapshot.
+    - `table`: Detached proficiency category snapshot.
 
 <!-- ccb-lua-function:CcbProficienciesApi.definition -->
 #### `CcbProficienciesApi.definition(id)` {#ccbproficienciesapi-definition}
@@ -13298,9 +13298,9 @@ Perform the category operation on `CcbProficienciesApi`.
 Perform the definition operation on `CcbProficienciesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
 - **Returns**
-  - `table`: Definition snapshot with time_to_learn as TimeDuration.
+    - `table`: Definition snapshot with time_to_learn as TimeDuration.
 
 <!-- ccb-lua-function:CcbProficienciesApi.definitions -->
 #### `CcbProficienciesApi.definitions(options)` {#ccbproficienciesapi-definitions}
@@ -13308,9 +13308,9 @@ Perform the definition operation on `CcbProficienciesApi`.
 Perform the definitions operation on `CcbProficienciesApi`.
 
 - **Parameters**
-  - `options` (`CcbProficiencyQueryOptions`, optional): Value for options.
+    - `options` (`CcbProficiencyQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of registered proficiency definitions.
+    - `table`: Detached bounded page of registered proficiency definitions.
 
 <!-- ccb-lua-function:CcbProficienciesApi.get -->
 #### `CcbProficienciesApi.get(character, id)` {#ccbproficienciesapi-get}
@@ -13318,10 +13318,10 @@ Perform the definitions operation on `CcbProficienciesApi`.
 Perform the get operation on `CcbProficienciesApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
 - **Returns**
-  - `CcbResult`: result The state snapshot in value includes practiced and remaining as TimeDuration.
+    - `CcbResult`: result The state snapshot in value includes practiced and remaining as TimeDuration.
 
 <!-- ccb-lua-function:CcbProficienciesApi.grant -->
 #### `CcbProficienciesApi.grant(character, id, options)` {#ccbproficienciesapi-grant}
@@ -13329,11 +13329,11 @@ Perform the get operation on `CcbProficienciesApi`.
 Perform the grant operation on `CcbProficienciesApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
-  - `options` (`CcbProficiencyGrantOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
+    - `options` (`CcbProficiencyGrantOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbProficienciesApi.has_id_text -->
 #### `CcbProficienciesApi.has_id_text(character, id_text)` {#ccbproficienciesapi-has_id_text}
@@ -13341,10 +13341,10 @@ Perform the grant operation on `CcbProficienciesApi`.
 Read whether an exact Character knows a proficiency using native ID-text lookup. Unknown IDs return false, matching Character::has_proficiency; no registry lookup is required.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id_text` (`string`, **required**): Raw native proficiency ID text without GameId validation.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id_text` (`string`, **required**): Raw native proficiency ID text without GameId validation.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbProficienciesApi.list -->
 #### `CcbProficienciesApi.list(character, options)` {#ccbproficienciesapi-list}
@@ -13352,10 +13352,10 @@ Read whether an exact Character knows a proficiency using native ID-text lookup.
 Perform the list operation on `CcbProficienciesApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `options` (`CcbProficiencyStateOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `options` (`CcbProficiencyStateOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of proficiency state snapshots.
+    - `CcbResult`: result `value` is a bounded page of proficiency state snapshots.
 
 <!-- ccb-lua-function:CcbProficienciesApi.practice -->
 #### `CcbProficienciesApi.practice(character, id, amount)` {#ccbproficienciesapi-practice}
@@ -13363,11 +13363,11 @@ Perform the list operation on `CcbProficienciesApi`.
 Practice a proficiency with native prerequisites, focus and learning rules.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
-  - `amount` (`TimeDuration`, **required**): Positive practice duration.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
+    - `amount` (`TimeDuration`, **required**): Positive practice duration.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbProficienciesApi.remove -->
 #### `CcbProficienciesApi.remove(character, id)` {#ccbproficienciesapi-remove}
@@ -13375,10 +13375,10 @@ Practice a proficiency with native prerequisites, focus and learning rules.
 Perform the remove operation on `CcbProficienciesApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbProficienciesApi.set_practiced_time -->
 #### `CcbProficienciesApi.set_practiced_time(character, id, progress)` {#ccbproficienciesapi-set_practiced_time}
@@ -13386,11 +13386,11 @@ Perform the remove operation on `CcbProficienciesApi`.
 Write the native practiced time directly. A negative time removes the proficiency. At or beyond the learning threshold, the engine clears partial progress and tries to learn it with native prerequisites.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
-  - `progress` (`TimeDuration`, **required**): Native signed turn range.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
+    - `progress` (`TimeDuration`, **required**): Native signed turn range.
 - **Returns**
-  - `CcbResult`: result The before and after proficiency snapshots are in value.
+    - `CcbResult`: result The before and after proficiency snapshots are in value.
 
 <!-- ccb-lua-function:CcbProficienciesApi.set_progress -->
 #### `CcbProficienciesApi.set_progress(character, id, progress)` {#ccbproficienciesapi-set_progress}
@@ -13398,11 +13398,11 @@ Write the native practiced time directly. A negative time removes the proficienc
 Perform the set progress operation on `CcbProficienciesApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
-  - `progress` (`TimeDuration`, **required**): Target practiced duration.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;proficiency&gt;.
+    - `progress` (`TimeDuration`, **required**): Target practiced duration.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbProficiencyGrantOptions
 
@@ -13479,10 +13479,10 @@ Data structure for ccb random api.
 Perform the real operation on `CcbRandomApi`.
 
 - **Parameters**
-  - `minimum` (`number`, **required**): Inclusive lower bound.
-  - `maximum` (`number`, **required**): Inclusive upper bound.
+    - `minimum` (`number`, **required**): Inclusive lower bound.
+    - `maximum` (`number`, **required**): Inclusive upper bound.
 - **Returns**
-  - `number`: Random real number drawn from `[minimum, maximum]`.
+    - `number`: Random real number drawn from `[minimum, maximum]`.
 
 ### CcbRecipePage
 
@@ -13552,10 +13552,10 @@ Data structure for ccb registry api.
 Perform the get operation on `CcbRegistryApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Value for kind.
-  - `id` (`string`, **required**): Value for id.
+    - `kind` (`string`, **required**): Value for kind.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `CcbRegistryRawSnapshot?`: snapshot
+    - `CcbRegistryRawSnapshot?`: snapshot
 
 <!-- ccb-lua-function:CcbRegistryApi.kinds -->
 #### `CcbRegistryApi.kinds()` {#ccbregistryapi-kinds}
@@ -13563,9 +13563,9 @@ Perform the get operation on `CcbRegistryApi`.
 Perform the kinds operation on `CcbRegistryApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string[]`: Supported raw registry kind names.
+    - `string[]`: Supported raw registry kind names.
 
 <!-- ccb-lua-function:CcbRegistryApi.list -->
 #### `CcbRegistryApi.list(kind, options)` {#ccbregistryapi-list}
@@ -13573,10 +13573,10 @@ Perform the kinds operation on `CcbRegistryApi`.
 Perform the list operation on `CcbRegistryApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Value for kind.
-  - `options` (`CcbRegistryQuery`, optional): Value for options.
+    - `kind` (`string`, **required**): Value for kind.
+    - `options` (`CcbRegistryQuery`, optional): Value for options.
 - **Returns**
-  - `table`: page Item entries include `book_skill` when `details` is true and the book teaches a skill.
+    - `table`: page Item entries include `book_skill` when `details` is true and the book teaches a skill.
 
 <!-- ccb-lua-function:CcbRegistryApi.monster_default_faction -->
 #### `CcbRegistryApi.monster_default_faction(id)` {#ccbregistryapi-monster_default_faction}
@@ -13584,9 +13584,9 @@ Perform the list operation on `CcbRegistryApi`.
 Read the native monster definition's default faction as raw text. Unknown IDs retain the native factory diagnostic and fallback definition.
 
 - **Parameters**
-  - `id` (`string`, **required**): Raw monster ID, including empty, NUL-containing and long names; no snapshot ID validation.
+    - `id` (`string`, **required**): Raw monster ID, including empty, NUL-containing and long names; no snapshot ID validation.
 - **Returns**
-  - `string`: faction Native default faction ID text.
+    - `string`: faction Native default faction ID text.
 
 <!-- ccb-lua-function:CcbRegistryApi.revision -->
 #### `CcbRegistryApi.revision()` {#ccbregistryapi-revision}
@@ -13594,9 +13594,9 @@ Read the native monster definition's default faction as raw text. Unknown IDs re
 Perform the revision operation on `CcbRegistryApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`: Monotonic registry revision counter.
+    - `integer`: Monotonic registry revision counter.
 
 ### CcbRegistryDefinitionsApi
 
@@ -13613,9 +13613,9 @@ Data structure for ccb registry definitions api.
 Perform the describe operation on `CcbRegistryDefinitionsApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Supported typed GameId definition kind.
+    - `kind` (`string`, **required**): Supported typed GameId definition kind.
 - **Returns**
-  - `table`: Detached descriptor for the definition kind.
+    - `table`: Detached descriptor for the definition kind.
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.exists -->
 #### `CcbRegistryDefinitionsApi.exists(id)` {#ccbregistrydefinitionsapi-exists}
@@ -13623,9 +13623,9 @@ Perform the describe operation on `CcbRegistryDefinitionsApi`.
 Perform the exists operation on `CcbRegistryDefinitionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): Value for id.
+    - `id` (`GameId`, **required**): Value for id.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.get -->
 #### `CcbRegistryDefinitionsApi.get(id)` {#ccbregistrydefinitionsapi-get}
@@ -13633,9 +13633,9 @@ Perform the exists operation on `CcbRegistryDefinitionsApi`.
 Perform the get operation on `CcbRegistryDefinitionsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): Value for id.
+    - `id` (`GameId`, **required**): Value for id.
 - **Returns**
-  - `CcbRegistryTypedSnapshot?`: snapshot
+    - `CcbRegistryTypedSnapshot?`: snapshot
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.kinds -->
 #### `CcbRegistryDefinitionsApi.kinds()` {#ccbregistrydefinitionsapi-kinds}
@@ -13643,9 +13643,9 @@ Perform the get operation on `CcbRegistryDefinitionsApi`.
 Perform the kinds operation on `CcbRegistryDefinitionsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string[]`: Supported typed GameId definition kinds.
+    - `string[]`: Supported typed GameId definition kinds.
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.list -->
 #### `CcbRegistryDefinitionsApi.list(kind, options)` {#ccbregistrydefinitionsapi-list}
@@ -13653,10 +13653,10 @@ Perform the kinds operation on `CcbRegistryDefinitionsApi`.
 Perform the list operation on `CcbRegistryDefinitionsApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Value for kind.
-  - `options` (`CcbRegistryQuery`, optional): Value for options.
+    - `kind` (`string`, **required**): Value for kind.
+    - `options` (`CcbRegistryQuery`, optional): Value for options.
 - **Returns**
-  - `table`: page Item entries include `book_skill` when `details` is true and the book teaches a skill.
+    - `table`: page Item entries include `book_skill` when `details` is true and the book teaches a skill.
 
 <!-- ccb-lua-function:CcbRegistryDefinitionsApi.revision -->
 #### `CcbRegistryDefinitionsApi.revision()` {#ccbregistrydefinitionsapi-revision}
@@ -13664,9 +13664,9 @@ Perform the list operation on `CcbRegistryDefinitionsApi`.
 Perform the revision operation on `CcbRegistryDefinitionsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`: Monotonic registry revision counter.
+    - `integer`: Monotonic registry revision counter.
 
 ### CcbRegistryQuery
 
@@ -13744,9 +13744,9 @@ Data structure for ccb relocation api.
 Perform the clear dimension operation on `CcbRelocationApi`.
 
 - **Parameters**
-  - `dimension` (`string`, **required**): Dimension identifier whose saved data should be cleared.
+    - `dimension` (`string`, **required**): Dimension identifier whose saved data should be cleared.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbRelocationApi.item_at -->
 #### `CcbRelocationApi.item_at(item, position)` {#ccbrelocationapi-item_at}
@@ -13754,10 +13754,10 @@ Perform the clear dimension operation on `CcbRelocationApi`.
 Move one top-level loaded map item, including contents and linked-item offsets. Preserves separate stacks and retains the source if placement is rejected.
 
 - **Parameters**
-  - `item` (`GameHandle`, **required**): Exact live top-level map Item handle.
-  - `position` (`TripointCoord`, **required**): Explicit absolute map-square destination; distant destinations load a temporary map.
+    - `item` (`GameHandle`, **required**): Exact live top-level map Item handle.
+    - `position` (`TripointCoord`, **required**): Explicit absolute map-square destination; distant destinations load a temporary map.
 - **Returns**
-  - `CcbResult`: result value is CcbItemRelocationValue.
+    - `CcbResult`: result value is CcbItemRelocationValue.
 
 <!-- ccb-lua-function:CcbRelocationApi.local_at -->
 #### `CcbRelocationApi.local_at(position)` {#ccbrelocationapi-local_at}
@@ -13765,9 +13765,9 @@ Move one top-level loaded map item, including contents and linked-item offsets. 
 Perform the local at operation on `CcbRelocationApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square position to recenter local reality bubble at.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position to recenter local reality bubble at.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbRelocationApi.move -->
 #### `CcbRelocationApi.move(entity, target, options)` {#ccbrelocationapi-move}
@@ -13775,11 +13775,11 @@ Perform the local at operation on `CcbRelocationApi`.
 Perform the move operation on `CcbRelocationApi`.
 
 - **Parameters**
-  - `entity` (`GameHandle`, **required**): Exact live Monster, Avatar, NPC, or Vehicle GameHandle; generic Character and other unsupported subtypes return `unsupported`.
-  - `target` (`MapTileToken`, **required**): Exact token for the target map square; raw coordinates and implicit/fallback target lookup are unsupported.
-  - `options` (`CcbRelocationMoveOptions`, optional): Optional strict-only policy; omitted means strict mode. No force or fallback policy is supported.
+    - `entity` (`GameHandle`, **required**): Exact live Monster, Avatar, NPC, or Vehicle GameHandle; generic Character and other unsupported subtypes return `unsupported`.
+    - `target` (`MapTileToken`, **required**): Exact token for the target map square; raw coordinates and implicit/fallback target lookup are unsupported.
+    - `options` (`CcbRelocationMoveOptions`, optional): Optional strict-only policy; omitted means strict mode. No force or fallback policy is supported.
 - **Returns**
-  - `CcbRelocationMoveResult`: result `value` is a CcbRelocationMoveValue; failures return the typed error envelope.
+    - `CcbRelocationMoveResult`: result `value` is a CcbRelocationMoveValue; failures return the typed error envelope.
 
 <!-- ccb-lua-function:CcbRelocationApi.set_position -->
 #### `CcbRelocationApi.set_position(creature, position)` {#ccbrelocationapi-set_position}
@@ -13787,10 +13787,10 @@ Perform the move operation on `CcbRelocationApi`.
 Set a live Creature's absolute map-square position directly via native `setpos`.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle.
-  - `position` (`TripointCoord`, **required**): Absolute map-square destination.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle.
+    - `position` (`TripointCoord`, **required**): Absolute map-square destination.
 - **Returns**
-  - `CcbResult`: result `value` is the updated TripointCoord position.
+    - `CcbResult`: result `value` is the updated TripointCoord position.
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_avatar -->
 #### `CcbRelocationApi.teleport_avatar(avatar, position, options)` {#ccbrelocationapi-teleport_avatar}
@@ -13798,11 +13798,11 @@ Set a live Creature's absolute map-square position directly via native `setpos`.
 Perform the teleport avatar operation on `CcbRelocationApi`.
 
 - **Parameters**
-  - `avatar` (`GameHandle`, **required**): Exact live Avatar handle; NPCs, Monsters, generic Characters, Vehicles, Items, and Zones are unsupported.
-  - `position` (`TripointCoord`, **required**): Absolute map-square target; local, relative, and overmap coordinates are rejected.
-  - `options` (`CcbAvatarTeleportOptions`, optional): Optional native `force`/`force_safe` policy; omitted means both false.
+    - `avatar` (`GameHandle`, **required**): Exact live Avatar handle; NPCs, Monsters, generic Characters, Vehicles, Items, and Zones are unsupported.
+    - `position` (`TripointCoord`, **required**): Absolute map-square target; local, relative, and overmap coordinates are rejected.
+    - `options` (`CcbAvatarTeleportOptions`, optional): Optional native `force`/`force_safe` policy; omitted means both false.
 - **Returns**
-  - `CcbAvatarTeleportResult`: result Uses native `teleport_to_point` with safe=true, no teleglow, and no internal messages. It may load/recenter the active map; requires an active Platform write callback.
+    - `CcbAvatarTeleportResult`: result Uses native `teleport_to_point` with safe=true, no teleglow, and no internal messages. It may load/recenter the active map; requires an active Platform write callback.
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_character -->
 #### `CcbRelocationApi.teleport_character(character, position, options)` {#ccbrelocationapi-teleport_character}
@@ -13810,11 +13810,11 @@ Perform the teleport avatar operation on `CcbRelocationApi`.
 Use native safe teleport rules for the exact Avatar or NPC, including force policies and linked-item translation on acceptance. Native target loading/recentering rules are retained. No teleglow or internal success/failure messages are added.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Avatar or NPC; other subtypes return unsupported.
-  - `position` (`TripointCoord`, **required**): Absolute map-square destination within native map-load coordinate bounds.
-  - `options` (`CcbCharacterTeleportOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Avatar or NPC; other subtypes return unsupported.
+    - `position` (`TripointCoord`, **required**): Absolute map-square destination within native map-load coordinate bounds.
+    - `options` (`CcbCharacterTeleportOptions`, optional): Value for options.
 - **Returns**
-  - `CcbCharacterTeleportResult`
+    - `CcbCharacterTeleportResult`
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_creature -->
 #### `CcbRelocationApi.teleport_creature(creature, position, options)` {#ccbrelocationapi-teleport_creature}
@@ -13822,11 +13822,11 @@ Use native safe teleport rules for the exact Avatar or NPC, including force poli
 Use the native teleport policy for a live Creature, including monsters.
 
 - **Parameters**
-  - `creature` (`GameHandle`, **required**): Exact live Creature handle.
-  - `position` (`TripointCoord`, **required**): Absolute map-square destination.
-  - `options` (`CcbAvatarTeleportOptions`, optional): Value for options.
+    - `creature` (`GameHandle`, **required**): Exact live Creature handle.
+    - `position` (`TripointCoord`, **required**): Absolute map-square destination.
+    - `options` (`CcbAvatarTeleportOptions`, optional): Value for options.
 - **Returns**
-  - `CcbCreatureTeleportResult`: result
+    - `CcbCreatureTeleportResult`: result
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_deceased_avatar -->
 #### `CcbRelocationApi.teleport_deceased_avatar(position, options)` {#ccbrelocationapi-teleport_deceased_avatar}
@@ -13834,10 +13834,10 @@ Use the native teleport policy for a live Creature, including monsters.
 Move the deceased avatar during the final avatar_death callback before native death camera and corpse placement. Does not grant a live handle or change death state.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square destination.
-  - `options` (`CcbAvatarTeleportOptions`, optional): Value for options.
+    - `position` (`TripointCoord`, **required**): Absolute map-square destination.
+    - `options` (`CcbAvatarTeleportOptions`, optional): Value for options.
 - **Returns**
-  - `boolean`: accepted Native teleport result.
+    - `boolean`: accepted Native teleport result.
 
 <!-- ccb-lua-function:CcbRelocationApi.teleport_item -->
 #### `CcbRelocationApi.teleport_item(item, position)` {#ccbrelocationapi-teleport_item}
@@ -13845,10 +13845,10 @@ Move the deceased avatar during the final avatar_death callback before native de
 Teleport one top-level loaded map item through native add_item_or_charges semantics. Merges charge stacks and always removes the source after the placement attempt, including native destination rejection. Contents and linked-item offsets move together. A remote result does not fabricate a live destination handle.
 
 - **Parameters**
-  - `item` (`GameHandle`, **required**): Exact live top-level map Item handle.
-  - `position` (`TripointCoord`, **required**): Explicit absolute map-square destination.
+    - `item` (`GameHandle`, **required**): Exact live top-level map Item handle.
+    - `position` (`TripointCoord`, **required**): Explicit absolute map-square destination.
 - **Returns**
-  - `CcbResult`: result value is CcbItemRelocationValue; inspect accepted and source_removed separately.
+    - `CcbResult`: result value is CcbItemRelocationValue; inspect accepted and source_removed separately.
 
 <!-- ccb-lua-function:CcbRelocationApi.travel_to_dimension -->
 #### `CcbRelocationApi.travel_to_dimension(dimension, options)` {#ccbrelocationapi-travel_to_dimension}
@@ -13856,10 +13856,10 @@ Teleport one top-level loaded map item through native add_item_or_charges semant
 Perform the travel to dimension operation on `CcbRelocationApi`.
 
 - **Parameters**
-  - `dimension` (`string`, **required**): Registered dimension id.
-  - `options` (`CcbRelocationDimensionTravelOptions`, optional): Optional Avatar-centered NPC/item/vehicle selection options.
+    - `dimension` (`string`, **required**): Registered dimension id.
+    - `options` (`CcbRelocationDimensionTravelOptions`, optional): Optional Avatar-centered NPC/item/vehicle selection options.
 - **Returns**
-  - `CcbRelocationDimensionTravelResult`: result Requires an active map and a write callback; malformed options raise a Lua error. This operation may load/save worlds and change the active dimension.
+    - `CcbRelocationDimensionTravelResult`: result Requires an active map and a write callback; malformed options raise a Lua error. This operation may load/save worlds and change the active dimension.
 
 <!-- ccb-lua-function:CcbRelocationApi.travel_to_omt -->
 #### `CcbRelocationApi.travel_to_omt(avatar, target, options)` {#ccbrelocationapi-travel_to_omt}
@@ -13867,11 +13867,11 @@ Perform the travel to dimension operation on `CcbRelocationApi`.
 Perform the travel to omt operation on `CcbRelocationApi`.
 
 - **Parameters**
-  - `avatar` (`GameHandle`, **required**): Exact live Avatar handle; generic Character and other GameHandle subtypes are unsupported.
-  - `target` (`OvermapTileToken`, **required**): Exact absolute OMT target token; the operation is expected to shift/load the active map as needed.
-  - `options` (`CcbRelocationMoveOptions`, optional): Optional strict-only policy; omitted means strict mode. No force or fallback policy is supported.
+    - `avatar` (`GameHandle`, **required**): Exact live Avatar handle; generic Character and other GameHandle subtypes are unsupported.
+    - `target` (`OvermapTileToken`, **required**): Exact absolute OMT target token; the operation is expected to shift/load the active map as needed.
+    - `options` (`CcbRelocationMoveOptions`, optional): Optional strict-only policy; omitted means strict mode. No force or fallback policy is supported.
 - **Returns**
-  - `CcbRelocationMoveResult`: result `value` is a CcbRelocationMoveValue; failures return the typed error envelope.
+    - `CcbRelocationMoveResult`: result `value` is a CcbRelocationMoveValue; failures return the typed error envelope.
 
 ### CcbRelocationDimensionTravelOptions
 
@@ -13997,11 +13997,11 @@ Data structure for ccb requirements api.
 Perform the for recipe operation on `CcbRequirementsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
-  - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
-  - `batch` (`integer`, optional): Value for batch.
+    - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
+    - `id` (`GameId`, **required**): GameId&lt;recipe&gt;
+    - `batch` (`integer`, optional): Value for batch.
 - **Returns**
-  - `CcbResult`: result `value` is a detached requirement snapshot.
+    - `CcbResult`: result `value` is a detached requirement snapshot.
 
 <!-- ccb-lua-function:CcbRequirementsApi.get -->
 #### `CcbRequirementsApi.get(character, id, batch)` {#ccbrequirementsapi-get}
@@ -14009,11 +14009,11 @@ Perform the for recipe operation on `CcbRequirementsApi`.
 Perform the get operation on `CcbRequirementsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
-  - `id` (`string`, **required**): Value for id.
-  - `batch` (`integer`, optional): Value for batch.
+    - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
+    - `id` (`string`, **required**): Value for id.
+    - `batch` (`integer`, optional): Value for batch.
 - **Returns**
-  - `CcbResult`: result `value` is a detached requirement snapshot or nil.
+    - `CcbResult`: result `value` is a detached requirement snapshot or nil.
 
 <!-- ccb-lua-function:CcbRequirementsApi.limits -->
 #### `CcbRequirementsApi.limits()` {#ccbrequirementsapi-limits}
@@ -14021,9 +14021,9 @@ Perform the get operation on `CcbRequirementsApi`.
 Perform the limits operation on `CcbRequirementsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `table`: Bounded requirement query limits.
+    - `table`: Bounded requirement query limits.
 
 <!-- ccb-lua-function:CcbRequirementsApi.list -->
 #### `CcbRequirementsApi.list(character, options)` {#ccbrequirementsapi-list}
@@ -14031,10 +14031,10 @@ Perform the limits operation on `CcbRequirementsApi`.
 Perform the list operation on `CcbRequirementsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
-  - `options` (`CcbRequirementQueryOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character used for inventory/skill availability.
+    - `options` (`CcbRequirementQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded requirement page.
+    - `CcbResult`: result `value` is a bounded requirement page.
 
 ### CcbSafetyApi
 
@@ -14051,9 +14051,9 @@ Data structure for ccb safety api.
 Perform the snapshot operation on `CcbSafetyApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `table`: Detached safe-mode and danger-state snapshot.
+    - `table`: Detached safe-mode and danger-state snapshot.
 
 ### CcbSellingOffer
 
@@ -14100,9 +14100,9 @@ Data structure for ccb serde api.
 Perform the decode operation on `CcbSerdeApi`.
 
 - **Parameters**
-  - `input` (`string`, **required**): Serialized document produced by `services.serde.encode`.
+    - `input` (`string`, **required**): Serialized document produced by `services.serde.encode`.
 - **Returns**
-  - `CcbLuaValue`: Decoded Lua/Platform value.
+    - `CcbLuaValue`: Decoded Lua/Platform value.
 
 <!-- ccb-lua-function:CcbSerdeApi.encode -->
 #### `CcbSerdeApi.encode(value)` {#ccbserdeapi-encode}
@@ -14110,9 +14110,9 @@ Perform the decode operation on `CcbSerdeApi`.
 Perform the encode operation on `CcbSerdeApi`.
 
 - **Parameters**
-  - `value` (`CcbLuaValue`, **required**): Detached Lua/Platform value to serialize.
+    - `value` (`CcbLuaValue`, **required**): Detached Lua/Platform value to serialize.
 - **Returns**
-  - `string`: Deterministic serialized representation.
+    - `string`: Deterministic serialized representation.
 
 <!-- ccb-lua-function:CcbSerdeApi.types -->
 #### `CcbSerdeApi.types()` {#ccbserdeapi-types}
@@ -14120,9 +14120,9 @@ Perform the encode operation on `CcbSerdeApi`.
 Perform the types operation on `CcbSerdeApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string[]`: Supported serializable Platform value type names.
+    - `string[]`: Supported serializable Platform value type names.
 
 ### CcbSkillPracticeOptions
 
@@ -14206,9 +14206,9 @@ Data structure for ccb skills api.
 Perform the definition operation on `CcbSkillsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
 - **Returns**
-  - `table`: Detached skill definition snapshot.
+    - `table`: Detached skill definition snapshot.
 
 <!-- ccb-lua-function:CcbSkillsApi.definitions -->
 #### `CcbSkillsApi.definitions(options)` {#ccbskillsapi-definitions}
@@ -14216,9 +14216,9 @@ Perform the definition operation on `CcbSkillsApi`.
 Perform the definitions operation on `CcbSkillsApi`.
 
 - **Parameters**
-  - `options` (`CcbSkillQueryOptions`, optional): Value for options.
+    - `options` (`CcbSkillQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of registered skill definitions.
+    - `table`: Detached bounded page of registered skill definitions.
 
 <!-- ccb-lua-function:CcbSkillsApi.get -->
 #### `CcbSkillsApi.get(character, id)` {#ccbskillsapi-get}
@@ -14226,10 +14226,10 @@ Perform the definitions operation on `CcbSkillsApi`.
 Perform the get operation on `CcbSkillsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
 - **Returns**
-  - `CcbResult`: result value is a detached CcbSkillState.
+    - `CcbResult`: result value is a detached CcbSkillState.
 
 <!-- ccb-lua-function:CcbSkillsApi.level -->
 #### `CcbSkillsApi.level(character, id)` {#ccbskillsapi-level}
@@ -14237,10 +14237,10 @@ Perform the get operation on `CcbSkillsApi`.
 Return the Character's effective skill level for an exact live Character handle. The raw ID is passed to the native getter without registry validation or an extra byte limit; unregistered IDs retain native zero-base-level and modifier behavior.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle; never inferred from the avatar.
-  - `id` (`string`, **required**): Raw skill ID text; empty, embedded NUL and long strings follow native ID lookup.
+    - `character` (`GameHandle`, **required**): Exact live Character handle; never inferred from the avatar.
+    - `id` (`string`, **required**): Raw skill ID text; empty, embedded NUL and long strings follow native ID lookup.
 - **Returns**
-  - `CcbResult`: result `value` is the effective numeric level from Character:get_skill_level.
+    - `CcbResult`: result `value` is the effective numeric level from Character:get_skill_level.
 
 <!-- ccb-lua-function:CcbSkillsApi.list -->
 #### `CcbSkillsApi.list(character, options)` {#ccbskillsapi-list}
@@ -14248,10 +14248,10 @@ Return the Character's effective skill level for an exact live Character handle.
 Perform the list operation on `CcbSkillsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `options` (`CcbSkillQueryOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `options` (`CcbSkillQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of detached CcbSkillState entries.
+    - `CcbResult`: result `value` is a bounded page of detached CcbSkillState entries.
 
 <!-- ccb-lua-function:CcbSkillsApi.offered -->
 #### `CcbSkillsApi.offered(teacher, student)` {#ccbskillsapi-offered}
@@ -14259,10 +14259,10 @@ Perform the list operation on `CcbSkillsApi`.
 Skills the teacher can teach this student, using the student's knowledge level.
 
 - **Parameters**
-  - `teacher` (`GameHandle`, **required**): Character handle.
-  - `student` (`GameHandle`, **required**): Character handle; never inferred from the avatar.
+    - `teacher` (`GameHandle`, **required**): Character handle.
+    - `student` (`GameHandle`, **required**): Character handle; never inferred from the avatar.
 - **Returns**
-  - `CcbResult`: result `value` is CcbOfferedSkills; stale handles return an error.
+    - `CcbResult`: result `value` is CcbOfferedSkills; stale handles return an error.
 
 <!-- ccb-lua-function:CcbSkillsApi.practice -->
 #### `CcbSkillsApi.practice(character, id, amount, options)` {#ccbskillsapi-practice}
@@ -14270,12 +14270,12 @@ Skills the teacher can teach this student, using the student's knowledge level.
 Perform the practice operation on `CcbSkillsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
-  - `amount` (`integer`, **required**): Practice amount.
-  - `options` (`CcbSkillPracticeOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
+    - `amount` (`integer`, **required**): Practice amount.
+    - `options` (`CcbSkillPracticeOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSkillsApi.set -->
 #### `CcbSkillsApi.set(character, id, adjustments)` {#ccbskillsapi-set}
@@ -14283,11 +14283,11 @@ Perform the practice operation on `CcbSkillsApi`.
 Perform the set operation on `CcbSkillsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
-  - `adjustments` (`CcbSkillSetOptions`, **required**): Value for adjustments.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
+    - `adjustments` (`CcbSkillSetOptions`, **required**): Value for adjustments.
 - **Returns**
-  - `CcbResult`: result value contains before and after CcbSkillState snapshots.
+    - `CcbResult`: result value contains before and after CcbSkillState snapshots.
 
 <!-- ccb-lua-function:CcbSkillsApi.set_level -->
 #### `CcbSkillsApi.set_level(character, id, level)` {#ccbskillsapi-set_level}
@@ -14295,11 +14295,11 @@ Perform the set operation on `CcbSkillsApi`.
 Assign through native Character::set_skill_level, including its practical/theory bookkeeping and native clamping.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
-  - `level` (`integer`, **required**): Native signed-int level; no additional Platform level cap.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
+    - `level` (`integer`, **required**): Native signed-int level; no additional Platform level cap.
 - **Returns**
-  - `CcbResult`: result value is the resulting effective skill level.
+    - `CcbResult`: result value is the resulting effective skill level.
 
 <!-- ccb-lua-function:CcbSkillsApi.set_training -->
 #### `CcbSkillsApi.set_training(character, id, training)` {#ccbskillsapi-set_training}
@@ -14307,11 +14307,11 @@ Assign through native Character::set_skill_level, including its practical/theory
 Perform the set training operation on `CcbSkillsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
-  - `training` (`boolean`, **required**): Whether skill training is enabled.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;skill&gt;.
+    - `training` (`boolean`, **required**): Whether skill training is enabled.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbSoundAmbientOptions
 
@@ -14359,10 +14359,10 @@ Data structure for ccb space api.
 Test a simultaneous line segment against Earth and Moon.
 
 - **Parameters**
-  - `from` (`CcbSpaceState`, **required**): Value for from.
-  - `to` (`CcbSpaceState`, **required**): Value for to.
+    - `from` (`CcbSpaceState`, **required**): Value for from.
+    - `to` (`CcbSpaceState`, **required**): Value for to.
 - **Returns**
-  - `CcbSpaceSightline`
+    - `CcbSpaceSightline`
 
 <!-- ccb-lua-function:CcbSpaceApi.moon_ephemeris -->
 #### `CcbSpaceApi.moon_ephemeris(time_s)` {#ccbspaceapi-moon_ephemeris}
@@ -14370,9 +14370,9 @@ Test a simultaneous line segment against Earth and Moon.
 Return the geocentric Moon state from a fixed, offline gameplay ephemeris.
 
 - **Parameters**
-  - `time_s` (`number`, **required**): Value for time s.
+    - `time_s` (`number`, **required**): Value for time s.
 - **Returns**
-  - `CcbSpaceState`
+    - `CcbSpaceState`
 
 <!-- ccb-lua-function:CcbSpaceApi.next_pass -->
 #### `CcbSpaceApi.next_pass(elements, site, begin_s, end_s, minimum_elevation_deg)` {#ccbspaceapi-next_pass}
@@ -14380,13 +14380,13 @@ Return the geocentric Moon state from a fixed, offline gameplay ephemeris.
 Find the first sampled above-mask window. Very short grazing passes can be missed; long searches may require smaller intervals.
 
 - **Parameters**
-  - `elements` (`CcbSpaceOrbit`, **required**): Value for elements.
-  - `site` (`CcbSpaceObserver`, **required**): Value for site.
-  - `begin_s` (`number`, **required**): Value for begin s.
-  - `end_s` (`number`, **required**): Value for end s.
-  - `minimum_elevation_deg` (`number`, optional): 0 inclusive through 90 exclusive. Defaults to zero.
+    - `elements` (`CcbSpaceOrbit`, **required**): Value for elements.
+    - `site` (`CcbSpaceObserver`, **required**): Value for site.
+    - `begin_s` (`number`, **required**): Value for begin s.
+    - `end_s` (`number`, **required**): Value for end s.
+    - `minimum_elevation_deg` (`number`, optional): 0 inclusive through 90 exclusive. Defaults to zero.
 - **Returns**
-  - `CcbSpacePass?`
+    - `CcbSpacePass?`
 
 <!-- ccb-lua-function:CcbSpaceApi.observe -->
 #### `CcbSpaceApi.observe(target, site, minimum_elevation_deg)` {#ccbspaceapi-observe}
@@ -14394,11 +14394,11 @@ Find the first sampled above-mask window. Very short grazing passes can be misse
 Compute topocentric geometry at a rotating spherical Earth station.
 
 - **Parameters**
-  - `target` (`CcbSpaceState`, **required**): Value for target.
-  - `site` (`CcbSpaceObserver`, **required**): Value for site.
-  - `minimum_elevation_deg` (`number`, optional): 0 inclusive through 90 exclusive. Defaults to zero.
+    - `target` (`CcbSpaceState`, **required**): Value for target.
+    - `site` (`CcbSpaceObserver`, **required**): Value for site.
+    - `minimum_elevation_deg` (`number`, optional): 0 inclusive through 90 exclusive. Defaults to zero.
 - **Returns**
-  - `CcbSpaceObservation`
+    - `CcbSpaceObservation`
 
 <!-- ccb-lua-function:CcbSpaceApi.plan_lunar_transfer -->
 #### `CcbSpaceApi.plan_lunar_transfer(departure_s, earth_parking_altitude_km, lunar_parking_altitude_km)` {#ccbspaceapi-plan_lunar_transfer}
@@ -14406,11 +14406,11 @@ Compute topocentric geometry at a rotating spherical Earth station.
 Plan a coplanar, Hohmann-like coast to lunar influence and estimate capture cost.
 
 - **Parameters**
-  - `departure_s` (`number`, **required**): Value for departure s.
-  - `earth_parking_altitude_km` (`number`, **required**): 160 through 100000.
-  - `lunar_parking_altitude_km` (`number`, **required**): 20 through 20000.
+    - `departure_s` (`number`, **required**): Value for departure s.
+    - `earth_parking_altitude_km` (`number`, **required**): 160 through 100000.
+    - `lunar_parking_altitude_km` (`number`, **required**): 20 through 20000.
 - **Returns**
-  - `CcbSpaceLunarTransfer`
+    - `CcbSpaceLunarTransfer`
 
 <!-- ccb-lua-function:CcbSpaceApi.propagate -->
 #### `CcbSpaceApi.propagate(elements, time_s)` {#ccbspaceapi-propagate}
@@ -14418,10 +14418,10 @@ Plan a coplanar, Hohmann-like coast to lunar influence and estimate capture cost
 Propagate a bound two-body orbit about Earth or Moon, without perturbations.
 
 - **Parameters**
-  - `elements` (`CcbSpaceOrbit`, **required**): Value for elements.
-  - `time_s` (`number`, **required**): Value for time s.
+    - `elements` (`CcbSpaceOrbit`, **required**): Value for elements.
+    - `time_s` (`number`, **required**): Value for time s.
 - **Returns**
-  - `CcbSpaceOrbitalState`
+    - `CcbSpaceOrbitalState`
 
 <!-- ccb-lua-function:CcbSpaceApi.radiation -->
 #### `CcbSpaceApi.radiation(target, options)` {#ccbspaceapi-radiation}
@@ -14429,10 +14429,10 @@ Propagate a bound two-body orbit about Earth or Moon, without perturbations.
 Estimate gameplay ionizing radiation. The tunable dose rates are not suitable for real exposure assessment.
 
 - **Parameters**
-  - `target` (`CcbSpaceState`, **required**): Value for target.
-  - `options` (`CcbSpaceRadiationOptions`, optional): Value for options.
+    - `target` (`CcbSpaceState`, **required**): Value for target.
+    - `options` (`CcbSpaceRadiationOptions`, optional): Value for options.
 - **Returns**
-  - `CcbSpaceRadiationSample`
+    - `CcbSpaceRadiationSample`
 
 <!-- ccb-lua-function:CcbSpaceApi.recenter -->
 #### `CcbSpaceApi.recenter(target, center)` {#ccbspaceapi-recenter}
@@ -14440,10 +14440,10 @@ Estimate gameplay ionizing radiation. The tunable dose rates are not suitable fo
 Translate the origin of both position and velocity without rotating the axes.
 
 - **Parameters**
-  - `target` (`CcbSpaceState`, **required**): Value for target.
-  - `center` (`CcbSpaceBody`, **required**): Value for center.
+    - `target` (`CcbSpaceState`, **required**): Value for target.
+    - `center` (`CcbSpaceBody`, **required**): Value for center.
 - **Returns**
-  - `CcbSpaceState`
+    - `CcbSpaceState`
 
 <!-- ccb-lua-function:CcbSpaceApi.sunlit -->
 #### `CcbSpaceApi.sunlit(target, direction_to_sun)` {#ccbspaceapi-sunlit}
@@ -14451,10 +14451,10 @@ Translate the origin of both position and velocity without rotating the axes.
 Test simplified Earth and Moon shadows using a caller-supplied inertial direction toward the Sun. No penumbra.
 
 - **Parameters**
-  - `target` (`CcbSpaceState`, **required**): Value for target.
-  - `direction_to_sun` (`CcbSpaceVector`, **required**): Value for direction to sun.
+    - `target` (`CcbSpaceState`, **required**): Value for target.
+    - `direction_to_sun` (`CcbSpaceVector`, **required**): Value for direction to sun.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 ### CcbSpaceLunarTransfer
 
@@ -14657,9 +14657,9 @@ Data structure for ccb spawns api.
 Select one monster using the native group weights and RNG.
 
 - **Parameters**
-  - `group` (`GameId`, **required**): GameId&lt;monster_group&gt;.
+    - `group` (`GameId`, **required**): GameId&lt;monster_group&gt;.
 - **Returns**
-  - `GameId`: monster GameId&lt;monster&gt;.
+    - `GameId`: monster GameId&lt;monster&gt;.
 
 <!-- ccb-lua-function:CcbSpawnsApi.group_members -->
 #### `CcbSpawnsApi.group_members(monster_group)` {#ccbspawnsapi-group_members}
@@ -14667,9 +14667,9 @@ Select one monster using the native group weights and RNG.
 Return detached candidate members of a registered monster group.
 
 - **Parameters**
-  - `monster_group` (`GameId`, **required**): GameId&lt;monster_group&gt;.
+    - `monster_group` (`GameId`, **required**): GameId&lt;monster_group&gt;.
 - **Returns**
-  - `table[]`
+    - `table[]`
 
 <!-- ccb-lua-function:CcbSpawnsApi.hallucination -->
 #### `CcbSpawnsApi.hallucination(position, options)` {#ccbspawnsapi-hallucination}
@@ -14677,10 +14677,10 @@ Return detached candidate members of a registered monster group.
 Perform the hallucination operation on `CcbSpawnsApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
-  - `options` (`CcbHallucinationSpawnOptions`, optional): Value for options.
+    - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
+    - `options` (`CcbHallucinationSpawnOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result Value contains spawned, handle, kind, and position.
+    - `CcbResult`: result Value contains spawned, handle, kind, and position.
 
 <!-- ccb-lua-function:CcbSpawnsApi.hostile_hallucination -->
 #### `CcbSpawnsApi.hostile_hallucination(position, target_range, lifespan)` {#ccbspawnsapi-hostile_hallucination}
@@ -14688,11 +14688,11 @@ Perform the hallucination operation on `CcbSpawnsApi`.
 Choose a loaded hostile monster near the avatar and place a hallucination of its type near position. One candidate uses no selection draw. Placement uses native randomized searches 1..10 tiles from position.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
-  - `target_range` (`integer`, **required**): Maximum native distance from the avatar when selecting candidates.
-  - `lifespan` (`TimeDuration`, **required**): Native lifetime within 0 turns..10000 days; zero uses native defaults.
+    - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
+    - `target_range` (`integer`, **required**): Maximum native distance from the avatar when selecting candidates.
+    - `lifespan` (`TimeDuration`, **required**): Native lifetime within 0 turns..10000 days; zero uses native defaults.
 - **Returns**
-  - `boolean`: spawned True when a hallucination was placed.
+    - `boolean`: spawned True when a hallucination was placed.
 
 <!-- ccb-lua-function:CcbSpawnsApi.monster -->
 #### `CcbSpawnsApi.monster(monster_type, position, radius, upgrade)` {#ccbspawnsapi-monster}
@@ -14700,12 +14700,12 @@ Choose a loaded hostile monster near the avatar and place a hallucination of its
 Perform the monster operation on `CcbSpawnsApi`.
 
 - **Parameters**
-  - `monster_type` (`GameId`, **required**): Monster definition ID.
-  - `position` (`TripointCoord`, **required**): Loaded absolute map-square coordinate.
-  - `radius` (`integer`, optional): Search radius 0..60, default 0; center first, then nearest available ring.
-  - `upgrade` (`boolean`, optional): Apply native monster upgrade after placement; defaults to true.
+    - `monster_type` (`GameId`, **required**): Monster definition ID.
+    - `position` (`TripointCoord`, **required**): Loaded absolute map-square coordinate.
+    - `radius` (`integer`, optional): Search radius 0..60, default 0; center first, then nearest available ring.
+    - `upgrade` (`boolean`, optional): Apply native monster upgrade after placement; defaults to true.
 - **Returns**
-  - `CcbResult`: result Value contains handle, monster, position and hallucination; blocked when no position exists.
+    - `CcbResult`: result Value contains handle, monster, position and hallucination; blocked when no position exists.
 
 <!-- ccb-lua-function:CcbSpawnsApi.monster_configured -->
 #### `CcbSpawnsApi.monster_configured(monster_type, position, options)` {#ccbspawnsapi-monster_configured}
@@ -14713,11 +14713,11 @@ Perform the monster operation on `CcbSpawnsApi`.
 Perform the monster configured operation on `CcbSpawnsApi`.
 
 - **Parameters**
-  - `monster_type` (`GameId`, **required**): GameId&lt;monster&gt;.
-  - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
-  - `options` (`CcbMonsterSpawnOptions`, optional): Value for options.
+    - `monster_type` (`GameId`, **required**): GameId&lt;monster&gt;.
+    - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
+    - `options` (`CcbMonsterSpawnOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result Value contains handle, monster, position and hallucination.
+    - `CcbResult`: result Value contains handle, monster, position and hallucination.
 
 <!-- ccb-lua-function:CcbSpawnsApi.monster_from_group -->
 #### `CcbSpawnsApi.monster_from_group(monster_group, position, options)` {#ccbspawnsapi-monster_from_group}
@@ -14725,11 +14725,11 @@ Perform the monster configured operation on `CcbSpawnsApi`.
 Perform the monster from group operation on `CcbSpawnsApi`.
 
 - **Parameters**
-  - `monster_group` (`GameId`, **required**): GameId&lt;monster_group&gt;.
-  - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
-  - `options` (`CcbMonsterSpawnOptions`, optional): Value for options.
+    - `monster_group` (`GameId`, **required**): GameId&lt;monster_group&gt;.
+    - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
+    - `options` (`CcbMonsterSpawnOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result Value contains handle, monster, position and hallucination.
+    - `CcbResult`: result Value contains handle, monster, position and hallucination.
 
 <!-- ccb-lua-function:CcbSpawnsApi.npc -->
 #### `CcbSpawnsApi.npc(template, position, options)` {#ccbspawnsapi-npc}
@@ -14737,11 +14737,11 @@ Perform the monster from group operation on `CcbSpawnsApi`.
 Spawn one native NPC from its template. Compose loops in Lua to create groups.
 
 - **Parameters**
-  - `template` (`GameId`, **required**): GameId&lt;npc_template&gt;.
-  - `position` (`TripointCoord`, **required**): Loaded absolute map-square placement center.
-  - `options` (`CcbNpcSpawnOptions`, optional): Value for options.
+    - `template` (`GameId`, **required**): GameId&lt;npc_template&gt;.
+    - `position` (`TripointCoord`, **required**): Loaded absolute map-square placement center.
+    - `options` (`CcbNpcSpawnOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result Value contains handle, template, id, unique_id, position and hallucination. tracked/visible follow the native default creature tracker and active Avatar vision. Expected placement failures use blocked, spawn_rejected or spawn_unavailable.
+    - `CcbResult`: result Value contains handle, template, id, unique_id, position and hallucination. tracked/visible follow the native default creature tracker and active Avatar vision. Expected placement failures use blocked, spawn_rejected or spawn_unavailable.
 
 <!-- ccb-lua-function:CcbSpawnsApi.population -->
 #### `CcbSpawnsApi.population(monster_type, position, options)` {#ccbspawnsapi-population}
@@ -14749,11 +14749,11 @@ Spawn one native NPC from its template. Compose loops in Lua to create groups.
 Place a population through native randomized nearby-position searches. The native Monster prototype is prepared before the attempts; no additional upgrade pass runs. Counts/visibility follow the native loaded creature tracker, including hallucination tracking behavior. Blocked attempts are not errors and do not draw a lifespan.
 
 - **Parameters**
-  - `monster_type` (`GameId`, **required**): GameId&lt;monster&gt; for one prototype, or GameId&lt;monster_group&gt; to draw and prepare a new member before each placement attempt.
-  - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
-  - `options` (`CcbMonsterPopulationOptions`, optional): Value for options.
+    - `monster_type` (`GameId`, **required**): GameId&lt;monster&gt; for one prototype, or GameId&lt;monster_group&gt; to draw and prepare a new member before each placement attempt.
+    - `position` (`TripointCoord`, **required**): Loaded absolute map-square center.
+    - `options` (`CcbMonsterPopulationOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result value contains native tracked spawned and visible counts.
+    - `CcbResult`: result value contains native tracked spawned and visible counts.
 
 ### CcbSpellCastingAdjustmentOptions
 
@@ -14817,12 +14817,12 @@ Data structure for ccb spells api.
 Add a temporary adjustment to matching known spells.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `property` (`'caster_level'|'casting_time'|'damage'|'cost'|'aoe'|'range'|'duration'|'difficulty'|'somatic_difficulty'|'sound'|'concentration'`, **required**): Value for property.
-  - `amount` (`number`, **required**): Finite native adjustment.
-  - `options` (`CcbSpellCastingAdjustmentOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `property` (`'caster_level'|'casting_time'|'damage'|'cost'|'aoe'|'range'|'duration'|'difficulty'|'somatic_difficulty'|'sound'|'concentration'`, **required**): Value for property.
+    - `amount` (`number`, **required**): Finite native adjustment.
+    - `options` (`CcbSpellCastingAdjustmentOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.adjust_school_levels -->
 #### `CcbSpellsApi.adjust_school_levels(character, school, amount)` {#ccbspellsapi-adjust_school_levels}
@@ -14830,11 +14830,11 @@ Add a temporary adjustment to matching known spells.
 Set each known spell of the school to its current effective level plus the signed amount. Native limits still apply. A negative resulting level forgets the spell.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `school` (`GameId`, **required**): GameId&lt;mutation&gt; of the spell school.
-  - `amount` (`integer`, **required**): Signed native integer offset.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `school` (`GameId`, **required**): GameId&lt;mutation&gt; of the spell school.
+    - `amount` (`integer`, **required**): Signed native integer offset.
 - **Returns**
-  - `CcbResult`: result value is the number of spells whose native setter was invoked.
+    - `CcbResult`: result value is the number of spells whose native setter was invoked.
 
 <!-- ccb-lua-function:CcbSpellsApi.can_learn -->
 #### `CcbSpellsApi.can_learn(character, id)` {#ccbspellsapi-can_learn}
@@ -14842,10 +14842,10 @@ Set each known spell of the school to its current effective level plus the signe
 Perform the can learn operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbSpellsApi.count -->
 #### `CcbSpellsApi.count(character, school)` {#ccbspellsapi-count}
@@ -14853,10 +14853,10 @@ Perform the can learn operation on `CcbSpellsApi`.
 Count matching entries in the native spellbook, including known level-zero spells.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `school` (`GameId`, optional): GameId&lt;mutation&gt; of the spell school. Omit to count all schools.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `school` (`GameId`, optional): GameId&lt;mutation&gt; of the spell school. Omit to count all schools.
 - **Returns**
-  - `CcbResult`: result value is the number of matching known spells.
+    - `CcbResult`: result value is the number of matching known spells.
 
 <!-- ccb-lua-function:CcbSpellsApi.definition -->
 #### `CcbSpellsApi.definition(id)` {#ccbspellsapi-definition}
@@ -14864,9 +14864,9 @@ Count matching entries in the native spellbook, including known level-zero spell
 Perform the definition operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
 - **Returns**
-  - `table`: Detached spell definition snapshot.
+    - `table`: Detached spell definition snapshot.
 
 <!-- ccb-lua-function:CcbSpellsApi.definitions -->
 #### `CcbSpellsApi.definitions(options)` {#ccbspellsapi-definitions}
@@ -14874,9 +14874,9 @@ Perform the definition operation on `CcbSpellsApi`.
 Perform the definitions operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `options` (`CcbSpellQueryOptions`, optional): Value for options.
+    - `options` (`CcbSpellQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of registered spell definitions.
+    - `table`: Detached bounded page of registered spell definitions.
 
 <!-- ccb-lua-function:CcbSpellsApi.difficulty -->
 #### `CcbSpellsApi.difficulty(character, spell, baseline)` {#ccbspellsapi-difficulty}
@@ -14884,11 +14884,11 @@ Perform the definitions operation on `CcbSpellsApi`.
 Perform the difficulty operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `baseline` (`boolean`, optional): Use definition difficulty even for a known spell. Defaults to false.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `baseline` (`boolean`, optional): Use definition difficulty even for a known spell. Defaults to false.
 - **Returns**
-  - `CcbResult`: result value is the native numeric spell difficulty.
+    - `CcbResult`: result value is the native numeric spell difficulty.
 
 <!-- ccb-lua-function:CcbSpellsApi.effective_level -->
 #### `CcbSpellsApi.effective_level(character, raw_spell_id)` {#ccbspellsapi-effective_level}
@@ -14896,10 +14896,10 @@ Perform the difficulty operation on `CcbSpellsApi`.
 Read the Native math spell_level() result for an exact Character. The Native null id selects the highest known level; unknown ids return -1.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle; no avatar fallback.
-  - `raw_spell_id` (`string`, **required**): Raw Native spell id text.
+    - `character` (`GameHandle`, **required**): Exact live Character handle; no avatar fallback.
+    - `raw_spell_id` (`string`, **required**): Raw Native spell id text.
 - **Returns**
-  - `CcbResult`: result `value` is the Native effective level.
+    - `CcbResult`: result `value` is the Native effective level.
 
 <!-- ccb-lua-function:CcbSpellsApi.experience_for_level -->
 #### `CcbSpellsApi.experience_for_level(spell, level)` {#ccbspellsapi-experience_for_level}
@@ -14907,10 +14907,10 @@ Read the Native math spell_level() result for an exact Character. The Native nul
 Calculate the native spell-specific experience threshold at the supplied level.
 
 - **Parameters**
-  - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `level` (`integer`, **required**): Native signed-int spell level.
+    - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `level` (`integer`, **required**): Native signed-int spell level.
 - **Returns**
-  - `integer`: Native experience threshold saturated to the signed-int range.
+    - `integer`: Native experience threshold saturated to the signed-int range.
 
 <!-- ccb-lua-function:CcbSpellsApi.forget -->
 #### `CcbSpellsApi.forget(character, spell)` {#ccbspellsapi-forget}
@@ -14918,10 +14918,10 @@ Calculate the native spell-specific experience threshold at the supplied level.
 Forget a known spell through native level removal.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
 - **Returns**
-  - `CcbResult`: result `value` contains the forgotten snapshot and whether the spell is still known. Unknown spells return not_known.
+    - `CcbResult`: result `value` contains the forgotten snapshot and whether the spell is still known. Unknown spells return not_known.
 
 <!-- ccb-lua-function:CcbSpellsApi.gain_experience -->
 #### `CcbSpellsApi.gain_experience(character, id, amount)` {#ccbspellsapi-gain_experience}
@@ -14929,11 +14929,11 @@ Forget a known spell through native level removal.
 Perform the gain experience operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `amount` (`integer`, **required**): Experience points to add.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `amount` (`integer`, **required**): Experience points to add.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.gain_levels -->
 #### `CcbSpellsApi.gain_levels(character, id, amount)` {#ccbspellsapi-gain_levels}
@@ -14941,11 +14941,11 @@ Perform the gain experience operation on `CcbSpellsApi`.
 Perform the gain levels operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `amount` (`integer`, **required**): Spell levels to add.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `amount` (`integer`, **required**): Spell levels to add.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.get -->
 #### `CcbSpellsApi.get(character, spell)` {#ccbspellsapi-get}
@@ -14953,10 +14953,10 @@ Perform the gain levels operation on `CcbSpellsApi`.
 Perform the get operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
 - **Returns**
-  - `CcbResult`: result value contains a detached spell snapshot including experience, or not_known if absent.
+    - `CcbResult`: result value contains a detached spell snapshot including experience, or not_known if absent.
 
 <!-- ccb-lua-function:CcbSpellsApi.knows -->
 #### `CcbSpellsApi.knows(character, id)` {#ccbspellsapi-knows}
@@ -14964,10 +14964,10 @@ Perform the get operation on `CcbSpellsApi`.
 Perform the knows operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbSpellsApi.learn -->
 #### `CcbSpellsApi.learn(character, id, options)` {#ccbspellsapi-learn}
@@ -14975,11 +14975,11 @@ Perform the knows operation on `CcbSpellsApi`.
 Perform the learn operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `options` (`CcbSpellLearnOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `options` (`CcbSpellLearnOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.level_adjustment -->
 #### `CcbSpellsApi.level_adjustment(character, spell_id)` {#ccbspellsapi-level_adjustment}
@@ -14987,10 +14987,10 @@ Perform the learn operation on `CcbSpellsApi`.
 Perform the level adjustment operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `spell_id` (`GameId`, optional): Optional GameId&lt;spell&gt;; omitted reads the global spell level adjustment.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `spell_id` (`GameId`, optional): Optional GameId&lt;spell&gt;; omitted reads the global spell level adjustment.
 - **Returns**
-  - `CcbResult`: result `value` is the numeric level adjustment.
+    - `CcbResult`: result `value` is the numeric level adjustment.
 
 <!-- ccb-lua-function:CcbSpellsApi.level_sum -->
 #### `CcbSpellsApi.level_sum(character, school, minimum_level)` {#ccbspellsapi-level_sum}
@@ -14998,11 +14998,11 @@ Perform the level adjustment operation on `CcbSpellsApi`.
 Sum effective levels of known spells at or above the minimum level.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `school` (`GameId`, optional): GameId&lt;mutation&gt; of the spell school. Omit to include all schools.
-  - `minimum_level` (`integer`, optional): Minimum effective level, from 0 through 10000. Defaults to zero.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `school` (`GameId`, optional): GameId&lt;mutation&gt; of the spell school. Omit to include all schools.
+    - `minimum_level` (`integer`, optional): Minimum effective level, from 0 through 10000. Defaults to zero.
 - **Returns**
-  - `CcbResult`: result value is the sum of the matching effective levels.
+    - `CcbResult`: result value is the sum of the matching effective levels.
 
 <!-- ccb-lua-function:CcbSpellsApi.list -->
 #### `CcbSpellsApi.list(character, options)` {#ccbspellsapi-list}
@@ -15010,10 +15010,10 @@ Sum effective levels of known spells at or above the minimum level.
 Perform the list operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `options` (`CcbSpellQueryOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `options` (`CcbSpellQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of known spell snapshots.
+    - `CcbResult`: result `value` is a bounded page of known spell snapshots.
 
 <!-- ccb-lua-function:CcbSpellsApi.mana -->
 #### `CcbSpellsApi.mana(character)` {#ccbspellsapi-mana}
@@ -15021,9 +15021,9 @@ Perform the list operation on `CcbSpellsApi`.
 Read the native current and maximum mana.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
+    - `character` (`GameHandle`, **required**): Exact live Character.
 - **Returns**
-  - `CcbResult`: result value includes current and maximum as integers.
+    - `CcbResult`: result value includes current and maximum as integers.
 
 <!-- ccb-lua-function:CcbSpellsApi.modify_mana -->
 #### `CcbSpellsApi.modify_mana(character, amount)` {#ccbspellsapi-modify_mana}
@@ -15031,10 +15031,10 @@ Read the native current and maximum mana.
 Perform the modify mana operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `amount` (`integer`, **required**): Signed mana delta.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `amount` (`integer`, **required**): Signed mana delta.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.queue_cast -->
 #### `CcbSpellsApi.queue_cast(character, id, target)` {#ccbspellsapi-queue_cast}
@@ -15042,11 +15042,11 @@ Perform the modify mana operation on `CcbSpellsApi`.
 Perform the queue cast operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `target` (`TripointCoord`, **required**): Absolute map-square target position.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `target` (`TripointCoord`, **required**): Absolute map-square target position.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.school_level -->
 #### `CcbSpellsApi.school_level(character, school)` {#ccbspellsapi-school_level}
@@ -15054,10 +15054,10 @@ Perform the queue cast operation on `CcbSpellsApi`.
 Read the highest effective level among the Character's known spells of the supplied school.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `school` (`GameId`, **required**): GameId&lt;mutation&gt; of the spell school.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `school` (`GameId`, **required**): GameId&lt;mutation&gt; of the spell school.
 - **Returns**
-  - `CcbResult`: result value is the highest effective level, or -1 when no matching spell is known.
+    - `CcbResult`: result value is the highest effective level, or -1 when no matching spell is known.
 
 <!-- ccb-lua-function:CcbSpellsApi.school_level_adjustment -->
 #### `CcbSpellsApi.school_level_adjustment(character, school)` {#ccbspellsapi-school_level_adjustment}
@@ -15065,10 +15065,10 @@ Read the highest effective level among the Character's known spells of the suppl
 Perform the school level adjustment operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `school` (`GameId`, **required**): GameId&lt;mutation&gt; spell school trait id.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `school` (`GameId`, **required**): GameId&lt;mutation&gt; spell school trait id.
 - **Returns**
-  - `CcbResult`: result `value` is the school level adjustment.
+    - `CcbResult`: result `value` is the school level adjustment.
 
 <!-- ccb-lua-function:CcbSpellsApi.set_casting_ignore -->
 #### `CcbSpellsApi.set_casting_ignore(character, enabled)` {#ccbspellsapi-set_casting_ignore}
@@ -15076,10 +15076,10 @@ Perform the school level adjustment operation on `CcbSpellsApi`.
 Perform the set casting ignore operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `enabled` (`boolean`, **required**): Whether casting restriction ignore is enabled.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `enabled` (`boolean`, **required**): Whether casting restriction ignore is enabled.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.set_experience -->
 #### `CcbSpellsApi.set_experience(character, spell, experience, native_assignment)` {#ccbspellsapi-set_experience}
@@ -15087,12 +15087,12 @@ Perform the set casting ignore operation on `CcbSpellsApi`.
 Set experience. The default requires a known spell and accepts 0..1000000000.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `experience` (`integer`, **required**): Value for experience.
-  - `native_assignment` (`boolean`, optional): True uses native signed-int assignment. Nonnegative experience can learn an unknown spell and negative experience forgets a known spell.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `experience` (`integer`, **required**): Value for experience.
+    - `native_assignment` (`boolean`, optional): True uses native signed-int assignment. Nonnegative experience can learn an unknown spell and negative experience forgets a known spell.
 - **Returns**
-  - `CcbResult`: result Before and after snapshots are absent when the spell is unknown at that point.
+    - `CcbResult`: result Before and after snapshots are absent when the spell is unknown at that point.
 
 <!-- ccb-lua-function:CcbSpellsApi.set_favorite -->
 #### `CcbSpellsApi.set_favorite(character, id, favorite)` {#ccbspellsapi-set_favorite}
@@ -15100,11 +15100,11 @@ Set experience. The default requires a known spell and accepts 0..1000000000.
 Perform the set favorite operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `favorite` (`boolean`, **required**): Value for favorite.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `id` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `favorite` (`boolean`, **required**): Value for favorite.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.set_level -->
 #### `CcbSpellsApi.set_level(character, spell, level)` {#ccbspellsapi-set_level}
@@ -15112,11 +15112,11 @@ Perform the set favorite operation on `CcbSpellsApi`.
 Assign a native spell level without granting its spell-school trait. Nonnegative levels can learn an unknown spell; negative levels forget it.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
-  - `level` (`integer`, **required**): Native signed-int level, retained without an additional Platform cap.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `spell` (`GameId`, **required**): GameId&lt;spell&gt;.
+    - `level` (`integer`, **required**): Native signed-int level, retained without an additional Platform cap.
 - **Returns**
-  - `CcbResult`: result value contains before and after snapshots, each absent when the spell is not known at that point.
+    - `CcbResult`: result value contains before and after snapshots, each absent when the spell is not known at that point.
 
 <!-- ccb-lua-function:CcbSpellsApi.set_level_adjustment -->
 #### `CcbSpellsApi.set_level_adjustment(character, amount, spell_id)` {#ccbspellsapi-set_level_adjustment}
@@ -15124,11 +15124,11 @@ Assign a native spell level without granting its spell-school trait. Nonnegative
 Perform the set level adjustment operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `amount` (`number`, **required**): Target spell level adjustment.
-  - `spell_id` (`GameId`, optional): Optional GameId&lt;spell&gt;; omitted updates the global adjustment.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `amount` (`number`, **required**): Target spell level adjustment.
+    - `spell_id` (`GameId`, optional): Optional GameId&lt;spell&gt;; omitted updates the global adjustment.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.set_mana -->
 #### `CcbSpellsApi.set_mana(character, amount)` {#ccbspellsapi-set_mana}
@@ -15136,10 +15136,10 @@ Perform the set level adjustment operation on `CcbSpellsApi`.
 Perform the set mana operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `amount` (`integer`, **required**): Target mana pool amount.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `amount` (`integer`, **required**): Target mana pool amount.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbSpellsApi.set_mana_raw -->
 #### `CcbSpellsApi.set_mana_raw(character, amount)` {#ccbspellsapi-set_mana_raw}
@@ -15147,10 +15147,10 @@ Perform the set mana operation on `CcbSpellsApi`.
 Set native mana directly, preserving signed and over-maximum mana values.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `amount` (`integer`, **required**): Native signed-int mana value.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `amount` (`integer`, **required**): Native signed-int mana value.
 - **Returns**
-  - `CcbResult`: result value contains before and after mana snapshots.
+    - `CcbResult`: result value contains before and after mana snapshots.
 
 <!-- ccb-lua-function:CcbSpellsApi.set_school_level_adjustment -->
 #### `CcbSpellsApi.set_school_level_adjustment(character, school, amount)` {#ccbspellsapi-set_school_level_adjustment}
@@ -15158,11 +15158,11 @@ Set native mana directly, preserving signed and over-maximum mana values.
 Perform the set school level adjustment operation on `CcbSpellsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character handle.
-  - `school` (`GameId`, **required**): GameId&lt;mutation&gt; spell school trait id.
-  - `amount` (`number`, **required**): Target school level adjustment.
+    - `character` (`GameHandle`, **required**): Exact live Character handle.
+    - `school` (`GameId`, **required**): GameId&lt;mutation&gt; spell school trait id.
+    - `amount` (`number`, **required**): Target school level adjustment.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbStatisticsApi
 
@@ -15179,9 +15179,9 @@ Data structure for ccb statistics api.
 Perform the definition operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;statistic&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;statistic&gt;.
 - **Returns**
-  - `table`: Detached statistic definition snapshot.
+    - `table`: Detached statistic definition snapshot.
 
 <!-- ccb-lua-function:CcbStatisticsApi.definitions -->
 #### `CcbStatisticsApi.definitions(options)` {#ccbstatisticsapi-definitions}
@@ -15189,9 +15189,9 @@ Perform the definition operation on `CcbStatisticsApi`.
 Perform the definitions operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
+    - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of registered statistic definitions.
+    - `table`: Detached bounded page of registered statistic definitions.
 
 <!-- ccb-lua-function:CcbStatisticsApi.event -->
 #### `CcbStatisticsApi.event(name, options)` {#ccbstatisticsapi-event}
@@ -15199,10 +15199,10 @@ Perform the definitions operation on `CcbStatisticsApi`.
 Perform the event operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `name` (`string`, **required**): Registered native event type name.
-  - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
+    - `name` (`string`, **required**): Registered native event type name.
+    - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a detached event history snapshot.
+    - `CcbResult`: result `value` is a detached event history snapshot.
 
 <!-- ccb-lua-function:CcbStatisticsApi.event_types -->
 #### `CcbStatisticsApi.event_types(options)` {#ccbstatisticsapi-event_types}
@@ -15210,9 +15210,9 @@ Perform the event operation on `CcbStatisticsApi`.
 Perform the event types operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
+    - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of native event-type descriptors.
+    - `table`: Detached bounded page of native event-type descriptors.
 
 <!-- ccb-lua-function:CcbStatisticsApi.score -->
 #### `CcbStatisticsApi.score(id)` {#ccbstatisticsapi-score}
@@ -15220,9 +15220,9 @@ Perform the event types operation on `CcbStatisticsApi`.
 Perform the score operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;score&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;score&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is a detached score snapshot.
+    - `CcbResult`: result `value` is a detached score snapshot.
 
 <!-- ccb-lua-function:CcbStatisticsApi.scores -->
 #### `CcbStatisticsApi.scores(options)` {#ccbstatisticsapi-scores}
@@ -15230,9 +15230,9 @@ Perform the score operation on `CcbStatisticsApi`.
 Perform the scores operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
+    - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of score snapshots.
+    - `CcbResult`: result `value` is a bounded page of score snapshots.
 
 <!-- ccb-lua-function:CcbStatisticsApi.transformation -->
 #### `CcbStatisticsApi.transformation(id, options)` {#ccbstatisticsapi-transformation}
@@ -15240,10 +15240,10 @@ Perform the scores operation on `CcbStatisticsApi`.
 Perform the transformation operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;event_transformation&gt;.
-  - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
+    - `id` (`GameId`, **required**): GameId&lt;event_transformation&gt;.
+    - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a detached event-transformation snapshot.
+    - `CcbResult`: result `value` is a detached event-transformation snapshot.
 
 <!-- ccb-lua-function:CcbStatisticsApi.transformations -->
 #### `CcbStatisticsApi.transformations(options)` {#ccbstatisticsapi-transformations}
@@ -15251,9 +15251,9 @@ Perform the transformation operation on `CcbStatisticsApi`.
 Perform the transformations operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
+    - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of event-transformation definitions.
+    - `table`: Detached bounded page of event-transformation definitions.
 
 <!-- ccb-lua-function:CcbStatisticsApi.value -->
 #### `CcbStatisticsApi.value(id)` {#ccbstatisticsapi-value}
@@ -15261,9 +15261,9 @@ Perform the transformations operation on `CcbStatisticsApi`.
 Perform the value operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;statistic&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;statistic&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is a detached statistic value snapshot.
+    - `CcbResult`: result `value` is a detached statistic value snapshot.
 
 <!-- ccb-lua-function:CcbStatisticsApi.values -->
 #### `CcbStatisticsApi.values(options)` {#ccbstatisticsapi-values}
@@ -15271,9 +15271,9 @@ Perform the value operation on `CcbStatisticsApi`.
 Perform the values operation on `CcbStatisticsApi`.
 
 - **Parameters**
-  - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
+    - `options` (`CcbStatisticsQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of statistic value snapshots.
+    - `CcbResult`: result `value` is a bounded page of statistic value snapshots.
 
 ### CcbStatisticsQueryOptions
 
@@ -15305,10 +15305,10 @@ Data structure for ccb targeting api.
 Perform the choose adjacent operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
-  - `allow_vertical` (`boolean`, optional): Whether the picker may change z-level; defaults to false.
+    - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
+    - `allow_vertical` (`boolean`, optional): Whether the picker may change z-level; defaults to false.
 - **Returns**
-  - `TripointCoord|nil`: selected Absolute adjacent map-square selection, or nil when cancelled.
+    - `TripointCoord|nil`: selected Absolute adjacent map-square selection, or nil when cancelled.
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent_for_action -->
 #### `CcbTargetingApi.choose_adjacent_for_action(message, failure_message, action, allow_vertical, allow_autoselect)` {#ccbtargetingapi-choose_adjacent_for_action}
@@ -15316,13 +15316,13 @@ Perform the choose adjacent operation on `CcbTargetingApi`.
 Perform the choose adjacent for action operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
-  - `failure_message` (`string`, **required**): Failure text shown when no adjacent tile matches the action.
-  - `action` (`string`, **required**): Native adjacent action selector.
-  - `allow_vertical` (`boolean`, optional): Defaults to false.
-  - `allow_autoselect` (`boolean`, optional): Defaults to true.
+    - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
+    - `failure_message` (`string`, **required**): Failure text shown when no adjacent tile matches the action.
+    - `action` (`string`, **required**): Native adjacent action selector.
+    - `allow_vertical` (`boolean`, optional): Defaults to false.
+    - `allow_autoselect` (`boolean`, optional): Defaults to true.
 - **Returns**
-  - `TripointCoord|nil`: selected Absolute map-square selection, or nil on failure/cancel.
+    - `TripointCoord|nil`: selected Absolute map-square selection, or nil on failure/cancel.
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent_where -->
 #### `CcbTargetingApi.choose_adjacent_where(message, failure_message, candidates, allow_vertical, allow_autoselect)` {#ccbtargetingapi-choose_adjacent_where}
@@ -15330,13 +15330,13 @@ Perform the choose adjacent for action operation on `CcbTargetingApi`.
 Perform the choose adjacent where operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
-  - `failure_message` (`string`, **required**): Failure text shown when no candidate tile is adjacent.
-  - `candidates` (`TripointCoord[]`, **required**): Dense candidate absolute map-square positions.
-  - `allow_vertical` (`boolean`, optional): Defaults to false.
-  - `allow_autoselect` (`boolean`, optional): Defaults to true.
+    - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
+    - `failure_message` (`string`, **required**): Failure text shown when no candidate tile is adjacent.
+    - `candidates` (`TripointCoord[]`, **required**): Dense candidate absolute map-square positions.
+    - `allow_vertical` (`boolean`, optional): Defaults to false.
+    - `allow_autoselect` (`boolean`, optional): Defaults to true.
 - **Returns**
-  - `TripointCoord|nil`: selected Absolute map-square selection, or nil on failure/cancel.
+    - `TripointCoord|nil`: selected Absolute map-square selection, or nil on failure/cancel.
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_adjacent_where_at -->
 #### `CcbTargetingApi.choose_adjacent_where_at(center, message, failure_message, candidates, allow_vertical, allow_autoselect)` {#ccbtargetingapi-choose_adjacent_where_at}
@@ -15344,14 +15344,14 @@ Perform the choose adjacent where operation on `CcbTargetingApi`.
 Perform the choose adjacent where at operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - `center` (`TripointCoord`, **required**): Absolute map-square center inside the active map.
-  - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
-  - `failure_message` (`string`, **required**): Failure text, at most 1024 UTF-8 bytes; may be empty.
-  - `candidates` (`TripointCoord[]`, optional): Dense candidate positions, each within one map square of center. Omit to allow all squares in the native adjacent selection area.
-  - `allow_vertical` (`boolean`, optional): Whether the picker may change z-level; defaults to false.
-  - `allow_autoselect` (`boolean`, optional): Whether to auto-select one valid candidate; defaults to true.
+    - `center` (`TripointCoord`, **required**): Absolute map-square center inside the active map.
+    - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
+    - `failure_message` (`string`, **required**): Failure text, at most 1024 UTF-8 bytes; may be empty.
+    - `candidates` (`TripointCoord[]`, optional): Dense candidate positions, each within one map square of center. Omit to allow all squares in the native adjacent selection area.
+    - `allow_vertical` (`boolean`, optional): Whether the picker may change z-level; defaults to false.
+    - `allow_autoselect` (`boolean`, optional): Whether to auto-select one valid candidate; defaults to true.
 - **Returns**
-  - `TripointCoord|nil`: selected Absolute map-square selection, or nil on failure/cancel.
+    - `TripointCoord|nil`: selected Absolute map-square selection, or nil on failure/cancel.
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_area -->
 #### `CcbTargetingApi.choose_area(message, start, allow_vertical)` {#ccbtargetingapi-choose_area}
@@ -15359,11 +15359,11 @@ Perform the choose adjacent where at operation on `CcbTargetingApi`.
 Perform the choose area operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
-  - `start` (`TripointCoord`, optional): Optional absolute map-square starting corner.
-  - `allow_vertical` (`boolean`, optional): Whether the area picker may change z-level; defaults to false.
+    - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
+    - `start` (`TripointCoord`, optional): Optional absolute map-square starting corner.
+    - `allow_vertical` (`boolean`, optional): Whether the area picker may change z-level; defaults to false.
 - **Returns**
-  - `table|nil`: area Detached `{ first: TripointCoord, second: TripointCoord }` selection, or nil when cancelled.
+    - `table|nil`: area Detached `{ first: TripointCoord, second: TripointCoord }` selection, or nil when cancelled.
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_direction -->
 #### `CcbTargetingApi.choose_direction(message, allow_vertical)` {#ccbtargetingapi-choose_direction}
@@ -15371,10 +15371,10 @@ Perform the choose area operation on `CcbTargetingApi`.
 Perform the choose direction operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
-  - `allow_vertical` (`boolean`, optional): Whether the picker may change z-level; defaults to false.
+    - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
+    - `allow_vertical` (`boolean`, optional): Whether the picker may change z-level; defaults to false.
 - **Returns**
-  - `TripointCoord|nil`: offset Relative direction offset (`rel_ms`), or nil when cancelled.
+    - `TripointCoord|nil`: offset Relative direction offset (`rel_ms`), or nil when cancelled.
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_map_square -->
 #### `CcbTargetingApi.choose_map_square(message, center, allow_vertical)` {#ccbtargetingapi-choose_map_square}
@@ -15382,11 +15382,11 @@ Perform the choose direction operation on `CcbTargetingApi`.
 Perform the choose map square operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
-  - `center` (`TripointCoord`, optional): Optional absolute map-square center inside the active map.
-  - `allow_vertical` (`boolean`, optional): Whether the map picker may change z-level; defaults to false.
+    - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
+    - `center` (`TripointCoord`, optional): Optional absolute map-square center inside the active map.
+    - `allow_vertical` (`boolean`, optional): Whether the map picker may change z-level; defaults to false.
 - **Returns**
-  - `TripointCoord|nil`: selected Absolute map-square selection, or nil when cancelled.
+    - `TripointCoord|nil`: selected Absolute map-square selection, or nil when cancelled.
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_overmap_point -->
 #### `CcbTargetingApi.choose_overmap_point(message, center, distance)` {#ccbtargetingapi-choose_overmap_point}
@@ -15394,11 +15394,11 @@ Perform the choose map square operation on `CcbTargetingApi`.
 Perform the choose overmap point operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
-  - `center` (`TripointCoord`, optional): Optional absolute overmap-terrain (`abs_omt`) starting center.
-  - `distance` (`integer`, optional): Optional maximum selection distance.
+    - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
+    - `center` (`TripointCoord`, optional): Optional absolute overmap-terrain (`abs_omt`) starting center.
+    - `distance` (`integer`, optional): Optional maximum selection distance.
 - **Returns**
-  - `TripointCoord|nil`: selected Absolute overmap-terrain (`abs_omt`) selection, or nil when cancelled.
+    - `TripointCoord|nil`: selected Absolute overmap-terrain (`abs_omt`) selection, or nil when cancelled.
 
 <!-- ccb-lua-function:CcbTargetingApi.choose_visible_map_square -->
 #### `CcbTargetingApi.choose_visible_map_square(message, range)` {#ccbtargetingapi-choose_visible_map_square}
@@ -15406,10 +15406,10 @@ Perform the choose overmap point operation on `CcbTargetingApi`.
 Perform the choose visible map square operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
-  - `range` (`integer`, **required**): Targeting range from 0 through 1000.
+    - `message` (`string`, **required**): Prompt text, at most 1024 UTF-8 bytes; may be empty.
+    - `range` (`integer`, **required**): Targeting range from 0 through 1000.
 - **Returns**
-  - `TripointCoord|nil`: selected Absolute map-square selection, or nil when cancelled.
+    - `TripointCoord|nil`: selected Absolute map-square selection, or nil when cancelled.
 
 <!-- ccb-lua-function:CcbTargetingApi.look_around -->
 #### `CcbTargetingApi.look_around()` {#ccbtargetingapi-look_around}
@@ -15417,9 +15417,9 @@ Perform the choose visible map square operation on `CcbTargetingApi`.
 Perform the look around operation on `CcbTargetingApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `TripointCoord|nil`: selected Absolute map-square inspected by look-around, or nil when cancelled.
+    - `TripointCoord|nil`: selected Absolute map-square inspected by look-around, or nil when cancelled.
 
 ### CcbTechniqueChoice
 
@@ -15605,10 +15605,10 @@ Data structure for ccb time api.
 Perform the advance operation on `CcbTimeApi`.
 
 - **Parameters**
-  - `duration` (`TimeDuration`, **required**): Positive duration to advance.
-  - `expected` (`TimePoint`, optional): Optional optimistic-concurrency expected current time.
+    - `duration` (`TimeDuration`, **required**): Positive duration to advance.
+    - `expected` (`TimePoint`, optional): Optional optimistic-concurrency expected current time.
 - **Returns**
-  - `CcbResult`: result `value` contains previous, current, delta, and simulated_turns.
+    - `CcbResult`: result `value` contains previous, current, delta, and simulated_turns.
 
 <!-- ccb-lua-function:CcbTimeApi.before_time_starts -->
 #### `CcbTimeApi.before_time_starts()` {#ccbtimeapi-before_time_starts}
@@ -15616,9 +15616,9 @@ Perform the advance operation on `CcbTimeApi`.
 Perform the before time starts operation on `CcbTimeApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `TimePoint`: Native before-time-starts sentinel.
+    - `TimePoint`: Native before-time-starts sentinel.
 
 <!-- ccb-lua-function:CcbTimeApi.calendar -->
 #### `CcbTimeApi.calendar()` {#ccbtimeapi-calendar}
@@ -15626,9 +15626,9 @@ Perform the before time starts operation on `CcbTimeApi`.
 Perform the calendar operation on `CcbTimeApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `table`: Detached calendar configuration snapshot (season length, start points, eternal day/night/season flags).
+    - `table`: Detached calendar configuration snapshot (season length, start points, eternal day/night/season flags).
 
 <!-- ccb-lua-function:CcbTimeApi.duration -->
 #### `CcbTimeApi.duration(value, unit)` {#ccbtimeapi-duration}
@@ -15636,10 +15636,10 @@ Perform the calendar operation on `CcbTimeApi`.
 Perform the duration operation on `CcbTimeApi`.
 
 - **Parameters**
-  - `value` (`integer`, **required**): Whole units within the native signed-int turn range after conversion.
-  - `unit` (`string`, **required**): Supported native time unit.
+    - `value` (`integer`, **required**): Whole units within the native signed-int turn range after conversion.
+    - `unit` (`string`, **required**): Supported native time unit.
 - **Returns**
-  - `TimeDuration`
+    - `TimeDuration`
 
 <!-- ccb-lua-function:CcbTimeApi.duration_from_turns -->
 #### `CcbTimeApi.duration_from_turns(turns)` {#ccbtimeapi-duration_from_turns}
@@ -15647,9 +15647,9 @@ Perform the duration operation on `CcbTimeApi`.
 Convert fractional turns using native truncation toward zero; zero and negative values are preserved. Reject nonfinite values or a truncated result outside native signed-int bounds.
 
 - **Parameters**
-  - `turns` (`number`, **required**): Value for turns.
+    - `turns` (`number`, **required**): Value for turns.
 - **Returns**
-  - `TimeDuration`
+    - `TimeDuration`
 - **Example** (Create a 30-turn duration)
 
   ```lua
@@ -15663,9 +15663,9 @@ Convert fractional turns using native truncation toward zero; zero and negative 
 Perform the infinite duration operation on `CcbTimeApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `TimeDuration`: Native indefinitely-long duration, matching authored infinite durations.
+    - `TimeDuration`: Native indefinitely-long duration, matching authored infinite durations.
 
 <!-- ccb-lua-function:CcbTimeApi.limits -->
 #### `CcbTimeApi.limits()` {#ccbtimeapi-limits}
@@ -15673,9 +15673,9 @@ Perform the infinite duration operation on `CcbTimeApi`.
 Perform the limits operation on `CcbTimeApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `table`: Bounded time-mutation limits and turn bounds.
+    - `table`: Bounded time-mutation limits and turn bounds.
 
 <!-- ccb-lua-function:CcbTimeApi.now -->
 #### `CcbTimeApi.now()` {#ccbtimeapi-now}
@@ -15683,9 +15683,9 @@ Perform the limits operation on `CcbTimeApi`.
 Perform the now operation on `CcbTimeApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `TimePoint`: Current native calendar time.
+    - `TimePoint`: Current native calendar time.
 
 <!-- ccb-lua-function:CcbTimeApi.point -->
 #### `CcbTimeApi.point(turn)` {#ccbtimeapi-point}
@@ -15693,9 +15693,9 @@ Perform the now operation on `CcbTimeApi`.
 Perform the point operation on `CcbTimeApi`.
 
 - **Parameters**
-  - `turn` (`integer`, **required**): Native signed-int turn.
+    - `turn` (`integer`, **required**): Native signed-int turn.
 - **Returns**
-  - `TimePoint`
+    - `TimePoint`
 
 <!-- ccb-lua-function:CcbTimeApi.reschedule -->
 #### `CcbTimeApi.reschedule(key, duration)` {#ccbtimeapi-reschedule}
@@ -15703,10 +15703,10 @@ Perform the point operation on `CcbTimeApi`.
 Perform the reschedule operation on `CcbTimeApi`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Timed-event key to reschedule.
-  - `duration` (`TimeDuration`, **required**): Relative reschedule offset.
+    - `key` (`string`, **required**): Timed-event key to reschedule.
+    - `duration` (`TimeDuration`, **required**): Relative reschedule offset.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbTimeApi.set_now -->
 #### `CcbTimeApi.set_now(point, expected)` {#ccbtimeapi-set_now}
@@ -15714,10 +15714,10 @@ Perform the reschedule operation on `CcbTimeApi`.
 Perform the set now operation on `CcbTimeApi`.
 
 - **Parameters**
-  - `point` (`TimePoint`, **required**): Target calendar time point.
-  - `expected` (`TimePoint`, optional): Optional optimistic-concurrency expected current time.
+    - `point` (`TimePoint`, **required**): Target calendar time point.
+    - `expected` (`TimePoint`, optional): Optional optimistic-concurrency expected current time.
 - **Returns**
-  - `CcbResult`: result `value` contains previous, current, delta, and simulated_turns.
+    - `CcbResult`: result `value` contains previous, current, delta, and simulated_turns.
 
 <!-- ccb-lua-function:CcbTimeApi.snapshot -->
 #### `CcbTimeApi.snapshot(point)` {#ccbtimeapi-snapshot}
@@ -15725,9 +15725,9 @@ Perform the set now operation on `CcbTimeApi`.
 Perform the snapshot operation on `CcbTimeApi`.
 
 - **Parameters**
-  - `point` (`TimePoint`, optional): Target point; defaults to the current calendar time.
+    - `point` (`TimePoint`, optional): Target point; defaults to the current calendar time.
 - **Returns**
-  - `table`: Detached calendar snapshot for the time point.
+    - `table`: Detached calendar snapshot for the time point.
 
 <!-- ccb-lua-function:CcbTimeApi.turn_zero -->
 #### `CcbTimeApi.turn_zero()` {#ccbtimeapi-turn_zero}
@@ -15735,9 +15735,9 @@ Perform the snapshot operation on `CcbTimeApi`.
 Perform the turn zero operation on `CcbTimeApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `TimePoint`: Native turn zero.
+    - `TimePoint`: Native turn zero.
 
 ### CcbTimeSnapshot
 
@@ -15797,10 +15797,10 @@ Data structure for ccb trade api.
 Perform the commit operation on `CcbTradeApi`.
 
 - **Parameters**
-  - `token` (`TradeQuoteToken`, **required**): Runtime-owned nonpersistent quote token.
-  - `settlement` (`CcbTradeSettlement`, **required**): Explicit `npc_debt` or `npc_allowance` settlement matching the quote; no implicit avatar/current trader is used.
+    - `token` (`TradeQuoteToken`, **required**): Runtime-owned nonpersistent quote token.
+    - `settlement` (`CcbTradeSettlement`, **required**): Explicit `npc_debt` or `npc_allowance` settlement matching the quote; no implicit avatar/current trader is used.
 - **Returns**
-  - `CcbTradeCommitResult`: result `value` is published only after atomic two-way Item transfer and NPC debt settlement; `error.code` reports consumed/stale/rejection/rollback failures.
+    - `CcbTradeCommitResult`: result `value` is published only after atomic two-way Item transfer and NPC debt settlement; `error.code` reports consumed/stale/rejection/rollback failures.
 
 <!-- ccb-lua-function:CcbTradeApi.get -->
 #### `CcbTradeApi.get(token)` {#ccbtradeapi-get}
@@ -15808,9 +15808,9 @@ Perform the commit operation on `CcbTradeApi`.
 Perform the get operation on `CcbTradeApi`.
 
 - **Parameters**
-  - `token` (`TradeQuoteToken`, **required**): Runtime-owned nonpersistent quote token.
+    - `token` (`TradeQuoteToken`, **required**): Runtime-owned nonpersistent quote token.
 - **Returns**
-  - `CcbResult`: result `value` is the still-valid detached CcbTradeQuoteSnapshot; stale tokens fail closed.
+    - `CcbResult`: result `value` is the still-valid detached CcbTradeQuoteSnapshot; stale tokens fail closed.
 
 <!-- ccb-lua-function:CcbTradeApi.open -->
 #### `CcbTradeApi.open(seller, buyer, cost, title, use_delegate)` {#ccbtradeapi-open}
@@ -15818,13 +15818,13 @@ Perform the get operation on `CcbTradeApi`.
 Open the native barter window. Both handles are explicit; only the active avatar is supported as buyer. Runtime write phase only. Does not replace exact-Item quote/commit.
 
 - **Parameters**
-  - `seller` (`GameHandle`, **required**): Exact NPC handle.
-  - `buyer` (`GameHandle`, **required**): Exact active avatar handle.
-  - `cost` (`integer`, **required**): Nonnegative service cost added to the barter balance.
-  - `title` (`string`, **required**): Deal title, at most 4096 bytes and no NUL.
-  - `use_delegate` (`boolean`, optional): Resolve the seller's native intercom trade delegate; defaults to false.
+    - `seller` (`GameHandle`, **required**): Exact NPC handle.
+    - `buyer` (`GameHandle`, **required**): Exact active avatar handle.
+    - `cost` (`integer`, **required**): Nonnegative service cost added to the barter balance.
+    - `title` (`string`, **required**): Deal title, at most 4096 bytes and no NUL.
+    - `use_delegate` (`boolean`, optional): Resolve the seller's native intercom trade delegate; defaults to false.
 - **Returns**
-  - `CcbResult`: result `value` is true when accepted, false when cancelled.
+    - `CcbResult`: result `value` is true when accepted, false when cancelled.
 
 <!-- ccb-lua-function:CcbTradeApi.order_price -->
 #### `CcbTradeApi.order_price(seller, buyer, item_type, count)` {#ccbtradeapi-order_price}
@@ -15832,12 +15832,12 @@ Open the native barter window. Both handles are explicit; only the active avatar
 Read-only native price for a made-to-order item prototype, not an inventory reservation. Includes the native NPC pricing rules. Call again immediately before payment; delivery remains explicit Lua inventory logic.
 
 - **Parameters**
-  - `seller` (`GameHandle`, **required**): Exact NPC handle.
-  - `buyer` (`GameHandle`, **required**): Exact different Character handle.
-  - `item_type` (`GameId`, **required**): Valid GameId&lt;item&gt;.
-  - `count` (`integer`, **required**): Quantity, 1..1000000 (charges for charge-counted items).
+    - `seller` (`GameHandle`, **required**): Exact NPC handle.
+    - `buyer` (`GameHandle`, **required**): Exact different Character handle.
+    - `item_type` (`GameId`, **required**): Valid GameId&lt;item&gt;.
+    - `count` (`integer`, **required**): Quantity, 1..1000000 (charges for charge-counted items).
 - **Returns**
-  - `CcbResult`: result `value` is { item: GameId, item_name: string, count: integer, cost_cents: integer, count_by_charges: boolean }. Invalid/nonpositive/overflow prices fail closed.
+    - `CcbResult`: result `value` is { item: GameId, item_name: string, count: integer, cost_cents: integer, count_by_charges: boolean }. Invalid/nonpositive/overflow prices fail closed.
 
 <!-- ccb-lua-function:CcbTradeApi.pay -->
 #### `CcbTradeApi.pay(seller, buyer, cost)` {#ccbtradeapi-pay}
@@ -15845,11 +15845,11 @@ Read-only native price for a made-to-order item prototype, not an inventory rese
 Pay the NPC using their existing credit ledger or the native barter window. No implicit buyer. Runtime write phase only.
 
 - **Parameters**
-  - `seller` (`GameHandle`, **required**): Exact NPC handle.
-  - `buyer` (`GameHandle`, **required**): Exact active avatar handle.
-  - `cost` (`integer`, **required**): Nonnegative service cost in cents.
+    - `seller` (`GameHandle`, **required**): Exact NPC handle.
+    - `buyer` (`GameHandle`, **required**): Exact active avatar handle.
+    - `cost` (`integer`, **required**): Nonnegative service cost in cents.
 - **Returns**
-  - `CcbResult`: result `value` is true when paid, false when cancelled.
+    - `CcbResult`: result `value` is true when paid, false when cancelled.
 
 <!-- ccb-lua-function:CcbTradeApi.quote -->
 #### `CcbTradeApi.quote(seller, buyer, lines, options)` {#ccbtradeapi-quote}
@@ -15857,12 +15857,12 @@ Pay the NPC using their existing credit ledger or the native barter window. No i
 Perform the quote operation on `CcbTradeApi`.
 
 - **Parameters**
-  - `seller` (`GameHandle`, **required**): Exact seller Character/NPC handle; never inferred from avatar/current trader.
-  - `buyer` (`GameHandle`, **required**): Exact buyer Character/NPC handle; never inferred from avatar/current trader.
-  - `lines` (`CcbTradeQuoteLineInput[]`, **required**): Dense explicit direction, Item, quantity, source-holder, and destination-holder lines.
-  - `options` (`CcbTradeQuoteOptions`, **required**): Required explicit settlement strategy and currency.
+    - `seller` (`GameHandle`, **required**): Exact seller Character/NPC handle; never inferred from avatar/current trader.
+    - `buyer` (`GameHandle`, **required**): Exact buyer Character/NPC handle; never inferred from avatar/current trader.
+    - `lines` (`CcbTradeQuoteLineInput[]`, **required**): Dense explicit direction, Item, quantity, source-holder, and destination-holder lines.
+    - `options` (`CcbTradeQuoteOptions`, **required**): Required explicit settlement strategy and currency.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbTradeQuoteSnapshot; quote performs no Item, currency, debt, or opinion mutation.
+    - `CcbResult`: result `value` is a detached CcbTradeQuoteSnapshot; quote performs no Item, currency, debt, or opinion mutation.
 
 <!-- ccb-lua-function:CcbTradeApi.selling_offers -->
 #### `CcbTradeApi.selling_offers(seller)` {#ccbtradeapi-selling_offers}
@@ -15870,9 +15870,9 @@ Perform the quote operation on `CcbTradeApi`.
 Perform the selling offers operation on `CcbTradeApi`.
 
 - **Parameters**
-  - `seller` (`GameHandle`, **required**): Exact NPC.
+    - `seller` (`GameHandle`, **required**): Exact NPC.
 - **Returns**
-  - `CcbResult`: result Value is a dense CcbSellingOffer[] in native order, without truncation. Query does not reserve or transfer items; revalidate through exact-item transactions.
+    - `CcbResult`: result Value is a dense CcbSellingOffer[] in native order, without truncation. Query does not reserve or transfer items; revalidate through exact-item transactions.
 
 ### CcbTradeCommitError
 
@@ -16163,10 +16163,10 @@ Data structure for ccb types api.
 Construct a typed ID; use is_valid() to inspect whether its definition exists.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Supported native ID kind.
-  - `value` (`string`, **required**): Stable ID text.
+    - `kind` (`string`, **required**): Supported native ID kind.
+    - `value` (`string`, **required**): Stable ID text.
 - **Returns**
-  - `GameId`
+    - `GameId`
 - **Example** (Build a validated typed GameId)
 
   ```lua
@@ -16181,9 +16181,9 @@ Construct a typed ID; use is_valid() to inspect whether its definition exists.
 Perform the id kinds operation on `CcbTypesApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string[]`: Supported native ID kinds.
+    - `string[]`: Supported native ID kinds.
 
 ### CcbUnitsApi
 
@@ -16200,9 +16200,9 @@ Data structure for ccb units api.
 Perform the kinds operation on `CcbUnitsApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string[]`: Supported native unit family kinds.
+    - `string[]`: Supported native unit family kinds.
 
 <!-- ccb-lua-function:CcbUnitsApi.new -->
 #### `CcbUnitsApi.new(kind, value, unit)` {#ccbunitsapi-new}
@@ -16210,11 +16210,11 @@ Perform the kinds operation on `CcbUnitsApi`.
 Perform the new operation on `CcbUnitsApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Native unit family kind (e.g. 'mass', 'volume', 'energy', 'angle', 'length').
-  - `value` (`integer|number`, **required**): Numeric magnitude.
-  - `unit` (`string`, **required**): Unit name belonging to `kind`.
+    - `kind` (`string`, **required**): Native unit family kind (e.g. 'mass', 'volume', 'energy', 'angle', 'length').
+    - `value` (`integer|number`, **required**): Numeric magnitude.
+    - `unit` (`string`, **required**): Unit name belonging to `kind`.
 - **Returns**
-  - `UnitValue`
+    - `UnitValue`
 
 <!-- ccb-lua-function:CcbUnitsApi.units -->
 #### `CcbUnitsApi.units(kind)` {#ccbunitsapi-units}
@@ -16222,9 +16222,9 @@ Perform the new operation on `CcbUnitsApi`.
 Perform the units operation on `CcbUnitsApi`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Native unit family kind.
+    - `kind` (`string`, **required**): Native unit family kind.
 - **Returns**
-  - `string[]`: Supported unit names for `kind`.
+    - `string[]`: Supported unit names for `kind`.
 
 ### CcbVariableCopyResult
 
@@ -16402,12 +16402,12 @@ Data structure for ccb variables api.
 Copy native values without converting arrays, nulls, coordinates, or full-length strings through Lua. Both owners are validated before mutation; missing sources write a stored empty value. An active write callback is required. Use nil owners for the global variable store.
 
 - **Parameters**
-  - `source_owner` (`GameHandle|CcbDialogueParticipant|nil`, **required**): Value for source owner.
-  - `source_key` (`string`, **required**): Native GameHandle/global storage key; callback-context key limits do not apply.
-  - `destination_owner` (`GameHandle|CcbDialogueParticipant|nil`, **required**): Value for destination owner.
-  - `destination_key` (`string`, **required**): Native GameHandle/global storage key; callback-context key limits do not apply.
+    - `source_owner` (`GameHandle|CcbDialogueParticipant|nil`, **required**): Value for source owner.
+    - `source_key` (`string`, **required**): Native GameHandle/global storage key; callback-context key limits do not apply.
+    - `destination_owner` (`GameHandle|CcbDialogueParticipant|nil`, **required**): Value for destination owner.
+    - `destination_key` (`string`, **required**): Native GameHandle/global storage key; callback-context key limits do not apply.
 - **Returns**
-  - `CcbVariableCopyResult`
+    - `CcbVariableCopyResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get -->
 #### `CcbVariablesApi.get(owner, key)` {#ccbvariablesapi-get}
@@ -16415,10 +16415,10 @@ Copy native values without converting arrays, nulls, coordinates, or full-length
 Perform the get operation on `CcbVariablesApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Explicit live variable-owning creature, item, vehicle, or computer talker.
-  - `key` (`string`, **required**): Native actor/item/vehicle/computer storage key; callback-context key limits do not apply.
+    - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Explicit live variable-owning creature, item, vehicle, or computer talker.
+    - `key` (`string`, **required**): Native actor/item/vehicle/computer storage key; callback-context key limits do not apply.
 - **Returns**
-  - `CcbVariableReadResult`
+    - `CcbVariableReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_context_number -->
 #### `CcbVariablesApi.get_context_number(context, key, options)` {#ccbvariablesapi-get_context_number}
@@ -16426,11 +16426,11 @@ Perform the get operation on `CcbVariablesApi`.
 Read the numeric type of a callback slot. Boolean values use native numeric storage (1 or 0). NullValue yields zero without a diagnostic; strings, arrays and absolute map-square coordinates emit the native type diagnostic and yield zero. Array contents are not traversed. With strict=true, incompatible types return variable_type_mismatch without traversing array contents or emitting a type diagnostic.
 
 - **Parameters**
-  - `context` (`table<string, any>|nil`, **required**): Value for context.
-  - `key` (`string`, **required**): Raw key, including empty, long and embedded-NUL bytes.
-  - `options` (`CcbVariableNumberReadOptions`, optional): Value for options.
+    - `context` (`table<string, any>|nil`, **required**): Value for context.
+    - `key` (`string`, **required**): Raw key, including empty, long and embedded-NUL bytes.
+    - `options` (`CcbVariableNumberReadOptions`, optional): Value for options.
 - **Returns**
-  - `CcbVariableNumberReadResult`
+    - `CcbVariableNumberReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_context_string -->
 #### `CcbVariablesApi.get_context_string(context, key)` {#ccbvariablesapi-get_context_string}
@@ -16438,10 +16438,10 @@ Read the numeric type of a callback slot. Boolean values use native numeric stor
 Read the string type of a callback data slot, preserving missing versus explicit NullValue. Strings retain all bytes. Numbers/booleans, arrays and absolute map-square coordinates emit the same native diag_value string-type diagnostic and return an empty string; NullValue is empty without a diagnostic. Only the outer storage type is queried: Lua tables are array-typed here, and their contents are not copied or validated.
 
 - **Parameters**
-  - `context` (`table<string, any>|nil`, **required**): Callback data; nil means all keys are missing.
-  - `key` (`string`, **required**): Raw storage key; empty, long, control and embedded-NUL bytes are allowed.
+    - `context` (`table<string, any>|nil`, **required**): Callback data; nil means all keys are missing.
+    - `key` (`string`, **required**): Raw storage key; empty, long, control and embedded-NUL bytes are allowed.
 - **Returns**
-  - `CcbVariableStringReadResult`
+    - `CcbVariableStringReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_context_tripoint -->
 #### `CcbVariablesApi.get_context_tripoint(context, key)` {#ccbvariablesapi-get_context_tripoint}
@@ -16449,10 +16449,10 @@ Read the string type of a callback data slot, preserving missing versus explicit
 Read only the coordinate type of a callback slot; accepted coordinates must be absolute map squares. NullValue yields zero without a diagnostic. Numeric/boolean, string and table values emit the Native type diagnostic and yield zero. Tables are queried as the Native array type without traversing their contents.
 
 - **Parameters**
-  - `context` (`table<string, any>|nil`, **required**): Nil means all keys are missing.
-  - `key` (`string`, **required**): Raw callback storage key.
+    - `context` (`table<string, any>|nil`, **required**): Nil means all keys are missing.
+    - `key` (`string`, **required**): Raw callback storage key.
 - **Returns**
-  - `CcbVariableTripointReadResult`
+    - `CcbVariableTripointReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_global -->
 #### `CcbVariablesApi.get_global(key)` {#ccbvariablesapi-get_global}
@@ -16460,9 +16460,9 @@ Read only the coordinate type of a callback slot; accepted coordinates must be a
 Perform the get global operation on `CcbVariablesApi`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Native global storage key; callback-context key limits do not apply.
+    - `key` (`string`, **required**): Native global storage key; callback-context key limits do not apply.
 - **Returns**
-  - `CcbVariableReadResult`
+    - `CcbVariableReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_global_number -->
 #### `CcbVariablesApi.get_global_number(key, options)` {#ccbvariablesapi-get_global_number}
@@ -16470,10 +16470,10 @@ Perform the get global operation on `CcbVariablesApi`.
 Read the native numeric type directly, including legacy conversion and type diagnostics. A stored incompatible type emits its native diagnostic and yields zero; no array snapshot limits apply. With strict=true, incompatible types return a structured error instead of emitting a type diagnostic and yielding zero. Legacy conversion retains native caching and diagnostics in either mode.
 
 - **Parameters**
-  - `key` (`string`, **required**): Raw native global key.
-  - `options` (`CcbVariableNumberReadOptions`, optional): Value for options.
+    - `key` (`string`, **required**): Raw native global key.
+    - `options` (`CcbVariableNumberReadOptions`, optional): Value for options.
 - **Returns**
-  - `CcbVariableNumberReadResult`
+    - `CcbVariableNumberReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_global_string -->
 #### `CcbVariablesApi.get_global_string(key)` {#ccbvariablesapi-get_global_string}
@@ -16481,9 +16481,9 @@ Read the native numeric type directly, including legacy conversion and type diag
 Read the native string type directly without converting the full stored value through Lua. Preserves native legacy-string conversion and type-mismatch diagnostics; array snapshot limits do not apply.
 
 - **Parameters**
-  - `key` (`string`, **required**): Native global storage key; full byte sequences are preserved.
+    - `key` (`string`, **required**): Native global storage key; full byte sequences are preserved.
 - **Returns**
-  - `CcbVariableStringReadResult`
+    - `CcbVariableStringReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_global_tripoint -->
 #### `CcbVariablesApi.get_global_tripoint(key)` {#ccbvariablesapi-get_global_tripoint}
@@ -16491,9 +16491,9 @@ Read the native string type directly without converting the full stored value th
 Read a Native global coordinate with the same conversion, presence and diagnostics as get_tripoint.
 
 - **Parameters**
-  - `key` (`string`, **required**): Raw native global storage key.
+    - `key` (`string`, **required**): Raw native global storage key.
 - **Returns**
-  - `CcbVariableTripointReadResult`
+    - `CcbVariableTripointReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_number -->
 #### `CcbVariablesApi.get_number(owner, key, options)` {#ccbvariablesapi-get_number}
@@ -16501,11 +16501,11 @@ Read a Native global coordinate with the same conversion, presence and diagnosti
 Read an actor, item or vehicle variable directly as a native number, retaining handle validation. Strict reads distinguish type errors from zero/missing; handle errors remain their original error codes.
 
 - **Parameters**
-  - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Creature, item, vehicle, or computer variable owner.
-  - `key` (`string`, **required**): Raw native storage key.
-  - `options` (`CcbVariableNumberReadOptions`, optional): Value for options.
+    - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Creature, item, vehicle, or computer variable owner.
+    - `key` (`string`, **required**): Raw native storage key.
+    - `options` (`CcbVariableNumberReadOptions`, optional): Value for options.
 - **Returns**
-  - `CcbVariableNumberReadResult`
+    - `CcbVariableNumberReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_string -->
 #### `CcbVariablesApi.get_string(owner, key)` {#ccbvariablesapi-get_string}
@@ -16513,10 +16513,10 @@ Read an actor, item or vehicle variable directly as a native number, retaining h
 Read an actor, item, or vehicle variable as the native string type without converting the full stored value through Lua. Preserves native legacy-string conversion and type-mismatch diagnostics; array snapshot limits do not apply.
 
 - **Parameters**
-  - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Creature, item, vehicle, or computer variable owner.
-  - `key` (`string`, **required**): Native storage key; full byte sequences are preserved.
+    - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Creature, item, vehicle, or computer variable owner.
+    - `key` (`string`, **required**): Native storage key; full byte sequences are preserved.
 - **Returns**
-  - `CcbVariableStringReadResult`
+    - `CcbVariableStringReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.get_tripoint -->
 #### `CcbVariablesApi.get_tripoint(owner, key)` {#ccbvariablesapi-get_tripoint}
@@ -16524,10 +16524,10 @@ Read an actor, item, or vehicle variable as the native string type without conve
 Read a stored Native coordinate, retaining legacy-string conversion and type-mismatch diagnostics. Explicit empty values yield the native zero coordinate; incompatible values yield zero with their native diagnostic. Ordinary strings are not parsed as legacy coordinates; unrelated arrays are not traversed or snapshotted.
 
 - **Parameters**
-  - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Creature, item, vehicle, or computer variable owner; retains handle lifetime checks.
-  - `key` (`string`, **required**): Raw native key; empty, long and embedded-NUL bytes are supported.
+    - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Creature, item, vehicle, or computer variable owner; retains handle lifetime checks.
+    - `key` (`string`, **required**): Raw native key; empty, long and embedded-NUL bytes are supported.
 - **Returns**
-  - `CcbVariableTripointReadResult`
+    - `CcbVariableTripointReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.remove -->
 #### `CcbVariablesApi.remove(owner, key, options)` {#ccbvariablesapi-remove}
@@ -16535,11 +16535,11 @@ Read a stored Native coordinate, retaining legacy-string conversion and type-mis
 Perform the remove operation on `CcbVariablesApi`.
 
 - **Parameters**
-  - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Explicit live variable-owning creature, item, vehicle, or computer talker.
-  - `key` (`string`, **required**): Native actor/item/vehicle/computer storage key; callback-context key limits do not apply.
-  - `options` (`CcbVariableMutationOptions?`, **required**): Value for options.
+    - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Explicit live variable-owning creature, item, vehicle, or computer talker.
+    - `key` (`string`, **required**): Native actor/item/vehicle/computer storage key; callback-context key limits do not apply.
+    - `options` (`CcbVariableMutationOptions?`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` contains removed; before is present by default and omitted when include_before=false.
+    - `CcbResult`: result `value` contains removed; before is present by default and omitted when include_before=false.
 
 <!-- ccb-lua-function:CcbVariablesApi.remove_global -->
 #### `CcbVariablesApi.remove_global(key, options)` {#ccbvariablesapi-remove_global}
@@ -16547,10 +16547,10 @@ Perform the remove operation on `CcbVariablesApi`.
 Perform the remove global operation on `CcbVariablesApi`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Native global storage key; callback-context key limits do not apply.
-  - `options` (`CcbVariableMutationOptions?`, **required**): Value for options.
+    - `key` (`string`, **required**): Native global storage key; callback-context key limits do not apply.
+    - `options` (`CcbVariableMutationOptions?`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` contains removed; before is present by default and omitted when include_before=false.
+    - `CcbResult`: result `value` contains removed; before is present by default and omitted when include_before=false.
 
 <!-- ccb-lua-function:CcbVariablesApi.resolve -->
 #### `CcbVariablesApi.resolve(context, actor, scope, key, participants)` {#ccbvariablesapi-resolve}
@@ -16558,13 +16558,13 @@ Perform the remove global operation on `CcbVariablesApi`.
 For u/npc scope the supplied actor is the owner; scope does not select a dialogue participant. Optional participants select alpha for u and beta for npc, including indirect references. When supplied, an absent participant means missing; otherwise actor remains the explicit owner. All lookup keys, including callback context and var references, use raw native string semantics. Empty, long, ASCII-control and embedded-NUL keys are allowed, including indirect targets.
 
 - **Parameters**
-  - `context` (`table<string, any>|nil`, **required**): Callback data for context/var references.
-  - `actor` (`GameHandle|CcbDialogueParticipant|nil`, **required**): Explicit owner for actor references.
-  - `scope` (`'u'|'npc'|'global'|'context'|'var'`, **required**): Value for scope.
-  - `key` (`string`, **required**): Raw native storage key for the selected scope.
-  - `participants` (`{alpha: (GameHandle|CcbDialogueParticipant)?, beta: (GameHandle|CcbDialogueParticipant)?}?`, **required**): Value for participants.
+    - `context` (`table<string, any>|nil`, **required**): Callback data for context/var references.
+    - `actor` (`GameHandle|CcbDialogueParticipant|nil`, **required**): Explicit owner for actor references.
+    - `scope` (`'u'|'npc'|'global'|'context'|'var'`, **required**): Value for scope.
+    - `key` (`string`, **required**): Raw native storage key for the selected scope.
+    - `participants` (`{alpha: (GameHandle|CcbDialogueParticipant)?, beta: (GameHandle|CcbDialogueParticipant)?}?`, **required**): Value for participants.
 - **Returns**
-  - `CcbVariableReadResult`
+    - `CcbVariableReadResult`
 
 <!-- ccb-lua-function:CcbVariablesApi.set -->
 #### `CcbVariablesApi.set(owner, key, value, options)` {#ccbvariablesapi-set}
@@ -16572,12 +16572,12 @@ For u/npc scope the supplied actor is the owner; scope does not select a dialogu
 Write phases and an active callback are required for variable mutations. Actor/global nil writes store an empty native value with exists=true; remove deletes the key. Top-level native strings preserve all bytes; strings in arrays remain bounded. Top-level numbers preserve IEEE double values, including infinity and NaN.
 
 - **Parameters**
-  - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Explicit live variable-owning creature, item, vehicle, or computer talker.
-  - `key` (`string`, **required**): Native actor/item/vehicle/computer storage key; callback-context key limits do not apply.
-  - `value` (`boolean|number|string|TripointCoord|NullValue|any[]|nil`, **required**): Value for value.
-  - `options` (`CcbVariableMutationOptions?`, **required**): Value for options.
+    - `owner` (`GameHandle|CcbDialogueParticipant`, **required**): Explicit live variable-owning creature, item, vehicle, or computer talker.
+    - `key` (`string`, **required**): Native actor/item/vehicle/computer storage key; callback-context key limits do not apply.
+    - `value` (`boolean|number|string|TripointCoord|NullValue|any[]|nil`, **required**): Value for value.
+    - `options` (`CcbVariableMutationOptions?`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` contains existed and after; before is present by default and omitted when include_before=false.
+    - `CcbResult`: result `value` contains existed and after; before is present by default and omitted when include_before=false.
 
 <!-- ccb-lua-function:CcbVariablesApi.set_global -->
 #### `CcbVariablesApi.set_global(key, value, options)` {#ccbvariablesapi-set_global}
@@ -16585,11 +16585,11 @@ Write phases and an active callback are required for variable mutations. Actor/g
 Top-level native strings preserve all bytes; strings in arrays remain bounded. Top-level numbers preserve IEEE double values, including infinity and NaN.
 
 - **Parameters**
-  - `key` (`string`, **required**): Native global storage key; callback-context key limits do not apply.
-  - `value` (`boolean|number|string|TripointCoord|NullValue|any[]|nil`, **required**): Value for value.
-  - `options` (`CcbVariableMutationOptions?`, **required**): Value for options.
+    - `key` (`string`, **required**): Native global storage key; callback-context key limits do not apply.
+    - `value` (`boolean|number|string|TripointCoord|NullValue|any[]|nil`, **required**): Value for value.
+    - `options` (`CcbVariableMutationOptions?`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` contains existed and after; before is present by default and omitted when include_before=false.
+    - `CcbResult`: result `value` contains existed and after; before is present by default and omitted when include_before=false.
 
 <!-- ccb-lua-function:CcbVariablesApi.set_resolved -->
 #### `CcbVariablesApi.set_resolved(context, actor, scope, key, value, participants, options)` {#ccbvariablesapi-set_resolved}
@@ -16597,15 +16597,15 @@ Top-level native strings preserve all bytes; strings in arrays remain bounded. T
 For context scope, nil clears the entry; services.types.null retains an empty value. resolve returns exists=true,value=nil for that explicit empty value. Native u/npc/global targets, including var-indirection targets ending there, preserve top-level string bytes. Context writes and nested array strings retain the existing bounded diag-value conversion. All lookup keys, including callback context and var references, use raw native string semantics. Empty, long, ASCII-control and embedded-NUL keys are allowed, including indirect targets. When include_before is false, the prior snapshot is omitted for every scope, including context.
 
 - **Parameters**
-  - `context` (`table<string, any>|nil`, **required**): Value for context.
-  - `actor` (`GameHandle|CcbDialogueParticipant|nil`, **required**): Explicit owner, including indirect actor references.
-  - `scope` (`'u'|'npc'|'global'|'context'|'var'`, **required**): Value for scope.
-  - `key` (`string`, **required**): Raw native storage key for the selected scope.
-  - `value` (`boolean|number|string|TripointCoord|NullValue|any[]|nil`, **required**): Value for value.
-  - `participants` (`{alpha: (GameHandle|CcbDialogueParticipant)?, beta: (GameHandle|CcbDialogueParticipant)?}?`, **required**): Same participant selection as resolve.
-  - `options` (`CcbVariableMutationOptions?`, **required**): Same snapshot behavior as set/remove. If passing options without participants, pass nil for participants.
+    - `context` (`table<string, any>|nil`, **required**): Value for context.
+    - `actor` (`GameHandle|CcbDialogueParticipant|nil`, **required**): Explicit owner, including indirect actor references.
+    - `scope` (`'u'|'npc'|'global'|'context'|'var'`, **required**): Value for scope.
+    - `key` (`string`, **required**): Raw native storage key for the selected scope.
+    - `value` (`boolean|number|string|TripointCoord|NullValue|any[]|nil`, **required**): Value for value.
+    - `participants` (`{alpha: (GameHandle|CcbDialogueParticipant)?, beta: (GameHandle|CcbDialogueParticipant)?}?`, **required**): Same participant selection as resolve.
+    - `options` (`CcbVariableMutationOptions?`, **required**): Same snapshot behavior as set/remove. If passing options without participants, pass nil for participants.
 - **Returns**
-  - `CcbResult`: result `value` contains existed and after; before is present by default and omitted when include_before=false.
+    - `CcbResult`: result `value` contains existed and after; before is present by default and omitted when include_before=false.
 
 <!-- ccb-lua-function:CcbVariablesApi.set_string_notifying -->
 #### `CcbVariablesApi.set_string_notifying(character, key, value)` {#ccbvariablesapi-set_string_notifying}
@@ -16613,11 +16613,11 @@ For context scope, nil clears the entry; services.types.null retains an empty va
 Store a native Character string and emit its variable-changed event during a writable callback.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `key` (`string`, **required**): Raw native storage key.
-  - `value` (`string`, **required**): Value for value.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `key` (`string`, **required**): Raw native storage key.
+    - `value` (`string`, **required**): Value for value.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 ### CcbVehicleDefinitionPage
 
@@ -16881,9 +16881,9 @@ Data structure for ccb vehicles api.
 Perform the definition operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;vehicle_prototype&gt;
+    - `id` (`GameId`, **required**): GameId&lt;vehicle_prototype&gt;
 - **Returns**
-  - `CcbVehicleDefinitionSnapshot`: snapshot Bare detached prototype snapshot.
+    - `CcbVehicleDefinitionSnapshot`: snapshot Bare detached prototype snapshot.
 
 <!-- ccb-lua-function:CcbVehiclesApi.definitions -->
 #### `CcbVehiclesApi.definitions(options)` {#ccbvehiclesapi-definitions}
@@ -16891,9 +16891,9 @@ Perform the definition operation on `CcbVehiclesApi`.
 Perform the definitions operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `options` (`CcbVehicleDefinitionQueryOptions`, optional): Value for options.
+    - `options` (`CcbVehicleDefinitionQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbVehicleDefinitionPage`: page Bare bounded page of detached prototype snapshots.
+    - `CcbVehicleDefinitionPage`: page Bare bounded page of detached prototype snapshots.
 
 <!-- ccb-lua-function:CcbVehiclesApi.destroy -->
 #### `CcbVehiclesApi.destroy(vehicle)` {#ccbvehiclesapi-destroy}
@@ -16901,9 +16901,9 @@ Perform the definitions operation on `CcbVehiclesApi`.
 Perform the destroy operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
 - **Returns**
-  - `CcbResult`: result `value.handle_stale` is always true after destruction.
+    - `CcbResult`: result `value.handle_stale` is always true after destruction.
 
 <!-- ccb-lua-function:CcbVehiclesApi.fuels -->
 #### `CcbVehiclesApi.fuels(vehicle)` {#ccbvehiclesapi-fuels}
@@ -16911,9 +16911,9 @@ Perform the destroy operation on `CcbVehiclesApi`.
 Perform the fuels operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded detached fuel page.
+    - `CcbResult`: result `value` is a bounded detached fuel page.
 
 <!-- ccb-lua-function:CcbVehiclesApi.get -->
 #### `CcbVehiclesApi.get(vehicle)` {#ccbvehiclesapi-get}
@@ -16921,9 +16921,9 @@ Perform the fuels operation on `CcbVehiclesApi`.
 Perform the get operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
 - **Returns**
-  - `CcbResult`: result `value` is a detached CcbVehicleSnapshot.
+    - `CcbResult`: result `value` is a detached CcbVehicleSnapshot.
 
 <!-- ccb-lua-function:CcbVehiclesApi.has_part_flag -->
 #### `CcbVehiclesApi.has_part_flag(vehicle, flag, enabled)` {#ccbvehiclesapi-has_part_flag}
@@ -16931,11 +16931,11 @@ Perform the get operation on `CcbVehiclesApi`.
 Perform the has part flag operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `flag` (`string`, **required**): Value for flag.
-  - `enabled` (`boolean`, optional): Value for enabled.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `flag` (`string`, **required**): Value for flag.
+    - `enabled` (`boolean`, optional): Value for enabled.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.is_player_controlling -->
 #### `CcbVehiclesApi.is_player_controlling(vehicle)` {#ccbvehiclesapi-is_player_controlling}
@@ -16943,9 +16943,9 @@ Perform the has part flag operation on `CcbVehiclesApi`.
 Perform the is player controlling operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.loaded -->
 #### `CcbVehiclesApi.loaded(options)` {#ccbvehiclesapi-loaded}
@@ -16953,9 +16953,9 @@ Perform the is player controlling operation on `CcbVehiclesApi`.
 List loaded vehicles matching optional spatial filters.
 
 - **Parameters**
-  - `options` (`CcbVehiclesLoadedOptions`, optional): Value for options.
+    - `options` (`CcbVehiclesLoadedOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.open_part_service -->
 #### `CcbVehiclesApi.open_part_service(vehicle, mechanic, repair_multiplier, install_multiplier)` {#ccbvehiclesapi-open_part_service}
@@ -16963,12 +16963,12 @@ List loaded vehicles matching optional spatial filters.
 Open the native vehicle-service UI for any Mod's chosen vehicle and mechanic; requires a writable runtime phase. The vehicle must belong to the current player and must not be under the player's control. Offers single-part repair, removal, installation, and rectangular batch installation of one part type. The BATCH_INSTALL action selects an inclusive rectangle of at most 4096 mount positions. When some positions and parts remain available, incompatible positions and shortages each require a choice to cancel or install partially. Joint installation constraints can still reject the resulting order. Accepted partial orders charge and reserve parts only for actual installations, with time based on that count. Returns after cancellation or activity assignment. UI cancellation returns ok=true with status="cancelled"; payment cancellation uses "payment_cancelled". Handle failures return ok=false; invalid multipliers raise an error. Uses the supplied mechanic's stock, trading prices, and credit ledger. Removal requires a loaded f_counter near the mechanic in their faction's VEHICLE_SERVICE_OUTPUT zone. No Mod identity or NPC template is required.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `mechanic` (`GameHandle`, **required**): Exact live NPC/Character mechanic handle resolving to an NPC.
-  - `repair_multiplier` (`number`, optional): Finite value in (0, 1000]; defaults to 1.
-  - `install_multiplier` (`number`, optional): Finite value in (0, 1000]; defaults to 1.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `mechanic` (`GameHandle`, **required**): Exact live NPC/Character mechanic handle resolving to an NPC.
+    - `repair_multiplier` (`number`, optional): Finite value in (0, 1000]; defaults to 1.
+    - `install_multiplier` (`number`, optional): Finite value in (0, 1000]; defaults to 1.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbVehiclePartServiceResult.
+    - `CcbResult`: result `value` is a CcbVehiclePartServiceResult.
 
 <!-- ccb-lua-function:CcbVehiclesApi.parts -->
 #### `CcbVehiclesApi.parts(vehicle, options)` {#ccbvehiclesapi-parts}
@@ -16976,10 +16976,10 @@ Open the native vehicle-service UI for any Mod's chosen vehicle and mechanic; re
 Perform the parts operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `options` (`CcbVehiclePartPageOptions`, optional): `offset`/`limit` page diagnostics; returned part handles are stable and exact.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `options` (`CcbVehiclePartPageOptions`, optional): `offset`/`limit` page diagnostics; returned part handles are stable and exact.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbVehiclePartsPage.
+    - `CcbResult`: result `value` is a CcbVehiclePartsPage.
 
 <!-- ccb-lua-function:CcbVehiclesApi.prototype_value -->
 #### `CcbVehiclesApi.prototype_value(id, post_cataclysm)` {#ccbvehiclesapi-prototype_value}
@@ -16987,10 +16987,10 @@ Perform the parts operation on `CcbVehiclesApi`.
 Perform the prototype value operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;vehicle_prototype&gt;
-  - `post_cataclysm` (`boolean`, optional): Value for post cataclysm.
+    - `id` (`GameId`, **required**): GameId&lt;vehicle_prototype&gt;
+    - `post_cataclysm` (`boolean`, optional): Value for post cataclysm.
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:CcbVehiclesApi.quote_full_repair -->
 #### `CcbVehiclesApi.quote_full_repair(vehicle, mechanic, repair_multiplier)` {#ccbvehiclesapi-quote_full_repair}
@@ -16998,11 +16998,11 @@ Perform the prototype value operation on `CcbVehiclesApi`.
 Perform the quote full repair operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `mechanic` (`GameHandle`, **required**): Exact live NPC/Character mechanic handle.
-  - `repair_multiplier` (`number`, optional): Value for repair multiplier.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `mechanic` (`GameHandle`, **required**): Exact live NPC/Character mechanic handle.
+    - `repair_multiplier` (`number`, optional): Value for repair multiplier.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.rename -->
 #### `CcbVehiclesApi.rename(vehicle, name)` {#ccbvehiclesapi-rename}
@@ -17010,10 +17010,10 @@ Perform the quote full repair operation on `CcbVehiclesApi`.
 Perform the rename operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `name` (`string`, **required**): Bounded vehicle name.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `name` (`string`, **required**): Bounded vehicle name.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.set_cruise_velocity -->
 #### `CcbVehiclesApi.set_cruise_velocity(vehicle, velocity)` {#ccbvehiclesapi-set_cruise_velocity}
@@ -17021,10 +17021,10 @@ Perform the rename operation on `CcbVehiclesApi`.
 Perform the set cruise velocity operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `velocity` (`integer`, **required**): Value for velocity.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `velocity` (`integer`, **required**): Value for velocity.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.set_owner -->
 #### `CcbVehiclesApi.set_owner(vehicle, owner)` {#ccbvehiclesapi-set_owner}
@@ -17032,10 +17032,10 @@ Perform the set cruise velocity operation on `CcbVehiclesApi`.
 Perform the set owner operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `owner` (`GameId`, **required**): GameId&lt;faction&gt;
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `owner` (`GameId`, **required**): GameId&lt;faction&gt;
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.set_part_enabled -->
 #### `CcbVehiclesApi.set_part_enabled(vehicle, part, enabled)` {#ccbvehiclesapi-set_part_enabled}
@@ -17043,11 +17043,11 @@ Perform the set owner operation on `CcbVehiclesApi`.
 Perform the set part enabled operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `part` (`GameHandle`, **required**): Exact stable VehiclePart handle returned by `vehicles.parts` and owned by `vehicle`.
-  - `enabled` (`boolean`, **required**): Value for enabled.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `part` (`GameHandle`, **required**): Exact stable VehiclePart handle returned by `vehicles.parts` and owned by `vehicle`.
+    - `enabled` (`boolean`, **required**): Value for enabled.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbVehiclePartMutationResult; stale/replaced parts return no writable handle.
+    - `CcbResult`: result `value` is a CcbVehiclePartMutationResult; stale/replaced parts return no writable handle.
 
 <!-- ccb-lua-function:CcbVehiclesApi.set_tracking -->
 #### `CcbVehiclesApi.set_tracking(vehicle, enabled)` {#ccbvehiclesapi-set_tracking}
@@ -17055,10 +17055,10 @@ Perform the set part enabled operation on `CcbVehiclesApi`.
 Perform the set tracking operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `enabled` (`boolean`, **required**): Value for enabled.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `enabled` (`boolean`, **required**): Value for enabled.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.spawn -->
 #### `CcbVehiclesApi.spawn(prototype, position, options)` {#ccbvehiclesapi-spawn}
@@ -17066,11 +17066,11 @@ Perform the set tracking operation on `CcbVehiclesApi`.
 Perform the spawn operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `prototype` (`GameId`, **required**): GameId&lt;vehicle_prototype&gt;
-  - `position` (`TripointCoord`, **required**): Explicit absolute map-square spawn position.
-  - `options` (`CcbVehicleSpawnOptions`, optional): Value for options.
+    - `prototype` (`GameId`, **required**): GameId&lt;vehicle_prototype&gt;
+    - `position` (`TripointCoord`, **required**): Explicit absolute map-square spawn position.
+    - `options` (`CcbVehicleSpawnOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbVehicleSpawnResult.
+    - `CcbResult`: result `value` is a CcbVehicleSpawnResult.
 
 <!-- ccb-lua-function:CcbVehiclesApi.start_full_repair -->
 #### `CcbVehiclesApi.start_full_repair(vehicle, mechanic, repair_multiplier)` {#ccbvehiclesapi-start_full_repair}
@@ -17078,11 +17078,11 @@ Perform the spawn operation on `CcbVehiclesApi`.
 Perform the start full repair operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `mechanic` (`GameHandle`, **required**): Exact live NPC/Character mechanic handle.
-  - `repair_multiplier` (`number`, optional): Value for repair multiplier.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `mechanic` (`GameHandle`, **required**): Exact live NPC/Character mechanic handle.
+    - `repair_multiplier` (`number`, optional): Value for repair multiplier.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.stop -->
 #### `CcbVehiclesApi.stop(vehicle, options)` {#ccbvehiclesapi-stop}
@@ -17090,10 +17090,10 @@ Perform the start full repair operation on `CcbVehiclesApi`.
 Perform the stop operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `options` (`CcbVehicleStopOptions`, optional): Value for options.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `options` (`CcbVehicleStopOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.teleport -->
 #### `CcbVehiclesApi.teleport(vehicle, destination, options)` {#ccbvehiclesapi-teleport}
@@ -17101,11 +17101,11 @@ Perform the stop operation on `CcbVehiclesApi`.
 Teleport a loaded live vehicle to an absolute map-square destination.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `destination` (`TripointCoord`, **required**): Absolute map-square destination.
-  - `options` (`CcbVehicleTeleportOptions`, optional): Value for options.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `destination` (`TripointCoord`, **required**): Absolute map-square destination.
+    - `options` (`CcbVehicleTeleportOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVehiclesApi.value -->
 #### `CcbVehiclesApi.value(vehicle, options)` {#ccbvehiclesapi-value}
@@ -17113,10 +17113,10 @@ Teleport a loaded live vehicle to an absolute map-square destination.
 Perform the value operation on `CcbVehiclesApi`.
 
 - **Parameters**
-  - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
-  - `options` (`CcbVehicleValueOptions`, optional): Value for options.
+    - `vehicle` (`GameHandle`, **required**): Exact live Vehicle handle.
+    - `options` (`CcbVehicleValueOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbVehiclesLoadedOptions
 
@@ -17197,9 +17197,9 @@ Data structure for ccb vitamins api.
 Perform the definition operation on `CcbVitaminsApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
 - **Returns**
-  - `table`: Detached vitamin definition snapshot.
+    - `table`: Detached vitamin definition snapshot.
 
 <!-- ccb-lua-function:CcbVitaminsApi.definitions -->
 #### `CcbVitaminsApi.definitions(options)` {#ccbvitaminsapi-definitions}
@@ -17207,9 +17207,9 @@ Perform the definition operation on `CcbVitaminsApi`.
 Read detached vitamin definitions with bounded pagination.
 
 - **Parameters**
-  - `options` (`CcbVitaminDefinitionQuery`, optional): Value for options.
+    - `options` (`CcbVitaminDefinitionQuery`, optional): Value for options.
 - **Returns**
-  - `table`: page Contains items, total, offset, limit, returned and has_more; items contain vitamin GameIds in id.
+    - `table`: page Contains items, total, offset, limit, returned and has_more; items contain vitamin GameIds in id.
 
 <!-- ccb-lua-function:CcbVitaminsApi.get -->
 #### `CcbVitaminsApi.get(character, id)` {#ccbvitaminsapi-get}
@@ -17217,10 +17217,10 @@ Read detached vitamin definitions with bounded pagination.
 Perform the get operation on `CcbVitaminsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
 - **Returns**
-  - `CcbResult`: result `value` is a detached vitamin state snapshot.
+    - `CcbResult`: result `value` is a detached vitamin state snapshot.
 
 <!-- ccb-lua-function:CcbVitaminsApi.list -->
 #### `CcbVitaminsApi.list(character, options)` {#ccbvitaminsapi-list}
@@ -17228,10 +17228,10 @@ Perform the get operation on `CcbVitaminsApi`.
 Perform the list operation on `CcbVitaminsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `options` (`CcbVitaminStateQueryOptions`, optional): Value for options.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `options` (`CcbVitaminStateQueryOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a bounded page of vitamin state snapshots.
+    - `CcbResult`: result `value` is a bounded page of vitamin state snapshots.
 
 <!-- ccb-lua-function:CcbVitaminsApi.modify -->
 #### `CcbVitaminsApi.modify(character, id, delta)` {#ccbvitaminsapi-modify}
@@ -17239,11 +17239,11 @@ Perform the list operation on `CcbVitaminsApi`.
 Perform the modify operation on `CcbVitaminsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
-  - `delta` (`integer`, **required**): Signed vitamin delta.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `delta` (`integer`, **required**): Signed vitamin delta.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVitaminsApi.reset_daily -->
 #### `CcbVitaminsApi.reset_daily(character, id)` {#ccbvitaminsapi-reset_daily}
@@ -17251,10 +17251,10 @@ Perform the modify operation on `CcbVitaminsApi`.
 Perform the reset daily operation on `CcbVitaminsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbVitaminsApi.set -->
 #### `CcbVitaminsApi.set(character, id, amount)` {#ccbvitaminsapi-set}
@@ -17262,11 +17262,11 @@ Perform the reset daily operation on `CcbVitaminsApi`.
 Perform the set operation on `CcbVitaminsApi`.
 
 - **Parameters**
-  - `character` (`GameHandle`, **required**): Exact live Character.
-  - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
-  - `amount` (`integer`, **required**): Target vitamin amount.
+    - `character` (`GameHandle`, **required**): Exact live Character.
+    - `id` (`GameId`, **required**): GameId&lt;vitamin&gt;.
+    - `amount` (`integer`, **required**): Target vitamin amount.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbWeatherApi
 
@@ -17283,9 +17283,9 @@ Data structure for ccb weather api.
 Perform the activate lightning operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
+    - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.append_light_event -->
 #### `CcbWeatherApi.append_light_event(level, duration, key)` {#ccbweatherapi-append_light_event}
@@ -17293,11 +17293,11 @@ Perform the activate lightning operation on `CcbWeatherApi`.
 Perform the append light event operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - `level` (`integer`, **required**): Native signed timed-event strength.
-  - `duration` (`TimeDuration`, **required**): Signed duration before the native one-second expiry offset.
-  - `key` (`string`, optional): Native timed-event key; every call appends, including duplicate keys.
+    - `level` (`integer`, **required**): Native signed timed-event strength.
+    - `duration` (`TimeDuration`, **required**): Signed duration before the native one-second expiry offset.
+    - `key` (`string`, optional): Native timed-event key; every call appends, including duplicate keys.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherLightOverrideResult with `replaced` always false.
+    - `CcbResult`: result `value` is a CcbWeatherLightOverrideResult with `replaced` always false.
 
 <!-- ccb-lua-function:CcbWeatherApi.clear_override -->
 #### `CcbWeatherApi.clear_override()` {#ccbweatherapi-clear_override}
@@ -17305,9 +17305,9 @@ Perform the append light event operation on `CcbWeatherApi`.
 Perform the clear override operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
+    - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.clear_overrides -->
 #### `CcbWeatherApi.clear_overrides()` {#ccbweatherapi-clear_overrides}
@@ -17315,9 +17315,9 @@ Perform the clear override operation on `CcbWeatherApi`.
 Perform the clear overrides operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
+    - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.clear_temperature_override -->
 #### `CcbWeatherApi.clear_temperature_override()` {#ccbweatherapi-clear_temperature_override}
@@ -17325,9 +17325,9 @@ Perform the clear overrides operation on `CcbWeatherApi`.
 Perform the clear temperature override operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
+    - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.current -->
 #### `CcbWeatherApi.current()` {#ccbweatherapi-current}
@@ -17335,9 +17335,9 @@ Perform the clear temperature override operation on `CcbWeatherApi`.
 Perform the current operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbWeatherCurrentSnapshot`: result Detached current-weather snapshot.
+    - `CcbWeatherCurrentSnapshot`: result Detached current-weather snapshot.
 - **Example** (Read the current weather)
 
   ```lua
@@ -17354,9 +17354,9 @@ Perform the current operation on `CcbWeatherApi`.
 Perform the forecast operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - `options` (`CcbWeatherForecastOptions`, optional): Value for options.
+    - `options` (`CcbWeatherForecastOptions`, optional): Value for options.
 - **Returns**
-  - `CcbWeatherForecastPage`: result Detached bounded forecast page.
+    - `CcbWeatherForecastPage`: result Detached bounded forecast page.
 
 <!-- ccb-lua-function:CcbWeatherApi.generator -->
 #### `CcbWeatherApi.generator()` {#ccbweatherapi-generator}
@@ -17364,9 +17364,9 @@ Perform the forecast operation on `CcbWeatherApi`.
 Perform the generator operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbWeatherGeneratorSnapshot`: result Detached weather-generator snapshot.
+    - `CcbWeatherGeneratorSnapshot`: result Detached weather-generator snapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.limits -->
 #### `CcbWeatherApi.limits()` {#ccbweatherapi-limits}
@@ -17374,9 +17374,9 @@ Perform the generator operation on `CcbWeatherApi`.
 Perform the limits operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbWeatherLimits`: result Detached weather API limits.
+    - `CcbWeatherLimits`: result Detached weather API limits.
 
 <!-- ccb-lua-function:CcbWeatherApi.override_light -->
 #### `CcbWeatherApi.override_light(level, duration, key)` {#ccbweatherapi-override_light}
@@ -17384,11 +17384,11 @@ Perform the limits operation on `CcbWeatherApi`.
 Perform the override light operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - `level` (`integer`, **required**): Value for level.
-  - `duration` (`TimeDuration`, **required**): Value for duration.
-  - `key` (`string`, optional): Value for key.
+    - `level` (`integer`, **required**): Value for level.
+    - `duration` (`TimeDuration`, **required**): Value for duration.
+    - `key` (`string`, optional): Value for key.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherLightOverrideResult.
+    - `CcbResult`: result `value` is a CcbWeatherLightOverrideResult.
 
 <!-- ccb-lua-function:CcbWeatherApi.refresh -->
 #### `CcbWeatherApi.refresh()` {#ccbweatherapi-refresh}
@@ -17396,9 +17396,9 @@ Perform the override light operation on `CcbWeatherApi`.
 Perform the refresh operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
+    - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.request_update -->
 #### `CcbWeatherApi.request_update()` {#ccbweatherapi-request_update}
@@ -17406,9 +17406,9 @@ Perform the refresh operation on `CcbWeatherApi`.
 Make the normal weather update due this turn without immediately recomputing weather.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbWeatherApi.set_current_temperature -->
 #### `CcbWeatherApi.set_current_temperature(temperature)` {#ccbweatherapi-set_current_temperature}
@@ -17416,9 +17416,9 @@ Make the normal weather update due this turn without immediately recomputing wea
 Change the current weather sample and clear temperature caches. Normal weather refresh can replace the sample.
 
 - **Parameters**
-  - `temperature` (`UnitValue`, **required**): UnitValue&lt;temperature&gt;, within 0..1000 kelvin.
+    - `temperature` (`UnitValue`, **required**): UnitValue&lt;temperature&gt;, within 0..1000 kelvin.
 - **Returns**
-  - `CcbResult`: result `value` is true after changing the sample.
+    - `CcbResult`: result `value` is true after changing the sample.
 
 <!-- ccb-lua-function:CcbWeatherApi.set_humidity -->
 #### `CcbWeatherApi.set_humidity(humidity)` {#ccbweatherapi-set_humidity}
@@ -17426,9 +17426,9 @@ Change the current weather sample and clear temperature caches. Normal weather r
 Change the current weather humidity sample and clear temperature caches.
 
 - **Parameters**
-  - `humidity` (`number`, **required**): Finite humidity value within -1000..1000.
+    - `humidity` (`number`, **required**): Finite humidity value within -1000..1000.
 - **Returns**
-  - `CcbResult`: result `value` is true after changing the sample.
+    - `CcbResult`: result `value` is true after changing the sample.
 
 <!-- ccb-lua-function:CcbWeatherApi.set_override -->
 #### `CcbWeatherApi.set_override(id)` {#ccbweatherapi-set_override}
@@ -17436,9 +17436,9 @@ Change the current weather humidity sample and clear temperature caches.
 Perform the set override operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;weather_type&gt;
+    - `id` (`GameId`, **required**): GameId&lt;weather_type&gt;
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
+    - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.set_pressure -->
 #### `CcbWeatherApi.set_pressure(pressure)` {#ccbweatherapi-set_pressure}
@@ -17446,9 +17446,9 @@ Perform the set override operation on `CcbWeatherApi`.
 Change the current weather pressure sample and clear temperature caches.
 
 - **Parameters**
-  - `pressure` (`number`, **required**): Finite pressure value within -10000..100000.
+    - `pressure` (`number`, **required**): Finite pressure value within -10000..100000.
 - **Returns**
-  - `CcbResult`: result `value` is true after changing the sample.
+    - `CcbResult`: result `value` is true after changing the sample.
 
 <!-- ccb-lua-function:CcbWeatherApi.set_temperature_override -->
 #### `CcbWeatherApi.set_temperature_override(temperature)` {#ccbweatherapi-set_temperature_override}
@@ -17456,9 +17456,9 @@ Change the current weather pressure sample and clear temperature caches.
 Perform the set temperature override operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - `temperature` (`UnitValue`, **required**): UnitValue&lt;temperature&gt;
+    - `temperature` (`UnitValue`, **required**): UnitValue&lt;temperature&gt;
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
+    - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.set_wind -->
 #### `CcbWeatherApi.set_wind(options)` {#ccbweatherapi-set_wind}
@@ -17466,9 +17466,9 @@ Perform the set temperature override operation on `CcbWeatherApi`.
 Perform the set wind operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - `options` (`CcbWeatherWindOptions`, **required**): Value for options.
+    - `options` (`CcbWeatherWindOptions`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
+    - `CcbResult`: result `value` is a CcbWeatherCurrentSnapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.set_windpower -->
 #### `CcbWeatherApi.set_windpower(windpower)` {#ccbweatherapi-set_windpower}
@@ -17476,9 +17476,9 @@ Perform the set wind operation on `CcbWeatherApi`.
 Change the current weather sample windpower and clear temperature caches.
 
 - **Parameters**
-  - `windpower` (`number`, **required**): Finite windpower value within -1000..1000.
+    - `windpower` (`number`, **required**): Finite windpower value within -1000..1000.
 - **Returns**
-  - `CcbResult`: result `value` is true after changing the sample.
+    - `CcbResult`: result `value` is true after changing the sample.
 
 <!-- ccb-lua-function:CcbWeatherApi.type -->
 #### `CcbWeatherApi.type(id)` {#ccbweatherapi-type}
@@ -17486,9 +17486,9 @@ Change the current weather sample windpower and clear temperature caches.
 Perform the type operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;weather_type&gt;
+    - `id` (`GameId`, **required**): GameId&lt;weather_type&gt;
 - **Returns**
-  - `CcbWeatherTypeSnapshot`: result Detached weather-type snapshot.
+    - `CcbWeatherTypeSnapshot`: result Detached weather-type snapshot.
 
 <!-- ccb-lua-function:CcbWeatherApi.types -->
 #### `CcbWeatherApi.types(options)` {#ccbweatherapi-types}
@@ -17496,9 +17496,9 @@ Perform the type operation on `CcbWeatherApi`.
 Perform the types operation on `CcbWeatherApi`.
 
 - **Parameters**
-  - `options` (`CcbWeatherListOptions`, optional): Value for options.
+    - `options` (`CcbWeatherListOptions`, optional): Value for options.
 - **Returns**
-  - `CcbWeatherListPage`: result Detached bounded weather-type page.
+    - `CcbWeatherListPage`: result Detached bounded weather-type page.
 
 ### CcbWeatherCurrentSnapshot
 
@@ -17868,9 +17868,9 @@ Data structure for ccb world api.
 Perform the bounds operation on `CcbWorldApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `table`: Loaded reality-bubble map coordinate bounds snapshot.
+    - `table`: Loaded reality-bubble map coordinate bounds snapshot.
 
 <!-- ccb-lua-function:CcbWorldApi.dimension -->
 #### `CcbWorldApi.dimension()` {#ccbworldapi-dimension}
@@ -17878,9 +17878,9 @@ Perform the bounds operation on `CcbWorldApi`.
 Perform the dimension operation on `CcbWorldApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string`: Current dimension prefix string (empty for the primary overworld dimension).
+    - `string`: Current dimension prefix string (empty for the primary overworld dimension).
 
 <!-- ccb-lua-function:CcbWorldApi.emit -->
 #### `CcbWorldApi.emit(position, emission, chance)` {#ccbworldapi-emit}
@@ -17888,11 +17888,11 @@ Perform the dimension operation on `CcbWorldApi`.
 Perform the emit operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square position.
-  - `emission` (`string`, **required**): Registered native emit id.
-  - `chance` (`number`, optional): Optional chance multiplier.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position.
+    - `emission` (`string`, **required**): Registered native emit id.
+    - `chance` (`number`, optional): Optional chance multiplier.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbWorldApi.field_strength -->
 #### `CcbWorldApi.field_strength(position, field)` {#ccbworldapi-field_strength}
@@ -17900,10 +17900,10 @@ Perform the emit operation on `CcbWorldApi`.
 Perform the field strength operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square position.
-  - `field` (`GameId`, **required**): GameId&lt;field_type&gt;.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position.
+    - `field` (`GameId`, **required**): GameId&lt;field_type&gt;.
 - **Returns**
-  - `integer`: Current field intensity at the position (0 when absent).
+    - `integer`: Current field intensity at the position (0 when absent).
 
 <!-- ccb-lua-function:CcbWorldApi.find_location -->
 #### `CcbWorldApi.find_location(origin, selector, options)` {#ccbworldapi-find_location}
@@ -17911,11 +17911,11 @@ Perform the field strength operation on `CcbWorldApi`.
 Perform the find location operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Explicit absolute map-square origin.
-  - `selector` (`CcbWorldLocationSelector`, optional): Typed selector and optional matching GameId. Nil skips selector lookup while preserving native detached map loading.
-  - `options` (`CcbWorldFindLocationOptions`, optional): Bounded search and random-placement options.
+    - `origin` (`TripointCoord`, **required**): Explicit absolute map-square origin.
+    - `selector` (`CcbWorldLocationSelector`, optional): Typed selector and optional matching GameId. Nil skips selector lookup while preserving native detached map loading.
+    - `options` (`CcbWorldFindLocationOptions`, optional): Bounded search and random-placement options.
 - **Returns**
-  - `CcbWorldFindLocationResult`
+    - `CcbWorldFindLocationResult`
 
 <!-- ccb-lua-function:CcbWorldApi.has_line_of_sight -->
 #### `CcbWorldApi.has_line_of_sight(first, second, range, with_fields)` {#ccbworldapi-has_line_of_sight}
@@ -17923,12 +17923,12 @@ Perform the find location operation on `CcbWorldApi`.
 Perform the has line of sight operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `first` (`TripointCoord`, **required**): First absolute map-square position.
-  - `second` (`TripointCoord`, **required**): Second absolute map-square position.
-  - `range` (`integer`, optional): Optional explicit sight range.
-  - `with_fields` (`boolean`, optional): Whether to consider fields blocking sight.
+    - `first` (`TripointCoord`, **required**): First absolute map-square position.
+    - `second` (`TripointCoord`, **required**): Second absolute map-square position.
+    - `range` (`integer`, optional): Optional explicit sight range.
+    - `with_fields` (`boolean`, optional): Whether to consider fields blocking sight.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbWorldApi.items_nearby -->
 #### `CcbWorldApi.items_nearby(origin, options)` {#ccbworldapi-items_nearby}
@@ -17936,10 +17936,10 @@ Perform the has line of sight operation on `CcbWorldApi`.
 Perform the items nearby operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Absolute map-square search origin.
-  - `options` (`CcbWorldNearbyOptions`, optional): Value for options.
+    - `origin` (`TripointCoord`, **required**): Absolute map-square search origin.
+    - `options` (`CcbWorldNearbyOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of nearby ground item handles and snapshots.
+    - `table`: Detached bounded page of nearby ground item handles and snapshots.
 
 <!-- ccb-lua-function:CcbWorldApi.light_level -->
 #### `CcbWorldApi.light_level(position)` {#ccbworldapi-light_level}
@@ -17947,9 +17947,9 @@ Perform the items nearby operation on `CcbWorldApi`.
 Perform the light level operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square position.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position.
 - **Returns**
-  - `integer`: Native light level at the position.
+    - `integer`: Native light level at the position.
 
 <!-- ccb-lua-function:CcbWorldApi.override_place_name -->
 #### `CcbWorldApi.override_place_name(name, duration, key)` {#ccbworldapi-override_place_name}
@@ -17957,11 +17957,11 @@ Perform the light level operation on `CcbWorldApi`.
 Queue a native place-name override. Translate authored text before calling if needed. Due time includes the native one-second offset and saturates only beyond the time_point range.
 
 - **Parameters**
-  - `name` (`string`, **required**): Display text; empty, NUL and arbitrary-length strings are valid.
-  - `duration` (`TimeDuration`, **required**): Any native signed-int duration, including zero and negative values.
-  - `key` (`string`, optional): Native event key; empty, NUL and arbitrary-length strings are valid.
+    - `name` (`string`, **required**): Display text; empty, NUL and arbitrary-length strings are valid.
+    - `duration` (`TimeDuration`, **required**): Any native signed-int duration, including zero and negative values.
+    - `key` (`string`, optional): Native event key; empty, NUL and arbitrary-length strings are valid.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWorldPlaceNameOverrideResult.
+    - `CcbResult`: result `value` is a CcbWorldPlaceNameOverrideResult.
 
 <!-- ccb-lua-function:CcbWorldApi.points_nearby -->
 #### `CcbWorldApi.points_nearby(origin, options)` {#ccbworldapi-points_nearby}
@@ -17969,10 +17969,10 @@ Queue a native place-name override. Translate authored text before calling if ne
 Perform the points nearby operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `origin` (`TripointCoord`, **required**): Explicit absolute map-square coordinate.
-  - `options` (`CcbWorldPointsNearbyOptions`, optional): Bounded result page options.
+    - `origin` (`TripointCoord`, **required**): Explicit absolute map-square coordinate.
+    - `options` (`CcbWorldPointsNearbyOptions`, optional): Bounded result page options.
 - **Returns**
-  - `CcbWorldNearbyPointsPage`
+    - `CcbWorldNearbyPointsPage`
 
 <!-- ccb-lua-function:CcbWorldApi.region -->
 #### `CcbWorldApi.region(center, options)` {#ccbworldapi-region}
@@ -17980,10 +17980,10 @@ Perform the points nearby operation on `CcbWorldApi`.
 Perform the region operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `center` (`TripointCoord`, **required**): Absolute map-square region center.
-  - `options` (`CcbWorldRegionOptions`, optional): Value for options.
+    - `center` (`TripointCoord`, **required**): Absolute map-square region center.
+    - `options` (`CcbWorldRegionOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of loaded region tile snapshots.
+    - `table`: Detached bounded page of loaded region tile snapshots.
 
 <!-- ccb-lua-function:CcbWorldApi.remove_item -->
 #### `CcbWorldApi.remove_item(position, handle)` {#ccbworldapi-remove_item}
@@ -17991,10 +17991,10 @@ Perform the region operation on `CcbWorldApi`.
 Perform the remove item operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square position holding the item.
-  - `handle` (`GameHandle`, **required**): Exact live map-tile Item handle.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position holding the item.
+    - `handle` (`GameHandle`, **required**): Exact live map-tile Item handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbWorldApi.remove_trap -->
 #### `CcbWorldApi.remove_trap(position)` {#ccbworldapi-remove_trap}
@@ -18002,9 +18002,9 @@ Perform the remove item operation on `CcbWorldApi`.
 Remove the placed trap from the loaded map square through native trap removal.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square position.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:CcbWorldApi.reschedule_events -->
 #### `CcbWorldApi.reschedule_events(key, delay)` {#ccbworldapi-reschedule_events}
@@ -18012,10 +18012,10 @@ Remove the placed trap from the loaded map square through native trap removal.
 Due time uses the native unoffset retime formula and saturates only beyond the `time_point` range.
 
 - **Parameters**
-  - `key` (`string`, **required**): Exact native timed-event key; empty and arbitrary-length keys are valid.
-  - `delay` (`TimeDuration`, **required**): Any native signed-int turn delay, including zero, negative, and `INDEFINITELY_LONG_DURATION`.
+    - `key` (`string`, **required**): Exact native timed-event key; empty and arbitrary-length keys are valid.
+    - `delay` (`TimeDuration`, **required**): Any native signed-int turn delay, including zero, negative, and `INDEFINITELY_LONG_DURATION`.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWorldRescheduleEventsResult.
+    - `CcbResult`: result `value` is a CcbWorldRescheduleEventsResult.
 
 <!-- ccb-lua-function:CcbWorldApi.schedule_location_copy -->
 #### `CcbWorldApi.schedule_location_copy(source, destination, delay, key)` {#ccbworldapi-schedule_location_copy}
@@ -18023,12 +18023,12 @@ Due time uses the native unoffset retime formula and saturates only beyond the `
 Its four submaps must already exist or be loadable; missing source submaps are not generated. Fixes due time before destination generation, including the native one-second offset and saturation at `time_point` limits. Generates the destination first; owns and relocates each source snapshot before calling its provider in x-then-y order. Providers are never retained. Their errors or non-string results can leave earlier events queued; the operation is not transactional. On success copies the translocator and invalidates the destination map cache after all four events are queued.
 
 - **Parameters**
-  - `source` (`TripointCoord`, **required**): Explicit absolute overmap-terrain snapshot source.
-  - `destination` (`TripointCoord`, **required**): Explicit absolute overmap-terrain copy destination.
-  - `delay` (`TimeDuration`, **required**): Any native signed-int turn delay, including zero, negative, and `INDEFINITELY_LONG_DURATION`.
-  - `key` (`string|fun():string`, optional): Raw key (nil means empty), or synchronous provider evaluated separately for each submap.
+    - `source` (`TripointCoord`, **required**): Explicit absolute overmap-terrain snapshot source.
+    - `destination` (`TripointCoord`, **required**): Explicit absolute overmap-terrain copy destination.
+    - `delay` (`TimeDuration`, **required**): Any native signed-int turn delay, including zero, negative, and `INDEFINITELY_LONG_DURATION`.
+    - `key` (`string|fun():string`, optional): Raw key (nil means empty), or synchronous provider evaluated separately for each submap.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWorldLocationCopyResult.
+    - `CcbResult`: result `value` is a CcbWorldLocationCopyResult.
 
 <!-- ccb-lua-function:CcbWorldApi.schedule_location_revert -->
 #### `CcbWorldApi.schedule_location_revert(position, delay, key)` {#ccbworldapi-schedule_location_revert}
@@ -18036,11 +18036,11 @@ Its four submaps must already exist or be loadable; missing source submaps are n
 Fixes the due time before loading/generating the OMT: current time plus delay plus one second, saturated at native time-point limits. Takes each submap snapshot before calling its provider in x-then-y order; providers are never retained. Native recovery restores terrain, furniture, traps, ground items, growth timestamps, finite liquid charges and cosmetics; pending snapshots persist in world data. A failing or non-string provider can leave events already queued by earlier calls; this operation is not transactional.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain coordinate.
-  - `delay` (`TimeDuration`, **required**): Full native signed-int turn range, including zero and negative delays.
-  - `key` (`string|fun():string`, optional): Raw event key (nil means empty), or synchronous provider called once for each of four submaps.
+    - `position` (`TripointCoord`, **required**): Explicit absolute overmap-terrain coordinate.
+    - `delay` (`TimeDuration`, **required**): Full native signed-int turn range, including zero and negative delays.
+    - `key` (`string|fun():string`, optional): Raw event key (nil means empty), or synchronous provider called once for each of four submaps.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWorldLocationRevertResult.
+    - `CcbResult`: result `value` is a CcbWorldLocationRevertResult.
 
 <!-- ccb-lua-function:CcbWorldApi.spawn_item -->
 #### `CcbWorldApi.spawn_item(position, id, quantity, allow_overflow, flags)` {#ccbworldapi-spawn_item}
@@ -18048,13 +18048,13 @@ Fixes the due time before loading/generating the OMT: current time plus delay pl
 Non-charge items receive native default ammo, and items with PRESERVE_SPAWN_LOC retain this position.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute map-square coordinate in the loaded map.
-  - `id` (`GameId`, **required**): GameId&lt;item&gt; identifying the item to create.
-  - `quantity` (`integer`, **required**): Positive quantity up to 1,000,000; non-charge items are limited to 100 instances per call.
-  - `allow_overflow` (`boolean`, optional): Allow native placement on nearby tiles when the requested tile cannot receive the item. Defaults to false.
-  - `flags` (`GameId[]`, optional): Dense GameId&lt;json_flag&gt; array applied to the item before placement and stacking.
+    - `position` (`TripointCoord`, **required**): Explicit absolute map-square coordinate in the loaded map.
+    - `id` (`GameId`, **required**): GameId&lt;item&gt; identifying the item to create.
+    - `quantity` (`integer`, **required**): Positive quantity up to 1,000,000; non-charge items are limited to 100 instances per call.
+    - `allow_overflow` (`boolean`, optional): Allow native placement on nearby tiles when the requested tile cannot receive the item. Defaults to false.
+    - `flags` (`GameId[]`, optional): Dense GameId&lt;json_flag&gt; array applied to the item before placement and stacking.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWorldSpawnItemResult.
+    - `CcbResult`: result `value` is a CcbWorldSpawnItemResult.
 - **Example** (Spawn an item on the player's tile)
 
   ```lua
@@ -18074,11 +18074,11 @@ Non-charge items receive native default ammo, and items with PRESERVE_SPAWN_LOC 
 Perform the spawn item group operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square spawn position.
-  - `group` (`GameId`, **required**): GameId&lt;item_group&gt;.
-  - `flags` (`string[]`, optional): Optional item flag ids applied to spawned items.
+    - `position` (`TripointCoord`, **required**): Absolute map-square spawn position.
+    - `group` (`GameId`, **required**): GameId&lt;item_group&gt;.
+    - `flags` (`string[]`, optional): Optional item flag ids applied to spawned items.
 - **Returns**
-  - `CcbResult`: result `value.items` contains the spawned CcbWorldSpawnedItem entries.
+    - `CcbResult`: result `value.items` contains the spawned CcbWorldSpawnedItem entries.
 
 <!-- ccb-lua-function:CcbWorldApi.spawn_item_in_container -->
 #### `CcbWorldApi.spawn_item_in_container(position, contents, quantity, container, flags)` {#ccbworldapi-spawn_item_in_container}
@@ -18086,13 +18086,13 @@ Perform the spawn item group operation on `CcbWorldApi`.
 Perform the spawn item in container operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square spawn position.
-  - `contents` (`GameId`, **required**): GameId&lt;item&gt; spawned inside the container.
-  - `quantity` (`integer`, **required**): Positive quantity or charges.
-  - `container` (`GameId`, **required**): GameId&lt;item&gt; container type.
-  - `flags` (`string[]`, optional): Optional item flag ids applied to spawned items.
+    - `position` (`TripointCoord`, **required**): Absolute map-square spawn position.
+    - `contents` (`GameId`, **required**): GameId&lt;item&gt; spawned inside the container.
+    - `quantity` (`integer`, **required**): Positive quantity or charges.
+    - `container` (`GameId`, **required**): GameId&lt;item&gt; container type.
+    - `flags` (`string[]`, optional): Optional item flag ids applied to spawned items.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbWorldApi.tile_has_flag -->
 #### `CcbWorldApi.tile_has_flag(position, layer, flag)` {#ccbworldapi-tile_has_flag}
@@ -18100,11 +18100,11 @@ Perform the spawn item in container operation on `CcbWorldApi`.
 Perform the tile has flag operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square position.
-  - `layer` (`string`, **required**): Tile layer selector ('terrain', 'furniture', 'any').
-  - `flag` (`string`, **required**): Native terrain or furniture flag name.
+    - `position` (`TripointCoord`, **required**): Absolute map-square position.
+    - `layer` (`string`, **required**): Tile layer selector ('terrain', 'furniture', 'any').
+    - `flag` (`string`, **required**): Native terrain or furniture flag name.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:CcbWorldApi.to_absolute -->
 #### `CcbWorldApi.to_absolute(position)` {#ccbworldapi-to_absolute}
@@ -18112,9 +18112,9 @@ Perform the tile has flag operation on `CcbWorldApi`.
 Perform the to absolute operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Reality-bubble map-square or submap position.
+    - `position` (`TripointCoord`, **required**): Reality-bubble map-square or submap position.
 - **Returns**
-  - `TripointCoord`: position Absolute position with the same scale.
+    - `TripointCoord`: position Absolute position with the same scale.
 
 <!-- ccb-lua-function:CcbWorldApi.to_bubble -->
 #### `CcbWorldApi.to_bubble(position)` {#ccbworldapi-to_bubble}
@@ -18122,9 +18122,9 @@ Perform the to absolute operation on `CcbWorldApi`.
 Perform the to bubble operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Absolute map-square or submap position.
+    - `position` (`TripointCoord`, **required**): Absolute map-square or submap position.
 - **Returns**
-  - `TripointCoord`: position Reality-bubble position with the same scale.
+    - `TripointCoord`: position Reality-bubble position with the same scale.
 
 <!-- ccb-lua-function:CcbWorldApi.transform_line -->
 #### `CcbWorldApi.transform_line(first, second, transform_id)` {#ccbworldapi-transform_line}
@@ -18132,11 +18132,11 @@ Perform the to bubble operation on `CcbWorldApi`.
 Perform the transform line operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `first` (`TripointCoord`, **required**): Absolute map-square start position.
-  - `second` (`TripointCoord`, **required**): Absolute map-square end position.
-  - `transform_id` (`GameId`, **required**): GameId&lt;ter_furn_transform&gt;.
+    - `first` (`TripointCoord`, **required**): Absolute map-square start position.
+    - `second` (`TripointCoord`, **required**): Absolute map-square end position.
+    - `transform_id` (`GameId`, **required**): GameId&lt;ter_furn_transform&gt;.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbWorldApi.transform_radius -->
 #### `CcbWorldApi.transform_radius(position, radius, transform, options)` {#ccbworldapi-transform_radius}
@@ -18144,12 +18144,12 @@ Perform the transform line operation on `CcbWorldApi`.
 Applies the registered native terrain/furniture transform across the radius. Weighted transform outcomes use the native RNG; the Platform call preserves that behavior.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Explicit absolute map-square center; actor selection is the caller's responsibility.
-  - `radius` (`integer`, **required**): Integer native radius from 0 through 60.
-  - `transform` (`GameId`, **required**): Valid GameId&lt;terrain_furniture_transform&gt;.
-  - `options` (`CcbWorldTransformRadiusOptions`, optional): Optional native delay and timed-event key.
+    - `position` (`TripointCoord`, **required**): Explicit absolute map-square center; actor selection is the caller's responsibility.
+    - `radius` (`integer`, **required**): Integer native radius from 0 through 60.
+    - `transform` (`GameId`, **required**): Valid GameId&lt;terrain_furniture_transform&gt;.
+    - `options` (`CcbWorldTransformRadiusOptions`, optional): Optional native delay and timed-event key.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbWorldTransformRadiusResult.
+    - `CcbResult`: result `value` is a CcbWorldTransformRadiusResult.
 
 <!-- ccb-lua-function:CcbWorldApi.vehicles -->
 #### `CcbWorldApi.vehicles(options)` {#ccbworldapi-vehicles}
@@ -18157,9 +18157,9 @@ Applies the registered native terrain/furniture transform across the radius. Wei
 Perform the vehicles operation on `CcbWorldApi`.
 
 - **Parameters**
-  - `options` (`CcbWorldVehicleQueryOptions`, optional): Value for options.
+    - `options` (`CcbWorldVehicleQueryOptions`, optional): Value for options.
 - **Returns**
-  - `table`: Detached bounded page of loaded vehicle handles and summaries.
+    - `table`: Detached bounded page of loaded vehicle handles and summaries.
 
 ### CcbWorldFindLocationOptions
 
@@ -18659,10 +18659,10 @@ Data structure for ccb zones api.
 Perform the at operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `position` (`TripointCoord`, **required**): Value for position.
-  - `options` (`CcbZoneListOptions`, optional): Value for options.
+    - `position` (`TripointCoord`, **required**): Value for position.
+    - `options` (`CcbZoneListOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbZoneListPage.
+    - `CcbResult`: result `value` is a CcbZoneListPage.
 
 <!-- ccb-lua-function:CcbZonesApi.contains -->
 #### `CcbZonesApi.contains(token, position)` {#ccbzonesapi-contains}
@@ -18670,10 +18670,10 @@ Perform the at operation on `CcbZonesApi`.
 Perform the contains operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `token` (`ZoneToken`, **required**): Value for token.
-  - `position` (`TripointCoord`, **required**): Value for position.
+    - `token` (`ZoneToken`, **required**): Value for token.
+    - `position` (`TripointCoord`, **required**): Value for position.
 - **Returns**
-  - `CcbResult`: result `value` is boolean.
+    - `CcbResult`: result `value` is boolean.
 
 <!-- ccb-lua-function:CcbZonesApi.create -->
 #### `CcbZonesApi.create(options)` {#ccbzonesapi-create}
@@ -18681,9 +18681,9 @@ Perform the contains operation on `CcbZonesApi`.
 Vehicle zones are read-only loaded-map views and cannot be created.
 
 - **Parameters**
-  - `options` (`CcbZoneCreateOptions`, **required**): Value for options.
+    - `options` (`CcbZoneCreateOptions`, **required**): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbZoneSnapshot.
+    - `CcbResult`: result `value` is a CcbZoneSnapshot.
 
 <!-- ccb-lua-function:CcbZonesApi.get -->
 #### `CcbZonesApi.get(token)` {#ccbzonesapi-get}
@@ -18691,9 +18691,9 @@ Vehicle zones are read-only loaded-map views and cannot be created.
 Perform the get operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `token` (`ZoneToken`, **required**): Value for token.
+    - `token` (`ZoneToken`, **required**): Value for token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbZoneSnapshot.
+    - `CcbResult`: result `value` is a CcbZoneSnapshot.
 
 <!-- ccb-lua-function:CcbZonesApi.list -->
 #### `CcbZonesApi.list(options)` {#ccbzonesapi-list}
@@ -18701,9 +18701,9 @@ Perform the get operation on `CcbZonesApi`.
 Perform the list operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `options` (`CcbZoneListOptions`, optional): Value for options.
+    - `options` (`CcbZoneListOptions`, optional): Value for options.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbZoneListPage.
+    - `CcbResult`: result `value` is a CcbZoneListPage.
 
 <!-- ccb-lua-function:CcbZonesApi.remove -->
 #### `CcbZonesApi.remove(token)` {#ccbzonesapi-remove}
@@ -18711,9 +18711,9 @@ Perform the list operation on `CcbZonesApi`.
 Perform the remove operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `token` (`ZoneToken`, **required**): Value for token.
+    - `token` (`ZoneToken`, **required**): Value for token.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbZoneRemoveResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
+    - `CcbResult`: result `value` is a CcbZoneRemoveResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
 
 <!-- ccb-lua-function:CcbZonesApi.rename -->
 #### `CcbZonesApi.rename(token, name)` {#ccbzonesapi-rename}
@@ -18721,10 +18721,10 @@ Perform the remove operation on `CcbZonesApi`.
 Perform the rename operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `token` (`ZoneToken`, **required**): Value for token.
-  - `name` (`string`, **required**): New bounded zone name.
+    - `token` (`ZoneToken`, **required**): Value for token.
+    - `name` (`string`, **required**): New bounded zone name.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbZoneMutationResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
+    - `CcbResult`: result `value` is a CcbZoneMutationResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
 
 <!-- ccb-lua-function:CcbZonesApi.set_enabled -->
 #### `CcbZonesApi.set_enabled(token, enabled)` {#ccbzonesapi-set_enabled}
@@ -18732,10 +18732,10 @@ Perform the rename operation on `CcbZonesApi`.
 Perform the set enabled operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `token` (`ZoneToken`, **required**): Value for token.
-  - `enabled` (`boolean`, **required**): Value for enabled.
+    - `token` (`ZoneToken`, **required**): Value for token.
+    - `enabled` (`boolean`, **required**): Value for enabled.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbZoneMutationResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
+    - `CcbResult`: result `value` is a CcbZoneMutationResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
 
 <!-- ccb-lua-function:CcbZonesApi.set_position -->
 #### `CcbZonesApi.set_position(token, start, finish)` {#ccbzonesapi-set_position}
@@ -18743,11 +18743,11 @@ Perform the set enabled operation on `CcbZonesApi`.
 Personal zones require relative map-square coordinates; all other kinds require absolute map-square coordinates.
 
 - **Parameters**
-  - `token` (`ZoneToken`, **required**): Value for token.
-  - `start` (`TripointCoord`, **required**): Value for start.
-  - `finish` (`TripointCoord`, **required**): Value for finish.
+    - `token` (`ZoneToken`, **required**): Value for token.
+    - `start` (`TripointCoord`, **required**): Value for start.
+    - `finish` (`TripointCoord`, **required**): Value for finish.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbZoneMutationResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
+    - `CcbResult`: result `value` is a CcbZoneMutationResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
 
 <!-- ccb-lua-function:CcbZonesApi.set_temporary_disabled -->
 #### `CcbZonesApi.set_temporary_disabled(token, disabled)` {#ccbzonesapi-set_temporary_disabled}
@@ -18755,10 +18755,10 @@ Personal zones require relative map-square coordinates; all other kinds require 
 Perform the set temporary disabled operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `token` (`ZoneToken`, **required**): Value for token.
-  - `disabled` (`boolean`, **required**): Value for disabled.
+    - `token` (`ZoneToken`, **required**): Value for token.
+    - `disabled` (`boolean`, **required**): Value for disabled.
 - **Returns**
-  - `CcbResult`: result `value` is a CcbZoneMutationResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
+    - `CcbResult`: result `value` is a CcbZoneMutationResult; vehicle tokens return error.code `unsupported_vehicle_mutation`.
 
 <!-- ccb-lua-function:CcbZonesApi.type -->
 #### `CcbZonesApi.type(id)` {#ccbzonesapi-type}
@@ -18766,9 +18766,9 @@ Perform the set temporary disabled operation on `CcbZonesApi`.
 Perform the type operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `id` (`GameId`, **required**): GameId&lt;zone&gt;
+    - `id` (`GameId`, **required**): GameId&lt;zone&gt;
 - **Returns**
-  - `CcbZoneTypeSnapshot`
+    - `CcbZoneTypeSnapshot`
 
 <!-- ccb-lua-function:CcbZonesApi.types -->
 #### `CcbZonesApi.types(options)` {#ccbzonesapi-types}
@@ -18776,9 +18776,9 @@ Perform the type operation on `CcbZonesApi`.
 Perform the types operation on `CcbZonesApi`.
 
 - **Parameters**
-  - `options` (`CcbZoneTypeListOptions`, optional): Value for options.
+    - `options` (`CcbZoneTypeListOptions`, optional): Value for options.
 - **Returns**
-  - `CcbZoneTypePage`
+    - `CcbZoneTypePage`
 
 ### HordeEntityToken
 

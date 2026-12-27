@@ -25,17 +25,17 @@ source_symbols: []
 source_queries:
 - 'kind: project_map'
 - 'kind: test_matrix'
-source_fingerprint: f02de46d381a4e928c79605d5afa99933d4ab3c3bb3f5e99878ea0893dc1f0ec
+source_fingerprint: 9af7f6cb1b7ed6017fcdf63c5fec7ad9f076118b4455b0c5e89bfefa8e943ee1
 authority: docs-explanation
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: ed1c9a9a36bff476f984dd150ce33ed5b03103627634277ca7c2cfe632618c9e
+translation_source_fingerprint: bdf567583c0f7176a9b73de5d9baf47c3f4ef7567866b54a252806f6044ec2d2
 prerequisites:
 - home
 depends_on: []
@@ -58,60 +58,78 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/project-map/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/project-map/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/AGENTS.md
 - path: ai/project-map.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/project-map.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/project-map.yml
 - path: ai/test-matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/test-matrix.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/test-matrix.yml
 - path: ai/generated-files.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/generated-files.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/generated-files.yml
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/CMakePresets.json
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.project-map%29%3A+&body=Document+ID%3A+architecture.project-map%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.project-map%29%3A+&body=Document+ID%3A+architecture.project-map%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 项目地图
+# 项目地图与仓库寻路指南
 
-项目地图（Project Map）回答三个核心问题：代码应改在哪里、哪些边界不能跨越、修改后运行哪一级验证。离线最小入口位于仓库根目录的 `AGENTS.md`，机器可读路由与验证矩阵位于 `ai/project-map.yml` 与 `ai/test-matrix.yml`。
+把这页当成仓库的“楼层索引牌”。它只回答三个最实际的问题：**你要改的东西放在哪、哪些目录不要乱动、改完先跑哪组检查。**
 
-## 仓库分层地图
+如果你只想看最精简的离线说明，直接打开仓库根目录的 `AGENTS.md`；机器读取的路由与测试清单位于 `ai/project-map.yml` 和 `ai/test-matrix.yml`。
 
-| 路径 | 所属层级 / 责任 | 规则与下一步 |
+## 1. 按“我想做什么”快速找目录
+
+| 你要做的事 | 去哪个目录 | 注意事项 |
 | --- | --- | --- |
-| `src/core/`、`src/protocol/` | **L0** 基础状态、前置声明与纯数据契约（`ChoiceSpec`、`WorldCommand`、`component_schema`、`actor_handle`） | 保持零外部游戏对象状态与零 UI 依赖；单文件 `<= 800` 行软上限 |
-| `src/sim/` | **L1** 纯模拟内核（`WorldRuntime`、`ContentDatabase`、`CommandDispatcher`、`ChoiceSession`、`TurnScheduler`、`WorldMutationLog`、`IScriptHookRegistry`、`sim_session`） | 严禁包含 `legacy_frontends/` 或系统 UI 头文件；必须可编译进 `ccb_sim` 与 `tests/standalone/` |
-| `src/domains/` | **L1** 19 个解耦游戏领域（`character/`、`items/`、`creatures/`、`map/`、`worldgen/`、`vehicles/`、`crafting/`、`combat/`、`dialogue/`、`missions/`、`camp/`、`computer/`、`movement/`、`npc/`、`savegame/`、`game/`、`iuse/`、`iexamine/`、`systems/`） | 显式传入 `(WorldRuntime&, ...)` 或宿主上下文，禁止使用 `g->`、`get_map()`、`avatar` 与阻塞弹窗 |
-| `src/activities/` | **L1** `player_activity`、`activity_actor` 与分片活动实现（`p1_*`、`p2_*`） | 交互决策经 `ChoiceSession` 提交，禁止直接调用 `uilist`/`popup` |
-| `src/scripting/lua_platform/` | **L2** `Lua Platform v1`（`sol2` 绑定、`ordered_data_session`、`LuaScriptHookAdapter`、代际检查 `game_handle`） | 唯一 Lua 运行时；同步更新 `data/lua/types/ccb_platform_v1.d.lua` 与 `tools/lua_api` 契约 |
-| `src/session/` | **L2** 运行会话与适配器（`live_sim_session`、`live_dialogue_session`、`dev_bridge`、`input_replay`、`multiplayer/mp_world_session`、`headless_main.cpp`） | 连接 L1 `sim_session` 与 L3/外部通道（MP、Zeus、MCP、回放） |
-| `src/legacy_frontends/` | **L3** 隔离的传统 UI 与渲染壳（`sdl/`、`imgui/`、`audio/`、`menus/`、`input/`、`render3d/`） | `CURSES`/`ImTui` 已冻结/退役；新前端严禁反向侵入 L1 领域逻辑 |
-| `src/` 根目录 | 冻结入口层（`main.cpp`、`item.h`、`version.cpp`、`version.cmake`、`resource.rc`） | 严禁回流大型游戏实现到 `src/` 根目录（上限 `<= 5` 文件） |
-| `data/lua/`、`tools/lua_api/` | Platform v1 类型声明、生成契约清单与 Mod SDK 工具 | 契约变动必须通过 `tools/lua_api` 单测 |
-| `data/core/`、`data/json/`、`data/mods/` | 引擎底层配置（UI/字体/颜色/键位）、被动静态 JSON 与内置 Lua Mod | EOC 已 100% 移除；新游戏行为全部使用 `require("ccb")` |
-| `tests/standalone/`、`tests/` | Tier 1 独立测试（`< 3s`）与 Tier 3 Catch2 核心集成测试 | 按三层测试金字塔由窄到宽运行 |
-| `tools/agent/`、`ai/` | 架构边界/链接墙/UI 阻塞/函数指标门禁及机器元数据 | 不得绕过门禁或手工编辑 `ai/generated-files.yml` 声明的产物 |
-| `CMakeLists.txt`、`CMakePresets.json`、`android/` | 唯一权威构建配置（`CMake + Ninja + CMakePresets.json` 与 Android Gradle） | 遗留 `Makefile`/`.vcxproj` 已退役；严禁扫描或提交 `obj-lua/` |
+| 修角色、物品、战斗、地图、载具、合成等玩法 | `src/domains/<领域名>/`（共 19 个领域） | 显式传入 `WorldRuntime&` 或上下文，别用全局变量或弹窗 |
+| 改持续多回合的活动（制作、修理、转移物品） | `src/activities/` | 需要玩家确认时走 `ChoiceSession`，别直接弹窗口 |
+| 改世界运行时、回合推进或命令分发 | `src/sim/` | 不能引用画面库头文件，需能独立编进测试程序 |
+| 改通用状态码或跨层消息格式 | `src/core/`、`src/protocol/` | 保持最底层纯洁，不依赖具体玩法 |
+| 给 Lua 增加新接口或修复脚本加载 | `src/scripting/lua_platform/` | 同步更新 `data/lua/types/ccb_platform_v1.d.lua` |
+| 改联机同步、输入回放、调试桥接或无头入口 | `src/session/` | 负责连接纯规则层与界面/外部工具 |
+| 改窗口绘制、菜单、着色器、输入与音效 | `src/legacy_frontends/` | 传统终端文字界面已冻结退役 |
+| 写 Mod 或查 Lua 类型提示 | `data/lua/`、`data/mods/`、`tools/lua_api/` | 新玩法统一写 `require("ccb")`，不再使用 EOC |
+| 查引擎底层配置或内置静态 JSON | `data/core/`、`data/json/` | 字体、颜色、键位和兼容静态数据放这里 |
+| 写快速单元测试或集成测试 | `tests/standalone/`、`tests/` | 先跑 `< 3` 秒的独立测试，再按需扩大范围 |
+| 查构建预设与安卓工程 | `CMakeLists.txt`、`CMakePresets.json`、`android/` | 日常开发以 CMake + Ninja 为准 |
+| 查架构检查脚本与项目元数据 | `tools/agent/`、`ai/` | 不要绕过检查，也别手改自动生成的文件 |
 
-## 跟踪一条行为的路径
+## 2. 两条必须守住的禁区
 
-1. 从可观察现象、领域名称、`WorldCommand` 类型、Lua API 符号或测试名出发。
-2. 用 `rg` 定位 `src/domains/<domain>/`、`src/sim/` 或 `src/scripting/lua_platform/` 中的声明与调用者；严禁扫描 `obj-lua/` 或整仓通读大文件。
-3. 对照 `ai/generated-files.yml` 检查是否存在对应生成器，只修改源契约而非手改产物。
-4. 遵循三层测试金字塔与 `tools/agent/` 静态门禁完成验证。
+1. **不要往 `src/` 根目录加新文件**：根目录只留入口和构建公共文件（如 `main.cpp`、`item.h`、`version.cpp`、`resource.rc`、`lang_stats.inc`、`prefix.h.in`、`version.cmake`）。新功能一律按职责放进 `src/domains/` 或对应分层目录。
+2. **绝对禁止扫描或提交 `obj-lua/` 与 `tests/obj-lua/`**：它们是历史本地编译残留目录，任何搜索、索引、修改或提交操作都必须避开。
 
-## 权威边界说明
+## 3. 遇到陌生问题时，4 步找到代码
 
-本页是导航地图，不是运行时契约本身：
+1. 先记下你看到的现象、Lua 函数名、命令类型或测试名。
+2. 用 `rg` 在 `src/domains/<领域名>/`、`src/sim/` 或 `src/scripting/lua_platform/` 里做小范围搜索，不要通读上千行的大文件，也不要扫 `obj-lua/`。
+3. 改之前查一下 `ai/generated-files.yml`，确认目标是不是生成器输出；如果是，改源文件再重新生成。
+4. 按“独立小测 → 无头校验/Lua 契约 → 完整集成测试”的顺序验证，并跑下面的元数据检查。
 
-- 运行时行为以 `src/`（含 `src/sim/`、`src/domains/`）与 `tests/` 为准；
-- 构建契约以 `CMakeLists.txt`、`src/CMakeLists.txt`、`CMakePresets.json` 与 CI workflow 为准；
-- API 契约以 `data/lua/types/ccb_platform_v1.d.lua`、`data/lua/reference/ccb_platform_api_v1.json` 与 `src/protocol/` 为准。
+## 4. 哪份文件说了算？
+
+本页是导航图，遇到冲突时以源码为准：
+
+- **实际运行行为**：看 `src/` 和 `tests/`。
+- **构建与打包规则**：看 `CMakeLists.txt`、`src/CMakeLists.txt`、`CMakePresets.json` 和 `.github/workflows/`（旧 `Makefile` 与 `.vcxproj` 仍用于现有 CI 矩阵任务，见[构建总览](../build/overview.md)）。
+- **Lua 与消息格式**：看 `data/lua/types/ccb_platform_v1.d.lua`、`data/lua/reference/ccb_platform_api_v1.json` 和 `src/protocol/`。
+
+## 5. 检查索引和脚本本身是否正常
 
 ```sh
 # validation: agent-context
 python3 tools/agent/check_project_metadata.py
 python3 -m unittest discover -s tools/agent -p 'test_*.py'
 ```
+
+- 第一条检查目录清单、测试矩阵和文档路由是否自洽。
+- 第二条运行检查工具自己的单元测试，确保门禁脚本没有被改坏。
+
+<details>
+<summary>19 个 `src/domains/` 子目录完整名单</summary>
+
+`camp/`、`character/`、`combat/`、`computer/`、`crafting/`、`creatures/`、`dialogue/`、`game/`、`iexamine/`、`items/`、`iuse/`、`map/`、`missions/`、`movement/`、`npc/`、`savegame/`、`systems/`、`vehicles/`、`worldgen/`。
+
+</details>

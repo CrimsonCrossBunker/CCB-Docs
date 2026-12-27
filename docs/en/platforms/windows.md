@@ -18,22 +18,21 @@ last_human_reviewer: Pending human review
 source_paths:
 - CMakePresets.json
 - .github/workflows/msvc-full-features.yml
-- doc/c++/COMPILING.md
 - build-scripts/MSVC.cmake
 source_symbols: []
 source_queries:
 - windows-x64
-source_fingerprint: 2bfa57d79840fe27622bf1d9d9c2fe5a47388ec0797adbb80ddc9a9a070f1e74
+source_fingerprint: ffbf246786edcda085acda6c36408821cb44a3e885f46ac647452037252ba151
 authority: build-config
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0d041a17d3cafee4a5a57d3aa8a5ac7894acc2dba06bcfc7ae00d6c8479fbaa3
+translation_source_fingerprint: 1d3cfa1bc4072ac40999852e6e64dacff93bde03bcdf01b28a828708d4f35429
 prerequisites:
 - platforms.matrix
 - build.overview
@@ -58,52 +57,59 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/windows/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/windows/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
 - path: .github/workflows/msvc-full-features.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/workflows/msvc-full-features.yml
-- path: doc/c++/COMPILING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/doc/c++/COMPILING.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/msvc-full-features.yml
 - path: build-scripts/MSVC.cmake
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/build-scripts/MSVC.cmake
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.windows%29%3A+&body=Document+ID%3A+platforms.windows%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/build-scripts/MSVC.cmake
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.windows%29%3A+&body=Document+ID%3A+platforms.windows%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Windows development
+# Windows Development: Pick Your Toolchain First
 
-Windows has two maintained compiler environments with different dependency, shell, path, and
-artifact behavior: MSYS2/MinGW and native MSVC/vcpkg. Choose one before diagnosing a build.
+Windows has three supported workflows: native **MSVC + `vcpkg`**, **MSYS2 / MinGW**, and **WSL2** for Linux-only checks. Each has a different shell, dependency model, and runtime DLL story, so pick one path before debugging any error.
 
-## Route selection
+## 1. Choose Your Path
 
-| Route | Contract entry | Strength | Main boundary |
+| Path | Preset | Best For | Key Trade-off |
 | --- | --- | --- | --- |
-| MSYS2/MinGW | `windows-x64` or `windows-tiles-sounds-x64` preset | Unix-like shell and Ninja | MSYS2 package/runtime DLL set |
-| MSVC/vcpkg | `windows-x64-msvc` or `windows-tiles-sounds-x64-msvc` preset | Matches the Windows CI compiler lane | Visual Studio, vcpkg triplet and configuration |
-| ClangCL | `windows-tiles-sounds-x64-clang-cl` preset | Compiler diagnostics/time traces | Inherits the MSVC/vcpkg dependency model |
+| [MSVC + `vcpkg`](msvc.md) | `windows-tiles-sounds-x64-msvc` | Matching Windows CI | Needs Visual Studio 2022 and static `vcpkg` |
+| ClangCL (MSVC variant) | `windows-tiles-sounds-x64-clang-cl` | Clang diagnostics & build profiling | Shares the MSVC/`vcpkg` dependency stack |
+| [MSYS2 / UCRT64](msys2.md) | `windows-dev-fast` / `windows-tiles-sounds-x64` | Unix-style shell and Ninja | Uses UCRT64 packages and runtime DLLs |
+| [WSL2](wsl.md) | Linux presets (e.g., `dev-headless`) | Fast Linux simulation on Windows | Produces Linux binaries, not Windows packages |
 
-Use `CMakePresets.json`, `.github/workflows/msvc-full-features.yml`, and the applicable toolchain
-files as authority. Legacy compilation prose is context, not proof that a package or command is
-still supported.
+> Legacy terminal presets `windows-x64` and `windows-x64-msvc` target retired `CURSES` builds—do not use them for everyday work. `CMakePresets.json` and `.github/workflows/msvc-full-features.yml` are the source of truth.
 
-## Shared checklist
+## 2. Quick Preset and Test Check
 
-1. Name the shell: PowerShell, cmd, MSYS2 MinGW64, or another environment.
-2. Name architecture, compiler, generator, preset, configuration, SDL version, tiles/sound,
-   localization, tests, and static/dynamic linking.
-3. Keep source and build paths short enough for the selected tools and quote paths with spaces.
-4. Run the preset's configure and build stages in the same environment.
-5. Test the packaged directory, not only an executable beside development DLLs.
+Inside your chosen environment, list presets and configure (see the sub-pages above for dependency setup):
 
-## Artifacts and diagnostics
+```sh
+# validation: cmake-configure
+cmake --list-presets
+cmake --preset windows-tiles-sounds-x64-msvc
+```
 
-Do not commit Visual Studio output, vcpkg installations, local CMake user presets, DLL staging,
-PDBs, crash dumps, or credentials. PDBs, logs, package manifests, and dumps can be uploaded as
-restricted CI/release artifacts when needed for diagnosis.
+Run tests from the **same** environment once built:
 
-## Cross-platform boundary
+```sh
+# validation: cpp-tests
+ctest --preset windows-tiles-sounds-x64-msvc --output-on-failure
+```
 
-Windows path encoding, console/SDL input, DLL discovery, and renderer recovery differ from
-Linux. A WSL build is a Linux binary and does not validate native Windows packaging.
+## 3. Five-Point Checklist
+
+1. Name your shell explicitly (PowerShell, `cmd`, or MSYS2 UCRT64).
+2. Configure and build in the same shell—never mix them.
+3. Keep paths short (e.g., `C:\dev\CCB`) and quote paths containing spaces.
+4. Test the packaged folder, not only the binary sitting next to dev DLLs.
+5. Report architecture, compiler, preset, configuration (`Debug`/`RelWithDebInfo`/`Release`), SDL3/sound/localization, and static vs dynamic linking.
+
+## 4. Hygiene and Cross-Platform Limits
+
+Do not commit Visual Studio output, `vcpkg` trees, local CMake user presets, staged DLLs, PDBs, crash dumps, or credentials. Keep PDBs paired with the exact crashing commit when diagnosing bugs.
+
+Windows path encoding, input handling, DLL discovery, and renderer recovery differ from Linux—a passing WSL build never verifies native Windows packaging.

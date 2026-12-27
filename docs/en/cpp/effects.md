@@ -24,17 +24,17 @@ source_paths:
 source_symbols:
 - class effect_type
 source_queries: []
-source_fingerprint: 8b7f5a62ec7fd51e2771e017bd164975e1de97f74dd39b7a883b10d00289e71a
+source_fingerprint: d28c75aa510b963ca041583bd2d8939d424592aaf6e75cec7d9c87fb5765f84d
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 068c50a2c8ecd72c1fa95e0cb7a2f0be5d5cac2483899d1c2f01b46b309c35df
+translation_source_fingerprint: e1bf8e02e93d641c6946706971e6710c80159cdb917b780bbb4aad9560e8b2c3
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -58,57 +58,55 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/effects/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/effects/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/character/effect.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/effect.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/effect.h
 - path: src/domains/character/effect.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/effect.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/effect.cpp
 - path: src/domains/character/effect_source.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/effect_source.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/effect_source.cpp
 - path: tests/effect_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tests/effect_test.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.effects%29%3A+&body=Document+ID%3A+cpp.effects%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/effect_test.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.effects%29%3A+&body=Document+ID%3A+cpp.effects%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Effects subsystem
 
-## Responsibilities
+## What it does (in 3 sentences)
 
-The effect subsystem (`src/domains/character/effect*`) defines timed condition prototypes (`effect_type`) and per-`Creature` active instances: duration, signed intensity, body-part scope, `effect_source` provenance, stat modifiers, immunities, periodic updates, messaging, and `effect_migration`.
+Think of Effects as "timed status cards" pinned to a creature: whether it is bleeding, poison, painkillers, or a custom buff, each card records which body part it affects, its intensity stack, how long it lasts, and what caused it (`effect_source`).
+Every turn the engine steps through those cards to decay timers, fire periodic behavior, check immunities, and remove expired entries.
+If you only want to add a buff or timed trigger from Lua, start with the [active items, buffs, and tasks cookbook](../api/lua/v1/cookbook/active-items-buffs-and-tasks.md); read here when changing intensity rules, immunities, or source attribution in C++.
 
-## Entry points
+## Common tasks and source entry points
 
-- Core & splits: `src/domains/character/effect.h`, `src/domains/character/effect.cpp`, `src/domains/character/effect_split_modifiers.cpp`, `effect_split_query.cpp`
-- Source & periodic handling: `src/domains/character/effect_source.{h,cpp}`, `src/domains/character/char_effects.cpp`, `src/domains/creatures/creature_effects.cpp`, `src/domains/systems/player_hardcoded_effects*.cpp`
+- **Inspect effect definitions and stat modifiers**: core logic lives in `src/domains/character/effect.h`, `effect.cpp`, `effect_modifiers.cpp`, and `effect_query.cpp` (`effect_type` prototypes and `effect` instances).
+- **Trace effect sources or per-turn updates**: attribution lives in `src/domains/character/effect_source.{h,cpp}`; per-turn stepping lives in `src/domains/character/char_effects.cpp` and `src/domains/creatures/creature_effects.cpp`; built-in hardcoded effects are split across `src/domains/systems/player_hardcoded_effects.cpp`, `player_hardcoded_effects_environmental.cpp`, and `player_hardcoded_effects_systemic.cpp`.
+- **Use effects from Lua**: define prototypes with `ccb.content.EffectType`, modify runtime state with `ccb.services.effects` (`add`, `get`, `has`, `update`, `adjust_intensity`, `remove`), and schedule periodic logic with `ccb.tasks` and `ccb.runtime.on` on `"game:character_gains_effect"`.
 
-## Data ownership
+## Key rules and pitfalls
 
-Immutable `effect_type` definitions live in static registries. Each `Creature` (`Character` or `monster`) owns its `effects_map`; each `effect` instance references its prototype and owns duration, intensity, body-part key, and `effect_source`.
+- **Preserve zero-duration and signed-intensity semantics**: native rules intentionally support zero-duration and signed intensities. Do not clamp intensity to a minimum of `1` in intermediate helpers or you will break native and Lua parity.
+- **Respect type caps**: stacking and duration extensions must obey `maximum_intensity` and `maximum_duration` on `effect_type`.
+- **Erase safely while iterating**: removing expired or immune effects from `effects_map` mid-loop must never invalidate active iterators.
+- **Register renamed IDs in `effect_migration`**: keep the migration graph in `src/domains/character/effect.h` acyclic so older saves upgrade cleanly via `find_migration`.
+- **No legacy EOC triggers**: scripted reactions use `"game:character_gains_effect"` and `ccb.tasks` instead of EOC.
 
-## Dependencies
+## Engineering details (persistence / performance / verification)
 
-Depends on static IDs, body parts, damage/stat modifiers, `event_bus`, `WorldMutationLog`, immunity checks, and per-turn processing. **EOC has been removed**; scripted reactions use the Lua Platform v1 event `"game:character_gains_effect"` and `ccb.tasks`.
+### Ownership, dependencies, and lifecycle
 
-## Lifecycle
+- **Ownership**: immutable `effect_type` definitions live in static registries. Each `Creature` (`Character` or `monster`) owns its `effects_map`, where each `effect` references its prototype and owns duration, intensity, body-part key, and `effect_source`.
+- **Dependencies**: static IDs, body parts, damage/stat modifiers, the event bus, `WorldMutationLog`, immunity checks, and per-turn stepping.
+- **Lifecycle**: types load and finalize -> runtime code or `ccb.services.effects.add` attaches/refreshes instances (emitting `character_gains_effect`) -> `Creature::process_effects` ticks each turn -> expiration, immunity, or explicit removal cleans them up.
 
-Types load and finalize; instances are added/refreshed natively or via `ccb.services.effects.add`, ticked per turn in `Creature::process_effects`, and cleaned up cleanly on expiration, immunity, or explicit removal (preserving zero-duration and signed-intensity native semantics).
+### Persistence and performance
 
-## Invariants
+- **Persistence**: `effect` instances and `effect_source` serialize with their owning creature under `src/domains/savegame/`. Give new fields safe defaults and add `effect_migration` entries for renamed IDs.
+- **Performance**: every active creature steps its effects each turn, so cost must scale with active instances rather than repeating registry lookups or rebuilding map state.
 
-- Type IDs and body-part IDs resolve cleanly; intensity and duration respect type bounds (`maximum_intensity`, `maximum_duration`).
-- Removing an effect mid-iteration never invalidates `effects_map` traversal.
-- `effect_migration` graphs remain acyclic and upgrade old saves reliably.
-
-## Extension points
-
-Author new effect types and periodic behaviors in **Lua Platform v1** (`ccb.content.EffectType`, `ccb.services.effects`, `ccb.tasks`, `ccb.runtime.on`); keep native effect rules in focused files under `src/domains/character/` or `src/domains/systems/`.
-
-## Serialization
-
-`effect` instances and `effect_source` serialize with their owning `Creature` / `Character` in `src/domains/savegame/`. Provide legacy defaults for new fields and `effect_migration` entries for renamed IDs.
-
-## Validation
+### Verification
 
 ```sh
 # validation: cpp-tests
@@ -119,10 +117,9 @@ ctest --test-dir out/standalone --output-on-failure -R "periodic_effect_engine"
 python3 tools/json_api/generate_contracts.py --check
 ```
 
-## Performance
+<details>
+<summary>CCB differences from upstream</summary>
 
-Every active `Creature` processes effects each turn; keep work proportional to active instances and avoid repeated registry lookups or map-wide rebuilds.
+CCB removed EOC effect coupling, split effect code into focused modules under `src/domains/character/`, `src/domains/creatures/`, and `src/domains/systems/`, and preserved exact signed-intensity, zero-duration, and per-part snapshot semantics in Lua Platform v1.
 
-## CCB differences
-
-CCB removed EOC effect triggers, modularized effect logic across `src/domains/character/` and `src/domains/creatures/`, and exposed exact signed-intensity/zero-duration and per-part snapshot semantics in Lua Platform v1.
+</details>

@@ -21,17 +21,17 @@ source_paths:
 source_symbols: []
 source_queries:
 - Experimental Release
-source_fingerprint: 9b918f82112a662be47c58bb3000b480f8061242242ffbe820c702729ba5f321
+source_fingerprint: 933c3ed0155a9c157a56a2eb8afee68a6bae92736736b8e0efccf03dcbe611e4
 authority: build-config
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: aa8a5894a151ee7b33547111c1a67dcc2f76beb3da7f649321cadcbcd3bda7d8
+translation_source_fingerprint: 184a4bb443aa91bb98e7fd12180097c85120765c18b46b4fbdf1412f4eca19e4
 prerequisites:
 - platforms.matrix
 - validation.testing
@@ -59,59 +59,54 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/operations/packaging/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/operations/packaging/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: .github/workflows/release.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/workflows/release.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/release.yml
 - path: .github/workflows/release-android-bundle.yaml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/workflows/release-android-bundle.yaml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/release-android-bundle.yaml
 - path: build-scripts/windist.ps1
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/build-scripts/windist.ps1
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/build-scripts/windist.ps1
 - path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/Makefile
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28operations.packaging%29%3A+&body=Document+ID%3A+operations.packaging%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/Makefile
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28operations.packaging%29%3A+&body=Document+ID%3A+operations.packaging%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # 打包
 
-packaging 把 executable 与离开开发 checkout 运行所需的准确 data、graphics、translation、
-shader、library、license、launcher/support file 和平台 metadata 组装起来。编译成功不等于
-package 成功。
+打包不只是把代码编译出来：它要把可执行程序，连同脱离开发环境后运行所需的全部数据、图块、翻译、着色器、动态库、许可证、启动器与平台元数据组装在一起。**编译通过不等于打包成功。**
 
 ## 权威入口
 
-使用当前 release workflow、`Makefile` install/package target、Gradle Android bundle task
-和 `build-scripts/` 平台 helper。`build-scripts/windist.ps1` 拥有 Windows distribution
-staging；Android Gradle 拥有 APK/AAB 内容；release job 拥有最终 artifact 名与上传。
+- 发布流水线：`.github/workflows/release.yml` 与 `.github/workflows/release-android-bundle.yaml`（控制最终包名、依赖与上传）。
+- Windows 打包脚本：`build-scripts/windist.ps1`（组装 `bindist/` 并压缩成 `Cataclysm-Cleanwater-Bomb.zip`）。
+- Linux / macOS 打包目标：`Makefile` 中的 `bindist` 与 `install` 目标；Android 包体（APK / AAB）由 `android/` 下的 Gradle 任务生成。
 
-## 可复现输入
+## 打包前要确认的输入
 
-记录 source commit/tag、toolchain/dependency revision、feature flag（tiles/headless、`CURSES` 已退役、SDL3、
-sound、localization、Lua）、architecture/ABI、build type、translation artifact、shader artifact
-与 asset source。不能从不干净开发目录随意捡文件打包。
+不要直接从平时改代码的脏目录里随手挑文件打包。每次打包前应记录清楚：源码提交或标签、编译器与依赖版本、功能开关（图形版或无头版，旧 `CURSES` 界面已退役；SDL3、音效、多语言、Lua）、目标架构或 ABI、构建类型，以及随包使用的翻译产物、着色器产物与图块资源来源。
 
-## 平台检查
+## 分平台检查清单
 
-- Linux：检查 dynamic dependency/预期 static set、data path、executable bit、desktop/icon
-  metadata 与 archive extraction；
-- Windows：在无 developer `PATH` 环境测试，检查 DLL/PDB pairing 与 path case/encoding；
-- Android：检查 variant/ABI、manifest、asset/native library、version code/name、signature、
-  install/upgrade 与真机启动。
+- **Windows（`build-scripts/windist.ps1`）**：
+  - 确认已带上 `cataclysm-tiles.exe`、`zzip.exe`、`ccb_bevy_ecs_coop.dll`（缺此文件脚本会直接中止）。
+  - 确认已收集 `mpg123` 系列 DLL（`libmpg123` / `out123` / `syn123`）以及对应的 `LICENSE-mpg123.txt`，否则缺少 MP3 播放支持或违反 LGPL 授权要求。
+  - 确认已拷入 `lang/mo`、`data`、`doc`、`gfx`、`LICENSE.txt`、`LICENSE-OFL-Terminus-Font.txt`、`README.md`、`VERSION.txt`，并按脚本清理不需要随游戏分发的 `data/cache`、`data/mods/TEST_DATA`、`data/lua/reference`、`data/lua/types`、`data/reference`、`data/screenshots`。
+  - 在没有开发者 `PATH` 环境变量的干净机器上启动测试，检查 DLL 与 PDB 调试符号是否配对、路径大小写和编码是否正常。
+- **Linux**：
+  - 核对动态库依赖（或预期的静态库集合）、数据目录位置、可执行权限、桌面图标元数据以及压缩包解压后的目录结构。
+  - 确认随包带齐着色器（`.spv` / `.dxil` / `.msl`）与翻译文件 `.mo`（`release.yml` 在构建前会校验它们是否为空或缺失）。
+- **macOS**：
+  - 核对通用包（`x64` 与 `arm64`）架构完整性、应用包内数据/着色器/翻译路径、可执行权限以及签名或公证状态。
+- **Android**：
+  - 核对构建变体与 ABI、应用清单、资源与原生库、版本号与版本名、签名状态、全新安装与覆盖升级，以及真机能否正常启动。
 
-## Smoke test
+## 打包后的冒烟测试
 
-解压/安装到干净位置，启动，创建/读取 world，验证 JSON/Mod loading、目标 build 的 Lua API、
-translation、font、tiles、sound、shader variant、save/write path 与干净 shutdown；明确报告
-每个有意省略 feature。
+把打好的包解压或安装到**全新目录**后，按顺序检查：能否正常启动 -> 创建并读取一个新世界 -> JSON 与 Mod 加载正常 -> 目标版本对应的 Lua 接口可用 -> 翻译、字体、图块、声音和着色器正常 -> 存档写入位置正确 -> 正常退出无报错。任何有意省略的功能都要如实写明。
 
-## 安全与许可证
+## 安全、许可证与产物政策
 
-signing key、password、service token 与 local certificate 留在 tracked file/log 外。包含所需
-license/attribution 与 source/commit reference。对最终 artifact 扫描意外 credential/本地
-path，不能只检查源码 checkout。
-
-## Artifact 政策
-
-除非 checked generated-file policy 明确规定，不提交 package、build directory、symbol 或
-生成 shader/translation output。package 与匹配 symbol 作为 CI/release artifact 上传，并
-记录 retention/restore。
+- 签名密钥、密码、服务令牌和本地证书绝不能放进仓库文件或日志。
+- 最终包里必须带齐所需的许可证和归属声明（以及对应的源码提交参考）；上线前应直接扫描打包后的最终文件，而不只是检查源码目录，以防混入凭据或本机绝对路径。
+- 除非主仓库的生成文件规则明确要求，否则不要把安装包、构建目录、调试符号或生成的着色器/翻译文件提交进 Git；安装包与配套符号表统一作为 CI 或发布阶段的构建产物保存，并记录保留期与恢复方式。

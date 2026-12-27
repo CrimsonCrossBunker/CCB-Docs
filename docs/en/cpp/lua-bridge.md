@@ -40,17 +40,17 @@ source_symbols:
 source_queries:
 - PROPERTIES LANGUAGE C
 - '#define SOL_BUILD_CXX_MODE 1'
-source_fingerprint: a0d01438bd9421c37cc31054c4efcc50ffe5162bfffab98b175799c2d290c7c3
+source_fingerprint: e88a62d2c048550b00730a4268177d039909b8d919783aaa7b32779cb9d59907
 authority: api-contract
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e1431f261a4ad9b2299a83e884298287ef638f165ed5a19df6998cad92138237
+translation_source_fingerprint: cb4d8dca255650f87e27809643399b381196ab24de93824b4d0e912481df403e
 prerequisites:
 - cpp.mod-loading
 depends_on:
@@ -74,97 +74,99 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/cpp/lua-bridge/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/cpp/lua-bridge/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/CMakeLists.txt
 - path: src/lua/CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/lua/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/lua/CMakeLists.txt
 - path: src/sol/config.hpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sol/config.hpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sol/config.hpp
 - path: src/sim/scripting/script_hook_registry.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/scripting/script_hook_registry.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/scripting/script_hook_registry.h
 - path: src/sim/scripting/domain_script_port.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/scripting/domain_script_port.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/scripting/domain_script_port.h
 - path: src/scripting/lua_platform/lua_platform_loader.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_loader.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_loader.h
 - path: src/scripting/lua_platform/lua_platform_runtime.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_runtime.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_runtime.h
 - path: src/scripting/lua_platform/lua_platform_handle.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_handle.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_handle.h
 - path: src/scripting/lua_platform/lua_script_hook_adapter.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_script_hook_adapter.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_script_hook_adapter.h
 - path: data/lua/LUA_FIRST_PLATFORM.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/LUA_FIRST_PLATFORM.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/LUA_FIRST_PLATFORM.md
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
 - path: tools/lua_api/check_cmake_contract.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/lua_api/check_cmake_contract.py
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.lua-bridge%29%3A+&body=Document+ID%3A+cpp.lua-bridge%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/lua_api/check_cmake_contract.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28cpp.lua-bridge%29%3A+&body=Document+ID%3A+cpp.lua-bridge%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Native Lua Bridge
 
-**Lua Platform v1 (`require("ccb")`)** is CCB's sole supported scripting runtime, loader, state model, and mod boundary. Both EOC (`effect_on_condition`) and retired v5 surfaces have been removed. Native bridge code lives strictly in **L2 (`src/scripting/lua_platform/`)** and decouples from the L1 simulation kernel through **callback inversion ports (`IScriptHookRegistry` and `IDomainScriptPort`)**.
+## What it does (in 3 sentences)
 
----
+This layer is the adapter between CCB's C++ simulation core and **Lua Platform v1 (`require("ccb")`)**. It lets the simulation stay completely free of Lua headers while safely forwarding item uses, mapgen calls, and game events to Mod scripts when enabled. You do not need to edit this layer to write Lua Mods, but this is the main map for debugging script crashes, hot reload, or new native bindings.
 
-## 1. L1 -> L2 Callback Inversion Boundary
+> Legacy `game.*`, v5 script APIs, and EOC (`effect_on_condition`) are completely retired; `require("ccb")` is the sole supported runtime.
 
-To allow L1 `ccb_sim` and Tier 1 `tests/standalone/` targets to compile and pass without linking Lua or `sol2`, core simulation never calls into `src/scripting/` directly:
+## Common tasks and source entry points
 
-- **L1 abstract ports (`src/sim/scripting/`)**:
-  - `IScriptHookRegistry` and `NullScriptHookRegistry` (`script_hook_registry.{h,cpp}`): defines `has_hook`, `invoke_item_use`, `invoke_mapgen_hook`, `invoke_event_hook`, and `dispatch_script_event_hook`.
-  - `IDomainScriptPort` (`domain_script_port.{h,cpp}`): exposes pure C++ value interfaces for item use, spells, dialogue predicates/actions/lines, and task callbacks.
-- **L2 concrete adapters (`src/scripting/lua_platform/`)**:
-  - `LuaScriptHookAdapter` and `LuaDomainScriptPortAdapter` (`lua_script_hook_adapter.{h,cpp}`, `lua_script_hook_adapter_ext.cpp`) implement the L1 ports.
-  - Startup and `ccb_headless` initialization call `mount_lua_script_hook_registry(&rt)` to bind Lua dispatch onto `WorldRuntime`, and teardown calls `unmount_lua_script_hook_registry(&rt)` + `lua_platform::shutdown()`.
-  - The static synchronous hook catalog is split into `src/scripting/lua_platform/rt_hooks/hook_specs.cpp` and adds the observe-only **`on_monster_upgraded`** hook (fired after each in-place `monster::try_upgrade()` type change with `monster`, `from_type`, `to_type`, `position`, and `reason`, while preserving native `services.variables`).
+Follow these **5 steps** to trace any C++ <-> Lua interaction:
 
----
+| Step | What you are tracing | First two files to open |
+| --- | --- | --- |
+| 1. Core callback interfaces | How pure C++ code asks for optional script hooks | `src/sim/scripting/script_hook_registry.h`, `src/sim/scripting/domain_script_port.h` |
+| 2. Script-layer adapter mounting | How Lua plugs into and detaches from the runtime | `src/scripting/lua_platform/lua_script_hook_adapter.{h,cpp}`, `lua_script_hook_adapter_ext.cpp` |
+| 3. Two-stage loading & isolated VMs | Where static data vs. runtime scripts run and reload | `src/scripting/lua_platform/lua_platform_loader.{h,cpp}`, `loader/mod_lifecycle.cpp` |
+| 4. Generation-safe handles & values | How Lua manipulates actors/items without raw pointers | `src/scripting/lua_platform/lua_platform_handle.{h,cpp}`, `lua_platform_values.{h,cpp}` |
+| 5. Unified C ABI & CMake rules | How desktop, headless, and Android link Lua identically | `src/lua/CMakeLists.txt`, `src/sol/config.hpp`, `src/CMakeLists.txt` |
 
-## 2. Two-Stage Loading & Isolated VM Model
+### 1) Core callback interfaces (zero Lua dependency)
+- `IScriptHookRegistry` and `NullScriptHookRegistry` (`src/sim/scripting/script_hook_registry.h`): declare `has_hook`, `invoke_item_use`, `invoke_mapgen_hook`, `invoke_event_hook`, and `dispatch_script_event_hook`.
+- `IDomainScriptPort` (`src/sim/scripting/domain_script_port.h`): exposes plain-C++ value interfaces for item use, spells, dialogue conditions/actions/text, and tasks so `ccb_sim` and standalone tests build without Lua.
 
-1. **Ordered static data stage (`ordered_data_session`)**:
-   `src/scripting/lua_platform/lua_platform_loader.cpp` executes `load_core_content()` and mod `*.data.lua` files inside a shared ordered Lua 5.4 VM, registering immutable prototypes via `ccb.content.*` alongside bytecode (`flush_bytecode_cache`) and static FlexBuffer caches (`flush_static_fb_cache`).
-2. **Per-mod isolated runtime `lua_State`**:
-   `prepare_mods` / `commit_prepared_mods` creates one isolated `lua_State` per active mod, installs a package-local `package.loaded["ccb"]` table, and enables full Lua 5.4 stdlib and native module loading under the trusted-code policy (no capability sandbox and **no global `game` table**). Load failures trigger candidate rollback.
-3. **Reloading & console boundaries**:
-   `src/scripting/lua_platform/loader/mod_lifecycle.cpp` supports replacing script handlers in-place while rejecting reentrant reloads and requiring a restart if static definitions change.
-   - **Console & runtime health**: `execute_console()` in `src/scripting/lua_platform/loader/mod_console.cpp` captures raw `print(...)` output (64 KiB cap, restored on scope exit; on script error `output` stays empty while `error` includes captured prints and traceback) and expands non-cyclic nested tables without invoking metamethods (depth <= 2, at most 20 raw fields per table). `lua_platform_loader.h` exposes read-only `collect_runtime_stats()` (memory, handlers, hooks, pending persistent tasks) and call-stack-guarded `run_lua_gc()`.
-   - **Always-on Lua error log & non-blocking alerts**: `src/scripting/lua_platform/lua_error_reporter.{h,cpp}` routes loader, hook, dialogue, task, and `rt_hooks/` callback/contract errors through `call_protected_with_traceback` / `report_lua_error` into the always-on, thread-safe `debug_menu::lua_error_log` (owned by `debug_capture`) with dedup counts and full Lua tracebacks; `debug_capture::hook_trace_entry` records `error` and emits it in JSONL when non-empty. `LUA_ERROR_NOTIFY` (`popup` / `notice` / `silent`) controls in-game surfacing and never blocks headless, `test_mode`, capture-mode, or worker-thread execution.
+### 2) Script-layer adapter mounting
+- `LuaScriptHookAdapter` and `LuaDomainScriptPortAdapter` implement both interfaces in L2.
+- `WorldRuntime` startup calls `mount_lua_script_hook_registry(&rt)`; shutdown calls `unmount_lua_script_hook_registry(&rt)` and `lua_platform::shutdown()`.
+- Static synchronous hook specs live in `src/scripting/lua_platform/rt_hooks/hook_specs.cpp`, including the read-only `on_monster_upgraded` observer hook (fired after `monster::try_upgrade()` with `monster`, `from_type`, `to_type`, `position`, and `reason`, preserving native variables).
 
----
+### 3) Two-stage loading and isolated VMs
+- **Stage 1 (static data)**: `load_core_content()` and `ordered_data_session` run `*.data.lua` inside a shared ordered Lua 5.4 VM, writing immutable definitions into native registries with optional bytecode (`flush_bytecode_cache`) and static FlexBuffer (`flush_static_fb_cache`) caches.
+- **Stage 2 (runtime scripts)**: `prepare_mods` / `commit_prepared_mods` create a fresh `lua_State` per enabled Mod, inject `package.loaded["ccb"]` (no global `game` table), and roll back the entire candidate batch on any error.
+- **Hot reload & console**: `loader/mod_lifecycle.cpp` (`reload_active_mods()`) allows swapping runtime registrations only when the static content fingerprint is unchanged and no Lua call stack is active. `loader/mod_console.cpp` (`execute_console()`) captures up to `64 KiB` of `print(...)` output and safely expands non-cyclic tables (depth ≤ 2, ≤ 20 raw fields per table) without invoking metamethods.
+- **Health stats & error logging**: `collect_runtime_stats()` reports Lua memory, handler/hook counts, and pending persistent tasks; `run_lua_gc()` runs GC safely outside active call stacks; `lua_error_reporter.{h,cpp}` feeds the thread-safe `debug_menu::lua_error_log` with deduplication counts and full tracebacks.
 
-## 3. Generation-Checked Handles (`game_handle`) & Bounded Values
+### 4) Generation-safe handles and bounded values
+- Dynamic objects (creatures, characters, NPCs, monsters, items, vehicles, camps) are always wrapped in `game_handle` — raw C++ pointers are never exposed. Every lookup checks runtime generation, world generation, and per-entity identity generation (`item_identity_generation_`, `vehicle_identity_generation_`, `npc_lifetime`). Destruction or in-place transforms call `retire_*_handle_identity` immediately.
+- Return values use `make_game_value_result` / `make_game_error_result` (`CcbResult`). Structured tables are copied via `lua_platform_values.{h,cpp}` with cycle and size checks.
+- Verified recent fixes and alignments:
+  - **Stale item talkers**: `rt_hooks/event_bridge.cpp` (`platform_talker_to_lua()`) returns `nil` when `talker.get_const_item()` is non-null but `location->get_item() == nullptr`.
+  - **No cold overmap generation on queries**: `overmap/overmap_queries.cpp` (`overmap_matches_location_near()` / `overmap_is_camp()`) uses `overmapbuffer::ter_existing()` instead of `ter()`.
+  - **Character script state output**: `lua_platform_state.cpp` writes encoded Mod state with `JsonOut::write_raw_value()`.
+  - **Canvas frame rate & input**: `ccb.presentation.canvas` supports `options.fps` (integer `15..120`, default `60`) plus `key_down(key)`, `key_pressed(key)`, and `mouse()`.
+  - **LuaLS method parity**: `GameHandle:locator()`, `UnitValue:value(unit)`, `UnitValue:is_integral()`, and `TimeDuration:value(unit)` use colon method signatures matching `sol2`.
 
-- **Zero raw pointers (`src/scripting/lua_platform/lua_platform_handle.{h,cpp}`)**:
-  Every dynamic entity (`Creature`, `Character`, `npc`, `monster`, `item`, `vehicle`, `basecamp`) crosses the Lua boundary wrapped in `game_handle`, validated against `runtime_generation`, `world_generation`, and entity-specific identity generations (`item_identity_generation_`, `npc_lifetime`, `vehicle_identity_generation_`, `camp_handle_identity_state`). Destruction, unloading, or in-place item transforms call `retire_*_handle_identity` immediately so stale handles fail cleanly.
-- **Result envelopes & copies**: `make_game_value_result` and `make_game_error_result` construct `CcbResult` tables; `lua_platform_values.{h,cpp}` deep-copies structured values while enforcing cycle and size bounds.
-- **Invalid item talker fallback**: In `platform_talker_to_lua()` (`src/scripting/lua_platform/rt_hooks/event_bridge.cpp`), when `talker.get_const_item()` returns a non-null `item_location *` whose `get_item()` is `nullptr` (for example, an item relocated or invalidated before the callback runs), the bridge returns Lua `nil` instead of dereferencing null or falling through to a bogus detached `topic` snapshot.
-- **Non-generating overmap queries (`src/scripting/lua_platform/overmap/overmap_queries.cpp`)**: `overmap_matches_location_near()` and `overmap_is_camp()` inspect `overmapbuffer::ter_existing()` instead of `ter()`, ensuring Lua queries do not trigger cold synchronous overmap generation (ungenerated OMT tiles evaluate as non-matching).
-- **Character script state serialization (`src/scripting/lua_platform/lua_platform_state.cpp`)**: `character_script_state::serialize()` serializes persistent mod state objects via `JsonOut::write_raw_value()` rather than accessing `JsonOut::get_stream()` directly.
-- **LuaLS method signature alignment (`data/lua/types/ccb_platform_v1.d.lua`)**: `GameHandle:locator()`, `UnitValue:value(unit)`, `UnitValue:is_integral()`, and `TimeDuration:value(unit)` are declared and exported in `data/lua/reference/ccb_platform_api_v1.json` as method function signatures matching their native `sol2` bindings.
-- **Canvas frame rate and per-frame input snapshots (`ccb.presentation.canvas` / `PlatformCanvasContext`)**: Adds `options.fps` (up to a 60 FPS frame loop) and per-frame input queries `key_down(key)`, `key_pressed(key)`, and `mouse()` (returning `PlatformCanvasMouseState`) for interactive native canvas scripts.
+### 5) Unified C ABI and CMake contract
+- Desktop, headless, and Android (`android/app/jni/CMakeLists.txt`) compile `src/lua/*.c` with a strict Lua C ABI:
+  - `src/lua/CMakeLists.txt` sets `PROPERTIES LANGUAGE C` on `LUA_SOURCES` and configures `LUA_BUILD_AS_DLL` / `LUA_USE_DLOPEN`.
+  - `src/sol/config.hpp` defines `#define SOL_BUILD_CXX_MODE 1` to link `liblua` via `extern "C"`.
+  - `src/CMakeLists.txt` propagates `CATA_ENABLE_LUA_PLATFORM` and `libsol` through `configure_lua_platform(TARGET)`.
 
----
+## Core rules and pitfalls
 
-## 4. Unified Bundled Lua C ABI & CMake Contract
+- **Never compile `src/lua/*.c` as `LANGUAGE CXX` or define `SOL_USE_CXX_LUA`**: that breaks cross-platform ABI and exception consistency and fails `check_cmake_contract.py`.
+- **Never block the simulation thread on error prompts**: `LUA_ERROR_NOTIFY` accepts `popup` / `notice` / `silent`, and never opens blocking dialogs in headless mode, `test_mode`, capture mode, or worker threads.
+- **Hot reload does not reload static definitions**: changing `*.data.lua` causes `reload_active_mods()` to return `requires_full_data_reload`, requiring a full reload or restart.
 
-Desktop CMake, `ccb_headless`, and Android (`android/app/jni/CMakeLists.txt`) share the same bundled `src/lua/*.c` sources compiled strictly with the **Lua C ABI**:
+## Full engineering details (persistence / performance / verification)
 
-- `src/lua/CMakeLists.txt` sets `PROPERTIES LANGUAGE C` on `LUA_SOURCES`, defines `LUA_BUILD_AS_DLL` / `LUA_USE_DLOPEN`, and exports symbols (`--export-dynamic`).
-- `src/sol/config.hpp` defines `#define SOL_BUILD_CXX_MODE 1` and consumes Lua via `extern "C"`. **Never define `SOL_USE_CXX_LUA` or compile `src/lua/*.c` as `LANGUAGE CXX`**.
-- `src/CMakeLists.txt` propagates `CATA_ENABLE_LUA_PLATFORM` and `libsol` uniformly via `configure_lua_platform(TARGET)`.
-
----
-
-## 5. Developer Tooling & Contract Gates
-
-- **Scaffolding & editor SDK**: `tools/create_lua_mod.py` and `tools/lua_api/mod_sdk.py` (`init` / `check` / `compare`).
-- **Read-only save inspection**: `tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]`.
-- **Translation extraction**: `tools/lua_api/extract_translations.py` and `tools/lua_api/extract_translations_rules.py` (token-based POT extraction for `ccb.content.define_*` / `content.define_*` static definitions including `define_item` / `define_monster` regular plurals, `conditional_names`, `special_attacks`, and mapgen signs/computers; native Lua catalogs such as `dreams`, `statistics`, `native_effects` memorial logs, `addictions`, `mutation_categories`, `faction_missions`, and `end_screens`; `actions.set_translated_string`; filtered runtime helper calls; and `/logic/` UI specification tables, while excluding pure `<...>` tag strings and `text_without_extraction`).
-- **Contract verification gate (`tools/lua_api/`)**: Audits `ccb_platform_v1.d.lua`, native registration inventory, public contract, coverage, and CMake ABI parity:
+- **Tooling**:
+  - Scaffolding & editor SDK: `tools/create_lua_mod.py` and `tools/lua_api/mod_sdk.py` (`init` / `check` / `compare`).
+  - Read-only state inspector: `tools/lua_api/inspect_state.py <world>/lua_platform_world.json --mod <ID> [--task <N>]`.
+  - Translation extraction: `tools/lua_api/extract_translations.py` and `extract_translations_rules.py` (lexical scanning only — never executes Lua — skipping `text_without_extraction` and bare `<...>` tag strings).
+- **Verification**: run these contract checks whenever bridge code, LuaLS declarations, or CMake files change:
 
 ```sh
 # validation: lua-contract
@@ -176,4 +178,4 @@ python3 tools/lua_api/check_cmake_contract.py
 python3 -m unittest discover -s tools/lua_api -p 'test_*.py'
 ```
 
-Continue to [C++ Engine Native Binding and Lua Export Guide](native-binding-guide.md) and [Lua Platform v1 Lifecycle & Architecture](../api/lua/v1/lifecycle-and-architecture.md).
+Next: read the [Native Binding and Lua Export Guide](native-binding-guide.md) and [Lua Platform v1 Lifecycle and Architecture](../api/lua/v1/lifecycle-and-architecture.md).

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 767020682977cc1985202dd7efac6801498e0d2d8c30f1feb37708ff202fa61b
+translation_source_fingerprint: 56b56bcae70e99eccccbec395e6d4f453bd71efe9d689629cb5a82d698e7af96
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -101,9 +101,9 @@ Data structure for ccb platform dialogue api.
 Perform the extend topic operation on `CcbPlatformDialogueApi`.
 
 - **Parameters**
-  - `descriptor` (`CcbPlatformDialogueExtensionDescriptor`, **required**): Value for descriptor.
+    - `descriptor` (`CcbPlatformDialogueExtensionDescriptor`, **required**): Value for descriptor.
 - **Returns**
-  - `integer`: registration_id
+    - `integer`: registration_id
 - **Example** (Add a reply option to an existing topic)
 
   ```lua
@@ -120,9 +120,9 @@ Perform the extend topic operation on `CcbPlatformDialogueApi`.
 Perform the limits operation on `CcbPlatformDialogueApi`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbPlatformDialogueLimits`
+    - `CcbPlatformDialogueLimits`
 
 <!-- ccb-lua-function:CcbPlatformDialogueApi.register_topic -->
 #### `ccb.dialogue.register_topic(descriptor)` {#ccbplatformdialogueapi-register_topic}
@@ -130,9 +130,9 @@ Perform the limits operation on `CcbPlatformDialogueApi`.
 Perform the register topic operation on `CcbPlatformDialogueApi`.
 
 - **Parameters**
-  - `descriptor` (`CcbPlatformDialogueTopicDescriptor`, **required**): Value for descriptor.
+    - `descriptor` (`CcbPlatformDialogueTopicDescriptor`, **required**): Value for descriptor.
 - **Returns**
-  - `integer`: registration_id
+    - `integer`: registration_id
 - **Example** (Register a dynamic NPC dialogue topic)
 
   ```lua
@@ -161,9 +161,9 @@ Data structure for platform dialogue context.
 Return the native dialogue's assigned-mission list size, filtered for its alpha owner. This reads the live dialogue list and is available only during its callback session.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:PlatformDialogueContext.by_radio -->
 #### `PlatformDialogueContext:by_radio()` {#platformdialoguecontext-by_radio}
@@ -171,9 +171,9 @@ Return the native dialogue's assigned-mission list size, filtered for its alpha 
 Perform the by radio operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:PlatformDialogueContext.clear_selected_mission -->
 #### `PlatformDialogueContext:clear_selected_mission()` {#platformdialoguecontext-clear_selected_mission}
@@ -181,9 +181,9 @@ Perform the by radio operation on `PlatformDialogueContext`.
 Clear the current native NPC interlocutor's selected mission using the native TALK `clear_mission` behavior, including its follow-up and selection ordering. Only available during a writable `on_action` callback; non-NPC interlocutors and missing/unassigned selections keep the native no-op behavior.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.end_interlocutor_conversation -->
 #### `PlatformDialogueContext:end_interlocutor_conversation()` {#platformdialoguecontext-end_interlocutor_conversation}
@@ -191,9 +191,9 @@ Clear the current native NPC interlocutor's selected mission using the native TA
 Apply the native TALK end-conversation operation to the current NPC interlocutor, including its message and `TALK_DONE` first topic. Only available during a writable `on_action` callback; non-NPC interlocutors keep the native no-op behavior.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.evaluate_conditional -->
 #### `PlatformDialogueContext:evaluate_conditional(key)` {#platformdialoguecontext-evaluate_conditional}
@@ -201,9 +201,9 @@ Apply the native TALK end-conversation operation to the current NPC interlocutor
 Perform the evaluate conditional operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Value for key.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:PlatformDialogueContext.expand_text -->
 #### `PlatformDialogueContext:expand_text(text, item_id)` {#platformdialoguecontext-expand_text}
@@ -211,10 +211,10 @@ Perform the evaluate conditional operation on `PlatformDialogueContext`.
 Expands snippets and tags once against this live dialogue, including its context variables, using the shared native RNG. Requires a valid context; does not write dialogue variables.
 
 - **Parameters**
-  - `text` (`string`, **required**): Raw native text; empty, long and embedded-NUL bytes are passed to the native parser without an extra byte limit.
-  - `item_id` (`string`, optional): Raw native item ID; omitted or empty means the native null ID. Native registration and diagnostic behavior is retained.
+    - `text` (`string`, **required**): Raw native text; empty, long and embedded-NUL bytes are passed to the native parser without an extra byte limit.
+    - `item_id` (`string`, optional): Raw native item ID; omitted or empty means the native null ID. Native registration and diagnostic behavior is retained.
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:PlatformDialogueContext.fail_selected_mission -->
 #### `PlatformDialogueContext:fail_selected_mission()` {#platformdialoguecontext-fail_selected_mission}
@@ -222,9 +222,9 @@ Expands snippets and tags once against this live dialogue, including its context
 Apply the native TALK mission-failure operation to the current NPC interlocutor's selected mission. This preserves its opinion penalty and native mission failure processing. Only available during a writable `on_action` callback; a non-NPC interlocutor or missing selection keeps the native no-op behavior.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.gendered_text -->
 #### `PlatformDialogueContext:gendered_text(text, participants)` {#platformdialoguecontext-gendered_text}
@@ -232,10 +232,10 @@ Apply the native TALK mission-failure operation to the current NPC interlocutor'
 Translate a line with the live native participants' grammatical genders. Retains native dialogue catalog contexts; does not expand snippets or dialogue tags.
 
 - **Parameters**
-  - `text` (`string`, **required**): Source text, including empty or embedded-NUL text.
-  - `participants` (`('speaker'|'interlocutor')[]`, **required**): Participants whose genders affect the translation.
+    - `text` (`string`, **required**): Source text, including empty or embedded-NUL text.
+    - `participants` (`('speaker'|'interlocutor')[]`, **required**): Participants whose genders affect the translation.
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:PlatformDialogueContext.generation -->
 #### `PlatformDialogueContext:generation()` {#platformdialoguecontext-generation}
@@ -243,9 +243,9 @@ Translate a line with the live native participants' grammatical genders. Retains
 Perform the generation operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `integer`: Current dialogue session generation; stale contexts cannot be reused.
+    - `integer`: Current dialogue session generation; stale contexts cannot be reused.
 
 <!-- ccb-lua-function:PlatformDialogueContext.get -->
 #### `PlatformDialogueContext:get(key)` {#platformdialoguecontext-get}
@@ -253,9 +253,9 @@ Perform the generation operation on `PlatformDialogueContext`.
 Perform the get operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Value for key.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - `boolean|number|string|NullValue|nil`: value
+    - `boolean|number|string|NullValue|nil`: value
 
 <!-- ccb-lua-function:PlatformDialogueContext.get_number -->
 #### `PlatformDialogueContext:get_number(key)` {#platformdialoguecontext-get_number}
@@ -263,9 +263,9 @@ Perform the get operation on `PlatformDialogueContext`.
 Perform the get number operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Value for key.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - `number|nil`: value
+    - `number|nil`: value
 
 <!-- ccb-lua-function:PlatformDialogueContext.get_string -->
 #### `PlatformDialogueContext:get_string(key)` {#platformdialoguecontext-get_string}
@@ -273,9 +273,9 @@ Perform the get number operation on `PlatformDialogueContext`.
 Read this live frame's native string slot; missing is nil, present Null/type mismatch is empty. Preserves native type diagnostics without serializing arrays; usable only while this context is valid.
 
 - **Parameters**
-  - `key` (`string`, **required**): Raw native variable key, including empty, NUL-containing and long text.
+    - `key` (`string`, **required**): Raw native variable key, including empty, NUL-containing and long text.
 - **Returns**
-  - `string|nil`: value
+    - `string|nil`: value
 
 <!-- ccb-lua-function:PlatformDialogueContext.grant_item_to_speaker -->
 #### `PlatformDialogueContext:grant_item_to_speaker(item_type)` {#platformdialoguecontext-grant_item_to_speaker}
@@ -283,9 +283,9 @@ Read this live frame's native string slot; missing is nil, present Null/type mis
 Grant one native-default item to the current native dialogue alpha. Only available in a writable `on_action` callback. Preserves native i_add_or_drop behavior, default ammunition, one charge for charge-counted items, PRESERVE_SPAWN_LOC, and the beta-dependent native popup. This API accepts only a typed item ID; it does not model item groups or EOC selectors.
 
 - **Parameters**
-  - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
+    - `item_type` (`GameId`, **required**): GameId&lt;item&gt;
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.has_interlocutor -->
 #### `PlatformDialogueContext:has_interlocutor()` {#platformdialoguecontext-has_interlocutor}
@@ -293,9 +293,9 @@ Grant one native-default item to the current native dialogue alpha. Only availab
 Perform the has interlocutor operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:PlatformDialogueContext.has_interlocutor_effect -->
 #### `PlatformDialogueContext:has_interlocutor_effect(effect_type)` {#platformdialoguecontext-has_interlocutor_effect}
@@ -303,9 +303,9 @@ Perform the has interlocutor operation on `PlatformDialogueContext`.
 Query the current native dialogue interlocutor for an effect. With no explicit body-part parameter, this preserves TALK's implicit lookup using the current dialogue reason when it names a valid body part.
 
 - **Parameters**
-  - `effect_type` (`GameId`, **required**): GameId&lt;effect&gt;
+    - `effect_type` (`GameId`, **required**): GameId&lt;effect&gt;
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:PlatformDialogueContext.has_reason -->
 #### `PlatformDialogueContext:has_reason()` {#platformdialoguecontext-has_reason}
@@ -313,9 +313,9 @@ Query the current native dialogue interlocutor for an effect. With no explicit b
 Perform the has reason operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:PlatformDialogueContext.has_speaker -->
 #### `PlatformDialogueContext:has_speaker()` {#platformdialoguecontext-has_speaker}
@@ -323,9 +323,9 @@ Perform the has reason operation on `PlatformDialogueContext`.
 Perform the has speaker operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:PlatformDialogueContext.interlocutor -->
 #### `PlatformDialogueContext:interlocutor()` {#platformdialoguecontext-interlocutor}
@@ -333,9 +333,9 @@ Perform the has speaker operation on `PlatformDialogueContext`.
 Perform the interlocutor operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbDialogueParticipant|nil`
+    - `CcbDialogueParticipant|nil`
 
 <!-- ccb-lua-function:PlatformDialogueContext.interlocutor_at_safe_space -->
 #### `PlatformDialogueContext:interlocutor_at_safe_space()` {#platformdialoguecontext-interlocutor_at_safe_space}
@@ -343,9 +343,9 @@ Perform the interlocutor operation on `PlatformDialogueContext`.
 Query the current native beta talker using the native safe-space check. Available only during the callback; returns false without beta and retains no actor reference.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:PlatformDialogueContext.interlocutor_variable_string -->
 #### `PlatformDialogueContext:interlocutor_variable_string(key)` {#platformdialoguecontext-interlocutor_variable_string}
@@ -353,9 +353,9 @@ Query the current native beta talker using the native safe-space check. Availabl
 Read the live native interlocutor's variable string slot, independently of its converted handle kind. Missing is nil; present Null is empty, and other type mismatches preserve native diagnostics.
 
 - **Parameters**
-  - `key` (`string`, **required**): Raw native variable key, including empty, NUL-containing and long text.
+    - `key` (`string`, **required**): Raw native variable key, including empty, NUL-containing and long text.
 - **Returns**
-  - `string|nil`: value
+    - `string|nil`: value
 
 <!-- ccb-lua-function:PlatformDialogueContext.offer_item_to_interlocutor -->
 #### `PlatformDialogueContext:offer_item_to_interlocutor(use_item)` {#platformdialoguecontext-offer_item_to_interlocutor}
@@ -363,9 +363,9 @@ Read the live native interlocutor's variable string slot, independently of its c
 Offer a carried item to the current interlocutor from a writable `on_action` callback. Local offers return the native result immediately. A remote NPC offer queues selection and returns an empty string while pending. The final result is stored in the dialogue reason before the next topic. Non-NPC talkers use their native override; the base talker returns "Nope.".
 
 - **Parameters**
-  - `use_item` (`boolean`, **required**): True asks the interlocutor to use, consume, or equip the offered item; false asks it to carry the item.
+    - `use_item` (`boolean`, **required**): True asks the interlocutor to use, consume, or equip the offered item; false asks it to carry the item.
 - **Returns**
-  - `string`: native_reason
+    - `string`: native_reason
 
 <!-- ccb-lua-function:PlatformDialogueContext.purchase_pet -->
 #### `PlatformDialogueContext:purchase_pet(monster_type, options)` {#platformdialoguecontext-purchase_pet}
@@ -373,10 +373,10 @@ Offer a carried item to the current interlocutor from a writable `on_action` cal
 Buy a pet through the native dialogue alpha and beta talkers. Native payment, placement, pet/pacified state, naming, and feedback are preserved. A false result means the native buyer rejected the purchase; partial placement still uses the native success result. Only available in writable `on_action`.
 
 - **Parameters**
-  - `monster_type` (`GameId`, **required**): GameId&lt;monster&gt;
-  - `options` (`PlatformPurchasePetOptions`, optional): Value for options.
+    - `monster_type` (`GameId`, **required**): GameId&lt;monster&gt;
+    - `options` (`PlatformPurchasePetOptions`, optional): Value for options.
 - **Returns**
-  - `boolean`: native_result
+    - `boolean`: native_result
 
 <!-- ccb-lua-function:PlatformDialogueContext.reason -->
 #### `PlatformDialogueContext:reason()` {#platformdialoguecontext-reason}
@@ -384,9 +384,9 @@ Buy a pet through the native dialogue alpha and beta talkers. Native payment, pl
 Perform the reason operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:PlatformDialogueContext.remove -->
 #### `PlatformDialogueContext:remove(key)` {#platformdialoguecontext-remove}
@@ -394,9 +394,9 @@ Perform the reason operation on `PlatformDialogueContext`.
 Perform the remove operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Value for key.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.roll_trial -->
 #### `PlatformDialogueContext:roll_trial(kind, difficulty, skill)` {#platformdialoguecontext-roll_trial}
@@ -404,11 +404,11 @@ Perform the remove operation on `PlatformDialogueContext`.
 Perform the roll trial operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Value for kind.
-  - `difficulty` (`integer`, **required**): Value for difficulty.
-  - `skill` (`string`, optional): Value for skill.
+    - `kind` (`string`, **required**): Value for kind.
+    - `difficulty` (`integer`, **required**): Value for difficulty.
+    - `skill` (`string`, optional): Value for skill.
 - **Returns**
-  - `boolean`
+    - `boolean`
 
 <!-- ccb-lua-function:PlatformDialogueContext.sample_technique -->
 #### `PlatformDialogueContext:sample_technique(critical, dodge_counter, block_counter, blacklist)` {#platformdialoguecontext-sample_technique}
@@ -416,12 +416,12 @@ Perform the roll trial operation on `PlatformDialogueContext`.
 Sample a native technique for the live speaker against its Creature interlocutor. Available in read callbacks. Advances the shared native RNG without executing an attack; retains native tec_none/empty fallback text and requires this context to remain valid.
 
 - **Parameters**
-  - `critical` (`boolean`, **required**): Value for critical.
-  - `dodge_counter` (`boolean`, **required**): Value for dodge counter.
-  - `block_counter` (`boolean`, **required**): Value for block counter.
-  - `blacklist` (`(string|GameId)[]`, optional): Raw technique IDs; duplicates/order preserved, typed entries use martial_art_technique kind.
+    - `critical` (`boolean`, **required**): Value for critical.
+    - `dodge_counter` (`boolean`, **required**): Value for dodge counter.
+    - `block_counter` (`boolean`, **required**): Value for block counter.
+    - `blacklist` (`(string|GameId)[]`, optional): Raw technique IDs; duplicates/order preserved, typed entries use martial_art_technique kind.
 - **Returns**
-  - `string`: technique Native ID text, including the no-selection fallback.
+    - `string`: technique Native ID text, including the no-selection fallback.
 
 <!-- ccb-lua-function:PlatformDialogueContext.set -->
 #### `PlatformDialogueContext:set(key, value)` {#platformdialoguecontext-set}
@@ -429,10 +429,10 @@ Sample a native technique for the live speaker against its Creature interlocutor
 Perform the set operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Value for key.
-  - `value` (`boolean|number|string|NullValue|nil`, **required**): Value for value.
+    - `key` (`string`, **required**): Value for key.
+    - `value` (`boolean|number|string|NullValue|nil`, **required**): Value for value.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.set_conditional -->
 #### `PlatformDialogueContext:set_conditional(key, value)` {#platformdialoguecontext-set_conditional}
@@ -440,10 +440,10 @@ Perform the set operation on `PlatformDialogueContext`.
 Perform the set conditional operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - `key` (`string`, **required**): Value for key.
-  - `value` (`boolean`, **required**): Value for value.
+    - `key` (`string`, **required**): Value for key.
+    - `value` (`boolean`, **required**): Value for value.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.set_interlocutor_variable_string -->
 #### `PlatformDialogueContext:set_interlocutor_variable_string(key, value)` {#platformdialoguecontext-set_interlocutor_variable_string}
@@ -451,10 +451,10 @@ Perform the set conditional operation on `PlatformDialogueContext`.
 Write the live interlocutor's native string variable (including NPCs, monsters, and talker_furniture computers) when an interlocutor is present. Only available during a writable response action.
 
 - **Parameters**
-  - `key` (`string`, **required**): Native key, with no added prefix.
-  - `value` (`string`, **required**): Saved native value.
+    - `key` (`string`, **required**): Native key, with no added prefix.
+    - `value` (`string`, **required**): Saved native value.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.set_speaker_variable_string -->
 #### `PlatformDialogueContext:set_speaker_variable_string(key, value)` {#platformdialoguecontext-set_speaker_variable_string}
@@ -462,10 +462,10 @@ Write the live interlocutor's native string variable (including NPCs, monsters, 
 Write the live speaker's native string variable and emit the native variable-changed event. Only available during a writable response action.
 
 - **Parameters**
-  - `key` (`string`, **required**): Native key, with no added prefix.
-  - `value` (`string`, **required**): Saved native value.
+    - `key` (`string`, **required**): Native key, with no added prefix.
+    - `value` (`string`, **required**): Saved native value.
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.speaker -->
 #### `PlatformDialogueContext:speaker()` {#platformdialoguecontext-speaker}
@@ -473,9 +473,9 @@ Write the live speaker's native string variable and emit the native variable-cha
 Perform the speaker operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `CcbDialogueParticipant|nil`
+    - `CcbDialogueParticipant|nil`
 
 <!-- ccb-lua-function:PlatformDialogueContext.speaker_variable_string -->
 #### `PlatformDialogueContext:speaker_variable_string(key)` {#platformdialoguecontext-speaker_variable_string}
@@ -483,9 +483,9 @@ Perform the speaker operation on `PlatformDialogueContext`.
 Read the live native speaker's variable string slot, independently of its converted handle kind. Missing is nil; present Null is empty, and other type mismatches preserve native diagnostics.
 
 - **Parameters**
-  - `key` (`string`, **required**): Raw native variable key, including empty, NUL-containing and long text.
+    - `key` (`string`, **required**): Raw native variable key, including empty, NUL-containing and long text.
 - **Returns**
-  - `string|nil`: value
+    - `string|nil`: value
 
 <!-- ccb-lua-function:PlatformDialogueContext.start_trade -->
 #### `PlatformDialogueContext:start_trade()` {#platformdialoguecontext-start_trade}
@@ -493,9 +493,9 @@ Read the live native speaker's variable string slot, independently of its conver
 Open the native trade window or queue it for the remote player. Only available during a writable response action.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.succeed_selected_mission -->
 #### `PlatformDialogueContext:succeed_selected_mission()` {#platformdialoguecontext-succeed_selected_mission}
@@ -503,9 +503,9 @@ Open the native trade window or queue it for the remote player. Only available d
 Apply the native TALK mission-success operation to the current NPC interlocutor's selected mission. This preserves native mission wrap-up, NPC opinion, and faction reputation changes. Only available during a writable `on_action` callback; a non-NPC interlocutor or missing selection keeps the native no-op behavior.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - Nothing (side-effect only)
+    - Nothing (side-effect only)
 
 <!-- ccb-lua-function:PlatformDialogueContext.topic -->
 #### `PlatformDialogueContext:topic()` {#platformdialoguecontext-topic}
@@ -513,9 +513,9 @@ Apply the native TALK mission-success operation to the current NPC interlocutor'
 Perform the topic operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string`: Native dialogue topic currently being rendered or selected.
+    - `string`: Native dialogue topic currently being rendered or selected.
 
 <!-- ccb-lua-function:PlatformDialogueContext.topic_item -->
 #### `PlatformDialogueContext:topic_item()` {#platformdialoguecontext-topic_item}
@@ -523,9 +523,9 @@ Perform the topic operation on `PlatformDialogueContext`.
 Read raw current-item ID text from this live dialogue frame, without ID validation. An activated EOC uses its own copied frame and does not inherit the source frame's current item.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `string`
+    - `string`
 
 <!-- ccb-lua-function:PlatformDialogueContext.trial_chance -->
 #### `PlatformDialogueContext:trial_chance(kind, difficulty, skill)` {#platformdialoguecontext-trial_chance}
@@ -533,11 +533,11 @@ Read raw current-item ID text from this live dialogue frame, without ID validati
 Perform the trial chance operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - `kind` (`string`, **required**): Value for kind.
-  - `difficulty` (`integer`, **required**): Value for difficulty.
-  - `skill` (`string`, optional): Value for skill.
+    - `kind` (`string`, **required**): Value for kind.
+    - `difficulty` (`integer`, **required**): Value for difficulty.
+    - `skill` (`string`, optional): Value for skill.
 - **Returns**
-  - `integer`
+    - `integer`
 
 <!-- ccb-lua-function:PlatformDialogueContext.valid -->
 #### `PlatformDialogueContext:valid()` {#platformdialoguecontext-valid}
@@ -545,9 +545,9 @@ Perform the trial chance operation on `PlatformDialogueContext`.
 Perform the valid operation on `PlatformDialogueContext`.
 
 - **Parameters**
-  - None
+    - None
 - **Returns**
-  - `boolean`: Whether this callback-scoped context can still be used.
+    - `boolean`: Whether this callback-scoped context can still be used.
 
 ### StaticDialogueActions
 
@@ -564,11 +564,11 @@ Data structure for static dialogue actions.
 Perform the add effect operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
-  - `options` (`StaticDialogueEffectOptions`, **required**): Value for options.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `options` (`StaticDialogueEffectOptions`, **required**): Value for options.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.adjust_faction_trust -->
 #### `StaticDialogueActions.adjust_faction_trust(amount)` {#staticdialogueactions-adjust_faction_trust}
@@ -576,9 +576,9 @@ Perform the add effect operation on `StaticDialogueActions`.
 Perform the adjust faction trust operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `amount` (`number`, **required**): Value for amount.
+    - `amount` (`number`, **required**): Value for amount.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.assign_mission -->
 #### `StaticDialogueActions.assign_mission(id, deadline)` {#staticdialogueactions-assign_mission}
@@ -586,10 +586,10 @@ Perform the adjust faction trust operation on `StaticDialogueActions`.
 Assign a new mission of the specified type to the speaker.
 
 - **Parameters**
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
-  - `deadline` (`number`, optional): Absolute turn measured from turn zero. Zero uses the mission's own deadline.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `deadline` (`number`, optional): Absolute turn measured from turn zero. Zero uses the mission's own deadline.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.clear_actor_value -->
 #### `StaticDialogueActions.clear_actor_value(role, key)` {#staticdialogueactions-clear_actor_value}
@@ -597,10 +597,10 @@ Assign a new mission of the specified type to the speaker.
 Perform the clear actor value operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `key` (`string`, **required**): Value for key.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.conditional -->
 #### `StaticDialogueActions.conditional(when, then_actions, else_actions)` {#staticdialogueactions-conditional}
@@ -608,11 +608,11 @@ Perform the clear actor value operation on `StaticDialogueActions`.
 Run an action or list of actions conditionally based on a dialogue predicate.
 
 - **Parameters**
-  - `when` (`StaticDialoguePredicate`, **required**): Value for when.
-  - `then_actions` (`StaticDialogueAction|StaticDialogueAction[]`, **required**): Value for then actions.
-  - `else_actions` (`StaticDialogueAction|StaticDialogueAction[]`, optional): Value for else actions.
+    - `when` (`StaticDialoguePredicate`, **required**): Value for when.
+    - `then_actions` (`StaticDialogueAction|StaticDialogueAction[]`, **required**): Value for then actions.
+    - `else_actions` (`StaticDialogueAction|StaticDialogueAction[]`, optional): Value for else actions.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.finish_mission -->
 #### `StaticDialogueActions.finish_mission(id, result)` {#staticdialogueactions-finish_mission}
@@ -620,10 +620,10 @@ Run an action or list of actions conditionally based on a dialogue predicate.
 Perform the finish mission operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
-  - `result` (`StaticDialogueMissionResult`, **required**): Value for result.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `result` (`StaticDialogueMissionResult`, **required**): Value for result.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.give_equipment -->
 #### `StaticDialogueActions.give_equipment(allowance)` {#staticdialogueactions-give_equipment}
@@ -631,9 +631,9 @@ Perform the finish mission operation on `StaticDialogueActions`.
 Offer free equipment from the interlocutor up to a fixed or modifier-computed allowance.
 
 - **Parameters**
-  - `allowance` (`integer|StaticDialogueTrialModifier[]`, **required**): Value for allowance.
+    - `allowance` (`integer|StaticDialogueTrialModifier[]`, **required**): Value for allowance.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.handler -->
 #### `StaticDialogueActions.handler(id)` {#staticdialogueactions-handler}
@@ -641,9 +641,9 @@ Offer free equipment from the interlocutor up to a fixed or modifier-computed al
 Run a registered runtime handler receiving a writable dialogue context.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.notify_player -->
 #### `StaticDialogueActions.notify_player(message, severity)` {#staticdialogueactions-notify_player}
@@ -651,10 +651,10 @@ Run a registered runtime handler receiving a writable dialogue context.
 Show a translated popup to the player speaker, offer activity interruption, and log the message.
 
 - **Parameters**
-  - `message` (`string|LocalizedText|StaticDialogueLocalizedVariable`, **required**): Value for message.
-  - `severity` (`string`, optional): Native message type, default neutral.
+    - `message` (`string|LocalizedText|StaticDialogueLocalizedVariable`, **required**): Value for message.
+    - `severity` (`string`, optional): Native message type, default neutral.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.offer_mission -->
 #### `StaticDialogueActions.offer_mission(id)` {#staticdialogueactions-offer_mission}
@@ -662,9 +662,9 @@ Show a translated popup to the player speaker, offer activity interruption, and 
 Perform the offer mission operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.open_conversation -->
 #### `StaticDialogueActions.open_conversation(topic)` {#staticdialogueactions-open_conversation}
@@ -672,9 +672,9 @@ Perform the offer mission operation on `StaticDialogueActions`.
 Open a topic for the avatar speaker. An empty topic uses the current interlocutor.
 
 - **Parameters**
-  - `topic` (`StaticDialogueStringValue`, **required**): Value for topic.
+    - `topic` (`StaticDialogueStringValue`, **required**): Value for topic.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.purchase_pet -->
 #### `StaticDialogueActions.purchase_pet(id, options)` {#staticdialogueactions-purchase_pet}
@@ -682,10 +682,10 @@ Open a topic for the avatar speaker. An empty topic uses the current interlocuto
 Perform the purchase pet operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
-  - `options` (`StaticDialoguePetOptions`, **required**): Value for options.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `options` (`StaticDialoguePetOptions`, **required**): Value for options.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.record_time -->
 #### `StaticDialogueActions.record_time(target)` {#staticdialogueactions-record_time}
@@ -693,9 +693,9 @@ Perform the purchase pet operation on `StaticDialogueActions`.
 Write the current game turn as a number in the selected variable.
 
 - **Parameters**
-  - `target` (`StaticDialogueVariable`, **required**): Value for target.
+    - `target` (`StaticDialogueVariable`, **required**): Value for target.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.record_turn -->
 #### `StaticDialogueActions.record_turn(role, key)` {#staticdialogueactions-record_turn}
@@ -703,10 +703,10 @@ Write the current game turn as a number in the selected variable.
 Write the current turn as a string in the actor variable.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `key` (`string`, **required**): Value for key.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `key` (`string`, **required**): Value for key.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.remove_effects -->
 #### `StaticDialogueActions.remove_effects(role, ids, body_part)` {#staticdialogueactions-remove_effects}
@@ -714,11 +714,11 @@ Write the current turn as a string in the actor variable.
 Perform the remove effects operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `ids` (`StaticDialogueStringValue[]`, **required**): Value for ids.
-  - `body_part` (`StaticDialogueStringValue`, optional): A specific part, bp_null (default), or ALL.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `ids` (`StaticDialogueStringValue[]`, **required**): Value for ids.
+    - `body_part` (`StaticDialogueStringValue`, optional): A specific part, bp_null (default), or ALL.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.remove_items -->
 #### `StaticDialogueActions.remove_items(role, id)` {#staticdialogueactions-remove_items}
@@ -726,10 +726,10 @@ Perform the remove effects operation on `StaticDialogueActions`.
 Remove all matching items from this participant's inventory.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.replace_mutation -->
 #### `StaticDialogueActions.replace_mutation(role, id, variant)` {#staticdialogueactions-replace_mutation}
@@ -737,11 +737,11 @@ Remove all matching items from this participant's inventory.
 Perform the replace mutation operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
-  - `variant` (`StaticDialogueStringValue`, optional): Value for variant.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `variant` (`StaticDialogueStringValue`, optional): Value for variant.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.set_actor_value -->
 #### `StaticDialogueActions.set_actor_value(role, key, value)` {#staticdialogueactions-set_actor_value}
@@ -749,11 +749,11 @@ Perform the replace mutation operation on `StaticDialogueActions`.
 Set an actor variable and emit the native variable-change event. An array selects a value at random.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `key` (`string`, **required**): Value for key.
-  - `value` (`string|string[]`, **required**): Value for value.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `key` (`string`, **required**): Value for key.
+    - `value` (`string|string[]`, **required**): Value for value.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.set_ally_rule -->
 #### `StaticDialogueActions.set_ally_rule(rule, enabled)` {#staticdialogueactions-set_ally_rule}
@@ -761,10 +761,10 @@ Set an actor variable and emit the native variable-change event. An array select
 Perform the set ally rule operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `rule` (`StaticDialogueStringValue`, **required**): Value for rule.
-  - `enabled` (`boolean`, **required**): Value for enabled.
+    - `rule` (`StaticDialogueStringValue`, **required**): Value for rule.
+    - `enabled` (`boolean`, **required**): Value for enabled.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.set_first_topic -->
 #### `StaticDialogueActions.set_first_topic(topic)` {#staticdialogueactions-set_first_topic}
@@ -772,9 +772,9 @@ Perform the set ally rule operation on `StaticDialogueActions`.
 Change the interlocutor's opening topic for later conversations.
 
 - **Parameters**
-  - `topic` (`StaticDialogueStringValue`, **required**): Value for topic.
+    - `topic` (`StaticDialogueStringValue`, **required**): Value for topic.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.set_string -->
 #### `StaticDialogueActions.set_string(target, values, expand_tags)` {#staticdialogueactions-set_string}
@@ -782,11 +782,11 @@ Change the interlocutor's opening topic for later conversations.
 Choose a value, resolve it at the time of the action, and write to the target variable.
 
 - **Parameters**
-  - `target` (`StaticDialogueVariable`, **required**): Value for target.
-  - `values` (`StaticDialogueStringValue[]`, **required**): Value for values.
-  - `expand_tags` (`boolean`, optional): Value for expand tags.
+    - `target` (`StaticDialogueVariable`, **required**): Value for target.
+    - `values` (`StaticDialogueStringValue[]`, **required**): Value for values.
+    - `expand_tags` (`boolean`, optional): Value for expand tags.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.set_translated_string -->
 #### `StaticDialogueActions.set_translated_string(target, values, expand_tags)` {#staticdialogueactions-set_translated_string}
@@ -794,11 +794,11 @@ Choose a value, resolve it at the time of the action, and write to the target va
 Perform the set translated string operation on `StaticDialogueActions`.
 
 - **Parameters**
-  - `target` (`StaticDialogueVariable`, **required**): Value for target.
-  - `values` (`(string|LocalizedText|StaticDialogueLocalizedVariable)[]`, **required**): Value for values.
-  - `expand_tags` (`boolean`, optional): Value for expand tags.
+    - `target` (`StaticDialogueVariable`, **required**): Value for target.
+    - `values` (`(string|LocalizedText|StaticDialogueLocalizedVariable)[]`, **required**): Value for values.
+    - `expand_tags` (`boolean`, optional): Value for expand tags.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.transfer_items -->
 #### `StaticDialogueActions.transfer_items(id, count, debt)` {#staticdialogueactions-transfer_items}
@@ -806,11 +806,11 @@ Perform the set translated string operation on `StaticDialogueActions`.
 Transfer items or charges from the speaker to the interlocutor, including ownership and feedback.
 
 - **Parameters**
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
-  - `count` (`integer`, optional): Default one.
-  - `debt` (`integer`, optional): Add this amount to the interlocutor's debt on success.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `count` (`integer`, optional): Default one.
+    - `debt` (`integer`, optional): Add this amount to the interlocutor's debt on success.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 <!-- ccb-lua-function:StaticDialogueActions.update_map -->
 #### `StaticDialogueActions.update_map(id, terrain)` {#staticdialogueactions-update_map}
@@ -818,10 +818,10 @@ Transfer items or charges from the speaker to the interlocutor, including owners
 Run a named native mapgen update at the speaker's terrain or the nearest matching terrain. Uses the participants' selected mission and refreshes the affected map cache.
 
 - **Parameters**
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
-  - `terrain` (`StaticDialogueStringValue`, optional): Value for terrain.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `terrain` (`StaticDialogueStringValue`, optional): Value for terrain.
 - **Returns**
-  - `StaticDialogueAction`
+    - `StaticDialogueAction`
 
 ### StaticDialoguePredicates
 
@@ -838,10 +838,10 @@ Data structure for static dialogue predicates.
 Perform the actor state operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `state` (`StaticDialogueActorState`, **required**): Value for state.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `state` (`StaticDialogueActorState`, **required**): Value for state.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.all -->
 #### `StaticDialoguePredicates.all(conditions)` {#staticdialoguepredicates-all}
@@ -849,9 +849,9 @@ Perform the actor state operation on `StaticDialoguePredicates`.
 Evaluate these predicates in order until one fails.
 
 - **Parameters**
-  - `conditions` (`StaticDialoguePredicate[]`, **required**): Value for conditions.
+    - `conditions` (`StaticDialoguePredicate[]`, **required**): Value for conditions.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.any -->
 #### `StaticDialoguePredicates.any(conditions)` {#staticdialoguepredicates-any}
@@ -859,9 +859,9 @@ Evaluate these predicates in order until one fails.
 Evaluate these predicates in order until one succeeds.
 
 - **Parameters**
-  - `conditions` (`StaticDialoguePredicate[]`, **required**): Value for conditions.
+    - `conditions` (`StaticDialoguePredicate[]`, **required**): Value for conditions.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.any_equal -->
 #### `StaticDialoguePredicates.any_equal(values)` {#staticdialoguepredicates-any_equal}
@@ -869,9 +869,9 @@ Evaluate these predicates in order until one succeeds.
 True when at least two evaluated strings match.
 
 - **Parameters**
-  - `values` (`StaticDialogueStringValue[]`, **required**): Value for values.
+    - `values` (`StaticDialogueStringValue[]`, **required**): Value for values.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.assigned_missions -->
 #### `StaticDialoguePredicates.assigned_missions(minimum, maximum)` {#staticdialoguepredicates-assigned_missions}
@@ -879,10 +879,10 @@ True when at least two evaluated strings match.
 Compare the number of assigned missions in the current conversation.
 
 - **Parameters**
-  - `minimum` (`integer`, **required**): Value for minimum.
-  - `maximum` (`integer`, optional): Value for maximum.
+    - `minimum` (`integer`, **required**): Value for minimum.
+    - `maximum` (`integer`, optional): Value for maximum.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.available_missions -->
 #### `StaticDialoguePredicates.available_missions(role, minimum, maximum)` {#staticdialoguepredicates-available_missions}
@@ -890,11 +890,11 @@ Compare the number of assigned missions in the current conversation.
 Perform the available missions operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `minimum` (`integer`, **required**): Value for minimum.
-  - `maximum` (`integer`, optional): Value for maximum.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `minimum` (`integer`, **required**): Value for minimum.
+    - `maximum` (`integer`, optional): Value for maximum.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.conversation_state -->
 #### `StaticDialoguePredicates.conversation_state(state)` {#staticdialoguepredicates-conversation_state}
@@ -902,9 +902,9 @@ Perform the available missions operation on `StaticDialoguePredicates`.
 Perform the conversation state operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `state` (`'daylight'|'has_speaker'|'radio'|'has_reason'|'mission_offers_generic_rewards'`, **required**): Value for state.
+    - `state` (`'daylight'|'has_speaker'|'radio'|'has_reason'|'mission_offers_generic_rewards'`, **required**): Value for state.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.handler -->
 #### `StaticDialoguePredicates.handler(id)` {#staticdialoguepredicates-handler}
@@ -912,9 +912,9 @@ Perform the conversation state operation on `StaticDialoguePredicates`.
 Evaluate a registered runtime predicate handler receiving a read-only dialogue context.
 
 - **Parameters**
-  - `id` (`string`, **required**): Value for id.
+    - `id` (`string`, **required**): Value for id.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_any_trait -->
 #### `StaticDialoguePredicates.has_any_trait(role, ids)` {#staticdialoguepredicates-has_any_trait}
@@ -922,10 +922,10 @@ Evaluate a registered runtime predicate handler receiving a read-only dialogue c
 Perform the has any trait operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `ids` (`StaticDialogueStringValue[]`, **required**): Value for ids.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `ids` (`StaticDialogueStringValue[]`, **required**): Value for ids.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_effect -->
 #### `StaticDialoguePredicates.has_effect(role, id, intensity, body_part)` {#staticdialoguepredicates-has_effect}
@@ -933,12 +933,12 @@ Perform the has any trait operation on `StaticDialoguePredicates`.
 Perform the has effect operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
-  - `intensity` (`number`, optional): Minimum intensity, if supplied.
-  - `body_part` (`StaticDialogueStringValue`, optional): Defaults to the body part supplied by the conversation, if any.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `intensity` (`number`, optional): Minimum intensity, if supplied.
+    - `body_part` (`StaticDialogueStringValue`, optional): Defaults to the body part supplied by the conversation, if any.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_flag -->
 #### `StaticDialoguePredicates.has_flag(role, id)` {#staticdialoguepredicates-has_flag}
@@ -946,10 +946,10 @@ Perform the has effect operation on `StaticDialoguePredicates`.
 Perform the has flag operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_inventory -->
 #### `StaticDialoguePredicates.has_inventory(role, id, count, charges)` {#staticdialoguepredicates-has_inventory}
@@ -957,12 +957,12 @@ Perform the has flag operation on `StaticDialoguePredicates`.
 Charges and amounts use the native inventory rules for charge-counted items.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
-  - `count` (`number`, optional): Value for count.
-  - `charges` (`number`, optional): Value for charges.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `count` (`number`, optional): Value for count.
+    - `charges` (`number`, optional): Value for charges.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_item -->
 #### `StaticDialoguePredicates.has_item(role, id)` {#staticdialoguepredicates-has_item}
@@ -970,10 +970,10 @@ Charges and amounts use the native inventory rules for charge-counted items.
 True when the participant has at least one item or one charge.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_mission -->
 #### `StaticDialoguePredicates.has_mission(id)` {#staticdialoguepredicates-has_mission}
@@ -981,9 +981,9 @@ True when the participant has at least one item or one charge.
 True when the speaker owns an active mission of this type.
 
 - **Parameters**
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.has_trait -->
 #### `StaticDialoguePredicates.has_trait(role, id)` {#staticdialoguepredicates-has_trait}
@@ -991,10 +991,10 @@ True when the speaker owns an active mission of this type.
 Perform the has trait operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.minimum_attribute -->
 #### `StaticDialoguePredicates.minimum_attribute(role, attribute, minimum)` {#staticdialoguepredicates-minimum_attribute}
@@ -1002,11 +1002,11 @@ Perform the has trait operation on `StaticDialoguePredicates`.
 Perform the minimum attribute operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `attribute` (`'strength'|'dexterity'|'intelligence'|'perception'`, **required**): Value for attribute.
-  - `minimum` (`number`, **required**): Value for minimum.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `attribute` (`'strength'|'dexterity'|'intelligence'|'perception'`, **required**): Value for attribute.
+    - `minimum` (`number`, **required**): Value for minimum.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.negate -->
 #### `StaticDialoguePredicates.negate(condition)` {#staticdialoguepredicates-negate}
@@ -1014,9 +1014,9 @@ Perform the minimum attribute operation on `StaticDialoguePredicates`.
 Perform the negate operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `condition` (`StaticDialoguePredicate`, **required**): Value for condition.
+    - `condition` (`StaticDialoguePredicate`, **required**): Value for condition.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 <!-- ccb-lua-function:StaticDialoguePredicates.wears -->
 #### `StaticDialoguePredicates.wears(role, id)` {#staticdialoguepredicates-wears}
@@ -1024,10 +1024,10 @@ Perform the negate operation on `StaticDialoguePredicates`.
 Perform the wears operation on `StaticDialoguePredicates`.
 
 - **Parameters**
-  - `role` (`StaticDialogueParticipant`, **required**): Value for role.
-  - `id` (`StaticDialogueStringValue`, **required**): Value for id.
+    - `role` (`StaticDialogueParticipant`, **required**): Value for role.
+    - `id` (`StaticDialogueStringValue`, **required**): Value for id.
 - **Returns**
-  - `StaticDialoguePredicate`
+    - `StaticDialoguePredicate`
 
 ### CcbDetachedDialogueParticipant
 
@@ -1076,9 +1076,9 @@ Data structure for ccb npc dialogue actions api.
 Perform the finish operation on `CcbNpcDialogueActionsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 <!-- ccb-lua-function:CcbNpcDialogueActionsApi.provoke_combat -->
 #### `CcbNpcDialogueActionsApi.provoke_combat(handle)` {#ccbnpcdialogueactionsapi-provoke_combat}
@@ -1086,9 +1086,9 @@ Perform the finish operation on `CcbNpcDialogueActionsApi`.
 Perform the provoke combat operation on `CcbNpcDialogueActionsApi`.
 
 - **Parameters**
-  - `handle` (`GameHandle`, **required**): Exact NPC handle.
+    - `handle` (`GameHandle`, **required**): Exact NPC handle.
 - **Returns**
-  - `CcbResult`
+    - `CcbResult`
 
 ### CcbNpcDialogueMissions
 

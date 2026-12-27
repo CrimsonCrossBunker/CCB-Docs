@@ -30,17 +30,17 @@ source_symbols:
 - CcbVehiclesApi.get
 - CcbVehiclesApi.fuels
 source_queries: []
-source_fingerprint: 94c9c5da0d4ab1edbf3d65a38abad16e7ba16f7d0f9a856b2790be69aa0eece4
+source_fingerprint: 096a84fef131f9063a9399dec87a54c77650cffee7f38f8c5153e71507c386dc
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 496b71597af254c655a1b3308a0d2dde97ef8ed60813faa46960e7ab2868688f
+translation_source_fingerprint: 5b44a07b217ca7d225afbbc1a61cc2057dcafc998abca453898d2badcd95e9f6
 prerequisites:
 - architecture.overview
 depends_on:
@@ -64,42 +64,39 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/subsystems/vehicles/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/subsystems/vehicles/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/domains/vehicles/vehicle.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/vehicles/vehicle.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/vehicles/vehicle.h
 - path: src/domains/vehicles/vehicle.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/vehicles/vehicle.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/vehicles/vehicle.cpp
 - path: src/domains/vehicles/veh_appliance.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/vehicles/veh_appliance.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/vehicles/veh_appliance.h
 - path: src/scripting/lua_platform/lua_platform_handle.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_handle.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_handle.h
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.vehicles%29%3A+&body=Document+ID%3A+subsystems.vehicles%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28subsystems.vehicles%29%3A+&body=Document+ID%3A+subsystems.vehicles%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # 车辆动力学与模块化部件系统技术手册
 
-本手册介绍 **Cataclysm: Cleanwater Bomb（CCB）** 在 L1（`src/domains/vehicles/`）的车辆刚体与动力架构、模块化部件槽位（`vehicle_part`），以及 **Lua Platform v1（`ccb.services.vehicles`）** 句柄与快照查询契约。
+把 CCB 里的每辆车想成一张**乐高底盘图纸**：车架是一个个网格坐标，引擎、油箱、轮子、座椅和货箱都是扣在格子上的积木（`vehicle_part`）。引擎会实时算出整辆车的重心、阻力、电力和抓地力。
 
----
+## 1. 核心概念与 C++ 源码位置
 
-## 1. 车辆刚体与模块化部件架构（L1 `src/domains/vehicles/`）
+| 概念 | 大白话作用 | C++ 权威路径（`src/domains/vehicles/`） |
+| --- | --- | --- |
+| 整车刚体 | 维护底盘框架、质心、质量分布、水陆阻力和供电网 | `vehicle.h`、`vehicle.cpp`、`vehicle_aero_water.cpp` |
+| 自动驾驶与电器 | 管自动驾驶路径规划与可部署家用电器 | `vehicle_autodrive.cpp`、`veh_appliance.h` |
+| 句柄安全注销 | 车子被撞散或拆毁时立刻作废旧 Lua 句柄，防止闪退 | `retire_vehicle_handle_identity`（`src/scripting/lua_platform/lua_platform_handle.h`） |
 
-* **刚体多体结构（`vehicle.h` / `vehicle.cpp`）**：车辆由安装在网格坐标上的底盘框架与 `vehicle_part` 构成；动态维护质心、质量分布、空气动力学阻力、水陆阻力（`vehicle_aero_water.cpp`）及供电网络。
-* **模块化部件与载具电器**：涵盖引擎、蓄电池/发电机、车载净水箱、货箱、装甲与自动驾驶（`vehicle_autodrive.cpp`）及可部署电器（`veh_appliance.cpp`）。
-* **交互与身份边界**：所有车辆交互门禁通过 `ChoiceSpec` / `ChoiceSession` 完成而不直接弹窗；Lua 端持有的车辆与部件均通过代际检查的 `GameHandle` 保护，当载具解体（split）或摧毁时通过 `retire_vehicle_handle_identity` 立即使旧句柄失效。
+## 2. Lua 示例：读取载具状态和燃料
 
----
-
-## 2. Lua Platform v1 车辆服务接口（`ccb.services.vehicles`）
-
-使用 `ccb.services.vehicles` 读取载具快照、零件分页与燃料/电量状态（取代已移除的 `vehicle:fuel_left` 全局方法）：
+`ccb.services.vehicles` 替代了旧版直接挂在车对象上的 `vehicle:fuel_left` 方法：
 
 ```lua
 local ccb = require("ccb")
-
 local function check_vehicle_status(veh_handle)
     local snap_res = ccb.services.vehicles.get(veh_handle)
     local fuel_res = ccb.services.vehicles.fuels(veh_handle)
@@ -110,16 +107,16 @@ local function check_vehicle_status(veh_handle)
 end
 ```
 
----
+**返回值说明：**
+- `vehicles.get(veh_handle)`：结果表 `value` 是只读快照，包含车名、原型、坐标、部件数、电量表 `power`、整备重量 `unloaded_mass`，以及 `motion`（含 `drive_layout`、`shaft_power_watts`、`wheel_power_watts`、`driveline_efficiency`）。
+- `vehicles.fuels(veh_handle)`：返回有界的燃料分页结果；如果车子已被拆毁或分裂，两个调用都会安全返回 `ok = false`。
 
-## 3. 道路载具动力总成、传动轴系、轮胎与排气系统
+## 3. 道路载具进阶特性速查
 
-* **亚格载具（`"grid_scale": 8`）与小型管状车架**：标准载具在 `(0, 0)` 局部坐标下按 `1/8` 格坐标装配，部件通过 `"sub_size": [length, width]` 定义旋转前的占用尺度；新增 `"VEHICLE_SHELL"` 外壳体、可开启前备箱（frunk）与紧凑车架（`xlframe_narrow` `5x1`、`xlframe_small`/`foldxlframe_small` `5x4`）。无遮挡的结构裸车架可在亚格载具上作为乘客站立位，而无需为车架添加 `BOARDABLE`。
-* **变速箱与齿比模型（`TRANSMISSION`）**：引擎支持 `idle_rpm`（默认 `750`）、`redline_rpm`、`continuous_rpm`、分段扭矩曲线及参考标定 `typical_acceleration`（`mass_kg`、`zero_to_100_kmh_seconds`、`transmission`）。变速箱支持 `MT`（`-` 降档/`=` 升档，高档起步熄火与机械超转损伤）、`AT`、`DCT`、`AMT`（`^` 控制菜单切换 `AMT-A`/`AMT-M`）与无级 `CVT`（`cvt_min_ratio`/`cvt_max_ratio`）。
-* **物理传动系与安装方向**：通过 `drive_layout`（`FWD`/`RWD`/`AWD`）、`engine_orientation`（`longitudinal`/`transverse`）、`gear_selector`（`floor`/`column`）、`SELECTABLE_ORIENTATION`（`0°`/`90°`）与实体部件 `axle_differential`、`drive_shaft`、`transfer_case`、`gear_shifter*` 装配传动系（已装配物理传动件的载具记录 `DRIVELINE_REQUIRED` 标签）。起步抓地力随前/后驱动轴与重心载荷转移计算。
-* **轮胎几何与配方（`"tire"` + `front_tire`/`rear_tire`）**：依据 `width_mm`、`aspect_ratio`、`rim_diameter_in` 计算完整轮胎周长，并按橡胶配方区分 `rolling_coefficient` 及分路面 `dry_grip`/`wet_grip`/`offroad_grip`/`ice_grip`。
-* **整备质量配重与连通排气**：原厂轮胎与连通排气管（`exhaust_pipe`、`exhaust_pipe_short`、`muffler_motorcycle`）装配完毕后再计算 `curb_mass` 配重（配备 `atlas_cabin_hvac` 的原型不再重复安装 `integrated_cooler`）。
-* **乘员舱玻璃与门锁安全**：乘员在车内射击准确检测座舱车窗足迹（跳过降下、破碎或随车门开启的玻璃）；可开门的怪物无法解锁载具门锁，打开联动面板也不会隐式解锁其他锁定车门。
-* **引擎音效接口与 Lua Platform v1**：音效包支持 `vehicle_engine_internal`/`vehicle_engine_external`（`<engine_id>/<state>/<low|mid|high>` 分频段与 `shift`/`start`/`stop` 瞬态），同时兼容旧版连续变调回退。在 `ccb.content.VehiclePart`/`Vehicle` 中可声明 `typical_acceleration`、`transmission`、`wheel.tire`、`front_tire`/`rear_tire` 与 placement `direction`；`ccb.services.vehicles` 快照暴露实时 `rpm`、`drive_layout`、`shaft_power_watts`、`wheel_power_watts`、`driveline_efficiency`、`direction_degrees` 与 `tire.overall_diameter_m`。
+- **精细网格（`"grid_scale": 8`）**：标准车辆支持按 `1/8` 格坐标拼装（用 `"sub_size": [长, 宽]` 描述部件尺寸），并新增 `"VEHICLE_SHELL"` 外壳、前备箱和紧凑型管状车架（如 `xlframe_narrow` `5x1`、`xlframe_small` `5x4`）。无遮挡裸车架可作为站立乘员位。
+- **变速箱与引擎**：引擎支持 `idle_rpm`（默认 `750`）、`redline_rpm`、`continuous_rpm` 和参考标定 `typical_acceleration`；变速箱支持手动 `MT`（`-` 降档/`=` 升档，高档起步会熄火）、自动 `AT`、`DCT`、`AMT`（`^` 切换自动/手动）与 `CVT`。
+- **物理传动系与轮胎**：支持 `drive_layout`（`FWD`/`RWD`/`AWD`）、`engine_orientation`、差速器、传动轴、分动箱与换挡杆，起步抓地力随前后轴载荷转移变化。轮胎按 `width_mm`、`aspect_ratio`、`rim_diameter_in` 算周长，并按配方区分干地/湿地/越野/冰面抓地力。
+- **配重、排气与安全**：原厂轮胎与连通排气管装完后再算 `curb_mass` 配重；车内射击会准确判定未降下/未破碎的车窗；能开门的怪物不会直接解锁锁住的车门。
+- **音效与 Lua 字段**：音效包支持按转速/负载分层的 `vehicle_engine_internal` / `vehicle_engine_external`；Lua 定义侧支持 `typical_acceleration`、`transmission`、`wheel.tire`、`front_tire`/`rear_tire` 与 `direction`，查询快照还会返回 `rpm` 与 `tire.overall_diameter_m`。
 
-关于载具分裂、脏标记缓存、存档持久化与 C++ 扩展点，请参阅 [C++ Vehicle 子系统](../cpp/vehicles.md)与 [Platform v1 服务参考](../api/lua/v1/reference/services.md)。
+延伸阅读：[C++ Vehicles 子系统](../cpp/vehicles.md)、[服务字典参考](../api/lua/v1/reference/services.md)。

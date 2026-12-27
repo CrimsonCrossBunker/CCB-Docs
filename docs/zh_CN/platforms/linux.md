@@ -19,23 +19,22 @@ source_paths:
 - Makefile
 - CMakePresets.json
 - .github/workflows/matrix.yml
-- doc/c++/COMPILING.md
 - CMakeLists.txt
 - .github/actions/setup-sdl3-stack/action.yml
 source_symbols: []
 source_queries:
 - linux-x64
-source_fingerprint: abe5b45a8d3024027e643dd8b0797a20967055098488185be3475fbcb377962e
+source_fingerprint: c8f86dc64abaf894f32e2bae5b52d35c03ad1a805fa01e4f487e8b0322e4e9dd
 authority: build-config
-verified_commit: 27d8ba1776f0cda979048c562a2379d4393beb80
-verified_at: '2026-11-14'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d079243182538c5ba80e3da2f1468cedccb3bc50b093938b1434a9db3f563dae
+translation_source_fingerprint: 520a8489587f3f5c53abc96acef4ce1fb422cbbbeae2c19822fac27901b2b397
 prerequisites:
 - platforms.matrix
 - build.overview
@@ -61,62 +60,55 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/linux/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/linux/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/27d8ba1776f0cda979048c562a2379d4393beb80
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: Makefile
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/Makefile
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/Makefile
 - path: CMakePresets.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/CMakePresets.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakePresets.json
 - path: .github/workflows/matrix.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/workflows/matrix.yml
-- path: doc/c++/COMPILING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/doc/c++/COMPILING.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/matrix.yml
 - path: CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CMakeLists.txt
 - path: .github/actions/setup-sdl3-stack/action.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/27d8ba1776f0cda979048c562a2379d4393beb80/.github/actions/setup-sdl3-stack/action.yml
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.linux%29%3A+&body=Document+ID%3A+platforms.linux%0ALanguage%3A+zh_CN%0AVerified+commit%3A+27d8ba1776f0cda979048c562a2379d4393beb80%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/actions/setup-sdl3-stack/action.yml
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.linux%29%3A+&body=Document+ID%3A+platforms.linux%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Linux 开发
+# Linux 编译与测试指南
 
-Linux 是本地和 CI 覆盖最广的平台，但构建结果只有连同 compiler、frontend、SDL 版本、
-localization、sound、test、sanitizer 与 build type 才有意义。
+在 Linux 上编译 CCB 推荐使用 **CMake + Ninja**。旧版纯终端界面（`CURSES` / `ImTui`）已经停止维护，日常开发请直接用下面对应的 SDL3 图形版或无界面模拟版预设。
 
-## 权威入口
+## 1. 一分钟选对编译预设
 
-- `Makefile` 定义原生 Make feature switch 与验证 target。
-- `CMakePresets.json` 定义日常 preset `dev-fast`、`dev-headless`、`dev-tests`，以及 CI 对齐的 `linux-tiles-sounds-x64` 和 vcpkg 变体（旧终端 `linux-x64` / `CURSES` 已冻结/退役）。
-- `.github/workflows/matrix.yml` 记录当前 CI 实际覆盖的组合。
-- `doc/c++/COMPILING.md` 可提供背景；与以上构建文件冲突时以构建文件为准。
+- **改代码看画面**：选 `dev-fast`（编出带 SDL3 界面和音效的 `cataclysm-tiles`）。
+- **只改逻辑或 Lua，想快速跑模拟**：选 `dev-headless`（编出无界面 `ccb_headless` 与 `tests/standalone`，不检查图形依赖，速度最快）。
+- **跑 C++ 单元测试**：选 `dev-tests`（编出 `cata_test-tiles`）。
+- **对齐 GitHub 自动化完整包**：选 `linux-tiles-sounds-x64`（使用 `vcpkg` 时改选 `linux-tiles-sounds-x64-vcpkg`）。
 
-## 受支持路径
+## 2. 三步跑通本地编译与测试
 
-日常开发推荐使用 `dev-fast`（SDL3 图形客户端 `cataclysm-tiles`）、`dev-headless`（零 UI 纯模拟 `ccb_headless` + `tests/standalone`）与 `dev-tests`（`cata_test-tiles`）；CI 对齐使用 `linux-tiles-sounds-x64`（`CURSES`/`ImTui` 已冻结/退役，不推荐用于新开发）。原生 Make 仅保留用于既有 `matrix.yml` CI 矩阵。
+在仓库根目录执行，先查看预设并编出无界面版和图形版：
 
 ```sh
+# validation: cmake-configure
 cmake --list-presets
 cmake --preset dev-headless && cmake --build --preset dev-headless
 cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
-聚焦原生测试遵循根 AGENTS 和 test matrix，不要复制大型 release 命令：
+如果需要按兼容矩阵跑原生 Make 聚焦测试，执行：
 
 ```sh
+# validation: cpp-tests
 make -j2 tests
-./tests/cata_test "<focused filter>"
+./tests/cata_test "<你要筛选的测试用例名>"
 ```
 
-## 验证与产物
+> **构建产物说明**：`out/build/`、`compile_commands.json`、性能采样文件和符号调试表都是本地构建产物，**不要**提交到 Git。
 
-报告 distribution、architecture、compiler/version、Make/CMake、preset/flag、tiles/headless（`CURSES` 已退役）、
-SDL3 SDK 版本、sound、localization、sanitizer 和准确 test filter。build directory、
-`compile_commands.json`、profiler capture 与 symbol database 是本地/CI artifact，不是要
-提交的源码。
+## 3. 常见注意点与反馈清单
 
-## 边界与注意事项
-
-Linux 通过不能证明 Windows 或 Android 已验收。图形构建统一使用 SDL3，并需要
-编译后的 shader artifact。`TILES=1 SDL3=0` 和 `TILES=ON USE_SDL3=OFF` 会报错；
-无头模拟构建（`dev-headless`）和仅本地化目标不查询 SDL 依赖。旧包管理命令容易过时，应按 configure 输出
-与已验证构建配置诊断。
+- **图形版依赖与报错**：开启图形界面时必须启用 SDL3（>= 3.4.0）；传入 `TILES=1 SDL3=0` 或 `TILES=ON USE_SDL3=OFF` 会直接报错，并需要提前编好着色器文件。无界面模拟和纯翻译目标不会检查 SDL3。
+- **跨平台界限**：Linux 编过不代表 Windows、macOS 或 Android 自动通过。
+- **汇报构建结果时请写明**：Linux 发行版与架构、编译器版本、使用的预设或开关、图形版还是无界面版、SDL3 / 音效 / 本地化 / 内存检查器状态，以及准确的测试筛选条件（权威规则以 `CMakePresets.json`、`CMakeLists.txt`、`Makefile` 与 `.github/workflows/matrix.yml` 为准）。

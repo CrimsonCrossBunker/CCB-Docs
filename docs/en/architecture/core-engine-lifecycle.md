@@ -31,17 +31,17 @@ source_symbols:
 - class ordered_data_session
 - mount_lua_script_hook_registry
 source_queries: []
-source_fingerprint: 7d1ad0a86a1b59e1187f823d72e5d3e9ed167ace49459d806c471baf85996a9d
+source_fingerprint: 6c84727ab2aadd125ec2f1b3330259debe6937d97658f5b6fe5b7d7268e31ea4
 authority: source-and-tests
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b0d643abb6aa47548287b529c7f9495da2be54e8da03b0739fd441f23210648d
+translation_source_fingerprint: f1e1ffd1f134d1f838a44f655375d6e4f215a92df13d511272a8df9a8c4cf957
 prerequisites:
 - architecture.overview
 depends_on:
@@ -64,123 +64,98 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/core-engine-lifecycle/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: src/main.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/main.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/main.cpp
 - path: src/session/headless_main.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/session/headless_main.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/session/headless_main.cpp
 - path: src/sim/world/world_runtime.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/world_runtime.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/world_runtime.h
 - path: src/sim/world/turn_scheduler.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/turn_scheduler.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/turn_scheduler.h
 - path: src/sim/world/command_dispatcher.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/command_dispatcher.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/command_dispatcher.h
 - path: src/sim/world/choice_session.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/choice_session.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/choice_session.h
 - path: src/scripting/lua_platform/lua_platform_loader.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_loader.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_loader.h
 - path: src/scripting/lua_platform/lua_script_hook_adapter.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_script_hook_adapter.h
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.core-engine-lifecycle%29%3A+&body=Document+ID%3A+architecture.core-engine-lifecycle%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_script_hook_adapter.h
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.core-engine-lifecycle%29%3A+&body=Document+ID%3A+architecture.core-engine-lifecycle%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Core Engine Lifecycle and Turn Loop
+# Core Engine Lifecycle: From Boot to Save and Shutdown
 
-This document explains the post-refactor lifecycle of **Cataclysm: Cleanwater Bomb (CCB)** across its 4-layer architecture: from process bootstrap, static content loading, and Lua Platform v1 mounting to `WorldRuntime` execution via `CommandDispatcher`, non-blocking `ChoiceSession`, `TurnScheduler`, declarative serialization, and clean shutdown.
+This page walks through what CCB actually does in time order. Instead of memorizing C++ names up front, follow four plain stages: **bootstrap -> load static definitions -> step turns -> save and shut down.**
 
----
-
-## 1. End-to-End 4-Layer Lifecycle
+## 1. Main Flow at a Glance
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant Entry as "Entry: main.cpp / headless_main.cpp"
-    participant Data as "Static Data: DynamicDataLoader / ContentDatabase"
-    participant Lua as "L2 Scripting: ordered_data_session / lua_platform"
-    participant Sim as "L1 Runtime: WorldRuntime / TurnScheduler"
-    participant Session as "L2 Session: live_sim_session / CommandDispatcher"
-    participant View as "L3 Frontend or Headless: ui_adaptor / IViewportPresentationPort"
+    participant Entry as "Entrypoint"
+    participant Data as "Static Data & Lua"
+    participant Sim as "WorldRuntime"
+    participant View as "UI or Headless"
 
-    Entry->>Entry: Initialize allocator (cata_allocator), logging, localization, CLI flags
-    Entry->>Data: Load core configs & mod static definitions, then ContentDatabase::freeze()
-    Entry->>Lua: Run *.data.lua (ordered_data_session) & isolated per-mod lua_State
-    Entry->>Sim: Construct WorldRuntime(WorldRuntimeServices, seed) & player_control_modes
-    Lua->>Sim: mount_lua_script_hook_registry(&rt) installs IScriptHookRegistry
-    Sim->>Lua: Emit world_ready via IScriptHookRegistry
-
-    loop Each Turn & Interactive Dispatch
-        View->>Session: Submit WorldCommand / supply ChoiceAnswer
-        Session->>Sim: CommandDispatcher::dispatch(runtime, log, cmd)
-        alt Choice required
-            Sim-->>Session: Return CommandResult::need_choice(ChoiceSpec)
-            View-->>Session: Resolve ChoiceAnswer and re-dispatch
-        else Ready to commit
-            Sim->>Sim: TurnScheduler::execute_turn(wr, hooks) across 5 phases
-            Sim->>Lua: Dispatch synchronous hooks & scheduled tasks via IScriptHookRegistry
-            Sim-->>View: Emit WorldMutationLog / refresh presentation snapshots
-        end
+    Entry->>Data: 1. Load configs & mods, freeze read-only defs
+    Data->>Sim: 2. Build world instance, mount Lua hooks
+    Sim->>Data: Emit world_ready
+    loop Every turn
+        View->>Sim: 3. Submit command or ChoiceAnswer
+        Sim-->>View: Return ChoiceSpec if needed, else step 5 phases
     end
-
-    Entry->>Sim: Atomic save via component_codec / savegame & Lua state persistence
-    Entry->>Lua: unmount_lua_script_hook_registry(&rt) & lua_platform::shutdown()
+    Entry->>Sim: 4. Atomic save, unmount Lua, and exit
 ```
 
----
+## 2. Four Plain-English Stages
 
-## 2. Phase 1: Dual-Entry Process Bootstrap
+### Stage 1: Process Bootstrap (Two Entrypoints)
+CCB builds two separate executables depending on whether you need a window:
+- **Graphical game (`cataclysm-tiles`)**: Starts in `src/main.cpp`, prepares allocator, logging, localization, and SDL3 graphics/audio, then opens the main menu.
+- **Headless runner (`ccb_headless`)**: Starts in `src/session/headless_main.cpp` with zero UI libraries. Use `--seed`, `--turns`, and `--verify-only` for deterministic checks and mod validation.
 
-CCB separates graphical desktop execution from zero-UI simulation execution:
+### Stage 2: Load Blueprints & Attach Scripts
+Before a world starts running, content loads in a strict order:
+1. **Sort dependencies**: `src/domains/systems/mod_manager.cpp` discovers the core pack and enabled mods in topological order.
+2. **Collect static data**: `*.data.lua` runs inside `ordered_data_session` alongside passive JSON configs. After finalization, `ContentDatabase` freezes into a read-only shared view.
+3. **Start isolated Lua VMs**: Each enabled mod gets its own Lua 5.4 state to run `main.lua` and mount `require("ccb")` callbacks onto `WorldRuntime`. Standalone tests without Lua fall back to `NullScriptHookRegistry`.
 
-- **Desktop graphical entry (`src/main.cpp` -> `cataclysm-tiles`)**: Initializes `cata::init_allocator()`, crash/diagnostic handlers, gettext catalogs, `SDL3` graphics/audio backends (L3 `src/legacy_frontends/`), main menu, and `live_sim_session`.
-- **Pure headless entry (`src/session/headless_main.cpp` -> `ccb_headless`)**: Links only L0/L1 (`ccb_sim`) plus L2 (`src/scripting/`, `src/session/`) with zero SDL3, ImGui, or curses dependencies. Runs `ccb::sim::execute_headless_simulation(...)` using `--seed`, `--turns`, `--datadir`, `--user-dir`, and `--verify-only` for deterministic replays and mod checks.
+### Stage 3: Step Turns (Non-Blocking Loop)
+During play, everything moves through typed commands and fixed turn phases:
+- Inputs, multiplayer actions, and replay files submit a `WorldCommand` to `CommandDispatcher::dispatch`.
+- When a rule needs player input, it never freezes on a popup; it yields `CommandResult::need_choice(spec)` through `ChoiceSession` and resumes once `ChoiceAnswer` arrives.
+- `TurnScheduler::execute_turn` then advances **5 ordered phases** (clock -> pre-turn checks -> actors -> world physics -> commit & scheduled tasks).
 
----
+### Stage 4: Atomic Save & Clean Shutdown
+- `src/domains/savegame/` persists worlds, submaps, characters, and player session state via versioned `component_codec` schemas.
+- `ccb.state` and `ccb.tasks` save per scope along with `last_task_id` to prevent duplicate execution.
+- Shutdown unbinds the session, calls `unmount_lua_script_hook_registry`, shuts down Lua, and finally releases the world and frontend resources.
 
-## 3. Phase 2: Read-Only `ContentDatabase` & Two-Stage Lua Loading
+## 3. The Five Turn Phases
 
-Static definitions and scripted mod content follow a deterministic staged pipeline:
+| Order | `TurnPhase` | What happens in this phase |
+| --- | --- | --- |
+| 1 | `advance_clock` | Advances world time, daylight cycle, and seasonal calendar |
+| 2 | `pre_turn_systems` | Invalidates stale caches, checks activity interrupts, runs pre-turn hooks |
+| 3 | `actor_turns` | Steps `Character`, NPC, monster, and multi-turn activity AP budgets |
+| 4 | `world_systems` | Steps fire/smoke fields, finite water flow, weather, and vehicle physics |
+| 5 | `post_turn_commit` | Flushes mutation log, fires Lua turn hooks & due `ccb.tasks`, notifies UI |
 
-1. **Mod dependency resolution (`src/domains/systems/mod_manager.cpp`)**: Discovers `ccb` (with legacy `dda` alias compatibility) and enabled mod topological order, presenting the trusted-code execution notice before loading `mod.lua`.
-2. **Ordered data stage (`ordered_data_session`)**: `src/scripting/lua_platform/lua_platform_loader.cpp` executes `load_core_content()` and `*.data.lua` in a shared ordered Lua VM via `ccb.content.*`, merging with passive JSON definitions. Once finalized, `ContentDatabase::freeze(generation)` exposes an immutable shared view to all world instances.
-3. **Isolated per-mod runtime**: Each enabled mod receives an isolated Lua 5.4 `lua_State` (`prepare_mods`) with package-local `require("ccb")` and atomic candidate commit/rollback. After commit, `mount_lua_script_hook_registry(&rt)` binds L2 `LuaScriptHookAdapter` and `LuaDomainScriptPortAdapter` onto `WorldRuntime`.
-   - In standalone or Lua-disabled builds, L1 defaults to `NullScriptHookRegistry` and runs with zero Lua linkage.
+## 4. Key Classes and Source Locations
 
----
+| Stage | Primary C++ Class / Function | Authoritative Files |
+| --- | --- | --- |
+| Desktop / Headless entry | `main` / `execute_headless_simulation` | `src/main.cpp`, `src/session/headless_main.cpp` |
+| Read-only definitions | `ContentDatabase::freeze` | `src/sim/world/content_database.h` |
+| Isolated world instance | `WorldRuntime` | `src/sim/world/world_runtime.h` |
+| Commands & choice prompts | `CommandDispatcher`, `ChoiceSession` | `src/sim/world/command_dispatcher.h`, `src/sim/world/choice_session.h` |
+| 5-phase turn loop | `TurnScheduler::execute_turn` | `src/sim/world/turn_scheduler.h` |
+| Lua loading & hook mount | `ordered_data_session`, `mount_lua_script_hook_registry` | `src/scripting/lua_platform/lua_platform_loader.h`, `lua_script_hook_adapter.h` |
 
-## 4. Phase 3: `WorldRuntime`, Non-Blocking Commands & 5-Phase Turn Loop
+<details>
+<summary>Why can multiple `WorldRuntime` instances run in one process?</summary>
 
-### 4.1 Instance-Owned World State
+`TurnClock`, `SeededRandomSource`, `CalendarState`, `SimulationRegionRegistry`, and `WorldMutationLog` are all owned per `WorldRuntime` instance instead of living in global statics. Tests can therefore step completely isolated worlds concurrently inside one process.
 
-Each active world is encapsulated in `ccb::sim::WorldRuntime` (`src/sim/world/world_runtime.h`), owning:
-- `TurnClock`, `SeededRandomSource`, `CalendarState`, and `DistractionSettings` (eliminating process-wide mutable globals);
-- `SimulationRegionRegistry` and active `map` / `overmapbuffer` state;
-- `CommandDispatcher`, `ChoiceSession`, `WorldMutationLog`, and `TurnScheduler`;
-- Control ownership binding isomorphic `Character` + `PlayerSessionState` through `player_control_registry` and `player_control_modes`.
-
-### 4.2 Non-Blocking Command & `ChoiceSpec` Exchange
-
-Simulation rules never block on modal UI popups:
-
-1. Callers (local input, replay, multiplayer server, or Zeus/MCP) submit a typed `ccb::protocol::WorldCommand` to `CommandDispatcher::dispatch(runtime, log, cmd)`.
-2. Domain logic checks `ChoiceSession::query_active(rt, spec)` or `consume_active(rt, spec)`. If no matching `ChoiceAnswer` is present, the rule aborts without mutating world state and `CommandDispatcher` returns `CommandResult::need_choice(spec)`.
-3. L2/L3 adapters render `ChoiceSpec` (or pull from replay/automated answers) and re-dispatch with `ChoiceAnswer` until `CommandStatus::applied`.
-
-### 4.3 `TurnScheduler` 5-Phase Execution
-
-`ccb::sim::TurnScheduler::execute_turn(wr, hooks)` (`src/sim/world/turn_scheduler.h`) executes five bitmask-tracked phases per logical turn:
-
-1. `TurnPhase::advance_clock`: Advances `TurnClock`, solar cycle, and seasonal calendar state;
-2. `TurnPhase::pre_turn_systems`: Evaluates cache invalidations, activity interrupts, and pre-turn hooks;
-3. `TurnPhase::actor_turns`: Steps isomorphic `Character`, `npc`, `monster`, and `player_activity` / `activity_actor` AP budgets;
-4. `TurnPhase::world_systems`: Steps `field` diffusion, `finite_water` hydrodynamics, `weather`, item wakeups, and `vehicle` physics;
-5. `TurnPhase::post_turn_commit`: Flushes `WorldMutationLog` events, runs `IScriptHookRegistry` turn hooks and due `ccb.tasks`, and notifies `IViewportPresentationPort` / `ui_adaptor`.
-
----
-
-## 5. Phase 4: Declarative Persistence & Clean Shutdown
-
-1. **Atomic savegames**: `src/domains/savegame/` serializes world state, submaps, `Character`, `PlayerSessionState`, and entities using versioned `component_schema<T>` (`character_component_codec`) and atomic writes—never persisting derived caches or raw pointers.
-2. **Lua persistent state & tasks**: `ccb.state` and `ccb.tasks` persist per scope alongside `last_task_id` monotonicity counters.
-3. **Teardown**: Unbinds `live_sim_session`, calls `unmount_lua_script_hook_registry(&rt)` and `cata::lua_platform::shutdown()`, then tears down `WorldRuntime` and frontend resources.
+</details>

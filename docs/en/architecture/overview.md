@@ -28,17 +28,17 @@ source_symbols:
 - LAYER_RANKS
 source_queries:
 - 'kind: project_map'
-source_fingerprint: 14fd68d0fcfeab830a4a28806e69d3e8ef69222ae5721e90713476f25572caf8
+source_fingerprint: 6ce0bedc0d74c10d3ebce2b65dbd7652fcc2a39acc15aed705071d85c0e2f057
 authority: docs-explanation
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b99e62bdf41cb0e72865dd70da663dd751e540bba182cc0b2591ef71b1b36b75
+translation_source_fingerprint: c094b3e80d5301a270de8f8c626f436526cf639a3ff8a3ab292c4de688d8ab29
 prerequisites:
 - home
 depends_on:
@@ -63,62 +63,80 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/overview/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/architecture/overview/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/AGENTS.md
 - path: ai/project-map.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/project-map.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/project-map.yml
 - path: src/CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/CMakeLists.txt
 - path: src/core/arch_layer.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/core/arch_layer.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/core/arch_layer.h
 - path: src/sim/world/world_runtime.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/sim/world/world_runtime.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/sim/world/world_runtime.h
 - path: tools/agent/check_arch_boundaries.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/agent/check_arch_boundaries.py
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.overview%29%3A+&body=Document+ID%3A+architecture.overview%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/agent/check_arch_boundaries.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28architecture.overview%29%3A+&body=Document+ID%3A+architecture.overview%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # CCB Project Architecture and 4-Layer Boundary
 
-Cataclysm: Cleanwater Bomb (CCB) follows a **4-layer unidirectional dependency architecture (L0–L3)** paired with the **Lua-first Platform v1** scripting model. The native C++ engine owns typed protocols, pure simulation world runtimes, gameplay domains, resource loading, and platform frontends. **EOC (`effect_on_condition`) has been completely removed from the engine**; all executable mod content and runtime hooks enter solely through `require("ccb")` on `Lua Platform v1`.
+If you are opening Cataclysm: Cleanwater Bomb (CCB) for the first time, do not try to memorize dozens of class names. Picture the engine as a tidy four-story building: basic utilities sit at the bottom, pure gameplay rules live above them, scripting and session adapters sit on the third floor, and visuals/audio live at the top.
 
-## 4-Layer Unidirectional Dependency Wall (L0 → L3)
+This layout exists for one simple reason: **changing game rules should not pull in graphics libraries, making a mod should not require C++, and running tests should not need to open a game window.**
 
-Dependencies point strictly downward: **higher layers may include and invoke lower layers, while lower layers must never include upward layers or link UI/frontend libraries**.
+## 1. The Four Floors (Top Depends on Bottom)
+
+One rule governs everything: **upper layers may call lower layers, never the reverse.**
 
 ```mermaid
 flowchart TD
-    L3["L3 Legacy Frontends: src/legacy_frontends/ (SDL3 / ImGui / Audio / Menus)"] --> L2
+    L3["L3 Visual & Audio Shell (src/legacy_frontends/)"] --> L2
     L3 --> L1
-    L2["L2 Scripting & Session: src/scripting/ (Lua Platform v1) + src/session/ (WorldSession / MP / Zeus)"] --> L1
-    L1["L1 Pure Sim & Domains: src/sim/ + src/domains/ + src/activities/ (builds ccb_sim / ccb_headless)"] --> L0
-    L0["L0 Core & Protocol: src/core/ + src/protocol/ (ChoiceSpec / WorldCommand / Strong IDs)"]
+    L2["L2 Lua Scripting & Sessions (src/scripting/, src/session/)"] --> L1
+    L1["L1 Pure Gameplay Rules (src/sim/, src/domains/, src/activities/)"] --> L0
+    L0["L0 Core Utilities & Messages (src/core/, src/protocol/)"]
 ```
 
-| Layer | Directories | Core Types & Responsibilities | Build & Isolation Boundary |
+| Layer | Everyday Analogy | Directories | Main Job |
 | --- | --- | --- | --- |
-| **L0** | `src/core/`, `src/protocol/` | `ccb::core::status`, forward headers `*_fwd.h`, `ChoiceSpec`, `ChoiceAnswer`, `WorldCommand`, `CommandResult`, `control_command_envelope`, `component_schema`, `actor_handle` | C++17 interface/foundation targets (`ccb_core`, `ccb_protocol`) with zero simulation state or UI dependencies |
-| **L1** | `src/sim/`, `src/domains/`, `src/activities/` | `WorldRuntime`, `ContentDatabase`, `CommandDispatcher`, `ChoiceSession`, `TurnScheduler`, `WorldMutationLog`, `IScriptHookRegistry`, `IDomainScriptPort`, `component_codec`, `sim_session`, `player_control_modes`, 19 `src/domains/*` domains, and activity actors | **Zero UI, zero `g->`, zero `avatar`, zero threading primitives**; compiles standalone into `ccb_sim` and `ccb_headless` |
-| **L2** | `src/scripting/`, `src/session/` | `src/scripting/lua_platform/` (Sol2 bindings, `ordered_data_session`, `LuaScriptHookAdapter`, generation-checked `game_handle`), `src/session/` (`live_sim_session`, `live_dialogue_session`, `dev_bridge`, `input_replay`, `multiplayer/mp_world_session`) | Mounts callbacks onto L1 via `IScriptHookRegistry` / `IDomainScriptPort`; may link `libsol`, must not include L3 render/modal headers |
-| **L3** | `src/legacy_frontends/` | SDL3 rendering & shaders, ImGui, audio, `ui_adaptor`, `input_manager`, menus, and prompts consuming `ChoiceSpec` | Quarantined in `legacy_frontends/`; terminal `CURSES` and `ImTui` frontends are frozen/retired |
-| **Root** | `src/` | Entry and shared files only (`main.cpp`, `item.h`, `version.cpp`, `version.cmake`, `resource.rc`) | Root `src/` is frozen (`<= 5` files); new C++ units must be placed in modular layers |
+| **L0** | Toolbox & standard forms | `src/core/`, `src/protocol/` | Status codes, forward declarations, strong IDs, and command/choice message structs |
+| **L1** | Pure rules brain | `src/sim/`, `src/domains/`, `src/activities/` | Movement, combat, items, maps, weather, and multi-turn activities; builds standalone into `ccb_headless` with zero UI |
+| **L2** | Script translator & session host | `src/scripting/`, `src/session/` | Connects Lua Platform v1 to rules, manages local/co-op sessions, replay, and debug bridges |
+| **L3** | Visual & audio shell | `src/legacy_frontends/` | SDL3 rendering, ImGui, audio, and input; terminal `CURSES`/`ImTui` shells are frozen/retired |
 
-## Four Core Extension Contract Cards
+- **Root `src/` is frozen**: Keep only tracked entry and build files (`main.cpp`, `item.h`, `version.cpp`, `version.cmake`, `resource.rc`, `lang_stats.inc`, `prefix.h.in`; `version.h`/`prefix.h` are build-generated). Do not add new gameplay modules directly under `src/`.
+- **Automated walls**: `tools/agent/check_arch_boundaries.py` blocks reverse includes, and `tools/agent/check_sim_link_wall.py` verifies `ccb_sim` carries zero unresolved UI or audio library symbols.
 
-Every new engine capability or domain change is governed by four contracts (detailed in [Design Principles and Core Extension Contracts](design-principles.md)):
+## 2. Where Should I Make My Change?
 
-1. **4-Layer Boundary & `ccb_sim` Link Wall**: `tools/agent/check_arch_boundaries.py` enforces unidirectional includes and `<= 800` soft / `<= 1000` hard line budgets; `tools/agent/check_sim_link_wall.py` enforces `B0 = 0` unresolved frontend/SDL/ImGui/curses references from `ccb_sim`.
-2. **Explicit `WorldRuntime&` vs Read-Only `ContentDatabase&`**: Mutable globals (`g->`, `get_map()`, `get_avatar()`, `overmap_buffer`) are eliminated from L1; per-world mutable runtime state lives in `WorldRuntime`, while immutable definitions live in frozen `ContentDatabase`.
-3. **Isomorphic `Character` + `PlayerSessionState` & Non-Blocking `ChoiceSpec`**: `class avatar` is retired; player and NPCs share `Character`, player-only session state lives in `PlayerSessionState`, control binding lives in `player_control_registry` / `player_control_modes`, and simulation rules emit `ChoiceSpec` via `ChoiceSession::query_active` instead of calling modal UI (`U1=U2=U3=U5=0`).
-4. **Versioned Declarative Component Codec & `IScriptHookRegistry` Callback Inversion**: Savegames, multiplayer replication, Zeus inspection, and blueprints share `component_schema<T>` / `component_codec`; L1 invokes scripting exclusively through `IScriptHookRegistry` and `IDomainScriptPort` so standalone builds and tests run without linking Lua.
+| What you want to do | Go here first |
+| --- | --- |
+| Add items, missions, dialogue, or events in Lua | No C++ needed—start with [Lua Platform v1 Overview](../api/lua/v1/overview.md) |
+| Change character, item, map, combat, or vehicle rules | **L1**: `src/domains/<domain>/` |
+| Change turn stepping, world instances, or command dispatch | **L1**: `src/sim/world/` |
+| Expose a new engine capability or callback to Lua | **L2**: `src/scripting/lua_platform/` (and update type declarations) |
+| Change multiplayer sync, replay, or headless CLI flags | **L2**: `src/session/` |
+| Change windows, menus, shaders, or sound playback | **L3**: `src/legacy_frontends/` |
 
-## Data, Scripting, and Verification Boundaries
+## 3. Four Ground Rules to Remember
 
-- **Lua Platform v1 is the sole executable content language**: Mods import `local ccb = require("ccb")`, register static definitions in `*.data.lua` via `ccb.content.*`, and run behavioral logic in isolated per-mod trusted `lua_State` instances (see [Lua Platform v1 Overview](../api/lua/v1/overview.md)).
-- **JSON is reserved for engine configs and test fixtures**: Used only for UI/font/color/keybinding/geography configuration and `TEST_DATA` fixtures; all new gameplay data uses Lua Platform v1.
-- **3-Tier Verification & Architecture Gates**: Validate via Tier 1 `tests/standalone/` -> Tier 2 `ccb_headless` & Lua contract tests -> Tier 3 `cata_test` core integration (see [Testing Strategy](../validation/testing.md)).
+See [Design Principles and Core Extension Contracts](design-principles.md) for side-by-side bad-vs-good code comparisons. In plain terms:
+
+1. **Keep simulation clean**: L0/L1 never include graphics, popup dialogs, or threading locks, so headless tests always stay fast and deterministic.
+2. **No global world state**: Each running world owns its own `WorldRuntime`, while static definitions live in a shared read-only `ContentDatabase`.
+3. **Players and NPCs share one body type**: Legacy `class avatar` is gone. Everyone is a `Character`, and player-only extras (map memory, diary) live in `PlayerSessionState`. When a rule needs player input, it yields a non-blocking `ChoiceSpec` instead of popping up a window.
+4. **Rules never link Lua directly**: L1 exposes empty callback sockets (`IScriptHookRegistry` / `IDomainScriptPort`) that L2 plugs Lua into. Saves, multiplayer sync, and blueprints share versioned codecs (`component_codec`).
+
+## 4. Scripting vs Static Data Boundaries
+
+- **Lua Platform v1 for new gameplay**: All mods and executable content use `require("ccb")`. Legacy EOC (`effect_on_condition`) has been removed completely.
+- **JSON for passive engine config**: Reserved for UI themes, fonts, keybindings, geography settings, and test fixtures.
+
+## 5. Run the Fast Boundary Checks
+
+After editing headers or layout files, run these two commands to catch layer violations early:
 
 ```sh
 # validation: agent-context
@@ -126,4 +144,14 @@ python3 tools/agent/check_project_metadata.py
 python3 tools/agent/check_arch_boundaries.py --check --strict-target
 ```
 
-CCB selectively ports compatible upstream features while keeping explicit ownership of intentional differences and requiring a named `Responsible human` on every PR.
+- `check_project_metadata.py`: verifies repository routing and governance metadata stay consistent.
+- `check_arch_boundaries.py`: checks for reverse includes and oversized source files.
+
+<details>
+<summary>Underlying identifiers for engine maintainers</summary>
+
+- `src/core/arch_layer.h` defines the L0 status struct `ccb::core::status` and `status_code`; layer precedence `LAYER_RANKS` lives in `tools/agent/check_arch_boundaries.py`.
+- Modular `.cpp` files target `<= 800` lines (`1000` hard cap) and headers target `<= 600` lines; the `ccb_sim` link wall keeps simulation free of frontend symbols.
+- Follow the 3-tier verification pyramid in [Testing Strategy](../validation/testing.md).
+
+</details>

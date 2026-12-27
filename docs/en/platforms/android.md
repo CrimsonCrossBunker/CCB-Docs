@@ -25,17 +25,17 @@ source_symbols:
 - final class AndroidHudModel
 source_queries:
 - assembleDebug
-source_fingerprint: 2f89f749f203c15dc2918c940f0c1923bfe566f0eaaa848b2709462f8ef74065
+source_fingerprint: 2c86d8192917156d955978555cd6fafd82c84c20312d5128c11295c76067c7ec
 authority: build-config
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8d05bff99c389df2c85486565e015a054a5ea64cd84279790224aa9d7bd3575f
+translation_source_fingerprint: 6478ca03da14095f3029045c20e85c8081dcaf98af20d3973c01f9dd35f5b46f
 prerequisites:
 - platforms.matrix
 - build.overview
@@ -60,63 +60,52 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/platforms/android/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/platforms/android/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: android/AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/android/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/android/AGENTS.md
 - path: android/app/build.gradle
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/android/app/build.gradle
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/android/app/build.gradle
 - path: android/app/jni/CMakeLists.txt
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/android/app/jni/CMakeLists.txt
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/android/app/jni/CMakeLists.txt
 - path: android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidHudModel.java
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidHudModel.java
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidHudModel.java
 - path: .github/workflows/release-android-bundle.yaml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/workflows/release-android-bundle.yaml
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.android%29%3A+&body=Document+ID%3A+platforms.android%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/workflows/release-android-bundle.yaml
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28platforms.android%29%3A+&body=Document+ID%3A+platforms.android%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Android development
+# Android Development and Packaging Guide
 
-Android is a Gradle application plus a native CMake build. It uses SDL3, ABI-specific native
-artifacts, Java activity/HUD integration, Android resources, packaged game data, and distinct
-debug/release signing paths.
+The Android app combines a **Gradle/Java application layer** with a **native CMake/NDK C++ core**, rendering through SDL3 with per-ABI native libraries, bundled game data, and translations.
 
-## Authoritative entry points
+## 1. Key Repository Files
 
-- `android/gradlew`, `android/app/build.gradle`, and `android/app/jni/CMakeLists.txt` define the
-  local application and native build.
-- `android/app/src/main/AndroidManifest.xml` and Java sources define the application/UI bridge.
-- `.github/workflows/matrix.yml` contains the current build-only Android CI lane.
-- `.github/workflows/release-android-bundle.yaml` defines release bundle and signing behavior.
+- `android/gradlew`, `android/app/build.gradle`, `android/app/jni/CMakeLists.txt`: App and native C++ build definitions (defaults such as `-Pj`, `-Plocalize`, and `-Planguages` live in `android/gradle.properties`).
+- `android/app/src/main/AndroidManifest.xml` and `android/app/src/main/java/`: Activity lifecycle, storage paths, touch HUD, and dialog bridges.
+- `.github/workflows/matrix.yml`: Current Android `arm64-v8a` build-only CI job.
+- `.github/workflows/release-android-bundle.yaml`: Manual signed `.aab` bundle release workflow.
 
-## Narrow validation first
+## 2. Run Unit Tests and Build a Debug APK
 
-From `android/`, use the wrapper and keep the SDK/NDK configuration outside Git:
+From `android/`, start with the fast JVM tests before invoking the full native APK build:
 
 ```sh
-./gradlew test
+# validation: android-unit
+cd android && ./gradlew test
 ./gradlew assembleDebug
 ```
 
-The first command exercises JVM unit tests such as the Android HUD model/geometry/schema tests.
-APK assembly additionally requires a configured SDK/NDK and copies native/game assets. Report
-variant, ABI, SDK/NDK, Gradle/Java versions, SDL version, install device, and install result.
+- **`./gradlew test`**: Runs pure JVM unit tests covering the HUD model, geometry, and layout schema—no NDK needed.
+- **`./gradlew assembleDebug`**: Requires SDK/NDK, compiles native C++ code, and copies game assets into the debug APK.
+- Report variant (debug/release, or `-new-ui`), ABI (e.g., `arm64-v8a`), SDK/NDK, Gradle/Java, SDL3 version, device/API level, and install result.
 
-## Runtime boundaries
+## 3. Java vs Native Boundaries
 
-Java owns Activity lifecycle, storage paths, Android HUD/editor/dialogs, and calls into the
-native layer through the defined bridge. Native code owns the game runtime. Preserve pause/
-resume, surface/renderer recreation, text input, touch coordinates, storage permission, and
-desktop/Android behavior boundaries.
+- **Java owns**: Activity lifecycle, storage paths, touch HUD, dialogs, and editor screens, calling into native code through a defined bridge.
+- **Native C++ owns**: Game runtime and SDL3 rendering. Keep pause/resume, renderer recreation, text input, touch coordinates, storage permissions, and desktop parity intact.
 
-## Packaging and security
+## 4. Packaging Hygiene and Crash Evidence
 
-Never commit `local.properties`, SDK paths, keystores, passwords, signed APK/AAB files, Gradle
-state, or generated native libraries. CI release signing uses secrets and should expose only the
-intended bundle/artifacts. Debug installs do not validate release signing or store delivery.
-
-## Failure evidence
-
-Capture commit, variant/ABI, device/API level, exact Gradle task, the first Gradle/CMake error,
-and a focused `logcat` crash section. Distinguish Java exception, native tombstone, renderer
-recovery, asset-copy, install/signature, and storage-path failures.
+- **Never commit**: `local.properties`, local SDK paths, keystores, passwords, signed APKs/AABs, Gradle state, or generated native libraries. Release signing uses CI secrets only; a working debug install does not verify release signing or store delivery.
+- **Collect on failure**: Commit, variant/ABI, device/API level, exact Gradle task, first Gradle/CMake error, and a focused `logcat` excerpt (distinguishing Java exceptions, native tombstones, renderer recovery, asset copy, signature, or storage errors).

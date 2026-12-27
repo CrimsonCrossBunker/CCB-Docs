@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6d80d4e7757cce5e0e68b42a6de74315f357ae49ee3bd8972419fc6adca4fe6d
+translation_source_fingerprint: 65cefe25f66120c9326520d410e99b3f229d1fcc7515031f21e0eafd8f9bc65f
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -232,9 +232,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 Mod 加载阶段（钩子冻结前）定义一个供自己或其他 Mod 调用的扩展钩子。
 
 - **参数**
-  - `spec`（`CcbHookDefineOptions`，**必填**）：钩子定义表，含唯一 `id`（格式 `前缀:分组.名称`）、类型 `kind`、参数表 `params` 和可选 `when`/`run`。
+    - `spec`（`CcbHookDefineOptions`，**必填**）：钩子定义表，含唯一 `id`（格式 `前缀:分组.名称`）、类型 `kind`、参数表 `params` 和可选 `when`/`run`。
 - **返回值**
-  - 无返回值（仅执行登记）。
+    - 无返回值（仅执行登记）。
 - **常见用法**（定义一个可供其他 Mod 扩展的动作钩子）
 
   ```lua
@@ -254,10 +254,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 Mod 加载阶段替换某个已有钩子的 `when` 条件或 `run` 主逻辑。
 
 - **参数**
-  - `id`（`string`，**必填**）：要覆盖的钩子 ID。
-  - `spec`（`CcbHookOverrideOptions`，**必填**）：包含新 `when` 和/或新 `run` 的配置表。
+    - `id`（`string`，**必填**）：要覆盖的钩子 ID。
+    - `spec`（`CcbHookOverrideOptions`，**必填**）：包含新 `when` 和/或新 `run` 的配置表。
 - **返回值**
-  - 无返回值（仅执行覆盖）。
+    - 无返回值（仅执行覆盖）。
 
 <!-- ccb-hook-function:ccb_hooks.wrap -->
 #### `ccb_hooks.wrap(id, fn)` {#ccb_hooks-wrap}
@@ -265,10 +265,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 Mod 加载阶段给 `action` 或 `query` 钩子包一层逻辑（可在原逻辑前后加代码）。
 
 - **参数**
-  - `id`（`string`，**必填**）：要包裹的钩子 ID。
-  - `fn`（`fun(next_fn: fun(p?: table<string, any>): ..., p: table<string, any>): ...`，**必填**）：包裹函数 `function(next_fn, p)`，调用 `next_fn(p)` 可继续执行原本的逻辑。
+    - `id`（`string`，**必填**）：要包裹的钩子 ID。
+    - `fn`（`fun(next_fn: fun(p?: table<string, any>): ..., p: table<string, any>): ...`，**必填**）：包裹函数 `function(next_fn, p)`，调用 `next_fn(p)` 可继续执行原本的逻辑。
 - **返回值**
-  - 无返回值（仅注册包裹层）。
+    - 无返回值（仅注册包裹层）。
 - **常见用法**（在原有钩子前后包一层自定义逻辑）
 
   ```lua
@@ -284,10 +284,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在 Mod 加载阶段订阅一个 `event` 类型的广播钩子。
 
 - **参数**
-  - `id`（`string`，**必填**）：要监听的事件钩子 ID。
-  - `fn`（`fun(p: table<string, any>)`，**必填**）：事件触发时执行的回调函数 `function(p)`。
+    - `id`（`string`，**必填**）：要监听的事件钩子 ID。
+    - `fn`（`fun(p: table<string, any>)`，**必填**）：事件触发时执行的回调函数 `function(p)`。
 - **返回值**
-  - 无返回值（仅登记监听）。
+    - 无返回值（仅登记监听）。
 - **常见用法**（监听一个事件广播钩子）
 
   ```lua
@@ -303,11 +303,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 调用一个 `action` 钩子（若目标是 `query` 钩子会自动转交 `query`）。不会因为 `when` 返回 `false` 而跳过执行。
 
 - **参数**
-  - `id`（`string`，**必填**）：目标钩子 ID。
-  - `p`（`table<string, any>`，可选）：传给钩子的参数表（须符合 `define` 时声明的 `params` 规则）。
-  - `opts`（`CcbHookCallOptions`，可选）：可选选项表；设 `optional = true` 时若钩子不存在会直接返回 `nil`/`false` 而不报错。
+    - `id`（`string`，**必填**）：目标钩子 ID。
+    - `p`（`table<string, any>`，可选）：传给钩子的参数表（须符合 `define` 时声明的 `params` 规则）。
+    - `opts`（`CcbHookCallOptions`，可选）：可选选项表；设 `optional = true` 时若钩子不存在会直接返回 `nil`/`false` 而不报错。
 - **返回值**
-  - 返回钩子执行体 `run` 的返回值。
+    - 返回钩子执行体 `run` 的返回值。
 - **常见用法**（安全调用一个动作钩子（未注册时不报错））
 
   ```lua
@@ -321,11 +321,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 执行一个 `query` 钩子，或在纯检查环境中计算某个 `action` 钩子的 `when` 条件。
 
 - **参数**
-  - `id`（`string`，**必填**）：目标钩子 ID。
-  - `p`（`table<string, any>`，可选）：传给钩子的参数表。
-  - `opts`（`CcbHookCallOptions`，可选）：可选选项表；设 `optional = true` 时若无提供者则安全返回空值。
+    - `id`（`string`，**必填**）：目标钩子 ID。
+    - `p`（`table<string, any>`，可选）：传给钩子的参数表。
+    - `opts`（`CcbHookCallOptions`，可选）：可选选项表；设 `optional = true` 时若无提供者则安全返回空值。
 - **返回值**
-  - 返回查询钩子或 `when` 条件的计算结果。
+    - 返回查询钩子或 `when` 条件的计算结果。
 
 <!-- ccb-hook-function:ccb_hooks.emit -->
 #### `ccb_hooks.emit(id, p)` {#ccb_hooks-emit}
@@ -333,10 +333,10 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 按顺序同步触发一个 `event` 钩子的全部监听器。
 
 - **参数**
-  - `id`（`string`，**必填**）：事件钩子 ID。
-  - `p`（`table<string, any>`，可选）：广播给每个监听器的参数表。
+    - `id`（`string`，**必填**）：事件钩子 ID。
+    - `p`（`table<string, any>`，可选）：广播给每个监听器的参数表。
 - **返回值**
-  - 无返回值（仅逐个通知监听器）。
+    - 无返回值（仅逐个通知监听器）。
 
 <!-- ccb-hook-function:ccb_hooks.schedule -->
 #### `ccb_hooks.schedule(turns, hook_id, args, opts)` {#ccb_hooks-schedule}
@@ -344,12 +344,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 通过跨存档持久任务预约在若干回合后调用指定钩子（支持跨 Mod 调用）。
 
 - **参数**
-  - `turns`（`integer`，**必填**）：延迟的回合数。
-  - `hook_id`（`string`，**必填**）：到期后要调用的钩子 ID。
-  - `args`（`table<string, any>`，可选）：传给目标钩子的参数表。
-  - `opts`（`CcbHookScheduleOptions`，可选）：作用域与目标对象选项；传了 `actor` 时默认按 `character` 作用域保存。
+    - `turns`（`integer`，**必填**）：延迟的回合数。
+    - `hook_id`（`string`，**必填**）：到期后要调用的钩子 ID。
+    - `args`（`table<string, any>`，可选）：传给目标钩子的参数表。
+    - `opts`（`CcbHookScheduleOptions`，可选）：作用域与目标对象选项；传了 `actor` 时默认按 `character` 作用域保存。
 - **返回值**
-  - 返回新建定时任务的整数编号 `task_id`，可用于 `ccb.tasks.cancel(task_id)` 取消。
+    - 返回新建定时任务的整数编号 `task_id`，可用于 `ccb.tasks.cancel(task_id)` 取消。
 - **常见用法**（预约 5 回合后触发指定钩子）
 
   ```lua
@@ -363,9 +363,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 注册一个跨存档的周期性重复钩子（世界级或角色级）。
 
 - **参数**
-  - `spec`（`CcbHookEveryOptions`，**必填**）：周期调度配置表，需指定 `id`、`scope` 和 `interval`（回合数或计算函数）。
+    - `spec`（`CcbHookEveryOptions`，**必填**）：周期调度配置表，需指定 `id`、`scope` 和 `interval`（回合数或计算函数）。
 - **返回值**
-  - 无返回值（登记后自动在世界就绪/读档时按防重规则启动）。
+    - 无返回值（登记后自动在世界就绪/读档时按防重规则启动）。
 
 <!-- ccb-hook-function:ccb_hooks.provider_info -->
 #### `ccb_hooks.provider_info(id)` {#ccb_hooks-provider_info}
@@ -373,9 +373,9 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 在所有 Mod 加载完成、钩子冻结后，查询某个钩子最终由哪个 Mod 提供和覆盖。
 
 - **参数**
-  - `id`（`string`，**必填**）：要查询的钩子 ID。
+    - `id`（`string`，**必填**）：要查询的钩子 ID。
 - **返回值**
-  - 找到时返回 `CcbHookProviderInfo` 表；未注册时返回 `nil`。
+    - 找到时返回 `CcbHookProviderInfo` 表；未注册时返回 `nil`。
 
 <a id="engine-script-hooks"></a>
 
