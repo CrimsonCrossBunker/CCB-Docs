@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b5844e703f5c3ad360c5eeacc8f9694be4d84cdbdc86215492679a464fb729c8
+translation_source_fingerprint: b551432d6f8fd8775cc63a337d346e5abdfa2778f9b94bbf09b5cfc66265f11a
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -66,123 +66,218 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.cheatsheet%29%3A+&body=Document+ID%3A+api.lua.v1.cheatsheet%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Mod API 快速速查表（Cheatsheet）
+# Mod API 快速速查表
 
-一页掌握 **Lua Platform v1**（`require("ccb")`）与 **Native Hook SDK**（`require("ccb_hooks")`）最常用的签名与惯用法。所有签名均核验自 CCB 提交 `190733344837853438b0954ab27d54926f060802`。
+一页最常用的 Lua 写法，直接复制改改就能用。想看某个函数的完整参数列表，点每节末尾的字典链接。
 
-> 返回 [Mod API 字典首页](index.md) · [完整类与 A–Z 索引](reference/class-index.md) · [Hooks 与事件字典](hooks-reference.md) · [渐进式教程](../../../mods/index.md)
+> 返回 [Mod API 字典首页](index.md) · [按 A–Z 查全部类与函数](reference/class-index.md) · [游戏事件与钩子字典](hooks-reference.md) · [边做边学教程](../../../mods/index.md)
 
 <a id="entrypoint-and-mod-lua"></a>
 
-## 1. 入口与 `mod.lua`
+## 1. 建一个 Mod
+
+新建一个文件夹，放 `main.lua`（必选）和 `mod.lua`（可选，用来填名称和依赖）：
 
 ```lua
--- mod.lua（可选）
+-- mod.lua（可选：写 Mod 名字、版本和依赖）
 local ccb = require("ccb")
+
 return ccb.ModDefinition {
     id = "my_mod",
-    name = ccb.content.text("My Mod"),
+    name = ccb.content.text("我的第一个 Mod"), -- 支持多语言翻译的文字
     version = "0.1.0",
     dependencies = { "ccb" },
+    ordered_data_files = true, -- 开启后会自动加载 *.data.lua 静态配置
 }
 ```
 
 ```lua
--- main.lua（必需）
+-- main.lua（必需：写动态效果）
 local ccb = require("ccb")
-assert(ccb.platform_version == 1)
+assert(ccb.platform_version == 1) -- 确认游戏版本兼容
 ```
 
-- **唯一全局契约：** `require("ccb")`（无全局 `game.*` 表，无 `modinfo.json`）。
-- **核心命名空间：** `ccb.content` · `ccb.runtime` · `ccb.services` · `ccb.dialogue` · `ccb.state` · `ccb.tasks` · `ccb.presentation`。
-- 详情：[入口与核心类型](reference/entrypoint-and-core.md)。
+- 一共 7 个常用入口：`ccb.content`（加内容）、`ccb.services`（操作游戏世界）、`ccb.state`（跨存档保存数据）、`ccb.tasks`（定时任务）、`ccb.presentation`（弹选项框/输入框）、`ccb.runtime`（监听事件）、`ccb.dialogue`（写对话）。
+- 详细字段见 [入口与核心类型](reference/entrypoint-and-core.md)。
 
 <a id="content-builders-and-data-lua"></a>
 
-## 2. 内容定义：`.data.lua` vs `main.lua` 构建器
+## 2. 加物品、配方、怪物
 
-| 阶段 | 推荐接口 | 常见数量 |
-| --- | --- | --- |
-| `*.data.lua`（共享有序静态 VM） | `ccb.content.define_*` | **70** 个（`define_item`、`define_monster`、`define_magic_type`、`define_dialogue_topic`…） |
-| `main.lua`（事务化 Builder） | `ccb.content.Item { ... }`、`Spell`、`Recipe`、`Monster`… | **159** 个构造器 |
-| 修补已有内容 | `ccb.content.edit_*`（如 `edit_item`、`edit_martial_art`） | **121** 个 |
-| 更新或插入 | `ccb.content.upsert_*`（如 `upsert_item`、`upsert_spell`） | **10** 个 |
-| 本地化辅助 | `ccb.content.text(text, context?)` · `plural_text(singular, plural, context?)` · `text_without_extraction(singular, plural?, context?)` · `gendered_line(text, participants)` | — |
-
-详情：[内容定义与构建器](reference/content.md) · [声明式内容教程](../../../mods/content-data-lua.md)。
-
-<a id="ccbresult-and-gamehandle"></a>
-
-## 3. `GameHandle`、混合返回值与 `CcbResult`
+静态配置放 `*.data.lua`（比如 `content/items.data.lua`），配方和动态效果放 `main.lua`：
 
 ```lua
-local avatar = ccb.services.handles.avatar()
-if not avatar:is_valid() then return end
+-- content/items.data.lua（静态配置：定义物品与怪物）
+local ccb = require("ccb")
 
--- 1) 标准 CcbResult 信封（绝大多数实体变更/查询）
-local snap = ccb.services.characters.snapshot(avatar)
-if not snap.ok then return end
+ccb.content.define_item {
+    id = "my_sensor",
+    category = "tools",
+    name = ccb.content.text("便携水质检测仪"),
+    description = ccb.content.text("轻轻一按就能测水质的小工具。"),
+    symbol = "?",
+    color = "light_cyan",
+    mass = "120 g",
+    volume = "100 ml",
+}
 
--- 2) 混合失败封闭查询（nearby / visible_monsters）：成功返回裸表，仅错误时返回 ok == false！
-local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
-if page.ok == false then return end
-for _, entry in ipairs(page.items) do
-    -- entry.handle, entry.snapshot
-end
+ccb.content.define_monster {
+    id = "my_scout_bot",
+    name = ccb.content.text("巡逻小机器人"),
+    description = ccb.content.text("一直在营地周围转悠的小铁盒。"),
+    symbol = "r",
+    color = "light_blue",
+}
 ```
 
-详情：[领域服务校准与返回值契约](reference/services-contracts.md)。
+```lua
+-- main.lua（动态效果：用链式写法加一个配方）
+local ccb = require("ccb")
+
+local recipe = ccb.content.Recipe {
+    id = "my_sensor",
+    result = "my_sensor",
+    category = "CC_OTHER",
+    subcategory = "CSC_OTHER_OTHER",
+    skill = "fabrication",
+    difficulty = 1,
+    duration_moves = 500,
+    autolearn = true,
+}
+recipe:component("scrap", 1) -- 需要 1 份废金属
+ccb.content.add(recipe)
+```
+
+- 想修改原版或别的 Mod 的内容，用 `ccb.content.edit_item("id")`、`edit_recipe("id")` 等；存在就更新、没有就新建，用 `upsert_*`。
+- 需要单复数翻译时，用 `ccb.content.plural_text("sensor", "sensors")`；更多写法见 [内容定义与构建器](reference/content.md) · [教程：加物品与配方](../../../mods/content-data-lua.md)。
 
 <a id="services-quick-reference"></a>
 
-## 4. 高频 `ccb.services.*` 速查
+## 3. 找玩家与发提示消息
 
-| 领域 | 常用调用签名 | 字典直达 |
-| --- | --- | --- |
-| 句柄与消息 | `services.handles.avatar()` · `services.message(msg)` · `services.turn()` | [services.md](reference/services.md) |
-| 角色/生物 | `services.characters.snapshot(ch)` · `services.creatures.nearby(obs, opts?)` | [services.md](reference/services.md) |
-| 效果与痛感 | `services.effects.{add,has,get,remove,remove_with_pain_delta}` · `services.needs.{get,modify,modify_pain,get_base_pain,set_base_pain,modify_base_pain,relieve_pain}` | [services.md#ccbeffectsapi](reference/services.md#ccbeffectsapi) |
-| 伤口与热快照 | `services.wounds.{snapshot,add,remove,count,remove_all_parts,save_thermal_snapshot,restore_thermal_snapshot,record_last_damage,revert_last_damage}` | [services.md#ccbplatformwoundsapi](reference/services.md#ccbplatformwoundsapi) |
-| 世界/大地图/刷怪 | `services.world.{bounds,has_line_of_sight,items_nearby,vehicles}` · `services.overmap.{closest,search}` · `services.spawns.{monster_configured,monster_from_group}` | [services.md](reference/services.md) |
-| 轨道与大气模型 | `services.space.{propagate,moon_ephemeris,recenter,plan_lunar_transfer,observe,next_pass,line_of_sight,sunlit,radiation}` · `services.environment_models.{ionosphere,troposphere,near_earth_orbit}` | [services.md#ccbspaceapi](reference/services.md#ccbspaceapi) |
-| 坐标/时间/单位 | `services.coords.{point,tripoint,line,rectangle,box}` · `services.time.{snapshot,calendar,advance}` · `services.units.new(...)` | [services.md](reference/services.md) |
-| 文本扩展 | `services.text.expand_for(text, speaker, interlocutor, item_id, context, fallback_to_avatar)` | [services.md](reference/services.md) |
+```lua
+local ccb = require("ccb")
 
-> `ccb.services` 共暴露 **68** 个子服务与 **22** 个顶层快捷方法；全表见 [领域服务接口](reference/services.md)。
+local avatar = ccb.services.handles.avatar()
+-- GameHandle 是游戏对象的“临时引用编号”，用前先检查 is_valid()
+if not avatar:is_valid() then return end
+
+local turn = ccb.services.turn() -- 当前是第几回合
+ccb.services.message("欢迎回来！现在是第 " .. tostring(turn) .. " 回合。")
+```
+
+- `ccb.services.translate("文字")` 可以把文本交给翻译系统；`ccb.services.format(...)` 负责带占位符的文本拼接。
+- 全部 68 个子模块用途一览见 [领域服务接口](reference/services.md)。
+
+<a id="ccbresult-and-gamehandle"></a>
+
+## 4. 改血量、状态、加 Buff
+
+大多数操作函数会返回一个操作结果（`CcbResult`），先看 `res.ok` 是不是 `true` 再读 `res.value`：
+
+```lua
+local ccb = require("ccb")
+local avatar = ccb.services.handles.avatar()
+if not avatar:is_valid() then return end
+
+-- 1) 读取角色当前状态
+local snap = ccb.services.characters.snapshot(avatar)
+if not snap.ok then return end -- 出错就直接返回，不崩溃
+
+-- 2) 给所有部位回 10 点血
+local healed = ccb.services.characters.heal_all(avatar, 10)
+if healed.ok then
+    ccb.services.message("感觉精神多了！")
+end
+
+-- 3) 查或加一个持续 30 回合的 Buff 效果
+local eff_id = ccb.services.types.id("effect_type", "my_boost")
+local dur = ccb.services.time.duration_from_turns(30)
+ccb.services.effects.add(avatar, eff_id, dur, { intensity = 1 })
+
+-- 4) 查附近怪物（这类查询成功时直接返回列表表，只在出错时才是 ok == false）
+local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
+if page.ok == false then return end
+for _, entry in ipairs(page.items) do
+    -- entry.handle 是该生物的临时引用编号
+end
+```
+
+- 常用还有：`characters.heal(avatar, body_part, amount)`、`characters.damage(avatar, damage_type, amount)`、`effects.has(...)`、`effects.remove(...)`、`services.wounds`（伤口）、`services.needs`（饥饿/口渴/疼痛）。
+- 各函数返回格式详见 [各接口返回值说明](reference/services-contracts.md)。
+
+<a id="give-items-and-inventory"></a>
+
+## 5. 给物品与查背包
+
+```lua
+local ccb = require("ccb")
+local avatar = ccb.services.handles.avatar()
+if not avatar:is_valid() then return end
+
+-- 先拿到玩家脚下的位置，把物品刷到身边
+local snap = ccb.services.creatures.snapshot(avatar)
+if snap.ok then
+    local item_id = ccb.services.types.id("itype", "my_sensor")
+    ccb.services.world.spawn_item(snap.value.position, item_id, 1, true)
+end
+
+-- 看看玩家背包里有什么（limit 可选）
+local inv = ccb.services.inventory_snapshot(avatar, 20)
+if inv.ok then
+    -- 读取 inv.value 里的物品列表
+end
+
+-- 查手里拿的物品，或者有没有穿着某件装备
+local wielded = ccb.services.inventory.wielded(avatar)
+local wearing = ccb.services.inventory.is_wearing(avatar, ccb.services.types.id("itype", "backpack"))
+```
+
+- 需要把某件物品从地上或容器挪到玩家背包时，用 `ccb.services.items.transfer(item_handle, from_holder, to_holder, qty)`；换武器或穿脱衣服用 `ccb.services.equipment.wield / wear / unequip`。
 
 <a id="state-and-tasks"></a>
 
-## 5. 持久化状态 `ccb.state` 与定时任务 `ccb.tasks`
+## 6. 存跨存档数据与定时触发
 
 ```lua
--- 作用域键值存储（支持标量、TripointCoord、services.types.null 与稠密数组；禁存 GameHandle）
-ccb.state.world.set("my_mod.counter", 1)
-local n = ccb.state.world.get("my_mod.counter", 0)
-ccb.state.character.set("visited", true)
-local page = ccb.state.character.keys(nil, 50)
+local ccb = require("ccb")
 
--- 持久定时任务（跨存档恢复）
-local task_id = ccb.tasks.after(10, "my_handler", { step = 1 }, 1, "character", avatar)
-ccb.tasks.cancel(task_id)
+-- 跨存档保存数据：按“整个世界”或“当前角色”分开存
+-- 可以存数字、文字、布尔值、坐标表和普通数组，但不要存 GameHandle（临时引用编号）
+ccb.state.world.set("my_mod.counter", 1)
+local count = ccb.state.world.get("my_mod.counter", 0) -- 第二个参数是默认值
+ccb.state.character.set("visited", true)
+local page = ccb.state.character.keys(nil, 50) -- 分页列出已存的键名
+
+-- 定时任务：10 回合后执行 "my_timer_done"，存盘读盘后依然有效
+local avatar = ccb.services.handles.avatar()
+if avatar:is_valid() then
+    local task_id = ccb.tasks.after(10, "my_timer_done", { step = 1 }, 1, "character", avatar)
+    -- 不需要时可以随时取消：
+    ccb.tasks.cancel(task_id)
+end
 ```
 
-- 其余 `ccb.tasks` 方法：`after_character_turn` · `has_character_turn` · `after_avatar_turn` · `ensure_avatar_turn` · `has_avatar_turn` · `every` · `get` · `list` · `next`。
-- 详情：[状态、任务与界面表现](reference/state-tasks-presentation.md)。
+- 周期性重复运行用 `ccb.tasks.every(interval_turns, handler_id, ...)`；其他辅助方法见 [状态、任务与界面表现](reference/state-tasks-presentation.md)。
 
 <a id="presentation-and-canvas"></a>
 
-## 6. 非阻塞 UI 与 Canvas 键鼠输入 `ccb.presentation`
+## 7. 弹选项菜单、输入框
 
 ```lua
-local choice = ccb.presentation.choose("选择行动", {
-    { id = "yes", label = "继续" },
-    { id = "no", label = "取消" },
-})
-local text = ccb.presentation.input_text("输入名称", {})
-local ok = ccb.presentation.confirm("确认执行？")
-ccb.presentation.notice("完成")
+local ccb = require("ccb")
 
--- 交互式画布（新增键盘/鼠标轮询）
+-- 弹一个选项框，玩家选完会返回对应的 id（取消则为 nil）
+local choice = ccb.presentation.choose("要怎么处理？", {
+    { id = "yes", label = "继续" },
+    { id = "no", label = "算了" },
+})
+
+local name = ccb.presentation.input_text("给小机器人起个名字", {})
+local ok = ccb.presentation.confirm("确定要这么做吗？")
+ccb.presentation.notice("操作完成！")
+
+-- 想自己画一个小界面，可以用 canvas 并读取键盘/鼠标
 ccb.presentation.canvas({ title = "Demo", width = 320, height = 200 }, function(ctx)
     if ctx:key_pressed("escape") then ctx:close() return end
     local mouse = ctx:mouse()
@@ -192,22 +287,29 @@ ccb.presentation.canvas({ title = "Demo", width = 320, height = 200 }, function(
 end)
 ```
 
-- `PlatformCanvasContext` 完整方法：`:is_open()` · `:close()` · `:key_down(key)` · `:key_pressed(key)` · `:mouse()` · `:rect(...)` · `:text(...)` · `:sprite(...)` · `:button(...)`。
-- 详情：[状态、任务与界面表现](reference/state-tasks-presentation.md#platformcanvascontext)。
-
-<a id="dialogue"></a>
-
-## 7. 对话：`ccb.dialogue` 与声明式 `define_dialogue_topic`
-
-- **运行时回调对话：** `ccb.dialogue.register_topic(descriptor)` · `ccb.dialogue.extend_topic(descriptor)` · `ccb.dialogue.limits()`。
-- **有序声明式对话（`.data.lua`）：** `ccb.content.define_dialogue_topic(options)` + `ccb.content.dialogue_predicates.*`（18 个）+ `ccb.content.dialogue_actions.*`（24 个）。
-- 详情：[NPC 对话系统](reference/dialogue.md) · [声明式对话与 Widget 参考](reference/declarative-dialogue.md)。
+- `PlatformCanvasContext` 支持 `:is_open()`、`:close()`、`:key_down(key)`、`:key_pressed(key)`、`:mouse()`、`:rect(...)`、`:text(...)`、`:sprite(...)`、`:button(...)`。详情见 [状态、任务与界面表现](reference/state-tasks-presentation.md#platformcanvascontext)。
 
 <a id="native-hooks-and-std"></a>
 
-## 8. 原生 Hook SDK（`require("ccb_hooks")`）与 `std.*`
+## 8. 监听事件与钩子
 
 ```lua
+local ccb = require("ccb")
+
+-- 1) 监听游戏自带事件（先注册回调名，再绑定事件）
+ccb.runtime.handler("on_ready_greet", function()
+    ccb.services.message("Mod 已就绪！")
+end, 1)
+ccb.runtime.on("world_ready", "on_ready_greet")
+-- 监听引擎事件钩子（例如合成结束）：
+ccb.runtime.handler("after_craft", function(payload)
+    ccb.services.message("合成完成！")
+end, 1)
+ccb.runtime.hook("on_craft_result", "after_craft")
+```
+
+```lua
+-- 2) 定义你自己的游戏事件钩子，方便别的 Mod 扩展或包一层逻辑
 local hooks = require("ccb_hooks")
 
 hooks.define {
@@ -215,35 +317,73 @@ hooks.define {
     kind = "action", -- "action" | "query" | "event"
     params = { actor = "character?" },
     run = function(p)
-        ccb.services.message("Hello from hook!")
+        ccb.services.message("你好！")
     end,
 }
+
 hooks.wrap("my_mod:sample.greet", function(next_fn, p)
-    return next_fn(p)
+    return next_fn(p) -- 先调原来的逻辑，也可以前后加代码
 end)
--- hooks_frozen 之后调用：
+
+-- 等所有 Mod 加载完、钩子列表固定之后再调用：
 hooks.call("my_mod:sample.greet", { actor = avatar }, { optional = true })
 hooks.schedule(5, "my_mod:sample.greet", { actor = avatar })
 ```
 
-- **引擎钩子（62 个）：** `ccb.runtime.hook("on_craft_result", "my_handler")` / `ccb.runtime.on("world_ready", "my_handler")`。
-- **标准模块：** `require("std.table")` · `require("std.math")` · `require("std.variables")` · `require("std.task_migrations")`。
-- 详情：[原生 Hooks 与事件字典](hooks-reference.md)。
+- 自带实用小工具模块：`require("std.table")`、`require("std.math")`、`require("std.variables")`、`require("std.task_migrations")`。
+- 所有 62 个引擎事件名见 [游戏事件与钩子字典](hooks-reference.md)。
+
+<a id="dialogue"></a>
+
+## 9. 写 NPC 对话
+
+简单对话直接写在 `.data.lua` 静态配置里；需要根据游戏情况动态生成台词或选项，再在 `main.lua` 里用 `ccb.dialogue.register_topic`：
+
+```lua
+-- content/dialogue.data.lua（静态配置：定义对话节点）
+local ccb = require("ccb")
+
+ccb.content.define_dialogue_topic {
+    id = "TALK_MY_GUIDE",
+    line = ccb.content.text("你好，有什么需要帮忙的吗？"),
+    replies = {
+        { text = ccb.content.text("聊聊附近的情况"), success = { topic = "TALK_MY_GUIDE_INFO" } },
+        { text = ccb.content.text("先这样，再见"), success = { topic = "TALK_DONE" } },
+    },
+}
+```
+
+```lua
+-- main.lua（动态效果：用代码生成台词与回调）
+local ccb = require("ccb")
+
+ccb.dialogue.register_topic {
+    id = "TALK_MY_DYNAMIC",
+    dynamic_line = function(ctx)
+        return "现在是第 " .. tostring(ccb.services.turn()) .. " 回合。"
+    end,
+    responses = {
+        { text = "知道了", topic = "TALK_DONE" },
+    },
+}
+```
+
+- 想给原版 NPC 对话多加一个选项，用 `ccb.dialogue.extend_topic(...)`。详情见 [NPC 对话系统](reference/dialogue.md) · [静态对话与界面组件参考](reference/declarative-dialogue.md)。
 
 <a id="cli-and-tooling"></a>
 
-## 9. 脚手架、检查与无头验证 CLI
+## 10. 命令行小工具（建项目与测试）
 
 ```sh
-# 生成新 Mod 脚手架与 LuaLS 配置
+# 一键生成新 Mod 文件夹（带 VS Code 代码补全配置）
 python3 tools/create_lua_mod.py /path/to/my_mod --template complete
 
-# 刷新 LuaLS 声明并做静态诊断
+# 刷新代码补全声明并做静态检查
 python3 tools/lua_api/mod_sdk.py init /path/to/my_mod \
   --declarations /path/to/ccb/data/lua/types/ccb_platform_v1.d.lua
 python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
 
-# 无头校验、确定性运行与 Hook 检查
+# 不开游戏窗口，快速检查 Mod 能不能正常跑
 ./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-check/
 ./ccb_headless --seed 424242 --turns 20 --datadir data --user-dir /tmp/ccb-check/
 ./ccb_headless --list-hooks --json

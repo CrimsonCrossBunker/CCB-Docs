@@ -36,7 +36,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5db89f394f01c71e164ee8220ba14757e17d37a35e25f9739ba9e46aed207918
+translation_source_fingerprint: ceba354b08b35cdc1c7553281c5c1483e74c8381de0268c746f946a478dd2cc9
 prerequisites:
 - getting-started.overview
 depends_on: []
@@ -71,60 +71,62 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # 安装、运行与常见问题排障
 
-本页说明如何获取并运行 **CCB**、识别游戏目录结构、使用核心命令行参数（包括无界面模拟程序 `ccb_headless`），以及排查常见启动、渲染、音频与 Mod 加载问题。
+不用会编程，也不用自己编译——按下面几步下载解压就能开玩 CCB。后面也附上装 Mod 的方法、目录说明和常见报错怎么修。
 
-## 1. 获取并运行发行版
+## 1. 下载并启动游戏
 
-1. 从 [GitHub Releases](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/releases) 下载对应平台的压缩包或安装包。
-2. 解压到**可写且不包含特殊权限限制的独立目录**（避免直接解压进 `Program Files` 等只读目录，也不要覆盖旧版目录混放文件）。
-3. 桌面端统一使用基于 **SDL3** 的 `cataclysm-tiles` 启动；Android 端安装对应 ABI 的 APK 包。
+1. 打开 [GitHub Releases](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/releases)，下载适合你系统的压缩包或安装包。
+2. 把它解压到一个**新建的、可自由读写的文件夹**里（比如桌面或游戏盘的 `CCB/`）。不要直接丢进 `Program Files` 这类系统只读目录，也**不要覆盖解压**到旧版本文件夹里，避免新旧文件混在一起。
+3. 桌面端直接双击运行 `cataclysm-tiles`（Windows 上是 `cataclysm-tiles.exe`）；手机端安装对应架构的 Android APK 即可。
 
-> **平台后端说明**：CCB 已移除 `SDL2`，桌面图形与音频统一使用 **SDL3**；终端 `CURSES` 与 `ImTui` 前端已冻结退役。
+> 小提示：CCB 桌面版统一使用基于 SDL3 的图形窗口；旧版的 SDL2 和纯文字终端模式已经不再提供。
 
-## 2. 目录结构速览
+## 2. 安装和使用 Mod
 
-无论是发行版还是本地构建目录，核心子目录含义如下：
+1. 在你的用户目录下找到 `mods/` 文件夹（如果没有就新建一个）。
+2. 把 Mod 的**整个文件夹**放进 `mods/` 里。一个可加载的 Lua Mod 文件夹里通常直接包含 `main.lua`（或 `mod.lua`），不需要额外配置复杂的清单文件。
+3. 启动游戏，在新建世界时勾选启用这个 Mod 就行。
 
-| 目录 | 作用 | 是否适合手动修改 |
-| --- | --- | --- |
-| `data/` | 核心定义、内置 Mod（`data/mods/`）、字体、着色器（`data/shaders/`）、贴图与音效 | 仅阅读参考，勿直接覆盖安装文件 |
-| `config/` | 按键映射、图形与声音选项等用户配置 | 通过游戏内设置或按需备份 |
-| `save/` | 世界与角色存档数据 | 建议在升级测试前备份 |
-| `mods/`（用户目录下） | 你安装或自研的第三方 Lua Mod | 是 |
-| `config/debug.log` | 运行期诊断与报错日志 | 排障必看 |
-
-建议在测试自研 Mod 时配合 `--userdir` 使用独立测试目录，避免污染正式存档。
-
-## 3. 常用命令行参数
-
-### 图形客户端：`cataclysm-tiles`
+如果你只是想试玩测试某个 Mod，又怕弄乱平时的存档，可以在命令行加一个 `--userdir` 指定临时目录：
 
 ```sh
-# 使用独立用户目录启动，并校验指定 Mod 是否可正常加载
+# 用独立目录启动游戏，不会动到你的正式存档
 ./cataclysm-tiles --userdir /tmp/ccb-test-user --check-mods my_mod
 ```
 
-### 无头纯模拟验证器：`ccb_headless`
+## 3. 游戏文件夹里都是什么？
 
-`ccb_headless` 链接纯净的 `ccb_sim` 模拟库与 `L2` 脚本/会话层（零 SDL3/ImGui 依赖），非常适合 CI、Mod 加载自检与确定性种子回放：
-
-```sh
-# 仅校验数据与 Lua Mod 加载（不进入交互界面）
-./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-test-user
-
-# 使用固定种子推进指定回合数，便于复现模拟行为
-./ccb_headless --seed 20261207 --turns 10 --verify-only
-```
+| 文件夹 / 文件 | 里面放什么 | 平时需要手动改吗 |
+| --- | --- | --- |
+| `data/` | 游戏本体内容、内置 Mod（`data/mods/`）、字体、贴图、着色器和音效 | 不建议直接改，升级时会被覆盖 |
+| `config/` | 按键设置、画面和声音选项 | 平时在游戏设置菜单里调就好 |
+| `save/` | 你的世界和角色存档 | 升级版本前记得先备份一份 |
+| `mods/`（用户目录下） | 你下载或自己写的第三方 Lua Mod | 可以自由增删 |
+| `config/debug.log` | 游戏运行和报错日志 | 遇到闪退或报错时先看这个文件 |
 
 ## 4. 常见问题与排障
 
-| 症状 | 常见原因 | 排查步骤 |
+| 遇到的情况 | 常见原因 | 怎么解决 |
 | --- | --- | --- |
-| 启动黑屏、花屏或 GPU 初始化失败 | 显卡驱动或 SDL GPU 后端不兼容、着色器产物缺失 | 启动时尝试设置环境变量 `SDL_GPU_DRIVER=vulkan`（或 `direct3d12` / 覆盖 `SDL_RENDER_DRIVER`），检查 `data/shaders/` 产物与 `config/debug.log` |
-| 窗口中文显示方块或错位 | 字体回退链缺少 CJK 字形 | 检查字体配置中 `typeface`、`gui_typeface`、`map_typeface`、`overmap_typeface` 是否保留 Unifont 回退；参见 [字体参考](../resources/fonts.md) |
-| 无声音或启动报错 | 缺少音效包、音频设备初始化失败或构建未启用 `SOUND` | 检查音量与 soundpack 设置；排查 `config/debug.log` 中的 SDL3 音频错误（音效失败不会阻止核心模拟运行） |
-| Mod 无法加载或启动报 Lua 错误 | 仍在使用已移除的 `modinfo.json` / `game.*` / EOC 写法，或 `main.lua` 存在类型/语法错误 | 改用 `Lua Platform v1`（`require("ccb")`），先跑 `mod_sdk.py check`，再用 `--check-mods` 查看首个报错堆栈；详见 [Mod 调试与测试](../mods/debugging-and-testing.md) |
-| Windows 提示缺少 DLL | 从构建目录拷走 exe 而未带上运行时 DLL，或未在干净环境打包 | 使用官方 Release 包，或检查 MSYS2/MSVC 打包步骤（见 [打包指南](../operations/packaging.md)） |
-| 崩溃闪退 | 本地编译配置不匹配、损坏的第三方 Mod 或引擎缺陷 | 保留原始 `config/debug.log` 与匹配 commit 的符号信息，按 [Crash report 与 symbol](../operations/crash-reports.md) 提交反馈 |
+| **Windows 提示找不到 DLL** | 只拷出了 `cataclysm-tiles.exe`，漏了旁边的运行库 DLL | 直接重新解压完整的官方 Release 压缩包；如果是自己打包，参考 [打包指南](../operations/packaging.md) |
+| **启动黑屏、花屏或显卡报错** | 显卡驱动或默认渲染方式不兼容，或者少了着色器文件 | 先看 `config/debug.log`；可以试着在启动前设置环境变量 `SDL_GPU_DRIVER=vulkan`（Windows 也可试 `direct3d12`，或覆盖 `SDL_RENDER_DRIVER`），并确认 `data/shaders/` 文件夹完整 |
+| **中文显示成方块或字距错位** | 当前字体缺少中文字符回退 | 检查字体设置里的 `typeface`、`gui_typeface`、`map_typeface`、`overmap_typeface` 有没有保留 Unifont 回退字体，详见 [字体参考](../resources/fonts.md) |
+| **没有声音** | 没装音效包、声音设备没起来，或者构建没开音效 | 检查游戏音量和 soundpack 设置，再去 `config/debug.log` 搜音频相关报错（没声音不会影响游戏正常进行） |
+| **Mod 加载失败或弹 Lua 错误** | 装了旧版写法（`modinfo.json` / `game.*` / EOC）的 Mod，或 `main.lua` 里有语法错误 | CCB 新 Mod 使用 `main.lua` + `require("ccb")`；写 Mod 时先跑 `mod_sdk.py check`，再用 `--check-mods` 看第一条报错。详见 [Mod 调试与测试](../mods/debugging-and-testing.md) |
+| **游戏闪退 / 存档异常** | 某个 Mod 出错、文件损坏或游戏本身有 Bug | 先备份 `save/`，把原始的 `config/debug.log` 留好；反馈 Bug 时带上日志和版本号，详见 [崩溃报告与符号](../operations/crash-reports.md) |
 
-若你准备从源码编译运行或参与开发，请继续阅读 [第一次贡献（三轨入门）](first-contribution.md)。
+## 5. 可选：用命令行检查 Mod 与本地编译（仅限进阶玩家 / 开发者）
+
+如果你**只是玩游戏**，看到这里就够了，不需要装任何开发工具。
+
+如果你在写 Mod 或帮我们改引擎代码，还可以用无界面程序 `ccb_headless` 快速自检（它不打开窗口，启动很快）：
+
+```sh
+# 只检查游戏数据和 Lua Mod 能不能正常加载，不弹窗
+./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-test-user
+
+# 用固定种子自动跑 10 个回合，方便复现问题
+./ccb_headless --seed 20261207 --turns 10 --verify-only
+```
+
+想自己从源码编译游戏（比如修改 C++ 引擎代码），请继续看 [第一次贡献](first-contribution.md)。

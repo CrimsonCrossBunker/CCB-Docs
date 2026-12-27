@@ -23,6 +23,7 @@ from generate_lua_platform_v1_reference import (  # noqa: E402
     CONFIG_PATH,
     LANGUAGES,
     LuaReferenceError,
+    SERVICE_DESCRIPTIONS,
     load_and_validate_contract,
     load_config,
     main as generator_main,
@@ -796,6 +797,13 @@ function SampleClass:check(target) end
             generator_main(["--source-repo", str(source_repo), "--check"]),
             0,
         )
+
+        # Confirm every ccb.services.* submodule has a bilingual plain-language description
+        svc_fields = {fld.name for fld in parsed.classes["CcbPlatformServices"].fields}
+        self.assertEqual(set(SERVICE_DESCRIPTIONS), svc_fields)
+        for name, (zh_desc, en_desc) in SERVICE_DESCRIPTIONS.items():
+            self.assertTrue(zh_desc.strip(), f"empty zh_CN summary for {name}")
+            self.assertTrue(en_desc.strip(), f"empty en summary for {name}")
 
         # Confirm hooks-reference.md matches ccb_hooks.d.lua 100%
         hooks_dlua = (source_repo / config["hooks_declarations_path"]).read_text(encoding="utf-8")

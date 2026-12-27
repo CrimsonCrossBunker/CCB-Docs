@@ -158,266 +158,529 @@ SERVICE_EXTRA_CLASSES = frozenset(
 
 TEXT = {
     "zh_CN": {
-        "generated": "本页由 CCB Lua Platform v1 契约清单与 LuaLS 声明自动生成，请勿手工编辑。",
-        "commit": "验证提交",
         "portal_link": "Mod API 字典首页",
-        "cheatsheet_link": "速查表",
-        "hooks_link": "Hooks 与事件字典",
-        "overview_link": "平台概览",
-        "index_link": "完整类、函数与 A–Z 索引",
+        "cheatsheet_link": "快速速查表",
+        "hooks_link": "游戏事件与钩子字典",
+        "overview_link": "入门总览",
+        "index_link": "按 A–Z 查全部",
         "tutorial_label": "配套教程",
-        "source_label": "机器来源",
-        "nav_title": "字典分卷导航",
-        "quick_lookup_title": "速查总览",
-        "az_jump_label": "A–Z 跳转",
-        "domain_index_title": "静态配置与辅助类型分类索引",
+        "nav_title": "字典分卷",
+        "quick_lookup_title": "快速一览",
+        "az_jump_label": "按字母跳转",
+        "domain_index_title": "常用配置选项与辅助类型分类",
         "domain_index_headers": ("分类", "类型数", "代表类型"),
-        "hooks_sdk_index_title": "ccb_hooks.d.lua SDK 索引",
-        "hooks_sdk_index_headers": ("符号", "类型", "目标位置"),
-        "content_group_headers": ("分组", "方法数", "用途", "代表接口"),
-        "runtime_quick_headers": ("方法", "参数", "返回值", "用途"),
-        "service_cat_headers": ("领域分类", "子服务（方法数）"),
-        "dialogue_quick_title": "对话系统核心入口速查",
-        "stp_quick_title": "状态、任务与界面表现速查",
-        "entrypoint_title": "入口与运行时约束",
-        "root_fields_title": "CcbPlatformV1 顶层命名空间",
-        "native_roots_title": "原生 C++ 导出根与注册文件",
-        "core_aliases_title": "核心类型别名",
-        "core_classes_title": "核心契约与基础类型",
-        "services_directory_title": "ccb.services 子服务目录",
-        "classes_section_title": "类型与接口参考",
-        "aliases_title": "LuaLS 类型别名 (@alias)",
-        "volume_summary_title": "分卷覆盖统计",
-        "class_index_title": "全部类索引（字母序）",
-        "func_index_title": "全部函数索引（字母序）",
-        "remaining_classes_title": "其余静态配置与领域辅助类型",
+        "hooks_sdk_index_title": "钩子工具 (`ccb_hooks`) 索引",
+        "hooks_sdk_index_headers": ("符号", "类型", "跳转位置"),
+        "content_group_headers": ("分组", "方法数", "什么时候用", "常用例子"),
+        "runtime_quick_headers": ("函数", "参数", "返回值", "用途"),
+        "service_cat_headers": ("玩法分类", "子模块（函数数）"),
+        "dialogue_quick_title": "对话系统常用入口",
+        "stp_quick_title": "存档数据、定时任务与弹窗界面一览",
+        "entrypoint_title": "怎么引入 `ccb`",
+        "root_fields_title": "`ccb` 下的 7 个主要入口与字段",
+        "native_roots_title": "引擎内置接口一览（C++）",
+        "core_aliases_title": "常用类型别名",
+        "core_classes_title": "核心类型说明",
+        "services_directory_title": "`ccb.services` 全部子模块目录",
+        "classes_section_title": "类型与函数详情",
+        "aliases_title": "类型别名 (`@alias`)",
+        "volume_summary_title": "各分卷收录一览",
+        "class_index_title": "全部类型（按 A–Z 排序）",
+        "func_index_title": "全部函数（按 A–Z 排序）",
+        "remaining_classes_title": "配置选项表与其余辅助类型",
         "fields_heading": "字段",
         "operators_heading": "运算符",
-        "methods_heading": "方法与函数",
+        "methods_heading": "函数与方法",
         "field_headers": ("字段", "类型", "说明"),
-        "method_headers": ("函数签名", "参数", "返回值", "说明"),
-        "root_headers": ("属性", "类型", "目标分卷"),
-        "native_headers": ("Lua 名称", "C++ 类型", "注册器", "源码位置"),
-        "service_dir_headers": ("子服务", "类型", "方法数"),
-        "vol_sum_headers": ("分卷", "类数量", "函数数量"),
+        "method_headers": ("函数写法", "参数", "返回值", "说明"),
+        "root_headers": ("属性", "类型", "所属分卷"),
+        "native_headers": ("Lua 名称", "C++ 类型", "注册函数", "源码位置"),
+        "service_dir_headers": ("子服务", "用途说明", "函数数", "类型"),
+        "quick_entry_headers": ("入口", "类型", "函数数"),
+        "vol_sum_headers": ("分卷", "类型数", "函数数"),
         "alias_headers": ("别名", "定义", "源码行"),
-        "cls_idx_headers": ("类名称", "所属分卷", "基类", "字段数", "函数数", "源码行"),
-        "fn_idx_headers": ("函数", "所属类", "所属分卷", "返回值", "源码行"),
+        "cls_idx_headers": ("类型名", "所属分卷", "继承自", "字段数", "函数数", "源码行"),
+        "fn_idx_headers": ("函数", "所属类型", "所属分卷", "返回值", "源码行"),
         "inherits": "继承",
-        "source_line": "源码声明",
+        "source_line": "类型定义",
         "none": "无",
         "optional": "可选",
         "required": "必填",
-        "summary_line": (
-            "**契约总览:** 全量 {total_classes} 个类、{total_functions} 个函数、"
-            "{total_aliases} 个类型别名、{export_roots} 个原生导出根"
-            "（{reg_files} 个注册源文件）；本卷收录 {vol_classes} 个类、{vol_functions} 个函数。"
-        ),
         "entrypoint_desc": (
-            "唯一受支持的模块入口为 `{req}`（根类型 `{root_class}`，`platform_version = 1`）。"
-            "平台不注入任何全局表（`global_tables = {globals}`）。"
+            "在 Mod 文件顶部写 `{req}` 就能拿到全部功能（根类型 `{root_class}`，"
+            "`platform_version = 1`）。平台不会往全局环境里乱加变量（`global_tables = {globals}`）。"
         ),
         "native_desc": (
-            "当前契约共登记 **{export_roots}** 个原生导出根与 **{reg_files}** 个 C++ 注册源文件。"
+            "引擎 C++ 代码直接向 Lua 提供了 **{export_roots}** 个接口入口"
+            "（分布于 **{reg_files}** 个源码文件），方便排查某个接口底层在哪里实现。"
         ),
-        "content_intro": (
-            "`ccb.content` 在静态数据阶段（`*.data.lua` 或 `load_with_data` 入口）执行，"
-            "用于声明、修补或替换游戏内容，并配套提供过程式地图生成上下文 `ScriptMapgenContext` "
-            "与补丁器 `MapgenPatch`。"
-        ),
-        "runtime_intro": (
-            "`ccb.runtime` 管理命名回调注册（`handler`）、生命周期事件（`on`）、"
-            "同步钩子（`hook`）、跨 Mod 行为调用（`call_*`）以及各类策略/上下文载荷。"
-        ),
-        "services_intro": (
-            "`ccb.services` 暴露 60+ 领域子服务与 22 个顶层快捷快照/本地化接口。"
-            "所有活体实体操作均校验代际安全句柄 `GameHandle`，失败时返回 `CcbResult`。"
-        ),
-        "dialogue_intro": (
-            "`ccb.dialogue` 提供类型化 NPC 对话主题注册（`register_topic`）、"
-            "扩展（`extend_topic`）、会话上下文 `PlatformDialogueContext` 与静态对话动作/谓词。"
-        ),
-        "stp_intro": (
-            "本卷覆盖 Mod 作用域持久化存储 `ccb.state`（`world` / `character`）、"
-            "回合制持久化定时任务 `ccb.tasks` 与交互式界面/画布表现 `ccb.presentation`。"
-        ),
-        "index_intro": (
-            "本卷提供 `ccb_platform_api_v1.json`、`ccb_platform_v1.d.lua` 与 "
-            "`ccb_hooks.d.lua` 的 100% 完整索引（按分类汇总与 A–Z 字母快速跳转），"
-            "并收录静态内容子选项表（`Static*`）等其余领域辅助类型。"
-        ),
+        "volume_intros": {
+            "entrypoint-and-core": (
+                "本卷介绍怎么用 `require(\"ccb\")` 启动 Mod，以及最常见的几个基础类型："
+                "操作结果 `CcbResult`（`ok = true/false`）、临时引用编号 `GameHandle`、"
+                "坐标、时间和单位。"
+            ),
+            "content": (
+                "本卷收录 `ccb.content` 下的全部接口：在 `.data.lua` 静态配置里新增物品和怪物、"
+                "在 `main.lua` 里用链式写法加配方、修改已有内容，以及编写地图生成补丁。"
+            ),
+            "runtime-and-events": (
+                "本卷收录 `ccb.runtime` 下的回调函数注册、游戏事件监听、"
+                "以及每个事件传进来的参数字段说明。"
+            ),
+            "services": (
+                "本卷是日常写玩法用得最多的一卷，按用途分好了 68 个 `ccb.services.*` 子模块"
+                "（改血量、查背包、加 Buff、刷物品、看天气、算轨道等等），"
+                "外加 22 个顶层快捷函数。"
+            ),
+            "dialogue": (
+                "本卷介绍怎么用 `ccb.dialogue` 动态注册或扩展 NPC 对话，"
+                "以及静态对话配置里内置的检查条件和动作。"
+            ),
+            "state-tasks-presentation": (
+                "本卷收录三件最实用的工具：跨存档保存数据（`ccb.state`）、"
+                "过几回合自动执行（`ccb.tasks`）、以及弹出选项框/输入框/画布窗口（`ccb.presentation`）。"
+            ),
+            "class-index": (
+                "记不清某个类型或函数在哪个分卷？直接在下面的 A–Z 列表里按首字母找就行。"
+                "本卷末尾也附上了各类配置选项表的字段说明。"
+            ),
+        },
         "services_contract_note": (
-            "**返回值契约提醒：** 并非所有 `ccb.services.*` 接口都返回 `CcbResult` 信封；"
-            "`nearby` / `visible_monsters` 等混合接口仅在失败时返回 `{ ok = false, error = ... }`，"
-            "而目录与坐标接口直接返回裸表/标量。完整约定见 "
-            "[领域服务校准与返回值契约](services-contracts.md)。"
+            "**小提醒：** 大多数操作函数返回带 `ok = true/false` 的结果（`CcbResult`）；"
+            "`nearby` / `visible_monsters` 这类查询在成功时直接返回列表表，只在出错时才返回 "
+            "`{ ok = false, error = ... }`。详情见 [各接口返回值说明](services-contracts.md)。"
         ),
-        "services_top_methods_title": "ccb.services 顶层快捷快照与本地化方法",
+        "services_top_methods_title": "`ccb.services` 顶层快捷函数",
         "runtime_hooks_note": (
-            "跨 Mod 的 `ccb_hooks` SDK 规范、官方 Mod 前缀表、参数 Schema 类型、"
-            "全部引擎 `script_hook_specs()` 与 `std.*` 工具模块详见 "
-            "[原生 Hooks 与事件字典](../hooks-reference.md) 及 "
-            "[原生 Hook 引擎深度参考](native-hooks.md)。"
+            "想看全部 62 个引擎事件、跨 Mod 扩展钩子 (`require(\"ccb_hooks\")`) "
+            "和 `std.*` 小工具，请去 [游戏事件与钩子字典](../hooks-reference.md) "
+            "与 [游戏事件钩子进阶说明](native-hooks.md)。"
         ),
         "dialogue_note": (
-            "声明式对话（`ccb.content.define_dialogue_topic`）、18 个谓词、24 个动作、"
-            "118 个内置动作名与 Widget 条件完整契约见 "
-            "[声明式对话与 Widget 参考](declarative-dialogue.md)。"
+            "用 `.data.lua` 静态配置写对话（`ccb.content.define_dialogue_topic`）、"
+            "内置条件、动作和界面组件的完整列表，见 [静态对话与界面组件参考](declarative-dialogue.md)。"
         ),
     },
     "en": {
-        "generated": (
-            "Generated from CCB Lua Platform v1 contracts and LuaLS declarations; "
-            "do not edit by hand."
-        ),
-        "commit": "Verified commit",
         "portal_link": "Mod API Dictionary",
         "cheatsheet_link": "Cheatsheet",
-        "hooks_link": "Hooks & Events Dictionary",
-        "overview_link": "Platform Overview",
-        "index_link": "Complete Class, Function & A–Z Index",
-        "tutorial_label": "Companion tutorials",
-        "source_label": "Machine source",
-        "nav_title": "Dictionary Volumes",
-        "quick_lookup_title": "Quick Lookup Summary",
-        "az_jump_label": "A–Z Jump",
-        "domain_index_title": "Static Descriptor & Helper Category Index",
-        "domain_index_headers": ("Category", "Types", "Representative Types"),
-        "hooks_sdk_index_title": "ccb_hooks.d.lua SDK Index",
-        "hooks_sdk_index_headers": ("Symbol", "Kind", "Destination"),
-        "content_group_headers": ("Group", "Methods", "Purpose", "Representative APIs"),
-        "runtime_quick_headers": ("Method", "Parameters", "Returns", "Purpose"),
-        "service_cat_headers": ("Domain Category", "Sub-services (Method Count)"),
-        "dialogue_quick_title": "Dialogue Core Entrypoints at a Glance",
-        "stp_quick_title": "State, Tasks & Presentation at a Glance",
-        "entrypoint_title": "Entrypoint and Runtime Contract",
-        "root_fields_title": "CcbPlatformV1 Root Namespaces",
-        "native_roots_title": "Native C++ Export Roots & Registration Files",
-        "core_aliases_title": "Core Type Aliases",
-        "core_classes_title": "Core Contracts and Value Types",
-        "services_directory_title": "ccb.services Sub-Service Directory",
-        "classes_section_title": "Types and API Reference",
-        "aliases_title": "LuaLS Type Aliases (@alias)",
-        "volume_summary_title": "Volume Coverage Summary",
-        "class_index_title": "All Classes Index (Alphabetical)",
-        "func_index_title": "All Functions Index (Alphabetical)",
-        "remaining_classes_title": "Remaining Static Descriptor & Domain Helper Types",
+        "hooks_link": "Game Events & Hooks",
+        "overview_link": "Overview",
+        "index_link": "A–Z Index",
+        "tutorial_label": "Tutorials",
+        "nav_title": "Volumes",
+        "quick_lookup_title": "At a Glance",
+        "az_jump_label": "Jump A–Z",
+        "domain_index_title": "Config Option & Helper Categories",
+        "domain_index_headers": ("Category", "Types", "Examples"),
+        "hooks_sdk_index_title": "Hook SDK (`ccb_hooks`) Index",
+        "hooks_sdk_index_headers": ("Symbol", "Kind", "Link"),
+        "content_group_headers": ("Group", "Methods", "When to use it", "Examples"),
+        "runtime_quick_headers": ("Function", "Parameters", "Returns", "What it does"),
+        "service_cat_headers": ("Area", "Sub-modules (functions)"),
+        "dialogue_quick_title": "Main Dialogue Entrypoints",
+        "stp_quick_title": "Saved Data, Timers & UI at a Glance",
+        "entrypoint_title": "How to load `ccb`",
+        "root_fields_title": "Top-level entries on `ccb`",
+        "native_roots_title": "Built-in Engine Interfaces (C++)",
+        "core_aliases_title": "Common Type Aliases",
+        "core_classes_title": "Core Types",
+        "services_directory_title": "All `ccb.services` Sub-modules",
+        "classes_section_title": "Types & Functions",
+        "aliases_title": "Type Aliases (`@alias`)",
+        "volume_summary_title": "What is in each volume",
+        "class_index_title": "All Types (A–Z)",
+        "func_index_title": "All Functions (A–Z)",
+        "remaining_classes_title": "Config Option Tables & Helper Types",
         "fields_heading": "Fields",
         "operators_heading": "Operators",
-        "methods_heading": "Methods and Functions",
+        "methods_heading": "Functions & Methods",
         "field_headers": ("Field", "Type", "Description"),
         "method_headers": ("Signature", "Parameters", "Returns", "Description"),
-        "root_headers": ("Field", "Type", "Target Volume"),
+        "root_headers": ("Field", "Type", "Volume"),
         "native_headers": ("Lua Name", "C++ Type", "Installer", "Source"),
-        "service_dir_headers": ("Service", "Type", "Functions"),
-        "vol_sum_headers": ("Volume", "Classes", "Functions"),
+        "service_dir_headers": ("Service", "What it does", "Functions", "Type"),
+        "quick_entry_headers": ("Entrypoint", "Type", "Functions"),
+        "vol_sum_headers": ("Volume", "Types", "Functions"),
         "alias_headers": ("Alias", "Definition", "Source Line"),
-        "cls_idx_headers": ("Class", "Volume", "Base", "Fields", "Functions", "Source Line"),
+        "cls_idx_headers": ("Type", "Volume", "Inherits", "Fields", "Functions", "Source Line"),
         "fn_idx_headers": ("Function", "Owner", "Volume", "Returns", "Source Line"),
         "inherits": "Inherits",
-        "source_line": "Declaration",
+        "source_line": "Defined at",
         "none": "none",
         "optional": "optional",
         "required": "required",
-        "summary_line": (
-            "**Contract summary:** {total_classes} classes, {total_functions} functions, "
-            "{total_aliases} type aliases, {export_roots} native export roots "
-            "({reg_files} registration files); this volume covers {vol_classes} classes "
-            "and {vol_functions} functions."
-        ),
         "entrypoint_desc": (
-            "The sole supported module entrypoint is `{req}` (root class `{root_class}`, "
-            "`platform_version = 1`). No global tables are injected (`global_tables = {globals}`)."
+            "Write `{req}` at the top of any Mod file to get started (root type `{root_class}`, "
+            "`platform_version = 1`). No extra globals are added (`global_tables = {globals}`)."
         ),
         "native_desc": (
-            "The contract registers **{export_roots}** native export roots across "
-            "**{reg_files}** C++ registration source files."
+            "The C++ engine exposes **{export_roots}** Lua entrypoints directly "
+            "(spread across **{reg_files}** source files) if you ever want to see where "
+            "an API lives under the hood."
         ),
-        "content_intro": (
-            "`ccb.content` runs during the static data phase (`*.data.lua` or `load_with_data`) "
-            "to define, patch, or upsert game content, alongside procedural mapgen builders "
-            "`ScriptMapgenContext` and `MapgenPatch`."
-        ),
-        "runtime_intro": (
-            "`ccb.runtime` manages named handler registration (`handler`), lifecycle events "
-            "(`on`), synchronous hooks (`hook`), cross-Mod dispatch (`call_*`), and policy/event "
-            "payload contracts."
-        ),
-        "services_intro": (
-            "`ccb.services` exposes 60+ domain sub-services and 22 top-level snapshot/text "
-            "helpers. Live entity operations validate generation-checked `GameHandle` values "
-            "and fail closed via `CcbResult`."
-        ),
-        "dialogue_intro": (
-            "`ccb.dialogue` provides typed NPC dialogue topic registration (`register_topic`), "
-            "topic extensions (`extend_topic`), `PlatformDialogueContext`, and static dialogue "
-            "actions/predicates."
-        ),
-        "stp_intro": (
-            "This volume documents Mod-scoped persistent key-value storage `ccb.state` "
-            "(`world` / `character`), persistent turn-based tasks `ccb.tasks`, and interactive "
-            "UI/canvas APIs under `ccb.presentation`."
-        ),
-        "index_intro": (
-            "This volume provides a 100% complete categorized and A–Z jumpable index of every "
-            "class, function, and `@alias` in `ccb_platform_api_v1.json`, "
-            "`ccb_platform_v1.d.lua`, and `ccb_hooks.d.lua`, plus full definitions for static "
-            "content option tables (`Static*`) and remaining helper types."
-        ),
+        "volume_intros": {
+            "entrypoint-and-core": (
+                "How to load `require(\"ccb\")` and use the handful of building-block types: "
+                "operation results (`CcbResult`, `ok = true/false`), temporary object handles "
+                "(`GameHandle`), coordinates, time values, and units."
+            ),
+            "content": (
+                "Everything under `ccb.content` for adding items and monsters in `.data.lua` "
+                "static config files, building recipes in `main.lua`, tweaking existing game "
+                "content, and writing mapgen patches."
+            ),
+            "runtime-and-events": (
+                "Everything under `ccb.runtime` for registering named callbacks, listening to "
+                "game events, hooking engine actions, and checking each event's fields."
+            ),
+            "services": (
+                "Your day-to-day gameplay toolbox: 68 `ccb.services.*` sub-modules organized "
+                "by job (HP, inventory, buffs, spawning, weather, orbits, and more), plus 22 "
+                "top-level shortcut functions."
+            ),
+            "dialogue": (
+                "How to register or extend NPC dialogue topics in Lua with `ccb.dialogue`, "
+                "plus the built-in checks and actions for static dialogue files."
+            ),
+            "state-tasks-presentation": (
+                "Three essentials for interactive Mods: saving data across saves (`ccb.state`), "
+                "scheduling turn timers (`ccb.tasks`), and popping up menus, prompts, or a "
+                "simple canvas (`ccb.presentation`)."
+            ),
+            "class-index": (
+                "Not sure which volume a type or function lives in? Jump straight to its "
+                "starting letter below. Config option table fields are also listed at the end."
+            ),
+        },
         "services_contract_note": (
-            "**Return contract note:** Not every `ccb.services.*` API wraps success in "
-            "`CcbResult`. Hybrid queries like `nearby` / `visible_monsters` return a bare "
-            "table on success and `{ ok = false, error = ... }` only on error, while catalogs "
-            "and coordinate helpers return bare values. See "
-            "[Service Contracts & Return Envelopes](services-contracts.md)."
+            "**Quick tip:** Most action calls return a `CcbResult` with `ok = true/false`. "
+            "A few queries like `nearby` / `visible_monsters` return a plain list table when "
+            "they succeed, and `{ ok = false, error = ... }` only when something goes wrong. "
+            "See the [Return Value Guide](services-contracts.md)."
         ),
-        "services_top_methods_title": "Top-Level ccb.services Snapshot & Localization Methods",
+        "services_top_methods_title": "Top-level `ccb.services` shortcuts",
         "runtime_hooks_note": (
-            "For the complete `ccb_hooks` SDK dictionary, official prefix map, parameter schema "
-            "types, all engine `script_hook_specs()`, and `std.*` helpers, see "
-            "[Native Hooks & Events Dictionary](../hooks-reference.md) and "
-            "[Native Hook Engine Deep Dive](native-hooks.md)."
+            "For all 62 engine events, cross-Mod hooks (`require(\"ccb_hooks\")`), and the "
+            "`std.*` helper modules, visit the [Game Events & Hooks Dictionary]"
+            "(../hooks-reference.md) and [Game Event Hooks Deep Dive](native-hooks.md)."
         ),
         "dialogue_note": (
-            "For declarative dialogue (`ccb.content.define_dialogue_topic`), 18 predicates, "
-            "24 actions, 118 built-in string actions, and widget conditions, see "
-            "[Declarative Dialogue & Widget Reference](declarative-dialogue.md)."
+            "For static `.data.lua` dialogue (`ccb.content.define_dialogue_topic`), built-in "
+            "checks, actions, and widgets, see [Static Dialogue & Widgets]"
+            "(declarative-dialogue.md)."
         ),
     },
 }
 
+SERVICE_DESCRIPTIONS: dict[str, tuple[str, str]] = {
+    "lore": (
+        "记录和查询玩家已读过的背景故事片段",
+        "Track and query lore snippets the player knows",
+    ),
+    "native_events": (
+        "手动触发一个游戏事件通知",
+        "Emit a native game event notification",
+    ),
+    "snippets": (
+        "读取、抽选并展开文本片段库内容",
+        "Look up, pick, and expand text snippets",
+    ),
+    "text": (
+        "按说话人、物品和语境展开动态文本",
+        "Expand dynamic text for speakers, items, and context",
+    ),
+    "tileset": (
+        "查询上限或注册自定义贴图集条目",
+        "Query limits or register custom tileset entries",
+    ),
+    "achievements": (
+        "标记某项成就为已完成",
+        "Mark an achievement as completed",
+    ),
+    "activities": (
+        "安排角色拾取、丢弃、阅读或 NPC 工作等活动",
+        "Queue actions like pickup, drop, read, or NPC jobs",
+    ),
+    "addictions": (
+        "查询和调整角色的成瘾状态与定义",
+        "Inspect and update character addictions and definitions",
+    ),
+    "bionics": (
+        "查询、安装、移除或开关仿生插件",
+        "List, install, remove, and toggle bionics (CBMs)",
+    ),
+    "camps": (
+        "创建、管理玩家营地、成员和任务板",
+        "Create and manage player basecamps, workers, and boards",
+    ),
+    "characters": (
+        "读写角色血量、受伤、治疗、属性与快照",
+        "Read and change character HP, damage, healing, and stats",
+    ),
+    "constants": (
+        "读取游戏常量快照",
+        "Read a snapshot of game constants",
+    ),
+    "coords": (
+        "创建和转换各类地图坐标、线段与区域",
+        "Create and convert map points, lines, boxes, and areas",
+    ),
+    "crafting": (
+        "让角色直接开始指定配方的制作",
+        "Start crafting a given recipe for a character",
+    ),
+    "creatures": (
+        "查询附近生物、视野、属性并处理伤害治疗",
+        "Find nearby creatures, check flags, and heal or hurt them",
+    ),
+    "effects": (
+        "添加、查询、调整和移除 Buff/负面效果",
+        "Add, query, adjust, and remove buffs and status effects",
+    ),
+    "enums": (
+        "查询枚举类型、合法值与说明",
+        "Inspect game enum types, allowed values, and notes",
+    ),
+    "factions": (
+        "查询和修改派系信息、成员、声望与关系",
+        "Query and edit factions, members, reputation, and ties",
+    ),
+    "followers": (
+        "列出、添加或移除跟随队伍的成员",
+        "List, add, or remove companion followers",
+    ),
+    "handles": (
+        "获取当前玩家角色的临时引用编号（GameHandle）",
+        "Get the player's temporary handle (`GameHandle`)",
+    ),
+    "interaction": (
+        "弹出确认框、菜单、文字或数字输入框",
+        "Show confirm dialogs, menus, and text or number prompts",
+    ),
+    "hordes": (
+        "查询、生成和警戒大地图尸潮",
+        "Query, spawn, and alert overmap hordes",
+    ),
+    "inventory": (
+        "查询角色手持物品及是否穿着指定装备",
+        "Check what a character is wielding or wearing",
+    ),
+    "items": (
+        "翻页查背包、转移物品、改属性、开关标志和激活",
+        "List, transfer, inspect, update, and activate items",
+    ),
+    "item_categories": (
+        "读取或修改物品分类的刷新倍率",
+        "Read or adjust spawn rates for item categories",
+    ),
+    "martial_arts": (
+        "查询、切换武术流派与招式信息",
+        "Browse, switch, and trigger martial arts and techniques",
+    ),
+    "messages": (
+        "向消息栏发送提示并读取近期日志",
+        "Post log messages and inspect recent message history",
+    ),
+    "missions": (
+        "查询、预留、分配任务及修改期限",
+        "Browse, reserve, assign, and update missions",
+    ),
+    "mods": (
+        "查询当前存档启用了哪些 Mod",
+        "Check which Mods are active in the current save",
+    ),
+    "morale": (
+        "为角色添加或移除士气影响",
+        "Add or remove morale modifiers on a character",
+    ),
+    "mapgen": (
+        "定义、应用或预约地图生成补丁与调色板",
+        "Define, apply, or schedule map generation patches",
+    ),
+    "map": (
+        "查看、修改当前地图格地形与陷阱",
+        "Inspect and edit local map tiles and traps",
+    ),
+    "mutations": (
+        "查询和修改角色的突变与特性",
+        "Inspect and update character mutations and traits",
+    ),
+    "needs": (
+        "读写饥饿、口渴、热量、疼痛与士气",
+        "Read and change hunger, thirst, calories, pain, and morale",
+    ),
+    "npcs": (
+        "管理 NPC 属性、命令、医疗、训练、对话与队伍",
+        "Manage NPCs, orders, medical care, training, and dialogue",
+    ),
+    "options": (
+        "读取游戏设置项当前取值",
+        "Read current game option values",
+    ),
+    "overmap": (
+        "搜索大地图地点、最近城市、营地并编辑地块",
+        "Search overmap tiles, nearest cities, and edit overmap data",
+    ),
+    "proficiencies": (
+        "查询、授予、移除或推进专长进度",
+        "Browse, grant, remove, or train character proficiencies",
+    ),
+    "progression": (
+        "随机授予一项尚未拥有的进度项",
+        "Grant a random missing progression unlock",
+    ),
+    "random": (
+        "生成确定性随机整数、小数、概率判定与抽样",
+        "Roll deterministic random numbers, chances, and samples",
+    ),
+    "recipes": (
+        "查询配方清单、前置条件并让角色学会或遗忘",
+        "Browse recipes and teach or forget them for a character",
+    ),
+    "relocation": (
+        "传送角色、物品、切换大地图坐标或维度",
+        "Teleport characters or items and travel across maps",
+    ),
+    "requirements": (
+        "查询制作与建造所需的材料要求表",
+        "Inspect crafting and construction requirement lists",
+    ),
+    "registry": (
+        "读取游戏里已注册的内容定义与版本信息",
+        "Look up registered game content definitions and counts",
+    ),
+    "safety": (
+        "读取当前安全检查与上限快照",
+        "Read safety limits and state snapshots",
+    ),
+    "serde": (
+        "把简单 Lua 数据编码或解码成可保存格式",
+        "Encode and decode simple Lua data for storage",
+    ),
+    "skills": (
+        "查询、设置技能等级并增加练习经验",
+        "Read or change skill levels and grant practice",
+    ),
+    "sound": (
+        "播放音效、环境音或发出带位置的声音",
+        "Play sound effects, ambient audio, or world noises",
+    ),
+    "space": (
+        "计算轨道、地月位置、转移规划、辐射与通视",
+        "Compute orbits, Moon position, transfers, radiation, and sight",
+    ),
+    "monsters": (
+        "查找附近怪物、改血量、放法术与调整敌友态度",
+        "Find nearby monsters, change HP, cast spells, or set attitude",
+    ),
+    "spawns": (
+        "从怪物组或配置表在地图上刷出怪物与 NPC",
+        "Spawn monsters, hallucinations, or NPCs from groups",
+    ),
+    "spells": (
+        "查询、学习法术并调整法术经验与等级",
+        "Browse, learn, level up, and cast spells",
+    ),
+    "statistics": (
+        "查询统计项、事件记录与玩家得分",
+        "Inspect game stats, event logs, and scores",
+    ),
+    "targeting": (
+        "让玩家在地图上点选格、方向或区域",
+        "Ask the player to pick a tile, direction, or area on the map",
+    ),
+    "time": (
+        "创建时长、读取当前时间并快进游戏时钟",
+        "Create durations, read the clock, and advance game time",
+    ),
+    "trade": (
+        "发起交易、询价并结算买卖订单",
+        "Open trades, quote prices, and commit exchanges",
+    ),
+    "types": (
+        "构造带类型检查的 ID（物品、怪物、效果等）",
+        "Build typed IDs for items, monsters, effects, and more",
+    ),
+    "units": (
+        "创建和查询重量、体积等游戏数值单位",
+        "Create and list weight, volume, and other game units",
+    ),
+    "variables": (
+        "读写全局、角色或对话上下文变量",
+        "Read and write global, character, or dialogue variables",
+    ),
+    "vehicles": (
+        "查询载具部件、燃料并修改车速或开关部件",
+        "Inspect vehicle parts and fuel, change speed, or toggle parts",
+    ),
+    "vitamins": (
+        "查询和调整角色维生素水平与定义",
+        "Read and change character vitamin levels and definitions",
+    ),
+    "environment_models": (
+        "计算电离层、对流层与近地轨道环境模型",
+        "Query ionosphere, troposphere, and low-Earth-orbit models",
+    ),
+    "weather": (
+        "查询当前天气与预报，或覆盖温湿度和风力",
+        "Check weather and forecasts, or override temp and wind",
+    ),
+    "wounds": (
+        "查询、增删伤口并保存或恢复热损伤快照",
+        "Inspect, add, or remove wounds and save thermal snapshots",
+    ),
+    "world": (
+        "刷物品、查视线、光亮、场强、车辆与地形区域",
+        "Spawn items, check line of sight, light, fields, and objects",
+    ),
+    "zones": (
+        "创建、移动、开关或删除地图功能区域",
+        "Create, move, toggle, or delete map zones",
+    ),
+    "gameplay": (
+        "按分类访问游戏字符串、Mod、环境与选项查询",
+        "Shortcuts for string, Mod, environment, and option queries",
+    ),
+    "equipment": (
+        "手持武器、穿戴或脱下装备并收起武器",
+        "Wield, wear, unequip, or stow gear on a character",
+    ),
+}
+
 CONTENT_GROUP_LABELS = {
     "zh_CN": {
-        "constructors": "内容构造函数与构建器",
-        "define": "define_* 定义接口",
-        "edit": "edit_* 修补接口",
-        "upsert": "upsert_* 更新插入接口",
-        "other": "其他辅助与行为接口",
+        "constructors": "链式内容构建器（`main.lua`）",
+        "define": "`define_*` 静态定义（`.data.lua`）",
+        "edit": "`edit_*` 修改已有内容",
+        "upsert": "`upsert_*` 有则改、无则加",
+        "other": "文字翻译与辅助函数",
     },
     "en": {
-        "constructors": "Constructors and Builders",
-        "define": "define_* Definition APIs",
-        "edit": "edit_* Patch APIs",
-        "upsert": "upsert_* Upsert APIs",
-        "other": "Other Helpers and Operations",
+        "constructors": "Chainable Builders (`main.lua`)",
+        "define": "`define_*` Static Configs (`.data.lua`)",
+        "edit": "`edit_*` Edit Existing Content",
+        "upsert": "`upsert_*` Update or Create",
+        "other": "Translation & Helper Functions",
     },
 }
 
 
 CONTENT_GROUP_DESC = {
     "zh_CN": {
-        "constructors": "main.lua 事务化构建器（返回可链式配置对象）",
-        "define": "*.data.lua 有序静态定义函数（直写原生数据表）",
-        "edit": "非破坏性修补已有内容定义",
-        "upsert": "存在则更新、缺失则创建的定义接口",
-        "other": "i18n 文本辅助、地图补丁与通用注册接口",
+        "constructors": "在 `main.lua` 里用链式写法新建物品、配方、怪物等",
+        "define": "在 `*.data.lua` 静态配置文件里直接定义游戏内容",
+        "edit": "只改你想动的字段，不影响其他内容",
+        "upsert": "已有同名 ID 就更新，没有就新建一份",
+        "other": "支持多语言翻译的文字、地图补丁与通用注册函数",
     },
     "en": {
-        "constructors": "Transactional builders used in main.lua (chainable objects)",
-        "define": "Ordered static definitions for *.data.lua files",
-        "edit": "Non-destructive patchers for existing content definitions",
-        "upsert": "Insert-or-update definition helpers",
-        "other": "i18n text helpers, mapgen patches, and generic registration",
+        "constructors": "Build items, recipes, monsters, and more in `main.lua`",
+        "define": "Define game content in `*.data.lua` static config files",
+        "edit": "Tweak only the fields you care about without replacing the rest",
+        "upsert": "Update an entry if its ID exists, or create a new one",
+        "other": "Translatable text helpers, mapgen patches, and registration helpers",
     },
 }
 
@@ -519,107 +782,93 @@ STATIC_CATEGORY_DEFS: list[tuple[str, str, Any]] = [
 HOOKS_TEXT = {
     "zh_CN": {
         "title": "原生 Hooks 与事件字典 (ccb_hooks)",
-        "generated": (
-            "本页由 CCB `data/lua/types/ccb_hooks.d.lua` 与引擎 Hook 源码自动生成，请勿手工编辑。"
-        ),
-        "overview_heading": "概览与双轨索引",
+        "overview_heading": "这里能做什么",
         "overview_body": (
-            "原生 Hook SDK 通过 `require(\"ccb_hooks\")` 引入，提供加载期注册、"
-            "`hooks_frozen` 冻结屏障、确定性依赖解析以及单状态快速闭包 / 跨状态槽位双路径分发。"
-            "最大递归深度上限为 `MAX_HOOK_DEPTH = {max_depth}`。\n\n"
-            "> 进阶架构说明、L5 设计规则与魔法数值公式处理器请参阅 "
-            "[原生 Hook 引擎深度参考](reference/native-hooks.md)；"
-            "零基础实战请参阅 [原生 Hook 与事件驱动教程](../../../mods/native-hooks-and-events.md)。"
+            "用 `require(\"ccb_hooks\")` 可以定义你自己的游戏事件钩子，让其他 Mod 覆盖或包一层逻辑，"
+            "也可以等所有 Mod 加载完毕后安全地按顺序调用。最大嵌套深度为 "
+            "`MAX_HOOK_DEPTH = {max_depth}`。\n\n"
+            "> 进阶规则和魔法公式写法见 [游戏事件钩子进阶说明](reference/native-hooks.md)；"
+            "手把手教程见 [游戏事件与钩子教程](../../../mods/native-hooks-and-events.md)。"
         ),
-        "summary_line": (
-            "**Hooks 契约统计:** `{classes}` 个 SDK 类、`{functions}` 个 SDK 函数、"
-            "`{param_types}` 个参数 Schema 类型、`{engine_hooks}` 个引擎原生钩子"
-            "（{observe_count} `observe` / {intercept_count} `intercept`）、"
-            "`{std_modules}` 个 `data/lua/std/*` 工具模块。"
+        "intro": (
+            "查所有可监听的游戏事件名（`ccb.runtime.hook`）、跨 Mod 扩展钩子 "
+            "(`require(\"ccb_hooks\")`) 以及内置 `std.*` 工具函数，都在这一页。"
         ),
-        "prefix_heading": "官方 Mod ID 与 Hook 前缀映射",
-        "prefix_headers": ("小写 Mod ID", "规范 Hook 前缀"),
+        "prefix_heading": "官方 Mod 的钩子前缀表",
+        "prefix_headers": ("小写 Mod ID", "钩子前缀"),
         "prefix_intro": (
-            "所有 Hook ID 须匹配 `^[a-z0-9_]+:[a-z0-9_]+(\\.[a-z0-9_]+)+$`；"
-            "未列出的 Mod ID 默认使用小写化后的 `mod_id`。"
+            "钩子 ID 的格式是 `前缀:分组.名称`（例如 `my_mod:sample.greet`）；"
+            "不在下表里的 Mod 默认直接用小写后的 Mod ID 当作前缀。"
         ),
-        "schema_heading": "支持的 params Schema 类型令牌",
+        "schema_heading": "参数类型检查表支持的名称",
         "schema_intro": (
-            "提取自 `data/lua/ccb_hooks.lua` 的 `TYPE_CHECKS` 表；"
-            "支持 `?` 可选后缀与 `a|b` 联合语法。"
+            "提取自 `data/lua/ccb_hooks.lua` 的参数类型检查表；"
+            "末尾加 `?` 表示可选，用 `|` 表示多种类型都可以。"
         ),
-        "classes_heading": "ccb_hooks.d.lua SDK 类与选项表",
-        "functions_heading": "ccb_hooks.* SDK 函数签名",
-        "engine_hooks_heading": "引擎原生钩子 (ccb.runtime.hook)",
+        "classes_heading": "`ccb_hooks` 选项表与类型",
+        "functions_heading": "`ccb_hooks.*` 常用函数",
+        "engine_hooks_heading": "引擎自带的游戏事件钩子 (`ccb.runtime.hook`)",
         "engine_hooks_intro": (
-            "提取自 `src/scripting/lua_platform/rt_hooks/hook_specs.cpp`；"
-            "`observe` 仅观察，`intercept` 支持返回指定结果字段拦截或改写引擎行为。"
+            "下面列出了引擎里全部可监听的事件。`observe` 只通知你发生了什么，不会改结果；"
+            "`intercept` 允许你返回指定的字段，用来拦下或改写引擎默认行为。"
         ),
-        "engine_headers": ("钩子名称", "模式", "参数字段", "返回结果字段"),
-        "payload_heading": "关联 Hook 与 Payload 类型索引",
+        "engine_headers": ("事件钩子名", "模式", "传入参数", "可返回的字段"),
+        "payload_heading": "相关事件参数类型索引",
         "payload_intro": (
-            "以下类型来自 `ccb_platform_v1.d.lua`，点击直接跳转到对应字典分卷。"
+            "下面这些类型定义在 `ccb_platform_v1.d.lua`，点击直接跳转到对应分卷查看字段。"
         ),
         "payload_headers": ("类型名称", "所属分卷", "字段数", "源码行"),
-        "std_heading": "纯 Lua 标准库模块 (data/lua/std/*)",
+        "std_heading": "内置 Lua 小工具模块 (`data/lua/std/*`)",
         "std_headers": ("模块", "源码路径", "导出函数"),
-        "observe": "observe（观察）",
-        "intercept": "intercept（拦截）",
+        "observe": "observe（只观察）",
+        "intercept": "intercept（可拦截改写）",
         "none": "无",
     },
     "en": {
         "title": "Native Hooks & Events Dictionary (ccb_hooks)",
-        "generated": (
-            "Generated from CCB `data/lua/types/ccb_hooks.d.lua` and engine hook sources; "
-            "do not edit by hand."
-        ),
-        "overview_heading": "Overview & Navigation",
+        "overview_heading": "What you can do here",
         "overview_body": (
-            "The Native Hook SDK (`require(\"ccb_hooks\")`) provides load-time registration, "
-            "a `hooks_frozen` barrier, deterministic dependency-ordered resolution, and "
-            "dual-path dispatch (single-state fast closures vs cross-state slots). "
-            "Maximum recursion depth is `MAX_HOOK_DEPTH = {max_depth}`.\n\n"
-            "> For architecture deep dives, L5 design rules, and magic formula handlers see "
-            "[Native Hook Engine Deep Dive](reference/native-hooks.md). "
-            "For step-by-step tutorials see "
-            "[Native Hooks & Events Tutorial](../../../mods/native-hooks-and-events.md)."
+            "Use `require(\"ccb_hooks\")` to define your own game event hooks so other Mods "
+            "can override or wrap your logic, and call them safely once every Mod finishes "
+            "loading. Maximum nesting depth is `MAX_HOOK_DEPTH = {max_depth}`.\n\n"
+            "> For deeper rules and magic formula handlers, see "
+            "[Game Event Hooks Deep Dive](reference/native-hooks.md). "
+            "For a hands-on walkthrough, see "
+            "[Events & Hooks Tutorial](../../../mods/native-hooks-and-events.md)."
         ),
-        "summary_line": (
-            "**Hooks contract summary:** `{classes}` SDK classes, `{functions}` SDK functions, "
-            "`{param_types}` parameter schema tokens, `{engine_hooks}` native engine hooks "
-            "({observe_count} `observe` / {intercept_count} `intercept`), "
-            "`{std_modules}` `data/lua/std/*` modules."
+        "intro": (
+            "Look up every built-in game event you can hook (`ccb.runtime.hook`), "
+            "cross-Mod hook helpers (`require(\"ccb_hooks\")`), and the built-in `std.*` "
+            "utility modules."
         ),
-        "prefix_heading": "Official Mod ID to Hook Prefix Map",
-        "prefix_headers": ("Lowercased Mod ID", "Canonical Hook Prefix"),
+        "prefix_heading": "Official Mod Hook Prefix Map",
+        "prefix_headers": ("Lowercased Mod ID", "Hook Prefix"),
         "prefix_intro": (
-            "Every Hook ID must match `^[a-z0-9_]+:[a-z0-9_]+(\\.[a-z0-9_]+)+$`; "
-            "unlisted Mod IDs default to lowercased `mod_id`."
+            "Hook IDs follow `prefix:group.name` (for example `my_mod:sample.greet`). "
+            "Mods not listed below simply use their lowercased Mod ID as the prefix."
         ),
-        "schema_heading": "Supported params Schema Type Tokens",
+        "schema_heading": "Allowed Parameter Type Names",
         "schema_intro": (
-            "Extracted from `TYPE_CHECKS` in `data/lua/ccb_hooks.lua`; supports `?` optional "
-            "suffix and `a|b` union syntax."
+            "Extracted from the parameter check table in `data/lua/ccb_hooks.lua`. "
+            "Add `?` to make a field optional, or use `|` to allow more than one type."
         ),
-        "classes_heading": "ccb_hooks.d.lua SDK Classes & Option Tables",
-        "functions_heading": "ccb_hooks.* SDK Functions",
-        "engine_hooks_heading": "Engine Script Hooks (ccb.runtime.hook)",
+        "classes_heading": "`ccb_hooks` Option Tables & Types",
+        "functions_heading": "`ccb_hooks.*` Functions",
+        "engine_hooks_heading": "Built-in Engine Event Hooks (`ccb.runtime.hook`)",
         "engine_hooks_intro": (
-            "Extracted from `src/scripting/lua_platform/rt_hooks/hook_specs.cpp`; "
-            "`observe` hooks are notification-only while `intercept` hooks accept listed "
-            "result fields to allow, deny, or transform engine behavior."
+            "Every engine event you can attach a handler to. `observe` events only notify you; "
+            "`intercept` events let you return the listed fields to block or change the result."
         ),
-        "engine_headers": ("Hook Name", "Mode", "Payload Fields", "Result Fields"),
-        "payload_heading": "Related Hook & Payload Types Index",
+        "engine_headers": ("Hook Name", "Mode", "Arguments", "Return Fields"),
+        "payload_heading": "Related Event Data Types",
         "payload_intro": (
-            "Types below are declared in `ccb_platform_v1.d.lua`; click to jump to their "
-            "dictionary volume."
+            "These types live in `ccb_platform_v1.d.lua`; click any link to inspect its fields."
         ),
         "payload_headers": ("Type Name", "Volume", "Fields", "Source Line"),
-        "std_heading": "Pure-Lua Standard Modules (data/lua/std/*)",
+        "std_heading": "Built-in Lua Utility Modules (`data/lua/std/*`)",
         "std_headers": ("Module", "Source Path", "Exported Functions"),
-        "observe": "observe",
-        "intercept": "intercept",
+        "observe": "observe (read-only)",
+        "intercept": "intercept (can modify)",
         "none": "none",
     },
 }
@@ -1543,14 +1792,12 @@ def render_volume_header(
     commit: str,
     config: dict[str, Any],
 ) -> list[str]:
-    """Render shared top banner, metadata summary, tutorial links, and volume nav strip."""
+    """Render friendly intro, compact link bar, hidden summary marker, and volume nav."""
     strings = TEXT[language]
     title = volume["title"][language]
     slug = volume["slug"]
     total_classes = contract["lua_luals"]["class_count"]
     total_functions = contract["lua_luals"]["function_count"]
-    export_roots = len(contract.get("native", {}).get("export_roots", []))
-    reg_files = len(contract.get("native", {}).get("registration_files", []))
 
     nav_links = []
     for item in all_volumes:
@@ -1560,52 +1807,32 @@ def render_volume_header(
         else:
             nav_links.append(f"[{item_title}]({item['slug']}.md)")
 
-    quick_nav = " · ".join(
-        [
-            f"[{strings['portal_link']}](../index.md)",
-            f"[{strings['cheatsheet_link']}](../cheatsheet.md)",
-            f"[{strings['hooks_link']}](../hooks-reference.md)",
-            f"[{strings['overview_link']}](../overview.md)",
-            f"[{strings['index_link']}](class-index.md)",
-        ]
-    )
+    quick_items = [
+        f"[{strings['portal_link']}](../index.md)",
+        f"[{strings['cheatsheet_link']}](../cheatsheet.md)",
+        f"[{strings['hooks_link']}](../hooks-reference.md)",
+        f"[{strings['overview_link']}](../overview.md)",
+        f"[{strings['index_link']}](class-index.md)",
+    ]
     tut_links = render_tutorial_links(slug, language, "../../../../")
+    if tut_links:
+        quick_items.append(f"{strings['tutorial_label']}: {tut_links}")
 
     lines = [
         f"# {title}",
         "",
-        f"> {strings['generated']}",
-        f"> {strings['commit']}: `{commit}` · {quick_nav}",
+        strings["volume_intros"][slug],
+        "",
+        " · ".join(quick_items),
+        "",
+        (
+            f"<!-- ccb-lua-api-v1-summary: total_classes={total_classes} "
+            f"total_functions={total_functions} volume_classes={vol_class_count} "
+            f"volume_functions={vol_func_count} -->"
+        ),
+        f"**{strings['nav_title']}:** " + " · ".join(nav_links),
+        "",
     ]
-    if tut_links:
-        lines.append(f"> **{strings['tutorial_label']}:** {tut_links}")
-    lines.extend(
-        [
-            "",
-            (
-                f"<!-- ccb-lua-api-v1-summary: total_classes={total_classes} "
-                f"total_functions={total_functions} volume_classes={vol_class_count} "
-                f"volume_functions={vol_func_count} -->"
-            ),
-            (
-                f"**{strings['source_label']}:** `{config['api_contract_path']}`, "
-                f"`{config['declarations_path']}`"
-            ),
-            "",
-            strings["summary_line"].format(
-                total_classes=total_classes,
-                total_functions=total_functions,
-                total_aliases=len(parsed.aliases),
-                export_roots=export_roots,
-                reg_files=reg_files,
-                vol_classes=vol_class_count,
-                vol_functions=vol_func_count,
-            ),
-            "",
-            f"**{strings['nav_title']}:** " + " · ".join(nav_links),
-            "",
-        ]
-    )
     return lines
 
 
@@ -1762,8 +1989,8 @@ def render_dialogue_quick_lookup(
         "",
         f"## {strings['dialogue_quick_title']}",
         "",
-        "| " + " | ".join(strings["service_dir_headers"]) + " |",
-        "| " + " | ".join("---" for _ in strings["service_dir_headers"]) + " |",
+        "| " + " | ".join(strings["quick_entry_headers"]) + " |",
+        "| " + " | ".join("---" for _ in strings["quick_entry_headers"]) + " |",
     ]
     for label, owner in (
         ("ccb.dialogue", "CcbPlatformDialogueApi"),
@@ -1788,8 +2015,8 @@ def render_stp_quick_lookup(
     lines = [
         f"## {strings['stp_quick_title']}",
         "",
-        "| " + " | ".join(strings["service_dir_headers"]) + " |",
-        "| " + " | ".join("---" for _ in strings["service_dir_headers"]) + " |",
+        "| " + " | ".join(strings["quick_entry_headers"]) + " |",
+        "| " + " | ".join("---" for _ in strings["quick_entry_headers"]) + " |",
     ]
     for label, owner in (
         ("ccb.state.world / character", "CcbPlatformStateScope"),
@@ -1867,9 +2094,17 @@ def render_services_directory(
     for fld in svc_decl.fields:
         fn_count = len(funcs_by_owner.get(fld.type_str, []))
         target = class_link(fld.type_str, class_volume, "services")
+        desc_pair = SERVICE_DESCRIPTIONS.get(fld.name)
+        if desc_pair is None:
+            desc = strings["none"]
+        else:
+            desc = desc_pair[0] if language == "zh_CN" else desc_pair[1]
         lines.append(
             "| "
-            + " | ".join(cell(v) for v in (code(f"ccb.services.{fld.name}"), target, fn_count))
+            + " | ".join(
+                cell(v)
+                for v in (code(f"ccb.services.{fld.name}"), desc, fn_count, target)
+            )
             + " |"
         )
     top_funcs = funcs_by_owner.get("CcbPlatformServices", [])
@@ -2133,51 +2368,34 @@ def render_hooks_reference(
     vol_titles = {v["slug"]: v["title"][language] for v in all_volumes}
     h_parsed = hooks_contract.parsed
     h_decl_path = config["hooks_declarations_path"]
-    observe_cnt = sum(1 for h in hooks_contract.engine_hooks if h.mode == "observe")
-    intercept_cnt = sum(1 for h in hooks_contract.engine_hooks if h.mode == "intercept")
     tut_links = render_tutorial_links("hooks-reference", language, "../../../")
-    quick_nav = " · ".join(
-        [
-            f"[{strings['portal_link']}](index.md)",
-            f"[{strings['cheatsheet_link']}](cheatsheet.md)",
-            f"[{strings['index_link']}](reference/class-index.md)",
-        ]
-    )
+    quick_items = [
+        f"[{strings['portal_link']}](index.md)",
+        f"[{strings['cheatsheet_link']}](cheatsheet.md)",
+        f"[{strings['index_link']}](reference/class-index.md)",
+    ]
+    if tut_links:
+        quick_items.append(f"{strings['tutorial_label']}: {tut_links}")
 
     lines = [
         f"# {hstr['title']}",
         "",
-        f"> {hstr['generated']}",
-        f"> {strings['commit']}: `{commit}` · {quick_nav}",
+        hstr["intro"],
+        "",
+        " · ".join(quick_items),
+        "",
+        (
+            f"<!-- ccb-hooks-summary: classes={len(h_parsed.classes)} "
+            f"functions={len(h_parsed.functions)} "
+            f"engine_hooks={len(hooks_contract.engine_hooks)} -->"
+        ),
+        '<a id="hook-sdk-overview"></a>',
+        "",
+        f"## {hstr['overview_heading']}",
+        "",
+        hstr["overview_body"].format(max_depth=hooks_contract.max_depth),
+        "",
     ]
-    if tut_links:
-        lines.append(f"> **{strings['tutorial_label']}:** {tut_links}")
-    lines.extend(
-        [
-            "",
-            (
-                f"<!-- ccb-hooks-summary: classes={len(h_parsed.classes)} "
-                f"functions={len(h_parsed.functions)} "
-                f"engine_hooks={len(hooks_contract.engine_hooks)} -->"
-            ),
-            hstr["summary_line"].format(
-                classes=len(h_parsed.classes),
-                functions=len(h_parsed.functions),
-                param_types=len(hooks_contract.param_types),
-                engine_hooks=len(hooks_contract.engine_hooks),
-                observe_count=observe_cnt,
-                intercept_count=intercept_cnt,
-                std_modules=len(hooks_contract.std_modules),
-            ),
-            "",
-            '<a id="hook-sdk-overview"></a>',
-            "",
-            f"## {hstr['overview_heading']}",
-            "",
-            hstr["overview_body"].format(max_depth=hooks_contract.max_depth),
-            "",
-        ]
-    )
 
     if hooks_contract.prefix_map:
         lines.extend(
@@ -2400,17 +2618,6 @@ def render_volume(
         commit,
         config,
     )
-
-    intro_keys = {
-        "content": "content_intro",
-        "runtime-and-events": "runtime_intro",
-        "services": "services_intro",
-        "dialogue": "dialogue_intro",
-        "state-tasks-presentation": "stp_intro",
-        "class-index": "index_intro",
-    }
-    if slug in intro_keys:
-        lines.extend([strings[intro_keys[slug]], ""])
 
     if slug == "entrypoint-and-core":
         lines.extend(render_entrypoint_extras(contract, parsed, class_volume, language, commit))

@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 773002ae9ef0cfd891fe5adb3dfaa368a1360a65bb93d6b163a0a55b0a867474
+translation_source_fingerprint: 9c8025b1b611e34069e6a2fd9551275121a00c0da88dade60c217efcff65c99e
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.runtime-and-events

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f0558a9b41a231d066bf0db85d84f42ecdc2966de65f7d58f00877669ab0448f
+translation_source_fingerprint: 50f70efcc3f9b6a847b8a8b31e893ca10ab3b3b36636fe7bf093aa7c4e7b7c7a
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -67,38 +67,38 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Mod 开发学习路线图
 
-欢迎来到 **Cataclysm: Cleanwater Bomb（CCB）Lua Platform v1** 渐进式 Mod 教程。这套教程按 Ren'Py 风格组织：从零写出第一个可运行 Mod，再逐章掌握静态内容、玩法逻辑、原生 Hook、NPC 对话、地图生成与调试测试。
+想给《大灾变：净化协议》（CCB）加一件自己设计的小玩意、一种新食物、一段 NPC 对话，甚至一座荒野小屋？你不需要懂 C++，也不用背一堆复杂的 JSON 格式——会一点点 Lua 就能马上开工。
 
-每一章都直接链接到对应的 **Mod API 字典**（[api/lua/v1/](../api/lua/v1/index.md)），方便“学一章、查一卷”。
+这套教程借鉴了 Ren'Py 官方文档的写法：**先看一小段能跑的代码，再用大白话讲清楚每一行在干什么**，一章做成一个小成果。写代码时想查某个函数的具体参数，随时翻旁边的 **[Mod API 字典](../api/lua/v1/index.md)** 就行。
 
-## 学习路径与配套字典
+## 这一套教程带你做出来什么
 
-| 阶段 | 教程章节 | 你将学会 | 配套 API 字典 |
-| --- | --- | --- | --- |
-| 0. 入口 | **本页：学习路线图** | 整体心智模型、目录约定、教程与字典分工 | [API 字典总入口](../api/lua/v1/index.md) · [速查表](../api/lua/v1/cheatsheet.md) |
-| 1. 起步 | [10 分钟做出第一个 Mod](./quickstart.md) | 无 manifest 目录、`mod.lua`、`tools/create_lua_mod.py`、最小物品与配方、`ccb_headless` 验证 | [入口与核心类型](../api/lua/v1/reference/entrypoint-and-core.md) · [生命周期与架构](../api/lua/v1/lifecycle-and-architecture.md) |
-| 2. 内容 | [使用 `.data.lua` 定义声明式内容](./content-data-lua.md) | `ordered_data_files`、物品/配方/怪物/法术/突变/地形家具/载具、`copy_from`、内容国际化 | [内容定义字典](../api/lua/v1/reference/content.md) |
-| 3. 逻辑 | [用 `require("ccb")` 编写玩法逻辑](./scripting-and-services.md) | 强句柄 `GameHandle`、`CcbResult` 错误处理、`ccb.services.*`、`ccb.state`、`ccb.tasks`、非阻塞交互 | [领域服务字典](../api/lua/v1/reference/services.md) · [状态/任务/表现](../api/lua/v1/reference/state-tasks-presentation.md) |
-| 4. 事件 | [原生 Hook 引擎与事件驱动开发](./native-hooks-and-events.md) | `ccb.runtime.on/hook` 优先级、`require("ccb_hooks")` 跨 Mod 组合、冲突诊断、`hooks_frozen` | [Hooks 与事件字典](../api/lua/v1/hooks-reference.md) · [运行时与事件](../api/lua/v1/reference/runtime-and-events.md) |
-| 5. 世界 | [声明式 NPC 对话与脚本化地图生成](./dialogue-and-mapgen.md) | `ccb.dialogue`、`PlatformDialogueContext`、`ScriptMapgenContext`、`MapgenPatch`、事务地图更新 | [对话字典](../api/lua/v1/reference/dialogue.md) · [声明式对话指南](../api/lua/v1/reference/declarative-dialogue.md) |
-| 6. 工程 | [调试控制台、热重载与自动化测试](./debugging-and-testing.md) | Hooks / Lua / Lua Errors 标签页、热重载、通知模式、LuaLS 补全、`ccb_headless` 测试 | [速查表：CLI 与工具](../api/lua/v1/cheatsheet.md#cli-and-tooling) · [验证快速上手](../validation/quickstart.md) |
+| 章节 | 读完你能做出来 | 写代码时查哪一卷字典 |
+| --- | --- | --- |
+| **本页：学习路线图** | 搞懂教程怎么读、Mod 文件夹长什么样 | [API 字典总入口](../api/lua/v1/index.md) · [常用速查表](../api/lua/v1/cheatsheet.md) |
+| [第 1 章：10 分钟做出第一个 Mod](./quickstart.md) | 做出第一件自定义物品，进游戏收到欢迎语，还能点开使用 | [入口与核心类型](../api/lua/v1/reference/entrypoint-and-core.md) · [生命周期与架构](../api/lua/v1/lifecycle-and-architecture.md) |
+| [第 2 章：用 `.data.lua` 批量加内容](./content-data-lua.md) | 批量加普通物品、食物、武器、配方、怪物、法术、特质和载具 | [内容定义字典](../api/lua/v1/reference/content.md) |
+| [第 3 章：写使用效果、回血与选项弹窗](./scripting-and-services.md) | 给玩家发物品、回血加状态、跨存档记数、定时触发、弹出选项框 | [领域服务字典](../api/lua/v1/reference/services.md) · [状态、任务与弹窗](../api/lua/v1/reference/state-tasks-presentation.md) |
+| [第 4 章：在游戏事件里插代码](./native-hooks-and-events.md) | 在进世界、做东西、怪物升级等时机运行代码，并和其他 Mod 和平共处 | [Hooks 与事件字典](../api/lua/v1/hooks-reference.md) · [运行时与事件](../api/lua/v1/reference/runtime-and-events.md) |
+| [第 5 章：写 NPC 对话与自定义房间](./dialogue-and-mapgen.md) | 做一棵会送奖励的 NPC 对话树，再搭一个荒野小房间 | [对话字典](../api/lua/v1/reference/dialogue.md) · [声明式对话指南](../api/lua/v1/reference/declarative-dialogue.md) |
+| [第 6 章：进游戏调试与热重载](./debugging-and-testing.md) | 打开控制台看报错、不重启游戏刷新脚本、配好编辑器自动补全 | [速查表：命令行工具](../api/lua/v1/cheatsheet.md#cli-and-tooling) · [验证快速上手](../validation/quickstart.md) |
 
-## 开始前的四个核心概念
+## 开始前只要记住 4 件小事
 
-1. **唯一公开入口 `require("ccb")`**：每个 Mod 运行在独立的 Lua 5.4 state 中，通过 `local ccb = require("ccb")` 获取本 Mod 绑定的 Platform v1 API 表（可检查 `ccb.platform_version == 1`）。跨 Mod Hook 组合使用纯 Lua SDK `require("ccb_hooks")`。
-2. **无 manifest（manifest-free）**：Lua Platform v1 Mod 不需要 `modinfo.json` 或固定 `lua/` 子目录。最简单的 Mod 只有一个根目录 `main.lua`；需要元数据、依赖或有序静态数据加载时，添加可选的 `mod.lua` 返回 `ccb.ModDefinition { ... }`。
-3. **加载期事务 vs 运行期服务**：静态定义（`ccb.content.*` 与 `.data.lua`）在加载事务中校验与提交，失败会自动回滚；运行时逻辑通过 `ccb.runtime.handler` 注册命名回调，再由事件、Hook、物品使用、对话或持久任务驱动。
-4. **强句柄、可重放与非阻塞**：实体通过代际安全的 `GameHandle` 访问（不要跨存档持久化活句柄）；涉及玩家选择时优先使用 `ccb.presentation.*` 或 `ccb.services.interaction.*`，保证无界面测试、回放与多人环境都不会卡死在阻塞弹窗中。
+1. **开头写一句 `local ccb = require("ccb")`**：这是你跟游戏打交道的总入口。每个 Mod 都在自己独立的小空间里运行，不用担心变量名跟别人的 Mod 撞车。想跟别的 Mod 协作扩展接口时，再多加一句 `require("ccb_hooks")`。
+2. **一个 `main.lua` 就能启动**：CCB 的 Lua Mod 不需要 `modinfo.json`，也不用死守某个 `lua/` 子目录。最简单的 Mod 就是一个文件夹加一个 `main.lua`。等以后想写名字、版本号或依赖顺序，再补一个可选的 `mod.lua`。
+3. **静态配置放 `.data.lua`，动态效果放 `main.lua`**：新物品、食物、武器、怪物、地形这些“摆在那里的设定”，推荐放进 `.data.lua`；进世界发欢迎语、点物品回血、每回合触发、弹选项框这些“会动起来的逻辑”，放进 `main.lua`。万一某条内容写错了，游戏会帮你拦下来并提示原因，不会悄悄弄坏半份数据。
+4. **先检查对象还在不在、操作成没成功**：游戏里的角色、怪物和物品都用“临时引用编号”（`GameHandle`）表示，用之前记得检查 `is_valid()` 防止对象已经消失，也不要把它存进存档。多数会修改游戏的函数都会返回一个操作结果（比如 `res.ok`），先判断 `if not res.ok then return end` 就稳多了。想让玩家做选择时，直接用游戏自带的弹窗函数，这样录像回放、多人和自动测试都不会卡住。
 
-## 教程与 API 字典如何分工
+## 教程和 API 字典怎么配合
 
-- **Mod 教程（本轨道）**：按从易到难的顺序带你动手搭建功能，每章只引入当前需要的最小概念和完整可运行代码。
-- **Mod API 字典（[api/lua/v1/](../api/lua/v1/index.md)）**：由 CCB `data/lua/types/ccb_platform_v1.d.lua` 与 `data/lua/types/ccb_hooks.d.lua` 自动生成与核验，列出全部类、字段、参数与返回值，适合开发时精确查表。
+- **Mod 教程（本栏目）**：按从零到一的顺序带你亲手做功能，每章只讲此刻用得到的知识，配上能直接复制的小例子。
+- **Mod API 字典（[api/lua/v1/](../api/lua/v1/index.md)）**：根据游戏源码里的 `data/lua/types/ccb_platform_v1.d.lua` 和 `data/lua/types/ccb_hooks.d.lua` 自动整理，列出所有函数、参数和返回值，适合写到一半随时查。
 
-## 配套参考实现
+## 可以照着抄的完整例子
 
-- 仓库内精简示例：`examples/complete-lua-mod/`（ID `ccb_docs_lua_example`，CI 持续执行 `--check-mods` 验证）。
-- 本教程配套示例：`examples/lua-tutorial-mod/`（ID `ccb_docs_tutorial_mod`，演示 `mod.lua` + `.data.lua` + `ccb.content.Item`/`Recipe` + `CcbResult` + `ccb.state` + `ccb.tasks` + `ccb.presentation.choose`）。
-- 游戏源码内完整垂直样例：CCB `data/mods/Lua_First_Example/`。
+- 最简示例：`examples/complete-lua-mod/`（只有 `mod.lua` + `main.lua`）。
+- 本教程配套示例：`examples/lua-tutorial-mod/`（演示 `mod.lua`、`.data.lua`、自定义物品与配方、存档记数、延迟任务和选项弹窗）。
+- 游戏本体自带的丰富示例：CCB 源码目录 `data/mods/Lua_First_Example/`。
 
-准备好后，直接前往 **[第 1 章：10 分钟做出第一个 Mod](./quickstart.md)**。
+准备好了吗？打开编辑器，直接去 **[第 1 章：10 分钟做出第一个 Mod](./quickstart.md)**！

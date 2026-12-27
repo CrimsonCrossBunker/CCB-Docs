@@ -43,7 +43,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 41b6961a237f39ca3eb43264b97af284d17846f3da967f7d05c49b5b082ead8c
+translation_source_fingerprint: 5add32416cf214a28820b3748916039316f8515dea33c92456e5e38d77de5067
 prerequisites:
 - mods.dialogue-and-mapgen
 depends_on: []
@@ -88,63 +88,69 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28mods.debugging-and-testing%29%3A+&body=Document+ID%3A+mods.debugging-and-testing%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 调试控制台、热重载、IDE 补全与自动化测试
+# 调试控制台、热重载、自动补全与检查工具
 
-完成功能编写后，这一章教你用 CCB 内置调试工具和命令行工具高效排错、快速迭代并建立自动化检查。
+代码没按预期跑？别慌！CCB 自带一套好用的调试控制台——不用重启游戏就能看报错、现场试代码、一键刷新脚本。
 
-本章配套字典：[速查表：CLI 与工具](../api/lua/v1/cheatsheet.md#cli-and-tooling) · [验证快速上手](../validation/quickstart.md)。
+写代码时随时翻字典：[速查表：命令行工具](../api/lua/v1/cheatsheet.md#cli-and-tooling) · [验证快速上手](../validation/quickstart.md)。
 
-## 1. 游戏内调试控制台（三个 Lua 核心标签页）
+## 1. 打开游戏内调试控制台
 
-打开游戏内调试控制台后，Mod 开发最常用的是以下三个标签页：
+打开游戏内的调试控制台后，写 Mod 最常用的就是下面这三个标签页：
 
-### `Hooks` 标签页
+### `Lua` 标签页（现场试代码 & 看状态）
 
-- **实时 Eval 栏**：选择目标 Mod 的 `lua_State`，输入任意 Lua 表达式（如 `1 + 2`）按回车求值；勾选 `auto/turn` 可在每回合自动刷新。
-- **Hook 浏览器**：按 Hook ID 或 Mod 名过滤，右侧详情面板展示 `slot`、`owner_mod_id`、`when_owner_mod_id`、`run_owner_mod_id`、**`Sibling Conflicts`**、**`Provider Chain`**、**`Wrappers`**、**`Listeners`** 与 **`Params`**。
-- **联动追踪**：点击 `Filter in Trace` 可直接跳到 Trace 标签页过滤该 Hook 的执行记录。
+- **直接跑多行脚本**：选好你的 Mod，写几行代码按 `Ctrl+Enter` 就能跑（按 `Ctrl+Up/Down` 可以翻最近 50 条历史）；面板里还自带 `Turn`、`Avatar`、`GC Info`、`Print Demo` 快捷小片段。
+- **看输出结果**：`print(...)` 打印的文字和 `return` 返回的值会直接显示在下面（最多展示 16 个返回值、每个字符串最多 1024 字节、表最多 20 个原始字段；嵌套表只显示类型，不会触发 `__pairs` 或 `__tostring`——这只是显示上限，不影响你的脚本真正运行）。
+- **一键刷新 & 体检**：顶部有 **`Reload Lua Mod scripts`** 热重载按钮；展开 `Runtime Health & Tasks` 可以看到每个 Mod 占了多少内存、注册了多少函数和钩子、还有几个定时任务在排队，还能点按钮手动清理内存（`Step` / `Full` GC）。下方表格会列出 `avatar` 和 `character` 的回合任务队列。
+- **小提醒**：控制台里改了什么会**立刻生效**，中途报错不会退回；也别在重载过程中或递归执行时重复点运行。
 
-### `Lua` 标签页
+### `Lua Errors` 标签页（看报错）
 
-- **多行交互执行**：选择已加载的 Mod 状态，用 `Ctrl+Enter` 运行脚本（`Ctrl+Up/Down` 浏览最多 50 条历史）；自带 `Turn`、`Avatar`、`GC Info`、`Print Demo` 快捷片段。
-- **返回显示限制**：`print(...)` 输出与 `return` 值显示在下方（最多 16 个返回值、每个字符串最多 1024 字节、返回表最多 20 个原始字段；嵌套表只显示类型，不调用 `__pairs` 或 `__tostring`）。注意这些只是显示限制，不是脚本执行配额。
-- **热重载与健康面板**：顶部提供 `Reload Lua Mod scripts` 按钮；展开 `Runtime Health & Tasks` 可查看每个 Mod 的 Lua 内存、已注册 Handler 数、Hook 数、待处理持久任务数，并可手动触发单 Mod 或全 Mod `Step` / `Full` GC；下方表格展示 `avatar` 与 `character` 的回合任务队列。
-- **注意事项**：控制台修改会立即生效，后续报错不会回滚；同一状态递归执行或重载期间的执行会被拒绝。
+- **自动去重记录**：不管开没开 debug 模式，只要 Lua 出错了都会记在这里，相同的错会合并成一条，显示出错次数 `Count` 以及第一次/最近一次发生在第几回合。
+- **筛选和复制**：可以按 Mod、阶段和关键词过滤；点中一条就能看到完整报错堆栈，还能直接点 `Copy This Error`、`Copy Report`（Markdown）、`Copy JSON` 发给朋友帮忙看，或者点 `Clear` 清空。
+- **红色提醒徽标**：只要还有没清理的报错，控制台顶栏和 `Lua` 标签页上就会亮起一个红色的 `Lua Errors: N` 按钮，点一下立刻跳过去。
 
-### `Lua Errors` 标签页
+### `Hooks` 标签页（查事件有没有撞车）
 
-- **常开折叠记录**：无论是否开启 debug 模式，Lua 错误都会按 `(mod_id, source, handler, error)` 签名自动折叠并累计 `Count` 与首次/最近回合。
-- **过滤与导出**：支持按 Mod、Stage 与关键字筛选；选中条目可查看完整 traceback，并支持 `Copy This Error`、`Copy Report`（Markdown）、`Copy JSON` 与 `Clear`。
-- **顶栏徽标**：存在未清除错误时，控制台顶栏与 `Lua` 标签页会出现红色 `Lua Errors: N` 按钮，点击即可直达。
+- **单行实时算式**：选好 Mod，输入 `1 + 2` 之类的表达式回车就能算；勾上 `auto/turn` 还能每过一回合自动刷新结果。
+- **钩子浏览器**：搜一下钩子名或 Mod 名，右边就能看到 `slot`、`owner_mod_id`、`when_owner_mod_id`、`run_owner_mod_id`、**`Sibling Conflicts`**（撞车警告）、**`Provider Chain`**（谁覆盖了谁）、**`Wrappers`**、**`Listeners`** 和 **`Params`**。
+- **顺藤摸瓜**：点一下 `Filter in Trace`，就能直接跳到 Trace 标签页只看这个钩子的执行记录。
 
-## 2. 脚本热重载（Hot Reload）
+## 2. 怎么看懂一条报错 & 设置提醒方式
 
-在游戏内可通过两个入口触发热重载：
+在 `Lua Errors` 里，每条记录都会把关键信息归在一起：`(mod_id, source, handler, error)`。排错时只要按顺序看三件事：
 
-- **调试菜单 → 游戏 → Reload Lua Mod scripts**（支持调试动作搜索）。
-- 调试控制台 **`Lua` 标签页** 中的 **`Reload Lua Mod scripts`** 按钮。
+1. **哪个 Mod / 哪个文件第几行**（`source` 与报错文字里的行号）；
+2. **在哪个回调里炸的**（`handler`）；
+3. **出错原因**（比如 `attempt to index a nil value` 多半是忘了判空，或忘了检查 `is_valid()`）。
 
-热重载边界：
+你还可以按喜好切换出错时的提醒方式——在 `Lua Errors` 标签页的 **Notify** 下拉框，或者游戏设置 `LUA_ERROR_NOTIFY` 里选：
 
-- 只有当**静态定义指纹（含 `.data.lua` 等静态内容）未变化**且**没有活动 Mod 正在执行 Lua 调用栈**时，脚本替换才会成功。
-- 若修改了静态定义，控制台会提示 `requires_full_data_reload`——此时请执行完整数据/世界重载或重启游戏。
-- 热重载成功仅表示注册表替换成功，不代表所有回调无误；请留意消息日志与 `Lua Errors` 标签页。
-
-## 3. Lua 错误通知模式（`LUA_ERROR_NOTIFY`）
-
-在 `Lua Errors` 标签页的 **Notify** 下拉框或游戏选项 `LUA_ERROR_NOTIFY` 中可切换三种模式：
-
-| 选项值 | 界面名称 | 行为 |
+| 设置值 | 界面名称 | 会发生什么 |
 | --- | --- | --- |
-| `popup`（默认） | Popup alert (deduplicated) | 去重弹窗提醒 |
-| `notice` | Notice + console badge | 仅消息提示 + 控制台徽标 |
-| `silent`（亦接受 `record_only`） | Record only | 仅静默记录到 `Lua Errors` |
+| `popup`（默认） | Popup alert (deduplicated) | 弹窗提醒（同样的错不反复烦你） |
+| `notice` | Notice + console badge | 左下角发一条消息 + 控制台红标提醒 |
+| `silent`（也认 `record_only`） | Record only | 安静记到 `Lua Errors` 里，不打断游玩 |
 
-在无界面模式（`ccb_headless`）与自动化测试中，引擎永远不会阻塞在错误弹窗上。
+用命令行跑自动测试（`ccb_headless`）时，永远不会弹出窗口卡住你。
 
-## 4. LuaLS IDE 自动补全与静态检查
+## 3. 不重启游戏：热重载你的脚本
 
-CCB 提供 `tools/lua_api/mod_sdk.py` 为 Mod 目录配置类型声明和静态诊断：
+改完 `main.lua` 或其他运行时脚本后，不用关掉游戏再开——点下面任意一个地方就能立刻刷新：
+
+- **调试菜单 → 游戏 → Reload Lua Mod scripts**（也能直接在调试动作里搜索）。
+- 调试控制台 **`Lua` 标签页** 顶部的 **`Reload Lua Mod scripts`** 按钮。
+
+记住两条规则就好：
+
+- 如果你**只改了脚本逻辑**，而且此刻没有 Mod 函数正在跑，热重载会立刻生效。
+- 如果你**改了 `.data.lua` 等静态物品/配方定义**，控制台会提示 `requires_full_data_reload`——这时候重新加载世界或重启一次游戏就行。
+- 热重载成功只说明新代码替换进去了，记得顺手瞄一眼消息日志和 `Lua Errors` 确认没报错。
+
+## 4. 给 VS Code 配上自动补全和拼写检查
+
+不想靠死记硬背函数名？用 `tools/lua_api/mod_sdk.py` 一键给你的 Mod 文件夹装好 LuaLS 类型提示：
 
 ```sh
 # validation: lua-sdk
@@ -152,33 +158,33 @@ python3 tools/lua_api/mod_sdk.py init /path/to/my_mod
 python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
 ```
 
-- `init` 会创建 `.ccb-sdk/ccb.lua`（快照自 `data/lua/types/ccb_platform_v1.d.lua`）、`.ccb-sdk/version.json`（含 SHA-256 校验）以及 `.luarc.json`（配置 `runtime.version: "Lua 5.4"` 与 `workspace.library: [".ccb-sdk"]`）。
-- 如需升级到新版游戏声明，先运行 `compare-release` 检查签名变化：
+- `init` 会生成 `.ccb-sdk/ccb.lua`（复制自 `data/lua/types/ccb_platform_v1.d.lua`）、`.ccb-sdk/version.json`（带校验值）和 `.luarc.json`（设好 `runtime.version: "Lua 5.4"` 与 `workspace.library: [".ccb-sdk"]`）。
+- 游戏更新到新版本后，先跑一下 `compare-release`，就能提前知道哪些函数签名变了：
 
 ```sh
 python3 tools/lua_api/mod_sdk.py compare-release /path/to/my_mod \
     --declarations data/lua/types/ccb_platform_v1.d.lua
 ```
 
-- 如果 Mod 使用 `require("ccb_hooks")`，可将 CCB 的 `data/lua/types/ccb_hooks.d.lua` 也纳入本地编辑器 `workspace.library` 获取完整补全。
+- 如果你的 Mod 用到了 `require("ccb_hooks")`，顺手把 CCB 的 `data/lua/types/ccb_hooks.d.lua` 也加进编辑器的 `workspace.library`，就能连钩子一起自动补全。
 
-## 5. 无界面自动化测试（`ccb_headless`）
+## 5. 用命令行自动检查（进阶）
 
-`ccb_headless` 支持以下全部命令行参数（源码依据：`src/session/headless_main.cpp`）：
+`ccb_headless` 可以在不开窗口的情况下帮你跑一遍体检，支持下面这些参数（对应 `src/session/headless_main.cpp`）：
 
 | 参数 | 作用 |
 | --- | --- |
-| `--verify-only` | 仅验证数据与启动流程，不推进回合 |
-| `--jsonverify` | 执行静态数据校验 |
-| `--check-mods [mod...]` | 发现并验证指定 Mod 加载 |
-| `--list-hooks [--json] [mod...]` | 列出解析后的 Native Hooks（支持 JSON 输出） |
-| `--seed <u64>` | 固定随机种子进行确定性仿真 |
-| `--turns <n>` | 推进指定回合数 |
-| `--datadir <dir>` | 指定 `data/` 目录 |
-| `--user-dir <dir>` / `--userdir <dir>` | 指定用户目录（含 `mods/`） |
-| `--help` / `-h` | 显示帮助 |
+| `--verify-only` | 只检查数据和启动流程，不跑回合 |
+| `--jsonverify` | 静态数据校验 |
+| `--check-mods [mod...]` | 找到并检查指定的 Mod 能不能顺利加载 |
+| `--list-hooks [--json] [mod...]` | 列出解析完的钩子列表（可选 JSON 格式） |
+| `--seed <u64>` | 固定随机种子，方便每次复现同一局 |
+| `--turns <n>` | 往后推进指定回合数 |
+| `--datadir <dir>` | 指定 `data/` 文件夹位置 |
+| `--user-dir <dir>` / `--userdir <dir>` | 指定包含 `mods/` 的用户目录 |
+| `--help` / `-h` | 查看帮助 |
 
-典型 CI / 本地验证组合：
+平时最常用的检查命令：
 
 ```sh
 # validation: lua-mod-load
@@ -186,18 +192,18 @@ python3 tools/lua_api/mod_sdk.py compare-release /path/to/my_mod \
 ```
 
 ```sh
-# 结合固定种子验证多回合运行与 Hook 解析
+# 固定种子多跑 50 回合，并导出钩子列表检查有没有冲突
 ./ccb_headless --seed 424242 --turns 50 --datadir data --user-dir /tmp/ccb-mod-check/
 ./ccb_headless --list-hooks --json my_first_mod --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-## 6. 离线存档与翻译辅助工具
+## 6. 两个顺手小工具
 
-- **离线检查持久化状态**：无需启动游戏即可查看 `lua_platform_world.json` 或角色侧车状态：
+- **直接偷看存档里存了什么**：不用进游戏，查看 `lua_platform_world.json` 或角色存档里的 Mod 数据：
   `python3 tools/lua_api/inspect_state.py <save_file>`
-- **提取翻译模板**：从字面量 `ccb.content.text` / `plural_text` 与 `ccb.services.translate` / `translate_plural` 调用生成提取报告：
+- **导出待翻译文字**：从代码里的 `ccb.content.text` / `plural_text` 和 `ccb.services.translate` / `translate_plural` 提取翻译清单：
   `python3 tools/lua_api/extract_translations.py <mod_dir>`
 
 ---
 
-恭喜你完成了 CCB Lua Platform v1 渐进式教程的全部 7 章！后续开发随时查阅 **[Mod API 字典总入口](../api/lua/v1/index.md)** 与 **[快速速查表](../api/lua/v1/cheatsheet.md)**。
+恭喜你，7 章 CCB Mod 教程全部闯关成功！以后写代码时随时把 **[Mod API 字典总入口](../api/lua/v1/index.md)** 和 **[常用速查表](../api/lua/v1/cheatsheet.md)** 放手边查就行，祝你做出超好玩的 Mod！

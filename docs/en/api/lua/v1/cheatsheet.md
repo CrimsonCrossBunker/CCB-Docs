@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b5844e703f5c3ad360c5eeacc8f9694be4d84cdbdc86215492679a464fb729c8
+translation_source_fingerprint: b551432d6f8fd8775cc63a337d346e5abdfa2778f9b94bbf09b5cfc66265f11a
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -66,123 +66,219 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.cheatsheet%29%3A+&body=Document+ID%3A+api.lua.v1.cheatsheet%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Mod API Cheatsheet (Lua Platform v1)
+# Mod API Cheatsheet
 
-One-page quick reference for the most common **Lua Platform v1** (`require("ccb")`) and **Native Hook SDK** (`require("ccb_hooks")`) signatures and patterns. Every signature is verified against CCB commit `190733344837853438b0954ab27d54926f060802`.
+One page of the most useful Lua snippets — copy, paste, tweak, and run. Click the link at the end of any section whenever you want the full parameter list.
 
-> Back to [Mod API Dictionary](index.md) · [Complete A–Z Index](reference/class-index.md) · [Hooks & Events Dictionary](hooks-reference.md) · [Progressive Tutorials](../../../mods/index.md)
+> Back to [Mod API Dictionary](index.md) · [A–Z Class & Function Index](reference/class-index.md) · [Game Events & Hooks Dictionary](hooks-reference.md) · [Step-by-Step Tutorials](../../../mods/index.md)
 
 <a id="entrypoint-and-mod-lua"></a>
 
-## 1. Entrypoint & `mod.lua`
+## 1. Set up a Mod
+
+Create a folder with `main.lua` (required) and `mod.lua` (optional, for the Mod's name and dependencies):
 
 ```lua
--- mod.lua (optional)
+-- mod.lua (optional: name, version, and dependencies)
 local ccb = require("ccb")
+
 return ccb.ModDefinition {
     id = "my_mod",
-    name = ccb.content.text("My Mod"),
+    name = ccb.content.text("My First Mod"), -- translatable text
     version = "0.1.0",
     dependencies = { "ccb" },
+    ordered_data_files = true, -- automatically loads *.data.lua static config files
 }
 ```
 
 ```lua
--- main.lua (required)
+-- main.lua (required: dynamic behavior)
 local ccb = require("ccb")
-assert(ccb.platform_version == 1)
+assert(ccb.platform_version == 1) -- make sure the game matches this API version
 ```
 
-- **Sole entrypoint:** `require("ccb")` (no global `game.*` table, no `modinfo.json`).
-- **Root namespaces:** `ccb.content` · `ccb.runtime` · `ccb.services` · `ccb.dialogue` · `ccb.state` · `ccb.tasks` · `ccb.presentation`.
-- Reference: [Entrypoint & Core Types](reference/entrypoint-and-core.md).
+- The 7 main tables: `ccb.content` (add content), `ccb.services` (work with the game world), `ccb.state` (save data across saves), `ccb.tasks` (turn timers), `ccb.presentation` (menus and prompts), `ccb.runtime` (events and hooks), and `ccb.dialogue` (NPC dialogue).
+- Full details: [Entrypoint & Core Types](reference/entrypoint-and-core.md).
 
 <a id="content-builders-and-data-lua"></a>
 
-## 2. Content Definitions: `.data.lua` vs. `main.lua` Builders
+## 2. Add items, recipes, and monsters
 
-| Stage | Recommended API | Count |
-| --- | --- | --- |
-| `*.data.lua` (shared ordered static VM) | `ccb.content.define_*` | **70** (`define_item`, `define_monster`, `define_magic_type`, `define_dialogue_topic`…) |
-| `main.lua` (transactional builders) | `ccb.content.Item { ... }`, `Spell`, `Recipe`, `Monster`… | **159** constructors |
-| Patch existing content | `ccb.content.edit_*` (`edit_item`, `edit_martial_art`…) | **121** |
-| Insert or update | `ccb.content.upsert_*` (`upsert_item`, `upsert_spell`…) | **10** |
-| Localization helpers | `ccb.content.text(text, context?)` · `plural_text(singular, plural, context?)` · `text_without_extraction(singular, plural?, context?)` · `gendered_line(text, participants)` | — |
-
-Reference: [Content Definitions & Builders](reference/content.md) · [Declarative Content Tutorial](../../../mods/content-data-lua.md).
-
-<a id="ccbresult-and-gamehandle"></a>
-
-## 3. `GameHandle`, Hybrid Returns & `CcbResult`
+Put static definitions in `*.data.lua` (for example `content/items.data.lua`), and recipes or dynamic behavior in `main.lua`:
 
 ```lua
-local avatar = ccb.services.handles.avatar()
-if not avatar:is_valid() then return end
+-- content/items.data.lua (static config: define items and monsters)
+local ccb = require("ccb")
 
--- 1) Standard CcbResult envelope (most entity reads/mutations)
-local snap = ccb.services.characters.snapshot(avatar)
-if not snap.ok then return end
+ccb.content.define_item {
+    id = "my_sensor",
+    category = "tools",
+    name = ccb.content.text("pocket water sensor"),
+    description = ccb.content.text("A tiny probe for checking water purity."),
+    symbol = "?",
+    color = "light_cyan",
+    mass = "120 g",
+    volume = "100 ml",
+}
 
--- 2) Hybrid fail-closed queries (nearby / visible_monsters): bare table on success, ok == false on error!
-local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
-if page.ok == false then return end
-for _, entry in ipairs(page.items) do
-    -- entry.handle, entry.snapshot
-end
+ccb.content.define_monster {
+    id = "my_scout_bot",
+    name = ccb.content.text("camp scout bot"),
+    description = ccb.content.text("A small wheeled bot circling the camp."),
+    symbol = "r",
+    color = "light_blue",
+}
 ```
 
-Reference: [Service Contracts & Return Envelopes](reference/services-contracts.md).
+```lua
+-- main.lua (dynamic behavior: add a crafting recipe)
+local ccb = require("ccb")
+
+local recipe = ccb.content.Recipe {
+    id = "my_sensor",
+    result = "my_sensor",
+    category = "CC_OTHER",
+    subcategory = "CSC_OTHER_OTHER",
+    skill = "fabrication",
+    difficulty = 1,
+    duration_moves = 500,
+    autolearn = true,
+}
+recipe:component("scrap", 1) -- requires 1 scrap metal
+ccb.content.add(recipe)
+```
+
+- To tweak base-game or other Mods' content, use `ccb.content.edit_item("id")`, `edit_recipe("id")`, and friends; to update-or-create, use `upsert_*`.
+- Need singular/plural translations? Use `ccb.content.plural_text("sensor", "sensors")`. More in [Content Definitions & Builders](reference/content.md) · [Tutorial: Items & Recipes](../../../mods/content-data-lua.md).
 
 <a id="services-quick-reference"></a>
 
-## 4. High-Frequency `ccb.services.*` Reference
+## 3. Find the player and show messages
 
-| Domain | Key Signatures | Volume |
-| --- | --- | --- |
-| Handles & messages | `services.handles.avatar()` · `services.message(msg)` · `services.turn()` | [services.md](reference/services.md) |
-| Characters / creatures | `services.characters.snapshot(ch)` · `services.creatures.nearby(obs, opts?)` | [services.md](reference/services.md) |
-| Effects & pain | `services.effects.{add,has,get,remove,remove_with_pain_delta}` · `services.needs.{get,modify,modify_pain,get_base_pain,set_base_pain,modify_base_pain,relieve_pain}` | [services.md#ccbeffectsapi](reference/services.md#ccbeffectsapi) |
-| Wounds & thermal snapshots | `services.wounds.{snapshot,add,remove,count,remove_all_parts,save_thermal_snapshot,restore_thermal_snapshot,record_last_damage,revert_last_damage}` | [services.md#ccbplatformwoundsapi](reference/services.md#ccbplatformwoundsapi) |
-| World / overmap / spawns | `services.world.{bounds,has_line_of_sight,items_nearby,vehicles}` · `services.overmap.{closest,search}` · `services.spawns.{monster_configured,monster_from_group}` | [services.md](reference/services.md) |
-| Orbital & atmosphere models | `services.space.{propagate,moon_ephemeris,recenter,plan_lunar_transfer,observe,next_pass,line_of_sight,sunlit,radiation}` · `services.environment_models.{ionosphere,troposphere,near_earth_orbit}` | [services.md#ccbspaceapi](reference/services.md#ccbspaceapi) |
-| Coords / time / units | `services.coords.{point,tripoint,line,rectangle,box}` · `services.time.{snapshot,calendar,advance}` · `services.units.new(...)` | [services.md](reference/services.md) |
-| Text expansion | `services.text.expand_for(text, speaker, interlocutor, item_id, context, fallback_to_avatar)` | [services.md](reference/services.md) |
+```lua
+local ccb = require("ccb")
 
-> `ccb.services` exposes **68** sub-services and **22** top-level helpers; see [Domain Services](reference/services.md) for the full directory.
+local avatar = ccb.services.handles.avatar()
+-- GameHandle is a temporary reference ID; always check is_valid() before using it
+if not avatar:is_valid() then return end
+
+local turn = ccb.services.turn() -- current turn number
+ccb.services.message("Welcome back! It is turn " .. tostring(turn) .. ".")
+```
+
+- Use `ccb.services.translate("text")` to look up translations and `ccb.services.format(...)` for placeholder formatting.
+- Browse all 68 helper modules in [Domain Services](reference/services.md).
+
+<a id="ccbresult-and-gamehandle"></a>
+
+## 4. Change HP, status, and add buffs
+
+Most calls return an operation result (`CcbResult`): check `res.ok` before reading `res.value`.
+
+```lua
+local ccb = require("ccb")
+local avatar = ccb.services.handles.avatar()
+if not avatar:is_valid() then return end
+
+-- 1) Read the player's current stats
+local snap = ccb.services.characters.snapshot(avatar)
+if not snap.ok then return end -- bail out cleanly if something failed
+
+-- 2) Heal every body part by 10 HP
+local healed = ccb.services.characters.heal_all(avatar, 10)
+if healed.ok then
+    ccb.services.message("Feeling much better!")
+end
+
+-- 3) Add a 30-turn buff effect
+local eff_id = ccb.services.types.id("effect_type", "my_boost")
+local dur = ccb.services.time.duration_from_turns(30)
+ccb.services.effects.add(avatar, eff_id, dur, { intensity = 1 })
+
+-- 4) Find nearby monsters (these queries return a plain list table on success,
+--    and ok == false only when an error happens)
+local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
+if page.ok == false then return end
+for _, entry in ipairs(page.items) do
+    -- entry.handle is a temporary reference ID for that creature
+end
+```
+
+- Also handy: `characters.heal(avatar, body_part, amount)`, `characters.damage(avatar, damage_type, amount)`, `effects.has(...)`, `effects.remove(...)`, `services.wounds`, and `services.needs` (hunger, thirst, pain).
+- Full return value guide: [Return Value Guide](reference/services-contracts.md).
+
+<a id="give-items-and-inventory"></a>
+
+## 5. Give items and check inventory
+
+```lua
+local ccb = require("ccb")
+local avatar = ccb.services.handles.avatar()
+if not avatar:is_valid() then return end
+
+-- Read the player's tile and spawn the item right there
+local snap = ccb.services.creatures.snapshot(avatar)
+if snap.ok then
+    local item_id = ccb.services.types.id("itype", "my_sensor")
+    ccb.services.world.spawn_item(snap.value.position, item_id, 1, true)
+end
+
+-- Peek at what the player is carrying (limit is optional)
+local inv = ccb.services.inventory_snapshot(avatar, 20)
+if inv.ok then
+    -- read the item list from inv.value
+end
+
+-- Check what is in hand or whether a specific item is worn
+local wielded = ccb.services.inventory.wielded(avatar)
+local wearing = ccb.services.inventory.is_wearing(avatar, ccb.services.types.id("itype", "backpack"))
+```
+
+- Move items between ground, containers, and backpacks with `ccb.services.items.transfer(item_handle, from_holder, to_holder, qty)`; equip or unequip gear with `ccb.services.equipment.wield / wear / unequip`.
 
 <a id="state-and-tasks"></a>
 
-## 5. Persistent State `ccb.state` & Timers `ccb.tasks`
+## 6. Save data across saves and schedule timers
 
 ```lua
--- Scoped key-value storage (scalars, TripointCoord, services.types.null, dense arrays; no GameHandle)
-ccb.state.world.set("my_mod.counter", 1)
-local n = ccb.state.world.get("my_mod.counter", 0)
-ccb.state.character.set("visited", true)
-local page = ccb.state.character.keys(nil, 50)
+local ccb = require("ccb")
 
--- Persistent turn timer (survives save/load)
-local task_id = ccb.tasks.after(10, "my_handler", { step = 1 }, 1, "character", avatar)
-ccb.tasks.cancel(task_id)
+-- Data saved across save/load, separated by "world" or "character"
+-- Store numbers, text, booleans, coords, and simple lists — never save a GameHandle!
+ccb.state.world.set("my_mod.counter", 1)
+local count = ccb.state.world.get("my_mod.counter", 0) -- 2nd arg is the default value
+ccb.state.character.set("visited", true)
+local page = ccb.state.character.keys(nil, 50) -- list saved keys page by page
+
+-- Timer: runs "my_timer_done" after 10 turns, even after saving and reloading
+local avatar = ccb.services.handles.avatar()
+if avatar:is_valid() then
+    local task_id = ccb.tasks.after(10, "my_timer_done", { step = 1 }, 1, "character", avatar)
+    -- Cancel it later if you no longer need it:
+    ccb.tasks.cancel(task_id)
+end
 ```
 
-- Other `ccb.tasks` methods: `after_character_turn` · `has_character_turn` · `after_avatar_turn` · `ensure_avatar_turn` · `has_avatar_turn` · `every` · `get` · `list` · `next`.
-- Reference: [State, Tasks & Presentation](reference/state-tasks-presentation.md).
+- Repeat on an interval with `ccb.tasks.every(interval_turns, handler_id, ...)`. More in [State, Tasks & Presentation](reference/state-tasks-presentation.md).
 
 <a id="presentation-and-canvas"></a>
 
-## 6. Non-Blocking UI & Canvas Input `ccb.presentation`
+## 7. Show menus, inputs, and a mini canvas
 
 ```lua
-local choice = ccb.presentation.choose("Choose an action", {
+local ccb = require("ccb")
+
+-- Show a choice menu; returns the chosen id (or nil if canceled)
+local choice = ccb.presentation.choose("What would you like to do?", {
     { id = "yes", label = "Continue" },
     { id = "no", label = "Cancel" },
 })
-local text = ccb.presentation.input_text("Enter name", {})
-local ok = ccb.presentation.confirm("Proceed?")
-ccb.presentation.notice("Done")
 
--- Interactive canvas (with keyboard & mouse polling)
+local name = ccb.presentation.input_text("Name your scout bot", {})
+local ok = ccb.presentation.confirm("Are you sure?")
+ccb.presentation.notice("All done!")
+
+-- Draw your own simple window with keyboard and mouse input
 ccb.presentation.canvas({ title = "Demo", width = 320, height = 200 }, function(ctx)
     if ctx:key_pressed("escape") then ctx:close() return end
     local mouse = ctx:mouse()
@@ -192,22 +288,30 @@ ccb.presentation.canvas({ title = "Demo", width = 320, height = 200 }, function(
 end)
 ```
 
-- Full `PlatformCanvasContext` API: `:is_open()` · `:close()` · `:key_down(key)` · `:key_pressed(key)` · `:mouse()` · `:rect(...)` · `:text(...)` · `:sprite(...)` · `:button(...)`.
-- Reference: [State, Tasks & Presentation](reference/state-tasks-presentation.md#platformcanvascontext).
-
-<a id="dialogue"></a>
-
-## 7. Dialogue: `ccb.dialogue` & Declarative `define_dialogue_topic`
-
-- **Runtime callback dialogue:** `ccb.dialogue.register_topic(descriptor)` · `ccb.dialogue.extend_topic(descriptor)` · `ccb.dialogue.limits()`.
-- **Ordered declarative dialogue (`.data.lua`):** `ccb.content.define_dialogue_topic(options)` + `ccb.content.dialogue_predicates.*` (18) + `ccb.content.dialogue_actions.*` (24).
-- Reference: [NPC Dialogue System](reference/dialogue.md) · [Declarative Dialogue & Widgets](reference/declarative-dialogue.md).
+- `PlatformCanvasContext` methods: `:is_open()`, `:close()`, `:key_down(key)`, `:key_pressed(key)`, `:mouse()`, `:rect(...)`, `:text(...)`, `:sprite(...)`, and `:button(...)`. Details: [State, Tasks & Presentation](reference/state-tasks-presentation.md#platformcanvascontext).
 
 <a id="native-hooks-and-std"></a>
 
-## 8. Native Hook SDK (`require("ccb_hooks")`) & `std.*`
+## 8. Listen to events and hooks
 
 ```lua
+local ccb = require("ccb")
+
+-- 1) React to built-in game events (register a handler name, then attach it)
+ccb.runtime.handler("on_ready_greet", function()
+    ccb.services.message("Mod is ready!")
+end, 1)
+ccb.runtime.on("world_ready", "on_ready_greet")
+
+-- Listen to an engine event hook (for example, when crafting finishes):
+ccb.runtime.handler("after_craft", function(payload)
+    ccb.services.message("Finished crafting!")
+end, 1)
+ccb.runtime.hook("on_craft_result", "after_craft")
+```
+
+```lua
+-- 2) Define your own game event hook so other Mods can extend or wrap it
 local hooks = require("ccb_hooks")
 
 hooks.define {
@@ -215,35 +319,73 @@ hooks.define {
     kind = "action", -- "action" | "query" | "event"
     params = { actor = "character?" },
     run = function(p)
-        ccb.services.message("Hello from hook!")
+        ccb.services.message("Hello!")
     end,
 }
+
 hooks.wrap("my_mod:sample.greet", function(next_fn, p)
-    return next_fn(p)
+    return next_fn(p) -- run the original logic, plus anything before/after
 end)
--- Call after hooks_frozen:
+
+-- Call after all Mods finish loading and hooks are locked in:
 hooks.call("my_mod:sample.greet", { actor = avatar }, { optional = true })
 hooks.schedule(5, "my_mod:sample.greet", { actor = avatar })
 ```
 
-- **Engine hooks (62):** `ccb.runtime.hook("on_craft_result", "my_handler")` / `ccb.runtime.on("world_ready", "my_handler")`.
-- **Standard modules:** `require("std.table")` · `require("std.math")` · `require("std.variables")` · `require("std.task_migrations")`.
-- Reference: [Native Hooks & Events Dictionary](hooks-reference.md).
+- Helpful built-in utility modules: `require("std.table")`, `require("std.math")`, `require("std.variables")`, and `require("std.task_migrations")`.
+- See all 62 engine events in [Game Events & Hooks Dictionary](hooks-reference.md).
+
+<a id="dialogue"></a>
+
+## 9. Write NPC dialogue
+
+Put straightforward conversations in `.data.lua` static config files. When lines or choices need to react dynamically to game state, use `ccb.dialogue.register_topic` in `main.lua`:
+
+```lua
+-- content/dialogue.data.lua (static config: define dialogue topics)
+local ccb = require("ccb")
+
+ccb.content.define_dialogue_topic {
+    id = "TALK_MY_GUIDE",
+    line = ccb.content.text("Hello! Need a hand with anything?"),
+    replies = {
+        { text = ccb.content.text("Tell me about the area"), success = { topic = "TALK_MY_GUIDE_INFO" } },
+        { text = ccb.content.text("Goodbye"), success = { topic = "TALK_DONE" } },
+    },
+}
+```
+
+```lua
+-- main.lua (dynamic behavior: build lines and replies with Lua)
+local ccb = require("ccb")
+
+ccb.dialogue.register_topic {
+    id = "TALK_MY_DYNAMIC",
+    dynamic_line = function(ctx)
+        return "It is currently turn " .. tostring(ccb.services.turn()) .. "."
+    end,
+    responses = {
+        { text = "Got it", topic = "TALK_DONE" },
+    },
+}
+```
+
+- To add a reply to an existing NPC topic, use `ccb.dialogue.extend_topic(...)`. More in [NPC Dialogue System](reference/dialogue.md) · [Static Dialogue & Widgets](reference/declarative-dialogue.md).
 
 <a id="cli-and-tooling"></a>
 
-## 9. Scaffolding, Checks & Headless CLI
+## 10. Handy CLI commands (scaffold & test)
 
 ```sh
-# Scaffold a new Mod with LuaLS config
+# Generate a new Mod folder with VS Code autocomplete ready to go
 python3 tools/create_lua_mod.py /path/to/my_mod --template complete
 
-# Refresh LuaLS declarations and run static checks
+# Refresh autocomplete types and run static checks
 python3 tools/lua_api/mod_sdk.py init /path/to/my_mod \
   --declarations /path/to/ccb/data/lua/types/ccb_platform_v1.d.lua
 python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
 
-# Headless verification, deterministic run & hook inspection
+# Quick checks without opening the game window
 ./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-check/
 ./ccb_headless --seed 424242 --turns 20 --datadir data --user-dir /tmp/ccb-check/
 ./ccb_headless --list-hooks --json

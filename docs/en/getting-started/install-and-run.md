@@ -36,7 +36,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5db89f394f01c71e164ee8220ba14757e17d37a35e25f9739ba9e46aed207918
+translation_source_fingerprint: ceba354b08b35cdc1c7553281c5c1483e74c8381de0268c746f946a478dd2cc9
 prerequisites:
 - getting-started.overview
 depends_on: []
@@ -71,60 +71,62 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Install, Run & Troubleshooting
 
-This guide covers grabbing a **CCB** release, understanding the runtime directory layout, using the core CLI flags (including the headless runner `ccb_headless`), and diagnosing common startup, rendering, audio, and Mod-loading issues.
+No coding or compiling required—follow these steps to download and play CCB, install a Mod, find your way around the folders, and fix common issues.
 
-## 1. Download and Launch a Release
+## 1. Download and Start the Game
 
-1. Download the archive or installer for your platform from [GitHub Releases](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/releases).
-2. Extract it into a **writable standalone directory** (avoid read-only locations like `Program Files`, and do not mix files over an older installation).
-3. Desktop builds launch via the **SDL3**-based `cataclysm-tiles` binary; Android ships an ABI-matched APK.
+1. Open [GitHub Releases](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/releases) and grab the archive or installer for your platform.
+2. Extract it into a **new, writable folder** (like `CCB/` on your Desktop or games drive). Avoid read-only locations such as `Program Files`, and **do not extract over an older version** so old and new files do not mix.
+3. On desktop, run `cataclysm-tiles` (`cataclysm-tiles.exe` on Windows). On Android, install the matching APK.
 
-> **Backend note**: `SDL2` has been removed—desktop graphics and audio standardize on **SDL3**. Terminal `CURSES` and `ImTui` frontends are frozen and retired.
+> Good to know: desktop builds use the SDL3 graphical window. Older SDL2 and terminal-only modes are no longer shipped.
 
-## 2. Directory Layout
+## 2. Installing and Testing a Mod
 
-Whether you run a release bundle or a local build, the key directories are:
+1. Find the `mods/` folder inside your user directory (create it if it does not exist yet).
+2. Drop the Mod's **entire folder** into `mods/`. A CCB Lua Mod folder usually contains `main.lua` (or `mod.lua`) right at the top—no complicated extra setup needed.
+3. Start the game and enable the Mod when creating a new world.
 
-| Directory | Purpose | Edit directly? |
-| --- | --- | --- |
-| `data/` | Core definitions, bundled Mods (`data/mods/`), fonts, shaders (`data/shaders/`), tilesets, and sound fixtures | Read-only reference; avoid overwriting release files |
-| `config/` | Keybindings, graphics, and audio options | Prefer in-game settings; back up before experiments |
-| `save/` | Worlds and character saves | Back up before testing major upgrades |
-| `mods/` (under userdir) | Installed or in-development third-party Lua Mods | Yes |
-| `config/debug.log` | Runtime diagnostics and error log | Always inspect first when troubleshooting |
-
-When testing Mods, pass `--userdir` to keep experiments isolated from your real saves.
-
-## 3. Useful CLI Flags
-
-### Graphical client: `cataclysm-tiles`
+Want to test a Mod without risking your main saves? Pass `--userdir` to point the game at a temporary folder:
 
 ```sh
-# Launch against an isolated user directory and validate a Mod load
+# Launch using a separate test folder so your real saves stay untouched
 ./cataclysm-tiles --userdir /tmp/ccb-test-user --check-mods my_mod
 ```
 
-### Headless simulation runner: `ccb_headless`
+## 3. What Each Folder Is For
 
-`ccb_headless` links only the pure `ccb_sim` library and `L2` scripting/session layers (zero SDL3 or ImGui dependencies), making it ideal for CI, Mod checks, and deterministic replays:
-
-```sh
-# Verify data and Lua Mod loading without opening a window
-./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-test-user
-
-# Advance a fixed number of turns from a deterministic seed
-./ccb_headless --seed 20261207 --turns 10 --verify-only
-```
+| Folder / File | What's inside | Edit directly? |
+| --- | --- | --- |
+| `data/` | Core game content, built-in Mods (`data/mods/`), fonts, tilesets, shaders, and sounds | Better left alone; updates replace it |
+| `config/` | Keybindings, display, and sound settings | Prefer the in-game settings menu |
+| `save/` | Your worlds and character saves | Back this up before updating |
+| `mods/` (in your user folder) | Third-party Lua Mods you download or write | Yes—add or remove freely |
+| `config/debug.log` | Runtime messages and error log | Always check this first when something breaks |
 
 ## 4. Common Issues & Troubleshooting
 
-| Symptom | Likely cause | What to check |
+| Problem | Likely cause | What to try |
 | --- | --- | --- |
-| Black screen, GPU init failure, or visual corruption | Incompatible GPU backend/driver or missing shader artifacts | Try `SDL_GPU_DRIVER=vulkan` (or `direct3d12` / override `SDL_RENDER_DRIVER`), verify `data/shaders/` artifacts, and inspect `config/debug.log` |
-| CJK glyphs render as boxes or misaligned | Missing CJK fallback in font config | Ensure `typeface`, `gui_typeface`, `map_typeface`, and `overmap_typeface` preserve Unifont fallback; see [Fonts](../resources/fonts.md) |
-| No audio or audio init warning | Missing soundpack, audio device failure, or build without `SOUND` | Check soundpack settings and SDL3 audio lines in `config/debug.log` (audio failure never blocks simulation) |
-| Mod fails to load or throws Lua errors | Legacy `modinfo.json` / `game.*` / EOC syntax, or type/runtime errors in `main.lua` | Migrate to `Lua Platform v1` (`require("ccb")`), run `mod_sdk.py check`, then check `--check-mods`; see [Mod Debugging & Testing](../mods/debugging-and-testing.md) |
-| Missing DLL on Windows | Executable copied out of build dir without runtime DLLs | Use the packaged Release archive, or follow [Packaging](../operations/packaging.md) |
-| Crash or abort | Mismatched local build, broken Mod, or engine bug | Keep the raw `config/debug.log` plus commit-matched symbols and follow [Crash Reports & Symbols](../operations/crash-reports.md) |
+| **Missing DLL on Windows** | Only `cataclysm-tiles.exe` was copied out without the companion runtime DLLs | Re-extract the full official Release zip; if you package builds yourself, see [Packaging](../operations/packaging.md) |
+| **Black screen, glitches, or GPU error** | Driver or default renderer mismatch, or missing shader files | Check `config/debug.log`; try setting `SDL_GPU_DRIVER=vulkan` (or `direct3d12` on Windows / override `SDL_RENDER_DRIVER`) and make sure `data/shaders/` is intact |
+| **CJK characters show up as boxes** | Your font setup is missing a CJK fallback font | Check that `typeface`, `gui_typeface`, `map_typeface`, and `overmap_typeface` keep the Unifont fallback; see [Fonts](../resources/fonts.md) |
+| **No sound** | Missing soundpack, audio device issue, or a build without sound support | Check volume and soundpack settings, then search `config/debug.log` for audio warnings (sound errors won't stop the game from running) |
+| **Mod won't load or shows Lua errors** | An older CDDA/CBN-style Mod (`modinfo.json` / `game.*` / EOC) or a typo inside `main.lua` | CCB Mods use `main.lua` + `require("ccb")`; run `mod_sdk.py check`, then `--check-mods` to see the first error. See [Mod Debugging & Testing](../mods/debugging-and-testing.md) |
+| **Crashes or corrupted saves** | A broken Mod, damaged files, or an engine bug | Back up `save/` and keep the original `config/debug.log` along with the game version; see [Crash Reports & Symbols](../operations/crash-reports.md) |
 
-Ready to build from source or contribute? Continue to [First Contribution (3-Track Onboarding)](first-contribution.md).
+## 5. Optional: Command-Line Checks & Building From Source (Engine Developers)
+
+If you **just want to play**, you can stop right here—no developer tools needed.
+
+If you write Mods or work on the engine, `ccb_headless` lets you run quick checks without opening a game window:
+
+```sh
+# Check that game data and Lua Mods load cleanly with no window
+./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-test-user
+
+# Run 10 turns from a fixed seed to reproduce a bug
+./ccb_headless --seed 20261207 --turns 10 --verify-only
+```
+
+Want to compile the game from source (for example, to edit the C++ engine)? Continue to [First Contribution](first-contribution.md).

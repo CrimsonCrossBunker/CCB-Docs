@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.services-contracts
-title: Domain Services Calibration, Return Envelopes & Stage E Contract Reference
+title: Domain Services Calibration, Return Values & Stage E Reference
 language: en
 status: active
 doc_type: reference
@@ -44,7 +44,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e5415fecf5f7a5f02891885b7145f9985fd27916e352c7dc0f4c3a9d4f463d9d
+translation_source_fingerprint: dd444132b0635c4135aa8d3b5566f7644e858fa5e2d0e96bbf21c04dd42bdb00
 prerequisites:
 - api.lua.platform-v1.overview
 - api.lua.v1.reference.services
@@ -92,11 +92,11 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.services-contracts%29%3A+&body=Document+ID%3A+api.lua.v1.reference.services-contracts%0ALanguage%3A+en%0AVerified+commit%3A+6fcb4dc9389451a22f23a1322134ce9b4a416300%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Domain Services Calibration, Return Envelopes & Stage E Contract Reference
+# Domain Services Calibration, Return Values & Stage E Reference
 
-This reference documents the calibrated Lua-first Platform v1 (`require("ccb")`) service surface, bare-return versus `CcbResult` return-envelope conventions, expanded `Options` / `Snapshot` schemas, Stage E handle & dialogue updates, and the permanent dual-source method-level reflection gates.
+This reference documents the calibrated Lua-first Platform v1 (`require("ccb")`) service APIs, direct-return versus `CcbResult` (`ok = true/false`) conventions, expanded `Options` / `Snapshot` schemas, Stage E handle & dialogue updates, and the permanent dual-source method-level reflection gates.
 
-> **Generated Reference Sync Note**: After regenerating `data/lua/reference/ccb_platform_native_inventory.json`, `ccb_platform_api_v1.json`, and `ccb_platform_api_v1_coverage.json`, re-run `CCB-Docs`'s `scripts/generate_lua_platform_v1_reference.py` so the auto-generated `reference/{entrypoint-and-core,content,runtime-and-events,services,dialogue,state-tasks-presentation,class-index}.md` volumes and [Native Hooks & Events Dictionary](../hooks-reference.md) reflect all **1,494** classes, **2,098** functions, and **183** native export roots (**411** registration files).
+> **Generated Reference Sync Note**: After regenerating `data/lua/reference/ccb_platform_native_inventory.json`, `ccb_platform_api_v1.json`, and `ccb_platform_api_v1_coverage.json`, re-run `CCB-Docs`'s `scripts/generate_lua_platform_v1_reference.py` so the auto-generated `reference/{entrypoint-and-core,content,runtime-and-events,services,dialogue,state-tasks-presentation,class-index}.md` volumes and [Game Events & Hooks Dictionary](../hooks-reference.md) reflect all **1,494** classes, **2,098** functions, and **183** built-in C++ entrypoints (**411** source files).
 
 ## 1. Dual-Source Method-Level Reflection Parity
 
@@ -109,11 +109,11 @@ This reference documents the calibrated Lua-first Platform v1 (`require("ccb")`)
 - **Live Lua VM Catch2 reflection test** (`tests/lua_platform_luals_reflection_test.cpp`, tags `[lua][platform][luals][reflection]`):
   - Boots real runtime (`mod_source_type::mod`) and ordered content-load (`install_ordered_data_api`) Platform v1 Lua VMs, walks every live `ccb.*` table and `sol2` usertype metatable (including nil-hidden `PlatformDialogueContext`, `PlatformCanvasContext`, and `ModDefinition`), and asserts 100% live parity with `ccb_platform_v1.d.lua`.
 
-## 2. Return-Envelope Conventions: `CcbResult` vs Bare Returns
+## 2. Return Values: `CcbResult` vs Direct Returns
 
-Not every `ccb.services.*` function wraps its success payload in `{ ok = true, value = ... }`. Always check the exact return contract below:
+Not every `ccb.services.*` function wraps its success payload in `{ ok = true, value = ... }`. Always check the exact return behavior below:
 
-### A. Hybrid Fail-Closed Queries (Bare Payload on Success, `CcbResult` ONLY on Error)
+### A. Queries Returning a Plain Table on Success (`CcbResult` Only on Error)
 
 These three live-handle query APIs return a **bare table** directly when the handle resolves, and return `{ ok = false, error = { code, message } }` **only** when the handle is invalid/stale/wrong subtype or the active map is unavailable:
 

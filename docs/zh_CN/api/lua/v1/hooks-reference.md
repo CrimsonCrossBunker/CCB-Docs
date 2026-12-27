@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4cc19d84ad1fa5cb75659befd9696888ccd7f8bc9d13af53a2d935cb7ab930fd
+translation_source_fingerprint: 72bbd2ac0cdcccaa37892a3283791e4d30c76f334be4416e8476126b726b31c3
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -88,28 +88,26 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # 原生 Hooks 与事件字典 (ccb_hooks)
 
-> 本页由 CCB `data/lua/types/ccb_hooks.d.lua` 与引擎 Hook 源码自动生成，请勿手工编辑。
-> 验证提交: `190733344837853438b0954ab27d54926f060802` · [Mod API 字典首页](index.md) · [速查表](cheatsheet.md) · [完整类、函数与 A–Z 索引](reference/class-index.md)
-> **配套教程:** [原生 Hook 与事件驱动](../../../mods/native-hooks-and-events.md) · [调试与自动化测试](../../../mods/debugging-and-testing.md)
+查所有可监听的游戏事件名（`ccb.runtime.hook`）、跨 Mod 扩展钩子 (`require("ccb_hooks")`) 以及内置 `std.*` 工具函数，都在这一页。
+
+[Mod API 字典首页](index.md) · [快速速查表](cheatsheet.md) · [按 A–Z 查全部](reference/class-index.md) · 配套教程: [原生 Hook 与事件驱动](../../../mods/native-hooks-and-events.md) · [调试与自动化测试](../../../mods/debugging-and-testing.md)
 
 <!-- ccb-hooks-summary: classes=7 functions=10 engine_hooks=62 -->
-**Hooks 契约统计:** `7` 个 SDK 类、`10` 个 SDK 函数、`33` 个参数 Schema 类型、`62` 个引擎原生钩子（47 `observe` / 15 `intercept`）、`4` 个 `data/lua/std/*` 工具模块。
-
 <a id="hook-sdk-overview"></a>
 
-## 概览与双轨索引
+## 这里能做什么
 
-原生 Hook SDK 通过 `require("ccb_hooks")` 引入，提供加载期注册、`hooks_frozen` 冻结屏障、确定性依赖解析以及单状态快速闭包 / 跨状态槽位双路径分发。最大递归深度上限为 `MAX_HOOK_DEPTH = 64`。
+用 `require("ccb_hooks")` 可以定义你自己的游戏事件钩子，让其他 Mod 覆盖或包一层逻辑，也可以等所有 Mod 加载完毕后安全地按顺序调用。最大嵌套深度为 `MAX_HOOK_DEPTH = 64`。
 
-> 进阶架构说明、L5 设计规则与魔法数值公式处理器请参阅 [原生 Hook 引擎深度参考](reference/native-hooks.md)；零基础实战请参阅 [原生 Hook 与事件驱动教程](../../../mods/native-hooks-and-events.md)。
+> 进阶规则和魔法公式写法见 [游戏事件钩子进阶说明](reference/native-hooks.md)；手把手教程见 [游戏事件与钩子教程](../../../mods/native-hooks-and-events.md)。
 
 <a id="official-prefix-map"></a>
 
-## 官方 Mod ID 与 Hook 前缀映射
+## 官方 Mod 的钩子前缀表
 
-所有 Hook ID 须匹配 `^[a-z0-9_]+:[a-z0-9_]+(\.[a-z0-9_]+)+$`；未列出的 Mod ID 默认使用小写化后的 `mod_id`。
+钩子 ID 的格式是 `前缀:分组.名称`（例如 `my_mod:sample.greet`）；不在下表里的 Mod 默认直接用小写后的 Mod ID 当作前缀。
 
-| 小写 Mod ID | 规范 Hook 前缀 |
+| 小写 Mod ID | 钩子前缀 |
 | --- | --- |
 | <code>ccb</code> | <code>dda</code> |
 | <code>mindovermatter</code> | <code>mom</code> |
@@ -121,20 +119,20 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 <a id="param-schema-types"></a>
 
-## 支持的 params Schema 类型令牌
+## 参数类型检查表支持的名称
 
-提取自 `data/lua/ccb_hooks.lua` 的 `TYPE_CHECKS` 表；支持 `?` 可选后缀与 `a|b` 联合语法。
+提取自 `data/lua/ccb_hooks.lua` 的参数类型检查表；末尾加 `?` 表示可选，用 `|` 表示多种类型都可以。
 
 <code>any</code>, <code>nil</code>, <code>boolean</code>, <code>bool</code>, <code>number</code>, <code>integer</code>, <code>int</code>, <code>string</code>, <code>table</code>, <code>function</code>, <code>userdata</code>, <code>handle</code>, <code>game_handle</code>, <code>creature</code>, <code>character</code>, <code>avatar</code>, <code>npc</code>, <code>monster</code>, <code>item</code>, <code>vehicle</code>, <code>vehicle_part</code>, <code>camp</code>, <code>point</code>, <code>tripoint</code>, <code>coord</code>, <code>duration</code>, <code>time_duration</code>, <code>time_point</code>, <code>game_id</code>, <code>unit</code>, <code>unit_value</code>, <code>zone</code>, <code>null</code>
 
 <a id="sdk-classes-and-types"></a>
 
-## ccb_hooks.d.lua SDK 类与选项表
+## `ccb_hooks` 选项表与类型
 
 ### CcbHookCallOptions
 
 <!-- ccb-hook-class:CcbHookCallOptions -->
-**源码声明:** [<code>data/lua/types/ccb_hooks.d.lua:40</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L40)
+**类型定义:** [<code>data/lua/types/ccb_hooks.d.lua:40</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L40)
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -143,7 +141,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbHookDefineOptions
 
 <!-- ccb-hook-class:CcbHookDefineOptions -->
-**源码声明:** [<code>data/lua/types/ccb_hooks.d.lua:5</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L5)
+**类型定义:** [<code>data/lua/types/ccb_hooks.d.lua:5</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L5)
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -156,7 +154,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbHookEveryOptions
 
 <!-- ccb-hook-class:CcbHookEveryOptions -->
-**源码声明:** [<code>data/lua/types/ccb_hooks.d.lua:22</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L22)
+**类型定义:** [<code>data/lua/types/ccb_hooks.d.lua:22</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L22)
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -173,7 +171,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbHookOverrideOptions
 
 <!-- ccb-hook-class:CcbHookOverrideOptions -->
-**源码声明:** [<code>data/lua/types/ccb_hooks.d.lua:12</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L12)
+**类型定义:** [<code>data/lua/types/ccb_hooks.d.lua:12</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L12)
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -183,7 +181,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbHookProviderInfo
 
 <!-- ccb-hook-class:CcbHookProviderInfo -->
-**源码声明:** [<code>data/lua/types/ccb_hooks.d.lua:33</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L33)
+**类型定义:** [<code>data/lua/types/ccb_hooks.d.lua:33</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L33)
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -196,7 +194,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbHookScheduleOptions
 
 <!-- ccb-hook-class:CcbHookScheduleOptions -->
-**源码声明:** [<code>data/lua/types/ccb_hooks.d.lua:16</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L16)
+**类型定义:** [<code>data/lua/types/ccb_hooks.d.lua:16</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L16)
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -208,13 +206,13 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### CcbHooksSdk
 
 <!-- ccb-hook-class:CcbHooksSdk -->
-**源码声明:** [<code>data/lua/types/ccb_hooks.d.lua:43</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L43)
+**类型定义:** [<code>data/lua/types/ccb_hooks.d.lua:43</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L43)
 
 <a id="sdk-functions"></a>
 
-## ccb_hooks.* SDK 函数签名
+## `ccb_hooks.*` 常用函数
 
-| 函数签名 | 参数 | 返回值 | 说明 |
+| 函数写法 | 参数 | 返回值 | 说明 |
 | --- | --- | --- | --- |
 | <!-- ccb-hook-function:ccb_hooks.define --><code>ccb_hooks.define(spec)</code> | <code>spec</code>: <code>CcbHookDefineOptions</code> | <code>nil</code> | Define a Mod-owned Native Hook during Mod loading (before `hooks_frozen`). |
 | <!-- ccb-hook-function:ccb_hooks.override --><code>ccb_hooks.override(id, spec)</code> | <code>id</code>: <code>string</code><br><code>spec</code>: <code>CcbHookOverrideOptions</code> | <code>nil</code> | Override `when` and/or `run` on an existing Hook during Mod loading. |
@@ -229,80 +227,80 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 <a id="engine-script-hooks"></a>
 
-## 引擎原生钩子 (ccb.runtime.hook) (62)
+## 引擎自带的游戏事件钩子 (`ccb.runtime.hook`) (62)
 
-提取自 `src/scripting/lua_platform/rt_hooks/hook_specs.cpp`；`observe` 仅观察，`intercept` 支持返回指定结果字段拦截或改写引擎行为。
+下面列出了引擎里全部可监听的事件。`observe` 只通知你发生了什么，不会改结果；`intercept` 允许你返回指定的字段，用来拦下或改写引擎默认行为。
 
-| 钩子名称 | 模式 | 参数字段 | 返回结果字段 |
+| 事件钩子名 | 模式 | 传入参数 | 可返回的字段 |
 | --- | --- | --- | --- |
-| <!-- ccb-native-hook:on_avatar_fatal --><code>on_avatar_fatal</code> | intercept（拦截） | <code>character</code>, <code>killer</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_bionic_activated --><code>on_bionic_activated</code> | observe（观察） | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>activation_cost_millijoules</code> | 无 |
-| <!-- ccb-native-hook:on_bionic_deactivated --><code>on_bionic_deactivated</code> | observe（观察） | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>deactivation_cost_millijoules</code> | 无 |
-| <!-- ccb-native-hook:on_bionic_processed --><code>on_bionic_processed</code> | observe（观察） | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>over_time_energy_millijoules</code> | 无 |
-| <!-- ccb-native-hook:on_character_death --><code>on_character_death</code> | observe（观察） | <code>character</code>, <code>killer</code> | 无 |
-| <!-- ccb-native-hook:on_character_display_skill_action --><code>on_character_display_skill_action</code> | intercept（拦截） | <code>character</code>, <code>skill</code>, <code>action</code> | <code>handled</code> |
-| <!-- ccb-native-hook:on_character_display_skill_info --><code>on_character_display_skill_info</code> | intercept（拦截） | <code>character</code>, <code>skill</code> | <code>text</code> |
-| <!-- ccb-native-hook:on_character_effect --><code>on_character_effect</code> | observe（观察） | <code>character</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | 无 |
-| <!-- ccb-native-hook:on_character_effect_added --><code>on_character_effect_added</code> | observe（观察） | <code>character</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | 无 |
-| <!-- ccb-native-hook:on_character_effect_removed --><code>on_character_effect_removed</code> | observe（观察） | <code>character</code>, <code>effect</code>, <code>body_part</code> | 无 |
-| <!-- ccb-native-hook:on_character_reset_stats --><code>on_character_reset_stats</code> | observe（观察） | <code>character</code> | 无 |
-| <!-- ccb-native-hook:on_character_try_move --><code>on_character_try_move</code> | intercept（拦截） | <code>character</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_control_npc --><code>on_control_npc</code> | observe（观察） | <code>avatar</code>, <code>npc</code>, <code>debug</code> | 无 |
-| <!-- ccb-native-hook:on_craft_result --><code>on_craft_result</code> | observe（观察） | <code>character</code>, <code>recipe</code>, <code>result</code>, <code>batch</code> | 无 |
-| <!-- ccb-native-hook:on_creature_blocked --><code>on_creature_blocked</code> | observe（观察） | <code>creature</code>, <code>source</code>, <code>damage_blocked</code> | 无 |
-| <!-- ccb-native-hook:on_creature_do_turn --><code>on_creature_do_turn</code> | observe（观察） | <code>creature</code> | 无 |
-| <!-- ccb-native-hook:on_creature_dodged --><code>on_creature_dodged</code> | observe（观察） | <code>creature</code>, <code>source</code> | 无 |
-| <!-- ccb-native-hook:on_creature_loaded --><code>on_creature_loaded</code> | observe（观察） | <code>creature</code> | 无 |
-| <!-- ccb-native-hook:on_creature_melee_attacked --><code>on_creature_melee_attacked</code> | observe（观察） | <code>attacker</code>, <code>target</code>, <code>weapon</code> | 无 |
-| <!-- ccb-native-hook:on_creature_performed_technique --><code>on_creature_performed_technique</code> | observe（观察） | <code>creature</code>, <code>target</code>, <code>technique</code> | 无 |
-| <!-- ccb-native-hook:on_creature_spawn --><code>on_creature_spawn</code> | observe（观察） | <code>creature</code>, <code>source</code> | 无 |
-| <!-- ccb-native-hook:on_dialogue_end --><code>on_dialogue_end</code> | observe（观察） | <code>speaker</code>, <code>interlocutor</code>, <code>last_topic</code>, <code>by_radio</code>, <code>reason</code> | 无 |
-| <!-- ccb-native-hook:on_dialogue_option --><code>on_dialogue_option</code> | intercept（拦截） | <code>speaker</code>, <code>interlocutor</code>, <code>current_topic</code>, <code>selected_topic</code>, <code>by_radio</code>, <code>reason</code> | <code>result</code> |
-| <!-- ccb-native-hook:on_dialogue_start --><code>on_dialogue_start</code> | intercept（拦截） | <code>speaker</code>, <code>interlocutor</code>, <code>initial_topic</code>, <code>by_radio</code>, <code>reason</code> | <code>result</code> |
-| <!-- ccb-native-hook:on_elevator_try_use --><code>on_elevator_try_use</code> | intercept（拦截） | <code>character</code>, <code>position</code>, <code>destination</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_explosion_start --><code>on_explosion_start</code> | observe（观察） | <code>position</code>, <code>power</code>, <code>source</code> | 无 |
-| <!-- ccb-native-hook:on_game_load --><code>on_game_load</code> | observe（观察） | 无 | 无 |
-| <!-- ccb-native-hook:on_game_save --><code>on_game_save</code> | observe（观察） | 无 | 无 |
-| <!-- ccb-native-hook:on_game_started --><code>on_game_started</code> | observe（观察） | 无 | 无 |
-| <!-- ccb-native-hook:on_make_mapgen_factory_list --><code>on_make_mapgen_factory_list</code> | intercept（拦截） | <code>candidates</code> | <code>results</code> |
-| <!-- ccb-native-hook:on_mapgen_postprocess --><code>on_mapgen_postprocess</code> | observe（观察） | <code>context</code> | 无 |
-| <!-- ccb-native-hook:on_mission_end --><code>on_mission_end</code> | observe（观察） | <code>mission</code>, <code>success</code> | 无 |
-| <!-- ccb-native-hook:on_mission_start --><code>on_mission_start</code> | observe（观察） | <code>mission</code> | 无 |
-| <!-- ccb-native-hook:on_mon_death --><code>on_mon_death</code> | observe（观察） | <code>monster</code>, <code>killer</code> | 无 |
-| <!-- ccb-native-hook:on_mon_effect --><code>on_mon_effect</code> | observe（观察） | <code>monster</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | 无 |
-| <!-- ccb-native-hook:on_mon_effect_added --><code>on_mon_effect_added</code> | observe（观察） | <code>monster</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | 无 |
-| <!-- ccb-native-hook:on_mon_effect_removed --><code>on_mon_effect_removed</code> | observe（观察） | <code>monster</code>, <code>effect</code>, <code>body_part</code> | 无 |
-| <!-- ccb-native-hook:on_monster_do_turn --><code>on_monster_do_turn</code> | observe（观察） | <code>monster</code> | 无 |
-| <!-- ccb-native-hook:on_monster_examine_menu_entry --><code>on_monster_examine_menu_entry</code> | observe（观察） | <code>character</code>, <code>monster</code>, <code>entry</code> | 无 |
-| <!-- ccb-native-hook:on_monster_get_examine_menu_entries --><code>on_monster_get_examine_menu_entries</code> | intercept（拦截） | <code>character</code>, <code>monster</code> | <code>entries</code> |
-| <!-- ccb-native-hook:on_monster_loaded --><code>on_monster_loaded</code> | observe（观察） | <code>monster</code> | 无 |
-| <!-- ccb-native-hook:on_monster_spawn --><code>on_monster_spawn</code> | observe（观察） | <code>monster</code>, <code>source</code> | 无 |
-| <!-- ccb-native-hook:on_monster_tame --><code>on_monster_tame</code> | observe（观察） | <code>character</code>, <code>monster</code> | 无 |
-| <!-- ccb-native-hook:on_monster_try_move --><code>on_monster_try_move</code> | intercept（拦截） | <code>monster</code>, <code>from</code>, <code>to</code>, <code>force</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_monster_upgraded --><code>on_monster_upgraded</code> | observe（观察） | <code>monster</code>, <code>from_type</code>, <code>to_type</code>, <code>position</code>, <code>reason</code> | 无 |
-| <!-- ccb-native-hook:on_mortar_fired --><code>on_mortar_fired</code> | observe（观察） | <code>character</code>, <code>source</code>, <code>target</code>, <code>furniture</code>, <code>ammunition</code> | 无 |
-| <!-- ccb-native-hook:on_mutation_activated --><code>on_mutation_activated</code> | observe（观察） | <code>character</code>, <code>mutation</code> | 无 |
-| <!-- ccb-native-hook:on_mutation_deactivated --><code>on_mutation_deactivated</code> | observe（观察） | <code>character</code>, <code>mutation</code> | 无 |
-| <!-- ccb-native-hook:on_mutation_processed --><code>on_mutation_processed</code> | observe（观察） | <code>character</code>, <code>mutation</code>, <code>activation_cost</code>, <code>cooldown_turns</code> | 无 |
-| <!-- ccb-native-hook:on_npc_do_turn --><code>on_npc_do_turn</code> | observe（观察） | <code>npc</code> | 无 |
-| <!-- ccb-native-hook:on_npc_fatal --><code>on_npc_fatal</code> | intercept（拦截） | <code>character</code>, <code>killer</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_npc_interaction --><code>on_npc_interaction</code> | observe（观察） | <code>avatar</code>, <code>npc</code> | 无 |
-| <!-- ccb-native-hook:on_npc_loaded --><code>on_npc_loaded</code> | observe（观察） | <code>npc</code> | 无 |
-| <!-- ccb-native-hook:on_npc_spawn --><code>on_npc_spawn</code> | observe（观察） | <code>npc</code>, <code>source</code> | 无 |
-| <!-- ccb-native-hook:on_npc_try_move --><code>on_npc_try_move</code> | intercept（拦截） | <code>npc</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_player_try_move --><code>on_player_try_move</code> | intercept（拦截） | <code>player</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_shoot --><code>on_shoot</code> | observe（观察） | <code>character</code>, <code>weapon</code>, <code>target</code>, <code>shots</code> | 无 |
-| <!-- ccb-native-hook:on_throw --><code>on_throw</code> | observe（观察） | <code>character</code>, <code>item</code>, <code>target</code> | 无 |
-| <!-- ccb-native-hook:on_try_monster_interaction --><code>on_try_monster_interaction</code> | intercept（拦截） | <code>avatar</code>, <code>monster</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_try_npc_interaction --><code>on_try_npc_interaction</code> | intercept（拦截） | <code>avatar</code>, <code>npc</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_weather_changed --><code>on_weather_changed</code> | observe（观察） | <code>before</code>, <code>after</code> | 无 |
-| <!-- ccb-native-hook:on_weather_updated --><code>on_weather_updated</code> | observe（观察） | <code>weather</code>, <code>temperature</code>, <code>windpower</code> | 无 |
+| <!-- ccb-native-hook:on_avatar_fatal --><code>on_avatar_fatal</code> | intercept（可拦截改写） | <code>character</code>, <code>killer</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_bionic_activated --><code>on_bionic_activated</code> | observe（只观察） | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>activation_cost_millijoules</code> | 无 |
+| <!-- ccb-native-hook:on_bionic_deactivated --><code>on_bionic_deactivated</code> | observe（只观察） | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>deactivation_cost_millijoules</code> | 无 |
+| <!-- ccb-native-hook:on_bionic_processed --><code>on_bionic_processed</code> | observe（只观察） | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>over_time_energy_millijoules</code> | 无 |
+| <!-- ccb-native-hook:on_character_death --><code>on_character_death</code> | observe（只观察） | <code>character</code>, <code>killer</code> | 无 |
+| <!-- ccb-native-hook:on_character_display_skill_action --><code>on_character_display_skill_action</code> | intercept（可拦截改写） | <code>character</code>, <code>skill</code>, <code>action</code> | <code>handled</code> |
+| <!-- ccb-native-hook:on_character_display_skill_info --><code>on_character_display_skill_info</code> | intercept（可拦截改写） | <code>character</code>, <code>skill</code> | <code>text</code> |
+| <!-- ccb-native-hook:on_character_effect --><code>on_character_effect</code> | observe（只观察） | <code>character</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | 无 |
+| <!-- ccb-native-hook:on_character_effect_added --><code>on_character_effect_added</code> | observe（只观察） | <code>character</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | 无 |
+| <!-- ccb-native-hook:on_character_effect_removed --><code>on_character_effect_removed</code> | observe（只观察） | <code>character</code>, <code>effect</code>, <code>body_part</code> | 无 |
+| <!-- ccb-native-hook:on_character_reset_stats --><code>on_character_reset_stats</code> | observe（只观察） | <code>character</code> | 无 |
+| <!-- ccb-native-hook:on_character_try_move --><code>on_character_try_move</code> | intercept（可拦截改写） | <code>character</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_control_npc --><code>on_control_npc</code> | observe（只观察） | <code>avatar</code>, <code>npc</code>, <code>debug</code> | 无 |
+| <!-- ccb-native-hook:on_craft_result --><code>on_craft_result</code> | observe（只观察） | <code>character</code>, <code>recipe</code>, <code>result</code>, <code>batch</code> | 无 |
+| <!-- ccb-native-hook:on_creature_blocked --><code>on_creature_blocked</code> | observe（只观察） | <code>creature</code>, <code>source</code>, <code>damage_blocked</code> | 无 |
+| <!-- ccb-native-hook:on_creature_do_turn --><code>on_creature_do_turn</code> | observe（只观察） | <code>creature</code> | 无 |
+| <!-- ccb-native-hook:on_creature_dodged --><code>on_creature_dodged</code> | observe（只观察） | <code>creature</code>, <code>source</code> | 无 |
+| <!-- ccb-native-hook:on_creature_loaded --><code>on_creature_loaded</code> | observe（只观察） | <code>creature</code> | 无 |
+| <!-- ccb-native-hook:on_creature_melee_attacked --><code>on_creature_melee_attacked</code> | observe（只观察） | <code>attacker</code>, <code>target</code>, <code>weapon</code> | 无 |
+| <!-- ccb-native-hook:on_creature_performed_technique --><code>on_creature_performed_technique</code> | observe（只观察） | <code>creature</code>, <code>target</code>, <code>technique</code> | 无 |
+| <!-- ccb-native-hook:on_creature_spawn --><code>on_creature_spawn</code> | observe（只观察） | <code>creature</code>, <code>source</code> | 无 |
+| <!-- ccb-native-hook:on_dialogue_end --><code>on_dialogue_end</code> | observe（只观察） | <code>speaker</code>, <code>interlocutor</code>, <code>last_topic</code>, <code>by_radio</code>, <code>reason</code> | 无 |
+| <!-- ccb-native-hook:on_dialogue_option --><code>on_dialogue_option</code> | intercept（可拦截改写） | <code>speaker</code>, <code>interlocutor</code>, <code>current_topic</code>, <code>selected_topic</code>, <code>by_radio</code>, <code>reason</code> | <code>result</code> |
+| <!-- ccb-native-hook:on_dialogue_start --><code>on_dialogue_start</code> | intercept（可拦截改写） | <code>speaker</code>, <code>interlocutor</code>, <code>initial_topic</code>, <code>by_radio</code>, <code>reason</code> | <code>result</code> |
+| <!-- ccb-native-hook:on_elevator_try_use --><code>on_elevator_try_use</code> | intercept（可拦截改写） | <code>character</code>, <code>position</code>, <code>destination</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_explosion_start --><code>on_explosion_start</code> | observe（只观察） | <code>position</code>, <code>power</code>, <code>source</code> | 无 |
+| <!-- ccb-native-hook:on_game_load --><code>on_game_load</code> | observe（只观察） | 无 | 无 |
+| <!-- ccb-native-hook:on_game_save --><code>on_game_save</code> | observe（只观察） | 无 | 无 |
+| <!-- ccb-native-hook:on_game_started --><code>on_game_started</code> | observe（只观察） | 无 | 无 |
+| <!-- ccb-native-hook:on_make_mapgen_factory_list --><code>on_make_mapgen_factory_list</code> | intercept（可拦截改写） | <code>candidates</code> | <code>results</code> |
+| <!-- ccb-native-hook:on_mapgen_postprocess --><code>on_mapgen_postprocess</code> | observe（只观察） | <code>context</code> | 无 |
+| <!-- ccb-native-hook:on_mission_end --><code>on_mission_end</code> | observe（只观察） | <code>mission</code>, <code>success</code> | 无 |
+| <!-- ccb-native-hook:on_mission_start --><code>on_mission_start</code> | observe（只观察） | <code>mission</code> | 无 |
+| <!-- ccb-native-hook:on_mon_death --><code>on_mon_death</code> | observe（只观察） | <code>monster</code>, <code>killer</code> | 无 |
+| <!-- ccb-native-hook:on_mon_effect --><code>on_mon_effect</code> | observe（只观察） | <code>monster</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | 无 |
+| <!-- ccb-native-hook:on_mon_effect_added --><code>on_mon_effect_added</code> | observe（只观察） | <code>monster</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | 无 |
+| <!-- ccb-native-hook:on_mon_effect_removed --><code>on_mon_effect_removed</code> | observe（只观察） | <code>monster</code>, <code>effect</code>, <code>body_part</code> | 无 |
+| <!-- ccb-native-hook:on_monster_do_turn --><code>on_monster_do_turn</code> | observe（只观察） | <code>monster</code> | 无 |
+| <!-- ccb-native-hook:on_monster_examine_menu_entry --><code>on_monster_examine_menu_entry</code> | observe（只观察） | <code>character</code>, <code>monster</code>, <code>entry</code> | 无 |
+| <!-- ccb-native-hook:on_monster_get_examine_menu_entries --><code>on_monster_get_examine_menu_entries</code> | intercept（可拦截改写） | <code>character</code>, <code>monster</code> | <code>entries</code> |
+| <!-- ccb-native-hook:on_monster_loaded --><code>on_monster_loaded</code> | observe（只观察） | <code>monster</code> | 无 |
+| <!-- ccb-native-hook:on_monster_spawn --><code>on_monster_spawn</code> | observe（只观察） | <code>monster</code>, <code>source</code> | 无 |
+| <!-- ccb-native-hook:on_monster_tame --><code>on_monster_tame</code> | observe（只观察） | <code>character</code>, <code>monster</code> | 无 |
+| <!-- ccb-native-hook:on_monster_try_move --><code>on_monster_try_move</code> | intercept（可拦截改写） | <code>monster</code>, <code>from</code>, <code>to</code>, <code>force</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_monster_upgraded --><code>on_monster_upgraded</code> | observe（只观察） | <code>monster</code>, <code>from_type</code>, <code>to_type</code>, <code>position</code>, <code>reason</code> | 无 |
+| <!-- ccb-native-hook:on_mortar_fired --><code>on_mortar_fired</code> | observe（只观察） | <code>character</code>, <code>source</code>, <code>target</code>, <code>furniture</code>, <code>ammunition</code> | 无 |
+| <!-- ccb-native-hook:on_mutation_activated --><code>on_mutation_activated</code> | observe（只观察） | <code>character</code>, <code>mutation</code> | 无 |
+| <!-- ccb-native-hook:on_mutation_deactivated --><code>on_mutation_deactivated</code> | observe（只观察） | <code>character</code>, <code>mutation</code> | 无 |
+| <!-- ccb-native-hook:on_mutation_processed --><code>on_mutation_processed</code> | observe（只观察） | <code>character</code>, <code>mutation</code>, <code>activation_cost</code>, <code>cooldown_turns</code> | 无 |
+| <!-- ccb-native-hook:on_npc_do_turn --><code>on_npc_do_turn</code> | observe（只观察） | <code>npc</code> | 无 |
+| <!-- ccb-native-hook:on_npc_fatal --><code>on_npc_fatal</code> | intercept（可拦截改写） | <code>character</code>, <code>killer</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_npc_interaction --><code>on_npc_interaction</code> | observe（只观察） | <code>avatar</code>, <code>npc</code> | 无 |
+| <!-- ccb-native-hook:on_npc_loaded --><code>on_npc_loaded</code> | observe（只观察） | <code>npc</code> | 无 |
+| <!-- ccb-native-hook:on_npc_spawn --><code>on_npc_spawn</code> | observe（只观察） | <code>npc</code>, <code>source</code> | 无 |
+| <!-- ccb-native-hook:on_npc_try_move --><code>on_npc_try_move</code> | intercept（可拦截改写） | <code>npc</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_player_try_move --><code>on_player_try_move</code> | intercept（可拦截改写） | <code>player</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_shoot --><code>on_shoot</code> | observe（只观察） | <code>character</code>, <code>weapon</code>, <code>target</code>, <code>shots</code> | 无 |
+| <!-- ccb-native-hook:on_throw --><code>on_throw</code> | observe（只观察） | <code>character</code>, <code>item</code>, <code>target</code> | 无 |
+| <!-- ccb-native-hook:on_try_monster_interaction --><code>on_try_monster_interaction</code> | intercept（可拦截改写） | <code>avatar</code>, <code>monster</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_try_npc_interaction --><code>on_try_npc_interaction</code> | intercept（可拦截改写） | <code>avatar</code>, <code>npc</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_weather_changed --><code>on_weather_changed</code> | observe（只观察） | <code>before</code>, <code>after</code> | 无 |
+| <!-- ccb-native-hook:on_weather_updated --><code>on_weather_updated</code> | observe（只观察） | <code>weather</code>, <code>temperature</code>, <code>windpower</code> | 无 |
 
 <a id="hook-payload-types"></a>
 
-## 关联 Hook 与 Payload 类型索引 (43)
+## 相关事件参数类型索引 (43)
 
-以下类型来自 `ccb_platform_v1.d.lua`，点击直接跳转到对应字典分卷。
+下面这些类型定义在 `ccb_platform_v1.d.lua`，点击直接跳转到对应分卷查看字段。
 
 | 类型名称 | 所属分卷 | 字段数 | 源码行 |
 | --- | --- | --- | --- |
@@ -352,7 +350,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 <a id="std-modules"></a>
 
-## 纯 Lua 标准库模块 (data/lua/std/*)
+## 内置 Lua 小工具模块 (`data/lua/std/*`)
 
 | 模块 | 源码路径 | 导出函数 |
 | --- | --- | --- |

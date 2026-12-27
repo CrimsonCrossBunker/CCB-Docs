@@ -43,7 +43,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 41b6961a237f39ca3eb43264b97af284d17846f3da967f7d05c49b5b082ead8c
+translation_source_fingerprint: 5add32416cf214a28820b3748916039316f8515dea33c92456e5e38d77de5067
 prerequisites:
 - mods.dialogue-and-mapgen
 depends_on: []
@@ -88,63 +88,69 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28mods.debugging-and-testing%29%3A+&body=Document+ID%3A+mods.debugging-and-testing%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Debugging Console, Hot Reload, LuaLS & Automated Testing
+# Debug Console, Hot Reload, Autocomplete & Testing Tools
 
-This chapter covers the built-in debugging console, script hot reload, error notification modes, LuaLS autocomplete setup, and headless automated checks for CCB Lua Platform v1 Mods.
+Code not doing what you expected? Don't worry — CCB ships with an in-game Debug Console so you can inspect errors, test snippets live, and reload your scripts without restarting the game.
 
-Paired dictionary: [Cheat Sheet: CLI & Tooling](../api/lua/v1/cheatsheet.md#cli-and-tooling) · [Validation Quickstart](../validation/quickstart.md).
+Lookup dictionary: [Cheat Sheet: CLI & Tooling](../api/lua/v1/cheatsheet.md#cli-and-tooling) · [Validation Quickstart](../validation/quickstart.md).
 
-## 1. In-Game Debug Console (Three Core Lua Tabs)
+## 1. Open the In-Game Debug Console
 
-Three tabs in the Debug Console are dedicated to Lua Mod development:
+Once open, three tabs do almost all the heavy lifting for Mod authors:
 
-### `Hooks` Tab
+### `Lua` Tab (Test Code & Check Health)
 
-- **Live Eval bar**: pick a target Mod `lua_State`, evaluate any expression (e.g. `1 + 2`), and optionally toggle `auto/turn` to re-evaluate each game turn.
-- **Hook browser**: filter by hook ID or Mod name and inspect `slot`, `owner_mod_id`, `when_owner_mod_id`, `run_owner_mod_id`, **`Sibling Conflicts`**, **`Provider Chain`**, **`Wrappers`**, **`Listeners`**, and **`Params`**.
-- **Trace integration**: click `Filter in Trace` to jump to Trace filtered to the selected hook.
+- **Multi-line runner**: pick your Mod and press `Ctrl+Enter` to run code (`Ctrl+Up/Down` scrolls through the last 50 history entries). Quick buttons insert `Turn`, `Avatar`, `GC Info`, and `Print Demo`.
+- **Output display**: `print(...)` lines and `return` values show right underneath (up to 16 return values, 1024 bytes per string, and 20 raw table fields; nested tables show type names without running `__pairs` or `__tostring` — these are display caps only, not script quotas).
+- **Reload & health panel**: click **`Reload Lua Mod scripts`** at the top; expand **`Runtime Health & Tasks`** to see each Mod's memory usage, registered handlers, hooks, pending tasks, and `Step` / `Full` GC buttons, plus queued `avatar` and `character` turn tasks below.
+- **Quick note**: edits run in the console apply immediately and do not undo if a later line errors. Running recursively or during a reload is blocked.
 
-### `Lua` Tab
+### `Lua Errors` Tab (Read Errors)
 
-- **Multi-line runner**: select a loaded Mod state and press `Ctrl+Enter` to run (`Ctrl+Up/Down` walks up to 50 history entries). Quick snippets (`Turn`, `Avatar`, `GC Info`, `Print Demo`) are included.
-- **Display limits**: shows `print(...)` output and up to 16 return values, 1024 bytes per string, and 20 raw table fields (nested tables show type labels only; `__pairs` and `__tostring` are not invoked). These are display bounds, not script quotas.
-- **Reload & health panel**: includes a **`Reload Lua Mod scripts`** button plus the collapsible **`Runtime Health & Tasks`** table (memory, handlers, hooks, pending persistent tasks, per-Mod or global `Step` / `Full` GC) and queued `avatar` / `character` turn tasks.
-- **Side effects**: console edits apply immediately and do not roll back on error. Recursive execution and execution during reload are rejected.
+- **Always-on deduplicated log**: whether debug mode is on or not, errors fold by `(mod_id, source, handler, error)` with a `Count` and first/last turn.
+- **Filter & copy**: filter by Mod, Stage, or keyword; select an entry to read the full traceback; copy via `Copy This Error`, `Copy Report` (Markdown), `Copy JSON`, or wipe with `Clear`.
+- **Red badge**: whenever errors exist, the console header and `Lua` tab show a red `Lua Errors: N` button that jumps straight here.
 
-### `Lua Errors` Tab
+### `Hooks` Tab (Spot Mod Clashes)
 
-- **Always-on deduplicated log**: folds errors by `(mod_id, source, handler, error)` regardless of debug mode, tracking `Count` plus first/last turn.
-- **Filter & export**: filter by Mod, Stage, or substring; inspect full tracebacks; export with `Copy This Error`, `Copy Report` (Markdown), `Copy JSON`, or `Clear`.
-- **Badge button**: whenever errors exist, the console header and `Lua` tab show a red `Lua Errors: N` jump button.
+- **One-line evaluator**: pick a Mod, type an expression like `1 + 2`, and press Enter; toggle `auto/turn` to refresh every turn.
+- **Hook browser**: filter by hook ID or Mod name to inspect `slot`, `owner_mod_id`, `when_owner_mod_id`, `run_owner_mod_id`, **`Sibling Conflicts`**, **`Provider Chain`**, **`Wrappers`**, **`Listeners`**, and **`Params`**.
+- **Jump to trace**: click `Filter in Trace` to follow calls to that exact hook.
 
-## 2. Hot Reload
+## 2. How to Read an Error & Pick Notifications
 
-Trigger script reload from either entry point:
+Every entry in `Lua Errors` groups `(mod_id, source, handler, error)`. Check three things in order:
+
+1. **Which Mod, file, and line** (`source` plus the line number in the error text);
+2. **Which callback threw it** (`handler`);
+3. **What went wrong** (for example, `attempt to index a nil value` usually means a missing nil check or forgotten `is_valid()`).
+
+Pick how loud error alerts should be via the **Notify** dropdown in `Lua Errors` or game option `LUA_ERROR_NOTIFY`:
+
+| Option value | UI label | What happens |
+| --- | --- | --- |
+| `popup` (default) | Popup alert (deduplicated) | Popup alert (does not spam duplicates) |
+| `notice` | Notice + console badge | Log message + red console badge |
+| `silent` (also accepts `record_only`) | Record only | Quietly records into `Lua Errors` |
+
+Windowless runs (`ccb_headless`) and automated tests never pause on error popups.
+
+## 3. Hot Reload Without Restarting
+
+After editing `main.lua` or other live scripts, reload right inside the game from either place:
 
 - **Debug menu → Game → Reload Lua Mod scripts** (searchable in debug actions).
 - The **`Reload Lua Mod scripts`** button in the **`Lua`** console tab.
 
-Hot-reload rules:
+Two quick rules:
 
-- Reload succeeds only when the **static content fingerprint (including `.data.lua` definitions) is unchanged** and no active Mod has an executing Lua call stack.
-- If static definitions changed, reload fails with `requires_full_data_reload` — perform a full data/world reload or restart the game.
-- A successful swap replaces registrations only; always inspect the message log and `Lua Errors` tab afterward.
+- If you **only changed live script code** and nothing is mid-call, reload swaps in your new code immediately.
+- If you **changed `.data.lua` static items or recipes**, the console reports `requires_full_data_reload` — reload the world or restart the game instead.
+- A successful swap means the new code loaded; still glance at the message log and `Lua Errors` afterward.
 
-## 3. Error Notification Modes (`LUA_ERROR_NOTIFY`)
+## 4. Set Up VS Code Autocomplete (LuaLS)
 
-Switch modes from the **Notify** combo inside `Lua Errors` or via option `LUA_ERROR_NOTIFY`:
-
-| Option value | UI label | Behavior |
-| --- | --- | --- |
-| `popup` (default) | Popup alert (deduplicated) | Deduplicated popup alert |
-| `notice` | Notice + console badge | Message notice + console badge |
-| `silent` (also accepts `record_only`) | Record only | Log silently to `Lua Errors` |
-
-Headless runs and automated tests never block on error popups.
-
-## 4. LuaLS IDE Autocomplete & Static Checks
-
-Use `tools/lua_api/mod_sdk.py` to initialize editor metadata and run static diagnostics:
+Run `tools/lua_api/mod_sdk.py` so your editor knows every CCB function name and catches typos before you launch the game:
 
 ```sh
 # validation: lua-sdk
@@ -152,33 +158,33 @@ python3 tools/lua_api/mod_sdk.py init /path/to/my_mod
 python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
 ```
 
-- `init` writes `.ccb-sdk/ccb.lua` (copied from `data/lua/types/ccb_platform_v1.d.lua`), `.ccb-sdk/version.json` (with SHA-256 digest), and `.luarc.json` (`runtime.version: "Lua 5.4"`, `workspace.library: [".ccb-sdk"]`).
-- When upgrading CCB declarations, run `compare-release` to inspect added, removed, or changed signatures:
+- `init` creates `.ccb-sdk/ccb.lua` (copied from `data/lua/types/ccb_platform_v1.d.lua`), `.ccb-sdk/version.json` (with SHA-256 digest), and `.luarc.json` (`runtime.version: "Lua 5.4"`, `workspace.library: [".ccb-sdk"]`).
+- When upgrading to a newer CCB release, run `compare-release` first to spot any changed function signatures:
 
 ```sh
 python3 tools/lua_api/mod_sdk.py compare-release /path/to/my_mod \
     --declarations data/lua/types/ccb_platform_v1.d.lua
 ```
 
-- If your Mod uses `require("ccb_hooks")`, add CCB's `data/lua/types/ccb_hooks.d.lua` to your editor's `workspace.library` for hook autocomplete.
+- Using `require("ccb_hooks")`? Add CCB's `data/lua/types/ccb_hooks.d.lua` to your editor's `workspace.library` too.
 
-## 5. Headless Automated Testing (`ccb_headless`)
+## 5. Automated Checks with `ccb_headless`
 
-Supported `ccb_headless` options (verified against `src/session/headless_main.cpp`):
+`ccb_headless` tests your Mod without opening a window (flags from `src/session/headless_main.cpp`):
 
-| Option | Purpose |
+| Option | What it does |
 | --- | --- |
-| `--verify-only` | Verify data and startup without advancing turns |
+| `--verify-only` | Check data and startup without advancing turns |
 | `--jsonverify` | Run static data verification |
-| `--check-mods [mod...]` | Discover and validate selected Mods |
-| `--list-hooks [--json] [mod...]` | Print resolved Native Hooks (plain or JSON) |
-| `--seed <u64>` | Seed deterministic simulation turns |
+| `--check-mods [mod...]` | Discover and check the listed Mods |
+| `--list-hooks [--json] [mod...]` | List resolved hooks (plain text or JSON) |
+| `--seed <u64>` | Fix the random seed for repeatable runs |
 | `--turns <n>` | Advance a fixed number of turns |
-| `--datadir <dir>` | Path to `data/` directory |
-| `--user-dir <dir>` / `--userdir <dir>` | Path to user directory containing `mods/` |
-| `--help` / `-h` | Show usage |
+| `--datadir <dir>` | Path to `data/` |
+| `--user-dir <dir>` / `--userdir <dir>` | Path to user folder containing `mods/` |
+| `--help` / `-h` | Show help |
 
-Common CI and local check commands:
+Common commands:
 
 ```sh
 # validation: lua-mod-load
@@ -186,18 +192,18 @@ Common CI and local check commands:
 ```
 
 ```sh
-# Deterministic turn run plus hook resolution export
+# Repeat a 50-turn test and export resolved hooks as JSON
 ./ccb_headless --seed 424242 --turns 50 --datadir data --user-dir /tmp/ccb-mod-check/
 ./ccb_headless --list-hooks --json my_first_mod --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-## 6. Offline Save & Translation Utilities
+## 6. Two Handy Helper Scripts
 
-- **Inspect persistent saves offline** (`lua_platform_world.json` or character sidecars):
+- **Peek inside saved Mod data offline** (`lua_platform_world.json` or character save files):
   `python3 tools/lua_api/inspect_state.py <save_file>`
-- **Extract translation strings** from literal `ccb.content.text` / `plural_text` and `ccb.services.translate` / `translate_plural` calls:
+- **Export translatable strings** from literal `ccb.content.text` / `plural_text` and `ccb.services.translate` / `translate_plural` calls:
   `python3 tools/lua_api/extract_translations.py <mod_dir>`
 
 ---
 
-You have finished all 7 chapters of the CCB Lua Platform v1 progressive track! Keep the **[Mod API Dictionary Portal](../api/lua/v1/index.md)** and **[Cheat Sheet](../api/lua/v1/cheatsheet.md)** bookmarked as you build.
+Congrats — you finished all 7 chapters of the CCB modding tutorials! Keep the **[Mod API Dictionary Portal](../api/lua/v1/index.md)** and **[Cheat Sheet](../api/lua/v1/cheatsheet.md)** bookmarked as you build amazing Mods.

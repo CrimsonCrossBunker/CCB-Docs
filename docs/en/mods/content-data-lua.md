@@ -43,7 +43,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d360e0a1f025d550828f753a2fc9e6d5bb63e5b999e2a01391c3f96391d0ef34
+translation_source_fingerprint: 5825a5de55b09bec96db7719862d234ae89bb33e333afd27949d9bc48cce55ab
 prerequisites:
 - mods.quickstart
 depends_on: []
@@ -80,22 +80,18 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28mods.content-data-lua%29%3A+&body=Document+ID%3A+mods.content-data-lua%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Declarative Content with `.data.lua`
+# Adding Bulk Content with `.data.lua`
 
-In CCB Lua Platform v1, static content — items, recipes, monsters, spells, mutations, terrain, furniture, and vehicles — enters the engine as typed native definitions through `ccb.content`.
+Want to add dozens of new items, snacks, sturdy weapons, monsters, or spells? One simple rule keeps your Mod tidy:
 
-Paired dictionary: [Content Dictionary](../api/lua/v1/reference/content.md) · [Cheat Sheet: Content Builders](../api/lua/v1/cheatsheet.md#content-builders-and-data-lua).
+- **Static definitions** (items, food, weapons, monsters, terrain, vehicles) go in `.data.lua` files.
+- **Live behavior** (what happens when you activate an item, enter a world, or run a timer) goes in `main.lua`.
 
-## Two Complementary Content-Loading Modes
+Need every optional field for a type? Check the **[Content Dictionary](../api/lua/v1/reference/content.md)** or the **[Cheat Sheet](../api/lua/v1/cheatsheet.md#content-builders-and-data-lua)**.
 
-Both modes feed the same transactional native registration pipeline:
+## Turn On `.data.lua` Loading in `mod.lua`
 
-| Mode | Best for | How to enable | Typical API |
-| --- | --- | --- | --- |
-| **Ordered `.data.lua` files** | Large declarative catalogs, cross-Mod inheritance (`copy_from`), interleaving with core/companion load order | Set `ordered_data_files = true` in `mod.lua` | `ccb.content.define_item`, `define_monster`, `define_mutation`, `define_spell`, `define_terrain`, `define_furniture`, `define_vehicle`, `define_vehicle_part`, etc. |
-| **Builder objects (`main.lua` / `content/*.lua`)** | Fluent chaining, computed fields, and types exposed via builders such as `Recipe` | Call inside `main.lua` or modules it `require`s | `ccb.content.Item { ... }` + `ccb.content.add(...)`, `ccb.content.Recipe { ... }`, `ccb.content.Monster { ... }`, `ccb.content.EffectType { ... }`, etc. |
-
-Enable ordered `.data.lua` loading in `mod.lua`:
+Add `ordered_data_files = true` to your `mod.lua`, and CCB will load your `*.data.lua` files automatically in filename order:
 
 ```lua
 local ccb = require("ccb")
@@ -106,13 +102,13 @@ return ccb.ModDefinition {
     version = "0.1.0",
     dependencies = { "ccb" },
     ordered_data_files = true,
-    -- Optional: data_path = "data" relative to the Mod root
+    -- Optional: data_path = "data" to read only from one subfolder
 }
 ```
 
-## 1. Items
+Every example below can be pasted straight into any `.data.lua` file (only recipes belong in `main.lua` or a `.lua` file it `require`s).
 
-Use `ccb.content.define_item` inside a `.data.lua` file:
+## 1. A Basic Item
 
 ```lua
 local ccb = require("ccb")
@@ -132,11 +128,60 @@ ccb.content.define_item {
 }
 ```
 
-To attach Lua activation callbacks (`:on_use`) or chain builder methods, use `ccb.content.Item { ... }` inside `main.lua` or `content/*.lua` (see [Chapter 1](./quickstart.md)).
+- `id`: Unique internal name across the game.
+- `name`: `plural_text("singular", "plural")` lets the game display `1 filter core` vs `3 filter cores` naturally.
+- `mass` / `volume` / `price`: Human-readable strings with units like `"120 g"`, `"150 ml"`, or `"15 USD"`.
+- Need an item with a custom Lua activation button (`:on_use`)? Define it with `ccb.content.Item { ... }` in `main.lua`, just like in [Chapter 1](./quickstart.md).
 
-## 2. Recipes
+## 2. Food and a Melee Weapon
 
-Recipes are authored with the `ccb.content.Recipe` builder and staged via `ccb.content.add` (`ccb_platform_v1.d.lua` provides `define_recipe_category` for categories, and no `define_recipe`):
+Add `comestible` to make something edible, or `melee_damage` to make it hit hard:
+
+```lua
+local ccb = require("ccb")
+
+-- A crunchy morale-boosting snack
+ccb.content.define_item {
+    id = "sample_nut_biscuit",
+    name = ccb.content.plural_text("nut biscuit", "nut biscuits"),
+    description = ccb.content.text("Crisp, filling, and surprisingly tasty."),
+    mass = "80 g",
+    volume = "120 ml",
+    price = "4 USD",
+    symbol = "%",
+    color = "brown",
+    comestible = {
+        kind = "FOOD",
+        calories = 320,
+        quench = -2,
+        fun = 6,
+        shelf_life = "90 days",
+    },
+}
+
+-- A trusty heavy wrench
+ccb.content.define_item {
+    id = "sample_heavy_wrench",
+    name = ccb.content.plural_text("heavy wrench", "heavy wrenches"),
+    description = ccb.content.text("Good for loose bolts and uninvited zombies."),
+    mass = "950 g",
+    volume = "500 ml",
+    price = "25 USD",
+    materials = { "steel" },
+    symbol = ";",
+    color = "light_gray",
+    melee_damage = { bash = 14 },
+    accuracy = 1,
+}
+```
+
+- `comestible.kind` can be `"FOOD"`, `"DRINK"`, or `"MED"`.
+- `calories` feeds you, `quench` hydrates you (negative makes you thirsty), `fun` boosts morale, and `shelf_life` accepts friendly durations like `"90 days"`.
+- `melee_damage` maps damage types to numbers (for example `{ bash = 14 }` or `{ cut = 10, stab = 6 }`); `accuracy` adjusts to-hit bonus.
+
+## 3. A Crafting Recipe (in `main.lua` or a Regular `.lua` File)
+
+Recipes use the `ccb.content.Recipe` builder and `ccb.content.add` (there is no `define_recipe`; category extensions use `define_recipe_category`):
 
 ```lua
 local ccb = require("ccb")
@@ -162,9 +207,11 @@ recipe:tool_any {
 ccb.content.add(recipe)
 ```
 
-Additional builder methods include `:quality(...)`, `:requires_skill(...)`, `:proficiency(...)`, `:byproduct(...)`, `:book(...)`, and `reversible = true` for disassembly.
+- `component_any`: Accepts any one ingredient from the list (2 `scrap` **or** 1 `steel_chunk`).
+- `tool_any`: Accepts any one tool from the list (`hammer` **or** `rock`).
+- For extra flair, try `:quality(...)`, `:requires_skill(...)`, `:proficiency(...)`, `:byproduct(...)`, `:book(...)`, or `reversible = true` for disassembly.
 
-## 3. Monsters
+## 4. A New Monster
 
 ```lua
 local ccb = require("ccb")
@@ -182,9 +229,10 @@ ccb.content.define_monster {
 }
 ```
 
-For custom special attacks and utility behavior trees, combine `ccb.content.MonsterAttack`, `ccb.content.Species`, and `ccb.content.Behavior` (see CCB `data/mods/Lua_First_Example/content/monsters_and_ai.lua`).
+- `copy_from = "mon_zombie"` borrows baseline body stats so you only override what makes your drone unique.
+- Want custom special attacks or smarter AI? Combine `ccb.content.MonsterAttack`, `ccb.content.Species`, and `ccb.content.Behavior` (see CCB `data/mods/Lua_First_Example/content/monsters_and_ai.lua`).
 
-## 4. Spells
+## 5. A New Spell
 
 ```lua
 local ccb = require("ccb")
@@ -205,9 +253,10 @@ ccb.content.define_spell {
 }
 ```
 
-`impact_handler` references a named callback registered via `ccb.runtime.handler`.
+- `shape = "blast"` radiates out from the target; `valid_targets` decides who can be targeted.
+- `impact_handler` names a callback you registered in `main.lua` with `ccb.runtime.handler`.
 
-## 5. Mutations & Traits
+## 6. A Mutation or Starting Trait
 
 ```lua
 local ccb = require("ccb")
@@ -220,18 +269,12 @@ ccb.content.define_mutation {
     valid = true,
     purifiable = true,
 }
-
--- Inherit and tweak an existing mutation:
-ccb.content.define_mutation {
-    id = "ANIMALEMPATH",
-    copy_from = "ANIMALEMPATH",
-    starting_trait = true,
-}
 ```
 
-## 6. Terrain & Furniture
+- `points = 1` costs 1 character-creation point (negative numbers grant points as a drawback).
+- `valid = true` allows mutating into it; `purifiable = true` lets purifier remove it.
 
-Both share `StaticMapTileOptions` (`id` / `abstract` / `copy_from`, `symbol`, `color`, `looks_like`, `connect_groups`, etc.):
+## 7. Terrain, Furniture & a Utility Cart
 
 ```lua
 local ccb = require("ccb")
@@ -251,12 +294,6 @@ ccb.content.define_furniture {
     move_cost_mod = 4,
     required_strength = 6,
 }
-```
-
-## 7. Vehicles & Vehicle Parts
-
-```lua
-local ccb = require("ccb")
 
 ccb.content.define_vehicle_part {
     id = "sample_cargo_bin",
@@ -280,36 +317,53 @@ ccb.content.define_vehicle {
 }
 ```
 
-## 8. Inheritance & Patching: `copy_from`, `abstract`, `edit_*`, `extend_item_group`
+- `mounts` works like Lego bricks: each `{ x, y, parts = { ... } }` places parts on one vehicle tile.
 
-- **`copy_from`**: Supported across static `define_*` calls and builders like `Item`. Setting `copy_from` equal to `id` patches the preceding native definition in place.
-- **`abstract = true`** (or `abstract = "template_id"` depending on the specific `Static*Options` class): defines an inheritance template without spawning it directly.
-- **Fingerprint semantics**: omitting a field inherits the parent value; explicitly passing a default value overrides the parent and enters the static fingerprint.
-- **Same-Mod vs cross-Mod patching**:
-  - `ccb.content.edit_item(id)` (plus `edit_recipe`, `edit_mutation`, `edit_spell`, etc.) only clones a definition **staged earlier by the same Mod** in the current candidate.
-  - `ccb.content.upsert(def)` / `upsert_item(def)` adds or replaces at the owning Mod's load position.
-  - `ccb.content.extend_item_group(def)` appends entries to an existing native or earlier-Mod item group without overwriting defaults, and rolls back transactionally.
+## 8. Shortcut: Tweak Vanilla Content with `copy_from`
 
-## 9. Static Content i18n Helpers
-
-`ccb.content` exposes three deferred-translation constructors verified against `ccb_platform_v1.d.lua` (pass gettext context as the optional parameter):
+You rarely need to write every field from scratch — `copy_from` saves most of the typing:
 
 ```lua
--- Singular deferred text: text(source, context?)
+local ccb = require("ccb")
+
+-- Make the vanilla Animal Empathy trait selectable at character creation
+ccb.content.define_mutation {
+    id = "ANIMALEMPATH",
+    copy_from = "ANIMALEMPATH",
+    starting_trait = true,
+}
+```
+
+Four quick tips to remember:
+
+- **`copy_from` another ID**: Clone an existing template and change only the fields you list.
+- **`copy_from` the same `id`**: Patch a vanilla (or earlier-Mod) definition right in place, just like above.
+- **`abstract = true`**: Create a reusable template that never spawns directly in the world (some types take `abstract = "template_id"`).
+- **Three handy patching helpers**:
+  - `ccb.content.edit_item(id)` (also `edit_recipe`, `edit_mutation`, `edit_spell`, etc.): tweaks a definition **your own Mod** added earlier.
+  - `ccb.content.upsert(def)` / `upsert_item(def)`: adds or replaces a definition at your Mod's load position.
+  - `ccb.content.extend_item_group(def)`: appends your new items to an existing loot table without wiping out what was already there.
+
+## 9. Translatable Text with `ccb.content.text(...)`
+
+Want volunteers to translate your Mod into other languages? Wrap static text in these three helpers (pass an optional context string as the last argument when a word needs disambiguation):
+
+```lua
+-- Singular text: text(source, context?)
 name = ccb.content.text("filter core")
 name = ccb.content.text("spring", "season")
 
--- Singular/plural deferred text: plural_text(singular, plural, context?)
+-- Singular + plural text: plural_text(singular, plural, context?)
 name = ccb.content.plural_text("filter core", "filter cores")
 name = ccb.content.plural_text("charge", "charges", "battery")
 
--- Excluded from catalog extraction: text_without_extraction(singular, plural?, context?)
+-- Skip translation extraction: text_without_extraction(singular, plural?, context?)
 description = ccb.content.text_without_extraction("Internal debug tag.")
 ```
 
-- Plain strings in `LocalizedText`-capable fields stay literal and untranslated.
-- Description fields reject `plural_text` (singular only).
-- For runtime strings, use `ccb.services.translate(text, context?)` and `ccb.services.translate_plural(singular, plural, count, context?)`.
-- Extract literal calls into translation templates using `python3 tools/lua_api/extract_translations.py`.
+- Plain quoted strings work too; they simply stay literal and out of translation catalogs.
+- `description` fields only accept singular text — do not pass `plural_text` there.
+- For sentences built while playing, use `ccb.services.translate(text, context?)` and `ccb.services.translate_plural(singular, plural, count, context?)`.
+- Ready to share strings with translators? Run `python3 tools/lua_api/extract_translations.py`.
 
-Next: **[Chapter 3: Gameplay Logic with `require("ccb")`](./scripting-and-services.md)**.
+Next up: let's make your Mod do fun things while playing in **[Chapter 3: Effects, Healing & Choice Popups](./scripting-and-services.md)**.

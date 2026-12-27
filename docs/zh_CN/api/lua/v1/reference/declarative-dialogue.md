@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6f909b67b424cec977fde4df00b00812498b17e9ea2e8dd3dfed2555c0ba5605
+translation_source_fingerprint: 05db71287851f6d67ce7f00c78098a0f03ea6b22e5ce4651f0dba3aded263bc7
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.native-hooks
@@ -250,4 +250,4 @@ Platform v1 已彻底移除对话、任务阶段与侧边栏 Widget 对旧版 EO
 - **`dialogue_predicates.handler(id)` 与任务 `complete_when`**：传入**只读**上下文对象（提供 `valid()`、`speaker()`、`interlocutor()`、`has_speaker()`、`has_interlocutor()`、`by_radio()`、`has_reason()`、`reason()`、`assigned_mission_count()`、`topic()`、`topic_item()`、`get(k)`、`get_string(k)`、`get_number(k)`、`evaluate_conditional(k)`、`speaker_variable_string(k)`、`interlocutor_variable_string(k)`）；谓词回调中禁止变更游戏状态。
 - **`dialogue_actions.handler(id)` 与 `{ handler = id }` 台词回调**：传入 `PlatformDialogueContext` 实例（动作阶段允许写入，台词生成阶段仅读）。
 - **对方参与方变量写入与无对方守卫**：可写 `on_action` 回调提供 `PlatformDialogueContext:set_interlocutor_variable_string(key, value)`（与 `set_speaker_variable_string` 对称，支持 NPC、怪物与 `talker_furniture` 计算机终端）。当对话不存在对方参与方（`has_interlocutor() == false`）时，`interlocutor_variable_string(key)` 安全返回 `nil`，不触发 `debugmsg` 也不误读发言方变量。
-- **打开对话与计算机终端参与方**：`ccb.services.npcs.open_dialogue(target, speaker, topic?)` 接受 NPC `GameHandle`、可对话怪物 `GameHandle` 或计算机（`GameHandle` / `CcbDialogueParticipant`）作为目标，且 `topic` 可选（省略时打开目标默认 `chat_topics`）；`ccb.services.variables.*` 亦直接支持计算机参与方表。详见 [领域服务校准与 Stage E 契约参考](./services-contracts.md)。
+- **打开对话与计算机终端参与方**：`ccb.services.npcs.open_dialogue(target, speaker, topic?)` 接受 NPC `GameHandle`、可对话怪物 `GameHandle` 或计算机（`GameHandle` / `CcbDialogueParticipant`）作为目标，且 `topic` 可选（省略时打开目标默认 `chat_topics`）；`ccb.services.variables.*` 亦直接支持计算机参与方表。详见 [领域服务校准、返回值与 Stage E 说明](./services-contracts.md)。

@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 773002ae9ef0cfd891fe5adb3dfaa368a1360a65bb93d6b163a0a55b0a867474
+translation_source_fingerprint: 9c8025b1b611e34069e6a2fd9551275121a00c0da88dade60c217efcff65c99e
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.runtime-and-events
@@ -215,7 +215,7 @@ ccb_headless --list-hooks [--json] [mod_id...]
 
 此前绑定旧 `effect_on_condition` ID 的各游戏领域触发点，现已全部替换为直接绑定至原生内容定义的 `ccb.runtime.handler(handler_id, fn)` 回调（需要跨 Mod 扩展时，可在处理器内部转调 `hooks.call` / `hooks.query` / `hooks.emit`）：
 
-| 领域 | 内容定义绑定方式 | 载荷与返回值契约 |
+| 领域 | 内容定义绑定方式 | 传入参数与返回值 |
 | --- | --- | --- |
 | **法术（Spells）** | `define_spell` / `Spell`：`impact_handler` / `:lua_impact(id)`、`caster_when`、 `target_when`（及 `:caster_when(id, msg)`、`:target_when(id, msg)`） | `impact_handler` / `lua_impact` 对每个命中格点调用：`{ caster, target_creature?, spell, target (bubble 坐标), level }`。`caster_when` / `target_when` 接收 `{ speaker, interlocutor, has_speaker, has_interlocutor, spell, phase }` 并返回 `boolean`。 |
 | **检视地形/家具（Examine）** | `Terrain:on_examine(id)`、`Furniture:on_examine(id)`、静态字段 `examine_handler` | 接收 `CcbTileExamineContext`：`{ target_kind ("terrain"|"furniture"), target_id, terrain_id, furniture_id, character, position (abs_ms) }`。 |

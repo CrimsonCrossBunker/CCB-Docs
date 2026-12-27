@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.services-contracts
-title: 领域服务校准、返回值信封与 Stage E 契约参考
+title: 领域服务校准、返回值与 Stage E 说明
 language: zh_CN
 status: active
 doc_type: reference
@@ -44,7 +44,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e5415fecf5f7a5f02891885b7145f9985fd27916e352c7dc0f4c3a9d4f463d9d
+translation_source_fingerprint: dd444132b0635c4135aa8d3b5566f7644e858fa5e2d0e96bbf21c04dd42bdb00
 prerequisites:
 - api.lua.platform-v1.overview
 - api.lua.v1.reference.services
@@ -92,11 +92,11 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.services-contracts%29%3A+&body=Document+ID%3A+api.lua.v1.reference.services-contracts%0ALanguage%3A+zh_CN%0AVerified+commit%3A+6fcb4dc9389451a22f23a1322134ce9b4a416300%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 领域服务校准、返回值信封与 Stage E 契约参考
+# 领域服务校准、返回值与 Stage E 说明
 
-本文档说明 Lua-first Platform v1（`require("ccb")`）完成全量双源反射校准后的服务契约、裸值返回与 `CcbResult` 信封约定、补全后的 `Options` / `Snapshot` 结构、Stage E 句柄与对话接口变更，以及永久化的方法级反射门禁。
+本文档说明 Lua-first Platform v1（`require("ccb")`）完成全量双源反射校准后的各服务返回值约定（直接返回表/值 vs 返回带 `ok = true/false` 的 `CcbResult`）、补全后的 `Options` / `Snapshot` 结构、Stage E 句柄与对话接口变更，以及永久化的方法级反射门禁。
 
-> **自动生成文档同步说明**：当 `data/lua/reference/ccb_platform_native_inventory.json`、`ccb_platform_api_v1.json` 与 `ccb_platform_api_v1_coverage.json` 重新生成后，需在 `CCB-Docs` 中重新运行 `scripts/generate_lua_platform_v1_reference.py`，以将全部 **1,494** 个类、**2,098** 个函数与 **183** 个原生导出根（**411** 个注册源文件）同步到自动生成的 `reference/{entrypoint-and-core,content,runtime-and-events,services,dialogue,state-tasks-presentation,class-index}.md` 分卷与 [原生 Hooks 与事件字典](../hooks-reference.md)。
+> **自动生成文档同步说明**：当 `data/lua/reference/ccb_platform_native_inventory.json`、`ccb_platform_api_v1.json` 与 `ccb_platform_api_v1_coverage.json` 重新生成后，需在 `CCB-Docs` 中重新运行 `scripts/generate_lua_platform_v1_reference.py`，以将全部 **1,494** 个类、**2,098** 个函数与 **183** 个 C++ 内置接口入口（**411** 个源码文件）同步到自动生成的 `reference/{entrypoint-and-core,content,runtime-and-events,services,dialogue,state-tasks-presentation,class-index}.md` 分卷与 [游戏事件与钩子字典](../hooks-reference.md)。
 
 ## 1. 双源方法级反射对齐门禁
 
@@ -109,11 +109,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 - **实机 Lua VM Catch2 反射测试**（`tests/lua_platform_luals_reflection_test.cpp`，标签 `[lua][platform][luals][reflection]`）：
   - 启动真实的运行时模式（`mod_source_type::mod`）与有序内容加载模式（`install_ordered_data_api`）Platform v1 Lua VM，递归遍历所有活体 `ccb.*` 表与 `sol2` 用户类型元表（含隐藏注册的 `PlatformDialogueContext`、`PlatformCanvasContext` 与 `ModDefinition`），断言与 `ccb_platform_v1.d.lua` 达到 100% 一致。
 
-## 2. 返回值约定：`CcbResult` 信封 vs 裸值返回
+## 2. 返回值约定：`CcbResult` vs 直接返回值
 
 并非所有 `ccb.services.*` 接口都会用 `{ ok = true, value = ... }` 包装成功结果，调用时须严格遵循下列分类：
 
-### A. 混合失败封闭查询（成功返回裸表，仅在错误时返回 `CcbResult`）
+### A. 成功返回列表表、仅出错时返回 `CcbResult` 的查询
 
 以下三个依赖活体句柄的查询接口在句柄合法时直接返回**裸表**，**仅在**句柄失效/过期/子类型错误或地图不可用时返回 `{ ok = false, error = { code, message } }`：
 
@@ -213,7 +213,7 @@ end
 - **`PointCoord.xy`**：移除幽灵声明（`xy()` 仅绑定在三维 `TripointCoord` 上，二维 `PointCoord` 不提供该方法）。
 - **`GameHandle.kind` 与 `GameHandle.subtype`**：新增 `'computer'`，对应原生 `game_handle_kind::computer`（`talker_furniture` 计算机终端）。
 
-## 4. Stage E 签名与句柄契约更新
+## 4. Stage E 签名与句柄更新
 
 1. **`services.npcs.open_dialogue(target, speaker, topic?)`**：
    - `target: GameHandle | CcbDialogueParticipant` — 现支持 NPC `GameHandle`、可对话怪物 `GameHandle`，以及计算机 `GameHandle` 或带隐藏 `__ccb_handle` 元表的 `talker_furniture` 计算机参与方快照表。

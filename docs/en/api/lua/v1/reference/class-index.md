@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8dafad01398ed71ea81793b1ba24799dd8339d86e9b96799189cbfc26292b5ad
+translation_source_fingerprint: 439fb56e47e602bc621a7fa17c833474c6cfcc52c0cc4805dbd1168bf114e26e
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -69,22 +69,16 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Complete Class, Function & A–Z Index
 
-> Generated from CCB Lua Platform v1 contracts and LuaLS declarations; do not edit by hand.
-> Verified commit: `190733344837853438b0954ab27d54926f060802` · [Mod API Dictionary](../index.md) · [Cheatsheet](../cheatsheet.md) · [Hooks & Events Dictionary](../hooks-reference.md) · [Platform Overview](../overview.md) · [Complete Class, Function & A–Z Index](class-index.md)
-> **Companion tutorials:** [Modding Learning Roadmap](../../../../mods/index.md)
+Not sure which volume a type or function lives in? Jump straight to its starting letter below. Config option table fields are also listed at the end.
+
+[Mod API Dictionary](../index.md) · [Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [Overview](../overview.md) · [A–Z Index](class-index.md) · Tutorials: [Modding Learning Roadmap](../../../../mods/index.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=503 volume_functions=0 -->
-**Machine source:** `data/lua/reference/ccb_platform_api_v1.json`, `data/lua/types/ccb_platform_v1.d.lua`
+**Volumes:** [Entrypoint and Core Types](entrypoint-and-core.md) · [Content Definitions and Builders (ccb.content)](content.md) · [Runtime and Event Payloads (ccb.runtime)](runtime-and-events.md) · [Domain Services (ccb.services)](services.md) · [NPC Dialogue System (ccb.dialogue)](dialogue.md) · [State, Tasks, and Presentation](state-tasks-presentation.md) · **Complete Class, Function & A–Z Index**
 
-**Contract summary:** 1494 classes, 2098 functions, 55 type aliases, 183 native export roots (411 registration files); this volume covers 503 classes and 0 functions.
+## What is in each volume
 
-**Dictionary Volumes:** [Entrypoint and Core Types](entrypoint-and-core.md) · [Content Definitions and Builders (ccb.content)](content.md) · [Runtime and Event Payloads (ccb.runtime)](runtime-and-events.md) · [Domain Services (ccb.services)](services.md) · [NPC Dialogue System (ccb.dialogue)](dialogue.md) · [State, Tasks, and Presentation](state-tasks-presentation.md) · **Complete Class, Function & A–Z Index**
-
-This volume provides a 100% complete categorized and A–Z jumpable index of every class, function, and `@alias` in `ccb_platform_api_v1.json`, `ccb_platform_v1.d.lua`, and `ccb_hooks.d.lua`, plus full definitions for static content option tables (`Static*`) and remaining helper types.
-
-## Volume Coverage Summary
-
-| Volume | Classes | Functions |
+| Volume | Types | Functions |
 | --- | --- | --- |
 | [Entrypoint and Core Types](entrypoint-and-core.md) | 18 | 1 |
 | [Content Definitions and Builders (ccb.content)](content.md) | 340 | 1010 |
@@ -95,9 +89,9 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 | [Complete Class, Function & A–Z Index](class-index.md) | 503 | 0 |
 | [Native Hooks & Events Dictionary (ccb_hooks)](../hooks-reference.md) | 7 | 10 |
 
-## Static Descriptor & Helper Category Index
+## Config Option & Helper Categories
 
-| Category | Types | Representative Types |
+| Category | Types | Examples |
 | --- | --- | --- |
 | Static* Static Definition Tables | 364 | [<code>StaticAchievementOptions</code>](#staticachievementoptions), [<code>StaticAchievementRequirement</code>](#staticachievementrequirement), [<code>StaticAchievementTarget</code>](#staticachievementtarget), [<code>StaticAchievementTimeLimit</code>](#staticachievementtimelimit), [<code>StaticAddictionTypeOptions</code>](#staticaddictiontypeoptions) |
 | Item* Item Sub-options | 37 | [<code>ItemActivationDamageOverTimeOptions</code>](#itemactivationdamageovertimeoptions), [<code>ItemActivationEffectOptions</code>](#itemactivationeffectoptions), [<code>ItemActivationEffectsOptions</code>](#itemactivationeffectsoptions), [<code>ItemCableLinkOptions</code>](#itemcablelinkoptions), [<code>ItemChargedQualityOptions</code>](#itemchargedqualityoptions) |
@@ -111,9 +105,9 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 | Effect* Effect Options | 5 | [<code>EffectDeathChanceOptions</code>](#effectdeathchanceoptions), [<code>EffectLimbScoreOptions</code>](#effectlimbscoreoptions), [<code>EffectModifierOptions</code>](#effectmodifieroptions), [<code>EffectVitaminOptions</code>](#effectvitaminoptions), [<code>EffectVitaminRate</code>](#effectvitaminrate) |
 | Platform* Platform Helpers | 4 | [<code>PlatformCanvasMouseState</code>](#platformcanvasmousestate), [<code>PlatformPurchasePetOptions</code>](#platformpurchasepetoptions), [<code>PlatformTaskHandlerRewriteInput</code>](#platformtaskhandlerrewriteinput), [<code>PlatformTaskHandlerRewriteOutput</code>](#platformtaskhandlerrewriteoutput) |
 
-## ccb_hooks.d.lua SDK Index
+## Hook SDK (`ccb_hooks`) Index
 
-| Symbol | Kind | Destination |
+| Symbol | Kind | Link |
 | --- | --- | --- |
 | <!-- ccb-hook-class-index:CcbHookCallOptions --><code>CcbHookCallOptions</code> | class | [`hooks-reference.md#ccbhookcalloptions`](../hooks-reference.md#ccbhookcalloptions) |
 | <!-- ccb-hook-class-index:CcbHookDefineOptions --><code>CcbHookDefineOptions</code> | class | [`hooks-reference.md#ccbhookdefineoptions`](../hooks-reference.md#ccbhookdefineoptions) |
@@ -133,7 +127,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 | <!-- ccb-hook-func-index:ccb_hooks.schedule --><code>ccb_hooks.schedule(turns, hook_id, args, opts)</code> | function | [`hooks-reference.md#sdk-functions`](../hooks-reference.md#sdk-functions) |
 | <!-- ccb-hook-func-index:ccb_hooks.wrap --><code>ccb_hooks.wrap(id, fn)</code> | function | [`hooks-reference.md#sdk-functions`](../hooks-reference.md#sdk-functions) |
 
-## LuaLS Type Aliases (@alias) (55)
+## Type Aliases (`@alias`) (55)
 
 | Alias | Definition | Source Line |
 | --- | --- | --- |
@@ -193,15 +187,15 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 | <!-- ccb-lua-alias:WidgetReading --><code>WidgetReading</code> | <code>&quot;activity_level&quot;&#124;&quot;bmi_permil&quot;&#124;&quot;body_temp&quot;&#124;&quot;body_temp_delta&quot;&#124;&quot;bodypart_health&quot;&#124;&quot;fine_detail_vision_mod&quot;&#124;&quot;health&quot;&#124;&quot;instant_thirst&quot;&#124;&quot;mana_max&quot;&#124;&quot;moon_phase&quot;&#124;&quot;pain&quot;&#124;&quot;power_max&quot;&#124;&quot;power_percentage&quot;&#124;&quot;sleepiness&quot;&#124;&quot;thirst&quot;&#124;&quot;bodypart_effect_intensity&quot;&#124;&quot;effect_intensity&quot;&#124;&quot;item_radiation&quot;&#124;&quot;spell_level&quot;&#124;&quot;vitamin&quot;&#124;&quot;character_variable&quot;&#124;&quot;global_variable&quot;</code> | <code>L8537</code> |
 | <!-- ccb-lua-alias:WidgetState --><code>WidgetState</code> | <code>&quot;controlling_vehicle&quot;&#124;&quot;has_bionics&quot;&#124;&quot;oxygen_not_full&quot;&#124;&quot;movement_mode&quot;&#124;&quot;safe_mode_trigger&quot;&#124;&quot;terrain_type&quot;&#124;&quot;visible_monsters&quot;&#124;&quot;wielded_flag&quot;&#124;&quot;worn_flag&quot;</code> | <code>L8538</code> |
 
-## All Classes Index (Alphabetical) (1494)
+## All Types (A–Z) (1494)
 
-**A–Z Jump:** [A](#class-az-A) · [B](#class-az-B) · [C](#class-az-C) · [D](#class-az-D) · [E](#class-az-E) · [F](#class-az-F) · [G](#class-az-G) · [H](#class-az-H) · [I](#class-az-I) · [J](#class-az-J) · [L](#class-az-L) · [M](#class-az-M) · [N](#class-az-N) · [O](#class-az-O) · [P](#class-az-P) · [R](#class-az-R) · [S](#class-az-S) · [T](#class-az-T) · [U](#class-az-U) · [V](#class-az-V) · [W](#class-az-W) · [Z](#class-az-Z)
+**Jump A–Z:** [A](#class-az-A) · [B](#class-az-B) · [C](#class-az-C) · [D](#class-az-D) · [E](#class-az-E) · [F](#class-az-F) · [G](#class-az-G) · [H](#class-az-H) · [I](#class-az-I) · [J](#class-az-J) · [L](#class-az-L) · [M](#class-az-M) · [N](#class-az-N) · [O](#class-az-O) · [P](#class-az-P) · [R](#class-az-R) · [S](#class-az-S) · [T](#class-az-T) · [U](#class-az-U) · [V](#class-az-V) · [W](#class-az-W) · [Z](#class-az-Z)
 
 <a id="class-az-A"></a>
 
 ### A (29)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:AchievementDefinition -->[<code>AchievementDefinition</code>](content.md#achievementdefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 1 | <code>L4795</code> |
 | <!-- ccb-lua-class-index:AchievementDefinitionOptions -->[<code>AchievementDefinitionOptions</code>](content.md#achievementdefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 4 | 0 | <code>L4789</code> |
@@ -237,7 +231,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### B (20)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:BashDamageProfileDefinition -->[<code>BashDamageProfileDefinition</code>](content.md#bashdamageprofiledefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 1 | <code>L3509</code> |
 | <!-- ccb-lua-class-index:BashDamageProfileDefinitionOptions -->[<code>BashDamageProfileDefinitionOptions</code>](content.md#bashdamageprofiledefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 0 | <code>L3506</code> |
@@ -264,7 +258,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### C (604)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:CampBlueprintNeeds -->[<code>CampBlueprintNeeds</code>](services.md#campblueprintneeds) | [Domain Services (ccb.services)](services.md) | none | 5 | 0 | <code>L2039</code> |
 | <!-- ccb-lua-class-index:CampBlueprintOptions -->[<code>CampBlueprintOptions</code>](services.md#campblueprintoptions) | [Domain Services (ccb.services)](services.md) | none | 9 | 0 | <code>L2046</code> |
@@ -875,7 +869,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### D (12)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:DamageInfoOrderDefinition -->[<code>DamageInfoOrderDefinition</code>](content.md#damageinfoorderdefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 1 | <code>L3440</code> |
 | <!-- ccb-lua-class-index:DamageInfoOrderDefinitionOptions -->[<code>DamageInfoOrderDefinitionOptions</code>](content.md#damageinfoorderdefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 3 | 0 | <code>L3435</code> |
@@ -894,7 +888,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### E (24)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:EffectDeathChanceOptions -->[<code>EffectDeathChanceOptions</code>](class-index.md#effectdeathchanceoptions) | [Complete Class, Function & A–Z Index](class-index.md) | none | 4 | 0 | <code>L2610</code> |
 | <!-- ccb-lua-class-index:EffectLimbScoreOptions -->[<code>EffectLimbScoreOptions</code>](class-index.md#effectlimbscoreoptions) | [Complete Class, Function & A–Z Index](class-index.md) | none | 4 | 0 | <code>L2659</code> |
@@ -925,7 +919,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### F (20)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:FactionDefinition -->[<code>FactionDefinition</code>](content.md#factiondefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 0 | <code>L6541</code> |
 | <!-- ccb-lua-class-index:FactionDefinitionOptions -->[<code>FactionDefinitionOptions</code>](content.md#factiondefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 19 | 0 | <code>L6520</code> |
@@ -952,7 +946,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### G (5)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:GameEnum -->[<code>GameEnum</code>](entrypoint-and-core.md#gameenum) | [Entrypoint and Core Types](entrypoint-and-core.md) | none | 3 | 0 | <code>L24</code> |
 | <!-- ccb-lua-class-index:GameHandle -->[<code>GameHandle</code>](entrypoint-and-core.md#gamehandle) | [Entrypoint and Core Types](entrypoint-and-core.md) | none | 6 | 0 | <code>L500</code> |
@@ -964,7 +958,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### H (10)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:HarvestDefinition -->[<code>HarvestDefinition</code>](content.md#harvestdefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 3 | <code>L2396</code> |
 | <!-- ccb-lua-class-index:HarvestDefinitionOptions -->[<code>HarvestDefinitionOptions</code>](content.md#harvestdefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 4 | 0 | <code>L2380</code> |
@@ -981,7 +975,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### I (50)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:ItemActionDefinition -->[<code>ItemActionDefinition</code>](content.md#itemactiondefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 0 | <code>L2211</code> |
 | <!-- ccb-lua-class-index:ItemActionDefinitionOptions -->[<code>ItemActionDefinitionOptions</code>](content.md#itemactiondefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 2 | 0 | <code>L2207</code> |
@@ -1038,7 +1032,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### J (2)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:JsonFlagDefinition -->[<code>JsonFlagDefinition</code>](content.md#jsonflagdefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 1 | <code>L6248</code> |
 | <!-- ccb-lua-class-index:JsonFlagDefinitionOptions -->[<code>JsonFlagDefinitionOptions</code>](content.md#jsonflagdefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 10 | 0 | <code>L6236</code> |
@@ -1047,7 +1041,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### L (4)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:LegacyHordeToken -->[<code>LegacyHordeToken</code>](services.md#legacyhordetoken) | [Domain Services (ccb.services)](services.md) | none | 8 | 0 | <code>L15912</code> |
 | <!-- ccb-lua-class-index:LimbScoreDefinition -->[<code>LimbScoreDefinition</code>](content.md#limbscoredefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 0 | <code>L3495</code> |
@@ -1058,7 +1052,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### M (65)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:MagazineWellDefinitionOptions -->[<code>MagazineWellDefinitionOptions</code>](content.md#magazinewelldefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | <code>ItemSizedPocketOptions</code> | 1 | 0 | <code>L1823</code> |
 | <!-- ccb-lua-class-index:MagicTypeDefinition -->[<code>MagicTypeDefinition</code>](content.md#magictypedefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 7 | <code>L4983</code> |
@@ -1130,7 +1124,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### N (14)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:NamedColorDefinition -->[<code>NamedColorDefinition</code>](content.md#namedcolordefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 0 | <code>L3467</code> |
 | <!-- ccb-lua-class-index:NamedColorDefinitionOptions -->[<code>NamedColorDefinitionOptions</code>](content.md#namedcolordefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 5 | 0 | <code>L3460</code> |
@@ -1151,7 +1145,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### O (41)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:OmtPlaceholderDefinition -->[<code>OmtPlaceholderDefinition</code>](content.md#omtplaceholderdefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 1 | <code>L5748</code> |
 | <!-- ccb-lua-class-index:OmtPlaceholderDefinitionOptions -->[<code>OmtPlaceholderDefinitionOptions</code>](content.md#omtplaceholderdefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 2 | 0 | <code>L5744</code> |
@@ -1199,7 +1193,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### P (35)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:PlantLifecycleDefinition -->[<code>PlantLifecycleDefinition</code>](content.md#plantlifecycledefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 2 | 0 | <code>L7017</code> |
 | <!-- ccb-lua-class-index:PlatformAvatarDeathPayload -->[<code>PlatformAvatarDeathPayload</code>](runtime-and-events.md#platformavatardeathpayload) | [Runtime and Event Payloads (ccb.runtime)](runtime-and-events.md) | none | 4 | 0 | <code>L12759</code> |
@@ -1241,7 +1235,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### R (53)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:RecipeBookOptions -->[<code>RecipeBookOptions</code>](class-index.md#recipebookoptions) | [Complete Class, Function & A–Z Index](class-index.md) | none | 2 | 0 | <code>L1975</code> |
 | <!-- ccb-lua-class-index:RecipeCategoryDefinition -->[<code>RecipeCategoryDefinition</code>](content.md#recipecategorydefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 1 | <code>L6413</code> |
@@ -1301,7 +1295,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### S (425)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:ScenarioDefinition -->[<code>ScenarioDefinition</code>](content.md#scenariodefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 8 | <code>L2243</code> |
 | <!-- ccb-lua-class-index:ScenarioDefinitionOptions -->[<code>ScenarioDefinitionOptions</code>](content.md#scenariodefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 24 | 0 | <code>L2215</code> |
@@ -1733,7 +1727,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### T (21)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:TechniqueDefinition -->[<code>TechniqueDefinition</code>](content.md#techniquedefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 12 | <code>L4404</code> |
 | <!-- ccb-lua-class-index:TechniqueDefinitionOptions -->[<code>TechniqueDefinitionOptions</code>](content.md#techniquedefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 44 | 0 | <code>L4269</code> |
@@ -1761,7 +1755,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### U (2)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:UnitValue -->[<code>UnitValue</code>](entrypoint-and-core.md#unitvalue) | [Entrypoint and Core Types](entrypoint-and-core.md) | none | 8 | 0 | <code>L412</code> |
 | <!-- ccb-lua-class-index:UpdateMapgenOptions -->[<code>UpdateMapgenOptions</code>](class-index.md#updatemapgenoptions) | [Complete Class, Function & A–Z Index](class-index.md) | none | 2 | 0 | <code>L11576</code> |
@@ -1770,7 +1764,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### V (31)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:VehicleColorPaletteDefinition -->[<code>VehicleColorPaletteDefinition</code>](content.md#vehiclecolorpalettedefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 1 | <code>L2283</code> |
 | <!-- ccb-lua-class-index:VehicleColorPaletteDefinitionOptions -->[<code>VehicleColorPaletteDefinitionOptions</code>](content.md#vehiclecolorpalettedefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 0 | <code>L2280</code> |
@@ -1808,7 +1802,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### W (24)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:WeakpointDefinitionOptions -->[<code>WeakpointDefinitionOptions</code>](content.md#weakpointdefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 5 | 0 | <code>L2678</code> |
 | <!-- ccb-lua-class-index:WeakpointEffectOptions -->[<code>WeakpointEffectOptions</code>](class-index.md#weakpointeffectoptions) | [Complete Class, Function & A–Z Index](class-index.md) | none | 10 | 0 | <code>L2685</code> |
@@ -1839,15 +1833,15 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 
 ### Z (3)
 
-| Class | Volume | Base | Fields | Functions | Source Line |
+| Type | Volume | Inherits | Fields | Functions | Source Line |
 | --- | --- | --- | --- | --- | --- |
 | <!-- ccb-lua-class-index:ZoneToken -->[<code>ZoneToken</code>](content.md#zonetoken) | [Content Definitions and Builders (ccb.content)](content.md) | none | 12 | 0 | <code>L15730</code> |
 | <!-- ccb-lua-class-index:ZoneTypeDefinition -->[<code>ZoneTypeDefinition</code>](content.md#zonetypedefinition) | [Content Definitions and Builders (ccb.content)](content.md) | none | 1 | 0 | <code>L4065</code> |
 | <!-- ccb-lua-class-index:ZoneTypeDefinitionOptions -->[<code>ZoneTypeDefinitionOptions</code>](content.md#zonetypedefinitionoptions) | [Content Definitions and Builders (ccb.content)](content.md) | none | 6 | 0 | <code>L4057</code> |
 
-## All Functions Index (Alphabetical) (2098)
+## All Functions (A–Z) (2098)
 
-**A–Z Jump:** [A](#func-az-A) · [B](#func-az-B) · [C](#func-az-C) · [D](#func-az-D) · [E](#func-az-E) · [F](#func-az-F) · [G](#func-az-G) · [H](#func-az-H) · [I](#func-az-I) · [J](#func-az-J) · [M](#func-az-M) · [N](#func-az-N) · [O](#func-az-O) · [P](#func-az-P) · [R](#func-az-R) · [S](#func-az-S) · [T](#func-az-T) · [V](#func-az-V) · [W](#func-az-W)
+**Jump A–Z:** [A](#func-az-A) · [B](#func-az-B) · [C](#func-az-C) · [D](#func-az-D) · [E](#func-az-E) · [F](#func-az-F) · [G](#func-az-G) · [H](#func-az-H) · [I](#func-az-I) · [J](#func-az-J) · [M](#func-az-M) · [N](#func-az-N) · [O](#func-az-O) · [P](#func-az-P) · [R](#func-az-R) · [S](#func-az-S) · [T](#func-az-T) · [V](#func-az-V) · [W](#func-az-W)
 
 <a id="func-az-A"></a>
 
@@ -4080,12 +4074,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 | <!-- ccb-lua-func-index:WoundFixDefinition.requires --><code>WoundFixDefinition:requires(id, count)</code> | [<code>WoundFixDefinition</code>](content.md#woundfixdefinition) | [Content Definitions and Builders (ccb.content)](content.md) | <code>WoundFixDefinition</code> | <code>L3094</code> |
 | <!-- ccb-lua-func-index:WoundFixDefinition.skill --><code>WoundFixDefinition:skill(id, level)</code> | [<code>WoundFixDefinition</code>](content.md#woundfixdefinition) | [Content Definitions and Builders (ccb.content)](content.md) | <code>WoundFixDefinition</code> | <code>L3079</code> |
 
-## Remaining Static Descriptor & Domain Helper Types
+## Config Option Tables & Helper Types
 
 ### AmmoAreaEffectOptions
 
 <!-- ccb-lua-class:AmmoAreaEffectOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3717</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3717)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3717</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3717)
 
 **Fields (9):**
 
@@ -4104,7 +4098,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### AmmoExplosionOptions
 
 <!-- ccb-lua-class:AmmoExplosionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3728</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3728)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3728</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3728)
 
 **Fields (5):**
 
@@ -4119,7 +4113,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### AmmoFieldBurstOptions
 
 <!-- ccb-lua-class:AmmoFieldBurstOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3695</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3695)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3695</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3695)
 
 **Fields (8):**
 
@@ -4137,7 +4131,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### AmmoOnHitOptions
 
 <!-- ccb-lua-class:AmmoOnHitOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3711</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3711)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3711</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3711)
 
 **Fields (4):**
 
@@ -4151,7 +4145,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### AmmoShrapnelOptions
 
 <!-- ccb-lua-class:AmmoShrapnelOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3735</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3735)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3735</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3735)
 
 **Fields (4):**
 
@@ -4165,7 +4159,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### AmmoSpellOptions
 
 <!-- ccb-lua-class:AmmoSpellOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3741</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3741)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3741</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3741)
 
 **Fields (2):**
 
@@ -4177,7 +4171,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### AmmoTrailOptions
 
 <!-- ccb-lua-class:AmmoTrailOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3705</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3705)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3705</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3705)
 
 **Fields (4):**
 
@@ -4191,7 +4185,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### BodyGraphPartOptions
 
 <!-- ccb-lua-class:BodyGraphPartOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3105)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3105)
 
 **Fields (5):**
 
@@ -4206,7 +4200,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### BodyPartHealthScaling
 
 <!-- ccb-lua-class:BodyPartHealthScaling -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2934</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2934)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2934</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2934)
 
 **Fields (5):**
 
@@ -4221,7 +4215,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### BodyPartHitEffect
 
 <!-- ccb-lua-class:BodyPartHitEffect -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2941</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2941)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2941</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2941)
 
 **Fields (13):**
 
@@ -4244,7 +4238,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### BookProficiencyOptions
 
 <!-- ccb-lua-class:BookProficiencyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1401</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1401)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1401</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1401)
 
 **Fields (5):**
 
@@ -4259,7 +4253,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ClimateStationOptions
 
 <!-- ccb-lua-class:ClimateStationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8112)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8112)
 
 **Fields (7):**
 
@@ -4276,7 +4270,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ClimbingAidAvailabilityOptions
 
 <!-- ccb-lua-class:ClimbingAidAvailabilityOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3884</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3884)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3884</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3884)
 
 **Fields (4):**
 
@@ -4290,7 +4284,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ClimbingAidCostOptions
 
 <!-- ccb-lua-class:ClimbingAidCostOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3901)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3901)
 
 **Fields (4):**
 
@@ -4304,7 +4298,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ClimbingAidDescentOptions
 
 <!-- ccb-lua-class:ClimbingAidDescentOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3890</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3890)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3890</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3890)
 
 **Fields (9):**
 
@@ -4323,7 +4317,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ClothingModifierOptions
 
 <!-- ccb-lua-class:ClothingModifierOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3526)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3526)
 
 **Fields (4):**
 
@@ -4337,7 +4331,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### EffectDeathChanceOptions
 
 <!-- ccb-lua-class:EffectDeathChanceOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2610</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2610)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2610</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2610)
 
 **Fields (4):**
 
@@ -4351,7 +4345,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### EffectLimbScoreOptions
 
 <!-- ccb-lua-class:EffectLimbScoreOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2659</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2659)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2659</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2659)
 
 **Fields (4):**
 
@@ -4365,7 +4359,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### EffectModifierOptions
 
 <!-- ccb-lua-class:EffectModifierOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2627</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2627)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2627</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2627)
 
 **Fields (4):**
 
@@ -4379,7 +4373,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### EffectVitaminOptions
 
 <!-- ccb-lua-class:EffectVitaminOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2643</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2643)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2643</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2643)
 
 **Fields (6):**
 
@@ -4395,7 +4389,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### EffectVitaminRate
 
 <!-- ccb-lua-class:EffectVitaminRate -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2639</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2639)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2639</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2639)
 
 **Fields (2):**
 
@@ -4407,7 +4401,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### EmissionProfile
 
 <!-- ccb-lua-class:EmissionProfile -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3331</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3331)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3331</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3331)
 
 **Fields (4):**
 
@@ -4421,7 +4415,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ExplosionLightDurationOptions
 
 <!-- ccb-lua-class:ExplosionLightDurationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3651)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3651</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3651)
 
 **Fields (4):**
 
@@ -4435,7 +4429,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ExplosionLightShockwaveOptions
 
 <!-- ccb-lua-class:ExplosionLightShockwaveOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3657</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3657)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3657</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3657)
 
 **Fields (4):**
 
@@ -4449,7 +4443,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ExplosionLightWaveOptions
 
 <!-- ccb-lua-class:ExplosionLightWaveOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3640</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3640)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3640</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3640)
 
 **Fields (9):**
 
@@ -4468,7 +4462,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### FieldEffectOptions
 
 <!-- ccb-lua-class:FieldEffectOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2748</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2748)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2748</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2748)
 
 **Fields (8):**
 
@@ -4486,7 +4480,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### FieldIntensityOptions
 
 <!-- ccb-lua-class:FieldIntensityOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2732</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2732)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2732</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2732)
 
 **Fields (14):**
 
@@ -4510,7 +4504,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### HarvestDropOptions
 
 <!-- ccb-lua-class:HarvestDropOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2386</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2386)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2386</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2386)
 
 **Fields (8):**
 
@@ -4528,7 +4522,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemActivationDamageOverTimeOptions
 
 <!-- ccb-lua-class:ItemActivationDamageOverTimeOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1642</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1642)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1642</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1642)
 
 **Fields (4):**
 
@@ -4542,7 +4536,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemActivationEffectOptions
 
 <!-- ccb-lua-class:ItemActivationEffectOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1636</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1636)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1636</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1636)
 
 **Fields (4):**
 
@@ -4556,7 +4550,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemActivationEffectsOptions
 
 <!-- ccb-lua-class:ItemActivationEffectsOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1648)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1648</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1648)
 
 **Fields (4):**
 
@@ -4570,7 +4564,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemCableLinkOptions
 
 <!-- ccb-lua-class:ItemCableLinkOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1688)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1688)
 
 **Fields (8):**
 
@@ -4588,7 +4582,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemChargedQualityOptions
 
 <!-- ccb-lua-class:ItemChargedQualityOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1114</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1114)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1114</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1114)
 
 **Fields (3):**
 
@@ -4601,7 +4595,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemConditionalName
 
 <!-- ccb-lua-class:ItemConditionalName -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1356</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1356)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1356</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1356)
 
 **Fields (4):**
 
@@ -4615,12 +4609,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemContainerPocketOptions
 
 <!-- ccb-lua-class:ItemContainerPocketOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1490</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1490) · **Inherits:** [<code>ItemSizedPocketOptions</code>](#itemsizedpocketoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1490</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1490) · **Inherits:** [<code>ItemSizedPocketOptions</code>](#itemsizedpocketoptions)
 
 ### ItemDamageEntry
 
 <!-- ccb-lua-class:ItemDamageEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1208</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1208)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1208</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1208)
 
 **Fields (7):**
 
@@ -4637,7 +4631,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemFaultGroupOptions
 
 <!-- ccb-lua-class:ItemFaultGroupOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1294</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1294)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1294</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1294)
 
 **Fields (3):**
 
@@ -4650,7 +4644,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemFileStoragePocketOptions
 
 <!-- ccb-lua-class:ItemFileStoragePocketOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1505</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1505) · **Inherits:** [<code>ItemSizedPocketOptions</code>](#itemsizedpocketoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1505</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1505) · **Inherits:** [<code>ItemSizedPocketOptions</code>](#itemsizedpocketoptions)
 
 **Fields (1):**
 
@@ -4661,7 +4655,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemFirestarterOptions
 
 <!-- ccb-lua-class:ItemFirestarterOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1719</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1719)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1719</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1719)
 
 **Fields (4):**
 
@@ -4675,7 +4669,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemGroupArtifactOptions
 
 <!-- ccb-lua-class:ItemGroupArtifactOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2829</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2829)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2829</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2829)
 
 **Fields (5):**
 
@@ -4690,7 +4684,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemGroupContentsEntry
 
 <!-- ccb-lua-class:ItemGroupContentsEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2825</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2825)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2825</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2825)
 
 **Fields (2):**
 
@@ -4702,7 +4696,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemGroupEntryOptions
 
 <!-- ccb-lua-class:ItemGroupEntryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2838</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2838)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2838</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2838)
 
 **Fields (23):**
 
@@ -4735,7 +4729,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemHealingOptions
 
 <!-- ccb-lua-class:ItemHealingOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1550</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1550)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1550</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1550)
 
 **Fields (15):**
 
@@ -4760,7 +4754,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemMagazinePocketOptions
 
 <!-- ccb-lua-class:ItemMagazinePocketOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1497</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1497) · **Inherits:** [<code>ItemPocketOptions</code>](#itempocketoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1497</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1497) · **Inherits:** [<code>ItemPocketOptions</code>](#itempocketoptions)
 
 **Fields (1):**
 
@@ -4771,7 +4765,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemMapRevealOptions
 
 <!-- ccb-lua-class:ItemMapRevealOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1523</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1523)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1523</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1523)
 
 **Fields (4):**
 
@@ -4785,7 +4779,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemMeasurementChanges
 
 <!-- ccb-lua-class:ItemMeasurementChanges -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1246</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1246)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1246</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1246)
 
 **Fields (6):**
 
@@ -4801,7 +4795,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemMeleeAccuracyOptions
 
 <!-- ccb-lua-class:ItemMeleeAccuracyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1119</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1119)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1119</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1119)
 
 **Fields (4):**
 
@@ -4815,7 +4809,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemMeleeDamageChanges
 
 <!-- ccb-lua-class:ItemMeleeDamageChanges -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1259</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1259)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1259</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1259)
 
 **Fields (2):**
 
@@ -4827,7 +4821,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemMigrationContentOptions
 
 <!-- ccb-lua-class:ItemMigrationContentOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4896</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4896)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4896</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4896)
 
 **Fields (2):**
 
@@ -4839,7 +4833,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemMonsterDeploymentOptions
 
 <!-- ccb-lua-class:ItemMonsterDeploymentOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1703</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1703)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1703</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1703)
 
 **Fields (9):**
 
@@ -4858,7 +4852,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemMountedChargeOptions
 
 <!-- ccb-lua-class:ItemMountedChargeOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1305</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1305)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1305</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1305)
 
 **Fields (4):**
 
@@ -4872,7 +4866,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemNumericAdjustment
 
 <!-- ccb-lua-class:ItemNumericAdjustment -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1242</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1242)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1242</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1242)
 
 **Fields (2):**
 
@@ -4884,7 +4878,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemPocketOptions
 
 <!-- ccb-lua-class:ItemPocketOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1459</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1459)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1459</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1459)
 
 **Fields (20):**
 
@@ -4914,7 +4908,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemSizedPocketOptions
 
 <!-- ccb-lua-class:ItemSizedPocketOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1481</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1481) · **Inherits:** [<code>ItemPocketOptions</code>](#itempocketoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1481</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1481) · **Inherits:** [<code>ItemPocketOptions</code>](#itempocketoptions)
 
 **Fields (7):**
 
@@ -4931,7 +4925,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemSpellUseOptions
 
 <!-- ccb-lua-class:ItemSpellUseOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1613</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1613)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1613</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1613)
 
 **Fields (6):**
 
@@ -4947,7 +4941,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemThrowCorrection
 
 <!-- ccb-lua-class:ItemThrowCorrection -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1222</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1222)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1222</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1222)
 
 **Fields (13):**
 
@@ -4970,7 +4964,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemTickMusicOptions
 
 <!-- ccb-lua-class:ItemTickMusicOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1789</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1789)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1789</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1789)
 
 **Fields (7):**
 
@@ -4987,7 +4981,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemTickSoundOptions
 
 <!-- ccb-lua-class:ItemTickSoundOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1777</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1777)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1777</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1777)
 
 **Fields (5):**
 
@@ -5002,7 +4996,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemTransformationOptions
 
 <!-- ccb-lua-class:ItemTransformationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1572</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1572)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1572</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1572)
 
 **Fields (9):**
 
@@ -5021,7 +5015,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemTrapPlacementOptions
 
 <!-- ccb-lua-class:ItemTrapPlacementOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1736</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1736) · **Inherits:** [<code>ItemTrapPlacementVariant</code>](#itemtrapplacementvariant)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1736</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1736) · **Inherits:** [<code>ItemTrapPlacementVariant</code>](#itemtrapplacementvariant)
 
 **Fields (7):**
 
@@ -5038,7 +5032,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemTrapPlacementVariant
 
 <!-- ccb-lua-class:ItemTrapPlacementVariant -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1730)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1730)
 
 **Fields (4):**
 
@@ -5052,7 +5046,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemUseActionOptions
 
 <!-- ccb-lua-class:ItemUseActionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1425</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1425)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1425</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1425)
 
 **Fields (2):**
 
@@ -5064,7 +5058,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemUseMessageOptions
 
 <!-- ccb-lua-class:ItemUseMessageOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1679</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1679)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1679</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1679)
 
 **Fields (2):**
 
@@ -5076,7 +5070,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemUseTransformationOptions
 
 <!-- ccb-lua-class:ItemUseTransformationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1583</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1583)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1583</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1583)
 
 **Fields (18):**
 
@@ -5104,7 +5098,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ItemUsedUpTreatment
 
 <!-- ccb-lua-class:ItemUsedUpTreatment -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1544</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1544)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1544</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1544)
 
 **Fields (4):**
 
@@ -5118,7 +5112,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MapgenPatchItemGroupOptions
 
 <!-- ccb-lua-class:MapgenPatchItemGroupOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13974</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13974)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13974</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13974)
 
 **Fields (2):**
 
@@ -5130,7 +5124,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MapgenPatchMonsterOptions
 
 <!-- ccb-lua-class:MapgenPatchMonsterOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13899</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13899)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13899</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13899)
 
 **Fields (4):**
 
@@ -5144,7 +5138,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MapgenPatchMonsterSpawnOptions
 
 <!-- ccb-lua-class:MapgenPatchMonsterSpawnOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13940</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13940)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13940</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13940)
 
 **Fields (2):**
 
@@ -5156,7 +5150,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MapgenPatchNpcOptions
 
 <!-- ccb-lua-class:MapgenPatchNpcOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13905</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13905)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13905</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13905)
 
 **Fields (3):**
 
@@ -5169,7 +5163,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MapgenPatchStampOptions
 
 <!-- ccb-lua-class:MapgenPatchStampOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13992)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13992)
 
 **Fields (2):**
 
@@ -5181,7 +5175,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MonsterGroupSpawnAmmo
 
 <!-- ccb-lua-class:MonsterGroupSpawnAmmo -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2299</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2299)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2299</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2299)
 
 **Fields (3):**
 
@@ -5194,7 +5188,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MonsterGroupSpawnOptions
 
 <!-- ccb-lua-class:MonsterGroupSpawnOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2304</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2304)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2304</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2304)
 
 **Fields (6):**
 
@@ -5210,7 +5204,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MonsterMeleeAttackDamage
 
 <!-- ccb-lua-class:MonsterMeleeAttackDamage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2474)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2474)
 
 **Fields (4):**
 
@@ -5224,7 +5218,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MonsterMeleeAttackOptions
 
 <!-- ccb-lua-class:MonsterMeleeAttackOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2480)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2480)
 
 **Fields (11):**
 
@@ -5245,7 +5239,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MonsterWeakpointFamilyOptions
 
 <!-- ccb-lua-class:MonsterWeakpointFamilyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3219</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3219)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3219</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3219)
 
 **Fields (3):**
 
@@ -5258,7 +5252,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MovementModeMessageOptions
 
 <!-- ccb-lua-class:MovementModeMessageOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5033</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5033)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5033</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5033)
 
 **Fields (3):**
 
@@ -5271,7 +5265,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### MutableOvermapSpecialTerrainOptions
 
 <!-- ccb-lua-class:MutableOvermapSpecialTerrainOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6649)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6649)
 
 **Fields (6):**
 
@@ -5287,7 +5281,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### NativeCharacterModifierOptions
 
 <!-- ccb-lua-class:NativeCharacterModifierOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7841)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7841)
 
 **Fields (14):**
 
@@ -5311,7 +5305,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### NestedMapgenOptions
 
 <!-- ccb-lua-class:NestedMapgenOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11567</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11567)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11567</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11567)
 
 **Fields (4):**
 
@@ -5325,7 +5319,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### NpcDistribution
 
 <!-- ccb-lua-class:NpcDistribution -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6545</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6545)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6545</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6545)
 
 **Fields (7):**
 
@@ -5342,7 +5336,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### NpcPriceRuleOptions
 
 <!-- ccb-lua-class:NpcPriceRuleOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6562</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6562)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6562</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6562)
 
 **Fields (9):**
 
@@ -5361,7 +5355,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### NpcShopGroupOptions
 
 <!-- ccb-lua-class:NpcShopGroupOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6554</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6554)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6554</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6554)
 
 **Fields (6):**
 
@@ -5377,7 +5371,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### OptionSliderLevel
 
 <!-- ccb-lua-class:OptionSliderLevel -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5678</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5678)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5678</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5678)
 
 **Fields (4):**
 
@@ -5391,7 +5385,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### OptionSliderOption
 
 <!-- ccb-lua-class:OptionSliderOption -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5673</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5673)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5673</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5673)
 
 **Fields (3):**
 
@@ -5404,7 +5398,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### OvermapSpecialConnectionOptions
 
 <!-- ccb-lua-class:OvermapSpecialConnectionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6657</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6657)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6657</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6657)
 
 **Fields (5):**
 
@@ -5419,7 +5413,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### OvermapSpecialTerrainOptions
 
 <!-- ccb-lua-class:OvermapSpecialTerrainOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6641</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6641)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6641</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6641)
 
 **Fields (6):**
 
@@ -5435,7 +5429,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### OvermapTerrainPatchOptions
 
 <!-- ccb-lua-class:OvermapTerrainPatchOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11544</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11544)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11544</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11544)
 
 **Fields (8):**
 
@@ -5453,7 +5447,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### OvermapVisionAppearanceOptions
 
 <!-- ccb-lua-class:OvermapVisionAppearanceOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3555</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3555)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3555</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3555)
 
 **Fields (4):**
 
@@ -5467,7 +5461,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### PlatformCanvasMouseState
 
 <!-- ccb-lua-class:PlatformCanvasMouseState -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13289)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13289)
 
 **Fields (7):**
 
@@ -5484,7 +5478,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### PlatformPurchasePetOptions
 
 <!-- ccb-lua-class:PlatformPurchasePetOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:12906</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12906)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:12906</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L12906)
 
 **Fields (4):**
 
@@ -5498,7 +5492,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### PlatformTaskHandlerRewriteInput
 
 <!-- ccb-lua-class:PlatformTaskHandlerRewriteInput -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13084</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13084)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13084</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13084)
 
 **Fields (5):**
 
@@ -5513,7 +5507,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### PlatformTaskHandlerRewriteOutput
 
 <!-- ccb-lua-class:PlatformTaskHandlerRewriteOutput -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13091</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13091)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13091</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13091)
 
 **Fields (5):**
 
@@ -5528,7 +5522,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ProfessionPatchOptions
 
 <!-- ccb-lua-class:ProfessionPatchOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7507</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7507)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7507</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7507)
 
 **Fields (3):**
 
@@ -5541,7 +5535,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeBookOptions
 
 <!-- ccb-lua-class:RecipeBookOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1975</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1975)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1975</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1975)
 
 **Fields (2):**
 
@@ -5553,7 +5547,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeCharacterResources
 
 <!-- ccb-lua-class:RecipeCharacterResources -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1846</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1846)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1846</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1846)
 
 **Fields (2):**
 
@@ -5565,7 +5559,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeComponentAlternative
 
 <!-- ccb-lua-class:RecipeComponentAlternative -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1881</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1881)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1881</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1881)
 
 **Fields (4):**
 
@@ -5579,7 +5573,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipePracticeOptions
 
 <!-- ccb-lua-class:RecipePracticeOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1841)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1841)
 
 **Fields (3):**
 
@@ -5592,7 +5586,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeProficiencyOptions
 
 <!-- ccb-lua-class:RecipeProficiencyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1963</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1963)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1963</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1963)
 
 **Fields (5):**
 
@@ -5607,7 +5601,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeStepBatchDiscount
 
 <!-- ccb-lua-class:RecipeStepBatchDiscount -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2000)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2000)
 
 **Fields (2):**
 
@@ -5619,7 +5613,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeStepBatchSetup
 
 <!-- ccb-lua-class:RecipeStepBatchSetup -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2004</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2004)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2004</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2004)
 
 **Fields (2):**
 
@@ -5631,7 +5625,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeStepOptions
 
 <!-- ccb-lua-class:RecipeStepOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2015</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2015)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2015</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2015)
 
 **Fields (12):**
 
@@ -5653,7 +5647,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeStepProficiency
 
 <!-- ccb-lua-class:RecipeStepProficiency -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2012</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2012) · **Inherits:** [<code>RecipeProficiencyOptions</code>](#recipeproficiencyoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2012</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2012) · **Inherits:** [<code>RecipeProficiencyOptions</code>](#recipeproficiencyoptions)
 
 **Fields (1):**
 
@@ -5664,7 +5658,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeStepRequirement
 
 <!-- ccb-lua-class:RecipeStepRequirement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2008)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2008)
 
 **Fields (2):**
 
@@ -5676,7 +5670,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RecipeToolAlternative
 
 <!-- ccb-lua-class:RecipeToolAlternative -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1922</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1922)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1922</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1922)
 
 **Fields (4):**
 
@@ -5690,7 +5684,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RegionSettingsConnectionOptions
 
 <!-- ccb-lua-class:RegionSettingsConnectionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5505</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5505)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5505</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5505)
 
 **Fields (6):**
 
@@ -5706,7 +5700,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RegionSettingsFeatureFlagOptions
 
 <!-- ccb-lua-class:RegionSettingsFeatureFlagOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5499)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5499)
 
 **Fields (4):**
 
@@ -5720,7 +5714,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RegionSettingsLakeAliasOptions
 
 <!-- ccb-lua-class:RegionSettingsLakeAliasOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5074</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5074)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5074</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5074)
 
 **Fields (3):**
 
@@ -5733,7 +5727,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RequirementAlternative
 
 <!-- ccb-lua-class:RequirementAlternative -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2107</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2107)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2107</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2107)
 
 **Fields (3):**
 
@@ -5746,7 +5740,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### RequirementQualityAlternative
 
 <!-- ccb-lua-class:RequirementQualityAlternative -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2112)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2112)
 
 **Fields (3):**
 
@@ -5759,7 +5753,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### ShopkeeperEntryOptions
 
 <!-- ccb-lua-class:ShopkeeperEntryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4943</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4943)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4943</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4943)
 
 **Fields (4):**
 
@@ -5773,7 +5767,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### SnippetEntryOptions
 
 <!-- ccb-lua-class:SnippetEntryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4174</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4174)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4174</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4174)
 
 **Fields (5):**
 
@@ -5788,7 +5782,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StartLocationTerrainOptions
 
 <!-- ccb-lua-class:StartLocationTerrainOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3848</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3848)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3848</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3848)
 
 **Fields (2):**
 
@@ -5800,7 +5794,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticAchievementOptions
 
 <!-- ccb-lua-class:StaticAchievementOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21473</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21473)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21473</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21473)
 
 **Fields (9):**
 
@@ -5819,7 +5813,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticAchievementRequirement
 
 <!-- ccb-lua-class:StaticAchievementRequirement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21461)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21461)
 
 **Fields (5):**
 
@@ -5834,7 +5828,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticAchievementTarget
 
 <!-- ccb-lua-class:StaticAchievementTarget -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21457</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21457)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21457</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21457)
 
 **Fields (2):**
 
@@ -5846,7 +5840,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticAchievementTimeLimit
 
 <!-- ccb-lua-class:StaticAchievementTimeLimit -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21468</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21468)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21468</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21468)
 
 **Fields (3):**
 
@@ -5859,7 +5853,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticAddictionTypeOptions
 
 <!-- ccb-lua-class:StaticAddictionTypeOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8338)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8338)
 
 **Fields (9):**
 
@@ -5878,7 +5872,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticArmorMaterial
 
 <!-- ccb-lua-class:StaticArmorMaterial -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9677</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9677)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9677</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9677)
 
 **Fields (4):**
 
@@ -5892,7 +5886,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticAsciiArtOptions
 
 <!-- ccb-lua-class:StaticAsciiArtOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8124</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8124)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8124</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8124)
 
 **Fields (2):**
 
@@ -5904,7 +5898,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticCityBuildingOptions
 
 <!-- ccb-lua-class:StaticCityBuildingOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8152</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8152)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8152</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8152)
 
 **Fields (8):**
 
@@ -5922,7 +5916,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticConstructionByproduct
 
 <!-- ccb-lua-class:StaticConstructionByproduct -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8626</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8626)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8626</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8626)
 
 **Fields (4):**
 
@@ -5936,7 +5930,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticConstructionOptions
 
 <!-- ccb-lua-class:StaticConstructionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8636</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8636)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8636</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8636)
 
 **Fields (26):**
 
@@ -5972,7 +5966,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticConstructionPreFlag
 
 <!-- ccb-lua-class:StaticConstructionPreFlag -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8632</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8632)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8632</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8632)
 
 **Fields (2):**
 
@@ -5984,7 +5978,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticConstructionQuality
 
 <!-- ccb-lua-class:StaticConstructionQuality -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8621</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8621)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8621</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8621)
 
 **Fields (3):**
 
@@ -5997,7 +5991,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticDirectionalOvermapMapgen
 
 <!-- ccb-lua-class:StaticDirectionalOvermapMapgen -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11508)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11508)
 
 **Fields (5):**
 
@@ -6012,7 +6006,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFaultDamageModifier
 
 <!-- ccb-lua-class:StaticFaultDamageModifier -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8461)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8461</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8461)
 
 **Fields (3):**
 
@@ -6025,7 +6019,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFaultFixInlineRequirement
 
 <!-- ccb-lua-class:StaticFaultFixInlineRequirement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8499)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8499)
 
 **Fields (3):**
 
@@ -6038,7 +6032,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFaultFixOptions
 
 <!-- ccb-lua-class:StaticFaultFixOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8504</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8504)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8504</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8504)
 
 **Fields (15):**
 
@@ -6063,7 +6057,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFaultFixRequirementRef
 
 <!-- ccb-lua-class:StaticFaultFixRequirementRef -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8495</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8495)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8495</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8495)
 
 **Fields (2):**
 
@@ -6075,7 +6069,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFaultOptions
 
 <!-- ccb-lua-class:StaticFaultOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8466</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8466)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8466</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8466)
 
 **Fields (23):**
 
@@ -6108,7 +6102,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFieldBash
 
 <!-- ccb-lua-class:StaticFieldBash -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8750</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8750) · **Inherits:** [<code>StaticTileBash</code>](#statictilebash)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8750</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8750) · **Inherits:** [<code>StaticTileBash</code>](#statictilebash)
 
 **Fields (1):**
 
@@ -6119,7 +6113,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFieldComplaint
 
 <!-- ccb-lua-class:StaticFieldComplaint -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8739</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8739)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8739</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8739)
 
 **Fields (4):**
 
@@ -6133,7 +6127,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFieldContactEffect
 
 <!-- ccb-lua-class:StaticFieldContactEffect -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8694</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8694)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8694</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8694)
 
 **Fields (16):**
 
@@ -6159,7 +6153,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFieldFireReaction
 
 <!-- ccb-lua-class:StaticFieldFireReaction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8745</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8745)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8745</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8745)
 
 **Fields (3):**
 
@@ -6172,7 +6166,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFieldImmunity
 
 <!-- ccb-lua-class:StaticFieldImmunity -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8688)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8688)
 
 **Fields (4):**
 
@@ -6186,7 +6180,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFieldImmunityResistance
 
 <!-- ccb-lua-class:StaticFieldImmunityResistance -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8680</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8680)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8680</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8680)
 
 **Fields (2):**
 
@@ -6198,7 +6192,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFieldImmunityWornFlag
 
 <!-- ccb-lua-class:StaticFieldImmunityWornFlag -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8684)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8684)
 
 **Fields (2):**
 
@@ -6210,7 +6204,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFieldLevel
 
 <!-- ccb-lua-class:StaticFieldLevel -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8712</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8712)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8712</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8712)
 
 **Fields (25):**
 
@@ -6245,7 +6239,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFieldTypeOptions
 
 <!-- ccb-lua-class:StaticFieldTypeOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8753)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8753)
 
 **Fields (37):**
 
@@ -6292,7 +6286,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFixedOvermapSpecialOptions
 
 <!-- ccb-lua-class:StaticFixedOvermapSpecialOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8162</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8162) · **Inherits:** [<code>StaticCityBuildingOptions</code>](#staticcitybuildingoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8162</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8162) · **Inherits:** [<code>StaticCityBuildingOptions</code>](#staticcitybuildingoptions)
 
 **Fields (3):**
 
@@ -6305,7 +6299,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticForestBiomeComponent
 
 <!-- ccb-lua-class:StaticForestBiomeComponent -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8043</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8043)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8043</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8043)
 
 **Fields (5):**
 
@@ -6320,7 +6314,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticForestBiomeMapgen
 
 <!-- ccb-lua-class:StaticForestBiomeMapgen -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8053</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8053)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8053</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8053)
 
 **Fields (11):**
 
@@ -6341,7 +6335,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticFurnitureOptions
 
 <!-- ccb-lua-class:StaticFurnitureOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9641</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9641) · **Inherits:** [<code>StaticMapTileOptions</code>](#staticmaptileoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9641</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9641) · **Inherits:** [<code>StaticMapTileOptions</code>](#staticmaptileoptions)
 
 **Fields (10):**
 
@@ -6361,7 +6355,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticHarvestChanges
 
 <!-- ccb-lua-class:StaticHarvestChanges -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8602</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8602)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8602</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8602)
 
 **Fields (1):**
 
@@ -6372,7 +6366,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticHarvestDrop
 
 <!-- ccb-lua-class:StaticHarvestDrop -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8592)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8592)
 
 **Fields (8):**
 
@@ -6390,7 +6384,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticHarvestOptions
 
 <!-- ccb-lua-class:StaticHarvestOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8605</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8605)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8605</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8605)
 
 **Fields (8):**
 
@@ -6408,7 +6402,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticHealingByproduct
 
 <!-- ccb-lua-class:StaticHealingByproduct -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21631</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21631)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21631</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21631)
 
 **Fields (4):**
 
@@ -6422,7 +6416,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemAddiction
 
 <!-- ccb-lua-class:StaticItemAddiction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9727</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9727)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9727</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9727)
 
 **Fields (2):**
 
@@ -6434,7 +6428,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemAdditions
 
 <!-- ccb-lua-class:StaticItemAdditions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9928</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9928)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9928</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9928)
 
 **Fields (13):**
 
@@ -6457,7 +6451,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemAmmunition
 
 <!-- ccb-lua-class:StaticItemAmmunition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9830)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9830)
 
 **Fields (20):**
 
@@ -6487,7 +6481,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemArmor
 
 <!-- ccb-lua-class:StaticItemArmor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9704</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9704)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9704</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9704)
 
 **Fields (11):**
 
@@ -6508,7 +6502,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemArmorPortion
 
 <!-- ccb-lua-class:StaticItemArmorPortion -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9683</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9683)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9683</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9683)
 
 **Fields (19):**
 
@@ -6537,7 +6531,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemBarrelDamage
 
 <!-- ccb-lua-class:StaticItemBarrelDamage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9810</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9810)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9810</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9810)
 
 **Fields (2):**
 
@@ -6549,7 +6543,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemBarrelDispersion
 
 <!-- ccb-lua-class:StaticItemBarrelDispersion -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9826)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9826)
 
 **Fields (2):**
 
@@ -6561,7 +6555,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemBlast
 
 <!-- ccb-lua-class:StaticItemBlast -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21607</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21607)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21607</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21607)
 
 **Fields (6):**
 
@@ -6577,7 +6571,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemComestible
 
 <!-- ccb-lua-class:StaticItemComestible -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9742</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9742)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9742</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9742)
 
 **Fields (27):**
 
@@ -6614,7 +6608,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemContamination
 
 <!-- ccb-lua-class:StaticItemContamination -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9731</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9731)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9731</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9731)
 
 **Fields (2):**
 
@@ -6626,7 +6620,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemDamageUnit
 
 <!-- ccb-lua-class:StaticItemDamageUnit -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9814</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9814)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9814</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9814)
 
 **Fields (8):**
 
@@ -6644,7 +6638,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemFault
 
 <!-- ccb-lua-class:StaticItemFault -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10001</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10001)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10001</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10001)
 
 **Fields (6):**
 
@@ -6660,7 +6654,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemFermentation
 
 <!-- ccb-lua-class:StaticItemFermentation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10014</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10014)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10014</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10014)
 
 **Fields (2):**
 
@@ -6672,7 +6666,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemFiringRequirement
 
 <!-- ccb-lua-class:StaticItemFiringRequirement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9872)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9872)
 
 **Fields (2):**
 
@@ -6684,7 +6678,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemGun
 
 <!-- ccb-lua-class:StaticItemGun -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9876</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9876)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9876</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9876)
 
 **Fields (50):**
 
@@ -6744,7 +6738,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemGunModLocation
 
 <!-- ccb-lua-class:StaticItemGunModLocation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9868)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9868)
 
 **Fields (2):**
 
@@ -6756,7 +6750,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemGunMode
 
 <!-- ccb-lua-class:StaticItemGunMode -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9861</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9861)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9861</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9861)
 
 **Fields (5):**
 
@@ -6771,7 +6765,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemInheritance
 
 <!-- ccb-lua-class:StaticItemInheritance -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9995</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9995)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9995</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9995)
 
 **Fields (4):**
 
@@ -6785,7 +6779,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemMagazine
 
 <!-- ccb-lua-class:StaticItemMagazine -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9852</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9852)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9852</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9852)
 
 **Fields (7):**
 
@@ -6802,7 +6796,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemMaterial
 
 <!-- ccb-lua-class:StaticItemMaterial -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9673</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9673)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9673</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9673)
 
 **Fields (2):**
 
@@ -6814,7 +6808,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemMemoryCard
 
 <!-- ccb-lua-class:StaticItemMemoryCard -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10029</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10029)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10029</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10029)
 
 **Fields (6):**
 
@@ -6830,7 +6824,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemOffsets
 
 <!-- ccb-lua-class:StaticItemOffsets -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9977</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9977)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9977</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9977)
 
 **Fields (16):**
 
@@ -6856,7 +6850,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemOptions
 
 <!-- ccb-lua-class:StaticItemOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10041</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10041)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10041</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10041)
 
 **Fields (92):**
 
@@ -6958,7 +6952,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemPetEquipment
 
 <!-- ccb-lua-class:StaticItemPetEquipment -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10018</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10018)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10018</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10018)
 
 **Fields (9):**
 
@@ -6977,7 +6971,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemPocket
 
 <!-- ccb-lua-class:StaticItemPocket -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9771</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9771)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9771</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9771)
 
 **Fields (37):**
 
@@ -7024,7 +7018,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemPocketActivityNoise
 
 <!-- ccb-lua-class:StaticItemPocketActivityNoise -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9735</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9735)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9735</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9735)
 
 **Fields (2):**
 
@@ -7036,7 +7030,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemPocketSealedData
 
 <!-- ccb-lua-class:StaticItemPocketSealedData -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9739</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9739)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9739</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9739)
 
 **Fields (1):**
 
@@ -7047,7 +7041,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemQuality
 
 <!-- ccb-lua-class:StaticItemQuality -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10009</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10009)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10009</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10009)
 
 **Fields (3):**
 
@@ -7060,7 +7054,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemRemovals
 
 <!-- ccb-lua-class:StaticItemRemovals -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9943</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9943)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9943</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9943)
 
 **Fields (6):**
 
@@ -7076,7 +7070,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemRotSpawn
 
 <!-- ccb-lua-class:StaticItemRotSpawn -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9721</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9721)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9721</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9721)
 
 **Fields (4):**
 
@@ -7090,7 +7084,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemScales
 
 <!-- ccb-lua-class:StaticItemScales -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9951</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9951)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9951</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9951)
 
 **Fields (24):**
 
@@ -7124,7 +7118,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemShrapnel
 
 <!-- ccb-lua-class:StaticItemShrapnel -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21601</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21601)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21601</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21601)
 
 **Fields (4):**
 
@@ -7138,7 +7132,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemSnippetEntry
 
 <!-- ccb-lua-class:StaticItemSnippetEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10037</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10037)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10037</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10037)
 
 **Fields (2):**
 
@@ -7150,7 +7144,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemTransformation
 
 <!-- ccb-lua-class:StaticItemTransformation -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21569</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21569)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21569</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21569)
 
 **Fields (9):**
 
@@ -7169,7 +7163,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticItemVitamin
 
 <!-- ccb-lua-class:StaticItemVitamin -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9717</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9717)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9717</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9717)
 
 **Fields (2):**
 
@@ -7181,7 +7175,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapTileOptions
 
 <!-- ccb-lua-class:StaticMapTileOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9572</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9572)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9572</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9572)
 
 **Fields (43):**
 
@@ -7234,12 +7228,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenAreaPlacement
 
 <!-- ccb-lua-class:StaticMapgenAreaPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11347</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11347) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11347</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11347) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenComputer
 
 <!-- ccb-lua-class:StaticMapgenComputer -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11286</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11286) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11286</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11286) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (9):**
 
@@ -7258,7 +7252,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenComputerMenuOption
 
 <!-- ccb-lua-class:StaticMapgenComputerMenuOption -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11281)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11281)
 
 **Fields (3):**
 
@@ -7271,12 +7265,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenComputerPlacement
 
 <!-- ccb-lua-class:StaticMapgenComputerPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11297</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11297) · **Inherits:** [<code>StaticMapgenComputer</code>](#staticmapgencomputer), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11297</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11297) · **Inherits:** [<code>StaticMapgenComputer</code>](#staticmapgencomputer), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenCorpse
 
 <!-- ccb-lua-class:StaticMapgenCorpse -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11328</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11328) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11328</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11328) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (2):**
 
@@ -7288,12 +7282,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenCorpsePlacement
 
 <!-- ccb-lua-class:StaticMapgenCorpsePlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11332</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11332) · **Inherits:** [<code>StaticMapgenCorpse</code>](#staticmapgencorpse), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11332</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11332) · **Inherits:** [<code>StaticMapgenCorpse</code>](#staticmapgencorpse), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenDistribution
 
 <!-- ccb-lua-class:StaticMapgenDistribution -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11128</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11128)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11128</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11128)
 
 **Fields (1):**
 
@@ -7304,7 +7298,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenField
 
 <!-- ccb-lua-class:StaticMapgenField -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11237</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11237) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11237</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11237) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (5):**
 
@@ -7319,12 +7313,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenFieldPlacement
 
 <!-- ccb-lua-class:StaticMapgenFieldPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11244</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11244) · **Inherits:** [<code>StaticMapgenField</code>](#staticmapgenfield), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11244</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11244) · **Inherits:** [<code>StaticMapgenField</code>](#staticmapgenfield), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenFuelPump
 
 <!-- ccb-lua-class:StaticMapgenFuelPump -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11315</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11315) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11315</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11315) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (2):**
 
@@ -7336,12 +7330,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenFuelPumpPlacement
 
 <!-- ccb-lua-class:StaticMapgenFuelPumpPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11319</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11319) · **Inherits:** [<code>StaticMapgenFuelPump</code>](#staticmapgenfuelpump), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11319</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11319) · **Inherits:** [<code>StaticMapgenFuelPump</code>](#staticmapgenfuelpump), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenGlobalWeight
 
 <!-- ccb-lua-class:StaticMapgenGlobalWeight -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11489)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11489)
 
 **Fields (2):**
 
@@ -7353,7 +7347,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenGlyphChoice
 
 <!-- ccb-lua-class:StaticMapgenGlyphChoice -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11395</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11395)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11395</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11395)
 
 **Fields (2):**
 
@@ -7365,7 +7359,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenGlyphMapping
 
 <!-- ccb-lua-class:StaticMapgenGlyphMapping -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11401</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11401)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11401</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11401)
 
 **Fields (9):**
 
@@ -7384,12 +7378,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenGraffitiPlacement
 
 <!-- ccb-lua-class:StaticMapgenGraffitiPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11263</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11263) · **Inherits:** [<code>StaticMapgenInscription</code>](#staticmapgeninscription), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11263</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11263) · **Inherits:** [<code>StaticMapgenInscription</code>](#staticmapgeninscription), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenIdPlacement
 
 <!-- ccb-lua-class:StaticMapgenIdPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11278</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11278) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11278</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11278) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 **Fields (1):**
 
@@ -7400,7 +7394,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenInlineItemGroup
 
 <!-- ccb-lua-class:StaticMapgenInlineItemGroup -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11162</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11162)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11162</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11162)
 
 **Fields (2):**
 
@@ -7412,7 +7406,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenInlineItemGroupEntry
 
 <!-- ccb-lua-class:StaticMapgenInlineItemGroupEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11151</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11151)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11151</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11151)
 
 **Fields (9):**
 
@@ -7431,7 +7425,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenInscription
 
 <!-- ccb-lua-class:StaticMapgenInscription -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11254</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11254) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11254</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11254) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (2):**
 
@@ -7443,17 +7437,17 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenItemGroupPlacement
 
 <!-- ccb-lua-class:StaticMapgenItemGroupPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11171) · **Inherits:** [<code>StaticOvermapMapgenItemGroup</code>](#staticovermapmapgenitemgroup), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11171) · **Inherits:** [<code>StaticOvermapMapgenItemGroup</code>](#staticovermapmapgenitemgroup), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenItemPlacement
 
 <!-- ccb-lua-class:StaticMapgenItemPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11181</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11181) · **Inherits:** [<code>StaticMapgenItemSpawn</code>](#staticmapgenitemspawn), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11181</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11181) · **Inherits:** [<code>StaticMapgenItemSpawn</code>](#staticmapgenitemspawn), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenItemSpawn
 
 <!-- ccb-lua-class:StaticMapgenItemSpawn -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11173</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11173) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11173</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11173) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (6):**
 
@@ -7469,7 +7463,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenLiquid
 
 <!-- ccb-lua-class:StaticMapgenLiquid -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11308</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11308) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11308</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11308) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (3):**
 
@@ -7482,12 +7476,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenLiquidPlacement
 
 <!-- ccb-lua-class:StaticMapgenLiquidPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11313</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11313) · **Inherits:** [<code>StaticMapgenLiquid</code>](#staticmapgenliquid), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11313</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11313) · **Inherits:** [<code>StaticMapgenLiquid</code>](#staticmapgenliquid), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenLootPlacement
 
 <!-- ccb-lua-class:StaticMapgenLootPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11183</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11183) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11183</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11183) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 **Fields (6):**
 
@@ -7503,7 +7497,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenMonster
 
 <!-- ccb-lua-class:StaticMapgenMonster -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11210</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11210) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11210</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11210) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (13):**
 
@@ -7526,7 +7520,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenMonsterAmmo
 
 <!-- ccb-lua-class:StaticMapgenMonsterAmmo -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11202</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11202)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11202</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11202)
 
 **Fields (2):**
 
@@ -7538,7 +7532,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenMonsterChoice
 
 <!-- ccb-lua-class:StaticMapgenMonsterChoice -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11198</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11198)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11198</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11198)
 
 **Fields (2):**
 
@@ -7550,7 +7544,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenMonsterGroup
 
 <!-- ccb-lua-class:StaticMapgenMonsterGroup -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11191</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11191) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11191</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11191) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (3):**
 
@@ -7563,17 +7557,17 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenMonsterGroupPlacement
 
 <!-- ccb-lua-class:StaticMapgenMonsterGroupPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11196</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11196) · **Inherits:** [<code>StaticMapgenMonsterGroup</code>](#staticmapgenmonstergroup), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11196</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11196) · **Inherits:** [<code>StaticMapgenMonsterGroup</code>](#staticmapgenmonstergroup), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenMonsterPlacement
 
 <!-- ccb-lua-class:StaticMapgenMonsterPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11225</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11225) · **Inherits:** [<code>StaticMapgenMonster</code>](#staticmapgenmonster), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11225</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11225) · **Inherits:** [<code>StaticMapgenMonster</code>](#staticmapgenmonster), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenNestedChoice
 
 <!-- ccb-lua-class:StaticMapgenNestedChoice -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11370)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11370)
 
 **Fields (2):**
 
@@ -7585,7 +7579,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenNestedOptions
 
 <!-- ccb-lua-class:StaticMapgenNestedOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11378</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11378)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11378</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11378)
 
 **Fields (10):**
 
@@ -7605,7 +7599,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenNestedPlacement
 
 <!-- ccb-lua-class:StaticMapgenNestedPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11390</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11390) · **Inherits:** [<code>StaticMapgenNestedOptions</code>](#staticmapgennestedoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11390</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11390) · **Inherits:** [<code>StaticMapgenNestedOptions</code>](#staticmapgennestedoptions)
 
 **Fields (3):**
 
@@ -7618,7 +7612,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenNpc
 
 <!-- ccb-lua-class:StaticMapgenNpc -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11246</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11246) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11246</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11246) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (4):**
 
@@ -7632,12 +7626,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenNpcPlacement
 
 <!-- ccb-lua-class:StaticMapgenNpcPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11252</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11252) · **Inherits:** [<code>StaticMapgenNpc</code>](#staticmapgennpc), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11252</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11252) · **Inherits:** [<code>StaticMapgenNpc</code>](#staticmapgennpc), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenNpcRemoval
 
 <!-- ccb-lua-class:StaticMapgenNpcRemoval -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11352</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11352) · **Inherits:** [<code>StaticMapgenAreaPlacement</code>](#staticmapgenareaplacement)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11352</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11352) · **Inherits:** [<code>StaticMapgenAreaPlacement</code>](#staticmapgenareaplacement)
 
 **Fields (2):**
 
@@ -7649,7 +7643,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenPaletteLayout
 
 <!-- ccb-lua-class:StaticMapgenPaletteLayout -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11412)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11412)
 
 **Fields (27):**
 
@@ -7686,7 +7680,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenPaletteOptions
 
 <!-- ccb-lua-class:StaticMapgenPaletteOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11480)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11480</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11480)
 
 **Fields (3):**
 
@@ -7699,7 +7693,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenParameter
 
 <!-- ccb-lua-class:StaticMapgenParameter -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11138</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11138)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11138</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11138)
 
 **Fields (3):**
 
@@ -7712,7 +7706,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenParameterRef
 
 <!-- ccb-lua-class:StaticMapgenParameterRef -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11120</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11120)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11120</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11120)
 
 **Fields (2):**
 
@@ -7724,7 +7718,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenPatrolPoint
 
 <!-- ccb-lua-class:StaticMapgenPatrolPoint -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11206)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11206)
 
 **Fields (2):**
 
@@ -7736,7 +7730,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenPlacementOptions
 
 <!-- ccb-lua-class:StaticMapgenPlacementOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11143</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11143)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11143</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11143)
 
 **Fields (1):**
 
@@ -7747,7 +7741,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenPosition
 
 <!-- ccb-lua-class:StaticMapgenPosition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11146</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11146)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11146</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11146)
 
 **Fields (3):**
 
@@ -7760,7 +7754,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenPositionMarker
 
 <!-- ccb-lua-class:StaticMapgenPositionMarker -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11356</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11356) · **Inherits:** [<code>StaticMapgenAreaPlacement</code>](#staticmapgenareaplacement)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11356</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11356) · **Inherits:** [<code>StaticMapgenAreaPlacement</code>](#staticmapgenareaplacement)
 
 **Fields (1):**
 
@@ -7771,7 +7765,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenRubble
 
 <!-- ccb-lua-class:StaticMapgenRubble -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11334</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11334) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11334</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11334) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (4):**
 
@@ -7785,12 +7779,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenRubblePlacement
 
 <!-- ccb-lua-class:StaticMapgenRubblePlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11340</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11340) · **Inherits:** [<code>StaticMapgenRubble</code>](#staticmapgenrubble), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11340</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11340) · **Inherits:** [<code>StaticMapgenRubble</code>](#staticmapgenrubble), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenSealedItem
 
 <!-- ccb-lua-class:StaticMapgenSealedItem -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11321</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11321) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11321</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11321) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (5):**
 
@@ -7805,7 +7799,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenSign
 
 <!-- ccb-lua-class:StaticMapgenSign -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11258</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11258) · **Inherits:** [<code>StaticMapgenInscription</code>](#staticmapgeninscription)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11258</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11258) · **Inherits:** [<code>StaticMapgenInscription</code>](#staticmapgeninscription)
 
 **Fields (1):**
 
@@ -7816,12 +7810,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenSignPlacement
 
 <!-- ccb-lua-class:StaticMapgenSignPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11261</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11261) · **Inherits:** [<code>StaticMapgenSign</code>](#staticmapgensign), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11261</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11261) · **Inherits:** [<code>StaticMapgenSign</code>](#staticmapgensign), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenSwitch
 
 <!-- ccb-lua-class:StaticMapgenSwitch -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11131</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11131)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11131</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11131)
 
 **Fields (2):**
 
@@ -7833,7 +7827,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenTerrainMatcher
 
 <!-- ccb-lua-class:StaticMapgenTerrainMatcher -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11374</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11374)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11374</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11374)
 
 **Fields (2):**
 
@@ -7845,7 +7839,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenTileEdit
 
 <!-- ccb-lua-class:StaticMapgenTileEdit -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11361</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11361) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11361</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11361) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 **Fields (7):**
 
@@ -7862,7 +7856,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenToilet
 
 <!-- ccb-lua-class:StaticMapgenToilet -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11273) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11273) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (1):**
 
@@ -7873,12 +7867,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenToiletPlacement
 
 <!-- ccb-lua-class:StaticMapgenToiletPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11276</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11276) · **Inherits:** [<code>StaticMapgenToilet</code>](#staticmapgentoilet), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11276</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11276) · **Inherits:** [<code>StaticMapgenToilet</code>](#staticmapgentoilet), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenTransform
 
 <!-- ccb-lua-class:StaticMapgenTransform -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11342</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11342) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11342</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11342) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (1):**
 
@@ -7889,12 +7883,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenTransformPlacement
 
 <!-- ccb-lua-class:StaticMapgenTransformPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11345</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11345) · **Inherits:** [<code>StaticMapgenTransform</code>](#staticmapgentransform), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11345</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11345) · **Inherits:** [<code>StaticMapgenTransform</code>](#staticmapgentransform), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenValueChoice
 
 <!-- ccb-lua-class:StaticMapgenValueChoice -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11124</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11124)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11124</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11124)
 
 **Fields (2):**
 
@@ -7906,7 +7900,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenVehicle
 
 <!-- ccb-lua-class:StaticMapgenVehicle -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11227</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11227) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11227</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11227) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (6):**
 
@@ -7922,12 +7916,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenVehiclePlacement
 
 <!-- ccb-lua-class:StaticMapgenVehiclePlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11235</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11235) · **Inherits:** [<code>StaticMapgenVehicle</code>](#staticmapgenvehicle), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11235</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11235) · **Inherits:** [<code>StaticMapgenVehicle</code>](#staticmapgenvehicle), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenVehicleRemoval
 
 <!-- ccb-lua-class:StaticMapgenVehicleRemoval -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11349</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11349) · **Inherits:** [<code>StaticMapgenAreaPlacement</code>](#staticmapgenareaplacement)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11349</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11349) · **Inherits:** [<code>StaticMapgenAreaPlacement</code>](#staticmapgenareaplacement)
 
 **Fields (1):**
 
@@ -7938,7 +7932,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenVendingMachine
 
 <!-- ccb-lua-class:StaticMapgenVendingMachine -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11299</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11299) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11299</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11299) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (5):**
 
@@ -7953,12 +7947,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenVendingPlacement
 
 <!-- ccb-lua-class:StaticMapgenVendingPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11306</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11306) · **Inherits:** [<code>StaticMapgenVendingMachine</code>](#staticmapgenvendingmachine), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11306</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11306) · **Inherits:** [<code>StaticMapgenVendingMachine</code>](#staticmapgenvendingmachine), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMapgenZone
 
 <!-- ccb-lua-class:StaticMapgenZone -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11265</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11265) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11265</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11265) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (4):**
 
@@ -7972,12 +7966,12 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMapgenZonePlacement
 
 <!-- ccb-lua-class:StaticMapgenZonePlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11271) · **Inherits:** [<code>StaticMapgenZone</code>](#staticmapgenzone), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11271) · **Inherits:** [<code>StaticMapgenZone</code>](#staticmapgenzone), [<code>StaticMapgenPosition</code>](#staticmapgenposition)
 
 ### StaticMartialArtAutolearnSkill
 
 <!-- ccb-lua-class:StaticMartialArtAutolearnSkill -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21354)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21354)
 
 **Fields (5):**
 
@@ -7992,7 +7986,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMartialArtBonus
 
 <!-- ccb-lua-class:StaticMartialArtBonus -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21361</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21361)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21361</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21361)
 
 **Fields (5):**
 
@@ -8007,7 +8001,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMartialArtBuff
 
 <!-- ccb-lua-class:StaticMartialArtBuff -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21378</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21378)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21378</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21378)
 
 **Fields (30):**
 
@@ -8047,7 +8041,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMartialArtModifySet
 
 <!-- ccb-lua-class:StaticMartialArtModifySet -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21410</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21410)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21410</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21410)
 
 **Fields (3):**
 
@@ -8060,7 +8054,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMartialArtOptions
 
 <!-- ccb-lua-class:StaticMartialArtOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21415</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21415)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21415</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21415)
 
 **Fields (36):**
 
@@ -8106,7 +8100,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMartialArtSkillRequirement
 
 <!-- ccb-lua-class:StaticMartialArtSkillRequirement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21368</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21368)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21368</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21368)
 
 **Fields (3):**
 
@@ -8119,7 +8113,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMartialArtWeaponDamageRequirement
 
 <!-- ccb-lua-class:StaticMartialArtWeaponDamageRequirement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21373)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21373)
 
 **Fields (3):**
 
@@ -8132,7 +8126,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMissionHandlerStep
 
 <!-- ccb-lua-class:StaticMissionHandlerStep -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9162</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9162)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9162</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9162)
 
 **Fields (1):**
 
@@ -8143,7 +8137,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMissionItemReward
 
 <!-- ccb-lua-class:StaticMissionItemReward -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9155</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9155)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9155</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9155)
 
 **Fields (5):**
 
@@ -8158,7 +8152,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMissionMapUpdate
 
 <!-- ccb-lua-class:StaticMissionMapUpdate -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9150)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9150)
 
 **Fields (3):**
 
@@ -8171,7 +8165,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMissionOptions
 
 <!-- ccb-lua-class:StaticMissionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9175)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9175)
 
 **Fields (30):**
 
@@ -8211,7 +8205,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMissionPhase
 
 <!-- ccb-lua-class:StaticMissionPhase -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9165</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9165)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9165</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9165)
 
 **Fields (8):**
 
@@ -8229,7 +8223,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMissionTarget
 
 <!-- ccb-lua-class:StaticMissionTarget -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9136)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9136)
 
 **Fields (12):**
 
@@ -8251,7 +8245,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterAdditions
 
 <!-- ccb-lua-class:StaticMonsterAdditions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10858</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10858) · **Inherits:** [<code>StaticMonsterTraits</code>](#staticmonstertraits)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10858</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10858) · **Inherits:** [<code>StaticMonsterTraits</code>](#staticmonstertraits)
 
 **Fields (3):**
 
@@ -8264,7 +8258,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterAttackEffect
 
 <!-- ccb-lua-class:StaticMonsterAttackEffect -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10980</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10980)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10980</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10980)
 
 **Fields (8):**
 
@@ -8282,7 +8276,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterAttackOverride
 
 <!-- ccb-lua-class:StaticMonsterAttackOverride -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10770</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10770)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10770</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10770)
 
 **Fields (58):**
 
@@ -8350,7 +8344,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterAttackReference
 
 <!-- ccb-lua-class:StaticMonsterAttackReference -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10729</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10729)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10729</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10729)
 
 **Fields (2):**
 
@@ -8362,7 +8356,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterBiosignature
 
 <!-- ccb-lua-class:StaticMonsterBiosignature -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10913)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10913)
 
 **Fields (2):**
 
@@ -8374,7 +8368,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterBlock
 
 <!-- ccb-lua-class:StaticMonsterBlock -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10917</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10917)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10917</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10917)
 
 **Fields (4):**
 
@@ -8388,7 +8382,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterDeath
 
 <!-- ccb-lua-class:StaticMonsterDeath -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10953</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10953)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10953</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10953)
 
 **Fields (2):**
 
@@ -8400,7 +8394,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterDeathOutcome
 
 <!-- ccb-lua-class:StaticMonsterDeathOutcome -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10947</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10947)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10947</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10947)
 
 **Fields (4):**
 
@@ -8414,7 +8408,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterDrop
 
 <!-- ccb-lua-class:StaticMonsterDrop -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10962</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10962)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10962</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10962)
 
 **Fields (6):**
 
@@ -8430,7 +8424,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterDropGroup
 
 <!-- ccb-lua-class:StaticMonsterDropGroup -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10974</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10974)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10974</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10974)
 
 **Fields (4):**
 
@@ -8444,7 +8438,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterEmission
 
 <!-- ccb-lua-class:StaticMonsterEmission -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10990</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10990)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10990</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10990)
 
 **Fields (2):**
 
@@ -8456,7 +8450,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterFactionOptions
 
 <!-- ccb-lua-class:StaticMonsterFactionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8426) · **Inherits:** [<code>StaticMonsterFactionRelations</code>](#staticmonsterfactionrelations)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8426) · **Inherits:** [<code>StaticMonsterFactionRelations</code>](#staticmonsterfactionrelations)
 
 **Fields (5):**
 
@@ -8471,7 +8465,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterFactionRelations
 
 <!-- ccb-lua-class:StaticMonsterFactionRelations -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8420</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8420)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8420</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8420)
 
 **Fields (4):**
 
@@ -8485,7 +8479,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterGrabSettings
 
 <!-- ccb-lua-class:StaticMonsterGrabSettings -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10733</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10733)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10733</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10733)
 
 **Fields (10):**
 
@@ -8505,7 +8499,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterGunAttack
 
 <!-- ccb-lua-class:StaticMonsterGunAttack -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10745</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10745)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10745</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10745)
 
 **Fields (23):**
 
@@ -8538,7 +8532,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterInheritance
 
 <!-- ccb-lua-class:StaticMonsterInheritance -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10887</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10887)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10887</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10887)
 
 **Fields (4):**
 
@@ -8552,7 +8546,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterMountItems
 
 <!-- ccb-lua-class:StaticMonsterMountItems -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10994</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10994)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10994</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10994)
 
 **Fields (3):**
 
@@ -8565,7 +8559,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterMoveSkills
 
 <!-- ccb-lua-class:StaticMonsterMoveSkills -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10836</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10836)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10836</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10836)
 
 **Fields (3):**
 
@@ -8578,7 +8572,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterOffspring
 
 <!-- ccb-lua-class:StaticMonsterOffspring -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10902</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10902)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10902</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10902)
 
 **Fields (4):**
 
@@ -8592,7 +8586,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterOptions
 
 <!-- ccb-lua-class:StaticMonsterOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11004</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11004) · **Inherits:** [<code>StaticMonsterTraits</code>](#staticmonstertraits)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11004</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11004) · **Inherits:** [<code>StaticMonsterTraits</code>](#staticmonstertraits)
 
 **Fields (83):**
 
@@ -8685,7 +8679,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterPathing
 
 <!-- ccb-lua-class:StaticMonsterPathing -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10923</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10923)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10923</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10923)
 
 **Fields (8):**
 
@@ -8703,7 +8697,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterPet
 
 <!-- ccb-lua-class:StaticMonsterPet -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10933</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10933)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10933</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10933)
 
 **Fields (3):**
 
@@ -8716,7 +8710,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterRemovals
 
 <!-- ccb-lua-class:StaticMonsterRemovals -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10863) · **Inherits:** [<code>StaticMonsterTraits</code>](#staticmonstertraits)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10863) · **Inherits:** [<code>StaticMonsterTraits</code>](#staticmonstertraits)
 
 **Fields (2):**
 
@@ -8728,7 +8722,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterReproduction
 
 <!-- ccb-lua-class:StaticMonsterReproduction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10908</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10908)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10908</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10908)
 
 **Fields (3):**
 
@@ -8741,7 +8735,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterReviveForm
 
 <!-- ccb-lua-class:StaticMonsterReviveForm -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10957</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10957)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10957</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10957)
 
 **Fields (3):**
 
@@ -8754,7 +8748,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterScaling
 
 <!-- ccb-lua-class:StaticMonsterScaling -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10883</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10883) · **Inherits:** [<code>StaticMonsterStatChanges</code>](#staticmonsterstatchanges)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10883</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10883) · **Inherits:** [<code>StaticMonsterStatChanges</code>](#staticmonsterstatchanges)
 
 **Fields (2):**
 
@@ -8766,7 +8760,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterShearing
 
 <!-- ccb-lua-class:StaticMonsterShearing -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10999</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10999)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10999</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10999)
 
 **Fields (3):**
 
@@ -8779,7 +8773,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterSpellCast
 
 <!-- ccb-lua-class:StaticMonsterSpellCast -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10938</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10938)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10938</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10938)
 
 **Fields (7):**
 
@@ -8796,7 +8790,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterStatChanges
 
 <!-- ccb-lua-class:StaticMonsterStatChanges -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10867</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10867)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10867</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10867)
 
 **Fields (14):**
 
@@ -8820,7 +8814,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterTraits
 
 <!-- ccb-lua-class:StaticMonsterTraits -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10847</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10847)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10847</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10847)
 
 **Fields (9):**
 
@@ -8839,7 +8833,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterUpgrade
 
 <!-- ccb-lua-class:StaticMonsterUpgrade -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10893</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10893)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10893</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10893)
 
 **Fields (7):**
 
@@ -8856,7 +8850,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterWeakpoint
 
 <!-- ccb-lua-class:StaticMonsterWeakpoint -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8404) · **Inherits:** [<code>StaticWeakpointFields</code>](#staticweakpointfields)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8404) · **Inherits:** [<code>StaticWeakpointFields</code>](#staticweakpointfields)
 
 **Fields (2):**
 
@@ -8868,7 +8862,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterWeakpointFamily
 
 <!-- ccb-lua-class:StaticMonsterWeakpointFamily -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10841)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10841)
 
 **Fields (4):**
 
@@ -8882,7 +8876,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMonsterWeightedDropGroup
 
 <!-- ccb-lua-class:StaticMonsterWeightedDropGroup -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10970</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10970)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10970</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10970)
 
 **Fields (2):**
 
@@ -8894,7 +8888,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutableLocationAreaCheck
 
 <!-- ccb-lua-class:StaticMutableLocationAreaCheck -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8219</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8219)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8219</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8219)
 
 **Fields (4):**
 
@@ -8908,7 +8902,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutableLocationCheck
 
 <!-- ccb-lua-class:StaticMutableLocationCheck -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8215)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8215)
 
 **Fields (2):**
 
@@ -8920,7 +8914,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutableOvermapChunkPiece
 
 <!-- ccb-lua-class:StaticMutableOvermapChunkPiece -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8198</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8198)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8198</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8198)
 
 **Fields (3):**
 
@@ -8933,7 +8927,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutableOvermapJoinOptions
 
 <!-- ccb-lua-class:StaticMutableOvermapJoinOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8175)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8175)
 
 **Fields (3):**
 
@@ -8946,7 +8940,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutableOvermapPhaseMaxDistribution
 
 <!-- ccb-lua-class:StaticMutableOvermapPhaseMaxDistribution -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8203</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8203)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8203</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8203)
 
 **Fields (3):**
 
@@ -8959,7 +8953,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutableOvermapPlacementRule
 
 <!-- ccb-lua-class:StaticMutableOvermapPlacementRule -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8208</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8208)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8208</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8208)
 
 **Fields (5):**
 
@@ -8974,7 +8968,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutableOvermapSpecialOptions
 
 <!-- ccb-lua-class:StaticMutableOvermapSpecialOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8225</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8225)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8225</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8225)
 
 **Fields (15):**
 
@@ -8999,7 +8993,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutableOvermapTileOptions
 
 <!-- ccb-lua-class:StaticMutableOvermapTileOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8185</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8185)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8185</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8185)
 
 **Fields (11):**
 
@@ -9020,7 +9014,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutableTerrainJoinOptions
 
 <!-- ccb-lua-class:StaticMutableTerrainJoinOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8180</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8180)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8180</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8180)
 
 **Fields (3):**
 
@@ -9033,7 +9027,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationAppearance
 
 <!-- ccb-lua-class:StaticMutationAppearance -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10566</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10566)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10566</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10566)
 
 **Fields (2):**
 
@@ -9045,7 +9039,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationArmor
 
 <!-- ccb-lua-class:StaticMutationArmor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10592)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10592)
 
 **Fields (3):**
 
@@ -9058,7 +9052,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationAttack
 
 <!-- ccb-lua-class:StaticMutationAttack -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10581</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10581)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10581</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10581)
 
 **Fields (9):**
 
@@ -9077,7 +9071,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationComfort
 
 <!-- ccb-lua-class:StaticMutationComfort -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10630</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10630)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10630</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10630)
 
 **Fields (9):**
 
@@ -9096,7 +9090,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationComfortCondition
 
 <!-- ccb-lua-class:StaticMutationComfortCondition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10618</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10618)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10618</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10618)
 
 **Fields (6):**
 
@@ -9112,7 +9106,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationComfortMessage
 
 <!-- ccb-lua-class:StaticMutationComfortMessage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10626</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10626)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10626</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10626)
 
 **Fields (2):**
 
@@ -9124,7 +9118,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationItemAction
 
 <!-- ccb-lua-class:StaticMutationItemAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10570</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10570)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10570</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10570)
 
 **Fields (2):**
 
@@ -9136,7 +9130,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationLinks
 
 <!-- ccb-lua-class:StaticMutationLinks -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10546</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10546)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10546</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10546)
 
 **Fields (11):**
 
@@ -9157,7 +9151,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationOptions
 
 <!-- ccb-lua-class:StaticMutationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10641</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10641) · **Inherits:** [<code>StaticMutationLinks</code>](#staticmutationlinks)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10641</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10641) · **Inherits:** [<code>StaticMutationLinks</code>](#staticmutationlinks)
 
 **Fields (82):**
 
@@ -9249,7 +9243,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationPersonality
 
 <!-- ccb-lua-class:StaticMutationPersonality -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10608</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10608)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10608</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10608)
 
 **Fields (8):**
 
@@ -9267,7 +9261,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationSocialModifiers
 
 <!-- ccb-lua-class:StaticMutationSocialModifiers -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10603</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10603)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10603</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10603)
 
 **Fields (3):**
 
@@ -9280,7 +9274,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationTransform
 
 <!-- ccb-lua-class:StaticMutationTransform -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10574</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10574)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10574</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10574)
 
 **Fields (5):**
 
@@ -9295,7 +9289,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationTypeOptions
 
 <!-- ccb-lua-class:StaticMutationTypeOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8437</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8437)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8437</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8437)
 
 **Fields (1):**
 
@@ -9306,7 +9300,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationVariant
 
 <!-- ccb-lua-class:StaticMutationVariant -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10559</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10559)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10559</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10559)
 
 **Fields (5):**
 
@@ -9321,7 +9315,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticMutationWetProtection
 
 <!-- ccb-lua-class:StaticMutationWetProtection -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10597</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10597)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10597</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10597)
 
 **Fields (4):**
 
@@ -9335,7 +9329,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticNpcBionic
 
 <!-- ccb-lua-class:StaticNpcBionic -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9503</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9503)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9503</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9503)
 
 **Fields (2):**
 
@@ -9347,7 +9341,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticNpcClassOptions
 
 <!-- ccb-lua-class:StaticNpcClassOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9535</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9535)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9535</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9535)
 
 **Fields (31):**
 
@@ -9388,7 +9382,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticNpcDistribution
 
 <!-- ccb-lua-class:StaticNpcDistribution -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9490</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9490)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9490</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9490)
 
 **Fields (6):**
 
@@ -9404,7 +9398,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticNpcOptions
 
 <!-- ccb-lua-class:StaticNpcOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9454</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9454)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9454</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9454)
 
 **Fields (22):**
 
@@ -9436,7 +9430,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticNpcPersonality
 
 <!-- ccb-lua-class:StaticNpcPersonality -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9448</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9448)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9448</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9448)
 
 **Fields (4):**
 
@@ -9450,7 +9444,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticNpcPriceRule
 
 <!-- ccb-lua-class:StaticNpcPriceRule -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9515)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9515)
 
 **Fields (8):**
 
@@ -9468,7 +9462,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticNpcShopGroup
 
 <!-- ccb-lua-class:StaticNpcShopGroup -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9507</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9507)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9507</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9507)
 
 **Fields (6):**
 
@@ -9484,7 +9478,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticNpcSkill
 
 <!-- ccb-lua-class:StaticNpcSkill -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9498</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9498)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9498</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9498)
 
 **Fields (3):**
 
@@ -9497,7 +9491,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedArtifact
 
 <!-- ccb-lua-class:StaticOrderedArtifact -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21980</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21980)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21980</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21980)
 
 **Fields (2):**
 
@@ -9509,7 +9503,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedArtifactCharge
 
 <!-- ccb-lua-class:StaticOrderedArtifactCharge -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21966</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21966)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21966</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21966)
 
 **Fields (7):**
 
@@ -9526,7 +9520,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedArtifactEnchantment
 
 <!-- ccb-lua-class:StaticOrderedArtifactEnchantment -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21975</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21975)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21975</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21975)
 
 **Fields (3):**
 
@@ -9539,7 +9533,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedAttachment
 
 <!-- ccb-lua-class:StaticOrderedAttachment -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21915</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21915)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21915</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21915)
 
 **Fields (5):**
 
@@ -9554,7 +9548,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedBionicItem
 
 <!-- ccb-lua-class:StaticOrderedBionicItem -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21555</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21555)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21555</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21555)
 
 **Fields (3):**
 
@@ -9567,7 +9561,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedCableAction
 
 <!-- ccb-lua-class:StaticOrderedCableAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21742</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21742)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21742</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21742)
 
 **Fields (9):**
 
@@ -9586,7 +9580,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedCastSpellAction
 
 <!-- ccb-lua-class:StaticOrderedCastSpellAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21812)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21812)
 
 **Fields (8):**
 
@@ -9604,7 +9598,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedChangeScentAction
 
 <!-- ccb-lua-class:StaticOrderedChangeScentAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21856</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21856)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21856</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21856)
 
 **Fields (7):**
 
@@ -9621,7 +9615,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedCountedId
 
 <!-- ccb-lua-class:StaticOrderedCountedId -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21907</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21907)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21907</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21907)
 
 **Fields (2):**
 
@@ -9633,7 +9627,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedCropClimate
 
 <!-- ccb-lua-class:StaticOrderedCropClimate -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21526)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21526)
 
 **Fields (12):**
 
@@ -9655,7 +9649,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedDelayedTransformAction
 
 <!-- ccb-lua-class:StaticOrderedDelayedTransformAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21759</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21759) · **Inherits:** [<code>StaticOrderedTransformOptions</code>](#staticorderedtransformoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21759</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21759) · **Inherits:** [<code>StaticOrderedTransformOptions</code>](#staticorderedtransformoptions)
 
 **Fields (3):**
 
@@ -9668,7 +9662,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedDeployApplianceAction
 
 <!-- ccb-lua-class:StaticOrderedDeployApplianceAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21833</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21833)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21833</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21833)
 
 **Fields (3):**
 
@@ -9681,7 +9675,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedDeployFurnAction
 
 <!-- ccb-lua-class:StaticOrderedDeployFurnAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21838</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21838)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21838</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21838)
 
 **Fields (3):**
 
@@ -9694,7 +9688,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedDeployTentAction
 
 <!-- ccb-lua-class:StaticOrderedDeployTentAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21822</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21822)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21822</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21822)
 
 **Fields (9):**
 
@@ -9713,7 +9707,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedDrugAction
 
 <!-- ccb-lua-class:StaticOrderedDrugAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21776</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21776)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21776</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21776)
 
 **Fields (11):**
 
@@ -9734,7 +9728,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedDrugEffect
 
 <!-- ccb-lua-class:StaticOrderedDrugEffect -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21769</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21769)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21769</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21769)
 
 **Fields (5):**
 
@@ -9749,7 +9743,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedDrugVitamin
 
 <!-- ccb-lua-class:StaticOrderedDrugVitamin -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21764</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21764)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21764</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21764)
 
 **Fields (3):**
 
@@ -9762,7 +9756,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedEmitAction
 
 <!-- ccb-lua-class:StaticOrderedEmitAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21753)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21753)
 
 **Fields (4):**
 
@@ -9776,7 +9770,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedExplosionAction
 
 <!-- ccb-lua-class:StaticOrderedExplosionAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21615</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21615)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21615</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21615)
 
 **Fields (14):**
 
@@ -9800,7 +9794,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedFirestarterAction
 
 <!-- ccb-lua-class:StaticOrderedFirestarterAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21706</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21706)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21706</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21706)
 
 **Fields (6):**
 
@@ -9816,7 +9810,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedFireweaponOffAction
 
 <!-- ccb-lua-class:StaticOrderedFireweaponOffAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21865</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21865)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21865</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21865)
 
 **Fields (6):**
 
@@ -9832,7 +9826,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedFireweaponOnAction
 
 <!-- ccb-lua-class:StaticOrderedFireweaponOnAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21873</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21873)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21873</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21873)
 
 **Fields (6):**
 
@@ -9848,7 +9842,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedGunmod
 
 <!-- ccb-lua-class:StaticOrderedGunmod -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21922</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21922) · **Inherits:** [<code>StaticOrderedAttachment</code>](#staticorderedattachment)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21922</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21922) · **Inherits:** [<code>StaticOrderedAttachment</code>](#staticorderedattachment)
 
 **Fields (42):**
 
@@ -9900,7 +9894,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedHealingAction
 
 <!-- ccb-lua-class:StaticOrderedHealingAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21637)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21637)
 
 **Fields (18):**
 
@@ -9928,7 +9922,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedHolsterAction
 
 <!-- ccb-lua-class:StaticOrderedHolsterAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21789</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21789)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21789</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21789)
 
 **Fields (4):**
 
@@ -9942,7 +9936,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedInscribeAction
 
 <!-- ccb-lua-class:StaticOrderedInscribeAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21731</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21731)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21731</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21731)
 
 **Fields (9):**
 
@@ -9961,7 +9955,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedInstrumentAction
 
 <!-- ccb-lua-class:StaticOrderedInstrumentAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21657</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21657)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21657</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21657)
 
 **Fields (9):**
 
@@ -9980,7 +9974,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedLearnSpellAction
 
 <!-- ccb-lua-class:StaticOrderedLearnSpellAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21881</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21881)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21881</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21881)
 
 **Fields (3):**
 
@@ -9993,7 +9987,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedMagazineAdapter
 
 <!-- ccb-lua-class:StaticOrderedMagazineAdapter -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21911)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21911)
 
 **Fields (2):**
 
@@ -10005,7 +9999,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedManualSoundAction
 
 <!-- ccb-lua-class:StaticOrderedManualSoundAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21672</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21672)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21672</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21672)
 
 **Fields (8):**
 
@@ -10023,7 +10017,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedMessageAction
 
 <!-- ccb-lua-class:StaticOrderedMessageAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21795)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21795)
 
 **Fields (4):**
 
@@ -10037,7 +10031,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedMilling
 
 <!-- ccb-lua-class:StaticOrderedMilling -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21551</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21551)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21551</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21551)
 
 **Fields (2):**
 
@@ -10049,7 +10043,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedMolleAttachAction
 
 <!-- ccb-lua-class:StaticOrderedMolleAttachAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21801</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21801)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21801</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21801)
 
 **Fields (4):**
 
@@ -10063,7 +10057,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedMolleDetachAction
 
 <!-- ccb-lua-class:StaticOrderedMolleDetachAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21807</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21807)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21807</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21807)
 
 **Fields (3):**
 
@@ -10076,7 +10070,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedMountedCharge
 
 <!-- ccb-lua-class:StaticOrderedMountedCharge -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21984</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21984)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21984</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21984)
 
 **Fields (4):**
 
@@ -10090,7 +10084,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedMusicPlayerAction
 
 <!-- ccb-lua-class:StaticOrderedMusicPlayerAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21714</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21714)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21714</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21714)
 
 **Fields (5):**
 
@@ -10105,7 +10099,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedNamedAction
 
 <!-- ccb-lua-class:StaticOrderedNamedAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21564</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21564)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21564</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21564)
 
 **Fields (3):**
 
@@ -10118,7 +10112,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedPaintVehicleAction
 
 <!-- ccb-lua-class:StaticOrderedPaintVehicleAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21901)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21901)
 
 **Fields (2):**
 
@@ -10130,7 +10124,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedPetArmor
 
 <!-- ccb-lua-class:StaticOrderedPetArmor -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21513</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21513)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21513</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21513)
 
 **Fields (7):**
 
@@ -10147,7 +10141,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedPlaceMonsterAction
 
 <!-- ccb-lua-class:StaticOrderedPlaceMonsterAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21693</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21693)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21693</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21693)
 
 **Fields (11):**
 
@@ -10168,7 +10162,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedPlaceNpcAction
 
 <!-- ccb-lua-class:StaticOrderedPlaceNpcAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21886</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21886)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21886</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21886)
 
 **Fields (6):**
 
@@ -10184,7 +10178,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedPlaceTrapAction
 
 <!-- ccb-lua-class:StaticOrderedPlaceTrapAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21843</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21843)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21843</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21843)
 
 **Fields (6):**
 
@@ -10200,7 +10194,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedPlayInstrumentAction
 
 <!-- ccb-lua-class:StaticOrderedPlayInstrumentAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21668</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21668)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21668</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21668)
 
 **Fields (2):**
 
@@ -10212,7 +10206,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedRepairAction
 
 <!-- ccb-lua-class:StaticOrderedRepairAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21682</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21682)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21682</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21682)
 
 **Fields (9):**
 
@@ -10231,7 +10225,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedSeed
 
 <!-- ccb-lua-class:StaticOrderedSeed -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21540</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21540)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21540</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21540)
 
 **Fields (9):**
 
@@ -10250,7 +10244,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedSeedStage
 
 <!-- ccb-lua-class:StaticOrderedSeedStage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21522</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21522)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21522</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21522)
 
 **Fields (2):**
 
@@ -10262,7 +10256,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedSewAdvancedAction
 
 <!-- ccb-lua-class:StaticOrderedSewAdvancedAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21894</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21894)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21894</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21894)
 
 **Fields (5):**
 
@@ -10277,7 +10271,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedSoundAction
 
 <!-- ccb-lua-class:StaticOrderedSoundAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21721</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21721)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21721</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21721)
 
 **Fields (8):**
 
@@ -10295,7 +10289,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedTool
 
 <!-- ccb-lua-class:StaticOrderedTool -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21499)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21499)
 
 **Fields (12):**
 
@@ -10317,7 +10311,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedTransformAction
 
 <!-- ccb-lua-class:StaticOrderedTransformAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21598</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21598) · **Inherits:** [<code>StaticOrderedTransformOptions</code>](#staticorderedtransformoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21598</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21598) · **Inherits:** [<code>StaticOrderedTransformOptions</code>](#staticorderedtransformoptions)
 
 **Fields (1):**
 
@@ -10328,7 +10322,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedTransformOptions
 
 <!-- ccb-lua-class:StaticOrderedTransformOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21580</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21580) · **Inherits:** [<code>StaticItemTransformation</code>](#staticitemtransformation)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21580</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21580) · **Inherits:** [<code>StaticItemTransformation</code>](#staticitemtransformation)
 
 **Fields (16):**
 
@@ -10354,7 +10348,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedWeighSelfAction
 
 <!-- ccb-lua-class:StaticOrderedWeighSelfAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21851</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21851)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21851</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21851)
 
 **Fields (3):**
 
@@ -10367,7 +10361,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOrderedWheel
 
 <!-- ccb-lua-class:StaticOrderedWheel -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21560</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21560)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21560</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21560)
 
 **Fields (2):**
 
@@ -10379,7 +10373,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOvermapConnection
 
 <!-- ccb-lua-class:StaticOvermapConnection -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8140</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8140)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8140</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8140)
 
 **Fields (5):**
 
@@ -10394,7 +10388,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOvermapMapgen
 
 <!-- ccb-lua-class:StaticOvermapMapgen -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11503</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11503)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11503</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11503)
 
 **Fields (3):**
 
@@ -10407,7 +10401,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOvermapMapgenItemGroup
 
 <!-- ccb-lua-class:StaticOvermapMapgenItemGroup -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11166</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11166) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11166</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11166) · **Inherits:** [<code>StaticMapgenPlacementOptions</code>](#staticmapgenplacementoptions)
 
 **Fields (3):**
 
@@ -10420,7 +10414,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOvermapMapgenLayout
 
 <!-- ccb-lua-class:StaticOvermapMapgenLayout -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11441</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11441) · **Inherits:** [<code>StaticMapgenPaletteLayout</code>](#staticmapgenpalettelayout)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11441</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11441) · **Inherits:** [<code>StaticMapgenPaletteLayout</code>](#staticmapgenpalettelayout)
 
 **Fields (37):**
 
@@ -10467,7 +10461,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOvermapSpawns
 
 <!-- ccb-lua-class:StaticOvermapSpawns -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8147</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8147)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8147</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8147)
 
 **Fields (3):**
 
@@ -10480,7 +10474,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOvermapTerrainListChanges
 
 <!-- ccb-lua-class:StaticOvermapTerrainListChanges -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11109</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11109)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11109</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11109)
 
 **Fields (2):**
 
@@ -10492,7 +10486,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOvermapTerrainOptions
 
 <!-- ccb-lua-class:StaticOvermapTerrainOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11515)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11515)
 
 **Fields (23):**
 
@@ -10525,7 +10519,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOvermapTerrainSpawns
 
 <!-- ccb-lua-class:StaticOvermapTerrainSpawns -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11113</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11113)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11113</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11113)
 
 **Fields (3):**
 
@@ -10538,7 +10532,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticOvermapTile
 
 <!-- ccb-lua-class:StaticOvermapTile -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8132</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8132)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8132</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8132)
 
 **Fields (6):**
 
@@ -10554,7 +10548,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticPetSlotOptions
 
 <!-- ccb-lua-class:StaticPetSlotOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8246</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8246)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8246</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8246)
 
 **Fields (20):**
 
@@ -10584,7 +10578,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProfessionAddiction
 
 <!-- ccb-lua-class:StaticProfessionAddiction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9085</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9085)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9085</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9085)
 
 **Fields (2):**
 
@@ -10596,7 +10590,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProfessionItems
 
 <!-- ccb-lua-class:StaticProfessionItems -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9076</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9076)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9076</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9076)
 
 **Fields (3):**
 
@@ -10609,7 +10603,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProfessionLegacyItem
 
 <!-- ccb-lua-class:StaticProfessionLegacyItem -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9065)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9065)
 
 **Fields (2):**
 
@@ -10621,7 +10615,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProfessionLoadout
 
 <!-- ccb-lua-class:StaticProfessionLoadout -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9069)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9069)
 
 **Fields (5):**
 
@@ -10636,7 +10630,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProfessionOptions
 
 <!-- ccb-lua-class:StaticProfessionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9097</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9097)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9097</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9097)
 
 **Fields (33):**
 
@@ -10679,7 +10673,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProfessionPet
 
 <!-- ccb-lua-class:StaticProfessionPet -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9089</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9089)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9089</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9089)
 
 **Fields (2):**
 
@@ -10691,7 +10685,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProfessionSkill
 
 <!-- ccb-lua-class:StaticProfessionSkill -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9081</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9081)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9081</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9081)
 
 **Fields (2):**
 
@@ -10703,7 +10697,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProfessionSpell
 
 <!-- ccb-lua-class:StaticProfessionSpell -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9093</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9093)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9093</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9093)
 
 **Fields (2):**
 
@@ -10715,7 +10709,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProfessionText
 
 <!-- ccb-lua-class:StaticProfessionText -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9046)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9046)
 
 **Fields (2):**
 
@@ -10727,7 +10721,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProficiencyBonus
 
 <!-- ccb-lua-class:StaticProficiencyBonus -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9004</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9004)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9004</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9004)
 
 **Fields (2):**
 
@@ -10739,7 +10733,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProficiencyCategoryOptions
 
 <!-- ccb-lua-class:StaticProficiencyCategoryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8995</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8995)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8995</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8995)
 
 **Fields (3):**
 
@@ -10752,7 +10746,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticProficiencyOptions
 
 <!-- ccb-lua-class:StaticProficiencyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9008) · **Inherits:** [<code>StaticProficiencyCategoryOptions</code>](#staticproficiencycategoryoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9008) · **Inherits:** [<code>StaticProficiencyCategoryOptions</code>](#staticproficiencycategoryoptions)
 
 **Fields (11):**
 
@@ -10773,7 +10767,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticRecipeCategoryOptions
 
 <!-- ccb-lua-class:StaticRecipeCategoryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8323</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8323)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8323</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8323)
 
 **Fields (9):**
 
@@ -10792,7 +10786,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticRidingConfigOptions
 
 <!-- ccb-lua-class:StaticRidingConfigOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8272</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8272)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8272</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8272)
 
 **Fields (35):**
 
@@ -10837,7 +10831,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticScenarioDate
 
 <!-- ccb-lua-class:StaticScenarioDate -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9211</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9211)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9211</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9211)
 
 **Fields (4):**
 
@@ -10851,7 +10845,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticScenarioLists
 
 <!-- ccb-lua-class:StaticScenarioLists -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9217</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9217)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9217</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9217)
 
 **Fields (8):**
 
@@ -10869,7 +10863,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticScenarioOptions
 
 <!-- ccb-lua-class:StaticScenarioOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9227</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9227) · **Inherits:** [<code>StaticScenarioLists</code>](#staticscenariolists)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9227</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9227) · **Inherits:** [<code>StaticScenarioLists</code>](#staticscenariolists)
 
 **Fields (22):**
 
@@ -10901,7 +10895,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticSpawnEntry
 
 <!-- ccb-lua-class:StaticSpawnEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9050</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9050)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9050</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9050)
 
 **Fields (13):**
 
@@ -10924,7 +10918,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticSpellChannel
 
 <!-- ccb-lua-class:StaticSpellChannel -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21139</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21139)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21139</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21139)
 
 **Fields (5):**
 
@@ -10939,7 +10933,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticSpellEnergy
 
 <!-- ccb-lua-class:StaticSpellEnergy -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21134)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21134)
 
 **Fields (3):**
 
@@ -10952,7 +10946,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticSpellFollowup
 
 <!-- ccb-lua-class:StaticSpellFollowup -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21146</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21146)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21146</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21146)
 
 **Fields (7):**
 
@@ -10969,7 +10963,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticSpellLearned
 
 <!-- ccb-lua-class:StaticSpellLearned -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21155</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21155)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21155</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21155)
 
 **Fields (2):**
 
@@ -10981,7 +10975,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticSpellOptions
 
 <!-- ccb-lua-class:StaticSpellOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21163)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21163)
 
 **Fields (79):**
 
@@ -11070,7 +11064,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticStartLocationOptions
 
 <!-- ccb-lua-class:StaticStartLocationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9030</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9030)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9030</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9030)
 
 **Fields (10):**
 
@@ -11090,7 +11084,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticStartLocationTarget
 
 <!-- ccb-lua-class:StaticStartLocationTarget -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9025</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9025)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9025</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9025)
 
 **Fields (3):**
 
@@ -11103,7 +11097,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTechniqueBonus
 
 <!-- ccb-lua-class:StaticTechniqueBonus -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21256)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21256)
 
 **Fields (4):**
 
@@ -11117,7 +11111,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTechniqueEffect
 
 <!-- ccb-lua-class:StaticTechniqueEffect -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21280</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21280)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21280</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21280)
 
 **Fields (8):**
 
@@ -11135,7 +11129,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTechniqueOptions
 
 <!-- ccb-lua-class:StaticTechniqueOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21290</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21290)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21290</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21290)
 
 **Fields (58):**
 
@@ -11203,7 +11197,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTechniqueSkill
 
 <!-- ccb-lua-class:StaticTechniqueSkill -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21248</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21248)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21248</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21248)
 
 **Fields (2):**
 
@@ -11215,7 +11209,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTechniqueWeaponDamage
 
 <!-- ccb-lua-class:StaticTechniqueWeaponDamage -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21252</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21252)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21252</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21252)
 
 **Fields (2):**
 
@@ -11227,7 +11221,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTerFurnMigrationOptions
 
 <!-- ccb-lua-class:StaticTerFurnMigrationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8313</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8313)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8313</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8313)
 
 **Fields (4):**
 
@@ -11241,7 +11235,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTerrainOptions
 
 <!-- ccb-lua-class:StaticTerrainOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9628</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9628) · **Inherits:** [<code>StaticMapTileOptions</code>](#staticmaptileoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9628</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9628) · **Inherits:** [<code>StaticMapTileOptions</code>](#staticmaptileoptions)
 
 **Fields (11):**
 
@@ -11262,7 +11256,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileAppliance
 
 <!-- ccb-lua-class:StaticTileAppliance -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8908</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8908)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8908</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8908)
 
 **Fields (3):**
 
@@ -11275,7 +11269,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileBash
 
 <!-- ccb-lua-class:StaticTileBash -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8796</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8796)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8796</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8796)
 
 **Fields (22):**
 
@@ -11307,7 +11301,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileCardReader
 
 <!-- ccb-lua-class:StaticTileCardReader -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8913)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8913)
 
 **Fields (13):**
 
@@ -11330,7 +11324,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileCropClimate
 
 <!-- ccb-lua-class:StaticTileCropClimate -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8883</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8883)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8883</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8883)
 
 **Fields (12):**
 
@@ -11352,7 +11346,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileDeconstruct
 
 <!-- ccb-lua-class:StaticTileDeconstruct -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8826)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8826)
 
 **Fields (5):**
 
@@ -11367,7 +11361,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileDrop
 
 <!-- ccb-lua-class:StaticTileDrop -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8668</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8668)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8668</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8668)
 
 **Fields (10):**
 
@@ -11387,7 +11381,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileExtends
 
 <!-- ccb-lua-class:StaticTileExtends -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8902</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8902)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8902</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8902)
 
 **Fields (4):**
 
@@ -11401,7 +11395,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileFruitClimate
 
 <!-- ccb-lua-class:StaticTileFruitClimate -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8897</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8897)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8897</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8897)
 
 **Fields (3):**
 
@@ -11414,7 +11408,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileGrowth
 
 <!-- ccb-lua-class:StaticTileGrowth -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8877</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8877)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8877</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8877)
 
 **Fields (4):**
 
@@ -11428,7 +11422,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileLiquid
 
 <!-- ccb-lua-class:StaticTileLiquid -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8840</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8840)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8840</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8840)
 
 **Fields (4):**
 
@@ -11442,7 +11436,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileMortar
 
 <!-- ccb-lua-class:StaticTileMortar -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9617</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9617)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9617</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9617)
 
 **Fields (9):**
 
@@ -11461,7 +11455,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTilePlant
 
 <!-- ccb-lua-class:StaticTilePlant -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8863)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8863)
 
 **Fields (7):**
 
@@ -11478,7 +11472,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTilePractice
 
 <!-- ccb-lua-class:StaticTilePractice -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8820</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8820)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8820</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8820)
 
 **Fields (4):**
 
@@ -11492,7 +11486,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTilePry
 
 <!-- ccb-lua-class:StaticTilePry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8850)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8850)
 
 **Fields (7):**
 
@@ -11509,7 +11503,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileSeasonalHarvest
 
 <!-- ccb-lua-class:StaticTileSeasonalHarvest -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8846</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8846)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8846</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8846)
 
 **Fields (2):**
 
@@ -11521,7 +11515,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileShoot
 
 <!-- ccb-lua-class:StaticTileShoot -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8833</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8833)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8833</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8833)
 
 **Fields (5):**
 
@@ -11536,7 +11530,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileToolAction
 
 <!-- ccb-lua-class:StaticTileToolAction -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9653</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9653)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9653</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9653)
 
 **Fields (6):**
 
@@ -11552,7 +11546,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileToolDrop
 
 <!-- ccb-lua-class:StaticTileToolDrop -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8859</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8859)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8859</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8859)
 
 **Fields (2):**
 
@@ -11564,7 +11558,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTileWorkbench
 
 <!-- ccb-lua-class:StaticTileWorkbench -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8872)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8872)
 
 **Fields (3):**
 
@@ -11577,7 +11571,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTraitGroupEntry
 
 <!-- ccb-lua-class:StaticTraitGroupEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8444</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8444)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8444</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8444)
 
 **Fields (6):**
 
@@ -11593,7 +11587,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTraitGroupOptions
 
 <!-- ccb-lua-class:StaticTraitGroupOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8452</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8452)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8452</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8452)
 
 **Fields (3):**
 
@@ -11606,7 +11600,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTrapDrop
 
 <!-- ccb-lua-class:StaticTrapDrop -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8936</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8936)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8936</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8936)
 
 **Fields (3):**
 
@@ -11619,7 +11613,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTrapOptions
 
 <!-- ccb-lua-class:StaticTrapOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8959</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8959)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8959</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8959)
 
 **Fields (26):**
 
@@ -11655,7 +11649,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTrapVehicle
 
 <!-- ccb-lua-class:StaticTrapVehicle -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8945</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8945)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8945</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8945)
 
 **Fields (12):**
 
@@ -11677,7 +11671,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticTrapVehicleItem
 
 <!-- ccb-lua-class:StaticTrapVehicleItem -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8941</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8941)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8941</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8941)
 
 **Fields (2):**
 
@@ -11689,7 +11683,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehicleGroupEntry
 
 <!-- ccb-lua-class:StaticVehicleGroupEntry -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8525</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8525)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8525</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8525)
 
 **Fields (2):**
 
@@ -11701,7 +11695,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehicleGroupOptions
 
 <!-- ccb-lua-class:StaticVehicleGroupOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8529</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8529)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8529</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8529)
 
 **Fields (2):**
 
@@ -11713,7 +11707,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehicleItemSpawn
 
 <!-- ccb-lua-class:StaticVehicleItemSpawn -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9407</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9407)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9407</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9407)
 
 **Fields (8):**
 
@@ -11731,7 +11725,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehicleMount
 
 <!-- ccb-lua-class:StaticVehicleMount -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9397</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9397)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9397</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9397)
 
 **Fields (4):**
 
@@ -11745,7 +11739,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehicleOptions
 
 <!-- ccb-lua-class:StaticVehicleOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9425</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9425)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9425</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9425)
 
 **Fields (17):**
 
@@ -11772,7 +11766,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartCollections
 
 <!-- ccb-lua-class:StaticVehiclePartCollections -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9275</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9275)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9275</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9275)
 
 **Fields (3):**
 
@@ -11785,7 +11779,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartControlMode
 
 <!-- ccb-lua-class:StaticVehiclePartControlMode -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9267)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9267)
 
 **Fields (2):**
 
@@ -11797,7 +11791,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartControls
 
 <!-- ccb-lua-class:StaticVehiclePartControls -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9271)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9271)
 
 **Fields (2):**
 
@@ -11809,7 +11803,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartOptions
 
 <!-- ccb-lua-class:StaticVehiclePartOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9300</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9300) · **Inherits:** [<code>StaticVehiclePartCollections</code>](#staticvehiclepartcollections)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9300</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9300) · **Inherits:** [<code>StaticVehiclePartCollections</code>](#staticvehiclepartcollections)
 
 **Fields (78):**
 
@@ -11897,7 +11891,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartPlacement
 
 <!-- ccb-lua-class:StaticVehiclePartPlacement -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9388)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9388)
 
 **Fields (7):**
 
@@ -11914,7 +11908,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartRequirements
 
 <!-- ccb-lua-class:StaticVehiclePartRequirements -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9262)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9262)
 
 **Fields (3):**
 
@@ -11927,7 +11921,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartScale
 
 <!-- ccb-lua-class:StaticVehiclePartScale -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9280</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9280)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9280</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9280)
 
 **Fields (4):**
 
@@ -11941,7 +11935,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartTerrainTransform
 
 <!-- ccb-lua-class:StaticVehiclePartTerrainTransform -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9295</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9295)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9295</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9295)
 
 **Fields (3):**
 
@@ -11954,7 +11948,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartTool
 
 <!-- ccb-lua-class:StaticVehiclePartTool -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9286</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9286)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9286</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9286)
 
 **Fields (2):**
 
@@ -11966,7 +11960,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartWheelModifier
 
 <!-- ccb-lua-class:StaticVehiclePartWheelModifier -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9290</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9290)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9290</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9290)
 
 **Fields (3):**
 
@@ -11979,7 +11973,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehiclePartWork
 
 <!-- ccb-lua-class:StaticVehiclePartWork -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9255</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9255)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9255</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9255)
 
 **Fields (5):**
 
@@ -11994,7 +11988,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehicleReplacePart
 
 <!-- ccb-lua-class:StaticVehicleReplacePart -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9384</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9384)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9384</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9384)
 
 **Fields (2):**
 
@@ -12006,7 +12000,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehicleSpawnItem
 
 <!-- ccb-lua-class:StaticVehicleSpawnItem -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9403</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9403)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9403</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9403)
 
 **Fields (2):**
 
@@ -12018,7 +12012,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticVehicleZone
 
 <!-- ccb-lua-class:StaticVehicleZone -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:9417</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9417)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:9417</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L9417)
 
 **Fields (6):**
 
@@ -12034,7 +12028,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWeakpoint
 
 <!-- ccb-lua-class:StaticWeakpoint -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8408) · **Inherits:** [<code>StaticWeakpointFields</code>](#staticweakpointfields)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8408) · **Inherits:** [<code>StaticWeakpointFields</code>](#staticweakpointfields)
 
 **Fields (2):**
 
@@ -12046,7 +12040,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWeakpointAttackValues
 
 <!-- ccb-lua-class:StaticWeakpointAttackValues -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8353</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8353)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8353</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8353)
 
 **Fields (8):**
 
@@ -12064,7 +12058,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWeakpointEffect
 
 <!-- ccb-lua-class:StaticWeakpointEffect -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8388) · **Inherits:** [<code>StaticWeakpointEffectFields</code>](#staticweakpointeffectfields)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8388) · **Inherits:** [<code>StaticWeakpointEffectFields</code>](#staticweakpointeffectfields)
 
 **Fields (1):**
 
@@ -12075,7 +12069,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWeakpointEffectFields
 
 <!-- ccb-lua-class:StaticWeakpointEffectFields -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8378</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8378)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8378</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8378)
 
 **Fields (8):**
 
@@ -12093,7 +12087,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWeakpointFields
 
 <!-- ccb-lua-class:StaticWeakpointFields -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8391</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8391)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8391</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8391)
 
 **Fields (11):**
 
@@ -12114,7 +12108,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWeakpointHit
 
 <!-- ccb-lua-class:StaticWeakpointHit -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8363</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8363)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8363</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8363)
 
 **Fields (13):**
 
@@ -12137,7 +12131,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWeakpointSetOptions
 
 <!-- ccb-lua-class:StaticWeakpointSetOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8412)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8412)
 
 **Fields (2):**
 
@@ -12149,7 +12143,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWidgetChildren
 
 <!-- ccb-lua-class:StaticWidgetChildren -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8553</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8553)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8553</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8553)
 
 **Fields (1):**
 
@@ -12160,7 +12154,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWidgetClause
 
 <!-- ccb-lua-class:StaticWidgetClause -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8543</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8543)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8543</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8543)
 
 **Fields (8):**
 
@@ -12178,7 +12172,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### StaticWidgetOptions
 
 <!-- ccb-lua-class:StaticWidgetOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8556</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8556)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8556</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8556)
 
 **Fields (30):**
 
@@ -12218,7 +12212,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### TerrainBashOptions
 
 <!-- ccb-lua-class:TerrainBashOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4607</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4607) · **Inherits:** [<code>TileBashOptions</code>](#tilebashoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4607</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4607) · **Inherits:** [<code>TileBashOptions</code>](#tilebashoptions)
 
 **Fields (2):**
 
@@ -12230,7 +12224,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### TerrainShootOptions
 
 <!-- ccb-lua-class:TerrainShootOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4611</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4611)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4611</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4611)
 
 **Fields (5):**
 
@@ -12245,7 +12239,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### TerrainTransformRuleOptions
 
 <!-- ccb-lua-class:TerrainTransformRuleOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7083)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7083)
 
 **Fields (6):**
 
@@ -12261,7 +12255,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### TileBashOptions
 
 <!-- ccb-lua-class:TileBashOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4599</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4599)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4599</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4599)
 
 **Fields (6):**
 
@@ -12277,7 +12271,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### TraitMigrationOptions
 
 <!-- ccb-lua-class:TraitMigrationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8083)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8083)
 
 **Fields (5):**
 
@@ -12292,7 +12286,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### UpdateMapgenOptions
 
 <!-- ccb-lua-class:UpdateMapgenOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11576</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11576)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11576</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11576)
 
 **Fields (2):**
 
@@ -12304,7 +12298,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehicleDefinitionPatch
 
 <!-- ccb-lua-class:VehicleDefinitionPatch -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6864</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6864)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6864</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6864)
 
 **Fields (2):**
 
@@ -12316,7 +12310,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehicleItemPlacementOptions
 
 <!-- ccb-lua-class:VehicleItemPlacementOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6831</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6831)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6831</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6831)
 
 **Fields (7):**
 
@@ -12333,7 +12327,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartAccelerationReference
 
 <!-- ccb-lua-class:VehiclePartAccelerationReference -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6719</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6719)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6719</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6719)
 
 **Fields (5):**
 
@@ -12348,7 +12342,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartCollectionPatch
 
 <!-- ccb-lua-class:VehiclePartCollectionPatch -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6705</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6705)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6705</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6705)
 
 **Fields (8):**
 
@@ -12366,7 +12360,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartControlOptions
 
 <!-- ccb-lua-class:VehiclePartControlOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6701</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6701)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6701</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6701)
 
 **Fields (2):**
 
@@ -12378,7 +12372,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartFuelEconomyOptions
 
 <!-- ccb-lua-class:VehiclePartFuelEconomyOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6715</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6715)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6715</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6715)
 
 **Fields (2):**
 
@@ -12390,7 +12384,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartPlacementOptions
 
 <!-- ccb-lua-class:VehiclePartPlacementOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6819</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6819)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6819</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6819)
 
 **Fields (10):**
 
@@ -12410,7 +12404,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartRequirementOptions
 
 <!-- ccb-lua-class:VehiclePartRequirementOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6694</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6694)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6694</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6694)
 
 **Fields (5):**
 
@@ -12425,7 +12419,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartRequirementReference
 
 <!-- ccb-lua-class:VehiclePartRequirementReference -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6690)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6690</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6690)
 
 **Fields (2):**
 
@@ -12437,7 +12431,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartShellOptions
 
 <!-- ccb-lua-class:VehiclePartShellOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6754</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6754)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6754</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6754)
 
 **Fields (4):**
 
@@ -12451,7 +12445,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartTireOptions
 
 <!-- ccb-lua-class:VehiclePartTireOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6736</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6736)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6736</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6736)
 
 **Fields (9):**
 
@@ -12470,7 +12464,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartTransmissionOptions
 
 <!-- ccb-lua-class:VehiclePartTransmissionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6726</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6726)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6726</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6726)
 
 **Fields (8):**
 
@@ -12488,7 +12482,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartVariantOptions
 
 <!-- ccb-lua-class:VehiclePartVariantOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6684)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6684)
 
 **Fields (4):**
 
@@ -12502,7 +12496,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehiclePartWheelOptions
 
 <!-- ccb-lua-class:VehiclePartWheelOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6747</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6747)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6747</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6747)
 
 **Fields (5):**
 
@@ -12517,7 +12511,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### VehicleZonePlacementOptions
 
 <!-- ccb-lua-class:VehicleZonePlacementOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6840</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6840)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6840</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6840)
 
 **Fields (5):**
 
@@ -12532,7 +12526,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### WeakpointEffectOptions
 
 <!-- ccb-lua-class:WeakpointEffectOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2685</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2685)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2685</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2685)
 
 **Fields (10):**
 
@@ -12552,7 +12546,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### WeatherAnimationOptions
 
 <!-- ccb-lua-class:WeatherAnimationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3948</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3948)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3948</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3948)
 
 **Fields (3):**
 
@@ -12565,7 +12559,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### WeatherDebugActionsOptions
 
 <!-- ccb-lua-class:WeatherDebugActionsOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3991</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3991)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3991</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3991)
 
 **Fields (2):**
 
@@ -12577,7 +12571,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### WeatherPassiveEffectOptions
 
 <!-- ccb-lua-class:WeatherPassiveEffectOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3959</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3959)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3959</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3959)
 
 **Fields (15):**
 
@@ -12602,7 +12596,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### WeatherTintOptions
 
 <!-- ccb-lua-class:WeatherTintOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3953</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3953)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3953</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3953)
 
 **Fields (4):**
 
@@ -12616,7 +12610,7 @@ This volume provides a 100% complete categorized and A–Z jumpable index of eve
 ### WeightedMapExtra
 
 <!-- ccb-lua-class:WeightedMapExtra -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8069)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8069)
 
 **Fields (2):**
 

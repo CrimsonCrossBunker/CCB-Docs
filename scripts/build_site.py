@@ -66,7 +66,7 @@ def navigation_for(pages: list[dict]) -> list[dict]:
             continue
         item = {page["title"]: page["path"]}
         if page["path"] == "index.md":
-            navigation.append(item)
+            navigation.append({page["nav"]["section"]: page["path"]})
             continue
         sections.setdefault(page["nav"]["section"], []).append(item)
     navigation.extend({section: items} for section, items in sections.items())

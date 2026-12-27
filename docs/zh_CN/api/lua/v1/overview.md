@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9f06f540b926188e4c8d386bab431e979c469d0fe150db7ad411e1da1a9e512e
+translation_source_fingerprint: 00c1f317b74fdccafbed5c3e2b164959c449b99debf08ba929854327efd14a7a
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -85,15 +85,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Lua Platform v1：从零到运行
 
-CCB 当前只支持 **Lua Platform v1**（`require("ccb")`）。旧的 Lua API v5、`game.*` 全局表、能力权限清单、JSON Manifest（`modinfo.json`）与 EOC（`effect_on_condition`）已全部移除，请勿照旧教程编写新 Mod。
+做 CCB Mod 只需要一个入口：`require("ccb")`。旧教程里的 Lua v5、`game.*` 全局变量、`modinfo.json` 和 EOC（`effect_on_condition`）都已经移除，新建 Mod 不用管它们。
 
-> 查签名请进 **[Mod API 字典首页](index.md)** · **[快速速查表](cheatsheet.md)** · **[原生 Hooks 与事件字典](hooks-reference.md)**；从零上手请进 **[Mod 开发学习路线图](../../../mods/index.md)**。
+> 想查某个具体函数，直接去 **[Mod API 字典首页](index.md)** · **[快速速查表](cheatsheet.md)** · **[游戏事件与钩子字典](hooks-reference.md)**；想一步步跟着做，从 **[Mod 开发学习路线图](../../../mods/index.md)** 开始。
 
 ---
 
-## 最小 Mod
+## 写一个最小的 Mod
 
-新建一个目录，仅放置根目录 `main.lua`：
+新建一个文件夹，先放一个 `main.lua`：
 
 ```lua
 local ccb = require("ccb")
@@ -101,26 +101,32 @@ assert(ccb.platform_version == 1,
     "需要 CCB Lua Platform v1，当前为 " .. tostring(ccb.platform_version))
 
 ccb.runtime.handler("welcome", function()
-    ccb.services.message("我的第一个 CCB Lua Platform v1 Mod 已运行")
+    ccb.services.message("我的第一个 CCB Mod 跑起来啦！")
 end, 1)
 
 ccb.runtime.on("world_ready", "welcome")
 ```
 
-可选的根目录 `mod.lua` 返回 `ccb.ModDefinition` 声明名称、版本、依赖或有序静态数据路径：
+这几行在做的事很简单：
+- `require("ccb")` 拿到游戏提供给 Mod 的全部工具；
+- `assert(...)` 确保当前游戏版本匹配；
+- `ccb.runtime.handler(...)` 给一段函数起个名字 `"welcome"`；
+- `ccb.runtime.on("world_ready", "welcome")` 告诉游戏：“世界加载好后，运行 `"welcome"` 弹一条消息”。
+
+如果你想给 Mod 加上名字、版本号、依赖项，或者让它自动加载 `*.data.lua` 静态配置，再放一个可选的 `mod.lua`：
 
 ```lua
 local ccb = require("ccb")
 
 return ccb.ModDefinition {
     id = "my_first_mod",
-    name = ccb.content.text("My First Mod"),
+    name = ccb.content.text("My First Mod"), -- 支持多语言翻译的文字
     version = "0.1.0",
     dependencies = { "dda" },
 }
 ```
 
-目录结构示例：
+目录长这样就够了：
 
 ```text
 my_first_mod/
@@ -128,19 +134,19 @@ my_first_mod/
 └── mod.lua        # 可选
 ```
 
-不需要 `modinfo.json`、`manifest.json` 或 `lua/` 子目录；`content/`、`runtime/` 等子目录仅按作者需要自由拆分，通过常规 Lua `require("content.xxx")` 加载。
+不用再放 `modinfo.json`、`manifest.json` 或固定叫 `lua/` 的子文件夹。以后文件多了，可以自己建 `content/`（静态配置）和 `runtime/`（动态效果），用普通的 `require("content.xxx")` 引入就行。
 
 ---
 
-## 脚手架与 VS Code / LuaLS 智能补全
+## 一键建项目与 VS Code 自动补全
 
-使用 CCB 主仓库提供的脚手架工具可直接生成标准目录与编辑器配置（`.luarc.json` + `.ccb-sdk/ccb.lua`）：
+仓库自带的小脚本能帮你生成现成的 Mod 目录，并配好 VS Code / LuaLS 的代码提示（`.luarc.json` + `.ccb-sdk/ccb.lua`）：
 
 ```sh
 python3 tools/create_lua_mod.py /path/to/my_first_mod --template complete
 ```
 
-对已有 Mod 目录补充 LuaLS 声明快照并运行静态诊断：
+如果已经有 Mod 目录了，可以这样补上自动补全并做一次语法检查：
 
 ```sh
 python3 tools/lua_api/mod_sdk.py init /path/to/my_first_mod \
@@ -148,13 +154,13 @@ python3 tools/lua_api/mod_sdk.py init /path/to/my_first_mod \
 python3 tools/lua_api/mod_sdk.py check /path/to/my_first_mod
 ```
 
-`.luarc.json` 和 `.ccb-sdk/` 仅服务于编辑器类型检查，不是运行时必需文件；打包发布 Mod 时可保留或排除。
+`.luarc.json` 和 `.ccb-sdk/` 只用来在编辑器里给你补全和报错提示，游戏运行时不需要它们；发布 Mod 时带不带都可以。
 
 ---
 
-## 安装与运行时检查
+## 放进游戏并测一下能不能跑
 
-将 Mod 目录放入 CCB 用户目录下的 `mods/`，随后运行加载验证：
+把 `my_first_mod` 放进 CCB 用户目录的 `mods/` 下，然后跑一条命令看看能不能正常加载：
 
 ```sh
 mkdir -p /tmp/ccb-mod-check/config /tmp/ccb-mod-check/mods
@@ -163,51 +169,51 @@ mkdir -p /tmp/ccb-mod-check/config /tmp/ccb-mod-check/mods
 ./cataclysm-tiles --userdir /tmp/ccb-mod-check/ --check-mods my_first_mod
 ```
 
-看到正常退出（退出码 `0`）表示 Mod 已被发现且静态定义/脚本注册通过事务验证。也可以通过纯净无界面仿真程序 `ccb_headless` 验证数据加载与多回合确定性运行：
+命令退出码是 `0` 就说明 Mod 已经被识别，内容和代码都顺利加载成功了。不想开窗口的话，还可以用无界面程序 `ccb_headless` 跑一遍加载检查和 20 回合模拟：
 
 ```sh
 ./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-mod-check/
 ./ccb_headless --seed 424242 --turns 20 --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-此外，还可使用 `python3 tools/lua_api/inspect_state.py` 在不启动游戏的情况下离线检查存档中的 `lua_platform_world.json` 或角色侧车状态。
+想在不启动游戏的情况下查看存档里保存的 Mod 数据，可以运行 `python3 tools/lua_api/inspect_state.py`。
 
 ---
 
-## 深入阅读：生命周期、实战 Cookbook 与 7 卷 API 参考
+## 接下来去哪看
 
-### 架构与实战 Cookbook
+### 加载流程与实战示例（Cookbook）
 
-- [两阶段生命周期与架构](lifecycle-and-architecture.md)：`*.data.lua` 共享有序静态 VM、每 Mod 隔离运行时 `lua_State`、可信代码标准库、`GameHandle`、`ccb.state` 与 `ccb.tasks`。
-- [物品、武器、护甲、多 Pocket 容器、配方与建造](cookbook/items-and-recipes.md)
-- [主动物品、Buff、突变、CBM、法术与持久任务](cookbook/active-items-buffs-and-tasks.md)
-- [怪物、特殊攻击、物品组、Mapgen 与脚本刷怪](cookbook/monsters-and-mapgen.md)
-- [类型化 NPC 对话树、派系、营地与任务](cookbook/dialogue-and-missions.md)
-- [事件钩子、行为拦截、状态持久化与多人 Co-op 所有权规则](cookbook/hooks-state-and-coop.md)
-- [CDDA JSON + EOC 到 CCB Lua Platform v1 迁移速查表](cookbook/cdda-eoc-migration.md)
+- [两阶段加载与运行流程](lifecycle-and-architecture.md)：一图看懂 `.data.lua` 静态配置和 `main.lua` 动态效果分别是怎么运行的，以及 `GameHandle`（临时引用编号）、`ccb.state`（跨存档保存数据）和 `ccb.tasks`（定时任务）的用法。
+- [物品、武器、护甲、多口袋容器、配方与建造](cookbook/items-and-recipes.md)
+- [主动物品、Buff、突变、仿生、法术与定时任务](cookbook/active-items-buffs-and-tasks.md)
+- [怪物、特殊攻击、物品组、地图生成与刷怪](cookbook/monsters-and-mapgen.md)
+- [NPC 对话树、派系、营地与任务](cookbook/dialogue-and-missions.md)
+- [游戏事件钩子、拦截改写、跨存档数据与联机规则](cookbook/hooks-state-and-coop.md)
+- [把老版 CDDA JSON + EOC 改写成 Lua](cookbook/cdda-eoc-migration.md)
 
-### 7 卷生成式 API 参考
+### 7 卷 API 字典
 
 1. [入口与核心类型](reference/entrypoint-and-core.md)
-2. [内容构建与静态定义 (`ccb.content`)](reference/content.md)
-3. [运行时回调、生命周期事件与钩子 (`ccb.runtime`)](reference/runtime-and-events.md)
-4. [领域服务大全 (`ccb.services`)](reference/services.md)
-5. [类型化 NPC 对话系统 (`ccb.dialogue`)](reference/dialogue.md)
-6. [持久化状态、定时任务与交互界面 (`ccb.state` / `ccb.tasks` / `ccb.presentation`)](reference/state-tasks-presentation.md)
-7. [完整类与函数索引](reference/class-index.md)
+2. [内容定义与构建器 (`ccb.content`)](reference/content.md)
+3. [运行时与事件载荷 (`ccb.runtime`)](reference/runtime-and-events.md)
+4. [领域服务接口 (`ccb.services`)](reference/services.md)
+5. [NPC 对话系统 (`ccb.dialogue`)](reference/dialogue.md)
+6. [状态、任务与界面表现 (`ccb.state` / `ccb.tasks` / `ccb.presentation`)](reference/state-tasks-presentation.md)
+7. [完整类、函数与 A–Z 索引](reference/class-index.md)
 
-### 主仓库权威契约
+### 仓库里的原始参考文件
 
-- `data/lua/types/ccb_platform_v1.d.lua` — 完整 LuaLS 类型声明（权威接口真相）
-- `data/lua/reference/ccb_platform_api_v1.json` — 机器可读公开 API 契约
-- `data/lua/LUA_FIRST_PLATFORM.md` — 平台设计与不变量规范
-- `data/mods/Lua_First_Example/` — 仓库内置完整纯 Lua 示例 Mod
+- `data/lua/types/ccb_platform_v1.d.lua` — 完整的 LuaLS 类型提示文件（所有参数与返回值都以它为准）
+- `data/lua/reference/ccb_platform_api_v1.json` — 供脚本读取的公开接口清单
+- `data/lua/LUA_FIRST_PLATFORM.md` — 平台设计说明
+- `data/mods/Lua_First_Example/` — 游戏仓库内置的完整示例 Mod
 
 ---
 
-## 版本与稳定性规则
+## 版本兼容性约定
 
-- Mod 应检查 `ccb.platform_version` 整数主版本，当前固定为 `1`；
-- CCB RC 发布后冻结影响 Mod 的公开 Platform v1 接口；
-- 同一 Stable 周期内不删除或破坏性重命名公开 API；
-- 仅在必须打破兼容性时才将主版本升级到 Platform v2。
+- 建议在 `main.lua` 里检查 `ccb.platform_version == 1`；
+- 进入 RC 测试版后，公开的 Platform v1 接口就会冻结；
+- 同一个稳定版周期内不会删除或改名已有接口；
+- 只有必须做不兼容改动时，才会升级到 Platform v2。

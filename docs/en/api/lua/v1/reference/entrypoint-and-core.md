@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a86530d27f651a2f6fa2b285f0d56401f52b38158180dd68e595aaf6ad43825c
+translation_source_fingerprint: 2a1cedf1622d4865e4e9080dd65bfb27a0f7a3229c5628208f329a195309a6a1
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -66,24 +66,20 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Entrypoint and Core Types
 
-> Generated from CCB Lua Platform v1 contracts and LuaLS declarations; do not edit by hand.
-> Verified commit: `190733344837853438b0954ab27d54926f060802` · [Mod API Dictionary](../index.md) · [Cheatsheet](../cheatsheet.md) · [Hooks & Events Dictionary](../hooks-reference.md) · [Platform Overview](../overview.md) · [Complete Class, Function & A–Z Index](class-index.md)
-> **Companion tutorials:** [Modding Learning Roadmap](../../../../mods/index.md) · [10-Minute Quickstart](../../../../mods/quickstart.md)
+How to load `require("ccb")` and use the handful of building-block types: operation results (`CcbResult`, `ok = true/false`), temporary object handles (`GameHandle`), coordinates, time values, and units.
+
+[Mod API Dictionary](../index.md) · [Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [Overview](../overview.md) · [A–Z Index](class-index.md) · Tutorials: [Modding Learning Roadmap](../../../../mods/index.md) · [10-Minute Quickstart](../../../../mods/quickstart.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=18 volume_functions=1 -->
-**Machine source:** `data/lua/reference/ccb_platform_api_v1.json`, `data/lua/types/ccb_platform_v1.d.lua`
+**Volumes:** **Entrypoint and Core Types** · [Content Definitions and Builders (ccb.content)](content.md) · [Runtime and Event Payloads (ccb.runtime)](runtime-and-events.md) · [Domain Services (ccb.services)](services.md) · [NPC Dialogue System (ccb.dialogue)](dialogue.md) · [State, Tasks, and Presentation](state-tasks-presentation.md) · [Complete Class, Function & A–Z Index](class-index.md)
 
-**Contract summary:** 1494 classes, 2098 functions, 55 type aliases, 183 native export roots (411 registration files); this volume covers 18 classes and 1 functions.
+## How to load `ccb`
 
-**Dictionary Volumes:** **Entrypoint and Core Types** · [Content Definitions and Builders (ccb.content)](content.md) · [Runtime and Event Payloads (ccb.runtime)](runtime-and-events.md) · [Domain Services (ccb.services)](services.md) · [NPC Dialogue System (ccb.dialogue)](dialogue.md) · [State, Tasks, and Presentation](state-tasks-presentation.md) · [Complete Class, Function & A–Z Index](class-index.md)
+Write `require("ccb")` at the top of any Mod file to get started (root type `CcbPlatformV1`, `platform_version = 1`). No extra globals are added (`global_tables = []`).
 
-## Entrypoint and Runtime Contract
+## Top-level entries on `ccb`
 
-The sole supported module entrypoint is `require("ccb")` (root class `CcbPlatformV1`, `platform_version = 1`). No global tables are injected (`global_tables = []`).
-
-## CcbPlatformV1 Root Namespaces
-
-| Field | Type | Target Volume |
+| Field | Type | Volume |
 | --- | --- | --- |
 | <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | [<code>ModDefinition</code>](#moddefinition) |
 | <code>_hooks_native</code> | <code>CcbHooksNative</code> | [<code>CcbHooksNative</code>](runtime-and-events.md#ccbhooksnative) |
@@ -96,9 +92,9 @@ The sole supported module entrypoint is `require("ccb")` (root class `CcbPlatfor
 | <code>state</code> | <code>CcbPlatformState</code> | [<code>CcbPlatformState</code>](state-tasks-presentation.md#ccbplatformstate) |
 | <code>tasks</code> | <code>CcbPlatformTasks</code> | [<code>CcbPlatformTasks</code>](state-tasks-presentation.md#ccbplatformtasks) |
 
-## Native C++ Export Roots & Registration Files
+## Built-in Engine Interfaces (C++)
 
-The contract registers **183** native export roots across **411** C++ registration source files.
+The C++ engine exposes **183** Lua entrypoints directly (spread across **411** source files) if you ever want to see where an API lives under the hood.
 
 | Lua Name | C++ Type | Installer | Source |
 | --- | --- | --- | --- |
@@ -286,12 +282,12 @@ The contract registers **183** native export roots across **411** C++ registrati
 | <code>ZoneToken</code> | <code>script_zone_token</code> | <code>shared.install_zone_api</code> | [<code>src/scripting/lua_platform/lua_platform_zones.cpp:271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_zones.cpp#L271) |
 | <code>ZoneTypeDefinition</code> | <code>zone_type_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L370) |
 
-## Core Contracts and Value Types
+## Core Types
 
 ### CcbPlatformV1
 
 <!-- ccb-lua-class:CcbPlatformV1 -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:22373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22373)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22373)
 
 **Fields (10):**
 
@@ -311,7 +307,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### ModDefinition
 
 <!-- ccb-lua-class:ModDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1076</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1076)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1076</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1076)
 
 **Fields (19):**
 
@@ -340,7 +336,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### ModDefinitionOptions
 
 <!-- ccb-lua-class:ModDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1055</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1055)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1055</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1055)
 
 **Fields (19):**
 
@@ -369,7 +365,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### CcbResult
 
 <!-- ccb-lua-class:CcbResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:10</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10)
 
 **Fields (3):**
 
@@ -382,7 +378,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### CcbPlatformResultError
 
 <!-- ccb-lua-class:CcbPlatformResultError -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6)
 
 **Fields (2):**
 
@@ -394,7 +390,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### GameHandle
 
 <!-- ccb-lua-class:GameHandle -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L500)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L500)
 
 **Fields (6):**
 
@@ -410,9 +406,9 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### CcbHandlesApi
 
 <!-- ccb-lua-class:CcbHandlesApi -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1049)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1049)
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -421,7 +417,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### GameId
 
 <!-- ccb-lua-class:GameId -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:17</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17)
 
 **Fields (4):**
 
@@ -437,7 +433,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### GameEnum
 
 <!-- ccb-lua-class:GameEnum -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:24</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L24)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:24</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L24)
 
 **Fields (3):**
 
@@ -452,7 +448,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### PointCoord
 
 <!-- ccb-lua-class:PointCoord -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:30</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L30)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:30</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L30)
 
 **Fields (17):**
 
@@ -481,7 +477,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### TripointCoord
 
 <!-- ccb-lua-class:TripointCoord -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:55</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L55) · **Inherits:** [<code>PointCoord</code>](#pointcoord)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:55</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L55) · **Inherits:** [<code>PointCoord</code>](#pointcoord)
 
 **Fields (11):**
 
@@ -502,7 +498,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### TimeDuration
 
 <!-- ccb-lua-class:TimeDuration -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L324)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L324)
 
 **Fields (6):**
 
@@ -520,7 +516,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### TimePoint
 
 <!-- ccb-lua-class:TimePoint -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L338)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L338)
 
 **Fields (14):**
 
@@ -546,7 +542,7 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### UnitValue
 
 <!-- ccb-lua-class:UnitValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L412)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L412)
 
 **Fields (8):**
 
@@ -566,21 +562,21 @@ The contract registers **183** native export roots across **411** C++ registrati
 ### LocalizedText
 
 <!-- ccb-lua-class:LocalizedText -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1112)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1112)
 
 Immutable deferred translation value for native text fields declared to accept it. Each field declaration determines whether plural text is accepted. Plain strings retain that field's existing behavior.
 
 ### NullValue
 
 <!-- ccb-lua-class:NullValue -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:19083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19083)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:19083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19083)
 
 Explicit present empty value. Unlike nil it occupies a table/state key. Compare with services.types.null; tostring yields the empty string.
 
 ### CcbPlatformAbsoluteMapSquarePayload
 
 <!-- ccb-lua-class:CcbPlatformAbsoluteMapSquarePayload -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1104</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1104)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1104</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1104)
 
 **Fields (4):**
 
@@ -594,7 +590,7 @@ Explicit present empty value. Unlike nil it occupies a table/state key. Compare 
 ### CcbPlatformBubbleMapSquarePayload
 
 <!-- ccb-lua-class:CcbPlatformBubbleMapSquarePayload -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1098)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1098)
 
 **Fields (4):**
 

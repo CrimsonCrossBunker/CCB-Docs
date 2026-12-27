@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e7d61eec811d590a6570d091811b142993c541e6d594561b2ec0c090993d1fc2
+translation_source_fingerprint: 9f4b82bba8491d13e0fd3b9a935ea9cf4375b4c99512172fdd19befb2ca270c7
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -66,35 +66,29 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Content Definitions and Builders (ccb.content)
 
-> Generated from CCB Lua Platform v1 contracts and LuaLS declarations; do not edit by hand.
-> Verified commit: `190733344837853438b0954ab27d54926f060802` · [Mod API Dictionary](../index.md) · [Cheatsheet](../cheatsheet.md) · [Hooks & Events Dictionary](../hooks-reference.md) · [Platform Overview](../overview.md) · [Complete Class, Function & A–Z Index](class-index.md)
-> **Companion tutorials:** [Declarative Content (.data.lua)](../../../../mods/content-data-lua.md) · [Dialogue & Mapgen](../../../../mods/dialogue-and-mapgen.md)
+Everything under `ccb.content` for adding items and monsters in `.data.lua` static config files, building recipes in `main.lua`, tweaking existing game content, and writing mapgen patches.
+
+[Mod API Dictionary](../index.md) · [Cheatsheet](../cheatsheet.md) · [Game Events & Hooks](../hooks-reference.md) · [Overview](../overview.md) · [A–Z Index](class-index.md) · Tutorials: [Declarative Content (.data.lua)](../../../../mods/content-data-lua.md) · [Dialogue & Mapgen](../../../../mods/dialogue-and-mapgen.md)
 
 <!-- ccb-lua-api-v1-summary: total_classes=1494 total_functions=2098 volume_classes=340 volume_functions=1010 -->
-**Machine source:** `data/lua/reference/ccb_platform_api_v1.json`, `data/lua/types/ccb_platform_v1.d.lua`
+**Volumes:** [Entrypoint and Core Types](entrypoint-and-core.md) · **Content Definitions and Builders (ccb.content)** · [Runtime and Event Payloads (ccb.runtime)](runtime-and-events.md) · [Domain Services (ccb.services)](services.md) · [NPC Dialogue System (ccb.dialogue)](dialogue.md) · [State, Tasks, and Presentation](state-tasks-presentation.md) · [Complete Class, Function & A–Z Index](class-index.md)
 
-**Contract summary:** 1494 classes, 2098 functions, 55 type aliases, 183 native export roots (411 registration files); this volume covers 340 classes and 1010 functions.
+## At a Glance
 
-**Dictionary Volumes:** [Entrypoint and Core Types](entrypoint-and-core.md) · **Content Definitions and Builders (ccb.content)** · [Runtime and Event Payloads (ccb.runtime)](runtime-and-events.md) · [Domain Services (ccb.services)](services.md) · [NPC Dialogue System (ccb.dialogue)](dialogue.md) · [State, Tasks, and Presentation](state-tasks-presentation.md) · [Complete Class, Function & A–Z Index](class-index.md)
-
-`ccb.content` runs during the static data phase (`*.data.lua` or `load_with_data`) to define, patch, or upsert game content, alongside procedural mapgen builders `ScriptMapgenContext` and `MapgenPatch`.
-
-## Quick Lookup Summary
-
-| Group | Methods | Purpose | Representative APIs |
+| Group | Methods | When to use it | Examples |
 | --- | --- | --- | --- |
-| Constructors and Builders | 159 | Transactional builders used in main.lua (chainable objects) | <code>Achievement</code>, <code>ActivityType</code>, <code>AddictionType</code>, <code>AmmoEffect</code>, <code>AmmunitionType</code> |
-| define_* Definition APIs | 70 | Ordered static definitions for *.data.lua files | <code>define_achievement</code>, <code>define_addiction_type</code>, <code>define_ammunition_type</code>, <code>define_ascii_art</code>, <code>define_camp_migration</code> |
-| edit_* Patch APIs | 121 | Non-destructive patchers for existing content definitions | <code>edit_activity_type</code>, <code>edit_addiction_type</code>, <code>edit_ammo_effect</code>, <code>edit_ammunition_type</code>, <code>edit_anatomy</code> |
-| upsert_* Upsert APIs | 10 | Insert-or-update definition helpers | <code>upsert_ammunition_type</code>, <code>upsert_construction_group</code>, <code>upsert_effect_type</code>, <code>upsert_emission</code>, <code>upsert_enchantment</code> |
-| Other Helpers and Operations | 22 | i18n text helpers, mapgen patches, and generic registration | <code>add</code>, <code>add_nested_mapgen</code>, <code>add_update_mapgen</code>, <code>append_speech_pool</code>, <code>bind_monster_death</code> |
+| Chainable Builders (`main.lua`) | 159 | Build items, recipes, monsters, and more in `main.lua` | <code>Achievement</code>, <code>ActivityType</code>, <code>AddictionType</code>, <code>AmmoEffect</code>, <code>AmmunitionType</code> |
+| `define_*` Static Configs (`.data.lua`) | 70 | Define game content in `*.data.lua` static config files | <code>define_achievement</code>, <code>define_addiction_type</code>, <code>define_ammunition_type</code>, <code>define_ascii_art</code>, <code>define_camp_migration</code> |
+| `edit_*` Edit Existing Content | 121 | Tweak only the fields you care about without replacing the rest | <code>edit_activity_type</code>, <code>edit_addiction_type</code>, <code>edit_ammo_effect</code>, <code>edit_ammunition_type</code>, <code>edit_anatomy</code> |
+| `upsert_*` Update or Create | 10 | Update an entry if its ID exists, or create a new one | <code>upsert_ammunition_type</code>, <code>upsert_construction_group</code>, <code>upsert_effect_type</code>, <code>upsert_emission</code>, <code>upsert_enchantment</code> |
+| Translation & Helper Functions | 22 | Translatable text helpers, mapgen patches, and registration helpers | <code>add</code>, <code>add_nested_mapgen</code>, <code>add_update_mapgen</code>, <code>append_speech_pool</code>, <code>bind_monster_death</code> |
 
-## Types and API Reference
+## Types & Functions
 
 ### CcbPlatformContent
 
 <!-- ccb-lua-class:CcbPlatformContent -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7148</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7148)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7148</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7148)
 
 **Fields (3):**
 
@@ -104,7 +98,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>dialogue_predicates</code> | <code>StaticDialoguePredicates</code> | Only available while loading ordered data. |
 | <code>dialogue_actions</code> | <code>StaticDialogueActions</code> | Only available while loading ordered data. |
 
-#### Constructors and Builders (159)
+#### Chainable Builders (`main.lua`) (159)
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -268,7 +262,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <!-- ccb-lua-function:CcbPlatformContent.WoundFix --><code>CcbPlatformContent.WoundFix(options)</code> | <code>options</code>: <code>WoundFixDefinitionOptions</code> | <code>WoundFixDefinition</code> | none |
 | <!-- ccb-lua-function:CcbPlatformContent.ZoneType --><code>CcbPlatformContent.ZoneType(options)</code> | <code>options</code>: <code>ZoneTypeDefinitionOptions</code> | <code>ZoneTypeDefinition</code> | none |
 
-#### define_* Definition APIs (70)
+#### `define_*` Static Configs (`.data.lua`) (70)
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -343,7 +337,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <!-- ccb-lua-function:CcbPlatformContent.define_weakpoint_set --><code>CcbPlatformContent.define_weakpoint_set(options)</code> | <code>options</code>: <code>StaticWeakpointSetOptions</code> | <code>nil</code> | Define a weakpoint set at its position during ordered data loading. |
 | <!-- ccb-lua-function:CcbPlatformContent.define_widget --><code>CcbPlatformContent.define_widget(options)</code> | <code>options</code>: <code>StaticWidgetOptions</code> | <code>nil</code> | Define a widget with display variables and conditional clauses in ordered data. |
 
-#### edit_* Patch APIs (121)
+#### `edit_*` Edit Existing Content (121)
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -469,7 +463,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <!-- ccb-lua-function:CcbPlatformContent.edit_wound_fix --><code>CcbPlatformContent.edit_wound_fix(id)</code> | <code>id</code>: <code>string</code> — Wound-fix id staged earlier by this Mod. | <code>WoundFixDefinition</code> | none |
 | <!-- ccb-lua-function:CcbPlatformContent.edit_zone_type --><code>CcbPlatformContent.edit_zone_type(id)</code> | <code>id</code>: <code>string</code> — Zone-type id staged earlier by this Mod. | <code>ZoneTypeDefinition</code> | none |
 
-#### upsert_* Upsert APIs (10)
+#### `upsert_*` Update or Create (10)
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -484,7 +478,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <!-- ccb-lua-function:CcbPlatformContent.upsert_spell --><code>CcbPlatformContent.upsert_spell(definition)</code> | <code>definition</code>: <code>SpellDefinition</code> | <code>nil</code> | Add a spell or replace a definition from the same or an earlier source in Mod load order. |
 | <!-- ccb-lua-function:CcbPlatformContent.upsert_uncraft --><code>CcbPlatformContent.upsert_uncraft(definition)</code> | <code>definition</code>: <code>RecipeDefinition</code> — A recipe with `uncraft = true`. | <code>nil</code> | Registers a disassembly definition even if another loaded Mod already defines the result. Nonempty inline requirements replace the matching groups from the previous definition. |
 
-#### Other Helpers and Operations (22)
+#### Translation & Helper Functions (22)
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -514,11 +508,11 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ### ScriptMapgenContext
 
 <!-- ccb-lua-class:ScriptMapgenContext -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13528</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13528)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13528</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13528)
 
 Callback-scoped mapgen transaction context. A callback transaction failure automatically rolls back its mapgen mutations. Ordinary `services` write operations are prohibited from mapgen callbacks; use this context's transactional operations instead.
 
-**Methods and Functions (58):**
+**Functions & Methods (58):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -584,9 +578,9 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapgenPatch
 
 <!-- ccb-lua-class:MapgenPatch -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13910</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13910)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13910</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13910)
 
-**Methods and Functions (14):**
+**Functions & Methods (14):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -608,7 +602,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AchievementDefinition
 
 <!-- ccb-lua-class:AchievementDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4795)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4795)
 
 **Fields (1):**
 
@@ -616,7 +610,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -625,7 +619,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AchievementDefinitionOptions
 
 <!-- ccb-lua-class:AchievementDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4789</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4789)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4789</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4789)
 
 **Fields (4):**
 
@@ -639,7 +633,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ActivityTypeDefinition
 
 <!-- ccb-lua-class:ActivityTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4142)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4142)
 
 **Fields (1):**
 
@@ -647,7 +641,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (3):**
+**Functions & Methods (3):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -658,7 +652,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ActivityTypeDefinitionOptions
 
 <!-- ccb-lua-class:ActivityTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4109</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4109)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4109</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4109)
 
 **Fields (13):**
 
@@ -681,7 +675,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AddictionTypeDefinition
 
 <!-- ccb-lua-class:AddictionTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3818</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3818)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3818</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3818)
 
 **Fields (1):**
 
@@ -689,7 +683,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -698,7 +692,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AddictionTypeDefinitionOptions
 
 <!-- ccb-lua-class:AddictionTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3803)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3803)
 
 **Fields (7):**
 
@@ -715,7 +709,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AmmoEffectDefinition
 
 <!-- ccb-lua-class:AmmoEffectDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3753)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3753)
 
 **Fields (1):**
 
@@ -723,7 +717,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (12):**
+**Functions & Methods (12):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -743,7 +737,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AmmoEffectDefinitionOptions
 
 <!-- ccb-lua-class:AmmoEffectDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3691)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3691)
 
 **Fields (2):**
 
@@ -755,7 +749,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AmmunitionTypeDefinition
 
 <!-- ccb-lua-class:AmmunitionTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6384</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6384)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6384</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6384)
 
 **Fields (1):**
 
@@ -766,7 +760,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AmmunitionTypeDefinitionOptions
 
 <!-- ccb-lua-class:AmmunitionTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6379</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6379)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6379</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6379)
 
 **Fields (3):**
 
@@ -779,7 +773,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AnatomyDefinition
 
 <!-- ccb-lua-class:AnatomyDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3098)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3098)
 
 **Fields (1):**
 
@@ -787,7 +781,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -796,7 +790,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AnatomyDefinitionOptions
 
 <!-- ccb-lua-class:AnatomyDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3096</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3096)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3096</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3096)
 
 **Fields (1):**
 
@@ -807,7 +801,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ArmorDefinitionOptions
 
 <!-- ccb-lua-class:ArmorDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1436</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1436)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1436</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1436)
 
 **Fields (2):**
 
@@ -819,7 +813,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ArmorPortionDefinitionOptions
 
 <!-- ccb-lua-class:ArmorPortionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1445</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1445)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1445</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1445)
 
 **Fields (7):**
 
@@ -836,7 +830,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AsciiArtDefinition
 
 <!-- ccb-lua-class:AsciiArtDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3481</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3481)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3481</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3481)
 
 **Fields (1):**
 
@@ -844,7 +838,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -853,7 +847,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AsciiArtDefinitionOptions
 
 <!-- ccb-lua-class:AsciiArtDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3478</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3478)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3478</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3478)
 
 **Fields (1):**
 
@@ -864,7 +858,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AttackVectorDefinition
 
 <!-- ccb-lua-class:AttackVectorDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4244</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4244)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4244</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4244)
 
 **Fields (1):**
 
@@ -872,7 +866,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -885,7 +879,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### AttackVectorDefinitionOptions
 
 <!-- ccb-lua-class:AttackVectorDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4236)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4236)
 
 **Fields (6):**
 
@@ -901,7 +895,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BashDamageProfileDefinition
 
 <!-- ccb-lua-class:BashDamageProfileDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3509</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3509)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3509</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3509)
 
 **Fields (1):**
 
@@ -909,7 +903,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -918,7 +912,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BashDamageProfileDefinitionOptions
 
 <!-- ccb-lua-class:BashDamageProfileDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3506</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3506)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3506</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3506)
 
 **Fields (1):**
 
@@ -929,7 +923,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BehaviorDefinition
 
 <!-- ccb-lua-class:BehaviorDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2425</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2425)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2425</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2425)
 
 **Fields (1):**
 
@@ -937,7 +931,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -950,7 +944,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BehaviorDefinitionOptions
 
 <!-- ccb-lua-class:BehaviorDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2414</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2414)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2414</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2414)
 
 **Fields (3):**
 
@@ -963,7 +957,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BionicDefinition
 
 <!-- ccb-lua-class:BionicDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6872)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6872)
 
 **Fields (22):**
 
@@ -995,7 +989,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BionicDefinitionOptions
 
 <!-- ccb-lua-class:BionicDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7138</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7138)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7138</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7138)
 
 **Fields (6):**
 
@@ -1011,9 +1005,9 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BlacklistDefinition
 
 <!-- ccb-lua-class:BlacklistDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4813</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4813)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4813</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4813)
 
-**Methods and Functions (3):**
+**Functions & Methods (3):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1024,7 +1018,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BlacklistDefinitionOptions
 
 <!-- ccb-lua-class:BlacklistDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4808</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4808)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4808</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4808)
 
 **Fields (3):**
 
@@ -1037,7 +1031,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BodyGraphDefinition
 
 <!-- ccb-lua-class:BodyGraphDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3118</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3118)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3118</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3118)
 
 **Fields (1):**
 
@@ -1045,7 +1039,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1055,7 +1049,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BodyGraphDefinitionOptions
 
 <!-- ccb-lua-class:BodyGraphDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3111</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3111)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3111</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3111)
 
 **Fields (6):**
 
@@ -1071,7 +1065,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BodyPartDefinition
 
 <!-- ccb-lua-class:BodyPartDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3008)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3008</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3008)
 
 **Fields (9):**
 
@@ -1087,7 +1081,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | <code>encumbrance_text</code> | <code>fun(self:BodyPartDefinition, text:string&#124;LocalizedText):BodyPartDefinition</code> | none |
 | <code>hp_bar_text</code> | <code>fun(self:BodyPartDefinition, text:string&#124;LocalizedText):BodyPartDefinition</code> | none |
 
-**Methods and Functions (11):**
+**Functions & Methods (11):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1106,7 +1100,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BodyPartDefinitionOptions
 
 <!-- ccb-lua-class:BodyPartDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2956</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2956)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2956</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2956)
 
 **Fields (50):**
 
@@ -1166,7 +1160,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### BookDefinitionOptions
 
 <!-- ccb-lua-class:BookDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1408)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1408)
 
 **Fields (11):**
 
@@ -1187,7 +1181,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ButcheryRequirementDefinition
 
 <!-- ccb-lua-class:ButcheryRequirementDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2196</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2196)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2196</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2196)
 
 **Fields (1):**
 
@@ -1195,7 +1189,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1204,7 +1198,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ButcheryRequirementDefinitionOptions
 
 <!-- ccb-lua-class:ButcheryRequirementDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2193</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2193)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2193</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2193)
 
 **Fields (1):**
 
@@ -1215,7 +1209,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### CharacterModifierDefinition
 
 <!-- ccb-lua-class:CharacterModifierDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3836</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3836)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3836</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3836)
 
 **Fields (1):**
 
@@ -1223,7 +1217,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1232,7 +1226,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### CharacterModifierDefinitionOptions
 
 <!-- ccb-lua-class:CharacterModifierDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3826)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3826</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3826)
 
 **Fields (3):**
 
@@ -1245,7 +1239,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### CityDefinition
 
 <!-- ccb-lua-class:CityDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5832</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5832)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5832</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5832)
 
 **Fields (1):**
 
@@ -1253,7 +1247,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (6):**
+**Functions & Methods (6):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1267,7 +1261,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### CityDefinitionOptions
 
 <!-- ccb-lua-class:CityDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5823)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5823)
 
 **Fields (7):**
 
@@ -1284,7 +1278,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ClimbingAidDefinition
 
 <!-- ccb-lua-class:ClimbingAidDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3907</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3907)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3907</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3907)
 
 **Fields (1):**
 
@@ -1292,7 +1286,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (4):**
+**Functions & Methods (4):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1304,7 +1298,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ClimbingAidDefinitionOptions
 
 <!-- ccb-lua-class:ClimbingAidDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3880</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3880)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3880</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3880)
 
 **Fields (2):**
 
@@ -1316,7 +1310,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ClothingModDefinition
 
 <!-- ccb-lua-class:ClothingModDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3532</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3532)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3532</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3532)
 
 **Fields (1):**
 
@@ -1324,7 +1318,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1333,7 +1327,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ClothingModDefinitionOptions
 
 <!-- ccb-lua-class:ClothingModDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3518</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3518)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3518</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3518)
 
 **Fields (6):**
 
@@ -1349,7 +1343,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ComestibleDefinitionOptions
 
 <!-- ccb-lua-class:ComestibleDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1381</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1381)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1381</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1381)
 
 **Fields (9):**
 
@@ -1368,7 +1362,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConductDefinitionOptions
 
 <!-- ccb-lua-class:ConductDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4803)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4803</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4803)
 
 **Fields (3):**
 
@@ -1381,7 +1375,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConnectGroupDefinition
 
 <!-- ccb-lua-class:ConnectGroupDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3373)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3373)
 
 **Fields (1):**
 
@@ -1392,7 +1386,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConnectGroupDefinitionOptions
 
 <!-- ccb-lua-class:ConnectGroupDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3370)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3370)
 
 **Fields (1):**
 
@@ -1403,7 +1397,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionCategoryDefinition
 
 <!-- ccb-lua-class:ConstructionCategoryDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3400</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3400)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3400</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3400)
 
 **Fields (1):**
 
@@ -1414,7 +1408,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionCategoryDefinitionOptions
 
 <!-- ccb-lua-class:ConstructionCategoryDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3396)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3396)
 
 **Fields (2):**
 
@@ -1426,7 +1420,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionDefinition
 
 <!-- ccb-lua-class:ConstructionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4568</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4568)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4568</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4568)
 
 **Fields (1):**
 
@@ -1434,7 +1428,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (6):**
+**Functions & Methods (6):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1448,7 +1442,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionDefinitionOptions
 
 <!-- ccb-lua-class:ConstructionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4557)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4557</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4557)
 
 **Fields (9):**
 
@@ -1467,7 +1461,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionGroupDefinition
 
 <!-- ccb-lua-class:ConstructionGroupDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3408)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3408</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3408)
 
 **Fields (1):**
 
@@ -1478,7 +1472,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ConstructionGroupDefinitionOptions
 
 <!-- ccb-lua-class:ConstructionGroupDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3404)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3404)
 
 **Fields (2):**
 
@@ -1490,7 +1484,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DamageInfoOrderDefinition
 
 <!-- ccb-lua-class:DamageInfoOrderDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3440</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3440)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3440</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3440)
 
 **Fields (1):**
 
@@ -1498,7 +1492,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1507,7 +1501,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DamageInfoOrderDefinitionOptions
 
 <!-- ccb-lua-class:DamageInfoOrderDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3435</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3435)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3435</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3435)
 
 **Fields (3):**
 
@@ -1520,7 +1514,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DamageTypeDefinition
 
 <!-- ccb-lua-class:DamageTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6274</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6274)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6274</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6274)
 
 **Fields (1):**
 
@@ -1528,7 +1522,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1541,7 +1535,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DamageTypeDefinitionOptions
 
 <!-- ccb-lua-class:DamageTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6256)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6256</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6256)
 
 **Fields (16):**
 
@@ -1567,7 +1561,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DimensionDefinition
 
 <!-- ccb-lua-class:DimensionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5736</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5736)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5736</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5736)
 
 **Fields (1):**
 
@@ -1575,7 +1569,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1584,7 +1578,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DimensionDefinitionOptions
 
 <!-- ccb-lua-class:DimensionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5732</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5732)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5732</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5732)
 
 **Fields (2):**
 
@@ -1596,7 +1590,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DimensionRegionLayoutDefinition
 
 <!-- ccb-lua-class:DimensionRegionLayoutDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5720</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5720)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5720</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5720)
 
 **Fields (1):**
 
@@ -1604,7 +1598,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1614,7 +1608,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DimensionRegionLayoutDefinitionOptions
 
 <!-- ccb-lua-class:DimensionRegionLayoutDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5715</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5715)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5715</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5715)
 
 **Fields (3):**
 
@@ -1627,7 +1621,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DiseaseTypeDefinition
 
 <!-- ccb-lua-class:DiseaseTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3281)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3281)
 
 **Fields (1):**
 
@@ -1635,7 +1629,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1644,7 +1638,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DiseaseTypeDefinitionOptions
 
 <!-- ccb-lua-class:DiseaseTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3272</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3272)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3272</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3272)
 
 **Fields (7):**
 
@@ -1661,9 +1655,9 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DreamDefinition
 
 <!-- ccb-lua-class:DreamDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4782</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4782)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4782</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4782)
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1672,7 +1666,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### DreamDefinitionOptions
 
 <!-- ccb-lua-class:DreamDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4778</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4778)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4778</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4778)
 
 **Fields (2):**
 
@@ -1684,7 +1678,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EffectTypeDefinition
 
 <!-- ccb-lua-class:EffectTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2542)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2542)
 
 **Fields (1):**
 
@@ -1692,7 +1686,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (23):**
+**Functions & Methods (23):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1723,7 +1717,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EffectTypeDefinitionOptions
 
 <!-- ccb-lua-class:EffectTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2511</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2511)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2511</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2511)
 
 **Fields (29):**
 
@@ -1762,7 +1756,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EmissionDefinition
 
 <!-- ccb-lua-class:EmissionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3342</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3342)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3342</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3342)
 
 **Fields (1):**
 
@@ -1770,7 +1764,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1779,7 +1773,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EmissionDefinitionOptions
 
 <!-- ccb-lua-class:EmissionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3324)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3324)
 
 **Fields (5):**
 
@@ -1794,7 +1788,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EnchantmentDefinition
 
 <!-- ccb-lua-class:EnchantmentDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6929)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6929)
 
 **Fields (18):**
 
@@ -1822,7 +1816,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EnchantmentDefinitionOptions
 
 <!-- ccb-lua-class:EnchantmentDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7336</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7336)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7336</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7336)
 
 **Fields (7):**
 
@@ -1839,7 +1833,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EndScreenDefinition
 
 <!-- ccb-lua-class:EndScreenDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4095</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4095)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4095</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4095)
 
 **Fields (1):**
 
@@ -1847,7 +1841,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1857,7 +1851,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EndScreenDefinitionOptions
 
 <!-- ccb-lua-class:EndScreenDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4081</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4081)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4081</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4081)
 
 **Fields (4):**
 
@@ -1871,7 +1865,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EventStatisticDefinition
 
 <!-- ccb-lua-class:EventStatisticDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6949)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6949)
 
 **Fields (1):**
 
@@ -1882,7 +1876,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### EventTransformationDefinition
 
 <!-- ccb-lua-class:EventTransformationDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6952)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6952)
 
 **Fields (10):**
 
@@ -1902,7 +1896,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ExplosionLightDefinition
 
 <!-- ccb-lua-class:ExplosionLightDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3663</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3663)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3663</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3663)
 
 **Fields (1):**
 
@@ -1910,7 +1904,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -1923,7 +1917,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ExplosionLightDefinitionOptions
 
 <!-- ccb-lua-class:ExplosionLightDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3637)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3637)
 
 **Fields (1):**
 
@@ -1934,7 +1928,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ExternalOptionDefinitionOptions
 
 <!-- ccb-lua-class:ExternalOptionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7832</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7832)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7832</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7832)
 
 **Fields (3):**
 
@@ -1947,7 +1941,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FactionDefinition
 
 <!-- ccb-lua-class:FactionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6541</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6541)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6541</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6541)
 
 **Fields (1):**
 
@@ -1958,7 +1952,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FactionDefinitionOptions
 
 <!-- ccb-lua-class:FactionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6520</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6520)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6520</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6520)
 
 **Fields (19):**
 
@@ -1987,7 +1981,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FactionMissionDefinition
 
 <!-- ccb-lua-class:FactionMissionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5878</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5878)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5878</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5878)
 
 **Fields (1):**
 
@@ -1995,7 +1989,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (17):**
+**Functions & Methods (17):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2020,7 +2014,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FactionMissionDefinitionOptions
 
 <!-- ccb-lua-class:FactionMissionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5862</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5862)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5862</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5862)
 
 **Fields (14):**
 
@@ -2044,7 +2038,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultDefinition
 
 <!-- ccb-lua-class:FaultDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4737</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4737)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4737</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4737)
 
 **Fields (1):**
 
@@ -2052,7 +2046,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (3):**
+**Functions & Methods (3):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2063,7 +2057,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultDefinitionOptions
 
 <!-- ccb-lua-class:FaultDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4718</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4718)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4718</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4718)
 
 **Fields (17):**
 
@@ -2090,7 +2084,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultFixDefinition
 
 <!-- ccb-lua-class:FaultFixDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4761</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4761)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4761</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4761)
 
 **Fields (1):**
 
@@ -2098,7 +2092,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (3):**
+**Functions & Methods (3):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2109,7 +2103,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultFixDefinitionOptions
 
 <!-- ccb-lua-class:FaultFixDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4753)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4753</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4753)
 
 **Fields (6):**
 
@@ -2125,7 +2119,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultGroupDefinition
 
 <!-- ccb-lua-class:FaultGroupDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3628</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3628)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3628</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3628)
 
 **Fields (1):**
 
@@ -2133,7 +2127,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2142,7 +2136,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FaultGroupDefinitionOptions
 
 <!-- ccb-lua-class:FaultGroupDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3625</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3625)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3625</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3625)
 
 **Fields (1):**
 
@@ -2153,7 +2147,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FieldTypeDefinition
 
 <!-- ccb-lua-class:FieldTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2785</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2785)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2785</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2785)
 
 **Fields (1):**
 
@@ -2161,7 +2155,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (4):**
+**Functions & Methods (4):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2173,7 +2167,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FieldTypeDefinitionOptions
 
 <!-- ccb-lua-class:FieldTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2758</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2758)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2758</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2758)
 
 **Fields (25):**
 
@@ -2208,7 +2202,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ForestBiomeComponentDefinition
 
 <!-- ccb-lua-class:ForestBiomeComponentDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5801</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5801)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5801</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5801)
 
 **Fields (1):**
 
@@ -2216,7 +2210,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (4):**
+**Functions & Methods (4):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2228,7 +2222,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ForestBiomeComponentDefinitionOptions
 
 <!-- ccb-lua-class:ForestBiomeComponentDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5795)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5795</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5795)
 
 **Fields (4):**
 
@@ -2242,7 +2236,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ForestBiomeMapgenDefinition
 
 <!-- ccb-lua-class:ForestBiomeMapgenDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6057)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6057)
 
 **Fields (1):**
 
@@ -2250,7 +2244,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (14):**
+**Functions & Methods (14):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2272,7 +2266,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ForestBiomeMapgenDefinitionOptions
 
 <!-- ccb-lua-class:ForestBiomeMapgenDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6046)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6046</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6046)
 
 **Fields (9):**
 
@@ -2291,7 +2285,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FurnitureDefinition
 
 <!-- ccb-lua-class:FurnitureDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4649)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4649</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4649)
 
 **Fields (1):**
 
@@ -2299,7 +2293,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2309,7 +2303,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### FurnitureDefinitionOptions
 
 <!-- ccb-lua-class:FurnitureDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4622</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4622)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4622</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4622)
 
 **Fields (25):**
 
@@ -2344,7 +2338,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### GateDefinition
 
 <!-- ccb-lua-class:GateDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4710)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4710</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4710)
 
 **Fields (1):**
 
@@ -2352,7 +2346,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2361,7 +2355,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### GateDefinitionOptions
 
 <!-- ccb-lua-class:GateDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4699)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4699</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4699)
 
 **Fields (9):**
 
@@ -2380,7 +2374,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HarvestDefinition
 
 <!-- ccb-lua-class:HarvestDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2396)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2396)
 
 **Fields (1):**
 
@@ -2388,7 +2382,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (3):**
+**Functions & Methods (3):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2399,7 +2393,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HarvestDefinitionOptions
 
 <!-- ccb-lua-class:HarvestDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2380</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2380)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2380</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2380)
 
 **Fields (4):**
 
@@ -2413,7 +2407,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HarvestDropTypeDefinition
 
 <!-- ccb-lua-class:HarvestDropTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2372</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2372)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2372</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2372)
 
 **Fields (1):**
 
@@ -2421,7 +2415,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2430,7 +2424,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HarvestDropTypeDefinitionOptions
 
 <!-- ccb-lua-class:HarvestDropTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2361</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2361)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2361</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2361)
 
 **Fields (9):**
 
@@ -2449,7 +2443,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HelpTopicDefinition
 
 <!-- ccb-lua-class:HelpTopicDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4163)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4163</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4163)
 
 **Fields (1):**
 
@@ -2457,7 +2451,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2466,7 +2460,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HelpTopicDefinitionOptions
 
 <!-- ccb-lua-class:HelpTopicDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4158</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4158)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4158</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4158)
 
 **Fields (3):**
 
@@ -2479,7 +2473,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HitRangeDefinition
 
 <!-- ccb-lua-class:HitRangeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3502</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3502)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3502</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3502)
 
 **Fields (1):**
 
@@ -2490,7 +2484,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### HitRangeDefinitionOptions
 
 <!-- ccb-lua-class:HitRangeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3499)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3499</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3499)
 
 **Fields (1):**
 
@@ -2501,7 +2495,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemActionDefinition
 
 <!-- ccb-lua-class:ItemActionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2211</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2211)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2211</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2211)
 
 **Fields (1):**
 
@@ -2512,7 +2506,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemActionDefinitionOptions
 
 <!-- ccb-lua-class:ItemActionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2207</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2207)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2207</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2207)
 
 **Fields (2):**
 
@@ -2524,7 +2518,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemAmmunitionDefinitionOptions
 
 <!-- ccb-lua-class:ItemAmmunitionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1367</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1367)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1367</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1367)
 
 **Fields (7):**
 
@@ -2541,7 +2535,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemCategoryDefinition
 
 <!-- ccb-lua-class:ItemCategoryDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6396)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6396</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6396)
 
 **Fields (1):**
 
@@ -2549,7 +2543,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2558,7 +2552,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemCategoryDefinitionOptions
 
 <!-- ccb-lua-class:ItemCategoryDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6388)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6388</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6388)
 
 **Fields (6):**
 
@@ -2574,7 +2568,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemDefinition
 
 <!-- ccb-lua-class:ItemDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1175)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1175</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1175)
 
 **Fields (1):**
 
@@ -2582,7 +2576,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (68):**
+**Functions & Methods (68):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2658,7 +2652,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemDefinitionOptions
 
 <!-- ccb-lua-class:ItemDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1125)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1125</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1125)
 
 **Fields (48):**
 
@@ -2716,7 +2710,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemGroupDefinition
 
 <!-- ccb-lua-class:ItemGroupDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2812)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2812</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2812)
 
 **Fields (1):**
 
@@ -2724,7 +2718,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (3):**
+**Functions & Methods (3):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2735,7 +2729,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemGroupDefinitionOptions
 
 <!-- ccb-lua-class:ItemGroupDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2802</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2802)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2802</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2802)
 
 **Fields (8):**
 
@@ -2753,12 +2747,12 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemMigrationDefinition
 
 <!-- ccb-lua-class:ItemMigrationDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4911)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4911</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4911)
 
 ### ItemMigrationDefinitionOptions
 
 <!-- ccb-lua-class:ItemMigrationDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4900</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4900)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4900</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4900)
 
 **Fields (9):**
 
@@ -2777,7 +2771,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ItemVariantDefinitionOptions
 
 <!-- ccb-lua-class:ItemVariantDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1340</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1340)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1340</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1340)
 
 **Fields (9):**
 
@@ -2796,7 +2790,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### JsonFlagDefinition
 
 <!-- ccb-lua-class:JsonFlagDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6248</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6248)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6248</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6248)
 
 **Fields (1):**
 
@@ -2804,7 +2798,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2813,7 +2807,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### JsonFlagDefinitionOptions
 
 <!-- ccb-lua-class:JsonFlagDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6236)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6236</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6236)
 
 **Fields (10):**
 
@@ -2833,7 +2827,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### LimbScoreDefinition
 
 <!-- ccb-lua-class:LimbScoreDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3495</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3495)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3495</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3495)
 
 **Fields (1):**
 
@@ -2844,7 +2838,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### LimbScoreDefinitionOptions
 
 <!-- ccb-lua-class:LimbScoreDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3489)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3489</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3489)
 
 **Fields (4):**
 
@@ -2858,7 +2852,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MagazineWellDefinitionOptions
 
 <!-- ccb-lua-class:MagazineWellDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1823) · **Inherits:** [<code>ItemSizedPocketOptions</code>](class-index.md#itemsizedpocketoptions)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1823</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1823) · **Inherits:** [<code>ItemSizedPocketOptions</code>](class-index.md#itemsizedpocketoptions)
 
 **Fields (1):**
 
@@ -2869,7 +2863,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MagicTypeDefinition
 
 <!-- ccb-lua-class:MagicTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4983)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4983)
 
 **Fields (1):**
 
@@ -2877,7 +2871,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (7):**
+**Functions & Methods (7):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2892,7 +2886,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MagicTypeDefinitionOptions
 
 <!-- ccb-lua-class:MagicTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4973)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4973</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4973)
 
 **Fields (8):**
 
@@ -2910,7 +2904,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapExtraCollectionDefinition
 
 <!-- ccb-lua-class:MapExtraCollectionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3604</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3604)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3604</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3604)
 
 **Fields (1):**
 
@@ -2918,7 +2912,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2927,7 +2921,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapExtraCollectionDefinitionOptions
 
 <!-- ccb-lua-class:MapExtraCollectionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3600</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3600)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3600</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3600)
 
 **Fields (2):**
 
@@ -2939,7 +2933,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapExtraDefinition
 
 <!-- ccb-lua-class:MapExtraDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4841)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4841</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4841)
 
 **Fields (1):**
 
@@ -2947,7 +2941,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -2956,7 +2950,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapExtraDefinitionOptions
 
 <!-- ccb-lua-class:MapExtraDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4830)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4830</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4830)
 
 **Fields (9):**
 
@@ -2975,7 +2969,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapTileToken
 
 <!-- ccb-lua-class:MapTileToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L508)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L508)
 
 **Fields (5):**
 
@@ -2990,7 +2984,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapgenTransactionFootprint
 
 <!-- ccb-lua-class:MapgenTransactionFootprint -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13863)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13863</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13863)
 
 **Fields (7):**
 
@@ -3007,7 +3001,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapgenTransactionResult
 
 <!-- ccb-lua-class:MapgenTransactionResult -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13872)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13872</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13872)
 
 **Fields (6):**
 
@@ -3023,7 +3017,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MapgenUpdateToken
 
 <!-- ccb-lua-class:MapgenUpdateToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:13856</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13856)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13856</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13856)
 
 **Fields (5):**
 
@@ -3038,7 +3032,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MartialArtDefinition
 
 <!-- ccb-lua-class:MartialArtDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4475</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4475)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4475</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4475)
 
 **Fields (1):**
 
@@ -3046,7 +3040,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3059,7 +3053,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MartialArtDefinitionOptions
 
 <!-- ccb-lua-class:MartialArtDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4455</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4455)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4455</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4455)
 
 **Fields (18):**
 
@@ -3087,7 +3081,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MaterialDefinition
 
 <!-- ccb-lua-class:MaterialDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6332</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6332)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6332</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6332)
 
 **Fields (1):**
 
@@ -3095,7 +3089,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (7):**
+**Functions & Methods (7):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3110,7 +3104,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MaterialDefinitionOptions
 
 <!-- ccb-lua-class:MaterialDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6308</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6308)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6308</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6308)
 
 **Fields (22):**
 
@@ -3142,12 +3136,12 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MigrationDefinition
 
 <!-- ccb-lua-class:MigrationDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4893</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4893)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4893</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4893)
 
 ### MigrationDefinitionOptions
 
 <!-- ccb-lua-class:MigrationDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4888</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4888)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4888</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4888)
 
 **Fields (3):**
 
@@ -3160,7 +3154,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MissionDefinition
 
 <!-- ccb-lua-class:MissionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6971</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6971)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6971</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6971)
 
 **Fields (7):**
 
@@ -3174,7 +3168,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | <code>origin</code> | <code>any</code> | none |
 | <code>place_when</code> | <code>any</code> | none |
 
-**Methods and Functions (4):**
+**Functions & Methods (4):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3186,7 +3180,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MissionDefinitionOptions
 
 <!-- ccb-lua-class:MissionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7415</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7415)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7415</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7415)
 
 **Fields (10):**
 
@@ -3206,7 +3200,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ModMigrationDefinitionOptions
 
 <!-- ccb-lua-class:ModMigrationDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8101</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8101)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8101</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8101)
 
 **Fields (3):**
 
@@ -3219,12 +3213,12 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterAdjustmentDefinition
 
 <!-- ccb-lua-class:MonsterAdjustmentDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4929)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4929</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4929)
 
 ### MonsterAdjustmentDefinitionOptions
 
 <!-- ccb-lua-class:MonsterAdjustmentDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4921</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4921)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4921</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4921)
 
 **Fields (6):**
 
@@ -3240,7 +3234,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterAttackDefinition
 
 <!-- ccb-lua-class:MonsterAttackDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2493)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2493)
 
 **Fields (1):**
 
@@ -3248,7 +3242,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (3):**
+**Functions & Methods (3):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3259,7 +3253,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterAttackDefinitionOptions
 
 <!-- ccb-lua-class:MonsterAttackDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2455</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2455)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2455</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2455)
 
 **Fields (3):**
 
@@ -3272,7 +3266,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterDefenseDefinitionOptions
 
 <!-- ccb-lua-class:MonsterDefenseDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3130</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3130)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3130</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3130)
 
 **Fields (2):**
 
@@ -3284,7 +3278,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterDefinition
 
 <!-- ccb-lua-class:MonsterDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3180</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3180)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3180</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3180)
 
 **Fields (4):**
 
@@ -3295,7 +3289,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | <code>plural_name</code> | <code>fun(self:MonsterDefinition, text:string):MonsterDefinition</code> | none |
 | <code>description</code> | <code>fun(self:MonsterDefinition, text:string&#124;LocalizedText):MonsterDefinition</code> | none |
 
-**Methods and Functions (20):**
+**Functions & Methods (20):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3323,7 +3317,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterDefinitionOptions
 
 <!-- ccb-lua-class:MonsterDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3134)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3134</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3134)
 
 **Fields (44):**
 
@@ -3377,7 +3371,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterFactionDefinition
 
 <!-- ccb-lua-class:MonsterFactionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3354)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3354</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3354)
 
 **Fields (1):**
 
@@ -3385,7 +3379,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3394,7 +3388,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterFactionDefinitionOptions
 
 <!-- ccb-lua-class:MonsterFactionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3350)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3350</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3350)
 
 **Fields (2):**
 
@@ -3406,7 +3400,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterFlagDefinition
 
 <!-- ccb-lua-class:MonsterFlagDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3292)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3292)
 
 **Fields (1):**
 
@@ -3417,7 +3411,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterFlagDefinitionOptions
 
 <!-- ccb-lua-class:MonsterFlagDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3289)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3289)
 
 **Fields (1):**
 
@@ -3428,7 +3422,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterGroupDefinition
 
 <!-- ccb-lua-class:MonsterGroupDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2312</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2312)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2312</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2312)
 
 **Fields (1):**
 
@@ -3436,7 +3430,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3446,7 +3440,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MonsterGroupDefinitionOptions
 
 <!-- ccb-lua-class:MonsterGroupDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2292)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2292</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2292)
 
 **Fields (5):**
 
@@ -3461,7 +3455,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MoodFaceDefinition
 
 <!-- ccb-lua-class:MoodFaceDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3426)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3426)
 
 **Fields (1):**
 
@@ -3469,7 +3463,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3478,7 +3472,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MoodFaceDefinitionOptions
 
 <!-- ccb-lua-class:MoodFaceDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3423</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3423)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3423</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3423)
 
 **Fields (1):**
 
@@ -3489,7 +3483,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MoraleTypeDefinition
 
 <!-- ccb-lua-class:MoraleTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3267)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3267)
 
 **Fields (2):**
 
@@ -3501,7 +3495,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MoraleTypeDefinitionOptions
 
 <!-- ccb-lua-class:MoraleTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3262)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3262</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3262)
 
 **Fields (3):**
 
@@ -3514,7 +3508,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MovementModeDefinition
 
 <!-- ccb-lua-class:MovementModeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5038</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5038)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5038</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5038)
 
 **Fields (1):**
 
@@ -3522,7 +3516,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3531,7 +3525,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MovementModeDefinitionOptions
 
 <!-- ccb-lua-class:MovementModeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5016</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5016)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5016</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5016)
 
 **Fields (15):**
 
@@ -3556,7 +3550,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationCategoryDefinition
 
 <!-- ccb-lua-class:MutationCategoryDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3390</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3390)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3390</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3390)
 
 **Fields (3):**
 
@@ -3569,7 +3563,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationCategoryDefinitionOptions
 
 <!-- ccb-lua-class:MutationCategoryDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3377)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3377)
 
 **Fields (11):**
 
@@ -3590,7 +3584,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationDefinition
 
 <!-- ccb-lua-class:MutationDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6999</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6999)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6999</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6999)
 
 **Fields (16):**
 
@@ -3616,7 +3610,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationDefinitionOptions
 
 <!-- ccb-lua-class:MutationDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7435</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7435)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7435</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7435)
 
 **Fields (10):**
 
@@ -3636,7 +3630,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationTypeDefinition
 
 <!-- ccb-lua-class:MutationTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3366</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3366)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3366</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3366)
 
 **Fields (1):**
 
@@ -3647,7 +3641,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### MutationTypeDefinitionOptions
 
 <!-- ccb-lua-class:MutationTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3363</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3363)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3363</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3363)
 
 **Fields (1):**
 
@@ -3658,7 +3652,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NamedColorDefinition
 
 <!-- ccb-lua-class:NamedColorDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3467</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3467)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3467</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3467)
 
 **Fields (1):**
 
@@ -3669,7 +3663,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NamedColorDefinitionOptions
 
 <!-- ccb-lua-class:NamedColorDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3460</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3460)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3460</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3460)
 
 **Fields (5):**
 
@@ -3684,7 +3678,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NestedRecipeCategoryDefinition
 
 <!-- ccb-lua-class:NestedRecipeCategoryDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2089</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2089)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2089</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2089)
 
 **Fields (1):**
 
@@ -3692,7 +3686,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3702,7 +3696,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NestedRecipeCategoryDefinitionOptions
 
 <!-- ccb-lua-class:NestedRecipeCategoryDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2079</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2079)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2079</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2079)
 
 **Fields (8):**
 
@@ -3720,7 +3714,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NpcClassDefinition
 
 <!-- ccb-lua-class:NpcClassDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6594</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6594)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6594</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6594)
 
 **Fields (1):**
 
@@ -3731,7 +3725,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NpcClassDefinitionOptions
 
 <!-- ccb-lua-class:NpcClassDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6573)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6573</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6573)
 
 **Fields (19):**
 
@@ -3760,7 +3754,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NpcDefinition
 
 <!-- ccb-lua-class:NpcDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6619</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6619)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6619</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6619)
 
 **Fields (1):**
 
@@ -3771,7 +3765,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### NpcDefinitionOptions
 
 <!-- ccb-lua-class:NpcDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6598</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6598)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6598</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6598)
 
 **Fields (16):**
 
@@ -3797,7 +3791,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OmtPlaceholderDefinition
 
 <!-- ccb-lua-class:OmtPlaceholderDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5748</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5748)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5748</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5748)
 
 **Fields (1):**
 
@@ -3805,7 +3799,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3814,7 +3808,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OmtPlaceholderDefinitionOptions
 
 <!-- ccb-lua-class:OmtPlaceholderDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5744</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5744)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5744</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5744)
 
 **Fields (2):**
 
@@ -3826,7 +3820,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OptionSliderDefinition
 
 <!-- ccb-lua-class:OptionSliderDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5691)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5691</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5691)
 
 **Fields (1):**
 
@@ -3834,7 +3828,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -3847,7 +3841,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OptionSliderDefinitionOptions
 
 <!-- ccb-lua-class:OptionSliderDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5684)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5684</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5684)
 
 **Fields (5):**
 
@@ -3862,7 +3856,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedAmmunitionTypeOptions
 
 <!-- ccb-lua-class:OrderedAmmunitionTypeOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7860</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7860)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7860</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7860)
 
 **Fields (3):**
 
@@ -3875,7 +3869,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedMagicType
 
 <!-- ccb-lua-class:OrderedMagicType -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8024</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8024)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8024</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8024)
 
 **Fields (14):**
 
@@ -3899,7 +3893,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedMapExtraCollectionOptions
 
 <!-- ccb-lua-class:OrderedMapExtraCollectionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8073</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8073)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8073</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8073)
 
 **Fields (5):**
 
@@ -3914,7 +3908,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedMapExtraGenerator
 
 <!-- ccb-lua-class:OrderedMapExtraGenerator -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7878</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7878)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7878</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7878)
 
 **Fields (2):**
 
@@ -3926,7 +3920,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedMapExtraOptions
 
 <!-- ccb-lua-class:OrderedMapExtraOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7882</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7882)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7882</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7882)
 
 **Fields (11):**
 
@@ -3947,7 +3941,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsForest
 
 <!-- ccb-lua-class:OrderedRegionSettingsForest -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7952)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7952</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7952)
 
 **Fields (10):**
 
@@ -3967,7 +3961,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsForestMapgen
 
 <!-- ccb-lua-class:OrderedRegionSettingsForestMapgen -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7983)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7983</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7983)
 
 **Fields (4):**
 
@@ -3981,7 +3975,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsForestTrail
 
 <!-- ccb-lua-class:OrderedRegionSettingsForestTrail -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7967</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7967)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7967</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7967)
 
 **Fields (11):**
 
@@ -4002,7 +3996,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsLake
 
 <!-- ccb-lua-class:OrderedRegionSettingsLake -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7913)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7913</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7913)
 
 **Fields (7):**
 
@@ -4019,7 +4013,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsMapExtras
 
 <!-- ccb-lua-class:OrderedRegionSettingsMapExtras -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8013</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8013)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8013</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8013)
 
 **Fields (5):**
 
@@ -4034,7 +4028,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsOcean
 
 <!-- ccb-lua-class:OrderedRegionSettingsOcean -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7925)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7925</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7925)
 
 **Fields (10):**
 
@@ -4054,7 +4048,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsRavine
 
 <!-- ccb-lua-class:OrderedRegionSettingsRavine -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7940</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7940)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7940</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7940)
 
 **Fields (7):**
 
@@ -4071,7 +4065,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsRiver
 
 <!-- ccb-lua-class:OrderedRegionSettingsRiver -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7901)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7901</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7901)
 
 **Fields (7):**
 
@@ -4088,7 +4082,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionSettingsTerrainFurniture
 
 <!-- ccb-lua-class:OrderedRegionSettingsTerrainFurniture -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7992)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7992</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7992)
 
 **Fields (3):**
 
@@ -4101,7 +4095,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedRegionTerrainFurniture
 
 <!-- ccb-lua-class:OrderedRegionTerrainFurniture -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8000)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8000</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8000)
 
 **Fields (8):**
 
@@ -4119,7 +4113,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedSpellStat
 
 <!-- ccb-lua-class:OrderedSpellStat -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:21159</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21159)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:21159</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L21159)
 
 **Fields (2):**
 
@@ -4131,7 +4125,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OrderedVehiclePartLocationOptions
 
 <!-- ccb-lua-class:OrderedVehiclePartLocationOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7868)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7868)
 
 **Fields (5):**
 
@@ -4146,7 +4140,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OverlayOrderDefinition
 
 <!-- ccb-lua-class:OverlayOrderDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4048)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4048</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4048)
 
 **Fields (1):**
 
@@ -4154,7 +4148,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | Always `global`; overlay ordering is an engine-wide singleton. |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4163,7 +4157,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapConnectionDefinition
 
 <!-- ccb-lua-class:OvermapConnectionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2337</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2337)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2337</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2337)
 
 **Fields (1):**
 
@@ -4171,7 +4165,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4180,7 +4174,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapConnectionDefinitionOptions
 
 <!-- ccb-lua-class:OvermapConnectionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2334</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2334)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2334</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2334)
 
 **Fields (1):**
 
@@ -4191,7 +4185,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapLandUseCodeDefinition
 
 <!-- ccb-lua-class:OvermapLandUseCodeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3548</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3548)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3548</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3548)
 
 **Fields (1):**
 
@@ -4202,7 +4196,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapLandUseCodeDefinitionOptions
 
 <!-- ccb-lua-class:OvermapLandUseCodeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3540</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3540)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3540</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3540)
 
 **Fields (6):**
 
@@ -4218,7 +4212,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapLocationDefinition
 
 <!-- ccb-lua-class:OvermapLocationDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3577</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3577)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3577</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3577)
 
 **Fields (1):**
 
@@ -4226,7 +4220,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4236,7 +4230,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapLocationDefinitionOptions
 
 <!-- ccb-lua-class:OvermapLocationDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3572</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3572)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3572</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3572)
 
 **Fields (3):**
 
@@ -4249,7 +4243,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapSpecialDefinition
 
 <!-- ccb-lua-class:OvermapSpecialDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6680</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6680)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6680</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6680)
 
 **Fields (1):**
 
@@ -4260,7 +4254,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapSpecialDefinitionOptions
 
 <!-- ccb-lua-class:OvermapSpecialDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6664</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6664)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6664</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6664)
 
 **Fields (14):**
 
@@ -4284,7 +4278,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapTerrainDefinition
 
 <!-- ccb-lua-class:OvermapTerrainDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6637)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6637</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6637)
 
 **Fields (1):**
 
@@ -4295,7 +4289,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapTerrainDefinitionOptions
 
 <!-- ccb-lua-class:OvermapTerrainDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6623</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6623)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6623</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6623)
 
 **Fields (12):**
 
@@ -4317,7 +4311,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapTileToken
 
 <!-- ccb-lua-class:OvermapTileToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L515)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:515</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L515)
 
 **Fields (6):**
 
@@ -4335,7 +4329,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapVisionDefinition
 
 <!-- ccb-lua-class:OvermapVisionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3561</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3561)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3561</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3561)
 
 **Fields (1):**
 
@@ -4343,7 +4337,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4353,7 +4347,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### OvermapVisionDefinitionOptions
 
 <!-- ccb-lua-class:OvermapVisionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3552</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3552)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3552</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3552)
 
 **Fields (1):**
 
@@ -4364,7 +4358,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### PlantLifecycleDefinition
 
 <!-- ccb-lua-class:PlantLifecycleDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7017</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7017)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7017</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7017)
 
 **Fields (2):**
 
@@ -4376,7 +4370,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### PlaylistDefinition
 
 <!-- ccb-lua-class:PlaylistDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4204</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4204)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4204</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4204)
 
 **Fields (1):**
 
@@ -4384,7 +4378,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4393,7 +4387,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### PlaylistDefinitionOptions
 
 <!-- ccb-lua-class:PlaylistDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4200</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4200)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4200</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4200)
 
 **Fields (2):**
 
@@ -4405,7 +4399,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### PostProcessGeneratorDefinition
 
 <!-- ccb-lua-class:PostProcessGeneratorDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7021</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7021)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7021</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7021)
 
 **Fields (2):**
 
@@ -4417,7 +4411,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionDefinition
 
 <!-- ccb-lua-class:ProfessionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7025</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7025)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7025</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7025)
 
 **Fields (18):**
 
@@ -4445,7 +4439,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionDefinitionOptions
 
 <!-- ccb-lua-class:ProfessionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7493)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7493)
 
 **Fields (8):**
 
@@ -4463,7 +4457,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionGroupDefinition
 
 <!-- ccb-lua-class:ProfessionGroupDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3592)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3592</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3592)
 
 **Fields (1):**
 
@@ -4471,7 +4465,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4480,7 +4474,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionGroupDefinitionOptions
 
 <!-- ccb-lua-class:ProfessionGroupDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3589</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3589)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3589</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3589)
 
 **Fields (1):**
 
@@ -4491,7 +4485,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionItemBonusDefinition
 
 <!-- ccb-lua-class:ProfessionItemBonusDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7045</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7045)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7045</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7045)
 
 **Fields (2):**
 
@@ -4503,7 +4497,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProfessionItemSubstitutionDefinition
 
 <!-- ccb-lua-class:ProfessionItemSubstitutionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7049)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7049)
 
 **Fields (2):**
 
@@ -4515,7 +4509,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProficiencyCategoryDefinition
 
 <!-- ccb-lua-class:ProficiencyCategoryDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6426)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6426</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6426)
 
 **Fields (1):**
 
@@ -4526,7 +4520,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProficiencyCategoryDefinitionOptions
 
 <!-- ccb-lua-class:ProficiencyCategoryDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6421</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6421)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6421</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6421)
 
 **Fields (3):**
 
@@ -4539,7 +4533,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProficiencyDefinition
 
 <!-- ccb-lua-class:ProficiencyDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6444</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6444)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6444</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6444)
 
 **Fields (1):**
 
@@ -4547,7 +4541,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4557,7 +4551,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ProficiencyDefinitionOptions
 
 <!-- ccb-lua-class:ProficiencyDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6430</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6430)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6430</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6430)
 
 **Fields (12):**
 
@@ -4579,7 +4573,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeCategoryDefinition
 
 <!-- ccb-lua-class:RecipeCategoryDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6413</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6413)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6413</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6413)
 
 **Fields (1):**
 
@@ -4587,7 +4581,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4596,7 +4590,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeCategoryDefinitionOptions
 
 <!-- ccb-lua-class:RecipeCategoryDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6406</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6406)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6406</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6406)
 
 **Fields (5):**
 
@@ -4611,7 +4605,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeDefinition
 
 <!-- ccb-lua-class:RecipeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1887</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1887)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1887</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1887)
 
 **Fields (1):**
 
@@ -4619,7 +4613,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (24):**
+**Functions & Methods (24):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4651,7 +4645,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeDefinitionOptions
 
 <!-- ccb-lua-class:RecipeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1850)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1850</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1850)
 
 **Fields (28):**
 
@@ -4689,7 +4683,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeGroupDefinition
 
 <!-- ccb-lua-class:RecipeGroupDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2161</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2161)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2161</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2161)
 
 **Fields (1):**
 
@@ -4697,7 +4691,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (3):**
+**Functions & Methods (3):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4708,7 +4702,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RecipeGroupDefinitionOptions
 
 <!-- ccb-lua-class:RecipeGroupDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2157</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2157)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2157</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2157)
 
 **Fields (2):**
 
@@ -4720,7 +4714,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsCityDefinition
 
 <!-- ccb-lua-class:RegionSettingsCityDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5968</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5968)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5968</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5968)
 
 **Fields (1):**
 
@@ -4728,7 +4722,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (17):**
+**Functions & Methods (17):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4753,7 +4747,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsCityDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsCityDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5950</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5950)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5950</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5950)
 
 **Fields (16):**
 
@@ -4779,7 +4773,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsDefinition
 
 <!-- ccb-lua-class:RegionSettingsDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5542)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5542</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5542)
 
 **Fields (1):**
 
@@ -4787,7 +4781,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (31):**
+**Functions & Methods (31):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4826,7 +4820,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5513</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5513)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5513</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5513)
 
 **Fields (27):**
 
@@ -4863,7 +4857,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestDefinition
 
 <!-- ccb-lua-class:RegionSettingsForestDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5201</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5201)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5201</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5201)
 
 **Fields (1):**
 
@@ -4871,7 +4865,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (8):**
+**Functions & Methods (8):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4887,7 +4881,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsForestDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5189</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5189)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5189</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5189)
 
 **Fields (10):**
 
@@ -4907,7 +4901,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestMapgenDefinition
 
 <!-- ccb-lua-class:RegionSettingsForestMapgenDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5273)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5273</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5273)
 
 **Fields (1):**
 
@@ -4915,7 +4909,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4925,7 +4919,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestMapgenDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsForestMapgenDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5269</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5269)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5269</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5269)
 
 **Fields (2):**
 
@@ -4937,7 +4931,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestTrailDefinition
 
 <!-- ccb-lua-class:RegionSettingsForestTrailDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5331</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5331)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5331</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5331)
 
 **Fields (1):**
 
@@ -4945,7 +4939,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (10):**
+**Functions & Methods (10):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -4963,7 +4957,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsForestTrailDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsForestTrailDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5319</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5319)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5319</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5319)
 
 **Fields (10):**
 
@@ -4983,7 +4977,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsHighwayDefinition
 
 <!-- ccb-lua-class:RegionSettingsHighwayDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5402</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5402)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5402</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5402)
 
 **Fields (1):**
 
@@ -4991,7 +4985,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (22):**
+**Functions & Methods (22):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5021,7 +5015,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsHighwayDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsHighwayDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5377)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5377</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5377)
 
 **Fields (23):**
 
@@ -5054,7 +5048,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsLakeDefinition
 
 <!-- ccb-lua-class:RegionSettingsLakeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5096</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5096)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5096</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5096)
 
 **Fields (1):**
 
@@ -5062,7 +5056,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (10):**
+**Functions & Methods (10):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5080,7 +5074,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsLakeDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsLakeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5079</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5079)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5079</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5079)
 
 **Fields (15):**
 
@@ -5105,7 +5099,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsMapExtrasDefinition
 
 <!-- ccb-lua-class:RegionSettingsMapExtrasDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5289)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5289</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5289)
 
 **Fields (1):**
 
@@ -5113,7 +5107,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5123,7 +5117,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsMapExtrasDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsMapExtrasDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5285)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5285</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5285)
 
 **Fields (2):**
 
@@ -5135,7 +5129,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsOceanDefinition
 
 <!-- ccb-lua-class:RegionSettingsOceanDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5153</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5153)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5153</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5153)
 
 **Fields (1):**
 
@@ -5143,7 +5137,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (8):**
+**Functions & Methods (8):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5159,7 +5153,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsOceanDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsOceanDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5142)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5142</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5142)
 
 **Fields (9):**
 
@@ -5178,7 +5172,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsRavineDefinition
 
 <!-- ccb-lua-class:RegionSettingsRavineDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5054</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5054)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5054</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5054)
 
 **Fields (1):**
 
@@ -5186,7 +5180,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (4):**
+**Functions & Methods (4):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5198,7 +5192,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsRavineDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsRavineDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5047</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5047)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5047</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5047)
 
 **Fields (5):**
 
@@ -5213,7 +5207,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsRiverDefinition
 
 <!-- ccb-lua-class:RegionSettingsRiverDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5245</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5245)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5245</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5245)
 
 **Fields (1):**
 
@@ -5221,7 +5215,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5234,7 +5228,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsRiverDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsRiverDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5237</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5237)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5237</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5237)
 
 **Fields (6):**
 
@@ -5250,7 +5244,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsTerrainFurnitureDefinition
 
 <!-- ccb-lua-class:RegionSettingsTerrainFurnitureDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5305</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5305)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5305</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5305)
 
 **Fields (1):**
 
@@ -5258,7 +5252,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5268,7 +5262,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionSettingsTerrainFurnitureDefinitionOptions
 
 <!-- ccb-lua-class:RegionSettingsTerrainFurnitureDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5301</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5301)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5301</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5301)
 
 **Fields (2):**
 
@@ -5280,7 +5274,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionTerrainFurnitureDefinition
 
 <!-- ccb-lua-class:RegionTerrainFurnitureDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5763</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5763)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5763</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5763)
 
 **Fields (1):**
 
@@ -5288,7 +5282,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (6):**
+**Functions & Methods (6):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5302,7 +5296,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RegionTerrainFurnitureDefinitionOptions
 
 <!-- ccb-lua-class:RegionTerrainFurnitureDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:5756</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5756)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:5756</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L5756)
 
 **Fields (5):**
 
@@ -5317,7 +5311,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RelicProcgenDefinition
 
 <!-- ccb-lua-class:RelicProcgenDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7053</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7053)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7053</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7053)
 
 **Fields (9):**
 
@@ -5336,7 +5330,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RequirementDefinition
 
 <!-- ccb-lua-class:RequirementDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2117</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2117)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2117</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2117)
 
 **Fields (1):**
 
@@ -5344,7 +5338,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (7):**
+**Functions & Methods (7):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5359,7 +5353,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RequirementDefinitionOptions
 
 <!-- ccb-lua-class:RequirementDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2103</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2103)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2103</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2103)
 
 **Fields (2):**
 
@@ -5371,7 +5365,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RotatableSymbolDefinition
 
 <!-- ccb-lua-class:RotatableSymbolDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3474)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3474</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3474)
 
 **Fields (1):**
 
@@ -5382,7 +5376,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### RotatableSymbolDefinitionOptions
 
 <!-- ccb-lua-class:RotatableSymbolDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3471</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3471)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3471</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3471)
 
 **Fields (1):**
 
@@ -5393,7 +5387,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScenarioDefinition
 
 <!-- ccb-lua-class:ScenarioDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2243</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2243)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2243</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2243)
 
 **Fields (1):**
 
@@ -5401,7 +5395,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (8):**
+**Functions & Methods (8):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5417,7 +5411,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScenarioDefinitionOptions
 
 <!-- ccb-lua-class:ScenarioDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2215)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2215)
 
 **Fields (24):**
 
@@ -5451,7 +5445,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScentTypeDefinition
 
 <!-- ccb-lua-class:ScentTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2185</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2185)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2185</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2185)
 
 **Fields (1):**
 
@@ -5459,7 +5453,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5468,7 +5462,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScentTypeDefinitionOptions
 
 <!-- ccb-lua-class:ScentTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2182)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2182)
 
 **Fields (1):**
 
@@ -5479,7 +5473,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScoreDefinition
 
 <!-- ccb-lua-class:ScoreDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4044</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4044)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4044</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4044)
 
 **Fields (1):**
 
@@ -5490,7 +5484,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ScoreDefinitionOptions
 
 <!-- ccb-lua-class:ScoreDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4039</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4039)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4039</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4039)
 
 **Fields (3):**
 
@@ -5503,7 +5497,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ShopkeeperDefinition
 
 <!-- ccb-lua-class:ShopkeeperDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4960</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4960)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4960</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4960)
 
 **Fields (1):**
 
@@ -5511,7 +5505,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5520,7 +5514,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ShopkeeperDefinitionOptions
 
 <!-- ccb-lua-class:ShopkeeperDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4949)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4949</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4949)
 
 **Fields (5):**
 
@@ -5535,7 +5529,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SkillDefinition
 
 <!-- ccb-lua-class:SkillDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6154)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6154)
 
 **Fields (1):**
 
@@ -5543,7 +5537,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (8):**
+**Functions & Methods (8):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5559,7 +5553,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SkillDefinitionOptions
 
 <!-- ccb-lua-class:SkillDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6144</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6144)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6144</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6144)
 
 **Fields (8):**
 
@@ -5577,7 +5571,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SkillDisplayDefinition
 
 <!-- ccb-lua-class:SkillDisplayDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6140</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6140)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6140</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6140)
 
 **Fields (1):**
 
@@ -5588,7 +5582,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SkillDisplayDefinitionOptions
 
 <!-- ccb-lua-class:SkillDisplayDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6136)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6136</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6136)
 
 **Fields (2):**
 
@@ -5600,7 +5594,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SnippetCategoryDefinition
 
 <!-- ccb-lua-class:SnippetCategoryDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4187</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4187)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4187</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4187)
 
 **Fields (1):**
 
@@ -5608,7 +5602,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5618,7 +5612,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SnippetCategoryDefinitionOptions
 
 <!-- ccb-lua-class:SnippetCategoryDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4171)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4171</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4171)
 
 **Fields (1):**
 
@@ -5629,7 +5623,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SoundEffectDefinition
 
 <!-- ccb-lua-class:SoundEffectDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4221</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4221)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4221</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4221)
 
 **Fields (1):**
 
@@ -5637,7 +5631,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5646,7 +5640,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SoundEffectDefinitionOptions
 
 <!-- ccb-lua-class:SoundEffectDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4213</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4213)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4213</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4213)
 
 **Fields (6):**
 
@@ -5662,7 +5656,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SoundEffectPreloadDefinitionOptions
 
 <!-- ccb-lua-class:SoundEffectPreloadDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4229</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4229)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4229</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4229)
 
 **Fields (5):**
 
@@ -5677,7 +5671,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeciesDefinition
 
 <!-- ccb-lua-class:SpeciesDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3302</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3302)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3302</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3302)
 
 **Fields (3):**
 
@@ -5687,7 +5681,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | <code>description</code> | <code>fun(self:SpeciesDefinition, text:string&#124;LocalizedText):SpeciesDefinition</code> | none |
 | <code>footsteps</code> | <code>fun(self:SpeciesDefinition, text:string&#124;LocalizedText):SpeciesDefinition</code> | none |
 
-**Methods and Functions (4):**
+**Functions & Methods (4):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5699,7 +5693,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeciesDefinitionOptions
 
 <!-- ccb-lua-class:SpeciesDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3296</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3296)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3296</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3296)
 
 **Fields (4):**
 
@@ -5713,7 +5707,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeechPoolDefinition
 
 <!-- ccb-lua-class:SpeechPoolDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4072</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4072)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4072</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4072)
 
 **Fields (1):**
 
@@ -5721,7 +5715,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5730,7 +5724,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeechPoolDefinitionOptions
 
 <!-- ccb-lua-class:SpeechPoolDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4069)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4069</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4069)
 
 **Fields (1):**
 
@@ -5741,7 +5735,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeedDescriptionDefinition
 
 <!-- ccb-lua-class:SpeedDescriptionDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2352</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2352)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2352</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2352)
 
 **Fields (1):**
 
@@ -5749,7 +5743,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5758,7 +5752,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpeedDescriptionDefinitionOptions
 
 <!-- ccb-lua-class:SpeedDescriptionDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2349</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2349)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2349</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2349)
 
 **Fields (1):**
 
@@ -5769,7 +5763,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpellDefinition
 
 <!-- ccb-lua-class:SpellDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7064</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7064)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7064</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7064)
 
 **Fields (17):**
 
@@ -5796,7 +5790,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SpellDefinitionOptions
 
 <!-- ccb-lua-class:SpellDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7526)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7526</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7526)
 
 **Fields (9):**
 
@@ -5815,7 +5809,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### StartLocationDefinition
 
 <!-- ccb-lua-class:StartLocationDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3852</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3852)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3852</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3852)
 
 **Fields (1):**
 
@@ -5823,7 +5817,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5836,7 +5830,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### StartLocationDefinitionOptions
 
 <!-- ccb-lua-class:StartLocationDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3844</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3844)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3844</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3844)
 
 **Fields (2):**
 
@@ -5848,7 +5842,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### StaticMapgenDefinitionOptions
 
 <!-- ccb-lua-class:StaticMapgenDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:11493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11493)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:11493</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L11493)
 
 **Fields (4):**
 
@@ -5862,7 +5856,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### StaticWidgetConditions
 
 <!-- ccb-lua-class:StaticWidgetConditions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:8539</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8539)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:8539</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L8539)
 
 **Fields (2):**
 
@@ -5874,7 +5868,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SubBodyPartDefinition
 
 <!-- ccb-lua-class:SubBodyPartDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2879</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2879)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2879</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2879)
 
 **Fields (3):**
 
@@ -5884,7 +5878,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | <code>name</code> | <code>fun(self:SubBodyPartDefinition, text:string&#124;LocalizedText):SubBodyPartDefinition</code> | none |
 | <code>plural_name</code> | <code>fun(self:SubBodyPartDefinition, text:string&#124;LocalizedText):SubBodyPartDefinition</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5894,7 +5888,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### SubBodyPartDefinitionOptions
 
 <!-- ccb-lua-class:SubBodyPartDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2867</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2867)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2867</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2867)
 
 **Fields (10):**
 
@@ -5914,7 +5908,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TechniqueDefinition
 
 <!-- ccb-lua-class:TechniqueDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4404)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4404</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4404)
 
 **Fields (1):**
 
@@ -5922,7 +5916,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (12):**
+**Functions & Methods (12):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -5942,7 +5936,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TechniqueDefinitionOptions
 
 <!-- ccb-lua-class:TechniqueDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4269</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4269)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4269</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4269)
 
 **Fields (44):**
 
@@ -5996,7 +5990,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TerrainDefinition
 
 <!-- ccb-lua-class:TerrainDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4688)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4688</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4688)
 
 **Fields (1):**
 
@@ -6004,7 +5998,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6014,7 +6008,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TerrainDefinitionOptions
 
 <!-- ccb-lua-class:TerrainDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4660</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4660)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4660</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4660)
 
 **Fields (26):**
 
@@ -6050,7 +6044,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TerrainTransformDefinition
 
 <!-- ccb-lua-class:TerrainTransformDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7091</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7091)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7091</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7091)
 
 **Fields (5):**
 
@@ -6065,7 +6059,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ToolDefinitionOptions
 
 <!-- ccb-lua-class:ToolDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:1807</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1807)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1807</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1807)
 
 **Fields (9):**
 
@@ -6084,7 +6078,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ToolQualityDefinition
 
 <!-- ccb-lua-class:ToolQualityDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6127)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6127)
 
 **Fields (1):**
 
@@ -6092,7 +6086,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6101,7 +6095,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ToolQualityDefinitionOptions
 
 <!-- ccb-lua-class:ToolQualityDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6123)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6123</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6123)
 
 **Fields (2):**
 
@@ -6113,7 +6107,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TraitGroupDefinition
 
 <!-- ccb-lua-class:TraitGroupDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4917</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4917)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4917</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4917)
 
 **Fields (1):**
 
@@ -6121,7 +6115,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (2):**
+**Functions & Methods (2):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6131,7 +6125,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TraitGroupDefinitionOptions
 
 <!-- ccb-lua-class:TraitGroupDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4914</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4914)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4914</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4914)
 
 **Fields (1):**
 
@@ -6142,7 +6136,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TrapDefinition
 
 <!-- ccb-lua-class:TrapDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4532</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4532)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4532</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4532)
 
 **Fields (1):**
 
@@ -6150,7 +6144,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (3):**
+**Functions & Methods (3):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6161,7 +6155,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### TrapDefinitionOptions
 
 <!-- ccb-lua-class:TrapDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4509</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4509)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4509</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4509)
 
 **Fields (21):**
 
@@ -6192,7 +6186,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleColorPaletteDefinition
 
 <!-- ccb-lua-class:VehicleColorPaletteDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2283</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2283)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2283</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2283)
 
 **Fields (1):**
 
@@ -6200,7 +6194,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6209,7 +6203,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleColorPaletteDefinitionOptions
 
 <!-- ccb-lua-class:VehicleColorPaletteDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2280</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2280)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2280</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2280)
 
 **Fields (1):**
 
@@ -6220,7 +6214,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleDefinition
 
 <!-- ccb-lua-class:VehicleDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6868)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6868)
 
 **Fields (1):**
 
@@ -6231,7 +6225,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleDefinitionOptions
 
 <!-- ccb-lua-class:VehicleDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6847</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6847)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6847</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6847)
 
 **Fields (15):**
 
@@ -6256,7 +6250,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleGroupDefinition
 
 <!-- ccb-lua-class:VehicleGroupDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3616</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3616)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3616</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3616)
 
 **Fields (1):**
 
@@ -6264,7 +6258,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6273,7 +6267,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleGroupDefinitionOptions
 
 <!-- ccb-lua-class:VehicleGroupDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3613</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3613)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3613</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3613)
 
 **Fields (1):**
 
@@ -6284,7 +6278,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartCategoryDefinition
 
 <!-- ccb-lua-class:VehiclePartCategoryDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3456)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3456</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3456)
 
 **Fields (1):**
 
@@ -6295,7 +6289,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartCategoryDefinitionOptions
 
 <!-- ccb-lua-class:VehiclePartCategoryDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3450</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3450)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3450</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3450)
 
 **Fields (4):**
 
@@ -6309,7 +6303,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartDefinition
 
 <!-- ccb-lua-class:VehiclePartDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6815</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6815)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6815</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6815)
 
 **Fields (1):**
 
@@ -6320,7 +6314,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartDefinitionOptions
 
 <!-- ccb-lua-class:VehiclePartDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6760</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6760)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6760</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6760)
 
 **Fields (53):**
 
@@ -6383,7 +6377,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartLocationDefinition
 
 <!-- ccb-lua-class:VehiclePartLocationDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3419</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3419)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3419</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3419)
 
 **Fields (1):**
 
@@ -6394,7 +6388,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePartLocationDefinitionOptions
 
 <!-- ccb-lua-class:VehiclePartLocationDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3412)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3412)
 
 **Fields (5):**
 
@@ -6409,7 +6403,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehiclePlacementDefinition
 
 <!-- ccb-lua-class:VehiclePlacementDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7098)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7098)
 
 **Fields (2):**
 
@@ -6421,7 +6415,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VehicleSpawnDefinition
 
 <!-- ccb-lua-class:VehicleSpawnDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7102</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7102)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7102</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7102)
 
 **Fields (3):**
 
@@ -6434,7 +6428,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VitaminDefinition
 
 <!-- ccb-lua-class:VitaminDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6209</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6209)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6209</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6209)
 
 **Fields (1):**
 
@@ -6442,7 +6436,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6455,7 +6449,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### VitaminDefinitionOptions
 
 <!-- ccb-lua-class:VitaminDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6199</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6199)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6199</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6199)
 
 **Fields (8):**
 
@@ -6473,7 +6467,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeakpointDefinitionOptions
 
 <!-- ccb-lua-class:WeakpointDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2678</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2678)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2678</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2678)
 
 **Fields (5):**
 
@@ -6488,7 +6482,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeakpointSetDefinition
 
 <!-- ccb-lua-class:WeakpointSetDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2700</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2700)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2700</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2700)
 
 **Fields (1):**
 
@@ -6496,7 +6490,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (6):**
+**Functions & Methods (6):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6510,7 +6504,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeakpointSetDefinitionOptions
 
 <!-- ccb-lua-class:WeakpointSetDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2697</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2697)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2697</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2697)
 
 **Fields (1):**
 
@@ -6521,7 +6515,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeaponCategoryDefinition
 
 <!-- ccb-lua-class:WeaponCategoryDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6462</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6462)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6462</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6462)
 
 **Fields (1):**
 
@@ -6529,7 +6523,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (1):**
+**Functions & Methods (1):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6538,7 +6532,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeaponCategoryDefinitionOptions
 
 <!-- ccb-lua-class:WeaponCategoryDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:6458</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6458)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6458</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6458)
 
 **Fields (2):**
 
@@ -6550,7 +6544,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeatherGeneratorDefinition
 
 <!-- ccb-lua-class:WeatherGeneratorDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4868)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4868</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4868)
 
 **Fields (1):**
 
@@ -6558,7 +6552,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (4):**
+**Functions & Methods (4):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6570,7 +6564,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeatherGeneratorDefinitionOptions
 
 <!-- ccb-lua-class:WeatherGeneratorDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4849</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4849)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4849</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4849)
 
 **Fields (17):**
 
@@ -6597,7 +6591,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeatherTypeDefinition
 
 <!-- ccb-lua-class:WeatherTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4003</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4003)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4003</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4003)
 
 **Fields (1):**
 
@@ -6605,7 +6599,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | --- | --- | --- |
 | <code>id</code> | <code>string</code> | none |
 
-**Methods and Functions (7):**
+**Functions & Methods (7):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6620,7 +6614,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WeatherTypeDefinitionOptions
 
 <!-- ccb-lua-class:WeatherTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3927</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3927)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3927</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3927)
 
 **Fields (19):**
 
@@ -6649,7 +6643,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WidgetClauseDefinitionOptions
 
 <!-- ccb-lua-class:WidgetClauseDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7107</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7107)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7107</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7107)
 
 **Fields (10):**
 
@@ -6669,7 +6663,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WidgetDefinition
 
 <!-- ccb-lua-class:WidgetDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7127)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7127</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7127)
 
 **Fields (9):**
 
@@ -6688,7 +6682,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WidgetDefinitionOptions
 
 <!-- ccb-lua-class:WidgetDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:7119</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7119)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:7119</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L7119)
 
 **Fields (6):**
 
@@ -6704,7 +6698,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WoundDefinition
 
 <!-- ccb-lua-class:WoundDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2908</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2908)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2908</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2908)
 
 **Fields (4):**
 
@@ -6715,7 +6709,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | <code>plural_name</code> | <code>fun(self:WoundDefinition, text:string):WoundDefinition</code> | none |
 | <code>description</code> | <code>fun(self:WoundDefinition, text:string&#124;LocalizedText):WoundDefinition</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6728,7 +6722,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WoundDefinitionOptions
 
 <!-- ccb-lua-class:WoundDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:2892</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2892)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:2892</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L2892)
 
 **Fields (14):**
 
@@ -6752,7 +6746,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WoundFixDefinition
 
 <!-- ccb-lua-class:WoundFixDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3070</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3070)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3070</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3070)
 
 **Fields (4):**
 
@@ -6763,7 +6757,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 | <code>description</code> | <code>fun(self:WoundFixDefinition, text:string&#124;LocalizedText):WoundFixDefinition</code> | none |
 | <code>success_message</code> | <code>fun(self:WoundFixDefinition, text:string&#124;LocalizedText):WoundFixDefinition</code> | none |
 
-**Methods and Functions (5):**
+**Functions & Methods (5):**
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -6776,7 +6770,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### WoundFixDefinitionOptions
 
 <!-- ccb-lua-class:WoundFixDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:3062</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3062)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:3062</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L3062)
 
 **Fields (6):**
 
@@ -6792,7 +6786,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ZoneToken
 
 <!-- ccb-lua-class:ZoneToken -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:15730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15730)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:15730</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L15730)
 
 **Fields (12):**
 
@@ -6814,7 +6808,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ZoneTypeDefinition
 
 <!-- ccb-lua-class:ZoneTypeDefinition -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4065)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4065</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4065)
 
 **Fields (1):**
 
@@ -6825,7 +6819,7 @@ Callback-scoped mapgen transaction context. A callback transaction failure autom
 ### ZoneTypeDefinitionOptions
 
 <!-- ccb-lua-class:ZoneTypeDefinitionOptions -->
-**Declaration:** [<code>data/lua/types/ccb_platform_v1.d.lua:4057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4057)
+**Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:4057</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L4057)
 
 **Fields (6):**
 

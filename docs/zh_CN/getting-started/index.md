@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: getting-started.overview
-title: 新手入门与双轨文档导航
+title: 欢迎与入门指南
 language: zh_CN
 status: active
 doc_type: tutorial
@@ -36,7 +36,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9ed98984bc7c43db4a1311b1a74ef3d9a29fac135ae501fb8f13ecfe5a8bde76
+translation_source_fingerprint: 0fb0d87a2a31e31749e541bade30501ca6112779983f0736a7aa359349af9262
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -70,39 +70,46 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.overview%29%3A+&body=Document+ID%3A+getting-started.overview%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 新手入门与双轨文档导航
+# 欢迎来到《大灾变：净化协议》文档
 
-欢迎来到 **《大灾变：净化协议》（Cataclysm: Cleanwater Bomb，简称 CCB）** 开发者与创作者文档站。
+**《大灾变：净化协议》（Cataclysm: Cleanwater Bomb，简称 CCB）** 是一款开放世界末日生存游戏，基于 *Cataclysm* 独立维护，重点把画面、Mod 开发和多语言翻译做得更省心、更好上手。
 
-CCB 是独立维护的 *Cataclysm* 分支，围绕现代工程与创作者体验构建：**四层单向依赖架构（`L0–L3`）**、**`CMake + Ninja + CMakePresets.json` 构建体系**、**SDL3 唯一图形与音频后端**、**`Lua Platform v1`（`require("ccb")`）唯一内容与脚本平台**，以及 **Crowdin + `CCB-Translations` 自动化多语言流水线**。EOC（`effect_on_condition`）、Lua v5/`game.*`、`SDL2` 与终端 `CURSES`/`ImTui` 均已退役或移除。
+不管你是想**马上开玩**、**自己做个 Mod**，还是**顺手帮游戏翻几句中文**，这里都能找到最短的路径。
 
-## 如何阅读本站（Ren'Py 风格双轨结构）
+## 选一条路直接开始
 
-本站借鉴 Ren'Py 文档的**双轨心智模型**，把“带你一步步做出来”和“随时精准查定义”彻底分开：
-
-| 轨道 | 适合什么时候看 | 核心栏目 |
+| 你想做什么 | 从这里开始 | 需要懂 C++ 或编译吗 |
 | --- | --- | --- |
-| **轨道一：渐进式教程** | 首次接触 CCB、想从零写第一个 Mod、想了解如何提交 PR 或参与翻译 | [新手入门](index.md) · [Mod 教程](../mods/index.md) · [贡献与本地化](../contributing/responsible-human.md) |
-| **轨道二：完整参考字典** | 已知概念，只想查函数签名、生命周期、Hooks、架构边界或构建参数 | [Mod API 字典](../api/lua/v1/overview.md) · [架构与子系统](../architecture/overview.md) · [构建与验证](../build/overview.md) · [运维与资源](../resources/tiles.md) |
+| **下载、开玩、装 Mod 或修报错** | [安装、运行与排障](install-and-run.md) | 不需要 |
+| **用 Lua 做自己的物品、怪物、剧情和事件** | [Mod 教程](../mods/index.md) → [快速上手](../mods/quickstart.md) | 不需要 |
+| **写 Mod 时查函数怎么调用、参数是什么** | [Mod API 字典](../api/lua/v1/index.md) · [速查手册](../api/lua/v1/cheatsheet.md) | 不需要 |
+| **在 Crowdin 上帮游戏翻译（零代码）** | [本地化与 Crowdin 指南](../contributing/localization.md) | 不需要 |
 
-> **阅读建议**：如果你是第一次做 CCB Mod，先通读 [Mod 教程](../mods/index.md) 写完可运行的最小示例；遇到具体字段或函数签名时，再切到 [Mod API 字典](../api/lua/v1/overview.md) 精确检索。
+## 这个网站怎么用？
 
-## 按角色快速直达
+本站分成两半，按你的当下需要切换就行：
 
-| 你的目标 | 推荐起点 | 是否需要编译 C++ |
+| 栏目 | 适合什么时候打开 | 里面有什么 |
 | --- | --- | --- |
-| **玩家 / 测试者**：下载启动、排查闪退或验证 Mod | [安装、运行与排障](install-and-run.md) | 否 |
-| **Mod 创作者**：用 Lua 新增物品、配方、怪物、事件或对话 | [Mod 教程总览](../mods/index.md) → [快速上手](../mods/quickstart.md) | 否 |
-| **翻译贡献者**：在 Crowdin 上翻译游戏文本 | [本地化与 Crowdin 指南](../contributing/localization.md) | 否 |
-| **C++ 引擎贡献者**：修改仿真逻辑、Lua 绑定、前端或提交 PR | [第一次贡献（三轨导航）](first-contribution.md) → [核心开发指南](../contributing/core-dev-guide.md) | 是 |
-| **熟悉 CDDA/CBN 的老贡献者**：快速掌握 CCB 核心分歧 | [老贡献者快速索引](experienced-index.md) | 视任务而定 |
+| **教程（一步步学）** | 第一次接触 CCB、想照着做出第一个 Mod，或者想学怎么参与翻译 | [新手入门](index.md) · [Mod 教程](../mods/index.md) · [本地化指南](../contributing/localization.md) |
+| **字典（写代码随时查）** | 已经知道自己想做什么，只想快速查某个函数名、参数或游戏事件怎么写 | [Mod API 字典](../api/lua/v1/index.md) · [常用速查](../api/lua/v1/cheatsheet.md) · [游戏事件钩子](../api/lua/v1/hooks-reference.md) |
 
-## 常用外部入口
+> **小建议**：第一次写 Mod 时，先跟着 [Mod 教程](../mods/index.md) 敲完一个能跑的小例子；写到具体功能想不起来函数名时，再切去 [Mod API 字典](../api/lua/v1/index.md) 搜索。
 
+## 常用传送门
+
+- **下载游戏**：[GitHub Releases](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/releases)
+- **玩家官网**：[crimsoncrossbunker.github.io](https://crimsoncrossbunker.github.io/)
 - **主游戏仓库**：[CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb)
-- **版本下载**：[GitHub Releases](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/releases)
-- **Crowdin 翻译平台**：[cataclysm-cleanwater-bomb](https://crowdin.com/project/cataclysm-cleanwater-bomb)
+- **在线翻译（Crowdin）**：[cataclysm-cleanwater-bomb](https://crowdin.com/project/cataclysm-cleanwater-bomb)
 - **翻译同步仓库**：[CrimsonCrossBunker/CCB-Translations](https://github.com/CrimsonCrossBunker/CCB-Translations)
-- **官方网站（玩家入口）**：[crimsoncrossbunker.github.io](https://crimsoncrossbunker.github.io/)
 
-> 本站只做解释、教程与索引，**不覆盖源码契约**。若某页与 `Cataclysm-Cleanwater-Bomb` 的源码、测试、Schema 或 `data/lua/types/ccb_platform_v1.d.lua` 冲突，请以主仓库为准并按 [文档政策](../contributing/documentation-policy.md) 修正文档。
+## 想参与改源码？
+
+如果你打算自己编译游戏、改 C++ 引擎代码，或者以前就熟悉 CDDA/CBN 想看看 CCB 改了哪些地方，可以从下面这些开发文档继续：
+
+- **第一次提交代码 / 本地编译**：[第一次贡献](first-contribution.md) → [核心开发指南](../contributing/core-dev-guide.md)
+- **老玩家 / 老开发者看重点差异**：[老贡献者快速索引](experienced-index.md)
+- **深入查代码结构与打包流程**：[架构概览](../architecture/overview.md) · [构建说明](../build/overview.md) · [贴图与资源](../resources/tiles.md) · [贡献与负责人说明](../contributing/responsible-human.md)
+
+> 如果某篇文档写的内容和实际游戏代码对不上，以 [主游戏仓库](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb) 的代码为准；欢迎按 [文档维护说明](../contributing/documentation-policy.md) 提 Issue 或帮我们顺手修好它。

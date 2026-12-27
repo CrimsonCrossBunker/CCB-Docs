@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 37ada2aec32efb44be5c87b41c1f2419d718e0354aba1c805797a56da0a7cec3
+translation_source_fingerprint: 681344abdc72c5137a0e0c2c2d49611a00bc601850ccfcbb40a97ba86a94a3a6
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -72,152 +72,139 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28home%29%3A+&body=Document+ID%3A+home%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-<section class="ccb-hero" aria-label="Documentation portal overview" markdown="1">
+<section class="ccb-hero" aria-label="Documentation overview" markdown="1">
 
-Cataclysm: Cleanwater Bomb · Lua Platform v1
+Cataclysm: Cleanwater Bomb · Official Docs
 { .ccb-hero__eyebrow }
 
-# CCB Developer Documentation Hub { .ccb-hero__title }
+# Cataclysm: Cleanwater Bomb (CCB) Docs { .ccb-hero__title }
 
-A dual-track documentation portal for Mod authors, engine contributors, and localization collaborators. **Lua Platform v1** (`require("ccb")`, `mod.lua` + `*.data.lua` + `main.lua`) is the sole supported scripting and content-extension API; the C++ engine follows a strict `L0–L3` four-layer architecture built with `CMake + Ninja + CMakePresets.json`.
+Want to play the game, build your own Mod, or look up an API while coding? Pick a path below and jump right in.
 { .ccb-hero__lead }
 
 <div class="ccb-hero__actions" markdown="1">
-[Start Modding Tutorials](mods/index.md){ .ccb-btn .ccb-btn--primary }
+[Start Making Mods](mods/index.md){ .ccb-btn .ccb-btn--primary }
 [Browse API Dictionary](api/lua/v1/index.md){ .ccb-btn .ccb-btn--secondary }
 [Getting Started](getting-started/index.md){ .ccb-btn .ccb-btn--secondary }
 </div>
 
 </section>
 
-## Choose Your Track
+## Pick How You Want to Read
 
 <div class="ccb-track-grid" markdown="1">
 
 <div class="ccb-track-card ccb-track-card--tutorial" markdown="1">
-<span class="ccb-track-badge">Track 1 · Step-by-Step Tutorials</span>
+<span class="ccb-track-badge">Learn by doing</span>
 
-### Progressive Guides & Hands-On Tutorials
+### Learn by Doing (Tutorials)
 
-Follow a guided path from setup, your first Lua Mod, declarative content, and runtime scripting to native hooks, dialogue trees, testing, and community contributions.
+Follow short, runnable examples from downloading the game to making your first item, adding effects, writing dialogue, and translating text.
 
-- [Getting Started: Overview, Build & 3-Tier Testing](getting-started/index.md)
-- [Install, Run & Troubleshooting](getting-started/install-and-run.md)
-- [Modding Learning Roadmap](mods/index.md)
-- [Build Your First Mod in 10 Minutes](mods/quickstart.md)
-- [Declarative Content with `.data.lua` & i18n](mods/content-data-lua.md)
-- [Scripting, Persistence & Non-Blocking UI](mods/scripting-and-services.md)
-- [Native Hooks & Event-Driven Modding](mods/native-hooks-and-events.md)
-- [Contributing & `Responsible human` Policy](contributing/responsible-human.md)
-- [Crowdin & `CCB-Translations` Localization Guide](contributing/localization.md)
+- [Getting Started: meet the game and how these docs work](getting-started/index.md)
+- [Download, run the game & install Mods](getting-started/install-and-run.md)
+- [Modding roadmap: what you build in each chapter](mods/index.md)
+- [Quickstart: make your first item in ~20 lines of Lua](mods/quickstart.md)
+- [Add food, weapons, recipes & monsters with `.data.lua`](mods/content-data-lua.md)
+- [Write item effects, saved data & choice menus in `main.lua`](mods/scripting-and-services.md)
+- [Run your code on game events (Hooks)](mods/native-hooks-and-events.md)
+- [Help translate the game (Crowdin)](contributing/localization.md)
 
 </div>
 
 <div class="ccb-track-card ccb-track-card--reference" markdown="1">
-<span class="ccb-track-badge">Track 2 · Reference Dictionary</span>
+<span class="ccb-track-badge">Quick lookup</span>
 
-### Complete Signatures, Hooks & Engine Reference
+### Look Up While Coding (API Dictionary)
 
-Generated directly from CCB contracts (`ccb_platform_api_v1.json`, `ccb_platform_v1.d.lua`, `ccb_hooks.d.lua`) for fast lookup while writing Mods or engine code.
+Already know what you want to do and just need the function name, arguments, or return value? Jump straight to it by feature.
 
-- [Mod API Dictionary Portal](api/lua/v1/index.md)
-- [Quick Reference & Common Signatures Cheatsheet](api/lua/v1/cheatsheet.md)
-- [Native Hooks & Events Dictionary](api/lua/v1/hooks-reference.md)
-- [Domain Services Reference (`ccb.services`)](api/lua/v1/reference/services.md)
-- [Content Builders Reference (`ccb.content`)](api/lua/v1/reference/content.md)
-- [Complete Class, Alias & Function Index](api/lua/v1/reference/class-index.md)
-- [4-Layer C++ Project Map](architecture/project-map.md)
-
-</div>
+- [API Dictionary home: browse by gameplay task](api/lua/v1/index.md)
+- [Common snippets cheatsheet (copy & tweak)](api/lua/v1/cheatsheet.md)
+- [Game event hooks reference](api/lua/v1/hooks-reference.md)
+- [Everyday helpers for characters, items, maps & more](api/lua/v1/reference/services.md)
+- [Tools for adding items, recipes & monsters](api/lua/v1/reference/content.md)
+- [Complete class & function index (A–Z)](api/lua/v1/reference/class-index.md)
 
 </div>
 
-## Quick Entry by Role
+</div>
+
+## Jump In by Role
 
 <div class="ccb-role-grid" markdown="1">
 
 <div class="ccb-role-card" markdown="1">
-Player / Newcomer
+Players & Newcomers
 { .ccb-role-card__tag }
 
-### I'm a Player / Newcomer
+### Players & Newcomers
 
-Learn how CCB is organized, how to run and troubleshoot builds, and where to make your first contribution.
+New to CCB? Learn how to download, launch, install Mods, and troubleshoot crashes or missing files.
 
 [Getting Started](getting-started/index.md) · [Install & Run](getting-started/install-and-run.md)
 </div>
 
 <div class="ccb-role-card" markdown="1">
-Lua Mod Author
+Mod Authors
 { .ccb-role-card__tag }
 
-### I Want to Build a Mod
+### Mod Authors
 
-No C++ compile required: author Mods with `mod.lua`, `*.data.lua`, and `main.lua`, with LuaLS autocomplete and headless tests.
+No C++ compiler needed. Write static configs and live effects in Lua to add your own items, quests, dialogue, and rooms.
 
-[Quickstart](mods/quickstart.md) · [Debugging & Testing](mods/debugging-and-testing.md)
+[Quickstart](mods/quickstart.md) · [Debugging & Hot Reload](mods/debugging-and-testing.md)
 </div>
 
 <div class="ccb-role-card" markdown="1">
-API Reader
+Translators & Contributors
 { .ccb-role-card__tag }
 
-### I Want to Look Up an API
+### Translators & Contributors
 
-Jump straight to `require("ccb")` signatures, `GameHandle`, `CcbResult`, hook payloads, and type definitions.
+You can help translate without writing code—or dive into the development guides if you want to work on the game itself.
 
-[Cheatsheet](api/lua/v1/cheatsheet.md) · [Hooks Dictionary](api/lua/v1/hooks-reference.md)
-</div>
-
-<div class="ccb-role-card" markdown="1">
-Engine / Localization
-{ .ccb-role-card__tag }
-
-### I Want to Contribute / Translate
-
-Follow the `L0–L3` architecture wall, fast pre-commit gates, and Crowdin / `CCB-Translations` localization workflow.
-
-[Core Dev Guide](contributing/core-dev-guide.md) · [Localization Guide](contributing/localization.md)
+[Translation Guide](contributing/localization.md) · [Contributing Guide](contributing/core-dev-guide.md)
 </div>
 
 </div>
 
-## Engine, Build & Ecosystem
+## Contributing & More Resources
 
 <div class="ccb-section-grid" markdown="1">
 
 <div class="ccb-mini-card" markdown="1">
 
-### Architecture & Subsystems
+### Code Layout & Game Systems
 
-- [CCB Project Architecture](architecture/overview.md)
-- [Design Principles & Extension Contracts](architecture/design-principles.md)
+- [Project Structure Overview](architecture/overview.md)
+- [Design Principles & How Extensions Work](architecture/design-principles.md)
 - [Subsystem Map](architecture/subsystem-map.md)
 - [Characters](subsystems/character.md) · [Items & Pockets](subsystems/items.md)
-- [Map & Mapgen](subsystems/map.md) · [Combat & Damage](subsystems/combat.md)
+- [Map & Generation](subsystems/map.md) · [Combat & Damage](subsystems/combat.md)
 - [Finite Water](subsystems/water.md) · [Vehicles & Parts](subsystems/vehicles.md)
 
 </div>
 
 <div class="ccb-mini-card" markdown="1">
 
-### Build & Validation
+### Building & Testing
 
-- [CMakePresets Build Overview](build/overview.md)
-- [Validation Quickstart](validation/quickstart.md)
-- [3-Tier Testing Strategy](validation/testing.md)
+- [Building the Game from Source](build/overview.md)
+- [Testing Quickstart](validation/quickstart.md)
+- [How Tests Are Organized](validation/testing.md)
 - [Debugging Guide](validation/debugging.md)
-- [Platform Support Matrix](platforms/matrix.md)
+- [Supported Platforms](platforms/matrix.md)
 
 </div>
 
 <div class="ccb-mini-card" markdown="1">
 
-### Operations & Resources
+### Translation, Art & Releases
 
-- [Crowdin & Localization](resources/translation.md)
+- [Translation Sync Workflow](resources/translation.md)
 - [Tilesets](resources/tiles.md) · [Sound & Soundpacks](resources/sound.md)
-- [Fonts](resources/fonts.md) · [SDL3 Shaders](resources/shaders.md)
+- [Fonts](resources/fonts.md) · [Shaders](resources/shaders.md)
 - [Packaging](operations/packaging.md) · [Releases](operations/releases.md)
 - [Security & License](governance/security-license.md)
 
@@ -226,5 +213,5 @@ Follow the `L0–L3` architecture wall, fast pre-commit gates, and Crowdin / `CC
 </div>
 
 <div class="ccb-home-note" markdown="1">
-**Keyboard shortcuts**: press `/` to focus search (bilingual indexing), `Alt+L` to switch to the matching language page, and `Alt+I` to report an issue on the current page.
+**Tip**: press `/` to search in Chinese or English, `Alt+L` to switch languages, and `Alt+I` to report an issue on the current page.
 </div>

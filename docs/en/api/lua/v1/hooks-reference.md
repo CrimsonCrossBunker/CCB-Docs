@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4cc19d84ad1fa5cb75659befd9696888ccd7f8bc9d13af53a2d935cb7ab930fd
+translation_source_fingerprint: 72bbd2ac0cdcccaa37892a3283791e4d30c76f334be4416e8476126b726b31c3
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -88,28 +88,26 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Native Hooks & Events Dictionary (ccb_hooks)
 
-> Generated from CCB `data/lua/types/ccb_hooks.d.lua` and engine hook sources; do not edit by hand.
-> Verified commit: `190733344837853438b0954ab27d54926f060802` · [Mod API Dictionary](index.md) · [Cheatsheet](cheatsheet.md) · [Complete Class, Function & A–Z Index](reference/class-index.md)
-> **Companion tutorials:** [Native Hooks & Events](../../../mods/native-hooks-and-events.md) · [Debugging & Testing](../../../mods/debugging-and-testing.md)
+Look up every built-in game event you can hook (`ccb.runtime.hook`), cross-Mod hook helpers (`require("ccb_hooks")`), and the built-in `std.*` utility modules.
+
+[Mod API Dictionary](index.md) · [Cheatsheet](cheatsheet.md) · [A–Z Index](reference/class-index.md) · Tutorials: [Native Hooks & Events](../../../mods/native-hooks-and-events.md) · [Debugging & Testing](../../../mods/debugging-and-testing.md)
 
 <!-- ccb-hooks-summary: classes=7 functions=10 engine_hooks=62 -->
-**Hooks contract summary:** `7` SDK classes, `10` SDK functions, `33` parameter schema tokens, `62` native engine hooks (47 `observe` / 15 `intercept`), `4` `data/lua/std/*` modules.
-
 <a id="hook-sdk-overview"></a>
 
-## Overview & Navigation
+## What you can do here
 
-The Native Hook SDK (`require("ccb_hooks")`) provides load-time registration, a `hooks_frozen` barrier, deterministic dependency-ordered resolution, and dual-path dispatch (single-state fast closures vs cross-state slots). Maximum recursion depth is `MAX_HOOK_DEPTH = 64`.
+Use `require("ccb_hooks")` to define your own game event hooks so other Mods can override or wrap your logic, and call them safely once every Mod finishes loading. Maximum nesting depth is `MAX_HOOK_DEPTH = 64`.
 
-> For architecture deep dives, L5 design rules, and magic formula handlers see [Native Hook Engine Deep Dive](reference/native-hooks.md). For step-by-step tutorials see [Native Hooks & Events Tutorial](../../../mods/native-hooks-and-events.md).
+> For deeper rules and magic formula handlers, see [Game Event Hooks Deep Dive](reference/native-hooks.md). For a hands-on walkthrough, see [Events & Hooks Tutorial](../../../mods/native-hooks-and-events.md).
 
 <a id="official-prefix-map"></a>
 
-## Official Mod ID to Hook Prefix Map
+## Official Mod Hook Prefix Map
 
-Every Hook ID must match `^[a-z0-9_]+:[a-z0-9_]+(\.[a-z0-9_]+)+$`; unlisted Mod IDs default to lowercased `mod_id`.
+Hook IDs follow `prefix:group.name` (for example `my_mod:sample.greet`). Mods not listed below simply use their lowercased Mod ID as the prefix.
 
-| Lowercased Mod ID | Canonical Hook Prefix |
+| Lowercased Mod ID | Hook Prefix |
 | --- | --- |
 | <code>ccb</code> | <code>dda</code> |
 | <code>mindovermatter</code> | <code>mom</code> |
@@ -121,20 +119,20 @@ Every Hook ID must match `^[a-z0-9_]+:[a-z0-9_]+(\.[a-z0-9_]+)+$`; unlisted Mod 
 
 <a id="param-schema-types"></a>
 
-## Supported params Schema Type Tokens
+## Allowed Parameter Type Names
 
-Extracted from `TYPE_CHECKS` in `data/lua/ccb_hooks.lua`; supports `?` optional suffix and `a|b` union syntax.
+Extracted from the parameter check table in `data/lua/ccb_hooks.lua`. Add `?` to make a field optional, or use `|` to allow more than one type.
 
 <code>any</code>, <code>nil</code>, <code>boolean</code>, <code>bool</code>, <code>number</code>, <code>integer</code>, <code>int</code>, <code>string</code>, <code>table</code>, <code>function</code>, <code>userdata</code>, <code>handle</code>, <code>game_handle</code>, <code>creature</code>, <code>character</code>, <code>avatar</code>, <code>npc</code>, <code>monster</code>, <code>item</code>, <code>vehicle</code>, <code>vehicle_part</code>, <code>camp</code>, <code>point</code>, <code>tripoint</code>, <code>coord</code>, <code>duration</code>, <code>time_duration</code>, <code>time_point</code>, <code>game_id</code>, <code>unit</code>, <code>unit_value</code>, <code>zone</code>, <code>null</code>
 
 <a id="sdk-classes-and-types"></a>
 
-## ccb_hooks.d.lua SDK Classes & Option Tables
+## `ccb_hooks` Option Tables & Types
 
 ### CcbHookCallOptions
 
 <!-- ccb-hook-class:CcbHookCallOptions -->
-**Declaration:** [<code>data/lua/types/ccb_hooks.d.lua:40</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L40)
+**Defined at:** [<code>data/lua/types/ccb_hooks.d.lua:40</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L40)
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -143,7 +141,7 @@ Extracted from `TYPE_CHECKS` in `data/lua/ccb_hooks.lua`; supports `?` optional 
 ### CcbHookDefineOptions
 
 <!-- ccb-hook-class:CcbHookDefineOptions -->
-**Declaration:** [<code>data/lua/types/ccb_hooks.d.lua:5</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L5)
+**Defined at:** [<code>data/lua/types/ccb_hooks.d.lua:5</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L5)
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -156,7 +154,7 @@ Extracted from `TYPE_CHECKS` in `data/lua/ccb_hooks.lua`; supports `?` optional 
 ### CcbHookEveryOptions
 
 <!-- ccb-hook-class:CcbHookEveryOptions -->
-**Declaration:** [<code>data/lua/types/ccb_hooks.d.lua:22</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L22)
+**Defined at:** [<code>data/lua/types/ccb_hooks.d.lua:22</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L22)
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -173,7 +171,7 @@ Extracted from `TYPE_CHECKS` in `data/lua/ccb_hooks.lua`; supports `?` optional 
 ### CcbHookOverrideOptions
 
 <!-- ccb-hook-class:CcbHookOverrideOptions -->
-**Declaration:** [<code>data/lua/types/ccb_hooks.d.lua:12</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L12)
+**Defined at:** [<code>data/lua/types/ccb_hooks.d.lua:12</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L12)
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -183,7 +181,7 @@ Extracted from `TYPE_CHECKS` in `data/lua/ccb_hooks.lua`; supports `?` optional 
 ### CcbHookProviderInfo
 
 <!-- ccb-hook-class:CcbHookProviderInfo -->
-**Declaration:** [<code>data/lua/types/ccb_hooks.d.lua:33</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L33)
+**Defined at:** [<code>data/lua/types/ccb_hooks.d.lua:33</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L33)
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -196,7 +194,7 @@ Extracted from `TYPE_CHECKS` in `data/lua/ccb_hooks.lua`; supports `?` optional 
 ### CcbHookScheduleOptions
 
 <!-- ccb-hook-class:CcbHookScheduleOptions -->
-**Declaration:** [<code>data/lua/types/ccb_hooks.d.lua:16</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L16)
+**Defined at:** [<code>data/lua/types/ccb_hooks.d.lua:16</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L16)
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -208,11 +206,11 @@ Extracted from `TYPE_CHECKS` in `data/lua/ccb_hooks.lua`; supports `?` optional 
 ### CcbHooksSdk
 
 <!-- ccb-hook-class:CcbHooksSdk -->
-**Declaration:** [<code>data/lua/types/ccb_hooks.d.lua:43</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L43)
+**Defined at:** [<code>data/lua/types/ccb_hooks.d.lua:43</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_hooks.d.lua#L43)
 
 <a id="sdk-functions"></a>
 
-## ccb_hooks.* SDK Functions
+## `ccb_hooks.*` Functions
 
 | Signature | Parameters | Returns | Description |
 | --- | --- | --- | --- |
@@ -229,80 +227,80 @@ Extracted from `TYPE_CHECKS` in `data/lua/ccb_hooks.lua`; supports `?` optional 
 
 <a id="engine-script-hooks"></a>
 
-## Engine Script Hooks (ccb.runtime.hook) (62)
+## Built-in Engine Event Hooks (`ccb.runtime.hook`) (62)
 
-Extracted from `src/scripting/lua_platform/rt_hooks/hook_specs.cpp`; `observe` hooks are notification-only while `intercept` hooks accept listed result fields to allow, deny, or transform engine behavior.
+Every engine event you can attach a handler to. `observe` events only notify you; `intercept` events let you return the listed fields to block or change the result.
 
-| Hook Name | Mode | Payload Fields | Result Fields |
+| Hook Name | Mode | Arguments | Return Fields |
 | --- | --- | --- | --- |
-| <!-- ccb-native-hook:on_avatar_fatal --><code>on_avatar_fatal</code> | intercept | <code>character</code>, <code>killer</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_bionic_activated --><code>on_bionic_activated</code> | observe | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>activation_cost_millijoules</code> | none |
-| <!-- ccb-native-hook:on_bionic_deactivated --><code>on_bionic_deactivated</code> | observe | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>deactivation_cost_millijoules</code> | none |
-| <!-- ccb-native-hook:on_bionic_processed --><code>on_bionic_processed</code> | observe | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>over_time_energy_millijoules</code> | none |
-| <!-- ccb-native-hook:on_character_death --><code>on_character_death</code> | observe | <code>character</code>, <code>killer</code> | none |
-| <!-- ccb-native-hook:on_character_display_skill_action --><code>on_character_display_skill_action</code> | intercept | <code>character</code>, <code>skill</code>, <code>action</code> | <code>handled</code> |
-| <!-- ccb-native-hook:on_character_display_skill_info --><code>on_character_display_skill_info</code> | intercept | <code>character</code>, <code>skill</code> | <code>text</code> |
-| <!-- ccb-native-hook:on_character_effect --><code>on_character_effect</code> | observe | <code>character</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | none |
-| <!-- ccb-native-hook:on_character_effect_added --><code>on_character_effect_added</code> | observe | <code>character</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | none |
-| <!-- ccb-native-hook:on_character_effect_removed --><code>on_character_effect_removed</code> | observe | <code>character</code>, <code>effect</code>, <code>body_part</code> | none |
-| <!-- ccb-native-hook:on_character_reset_stats --><code>on_character_reset_stats</code> | observe | <code>character</code> | none |
-| <!-- ccb-native-hook:on_character_try_move --><code>on_character_try_move</code> | intercept | <code>character</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_control_npc --><code>on_control_npc</code> | observe | <code>avatar</code>, <code>npc</code>, <code>debug</code> | none |
-| <!-- ccb-native-hook:on_craft_result --><code>on_craft_result</code> | observe | <code>character</code>, <code>recipe</code>, <code>result</code>, <code>batch</code> | none |
-| <!-- ccb-native-hook:on_creature_blocked --><code>on_creature_blocked</code> | observe | <code>creature</code>, <code>source</code>, <code>damage_blocked</code> | none |
-| <!-- ccb-native-hook:on_creature_do_turn --><code>on_creature_do_turn</code> | observe | <code>creature</code> | none |
-| <!-- ccb-native-hook:on_creature_dodged --><code>on_creature_dodged</code> | observe | <code>creature</code>, <code>source</code> | none |
-| <!-- ccb-native-hook:on_creature_loaded --><code>on_creature_loaded</code> | observe | <code>creature</code> | none |
-| <!-- ccb-native-hook:on_creature_melee_attacked --><code>on_creature_melee_attacked</code> | observe | <code>attacker</code>, <code>target</code>, <code>weapon</code> | none |
-| <!-- ccb-native-hook:on_creature_performed_technique --><code>on_creature_performed_technique</code> | observe | <code>creature</code>, <code>target</code>, <code>technique</code> | none |
-| <!-- ccb-native-hook:on_creature_spawn --><code>on_creature_spawn</code> | observe | <code>creature</code>, <code>source</code> | none |
-| <!-- ccb-native-hook:on_dialogue_end --><code>on_dialogue_end</code> | observe | <code>speaker</code>, <code>interlocutor</code>, <code>last_topic</code>, <code>by_radio</code>, <code>reason</code> | none |
-| <!-- ccb-native-hook:on_dialogue_option --><code>on_dialogue_option</code> | intercept | <code>speaker</code>, <code>interlocutor</code>, <code>current_topic</code>, <code>selected_topic</code>, <code>by_radio</code>, <code>reason</code> | <code>result</code> |
-| <!-- ccb-native-hook:on_dialogue_start --><code>on_dialogue_start</code> | intercept | <code>speaker</code>, <code>interlocutor</code>, <code>initial_topic</code>, <code>by_radio</code>, <code>reason</code> | <code>result</code> |
-| <!-- ccb-native-hook:on_elevator_try_use --><code>on_elevator_try_use</code> | intercept | <code>character</code>, <code>position</code>, <code>destination</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_explosion_start --><code>on_explosion_start</code> | observe | <code>position</code>, <code>power</code>, <code>source</code> | none |
-| <!-- ccb-native-hook:on_game_load --><code>on_game_load</code> | observe | none | none |
-| <!-- ccb-native-hook:on_game_save --><code>on_game_save</code> | observe | none | none |
-| <!-- ccb-native-hook:on_game_started --><code>on_game_started</code> | observe | none | none |
-| <!-- ccb-native-hook:on_make_mapgen_factory_list --><code>on_make_mapgen_factory_list</code> | intercept | <code>candidates</code> | <code>results</code> |
-| <!-- ccb-native-hook:on_mapgen_postprocess --><code>on_mapgen_postprocess</code> | observe | <code>context</code> | none |
-| <!-- ccb-native-hook:on_mission_end --><code>on_mission_end</code> | observe | <code>mission</code>, <code>success</code> | none |
-| <!-- ccb-native-hook:on_mission_start --><code>on_mission_start</code> | observe | <code>mission</code> | none |
-| <!-- ccb-native-hook:on_mon_death --><code>on_mon_death</code> | observe | <code>monster</code>, <code>killer</code> | none |
-| <!-- ccb-native-hook:on_mon_effect --><code>on_mon_effect</code> | observe | <code>monster</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | none |
-| <!-- ccb-native-hook:on_mon_effect_added --><code>on_mon_effect_added</code> | observe | <code>monster</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | none |
-| <!-- ccb-native-hook:on_mon_effect_removed --><code>on_mon_effect_removed</code> | observe | <code>monster</code>, <code>effect</code>, <code>body_part</code> | none |
-| <!-- ccb-native-hook:on_monster_do_turn --><code>on_monster_do_turn</code> | observe | <code>monster</code> | none |
-| <!-- ccb-native-hook:on_monster_examine_menu_entry --><code>on_monster_examine_menu_entry</code> | observe | <code>character</code>, <code>monster</code>, <code>entry</code> | none |
-| <!-- ccb-native-hook:on_monster_get_examine_menu_entries --><code>on_monster_get_examine_menu_entries</code> | intercept | <code>character</code>, <code>monster</code> | <code>entries</code> |
-| <!-- ccb-native-hook:on_monster_loaded --><code>on_monster_loaded</code> | observe | <code>monster</code> | none |
-| <!-- ccb-native-hook:on_monster_spawn --><code>on_monster_spawn</code> | observe | <code>monster</code>, <code>source</code> | none |
-| <!-- ccb-native-hook:on_monster_tame --><code>on_monster_tame</code> | observe | <code>character</code>, <code>monster</code> | none |
-| <!-- ccb-native-hook:on_monster_try_move --><code>on_monster_try_move</code> | intercept | <code>monster</code>, <code>from</code>, <code>to</code>, <code>force</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_monster_upgraded --><code>on_monster_upgraded</code> | observe | <code>monster</code>, <code>from_type</code>, <code>to_type</code>, <code>position</code>, <code>reason</code> | none |
-| <!-- ccb-native-hook:on_mortar_fired --><code>on_mortar_fired</code> | observe | <code>character</code>, <code>source</code>, <code>target</code>, <code>furniture</code>, <code>ammunition</code> | none |
-| <!-- ccb-native-hook:on_mutation_activated --><code>on_mutation_activated</code> | observe | <code>character</code>, <code>mutation</code> | none |
-| <!-- ccb-native-hook:on_mutation_deactivated --><code>on_mutation_deactivated</code> | observe | <code>character</code>, <code>mutation</code> | none |
-| <!-- ccb-native-hook:on_mutation_processed --><code>on_mutation_processed</code> | observe | <code>character</code>, <code>mutation</code>, <code>activation_cost</code>, <code>cooldown_turns</code> | none |
-| <!-- ccb-native-hook:on_npc_do_turn --><code>on_npc_do_turn</code> | observe | <code>npc</code> | none |
-| <!-- ccb-native-hook:on_npc_fatal --><code>on_npc_fatal</code> | intercept | <code>character</code>, <code>killer</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_npc_interaction --><code>on_npc_interaction</code> | observe | <code>avatar</code>, <code>npc</code> | none |
-| <!-- ccb-native-hook:on_npc_loaded --><code>on_npc_loaded</code> | observe | <code>npc</code> | none |
-| <!-- ccb-native-hook:on_npc_spawn --><code>on_npc_spawn</code> | observe | <code>npc</code>, <code>source</code> | none |
-| <!-- ccb-native-hook:on_npc_try_move --><code>on_npc_try_move</code> | intercept | <code>npc</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_player_try_move --><code>on_player_try_move</code> | intercept | <code>player</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_shoot --><code>on_shoot</code> | observe | <code>character</code>, <code>weapon</code>, <code>target</code>, <code>shots</code> | none |
-| <!-- ccb-native-hook:on_throw --><code>on_throw</code> | observe | <code>character</code>, <code>item</code>, <code>target</code> | none |
-| <!-- ccb-native-hook:on_try_monster_interaction --><code>on_try_monster_interaction</code> | intercept | <code>avatar</code>, <code>monster</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_try_npc_interaction --><code>on_try_npc_interaction</code> | intercept | <code>avatar</code>, <code>npc</code> | <code>allow</code> |
-| <!-- ccb-native-hook:on_weather_changed --><code>on_weather_changed</code> | observe | <code>before</code>, <code>after</code> | none |
-| <!-- ccb-native-hook:on_weather_updated --><code>on_weather_updated</code> | observe | <code>weather</code>, <code>temperature</code>, <code>windpower</code> | none |
+| <!-- ccb-native-hook:on_avatar_fatal --><code>on_avatar_fatal</code> | intercept (can modify) | <code>character</code>, <code>killer</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_bionic_activated --><code>on_bionic_activated</code> | observe (read-only) | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>activation_cost_millijoules</code> | none |
+| <!-- ccb-native-hook:on_bionic_deactivated --><code>on_bionic_deactivated</code> | observe (read-only) | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>deactivation_cost_millijoules</code> | none |
+| <!-- ccb-native-hook:on_bionic_processed --><code>on_bionic_processed</code> | observe (read-only) | <code>character</code>, <code>bionic</code>, <code>bionic_uid</code>, <code>over_time_energy_millijoules</code> | none |
+| <!-- ccb-native-hook:on_character_death --><code>on_character_death</code> | observe (read-only) | <code>character</code>, <code>killer</code> | none |
+| <!-- ccb-native-hook:on_character_display_skill_action --><code>on_character_display_skill_action</code> | intercept (can modify) | <code>character</code>, <code>skill</code>, <code>action</code> | <code>handled</code> |
+| <!-- ccb-native-hook:on_character_display_skill_info --><code>on_character_display_skill_info</code> | intercept (can modify) | <code>character</code>, <code>skill</code> | <code>text</code> |
+| <!-- ccb-native-hook:on_character_effect --><code>on_character_effect</code> | observe (read-only) | <code>character</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | none |
+| <!-- ccb-native-hook:on_character_effect_added --><code>on_character_effect_added</code> | observe (read-only) | <code>character</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | none |
+| <!-- ccb-native-hook:on_character_effect_removed --><code>on_character_effect_removed</code> | observe (read-only) | <code>character</code>, <code>effect</code>, <code>body_part</code> | none |
+| <!-- ccb-native-hook:on_character_reset_stats --><code>on_character_reset_stats</code> | observe (read-only) | <code>character</code> | none |
+| <!-- ccb-native-hook:on_character_try_move --><code>on_character_try_move</code> | intercept (can modify) | <code>character</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_control_npc --><code>on_control_npc</code> | observe (read-only) | <code>avatar</code>, <code>npc</code>, <code>debug</code> | none |
+| <!-- ccb-native-hook:on_craft_result --><code>on_craft_result</code> | observe (read-only) | <code>character</code>, <code>recipe</code>, <code>result</code>, <code>batch</code> | none |
+| <!-- ccb-native-hook:on_creature_blocked --><code>on_creature_blocked</code> | observe (read-only) | <code>creature</code>, <code>source</code>, <code>damage_blocked</code> | none |
+| <!-- ccb-native-hook:on_creature_do_turn --><code>on_creature_do_turn</code> | observe (read-only) | <code>creature</code> | none |
+| <!-- ccb-native-hook:on_creature_dodged --><code>on_creature_dodged</code> | observe (read-only) | <code>creature</code>, <code>source</code> | none |
+| <!-- ccb-native-hook:on_creature_loaded --><code>on_creature_loaded</code> | observe (read-only) | <code>creature</code> | none |
+| <!-- ccb-native-hook:on_creature_melee_attacked --><code>on_creature_melee_attacked</code> | observe (read-only) | <code>attacker</code>, <code>target</code>, <code>weapon</code> | none |
+| <!-- ccb-native-hook:on_creature_performed_technique --><code>on_creature_performed_technique</code> | observe (read-only) | <code>creature</code>, <code>target</code>, <code>technique</code> | none |
+| <!-- ccb-native-hook:on_creature_spawn --><code>on_creature_spawn</code> | observe (read-only) | <code>creature</code>, <code>source</code> | none |
+| <!-- ccb-native-hook:on_dialogue_end --><code>on_dialogue_end</code> | observe (read-only) | <code>speaker</code>, <code>interlocutor</code>, <code>last_topic</code>, <code>by_radio</code>, <code>reason</code> | none |
+| <!-- ccb-native-hook:on_dialogue_option --><code>on_dialogue_option</code> | intercept (can modify) | <code>speaker</code>, <code>interlocutor</code>, <code>current_topic</code>, <code>selected_topic</code>, <code>by_radio</code>, <code>reason</code> | <code>result</code> |
+| <!-- ccb-native-hook:on_dialogue_start --><code>on_dialogue_start</code> | intercept (can modify) | <code>speaker</code>, <code>interlocutor</code>, <code>initial_topic</code>, <code>by_radio</code>, <code>reason</code> | <code>result</code> |
+| <!-- ccb-native-hook:on_elevator_try_use --><code>on_elevator_try_use</code> | intercept (can modify) | <code>character</code>, <code>position</code>, <code>destination</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_explosion_start --><code>on_explosion_start</code> | observe (read-only) | <code>position</code>, <code>power</code>, <code>source</code> | none |
+| <!-- ccb-native-hook:on_game_load --><code>on_game_load</code> | observe (read-only) | none | none |
+| <!-- ccb-native-hook:on_game_save --><code>on_game_save</code> | observe (read-only) | none | none |
+| <!-- ccb-native-hook:on_game_started --><code>on_game_started</code> | observe (read-only) | none | none |
+| <!-- ccb-native-hook:on_make_mapgen_factory_list --><code>on_make_mapgen_factory_list</code> | intercept (can modify) | <code>candidates</code> | <code>results</code> |
+| <!-- ccb-native-hook:on_mapgen_postprocess --><code>on_mapgen_postprocess</code> | observe (read-only) | <code>context</code> | none |
+| <!-- ccb-native-hook:on_mission_end --><code>on_mission_end</code> | observe (read-only) | <code>mission</code>, <code>success</code> | none |
+| <!-- ccb-native-hook:on_mission_start --><code>on_mission_start</code> | observe (read-only) | <code>mission</code> | none |
+| <!-- ccb-native-hook:on_mon_death --><code>on_mon_death</code> | observe (read-only) | <code>monster</code>, <code>killer</code> | none |
+| <!-- ccb-native-hook:on_mon_effect --><code>on_mon_effect</code> | observe (read-only) | <code>monster</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | none |
+| <!-- ccb-native-hook:on_mon_effect_added --><code>on_mon_effect_added</code> | observe (read-only) | <code>monster</code>, <code>effect</code>, <code>body_part</code>, <code>intensity</code> | none |
+| <!-- ccb-native-hook:on_mon_effect_removed --><code>on_mon_effect_removed</code> | observe (read-only) | <code>monster</code>, <code>effect</code>, <code>body_part</code> | none |
+| <!-- ccb-native-hook:on_monster_do_turn --><code>on_monster_do_turn</code> | observe (read-only) | <code>monster</code> | none |
+| <!-- ccb-native-hook:on_monster_examine_menu_entry --><code>on_monster_examine_menu_entry</code> | observe (read-only) | <code>character</code>, <code>monster</code>, <code>entry</code> | none |
+| <!-- ccb-native-hook:on_monster_get_examine_menu_entries --><code>on_monster_get_examine_menu_entries</code> | intercept (can modify) | <code>character</code>, <code>monster</code> | <code>entries</code> |
+| <!-- ccb-native-hook:on_monster_loaded --><code>on_monster_loaded</code> | observe (read-only) | <code>monster</code> | none |
+| <!-- ccb-native-hook:on_monster_spawn --><code>on_monster_spawn</code> | observe (read-only) | <code>monster</code>, <code>source</code> | none |
+| <!-- ccb-native-hook:on_monster_tame --><code>on_monster_tame</code> | observe (read-only) | <code>character</code>, <code>monster</code> | none |
+| <!-- ccb-native-hook:on_monster_try_move --><code>on_monster_try_move</code> | intercept (can modify) | <code>monster</code>, <code>from</code>, <code>to</code>, <code>force</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_monster_upgraded --><code>on_monster_upgraded</code> | observe (read-only) | <code>monster</code>, <code>from_type</code>, <code>to_type</code>, <code>position</code>, <code>reason</code> | none |
+| <!-- ccb-native-hook:on_mortar_fired --><code>on_mortar_fired</code> | observe (read-only) | <code>character</code>, <code>source</code>, <code>target</code>, <code>furniture</code>, <code>ammunition</code> | none |
+| <!-- ccb-native-hook:on_mutation_activated --><code>on_mutation_activated</code> | observe (read-only) | <code>character</code>, <code>mutation</code> | none |
+| <!-- ccb-native-hook:on_mutation_deactivated --><code>on_mutation_deactivated</code> | observe (read-only) | <code>character</code>, <code>mutation</code> | none |
+| <!-- ccb-native-hook:on_mutation_processed --><code>on_mutation_processed</code> | observe (read-only) | <code>character</code>, <code>mutation</code>, <code>activation_cost</code>, <code>cooldown_turns</code> | none |
+| <!-- ccb-native-hook:on_npc_do_turn --><code>on_npc_do_turn</code> | observe (read-only) | <code>npc</code> | none |
+| <!-- ccb-native-hook:on_npc_fatal --><code>on_npc_fatal</code> | intercept (can modify) | <code>character</code>, <code>killer</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_npc_interaction --><code>on_npc_interaction</code> | observe (read-only) | <code>avatar</code>, <code>npc</code> | none |
+| <!-- ccb-native-hook:on_npc_loaded --><code>on_npc_loaded</code> | observe (read-only) | <code>npc</code> | none |
+| <!-- ccb-native-hook:on_npc_spawn --><code>on_npc_spawn</code> | observe (read-only) | <code>npc</code>, <code>source</code> | none |
+| <!-- ccb-native-hook:on_npc_try_move --><code>on_npc_try_move</code> | intercept (can modify) | <code>npc</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_player_try_move --><code>on_player_try_move</code> | intercept (can modify) | <code>player</code>, <code>from</code>, <code>to</code>, <code>movement_mode</code>, <code>via_ramp</code>, <code>mounted</code>, <code>mount</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_shoot --><code>on_shoot</code> | observe (read-only) | <code>character</code>, <code>weapon</code>, <code>target</code>, <code>shots</code> | none |
+| <!-- ccb-native-hook:on_throw --><code>on_throw</code> | observe (read-only) | <code>character</code>, <code>item</code>, <code>target</code> | none |
+| <!-- ccb-native-hook:on_try_monster_interaction --><code>on_try_monster_interaction</code> | intercept (can modify) | <code>avatar</code>, <code>monster</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_try_npc_interaction --><code>on_try_npc_interaction</code> | intercept (can modify) | <code>avatar</code>, <code>npc</code> | <code>allow</code> |
+| <!-- ccb-native-hook:on_weather_changed --><code>on_weather_changed</code> | observe (read-only) | <code>before</code>, <code>after</code> | none |
+| <!-- ccb-native-hook:on_weather_updated --><code>on_weather_updated</code> | observe (read-only) | <code>weather</code>, <code>temperature</code>, <code>windpower</code> | none |
 
 <a id="hook-payload-types"></a>
 
-## Related Hook & Payload Types Index (43)
+## Related Event Data Types (43)
 
-Types below are declared in `ccb_platform_v1.d.lua`; click to jump to their dictionary volume.
+These types live in `ccb_platform_v1.d.lua`; click any link to inspect its fields.
 
 | Type Name | Volume | Fields | Source Line |
 | --- | --- | --- | --- |
@@ -352,7 +350,7 @@ Types below are declared in `ccb_platform_v1.d.lua`; click to jump to their dict
 
 <a id="std-modules"></a>
 
-## Pure-Lua Standard Modules (data/lua/std/*)
+## Built-in Lua Utility Modules (`data/lua/std/*`)
 
 | Module | Source Path | Exported Functions |
 | --- | --- | --- |

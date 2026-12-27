@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6f909b67b424cec977fde4df00b00812498b17e9ea2e8dd3dfed2555c0ba5605
+translation_source_fingerprint: 05db71287851f6d67ce7f00c78098a0f03ea6b22e5ce4651f0dba3aded263bc7
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.native-hooks

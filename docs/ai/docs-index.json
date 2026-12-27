@@ -1114,7 +1114,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "9f06f540b926188e4c8d386bab431e979c469d0fe150db7ad411e1da1a9e512e",
+      "translation_source_fingerprint": "00c1f317b74fdccafbed5c3e2b164959c449b99debf08ba929854327efd14a7a",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -1184,7 +1184,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "9f06f540b926188e4c8d386bab431e979c469d0fe150db7ad411e1da1a9e512e",
+      "translation_source_fingerprint": "00c1f317b74fdccafbed5c3e2b164959c449b99debf08ba929854327efd14a7a",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -1248,7 +1248,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b5844e703f5c3ad360c5eeacc8f9694be4d84cdbdc86215492679a464fb729c8",
+      "translation_source_fingerprint": "b551432d6f8fd8775cc63a337d346e5abdfa2778f9b94bbf09b5cfc66265f11a",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1310,7 +1310,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b5844e703f5c3ad360c5eeacc8f9694be4d84cdbdc86215492679a464fb729c8",
+      "translation_source_fingerprint": "b551432d6f8fd8775cc63a337d346e5abdfa2778f9b94bbf09b5cfc66265f11a",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1378,7 +1378,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4cc19d84ad1fa5cb75659befd9696888ccd7f8bc9d13af53a2d935cb7ab930fd",
+      "translation_source_fingerprint": "72bbd2ac0cdcccaa37892a3283791e4d30c76f334be4416e8476126b726b31c3",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1446,7 +1446,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4cc19d84ad1fa5cb75659befd9696888ccd7f8bc9d13af53a2d935cb7ab930fd",
+      "translation_source_fingerprint": "72bbd2ac0cdcccaa37892a3283791e4d30c76f334be4416e8476126b726b31c3",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1508,7 +1508,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b5c42cd05bf7dcc8fde3a831922564de675c920a884ed803a51d1d8caad1e151",
+      "translation_source_fingerprint": "cd846e5687b50db8928a33cbfaaf8af4717e1ac30a08bb9da779bf879e03a027",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -1568,7 +1568,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "b5c42cd05bf7dcc8fde3a831922564de675c920a884ed803a51d1d8caad1e151",
+      "translation_source_fingerprint": "cd846e5687b50db8928a33cbfaaf8af4717e1ac30a08bb9da779bf879e03a027",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -1626,7 +1626,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8dafad01398ed71ea81793b1ba24799dd8339d86e9b96799189cbfc26292b5ad",
+      "translation_source_fingerprint": "439fb56e47e602bc621a7fa17c833474c6cfcc52c0cc4805dbd1168bf114e26e",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1686,7 +1686,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "8dafad01398ed71ea81793b1ba24799dd8339d86e9b96799189cbfc26292b5ad",
+      "translation_source_fingerprint": "439fb56e47e602bc621a7fa17c833474c6cfcc52c0cc4805dbd1168bf114e26e",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1745,7 +1745,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e7d61eec811d590a6570d091811b142993c541e6d594561b2ec0c090993d1fc2",
+      "translation_source_fingerprint": "9f4b82bba8491d13e0fd3b9a935ea9cf4375b4c99512172fdd19befb2ca270c7",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1804,7 +1804,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e7d61eec811d590a6570d091811b142993c541e6d594561b2ec0c090993d1fc2",
+      "translation_source_fingerprint": "9f4b82bba8491d13e0fd3b9a935ea9cf4375b4c99512172fdd19befb2ca270c7",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -1871,7 +1871,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6f909b67b424cec977fde4df00b00812498b17e9ea2e8dd3dfed2555c0ba5605",
+      "translation_source_fingerprint": "05db71287851f6d67ce7f00c78098a0f03ea6b22e5ce4651f0dba3aded263bc7",
       "prerequisites": [
         "api.lua.platform-v1.lifecycle-and-architecture",
         "api.lua.v1.reference.native-hooks"
@@ -1939,7 +1939,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "6f909b67b424cec977fde4df00b00812498b17e9ea2e8dd3dfed2555c0ba5605",
+      "translation_source_fingerprint": "05db71287851f6d67ce7f00c78098a0f03ea6b22e5ce4651f0dba3aded263bc7",
       "prerequisites": [
         "api.lua.platform-v1.lifecycle-and-architecture",
         "api.lua.v1.reference.native-hooks"
@@ -1999,7 +1999,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "0582c72dc8d2d27aef1775e6b72c9a1b2420b0d0545fb11e57960bee0d49fca1",
+      "translation_source_fingerprint": "85ebc0c9d9d7152f03460a6484921f63df61043c02541cbbd91a6db7eb68aa2c",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2058,7 +2058,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "0582c72dc8d2d27aef1775e6b72c9a1b2420b0d0545fb11e57960bee0d49fca1",
+      "translation_source_fingerprint": "85ebc0c9d9d7152f03460a6484921f63df61043c02541cbbd91a6db7eb68aa2c",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2117,7 +2117,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a86530d27f651a2f6fa2b285f0d56401f52b38158180dd68e595aaf6ad43825c",
+      "translation_source_fingerprint": "2a1cedf1622d4865e4e9080dd65bfb27a0f7a3229c5628208f329a195309a6a1",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2176,7 +2176,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "a86530d27f651a2f6fa2b285f0d56401f52b38158180dd68e595aaf6ad43825c",
+      "translation_source_fingerprint": "2a1cedf1622d4865e4e9080dd65bfb27a0f7a3229c5628208f329a195309a6a1",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2244,7 +2244,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "773002ae9ef0cfd891fe5adb3dfaa368a1360a65bb93d6b163a0a55b0a867474",
+      "translation_source_fingerprint": "9c8025b1b611e34069e6a2fd9551275121a00c0da88dade60c217efcff65c99e",
       "prerequisites": [
         "api.lua.platform-v1.lifecycle-and-architecture",
         "api.lua.v1.reference.runtime-and-events"
@@ -2313,7 +2313,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "773002ae9ef0cfd891fe5adb3dfaa368a1360a65bb93d6b163a0a55b0a867474",
+      "translation_source_fingerprint": "9c8025b1b611e34069e6a2fd9551275121a00c0da88dade60c217efcff65c99e",
       "prerequisites": [
         "api.lua.platform-v1.lifecycle-and-architecture",
         "api.lua.v1.reference.runtime-and-events"
@@ -2373,7 +2373,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e17c13693822a1260470f3ab32c6c2357fb70d7693447f2f0cabc6ab497df140",
+      "translation_source_fingerprint": "4de6427d9cf8470d3e8ec988e556f44a34cc545ac37f2816c4a49737436fd605",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2432,7 +2432,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e17c13693822a1260470f3ab32c6c2357fb70d7693447f2f0cabc6ab497df140",
+      "translation_source_fingerprint": "4de6427d9cf8470d3e8ec988e556f44a34cc545ac37f2816c4a49737436fd605",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2491,7 +2491,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "48476dce44f4833fe8f18198de1b7e1d878645324ad088cc4cc99dfb04b75abb",
+      "translation_source_fingerprint": "8758bc7b700cc0c30420ab4a4c5d46e160741fb1595a16ad0e420ed3e0850b9a",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2550,7 +2550,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "48476dce44f4833fe8f18198de1b7e1d878645324ad088cc4cc99dfb04b75abb",
+      "translation_source_fingerprint": "8758bc7b700cc0c30420ab4a4c5d46e160741fb1595a16ad0e420ed3e0850b9a",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2572,7 +2572,7 @@
     },
     {
       "id": "api.lua.v1.reference.services-contracts",
-      "title": "Domain Services Calibration, Return Envelopes & Stage E Contract Reference",
+      "title": "Domain Services Calibration, Return Values & Stage E Reference",
       "language": "en",
       "status": "active",
       "doc_type": "reference",
@@ -2621,7 +2621,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e5415fecf5f7a5f02891885b7145f9985fd27916e352c7dc0f4c3a9d4f463d9d",
+      "translation_source_fingerprint": "dd444132b0635c4135aa8d3b5566f7644e858fa5e2d0e96bbf21c04dd42bdb00",
       "prerequisites": [
         "api.lua.platform-v1.overview",
         "api.lua.v1.reference.services"
@@ -2644,7 +2644,7 @@
     },
     {
       "id": "api.lua.v1.reference.services-contracts",
-      "title": "领域服务校准、返回值信封与 Stage E 契约参考",
+      "title": "领域服务校准、返回值与 Stage E 说明",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "reference",
@@ -2693,7 +2693,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "e5415fecf5f7a5f02891885b7145f9985fd27916e352c7dc0f4c3a9d4f463d9d",
+      "translation_source_fingerprint": "dd444132b0635c4135aa8d3b5566f7644e858fa5e2d0e96bbf21c04dd42bdb00",
       "prerequisites": [
         "api.lua.platform-v1.overview",
         "api.lua.v1.reference.services"
@@ -2753,7 +2753,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ca26b3ba67ecb44db12203d61e58c24284632b0ce5a1525ad54d4065747b605c",
+      "translation_source_fingerprint": "11effd71a78d4ced5d4fe9c67080cc394856df57d16fe04d3b75d58f854a2dc2",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -2812,7 +2812,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "ca26b3ba67ecb44db12203d61e58c24284632b0ce5a1525ad54d4065747b605c",
+      "translation_source_fingerprint": "11effd71a78d4ced5d4fe9c67080cc394856df57d16fe04d3b75d58f854a2dc2",
       "prerequisites": [
         "api.lua.v1.index"
       ],
@@ -4296,7 +4296,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4f91c4862ca71268007964c0e175be5fda78d38dc8dba56a5b54dc446182abe4",
+      "translation_source_fingerprint": "1efdd2a68e48b847e5a08f4962203a048ebef30301735bff1cd5528de65fefe9",
       "prerequisites": [
         "getting-started.overview"
       ],
@@ -4362,7 +4362,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "4f91c4862ca71268007964c0e175be5fda78d38dc8dba56a5b54dc446182abe4",
+      "translation_source_fingerprint": "1efdd2a68e48b847e5a08f4962203a048ebef30301735bff1cd5528de65fefe9",
       "prerequisites": [
         "getting-started.overview"
       ],
@@ -8213,7 +8213,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "5db89f394f01c71e164ee8220ba14757e17d37a35e25f9739ba9e46aed207918",
+      "translation_source_fingerprint": "ceba354b08b35cdc1c7553281c5c1483e74c8381de0268c746f946a478dd2cc9",
       "prerequisites": [
         "getting-started.overview"
       ],
@@ -8276,7 +8276,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "5db89f394f01c71e164ee8220ba14757e17d37a35e25f9739ba9e46aed207918",
+      "translation_source_fingerprint": "ceba354b08b35cdc1c7553281c5c1483e74c8381de0268c746f946a478dd2cc9",
       "prerequisites": [
         "getting-started.overview"
       ],
@@ -8298,7 +8298,7 @@
     },
     {
       "id": "getting-started.overview",
-      "title": "Getting Started & Dual-Track Docs Guide",
+      "title": "Welcome & Getting Started",
       "language": "en",
       "status": "active",
       "doc_type": "tutorial",
@@ -8339,7 +8339,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "9ed98984bc7c43db4a1311b1a74ef3d9a29fac135ae501fb8f13ecfe5a8bde76",
+      "translation_source_fingerprint": "0fb0d87a2a31e31749e541bade30501ca6112779983f0736a7aa359349af9262",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -8359,7 +8359,7 @@
     },
     {
       "id": "getting-started.overview",
-      "title": "新手入门与双轨文档导航",
+      "title": "欢迎与入门指南",
       "language": "zh_CN",
       "status": "active",
       "doc_type": "tutorial",
@@ -8400,7 +8400,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "9ed98984bc7c43db4a1311b1a74ef3d9a29fac135ae501fb8f13ecfe5a8bde76",
+      "translation_source_fingerprint": "0fb0d87a2a31e31749e541bade30501ca6112779983f0736a7aa359349af9262",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -8579,7 +8579,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "37ada2aec32efb44be5c87b41c1f2419d718e0354aba1c805797a56da0a7cec3",
+      "translation_source_fingerprint": "681344abdc72c5137a0e0c2c2d49611a00bc601850ccfcbb40a97ba86a94a3a6",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -8642,7 +8642,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "37ada2aec32efb44be5c87b41c1f2419d718e0354aba1c805797a56da0a7cec3",
+      "translation_source_fingerprint": "681344abdc72c5137a0e0c2c2d49611a00bc601850ccfcbb40a97ba86a94a3a6",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -8951,7 +8951,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d360e0a1f025d550828f753a2fc9e6d5bb63e5b999e2a01391c3f96391d0ef34",
+      "translation_source_fingerprint": "5825a5de55b09bec96db7719862d234ae89bb33e333afd27949d9bc48cce55ab",
       "prerequisites": [
         "mods.quickstart"
       ],
@@ -9020,7 +9020,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "d360e0a1f025d550828f753a2fc9e6d5bb63e5b999e2a01391c3f96391d0ef34",
+      "translation_source_fingerprint": "5825a5de55b09bec96db7719862d234ae89bb33e333afd27949d9bc48cce55ab",
       "prerequisites": [
         "mods.quickstart"
       ],
@@ -9089,7 +9089,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "41b6961a237f39ca3eb43264b97af284d17846f3da967f7d05c49b5b082ead8c",
+      "translation_source_fingerprint": "5add32416cf214a28820b3748916039316f8515dea33c92456e5e38d77de5067",
       "prerequisites": [
         "mods.dialogue-and-mapgen"
       ],
@@ -9161,7 +9161,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "41b6961a237f39ca3eb43264b97af284d17846f3da967f7d05c49b5b082ead8c",
+      "translation_source_fingerprint": "5add32416cf214a28820b3748916039316f8515dea33c92456e5e38d77de5067",
       "prerequisites": [
         "mods.dialogue-and-mapgen"
       ],
@@ -9229,7 +9229,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "324a5cfb64bc0d30ed1a08cd39b30febc8c48f037749ededdec26f5810a456aa",
+      "translation_source_fingerprint": "753fe9c6607e5bf3f32678238ba6c4024262975782f943a228f0b38ab4fdcc1b",
       "prerequisites": [
         "mods.native-hooks-and-events"
       ],
@@ -9294,7 +9294,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "324a5cfb64bc0d30ed1a08cd39b30febc8c48f037749ededdec26f5810a456aa",
+      "translation_source_fingerprint": "753fe9c6607e5bf3f32678238ba6c4024262975782f943a228f0b38ab4fdcc1b",
       "prerequisites": [
         "mods.native-hooks-and-events"
       ],
@@ -9353,7 +9353,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f0558a9b41a231d066bf0db85d84f42ecdc2966de65f7d58f00877669ab0448f",
+      "translation_source_fingerprint": "50f70efcc3f9b6a847b8a8b31e893ca10ab3b3b36636fe7bf093aa7c4e7b7c7a",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -9410,7 +9410,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "f0558a9b41a231d066bf0db85d84f42ecdc2966de65f7d58f00877669ab0448f",
+      "translation_source_fingerprint": "50f70efcc3f9b6a847b8a8b31e893ca10ab3b3b36636fe7bf093aa7c4e7b7c7a",
       "prerequisites": [],
       "depends_on": [],
       "redirect_from": [],
@@ -9474,7 +9474,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "69a2cc2599ebda5a3dd8e02825fa273f5de5e855c57b6d8dbd4a469549e3b7d7",
+      "translation_source_fingerprint": "b751d1e9f1c4052ab054ae3918d65a92463dd900896d964af72331ccd73c3430",
       "prerequisites": [
         "mods.scripting-and-services"
       ],
@@ -9540,7 +9540,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "69a2cc2599ebda5a3dd8e02825fa273f5de5e855c57b6d8dbd4a469549e3b7d7",
+      "translation_source_fingerprint": "b751d1e9f1c4052ab054ae3918d65a92463dd900896d964af72331ccd73c3430",
       "prerequisites": [
         "mods.scripting-and-services"
       ],
@@ -9602,7 +9602,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "327ead42e888cf22bd61079a8e086569804f5ce4963e3ef55bbcd261bde40d0f",
+      "translation_source_fingerprint": "f7d31e3f5bebae6d6daca6d2bbfefeb87ca2e4ba31063404b29284dec7e2b24f",
       "prerequisites": [
         "mods.index"
       ],
@@ -9667,7 +9667,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "327ead42e888cf22bd61079a8e086569804f5ce4963e3ef55bbcd261bde40d0f",
+      "translation_source_fingerprint": "f7d31e3f5bebae6d6daca6d2bbfefeb87ca2e4ba31063404b29284dec7e2b24f",
       "prerequisites": [
         "mods.index"
       ],
@@ -9734,7 +9734,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "01e0c5b1a4cde7302dbf9edeade005012abed8893746785009caa04f0427da6d",
+      "translation_source_fingerprint": "f388a7222a541e5df880779f688589377869e3036d6a7a133e249efdce03a3e5",
       "prerequisites": [
         "mods.content-data-lua"
       ],
@@ -9798,7 +9798,7 @@
       "include_in_ai_index": true,
       "translation_status": "current",
       "translation_stale_since": null,
-      "translation_source_fingerprint": "01e0c5b1a4cde7302dbf9edeade005012abed8893746785009caa04f0427da6d",
+      "translation_source_fingerprint": "f388a7222a541e5df880779f688589377869e3036d6a7a133e249efdce03a3e5",
       "prerequisites": [
         "mods.content-data-lua"
       ],
@@ -14489,7 +14489,7 @@
       },
       {
         "id": "getting-started.overview",
-        "title": "新手入门与双轨文档导航",
+        "title": "欢迎与入门指南",
         "section": "新手入门",
         "order": 10,
         "path": "getting-started/index.md"
@@ -14570,48 +14570,6 @@
         "section": "Mod 教程",
         "order": 36,
         "path": "mods/debugging-and-testing.md"
-      },
-      {
-        "id": "contributing.responsible-human",
-        "title": "Responsible human 与 AI 辅助贡献",
-        "section": "贡献与本地化",
-        "order": 50,
-        "path": "contributing/responsible-human.md"
-      },
-      {
-        "id": "contributing.core-dev-guide",
-        "title": "游戏本体核心开发与贡献指南",
-        "section": "贡献与本地化",
-        "order": 51,
-        "path": "contributing/core-dev-guide.md"
-      },
-      {
-        "id": "contributing.ai-assisted-development",
-        "title": "AI 辅助开发",
-        "section": "贡献与本地化",
-        "order": 52,
-        "path": "contributing/ai-assisted-development.md"
-      },
-      {
-        "id": "contributing.documentation-policy",
-        "title": "文档政策",
-        "section": "贡献与本地化",
-        "order": 53,
-        "path": "contributing/documentation-policy.md"
-      },
-      {
-        "id": "contributing.localization",
-        "title": "本地化与 Crowdin 翻译指南",
-        "section": "贡献与本地化",
-        "order": 54,
-        "path": "contributing/localization.md"
-      },
-      {
-        "id": "resources.translation",
-        "title": "翻译构建与流水线参考",
-        "section": "贡献与本地化",
-        "order": 65,
-        "path": "resources/translation.md"
       },
       {
         "id": "api.lua.v1.index",
@@ -14762,401 +14720,443 @@
       },
       {
         "id": "api.lua.v1.reference.services-contracts",
-        "title": "领域服务校准、返回值信封与 Stage E 契约参考",
+        "title": "领域服务校准、返回值与 Stage E 说明",
         "section": "Mod API 字典",
         "order": 121,
         "path": "api/lua/v1/reference/services-contracts.md"
       },
       {
+        "id": "contributing.responsible-human",
+        "title": "Responsible human 与 AI 辅助贡献",
+        "section": "参与贡献与开发",
+        "order": 200,
+        "path": "contributing/responsible-human.md"
+      },
+      {
+        "id": "contributing.core-dev-guide",
+        "title": "游戏本体核心开发与贡献指南",
+        "section": "参与贡献与开发",
+        "order": 201,
+        "path": "contributing/core-dev-guide.md"
+      },
+      {
+        "id": "contributing.ai-assisted-development",
+        "title": "AI 辅助开发",
+        "section": "参与贡献与开发",
+        "order": 202,
+        "path": "contributing/ai-assisted-development.md"
+      },
+      {
+        "id": "contributing.documentation-policy",
+        "title": "文档政策",
+        "section": "参与贡献与开发",
+        "order": 203,
+        "path": "contributing/documentation-policy.md"
+      },
+      {
+        "id": "contributing.localization",
+        "title": "本地化与 Crowdin 翻译指南",
+        "section": "参与贡献与开发",
+        "order": 204,
+        "path": "contributing/localization.md"
+      },
+      {
+        "id": "resources.translation",
+        "title": "翻译构建与流水线参考",
+        "section": "参与贡献与开发",
+        "order": 220,
+        "path": "resources/translation.md"
+      },
+      {
         "id": "architecture.overview",
         "title": "CCB 项目架构与四层边界",
-        "section": "架构与子系统",
-        "order": 200,
+        "section": "参与贡献与开发",
+        "order": 230,
         "path": "architecture/overview.md"
       },
       {
         "id": "architecture.project-map",
         "title": "项目地图与权威边界",
-        "section": "架构与子系统",
-        "order": 201,
+        "section": "参与贡献与开发",
+        "order": 231,
         "path": "architecture/project-map.md"
       },
       {
         "id": "architecture.design-principles",
         "title": "设计原则与核心扩展契约",
-        "section": "架构与子系统",
-        "order": 202,
+        "section": "参与贡献与开发",
+        "order": 232,
         "path": "architecture/design-principles.md"
       },
       {
         "id": "architecture.core-engine-lifecycle",
         "title": "核心引擎生命周期与回合循环",
-        "section": "架构与子系统",
-        "order": 203,
+        "section": "参与贡献与开发",
+        "order": 233,
         "path": "architecture/core-engine-lifecycle.md"
       },
       {
         "id": "architecture.subsystem-map",
         "title": "子系统地图",
-        "section": "架构与子系统",
-        "order": 204,
+        "section": "参与贡献与开发",
+        "order": 234,
         "path": "architecture/subsystem-map.md"
       },
       {
         "id": "architecture.subsystems-deep-dive",
         "title": "核心引擎子系统深度剖析",
-        "section": "架构与子系统",
-        "order": 205,
+        "section": "参与贡献与开发",
+        "order": 235,
         "path": "architecture/subsystems-deep-dive.md"
       },
       {
         "id": "subsystems.character",
         "title": "角色与生物系统技术手册",
-        "section": "架构与子系统",
-        "order": 220,
+        "section": "参与贡献与开发",
+        "order": 250,
         "path": "subsystems/character.md"
       },
       {
         "id": "subsystems.items",
         "title": "物品与 Pocket 容器系统技术手册",
-        "section": "架构与子系统",
-        "order": 221,
+        "section": "参与贡献与开发",
+        "order": 251,
         "path": "subsystems/items.md"
       },
       {
         "id": "subsystems.map",
         "title": "地图与程序化生成技术手册",
-        "section": "架构与子系统",
-        "order": 222,
+        "section": "参与贡献与开发",
+        "order": 252,
         "path": "subsystems/map.md"
       },
       {
         "id": "subsystems.combat",
         "title": "战斗、伤害与护甲结算技术手册",
-        "section": "架构与子系统",
-        "order": 223,
+        "section": "参与贡献与开发",
+        "order": 253,
         "path": "subsystems/combat.md"
       },
       {
         "id": "subsystems.water",
         "title": "有限水体与环境物理系统技术手册",
-        "section": "架构与子系统",
-        "order": 224,
+        "section": "参与贡献与开发",
+        "order": 254,
         "path": "subsystems/water.md"
       },
       {
         "id": "subsystems.vehicles",
         "title": "车辆动力学与模块化部件系统技术手册",
-        "section": "架构与子系统",
-        "order": 225,
+        "section": "参与贡献与开发",
+        "order": 255,
         "path": "subsystems/vehicles.md"
       },
       {
         "id": "cpp.character",
         "title": "Character 子系统",
-        "section": "架构与子系统",
-        "order": 240,
+        "section": "参与贡献与开发",
+        "order": 270,
         "path": "cpp/character.md"
       },
       {
         "id": "cpp.items",
         "title": "Item 子系统",
-        "section": "架构与子系统",
-        "order": 242,
+        "section": "参与贡献与开发",
+        "order": 272,
         "path": "cpp/items.md"
       },
       {
         "id": "cpp.inventory",
         "title": "Inventory 子系统",
-        "section": "架构与子系统",
-        "order": 243,
+        "section": "参与贡献与开发",
+        "order": 273,
         "path": "cpp/inventory.md"
       },
       {
         "id": "cpp.pockets",
         "title": "Item pocket 子系统",
-        "section": "架构与子系统",
-        "order": 244,
+        "section": "参与贡献与开发",
+        "order": 274,
         "path": "cpp/pockets.md"
       },
       {
         "id": "cpp.creatures",
         "title": "Creature 子系统",
-        "section": "架构与子系统",
-        "order": 245,
+        "section": "参与贡献与开发",
+        "order": 275,
         "path": "cpp/creatures.md"
       },
       {
         "id": "cpp.monsters",
         "title": "Monster 子系统",
-        "section": "架构与子系统",
-        "order": 246,
+        "section": "参与贡献与开发",
+        "order": 276,
         "path": "cpp/monsters.md"
       },
       {
         "id": "cpp.map",
         "title": "Map 子系统",
-        "section": "架构与子系统",
-        "order": 247,
+        "section": "参与贡献与开发",
+        "order": 277,
         "path": "cpp/map.md"
       },
       {
         "id": "cpp.overmap",
         "title": "Overmap 子系统",
-        "section": "架构与子系统",
-        "order": 248,
+        "section": "参与贡献与开发",
+        "order": 278,
         "path": "cpp/overmap.md"
       },
       {
         "id": "cpp.mapgen",
         "title": "Mapgen 子系统",
-        "section": "架构与子系统",
-        "order": 249,
+        "section": "参与贡献与开发",
+        "order": 279,
         "path": "cpp/mapgen.md"
       },
       {
         "id": "cpp.vehicles",
         "title": "Vehicle 子系统",
-        "section": "架构与子系统",
-        "order": 250,
+        "section": "参与贡献与开发",
+        "order": 280,
         "path": "cpp/vehicles.md"
       },
       {
         "id": "cpp.crafting",
         "title": "Crafting 子系统",
-        "section": "架构与子系统",
-        "order": 251,
+        "section": "参与贡献与开发",
+        "order": 281,
         "path": "cpp/crafting.md"
       },
       {
         "id": "cpp.mutations",
         "title": "Mutation 子系统",
-        "section": "架构与子系统",
-        "order": 252,
+        "section": "参与贡献与开发",
+        "order": 282,
         "path": "cpp/mutations.md"
       },
       {
         "id": "cpp.effects",
         "title": "Effect 子系统",
-        "section": "架构与子系统",
-        "order": 253,
+        "section": "参与贡献与开发",
+        "order": 283,
         "path": "cpp/effects.md"
       },
       {
         "id": "cpp.activities",
         "title": "Activity 子系统",
-        "section": "架构与子系统",
-        "order": 254,
+        "section": "参与贡献与开发",
+        "order": 284,
         "path": "cpp/activities.md"
       },
       {
         "id": "cpp.ui",
         "title": "原生 UI 子系统",
-        "section": "架构与子系统",
-        "order": 255,
+        "section": "参与贡献与开发",
+        "order": 285,
         "path": "cpp/ui.md"
       },
       {
         "id": "cpp.input",
         "title": "Input 子系统",
-        "section": "架构与子系统",
-        "order": 256,
+        "section": "参与贡献与开发",
+        "order": 286,
         "path": "cpp/input.md"
       },
       {
         "id": "cpp.save",
         "title": "存档子系统",
-        "section": "架构与子系统",
-        "order": 257,
+        "section": "参与贡献与开发",
+        "order": 287,
         "path": "cpp/save.md"
       },
       {
         "id": "cpp.mod-loading",
         "title": "Mod 加载子系统",
-        "section": "架构与子系统",
-        "order": 258,
+        "section": "参与贡献与开发",
+        "order": 288,
         "path": "cpp/mod-loading.md"
       },
       {
         "id": "cpp.lua-bridge",
         "title": "原生 Lua 桥接层",
-        "section": "架构与子系统",
-        "order": 259,
+        "section": "参与贡献与开发",
+        "order": 289,
         "path": "cpp/lua-bridge.md"
       },
       {
         "id": "cpp.localization",
         "title": "本地化运行时",
-        "section": "架构与子系统",
-        "order": 260,
+        "section": "参与贡献与开发",
+        "order": 290,
         "path": "cpp/localization.md"
       },
       {
         "id": "cpp.native-binding-guide",
         "title": "C++ 引擎底层 Native 绑定与 Lua 导出指南",
-        "section": "架构与子系统",
-        "order": 261,
+        "section": "参与贡献与开发",
+        "order": 291,
         "path": "cpp/native-binding-guide.md"
       },
       {
         "id": "build.overview",
         "title": "构建 CCB（CMake + Ninja + CMakePresets）",
-        "section": "构建与验证",
-        "order": 300,
+        "section": "参与贡献与开发",
+        "order": 320,
         "path": "build/overview.md"
       },
       {
         "id": "validation.quickstart",
         "title": "验证快速入门",
-        "section": "构建与验证",
-        "order": 310,
+        "section": "参与贡献与开发",
+        "order": 330,
         "path": "validation/quickstart.md"
       },
       {
         "id": "validation.testing",
         "title": "三层测试金字塔与验证策略",
-        "section": "构建与验证",
-        "order": 311,
+        "section": "参与贡献与开发",
+        "order": 331,
         "path": "validation/testing.md"
       },
       {
         "id": "validation.debugging",
         "title": "调试与故障定位",
-        "section": "构建与验证",
-        "order": 312,
+        "section": "参与贡献与开发",
+        "order": 332,
         "path": "validation/debugging.md"
       },
       {
         "id": "platforms.matrix",
         "title": "平台矩阵",
-        "section": "构建与验证",
-        "order": 320,
+        "section": "参与贡献与开发",
+        "order": 340,
         "path": "platforms/matrix.md"
       },
       {
         "id": "platforms.linux",
         "title": "Linux 开发",
-        "section": "构建与验证",
-        "order": 321,
+        "section": "参与贡献与开发",
+        "order": 341,
         "path": "platforms/linux.md"
       },
       {
         "id": "platforms.windows",
         "title": "Windows 开发",
-        "section": "构建与验证",
-        "order": 322,
+        "section": "参与贡献与开发",
+        "order": 342,
         "path": "platforms/windows.md"
       },
       {
         "id": "platforms.msys2",
         "title": "MSYS2 与 MinGW",
-        "section": "构建与验证",
-        "order": 323,
+        "section": "参与贡献与开发",
+        "order": 343,
         "path": "platforms/msys2.md"
       },
       {
         "id": "platforms.msvc",
         "title": "MSVC 与 vcpkg",
-        "section": "构建与验证",
-        "order": 324,
+        "section": "参与贡献与开发",
+        "order": 344,
         "path": "platforms/msvc.md"
       },
       {
         "id": "platforms.wsl",
         "title": "WSL 开发",
-        "section": "构建与验证",
-        "order": 325,
+        "section": "参与贡献与开发",
+        "order": 345,
         "path": "platforms/wsl.md"
       },
       {
         "id": "platforms.android",
         "title": "Android 开发",
-        "section": "构建与验证",
-        "order": 326,
+        "section": "参与贡献与开发",
+        "order": 346,
         "path": "platforms/android.md"
       },
       {
         "id": "platforms.ui",
         "title": "UI 平台矩阵",
-        "section": "构建与验证",
-        "order": 327,
+        "section": "参与贡献与开发",
+        "order": 347,
         "path": "platforms/ui.md"
       },
       {
         "id": "resources.tiles",
         "title": "Tileset",
-        "section": "运维与资源",
-        "order": 400,
+        "section": "参与贡献与开发",
+        "order": 360,
         "path": "resources/tiles.md"
       },
       {
         "id": "resources.fonts",
         "title": "字体",
-        "section": "运维与资源",
-        "order": 401,
+        "section": "参与贡献与开发",
+        "order": 361,
         "path": "resources/fonts.md"
       },
       {
         "id": "resources.sound",
         "title": "Sound 与 soundpack",
-        "section": "运维与资源",
-        "order": 402,
+        "section": "参与贡献与开发",
+        "order": 362,
         "path": "resources/sound.md"
       },
       {
         "id": "resources.shaders",
         "title": "SDL3 shader",
-        "section": "运维与资源",
-        "order": 403,
+        "section": "参与贡献与开发",
+        "order": 363,
         "path": "resources/shaders.md"
       },
       {
         "id": "operations.packaging",
         "title": "打包",
-        "section": "运维与资源",
-        "order": 420,
+        "section": "参与贡献与开发",
+        "order": 380,
         "path": "operations/packaging.md"
       },
       {
         "id": "operations.releases",
         "title": "发布操作",
-        "section": "运维与资源",
-        "order": 421,
+        "section": "参与贡献与开发",
+        "order": 381,
         "path": "operations/releases.md"
       },
       {
         "id": "operations.crash-reports",
         "title": "Crash report 与 symbol",
-        "section": "运维与资源",
-        "order": 422,
+        "section": "参与贡献与开发",
+        "order": 382,
         "path": "operations/crash-reports.md"
       },
       {
         "id": "operations.performance-profiling",
         "title": "性能分析",
-        "section": "运维与资源",
-        "order": 423,
+        "section": "参与贡献与开发",
+        "order": 383,
         "path": "operations/performance-profiling.md"
       },
       {
         "id": "maintenance.upstream-sync",
         "title": "上游同步",
-        "section": "运维与资源",
-        "order": 440,
+        "section": "参与贡献与开发",
+        "order": 400,
         "path": "maintenance/upstream-sync.md"
       },
       {
         "id": "maintenance.releases",
         "title": "发布维护",
-        "section": "运维与资源",
-        "order": 441,
+        "section": "参与贡献与开发",
+        "order": 401,
         "path": "maintenance/releases.md"
       },
       {
         "id": "governance.security-license",
         "title": "安全、许可证与来源",
-        "section": "运维与资源",
-        "order": 450,
+        "section": "参与贡献与开发",
+        "order": 410,
         "path": "governance/security-license.md"
       }
     ],
@@ -15170,7 +15170,7 @@
       },
       {
         "id": "getting-started.overview",
-        "title": "Getting Started & Dual-Track Docs Guide",
+        "title": "Welcome & Getting Started",
         "section": "Getting Started",
         "order": 10,
         "path": "getting-started/index.md"
@@ -15251,48 +15251,6 @@
         "section": "Modding Tutorials",
         "order": 36,
         "path": "mods/debugging-and-testing.md"
-      },
-      {
-        "id": "contributing.responsible-human",
-        "title": "Responsible human and AI-assisted contributions",
-        "section": "Contributing & Localization",
-        "order": 50,
-        "path": "contributing/responsible-human.md"
-      },
-      {
-        "id": "contributing.core-dev-guide",
-        "title": "Core Development and Contribution Guide",
-        "section": "Contributing & Localization",
-        "order": 51,
-        "path": "contributing/core-dev-guide.md"
-      },
-      {
-        "id": "contributing.ai-assisted-development",
-        "title": "AI-assisted development",
-        "section": "Contributing & Localization",
-        "order": 52,
-        "path": "contributing/ai-assisted-development.md"
-      },
-      {
-        "id": "contributing.documentation-policy",
-        "title": "Documentation policy",
-        "section": "Contributing & Localization",
-        "order": 53,
-        "path": "contributing/documentation-policy.md"
-      },
-      {
-        "id": "contributing.localization",
-        "title": "Localization & Crowdin Translation Guide",
-        "section": "Contributing & Localization",
-        "order": 54,
-        "path": "contributing/localization.md"
-      },
-      {
-        "id": "resources.translation",
-        "title": "Translation Build & Pipeline Reference",
-        "section": "Contributing & Localization",
-        "order": 65,
-        "path": "resources/translation.md"
       },
       {
         "id": "api.lua.v1.index",
@@ -15443,401 +15401,443 @@
       },
       {
         "id": "api.lua.v1.reference.services-contracts",
-        "title": "Domain Services Calibration, Return Envelopes & Stage E Contract Reference",
+        "title": "Domain Services Calibration, Return Values & Stage E Reference",
         "section": "Mod API Dictionary",
         "order": 121,
         "path": "api/lua/v1/reference/services-contracts.md"
       },
       {
+        "id": "contributing.responsible-human",
+        "title": "Responsible human and AI-assisted contributions",
+        "section": "Contributing & Development",
+        "order": 200,
+        "path": "contributing/responsible-human.md"
+      },
+      {
+        "id": "contributing.core-dev-guide",
+        "title": "Core Development and Contribution Guide",
+        "section": "Contributing & Development",
+        "order": 201,
+        "path": "contributing/core-dev-guide.md"
+      },
+      {
+        "id": "contributing.ai-assisted-development",
+        "title": "AI-assisted development",
+        "section": "Contributing & Development",
+        "order": 202,
+        "path": "contributing/ai-assisted-development.md"
+      },
+      {
+        "id": "contributing.documentation-policy",
+        "title": "Documentation policy",
+        "section": "Contributing & Development",
+        "order": 203,
+        "path": "contributing/documentation-policy.md"
+      },
+      {
+        "id": "contributing.localization",
+        "title": "Localization & Crowdin Translation Guide",
+        "section": "Contributing & Development",
+        "order": 204,
+        "path": "contributing/localization.md"
+      },
+      {
+        "id": "resources.translation",
+        "title": "Translation Build & Pipeline Reference",
+        "section": "Contributing & Development",
+        "order": 220,
+        "path": "resources/translation.md"
+      },
+      {
         "id": "architecture.overview",
         "title": "CCB Project Architecture and 4-Layer Boundary",
-        "section": "Architecture & Subsystems",
-        "order": 200,
+        "section": "Contributing & Development",
+        "order": 230,
         "path": "architecture/overview.md"
       },
       {
         "id": "architecture.project-map",
         "title": "Project map and authority boundaries",
-        "section": "Architecture & Subsystems",
-        "order": 201,
+        "section": "Contributing & Development",
+        "order": 231,
         "path": "architecture/project-map.md"
       },
       {
         "id": "architecture.design-principles",
         "title": "Design Principles and Core Extension Contracts",
-        "section": "Architecture & Subsystems",
-        "order": 202,
+        "section": "Contributing & Development",
+        "order": 232,
         "path": "architecture/design-principles.md"
       },
       {
         "id": "architecture.core-engine-lifecycle",
         "title": "Core Engine Lifecycle and Turn Loop",
-        "section": "Architecture & Subsystems",
-        "order": 203,
+        "section": "Contributing & Development",
+        "order": 233,
         "path": "architecture/core-engine-lifecycle.md"
       },
       {
         "id": "architecture.subsystem-map",
         "title": "Subsystem map",
-        "section": "Architecture & Subsystems",
-        "order": 204,
+        "section": "Contributing & Development",
+        "order": 234,
         "path": "architecture/subsystem-map.md"
       },
       {
         "id": "architecture.subsystems-deep-dive",
         "title": "Core Engine Subsystems Deep Dive",
-        "section": "Architecture & Subsystems",
-        "order": 205,
+        "section": "Contributing & Development",
+        "order": 235,
         "path": "architecture/subsystems-deep-dive.md"
       },
       {
         "id": "subsystems.character",
         "title": "Characters and Creatures Manual",
-        "section": "Architecture & Subsystems",
-        "order": 220,
+        "section": "Contributing & Development",
+        "order": 250,
         "path": "subsystems/character.md"
       },
       {
         "id": "subsystems.items",
         "title": "Items and Pockets Manual",
-        "section": "Architecture & Subsystems",
-        "order": 221,
+        "section": "Contributing & Development",
+        "order": 251,
         "path": "subsystems/items.md"
       },
       {
         "id": "subsystems.map",
         "title": "Map and Mapgen Manual",
-        "section": "Architecture & Subsystems",
-        "order": 222,
+        "section": "Contributing & Development",
+        "order": 252,
         "path": "subsystems/map.md"
       },
       {
         "id": "subsystems.combat",
         "title": "Combat and Damage Manual",
-        "section": "Architecture & Subsystems",
-        "order": 223,
+        "section": "Contributing & Development",
+        "order": 253,
         "path": "subsystems/combat.md"
       },
       {
         "id": "subsystems.water",
         "title": "Finite Water and Environment Manual",
-        "section": "Architecture & Subsystems",
-        "order": 224,
+        "section": "Contributing & Development",
+        "order": 254,
         "path": "subsystems/water.md"
       },
       {
         "id": "subsystems.vehicles",
         "title": "Vehicles and Parts Manual",
-        "section": "Architecture & Subsystems",
-        "order": 225,
+        "section": "Contributing & Development",
+        "order": 255,
         "path": "subsystems/vehicles.md"
       },
       {
         "id": "cpp.character",
         "title": "Character subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 240,
+        "section": "Contributing & Development",
+        "order": 270,
         "path": "cpp/character.md"
       },
       {
         "id": "cpp.items",
         "title": "Items subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 242,
+        "section": "Contributing & Development",
+        "order": 272,
         "path": "cpp/items.md"
       },
       {
         "id": "cpp.inventory",
         "title": "Inventory subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 243,
+        "section": "Contributing & Development",
+        "order": 273,
         "path": "cpp/inventory.md"
       },
       {
         "id": "cpp.pockets",
         "title": "Item pockets subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 244,
+        "section": "Contributing & Development",
+        "order": 274,
         "path": "cpp/pockets.md"
       },
       {
         "id": "cpp.creatures",
         "title": "Creatures subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 245,
+        "section": "Contributing & Development",
+        "order": 275,
         "path": "cpp/creatures.md"
       },
       {
         "id": "cpp.monsters",
         "title": "Monsters subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 246,
+        "section": "Contributing & Development",
+        "order": 276,
         "path": "cpp/monsters.md"
       },
       {
         "id": "cpp.map",
         "title": "Map subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 247,
+        "section": "Contributing & Development",
+        "order": 277,
         "path": "cpp/map.md"
       },
       {
         "id": "cpp.overmap",
         "title": "Overmap subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 248,
+        "section": "Contributing & Development",
+        "order": 278,
         "path": "cpp/overmap.md"
       },
       {
         "id": "cpp.mapgen",
         "title": "Map generation subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 249,
+        "section": "Contributing & Development",
+        "order": 279,
         "path": "cpp/mapgen.md"
       },
       {
         "id": "cpp.vehicles",
         "title": "Vehicles subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 250,
+        "section": "Contributing & Development",
+        "order": 280,
         "path": "cpp/vehicles.md"
       },
       {
         "id": "cpp.crafting",
         "title": "Crafting subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 251,
+        "section": "Contributing & Development",
+        "order": 281,
         "path": "cpp/crafting.md"
       },
       {
         "id": "cpp.mutations",
         "title": "Mutations subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 252,
+        "section": "Contributing & Development",
+        "order": 282,
         "path": "cpp/mutations.md"
       },
       {
         "id": "cpp.effects",
         "title": "Effects subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 253,
+        "section": "Contributing & Development",
+        "order": 283,
         "path": "cpp/effects.md"
       },
       {
         "id": "cpp.activities",
         "title": "Activities subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 254,
+        "section": "Contributing & Development",
+        "order": 284,
         "path": "cpp/activities.md"
       },
       {
         "id": "cpp.ui",
         "title": "Native UI subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 255,
+        "section": "Contributing & Development",
+        "order": 285,
         "path": "cpp/ui.md"
       },
       {
         "id": "cpp.input",
         "title": "Input subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 256,
+        "section": "Contributing & Development",
+        "order": 286,
         "path": "cpp/input.md"
       },
       {
         "id": "cpp.save",
         "title": "Save subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 257,
+        "section": "Contributing & Development",
+        "order": 287,
         "path": "cpp/save.md"
       },
       {
         "id": "cpp.mod-loading",
         "title": "Mod-loading subsystem",
-        "section": "Architecture & Subsystems",
-        "order": 258,
+        "section": "Contributing & Development",
+        "order": 288,
         "path": "cpp/mod-loading.md"
       },
       {
         "id": "cpp.lua-bridge",
         "title": "Native Lua Bridge",
-        "section": "Architecture & Subsystems",
-        "order": 259,
+        "section": "Contributing & Development",
+        "order": 289,
         "path": "cpp/lua-bridge.md"
       },
       {
         "id": "cpp.localization",
         "title": "Localization runtime",
-        "section": "Architecture & Subsystems",
-        "order": 260,
+        "section": "Contributing & Development",
+        "order": 290,
         "path": "cpp/localization.md"
       },
       {
         "id": "cpp.native-binding-guide",
         "title": "C++ Engine Native Binding and Lua Export Guide",
-        "section": "Architecture & Subsystems",
-        "order": 261,
+        "section": "Contributing & Development",
+        "order": 291,
         "path": "cpp/native-binding-guide.md"
       },
       {
         "id": "build.overview",
         "title": "Building CCB (CMake + Ninja + CMakePresets)",
-        "section": "Build & Validation",
-        "order": 300,
+        "section": "Contributing & Development",
+        "order": 320,
         "path": "build/overview.md"
       },
       {
         "id": "validation.quickstart",
         "title": "Validation quickstart",
-        "section": "Build & Validation",
-        "order": 310,
+        "section": "Contributing & Development",
+        "order": 330,
         "path": "validation/quickstart.md"
       },
       {
         "id": "validation.testing",
         "title": "3-Tier Testing Pyramid and Verification Strategy",
-        "section": "Build & Validation",
-        "order": 311,
+        "section": "Contributing & Development",
+        "order": 331,
         "path": "validation/testing.md"
       },
       {
         "id": "validation.debugging",
         "title": "Debugging and failure isolation",
-        "section": "Build & Validation",
-        "order": 312,
+        "section": "Contributing & Development",
+        "order": 332,
         "path": "validation/debugging.md"
       },
       {
         "id": "platforms.matrix",
         "title": "Platform matrix",
-        "section": "Build & Validation",
-        "order": 320,
+        "section": "Contributing & Development",
+        "order": 340,
         "path": "platforms/matrix.md"
       },
       {
         "id": "platforms.linux",
         "title": "Linux development",
-        "section": "Build & Validation",
-        "order": 321,
+        "section": "Contributing & Development",
+        "order": 341,
         "path": "platforms/linux.md"
       },
       {
         "id": "platforms.windows",
         "title": "Windows development",
-        "section": "Build & Validation",
-        "order": 322,
+        "section": "Contributing & Development",
+        "order": 342,
         "path": "platforms/windows.md"
       },
       {
         "id": "platforms.msys2",
         "title": "MSYS2 and MinGW",
-        "section": "Build & Validation",
-        "order": 323,
+        "section": "Contributing & Development",
+        "order": 343,
         "path": "platforms/msys2.md"
       },
       {
         "id": "platforms.msvc",
         "title": "MSVC and vcpkg",
-        "section": "Build & Validation",
-        "order": 324,
+        "section": "Contributing & Development",
+        "order": 344,
         "path": "platforms/msvc.md"
       },
       {
         "id": "platforms.wsl",
         "title": "WSL development",
-        "section": "Build & Validation",
-        "order": 325,
+        "section": "Contributing & Development",
+        "order": 345,
         "path": "platforms/wsl.md"
       },
       {
         "id": "platforms.android",
         "title": "Android development",
-        "section": "Build & Validation",
-        "order": 326,
+        "section": "Contributing & Development",
+        "order": 346,
         "path": "platforms/android.md"
       },
       {
         "id": "platforms.ui",
         "title": "UI platform matrix",
-        "section": "Build & Validation",
-        "order": 327,
+        "section": "Contributing & Development",
+        "order": 347,
         "path": "platforms/ui.md"
       },
       {
         "id": "resources.tiles",
         "title": "Tilesets",
-        "section": "Operations & Resources",
-        "order": 400,
+        "section": "Contributing & Development",
+        "order": 360,
         "path": "resources/tiles.md"
       },
       {
         "id": "resources.fonts",
         "title": "Fonts",
-        "section": "Operations & Resources",
-        "order": 401,
+        "section": "Contributing & Development",
+        "order": 361,
         "path": "resources/fonts.md"
       },
       {
         "id": "resources.sound",
         "title": "Sound and soundpacks",
-        "section": "Operations & Resources",
-        "order": 402,
+        "section": "Contributing & Development",
+        "order": 362,
         "path": "resources/sound.md"
       },
       {
         "id": "resources.shaders",
         "title": "SDL3 shaders",
-        "section": "Operations & Resources",
-        "order": 403,
+        "section": "Contributing & Development",
+        "order": 363,
         "path": "resources/shaders.md"
       },
       {
         "id": "operations.packaging",
         "title": "Packaging",
-        "section": "Operations & Resources",
-        "order": 420,
+        "section": "Contributing & Development",
+        "order": 380,
         "path": "operations/packaging.md"
       },
       {
         "id": "operations.releases",
         "title": "Release operations",
-        "section": "Operations & Resources",
-        "order": 421,
+        "section": "Contributing & Development",
+        "order": 381,
         "path": "operations/releases.md"
       },
       {
         "id": "operations.crash-reports",
         "title": "Crash reports and symbols",
-        "section": "Operations & Resources",
-        "order": 422,
+        "section": "Contributing & Development",
+        "order": 382,
         "path": "operations/crash-reports.md"
       },
       {
         "id": "operations.performance-profiling",
         "title": "Performance profiling",
-        "section": "Operations & Resources",
-        "order": 423,
+        "section": "Contributing & Development",
+        "order": 383,
         "path": "operations/performance-profiling.md"
       },
       {
         "id": "maintenance.upstream-sync",
         "title": "Upstream synchronization",
-        "section": "Operations & Resources",
-        "order": 440,
+        "section": "Contributing & Development",
+        "order": 400,
         "path": "maintenance/upstream-sync.md"
       },
       {
         "id": "maintenance.releases",
         "title": "Release maintenance",
-        "section": "Operations & Resources",
-        "order": 441,
+        "section": "Contributing & Development",
+        "order": 401,
         "path": "maintenance/releases.md"
       },
       {
         "id": "governance.security-license",
         "title": "Security, licensing, and provenance",
-        "section": "Operations & Resources",
-        "order": 450,
+        "section": "Contributing & Development",
+        "order": 410,
         "path": "governance/security-license.md"
       }
     ]

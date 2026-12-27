@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 9f06f540b926188e4c8d386bab431e979c469d0fe150db7ad411e1da1a9e512e
+translation_source_fingerprint: 00c1f317b74fdccafbed5c3e2b164959c449b99debf08ba929854327efd14a7a
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -85,15 +85,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Lua Platform v1: Zero to Running
 
-CCB supports **Lua Platform v1** (`require("ccb")`) exclusively. Legacy Lua API v5, the global `game.*` table, capability manifests, `modinfo.json`, and EOC (`effect_on_condition`) have been removed—never author new Mods against those retired systems.
+Modding CCB starts with one single line: `require("ccb")`. Older systems like Lua v5, the global `game.*` table, permission manifests, `modinfo.json`, and EOC (`effect_on_condition`) are gone, so you can skip guides that mention them.
 
-> Looking up exact signatures? Jump to the **[Mod API Dictionary](index.md)** · **[Cheatsheet](cheatsheet.md)** · **[Native Hooks & Events Dictionary](hooks-reference.md)**. Learning step by step? Start at the **[Modding Learning Roadmap](../../../mods/index.md)**.
+> Looking up a specific function? Visit the **[Mod API Dictionary](index.md)** · **[Cheatsheet](cheatsheet.md)** · **[Game Events & Hooks Dictionary](hooks-reference.md)**. Learning step by step? Start at the **[Modding Learning Roadmap](../../../mods/index.md)**.
 
 ---
 
-## Minimal Mod
+## Your smallest working Mod
 
-Create a folder containing a root `main.lua`:
+Create a folder and drop in a single `main.lua`:
 
 ```lua
 local ccb = require("ccb")
@@ -101,26 +101,32 @@ assert(ccb.platform_version == 1,
     "Requires CCB Lua Platform v1; got " .. tostring(ccb.platform_version))
 
 ccb.runtime.handler("welcome", function()
-    ccb.services.message("My first CCB Lua Platform v1 Mod is running")
+    ccb.services.message("My first CCB Mod is running!")
 end, 1)
 
 ccb.runtime.on("world_ready", "welcome")
 ```
 
-An optional root `mod.lua` returns `ccb.ModDefinition` to declare explicit metadata, dependencies, or ordered data loading:
+Here is what each line does:
+- `require("ccb")` loads all the helpers the game gives your Mod;
+- `assert(...)` checks that the game version matches;
+- `ccb.runtime.handler(...)` gives your function the name `"welcome"`;
+- `ccb.runtime.on("world_ready", "welcome")` tells the game to run `"welcome"` and post a message once the world is ready.
+
+Add an optional `mod.lua` when you want to set a name, version, dependencies, or load `*.data.lua` static config files:
 
 ```lua
 local ccb = require("ccb")
 
 return ccb.ModDefinition {
     id = "my_first_mod",
-    name = ccb.content.text("My First Mod"),
+    name = ccb.content.text("My First Mod"), -- translatable text
     version = "0.1.0",
     dependencies = { "dda" },
 }
 ```
 
-Resulting directory layout:
+Your folder stays clean and simple:
 
 ```text
 my_first_mod/
@@ -128,19 +134,19 @@ my_first_mod/
 └── mod.lua        # optional
 ```
 
-You do not need `modinfo.json`, `manifest.json`, or a `lua/` subdirectory. Subfolders such as `content/` and `runtime/` are purely author-chosen conventions imported with regular `require("content.xxx")`.
+No `modinfo.json`, no `manifest.json`, and no required `lua/` subfolder. As your Mod grows, organize your own folders like `content/` (static config) and `runtime/` (dynamic behavior) and load them with ordinary `require("content.xxx")`.
 
 ---
 
-## Scaffolder & VS Code / LuaLS Autocomplete
+## Scaffold a Mod & turn on VS Code autocomplete
 
-Use the repository scaffolder to create a complete Mod directory with `.luarc.json` and `.ccb-sdk/ccb.lua` already wired up:
+The repository includes a helper script that builds a starter folder with `.luarc.json` and `.ccb-sdk/ccb.lua` already configured for VS Code / LuaLS:
 
 ```sh
 python3 tools/create_lua_mod.py /path/to/my_first_mod --template complete
 ```
 
-To add the SDK snapshot to an existing Mod and run static LuaLS checks:
+To add autocomplete files to an existing Mod and run a static check:
 
 ```sh
 python3 tools/lua_api/mod_sdk.py init /path/to/my_first_mod \
@@ -148,13 +154,13 @@ python3 tools/lua_api/mod_sdk.py init /path/to/my_first_mod \
 python3 tools/lua_api/mod_sdk.py check /path/to/my_first_mod
 ```
 
-`.luarc.json` and `.ccb-sdk/` are editor metadata only and are not required at runtime.
+`.luarc.json` and `.ccb-sdk/` are only for editor autocomplete and type hints — the game does not need them at runtime, so you can keep or omit them when sharing your Mod.
 
 ---
 
-## Install & Verify
+## Install it and test that it loads
 
-Place the folder inside `mods/` in your CCB user directory and verify loading:
+Copy `my_first_mod` into `mods/` inside your CCB user directory, then run a quick check:
 
 ```sh
 mkdir -p /tmp/ccb-mod-check/config /tmp/ccb-mod-check/mods
@@ -163,51 +169,51 @@ mkdir -p /tmp/ccb-mod-check/config /tmp/ccb-mod-check/mods
 ./cataclysm-tiles --userdir /tmp/ccb-mod-check/ --check-mods my_first_mod
 ```
 
-Exit code `0` confirms discovery, static staging, and transactional content registration succeeded. You can also verify data loading and deterministic simulation turns with `ccb_headless`:
+Exit code `0` means the game found your Mod and loaded all its content and scripts cleanly. You can also test loading and run 20 simulated turns without opening a window using `ccb_headless`:
 
 ```sh
 ./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-mod-check/
 ./ccb_headless --seed 424242 --turns 20 --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-For save inspection without launching the game, run `python3 tools/lua_api/inspect_state.py` against `lua_platform_world.json` or character sidecar files.
+To inspect saved Mod data offline without launching the game, run `python3 tools/lua_api/inspect_state.py` on `lua_platform_world.json` or character sidecar files.
 
 ---
 
-## Next: Lifecycle, Cookbooks & 7-Volume API Reference
+## Where to go next
 
-### Architecture & Practical Cookbooks
+### Loading Flow & Cookbooks
 
-- [Two-Stage Lifecycle & Architecture](lifecycle-and-architecture.md): shared ordered `*.data.lua` static VM vs. per-Mod isolated runtime `lua_State`, trusted-code stdlib, generation-checked `GameHandle`, `ccb.state`, and `ccb.tasks`.
+- [Two-Stage Loading & Lifecycle](lifecycle-and-architecture.md): how `.data.lua` static configs and `main.lua` dynamic behavior run, plus plain explanations of `GameHandle` (temporary reference IDs), `ccb.state` (data that persists across saves), and `ccb.tasks` (turn timers).
 - [Items, Weapons, Armor, Multi-Pocket Containers, Recipes & Construction](cookbook/items-and-recipes.md)
-- [Active Items, Buffs, Mutations, CBMs, Spells & Tasks](cookbook/active-items-buffs-and-tasks.md)
-- [Monsters, Special Attacks, Item Groups, Mapgen & Scripted Spawning](cookbook/monsters-and-mapgen.md)
-- [Typed NPC Dialogue Trees, Factions, Basecamps & Missions](cookbook/dialogue-and-missions.md)
-- [Event Hooks, Interception, State Persistence & Co-op Ownership Rules](cookbook/hooks-state-and-coop.md)
-- [CDDA JSON + EOC to CCB Lua Platform v1 Migration Cheat Sheet](cookbook/cdda-eoc-migration.md)
+- [Active Items, Buffs, Mutations, CBMs, Spells & Timers](cookbook/active-items-buffs-and-tasks.md)
+- [Monsters, Special Attacks, Item Groups, Mapgen & Spawning](cookbook/monsters-and-mapgen.md)
+- [NPC Dialogue Trees, Factions, Basecamps & Missions](cookbook/dialogue-and-missions.md)
+- [Game Event Hooks, Overrides, Saved Data & Co-op Rules](cookbook/hooks-state-and-coop.md)
+- [Converting Old CDDA JSON + EOC to Lua](cookbook/cdda-eoc-migration.md)
 
-### 7-Volume Generated API Reference
+### The 7 API Dictionary Volumes
 
 1. [Entrypoint & Core Types](reference/entrypoint-and-core.md)
-2. [Content Builders & Static Definitions (`ccb.content`)](reference/content.md)
-3. [Runtime Handlers, Lifecycle Events & Hooks (`ccb.runtime`)](reference/runtime-and-events.md)
+2. [Content Definitions & Builders (`ccb.content`)](reference/content.md)
+3. [Runtime & Event Payloads (`ccb.runtime`)](reference/runtime-and-events.md)
 4. [Domain Services (`ccb.services`)](reference/services.md)
-5. [Typed NPC Dialogue System (`ccb.dialogue`)](reference/dialogue.md)
-6. [Persistent State, Tasks & Presentation (`ccb.state` / `ccb.tasks` / `ccb.presentation`)](reference/state-tasks-presentation.md)
-7. [Complete Class & Function Index](reference/class-index.md)
+5. [NPC Dialogue System (`ccb.dialogue`)](reference/dialogue.md)
+6. [State, Tasks & Presentation (`ccb.state` / `ccb.tasks` / `ccb.presentation`)](reference/state-tasks-presentation.md)
+7. [Complete Class, Function & A–Z Index](reference/class-index.md)
 
-### Authoritative Repository Contracts
+### Source Files in the Game Repository
 
-- `data/lua/types/ccb_platform_v1.d.lua` — Complete LuaLS declarations (authoritative API truth)
-- `data/lua/reference/ccb_platform_api_v1.json` — Machine-readable public API contract
-- `data/lua/LUA_FIRST_PLATFORM.md` — Platform architecture and invariants
-- `data/mods/Lua_First_Example/` — Bundled pure-Lua example Mod
+- `data/lua/types/ccb_platform_v1.d.lua` — Complete LuaLS type definitions for every parameter and return value
+- `data/lua/reference/ccb_platform_api_v1.json` — Machine-readable list of public APIs
+- `data/lua/LUA_FIRST_PLATFORM.md` — Platform design notes
+- `data/mods/Lua_First_Example/` — Bundled complete pure-Lua example Mod
 
 ---
 
-## Version & Stability Rules
+## Version & Stability Promise
 
-- Mods should assert `ccb.platform_version == 1`;
-- Public Mod-facing APIs freeze at RC publication;
-- Existing public APIs are never removed or break-renamed within a Stable release cycle;
-- Breaking changes bump the major contract to Platform v2.
+- Check `ccb.platform_version == 1` in your `main.lua`;
+- Public Platform v1 APIs freeze once an RC release ships;
+- Existing APIs are not removed or break-renamed during a Stable release cycle;
+- Breaking changes only happen with a bump to Platform v2.

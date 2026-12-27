@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 69a2cc2599ebda5a3dd8e02825fa273f5de5e855c57b6d8dbd4a469549e3b7d7
+translation_source_fingerprint: b751d1e9f1c4052ab054ae3918d65a92463dd900896d964af72331ccd73c3430
 prerequisites:
 - mods.scripting-and-services
 depends_on: []
@@ -75,66 +75,80 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28mods.native-hooks-and-events%29%3A+&body=Document+ID%3A+mods.native-hooks-and-events%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 原生 Hook 引擎与事件驱动开发
+# 在游戏事件里插代码（Hook 与事件）
 
-CCB 同时提供两套互补的事件与扩展机制：
+写 Mod 时最常问的一句话就是：**“我写的这段代码，什么时候会被游戏调用？”**
 
-1. **内置运行时事件与 C++ 同步 Hook（`ccb.runtime.on` / `ccb.runtime.hook`）**：订阅引擎生命周期与底层游戏事件（支持整数 `priority`）。
-2. **跨 Mod 原生 Hook SDK（`require("ccb_hooks")`）**：定义、覆盖、包装与监听强类型、可诊断的跨 Mod Hook（`action` / `query` / `event`）。
+这一章给你两种最顺手的“搭便车”方法：
 
-本章配套字典：[Hooks 与事件字典](../api/lua/v1/hooks-reference.md) · [运行时与事件参考](../api/lua/v1/reference/runtime-and-events.md) · [原生 Hook 深潜](../api/lua/v1/reference/native-hooks.md)。
+1. **听游戏自带的事件和钩子（`ccb.runtime.on` / `ccb.runtime.hook`）**：比如刚进新世界、刚做完一件物品、怪物刚刚升级的时候，插一段自己的代码进去。
+2. **跟别的 Mod 和平共处（`require("ccb_hooks")`）**：当你既想给别的 Mod 留扩展口，又想安全地改写别人的玩法逻辑时，用它最合适。
 
-## 1. 引擎生命周期与同步 Hook（`ccb.runtime`）
+写代码时随时翻字典：[Hooks 与事件字典](../api/lua/v1/hooks-reference.md) · [运行时与事件](../api/lua/v1/reference/runtime-and-events.md) · [Hook 进阶说明](../api/lua/v1/reference/native-hooks.md)。
 
-### 订阅生命周期与原生事件：`ccb.runtime.on`
+## 1. 听游戏自带的事件：`ccb.runtime.on`
+
+最常见的是游戏里“刚刚发生了一件大事”，你只想顺手跟进一下：
 
 ```lua
 local ccb = require("ccb")
 
 ccb.runtime.handler("on_ready", function(event)
     if event and event.new_game then
-        ccb.services.message("新世界已就绪。")
+        ccb.services.message("新世界已就绪，祝你好运！")
     end
 end, 1)
 
--- 常用生命周期事件：
--- world_ready / hooks_frozen / before_save / after_save / shutdown
--- character_ready / character_conditions_changed / avatar_death
+-- 常用时机：
+-- world_ready（世界加载好）/ before_save（存档前）/ after_save（存档后）
+-- character_ready（角色就绪）/ avatar_death（主角死亡）/ shutdown（退出）
 ccb.runtime.on("world_ready", "on_ready")
 
--- 原生游戏事件（可取消事件返回 false 会阻止默认动作）：
+-- 有些事件还能“拦下来”：返回 false 就会取消游戏原本的动作
 ccb.runtime.handler("guard_cbm", function(event)
-    -- event.data / event.actors / event.participants
-    return true -- 返回 false 取消 CBM 安装
+    -- 可以先看看 event.data / event.actors / event.participants
+    return true -- 改成 return false 就能阻止这次安装义体
 end, 1)
 ccb.runtime.on("game:befor_installs_cbm", "guard_cbm")
 ```
 
-### 订阅同步 C++ Hook 并控制优先级：`ccb.runtime.hook`
+## 2. 在游戏动作前后插代码：`ccb.runtime.hook`
+
+如果想在制作完成、怪物升级、近战挥刀等时机插代码，用 `ccb.runtime.hook`；多个 Mod 同时听同一个时机时，靠 `priority`（优先级数字）决定谁先跑：
 
 ```lua
 local ccb = require("ccb")
 
+-- 每次玩家做好一件东西，计数器 +1
 ccb.runtime.handler("track_craft", function(payload)
     if not payload then return end
     local n = ccb.state.character.get("crafts_total", 0) + 1
     ccb.state.character.set("crafts_total", n)
 end, 1)
 
--- priority 越大越先执行（默认 0）；同优先级按 Mod 加载与订阅顺序
+-- priority 越大越先执行（默认是 0）；数字一样就按 Mod 加载顺序排队
 ccb.runtime.hook("on_craft_result", "track_craft", { priority = 10 })
-ccb.runtime.hook("on_creature_melee_attacked", "track_melee")
+
+-- 怪物每次进化升级时也能收到通知
+ccb.runtime.handler("watch_upgrade", function(payload)
+    if payload and payload.monster and payload.monster:is_valid() then
+        ccb.services.message("附近有怪物变得更危险了……")
+    end
+end, 1)
+ccb.runtime.hook("on_monster_upgraded", "watch_upgrade")
 ```
 
-## 2. 跨 Mod 原生 Hook SDK（`require("ccb_hooks")`）
+常见能听的时机还有 `on_creature_melee_attacked`（近战打中时）、`on_mon_death`（怪物倒下时）、`on_game_started`（开新局时）等——完整列表去 [Hooks 与事件字典](../api/lua/v1/hooks-reference.md) 里按名字搜就行。
 
-当你的 Mod 需要暴露扩展点给其他 Mod，或者安全地覆盖/包装其他 Mod 的逻辑时，使用纯 Lua SDK `require("ccb_hooks")`（声明文件：`data/lua/types/ccb_hooks.d.lua`）。
+## 3. 和别的 Mod 和平共处：`require("ccb_hooks")`
 
-### 规范 Hook ID 与前缀
+如果你在做大型内容包，想留一个“净化水”的按钮让其他 Mod 也能自由加强它，或者想在不改原 Mod 文件的前提下给别人的函数“包一层”，就用纯 Lua 小工具 `require("ccb_hooks")`（编辑器类型提示文件在 `data/lua/types/ccb_hooks.d.lua`）。
 
-Hook ID 必须匹配 `^[a-z0-9_]+:[a-z0-9_]+(\.[a-z0-9_]+)+$`，且前缀必须与定义 Mod 的规范化前缀一致：
+### 给自己的钩子起个不撞车的名字
 
-| Mod ID | 规范前缀 |
+名字格式固定为 `前缀:类别.动作`（全部小写英文、数字和下划线，例如 `my_mod:water.purify`）。几个常见官方/联动 Mod 有固定短前缀，其他 Mod 直接用小写 `mod_id`：
+
+| Mod ID | 固定前缀 |
 | --- | --- |
 | `ccb` | `dda` |
 | `mindovermatter` | `mom` |
@@ -145,20 +159,20 @@ Hook ID 必须匹配 `^[a-z0-9_]+:[a-z0-9_]+(\.[a-z0-9_]+)+$`，且前缀必须�
 | `xedra_evolved_innawoods` | `xedrawood` |
 | 其他 Mod | 小写后的 `mod_id` |
 
-### 三种 Hook 类型
+### 三种用途一目了然
 
-- **`action`**：可执行副作用的动作。`hooks.call` **不会**因为 `when` 返回 `false` 而短路，保留调用方自己的 `if/else` 分支。
-- **`query`**：纯查询。通过 `hooks.query` 在原生 `purity_guard` 内运行（禁止 RNG、消息、变量写入、状态修改与任务调度）。
-- **`event`**：广播事件。`hooks.emit` 按有序列表同步通知全部监听器，不提供 `run`。
+- **`action`（做事）**：可以改游戏状态。调用 `hooks.call` 时**不会**因为 `when` 返回 `false` 就偷偷跳过，方便调用方自己写 `if/else`。
+- **`query`（问问题）**：只看不改！引擎会检查里面有没有偷掷随机数、发消息、写存档或安排任务——保证它纯粹用来“问答案”。
+- **`event`（广播通知）**：喊一嗓子，把消息依次告诉所有在听的 Mod；它不需要 `run` 函数。
 
-### 定义、覆盖、包装与监听
+### 动手写一个：定义、包一层、听广播
 
-所有注册调用都必须在加载期屏障 **`hooks_frozen`** 之前完成（即在 `main.lua` 或其同步加载模块中执行）：
+所有注册动作都要在游戏把钩子“锁定”（`hooks_frozen` 时刻）之前做完——简单说，**直接写在 `main.lua`（或它 `require` 的文件）里**就肯定来得及：
 
 ```lua
 local hooks = require("ccb_hooks")
 
--- 1. 定义一个 Mod 自有的 action Hook
+-- 1. 定义一个“净化水”的 action 钩子
 hooks.define({
     id = "my_mod:water.purify",
     kind = "action",
@@ -174,29 +188,29 @@ hooks.define({
     end,
 })
 
--- 2. 定义广播 event Hook（无 run）
+-- 2. 定义一个“水已经净化好了”的广播 event（不用写 run）
 hooks.define({
     id = "my_mod:water.purified",
     kind = "event",
     params = { actor = "character", amount = "integer" },
 })
 
--- 3. 包装（wrap）已有 action/query Hook，可决定是否调用 next_fn(p)
+-- 3. 给它包一层：先照常净化，再发一条广播
 hooks.wrap("my_mod:water.purify", function(next_fn, p)
     local result = next_fn(p)
     hooks.emit("my_mod:water.purified", { actor = p.actor, amount = result })
     return result
 end)
 
--- 4. 监听 event Hook
+-- 4. 谁想在净化完成后做点事，只要 listen 一下
 hooks.on("my_mod:water.purified", function(p)
-    -- 有序同步回调
+    -- 按顺序收到通知
 end)
 ```
 
-需要直接替换其他 Mod 的实现时，使用 `hooks.override(id, { when = ..., run = ... })`。
+如果想直接替换掉别的 Mod 的实现，用 `hooks.override(id, { when = ..., run = ... })`。
 
-### 调用与可选调用
+### 调用它（以及联动 Mod 没开时怎么不报错）
 
 ```lua
 local hooks = require("ccb_hooks")
@@ -204,37 +218,36 @@ local hooks = require("ccb_hooks")
 local purified = hooks.call("my_mod:water.purify", { actor = actor, amount = 2 })
 local can_purify = hooks.query("my_mod:water.purify", { actor = actor })
 
--- 目标 Hook 可能未被启用（如可选联动 Mod）时使用 optional = true
+-- 目标 Mod 是可选联动？加上 optional = true，没启用也不会崩
 local bonus = hooks.query("other_mod:water.bonus", { actor = actor }, { optional = true })
 ```
 
-性能与安全特性：
+顺便了解一下两个贴心保护：
 
-- 当某 Hook 的全部 wrapper 与实现都位于调用方同一 Lua state 时，`hooks_frozen` 会编译直连本地闭包（快路径）；跨 state 调用通过整数 `slot_id` 与类型化封送完成。
-- 递归深度上限为 **64**。
-- 持久化定时/周期调用：使用 `hooks.schedule(turns, hook_id, args, opts)`（底层通过 `__ccb_hook_task` 持久化）和 `hooks.every(spec)`（支持 `world` 与 `character` 作用域）。
+- 同一 Mod 内部调用时会自动走直连快通道，几乎没有额外开销；最多允许嵌套递归 **64** 层防止死循环。
+- 想延迟或定期调用某个跨 Mod 钩子，直接用 `hooks.schedule(turns, hook_id, args, opts)` 和 `hooks.every(spec)`（支持 `world` 和 `character` 两种范围，读档也不会丢）。
 
-## 3. 依赖解析、冲突诊断与调试
+## 4. 两个 Mod 改了同一个钩子怎么办？
 
-`hooks_frozen` 发生在全部 `main.lua` 加载完成之后、`character_ready` 与 `world_ready` 之前：
+游戏会在所有 `main.lua` 加载完、玩家正式进世界之前（`hooks_frozen`）统一排好顺序：
 
-- **覆盖顺序**：优先按传递 Mod 依赖边解析，无依赖关系时回退到世界加载顺序。
-- **兄弟冲突（Sibling Conflicts）**：两个没有依赖关系的 Mod 同时覆盖同一个 Hook 时，引擎会发出警告并按确定性的**后加载优先**保留胜出者。
+- 如果 Mod B 写了依赖 Mod A，自然由 Mod B 接管；
+- 如果两个互不依赖的 Mod 同时用 `override` 改了同一个钩子，游戏会打一条提醒日志，并固定让**排在后面加载的那个**生效，保证每次开游戏结果都一致。
 
-排查冲突的三种方式：
+怀疑自己跟别的 Mod 撞车了？三种排查办法任选：
 
-1. **脚本内自检**：`local info = hooks.provider_info("my_mod:water.purify")`，查看 `owner_mod_id`、`when_owner_mod_id`、`run_owner_mod_id`、`single_state` 与 `kind`。
-2. **游戏内调试控制台 `Hooks` 标签页**：按 Hook ID 或 Mod 过滤，直接查看 `Sibling Conflicts`、`Provider Chain`、`Wrappers`、`Listeners`、`Params` 与追踪过滤按钮。
-3. **命令行导出**：
+1. **在代码里问一句**：`local info = hooks.provider_info("my_mod:water.purify")`，能直接看到是谁负责 `owner_mod_id`、`when_owner_mod_id`、`run_owner_mod_id`。
+2. **进游戏看调试控制台 `Hooks` 标签页**：搜一下名字，一眼看到 `Sibling Conflicts`（撞车警告）、`Provider Chain`（谁覆盖了谁）、`Wrappers` 和 `Listeners`。
+3. **在命令行导出一份清单**：
 
 ```sh
 ./ccb_headless --list-hooks --json my_mod --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-## 4. Lua v1 事件编写守则
+## 5. 三个让自己少踩坑的好习惯
 
-- 把注册动作集中在 `main.lua`（或同步 `require` 的子模块），确保都在 `hooks_frozen` 前完成。
-- `query` 和 `action.when` 保持纯函数——不要在里面改状态、发消息或掷随机数。
-- 监听事件时先校验 `payload` 与实体句柄是否有效，不要假设目标永远存活或处于加载气泡内。
+- **注册全放 `main.lua` 里**，别等进了世界才临时注册钩子。
+- **`query` 和 `action.when` 里只读不写**——不要改存档、发消息或掷骰子。
+- **动手前先看 `payload` 和 `is_valid()`**，别默认事件里的怪物或角色永远还活着。
 
-下一步：**[第 5 章：声明式 NPC 对话与脚本化地图生成](./dialogue-and-mapgen.md)**。
+下一章我们来做最带感的叙事和探索内容：**[第 5 章：写 NPC 对话与自定义房间](./dialogue-and-mapgen.md)**。

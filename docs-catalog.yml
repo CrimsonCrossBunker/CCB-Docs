@@ -49,7 +49,7 @@ pages:
   translation_group: home
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 37ada2aec32efb44be5c87b41c1f2419d718e0354aba1c805797a56da0a7cec3
+  translation_source_fingerprint: 681344abdc72c5137a0e0c2c2d49611a00bc601850ccfcbb40a97ba86a94a3a6
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -107,7 +107,7 @@ pages:
   translation_group: home
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 37ada2aec32efb44be5c87b41c1f2419d718e0354aba1c805797a56da0a7cec3
+  translation_source_fingerprint: 681344abdc72c5137a0e0c2c2d49611a00bc601850ccfcbb40a97ba86a94a3a6
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -126,7 +126,7 @@ pages:
     section: Home
     order: 0
 - id: getting-started.overview
-  title: 新手入门与双轨文档导航
+  title: 欢迎与入门指南
   language: zh_CN
   path: getting-started/index.md
   status: active
@@ -163,7 +163,7 @@ pages:
   translation_group: getting-started.overview
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9ed98984bc7c43db4a1311b1a74ef3d9a29fac135ae501fb8f13ecfe5a8bde76
+  translation_source_fingerprint: 0fb0d87a2a31e31749e541bade30501ca6112779983f0736a7aa359349af9262
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -182,7 +182,7 @@ pages:
     section: 新手入门
     order: 10
 - id: getting-started.overview
-  title: Getting Started & Dual-Track Docs Guide
+  title: Welcome & Getting Started
   language: en
   path: getting-started/index.md
   status: active
@@ -219,7 +219,7 @@ pages:
   translation_group: getting-started.overview
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9ed98984bc7c43db4a1311b1a74ef3d9a29fac135ae501fb8f13ecfe5a8bde76
+  translation_source_fingerprint: 0fb0d87a2a31e31749e541bade30501ca6112779983f0736a7aa359349af9262
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -275,7 +275,7 @@ pages:
   translation_group: getting-started.install-and-run
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5db89f394f01c71e164ee8220ba14757e17d37a35e25f9739ba9e46aed207918
+  translation_source_fingerprint: ceba354b08b35cdc1c7553281c5c1483e74c8381de0268c746f946a478dd2cc9
   prerequisites:
   - getting-started.overview
   depends_on: []
@@ -332,7 +332,7 @@ pages:
   translation_group: getting-started.install-and-run
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 5db89f394f01c71e164ee8220ba14757e17d37a35e25f9739ba9e46aed207918
+  translation_source_fingerprint: ceba354b08b35cdc1c7553281c5c1483e74c8381de0268c746f946a478dd2cc9
   prerequisites:
   - getting-started.overview
   depends_on: []
@@ -760,7 +760,7 @@ pages:
   translation_group: mods.index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: f0558a9b41a231d066bf0db85d84f42ecdc2966de65f7d58f00877669ab0448f
+  translation_source_fingerprint: 50f70efcc3f9b6a847b8a8b31e893ca10ab3b3b36636fe7bf093aa7c4e7b7c7a
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -813,7 +813,7 @@ pages:
   translation_group: mods.index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: f0558a9b41a231d066bf0db85d84f42ecdc2966de65f7d58f00877669ab0448f
+  translation_source_fingerprint: 50f70efcc3f9b6a847b8a8b31e893ca10ab3b3b36636fe7bf093aa7c4e7b7c7a
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -869,7 +869,7 @@ pages:
   translation_group: mods.quickstart
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 327ead42e888cf22bd61079a8e086569804f5ce4963e3ef55bbcd261bde40d0f
+  translation_source_fingerprint: f7d31e3f5bebae6d6daca6d2bbfefeb87ca2e4ba31063404b29284dec7e2b24f
   prerequisites:
   - mods.index
   depends_on: []
@@ -928,7 +928,7 @@ pages:
   translation_group: mods.quickstart
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 327ead42e888cf22bd61079a8e086569804f5ce4963e3ef55bbcd261bde40d0f
+  translation_source_fingerprint: f7d31e3f5bebae6d6daca6d2bbfefeb87ca2e4ba31063404b29284dec7e2b24f
   prerequisites:
   - mods.index
   depends_on: []
@@ -994,7 +994,7 @@ pages:
   translation_group: mods.content-data-lua
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d360e0a1f025d550828f753a2fc9e6d5bb63e5b999e2a01391c3f96391d0ef34
+  translation_source_fingerprint: 5825a5de55b09bec96db7719862d234ae89bb33e333afd27949d9bc48cce55ab
   prerequisites:
   - mods.quickstart
   depends_on: []
@@ -1058,7 +1058,7 @@ pages:
   translation_group: mods.content-data-lua
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: d360e0a1f025d550828f753a2fc9e6d5bb63e5b999e2a01391c3f96391d0ef34
+  translation_source_fingerprint: 5825a5de55b09bec96db7719862d234ae89bb33e333afd27949d9bc48cce55ab
   prerequisites:
   - mods.quickstart
   depends_on: []
@@ -1117,7 +1117,7 @@ pages:
   translation_group: mods.scripting-and-services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 01e0c5b1a4cde7302dbf9edeade005012abed8893746785009caa04f0427da6d
+  translation_source_fingerprint: f388a7222a541e5df880779f688589377869e3036d6a7a133e249efdce03a3e5
   prerequisites:
   - mods.content-data-lua
   depends_on: []
@@ -1176,7 +1176,7 @@ pages:
   translation_group: mods.scripting-and-services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 01e0c5b1a4cde7302dbf9edeade005012abed8893746785009caa04f0427da6d
+  translation_source_fingerprint: f388a7222a541e5df880779f688589377869e3036d6a7a133e249efdce03a3e5
   prerequisites:
   - mods.content-data-lua
   depends_on: []
@@ -1237,7 +1237,7 @@ pages:
   translation_group: mods.native-hooks-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 69a2cc2599ebda5a3dd8e02825fa273f5de5e855c57b6d8dbd4a469549e3b7d7
+  translation_source_fingerprint: b751d1e9f1c4052ab054ae3918d65a92463dd900896d964af72331ccd73c3430
   prerequisites:
   - mods.scripting-and-services
   depends_on: []
@@ -1298,7 +1298,7 @@ pages:
   translation_group: mods.native-hooks-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 69a2cc2599ebda5a3dd8e02825fa273f5de5e855c57b6d8dbd4a469549e3b7d7
+  translation_source_fingerprint: b751d1e9f1c4052ab054ae3918d65a92463dd900896d964af72331ccd73c3430
   prerequisites:
   - mods.scripting-and-services
   depends_on: []
@@ -1358,7 +1358,7 @@ pages:
   translation_group: mods.dialogue-and-mapgen
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 324a5cfb64bc0d30ed1a08cd39b30febc8c48f037749ededdec26f5810a456aa
+  translation_source_fingerprint: 753fe9c6607e5bf3f32678238ba6c4024262975782f943a228f0b38ab4fdcc1b
   prerequisites:
   - mods.native-hooks-and-events
   depends_on: []
@@ -1418,7 +1418,7 @@ pages:
   translation_group: mods.dialogue-and-mapgen
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 324a5cfb64bc0d30ed1a08cd39b30febc8c48f037749ededdec26f5810a456aa
+  translation_source_fingerprint: 753fe9c6607e5bf3f32678238ba6c4024262975782f943a228f0b38ab4fdcc1b
   prerequisites:
   - mods.native-hooks-and-events
   depends_on: []
@@ -1482,7 +1482,7 @@ pages:
   translation_group: mods.debugging-and-testing
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 41b6961a237f39ca3eb43264b97af284d17846f3da967f7d05c49b5b082ead8c
+  translation_source_fingerprint: 5add32416cf214a28820b3748916039316f8515dea33c92456e5e38d77de5067
   prerequisites:
   - mods.dialogue-and-mapgen
   depends_on: []
@@ -1548,7 +1548,7 @@ pages:
   translation_group: mods.debugging-and-testing
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 41b6961a237f39ca3eb43264b97af284d17846f3da967f7d05c49b5b082ead8c
+  translation_source_fingerprint: 5add32416cf214a28820b3748916039316f8515dea33c92456e5e38d77de5067
   prerequisites:
   - mods.dialogue-and-mapgen
   depends_on: []
@@ -1727,8 +1727,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 贡献与本地化
-    order: 50
+    section: 参与贡献与开发
+    order: 200
 - id: contributing.responsible-human
   title: Responsible human and AI-assisted contributions
   language: en
@@ -1779,8 +1779,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Contributing & Localization
-    order: 50
+    section: Contributing & Development
+    order: 200
 - id: contributing.core-dev-guide
   title: 游戏本体核心开发与贡献指南
   language: zh_CN
@@ -1855,8 +1855,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 贡献与本地化
-    order: 51
+    section: 参与贡献与开发
+    order: 201
 - id: contributing.core-dev-guide
   title: Core Development and Contribution Guide
   language: en
@@ -1931,8 +1931,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Contributing & Localization
-    order: 51
+    section: Contributing & Development
+    order: 201
 - id: contributing.ai-assisted-development
   title: AI 辅助开发
   language: zh_CN
@@ -2003,8 +2003,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 贡献与本地化
-    order: 52
+    section: 参与贡献与开发
+    order: 202
 - id: contributing.ai-assisted-development
   title: AI-assisted development
   language: en
@@ -2075,8 +2075,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Contributing & Localization
-    order: 52
+    section: Contributing & Development
+    order: 202
 - id: contributing.documentation-policy
   title: 文档政策
   language: zh_CN
@@ -2129,8 +2129,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 贡献与本地化
-    order: 53
+    section: 参与贡献与开发
+    order: 203
 - id: contributing.documentation-policy
   title: Documentation policy
   language: en
@@ -2183,8 +2183,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Contributing & Localization
-    order: 53
+    section: Contributing & Development
+    order: 203
 - id: contributing.localization
   title: 本地化与 Crowdin 翻译指南
   language: zh_CN
@@ -2226,7 +2226,7 @@ pages:
   translation_group: contributing.localization
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4f91c4862ca71268007964c0e175be5fda78d38dc8dba56a5b54dc446182abe4
+  translation_source_fingerprint: 1efdd2a68e48b847e5a08f4962203a048ebef30301735bff1cd5528de65fefe9
   prerequisites:
   - getting-started.overview
   depends_on: []
@@ -2243,8 +2243,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 贡献与本地化
-    order: 54
+    section: 参与贡献与开发
+    order: 204
 - id: contributing.localization
   title: Localization & Crowdin Translation Guide
   language: en
@@ -2286,7 +2286,7 @@ pages:
   translation_group: contributing.localization
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4f91c4862ca71268007964c0e175be5fda78d38dc8dba56a5b54dc446182abe4
+  translation_source_fingerprint: 1efdd2a68e48b847e5a08f4962203a048ebef30301735bff1cd5528de65fefe9
   prerequisites:
   - getting-started.overview
   depends_on: []
@@ -2303,8 +2303,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Contributing & Localization
-    order: 54
+    section: Contributing & Development
+    order: 204
 - id: resources.translation
   title: 翻译构建与流水线参考
   language: zh_CN
@@ -2362,8 +2362,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 贡献与本地化
-    order: 65
+    section: 参与贡献与开发
+    order: 220
 - id: resources.translation
   title: Translation Build & Pipeline Reference
   language: en
@@ -2421,8 +2421,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Contributing & Localization
-    order: 65
+    section: Contributing & Development
+    order: 220
 - id: api.lua.v1.index
   title: Mod API 字典总览（Lua Platform v1）
   language: zh_CN
@@ -2460,7 +2460,7 @@ pages:
   translation_group: api.lua.v1.index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b5c42cd05bf7dcc8fde3a831922564de675c920a884ed803a51d1d8caad1e151
+  translation_source_fingerprint: cd846e5687b50db8928a33cbfaaf8af4717e1ac30a08bb9da779bf879e03a027
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -2515,7 +2515,7 @@ pages:
   translation_group: api.lua.v1.index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b5c42cd05bf7dcc8fde3a831922564de675c920a884ed803a51d1d8caad1e151
+  translation_source_fingerprint: cd846e5687b50db8928a33cbfaaf8af4717e1ac30a08bb9da779bf879e03a027
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -2570,7 +2570,7 @@ pages:
   translation_group: api.lua.v1.cheatsheet
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b5844e703f5c3ad360c5eeacc8f9694be4d84cdbdc86215492679a464fb729c8
+  translation_source_fingerprint: b551432d6f8fd8775cc63a337d346e5abdfa2778f9b94bbf09b5cfc66265f11a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -2626,7 +2626,7 @@ pages:
   translation_group: api.lua.v1.cheatsheet
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: b5844e703f5c3ad360c5eeacc8f9694be4d84cdbdc86215492679a464fb729c8
+  translation_source_fingerprint: b551432d6f8fd8775cc63a337d346e5abdfa2778f9b94bbf09b5cfc66265f11a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -2688,7 +2688,7 @@ pages:
   translation_group: api.lua.v1.hooks-reference
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4cc19d84ad1fa5cb75659befd9696888ccd7f8bc9d13af53a2d935cb7ab930fd
+  translation_source_fingerprint: 72bbd2ac0cdcccaa37892a3283791e4d30c76f334be4416e8476126b726b31c3
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -2750,7 +2750,7 @@ pages:
   translation_group: api.lua.v1.hooks-reference
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 4cc19d84ad1fa5cb75659befd9696888ccd7f8bc9d13af53a2d935cb7ab930fd
+  translation_source_fingerprint: 72bbd2ac0cdcccaa37892a3283791e4d30c76f334be4416e8476126b726b31c3
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -2812,7 +2812,7 @@ pages:
   translation_group: api.lua.platform-v1.overview
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9f06f540b926188e4c8d386bab431e979c469d0fe150db7ad411e1da1a9e512e
+  translation_source_fingerprint: 00c1f317b74fdccafbed5c3e2b164959c449b99debf08ba929854327efd14a7a
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -2875,7 +2875,7 @@ pages:
   translation_group: api.lua.platform-v1.overview
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 9f06f540b926188e4c8d386bab431e979c469d0fe150db7ad411e1da1a9e512e
+  translation_source_fingerprint: 00c1f317b74fdccafbed5c3e2b164959c449b99debf08ba929854327efd14a7a
   prerequisites: []
   depends_on: []
   redirect_from: []
@@ -3898,7 +3898,7 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a86530d27f651a2f6fa2b285f0d56401f52b38158180dd68e595aaf6ad43825c
+  translation_source_fingerprint: 2a1cedf1622d4865e4e9080dd65bfb27a0f7a3229c5628208f329a195309a6a1
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -3952,7 +3952,7 @@ pages:
   translation_group: api.lua.v1.reference.entrypoint-and-core
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: a86530d27f651a2f6fa2b285f0d56401f52b38158180dd68e595aaf6ad43825c
+  translation_source_fingerprint: 2a1cedf1622d4865e4e9080dd65bfb27a0f7a3229c5628208f329a195309a6a1
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4006,7 +4006,7 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e7d61eec811d590a6570d091811b142993c541e6d594561b2ec0c090993d1fc2
+  translation_source_fingerprint: 9f4b82bba8491d13e0fd3b9a935ea9cf4375b4c99512172fdd19befb2ca270c7
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4060,7 +4060,7 @@ pages:
   translation_group: api.lua.v1.reference.content
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e7d61eec811d590a6570d091811b142993c541e6d594561b2ec0c090993d1fc2
+  translation_source_fingerprint: 9f4b82bba8491d13e0fd3b9a935ea9cf4375b4c99512172fdd19befb2ca270c7
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4114,7 +4114,7 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e17c13693822a1260470f3ab32c6c2357fb70d7693447f2f0cabc6ab497df140
+  translation_source_fingerprint: 4de6427d9cf8470d3e8ec988e556f44a34cc545ac37f2816c4a49737436fd605
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4168,7 +4168,7 @@ pages:
   translation_group: api.lua.v1.reference.runtime-and-events
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e17c13693822a1260470f3ab32c6c2357fb70d7693447f2f0cabc6ab497df140
+  translation_source_fingerprint: 4de6427d9cf8470d3e8ec988e556f44a34cc545ac37f2816c4a49737436fd605
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4222,7 +4222,7 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 48476dce44f4833fe8f18198de1b7e1d878645324ad088cc4cc99dfb04b75abb
+  translation_source_fingerprint: 8758bc7b700cc0c30420ab4a4c5d46e160741fb1595a16ad0e420ed3e0850b9a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4276,7 +4276,7 @@ pages:
   translation_group: api.lua.v1.reference.services
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 48476dce44f4833fe8f18198de1b7e1d878645324ad088cc4cc99dfb04b75abb
+  translation_source_fingerprint: 8758bc7b700cc0c30420ab4a4c5d46e160741fb1595a16ad0e420ed3e0850b9a
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4330,7 +4330,7 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 0582c72dc8d2d27aef1775e6b72c9a1b2420b0d0545fb11e57960bee0d49fca1
+  translation_source_fingerprint: 85ebc0c9d9d7152f03460a6484921f63df61043c02541cbbd91a6db7eb68aa2c
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4384,7 +4384,7 @@ pages:
   translation_group: api.lua.v1.reference.dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 0582c72dc8d2d27aef1775e6b72c9a1b2420b0d0545fb11e57960bee0d49fca1
+  translation_source_fingerprint: 85ebc0c9d9d7152f03460a6484921f63df61043c02541cbbd91a6db7eb68aa2c
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4438,7 +4438,7 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ca26b3ba67ecb44db12203d61e58c24284632b0ce5a1525ad54d4065747b605c
+  translation_source_fingerprint: 11effd71a78d4ced5d4fe9c67080cc394856df57d16fe04d3b75d58f854a2dc2
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4492,7 +4492,7 @@ pages:
   translation_group: api.lua.v1.reference.state-tasks-presentation
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: ca26b3ba67ecb44db12203d61e58c24284632b0ce5a1525ad54d4065747b605c
+  translation_source_fingerprint: 11effd71a78d4ced5d4fe9c67080cc394856df57d16fe04d3b75d58f854a2dc2
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4547,7 +4547,7 @@ pages:
   translation_group: api.lua.v1.reference.class-index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 8dafad01398ed71ea81793b1ba24799dd8339d86e9b96799189cbfc26292b5ad
+  translation_source_fingerprint: 439fb56e47e602bc621a7fa17c833474c6cfcc52c0cc4805dbd1168bf114e26e
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4602,7 +4602,7 @@ pages:
   translation_group: api.lua.v1.reference.class-index
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 8dafad01398ed71ea81793b1ba24799dd8339d86e9b96799189cbfc26292b5ad
+  translation_source_fingerprint: 439fb56e47e602bc621a7fa17c833474c6cfcc52c0cc4805dbd1168bf114e26e
   prerequisites:
   - api.lua.v1.index
   depends_on: []
@@ -4664,7 +4664,7 @@ pages:
   translation_group: api.lua.v1.reference.native-hooks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 773002ae9ef0cfd891fe5adb3dfaa368a1360a65bb93d6b163a0a55b0a867474
+  translation_source_fingerprint: 9c8025b1b611e34069e6a2fd9551275121a00c0da88dade60c217efcff65c99e
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.runtime-and-events
@@ -4727,7 +4727,7 @@ pages:
   translation_group: api.lua.v1.reference.native-hooks
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 773002ae9ef0cfd891fe5adb3dfaa368a1360a65bb93d6b163a0a55b0a867474
+  translation_source_fingerprint: 9c8025b1b611e34069e6a2fd9551275121a00c0da88dade60c217efcff65c99e
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.runtime-and-events
@@ -4789,7 +4789,7 @@ pages:
   translation_group: api.lua.v1.reference.declarative-dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 6f909b67b424cec977fde4df00b00812498b17e9ea2e8dd3dfed2555c0ba5605
+  translation_source_fingerprint: 05db71287851f6d67ce7f00c78098a0f03ea6b22e5ce4651f0dba3aded263bc7
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.native-hooks
@@ -4851,7 +4851,7 @@ pages:
   translation_group: api.lua.v1.reference.declarative-dialogue
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 6f909b67b424cec977fde4df00b00812498b17e9ea2e8dd3dfed2555c0ba5605
+  translation_source_fingerprint: 05db71287851f6d67ce7f00c78098a0f03ea6b22e5ce4651f0dba3aded263bc7
   prerequisites:
   - api.lua.platform-v1.lifecycle-and-architecture
   - api.lua.v1.reference.native-hooks
@@ -4872,7 +4872,7 @@ pages:
     section: Mod API Dictionary
     order: 120
 - id: api.lua.v1.reference.services-contracts
-  title: 领域服务校准、返回值信封与 Stage E 契约参考
+  title: 领域服务校准、返回值与 Stage E 说明
   language: zh_CN
   path: api/lua/v1/reference/services-contracts.md
   status: active
@@ -4917,7 +4917,7 @@ pages:
   translation_group: api.lua.v1.reference.services-contracts
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e5415fecf5f7a5f02891885b7145f9985fd27916e352c7dc0f4c3a9d4f463d9d
+  translation_source_fingerprint: dd444132b0635c4135aa8d3b5566f7644e858fa5e2d0e96bbf21c04dd42bdb00
   prerequisites:
   - api.lua.platform-v1.overview
   - api.lua.v1.reference.services
@@ -4938,7 +4938,7 @@ pages:
     section: Mod API 字典
     order: 121
 - id: api.lua.v1.reference.services-contracts
-  title: Domain Services Calibration, Return Envelopes & Stage E Contract Reference
+  title: Domain Services Calibration, Return Values & Stage E Reference
   language: en
   path: api/lua/v1/reference/services-contracts.md
   status: active
@@ -4983,7 +4983,7 @@ pages:
   translation_group: api.lua.v1.reference.services-contracts
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: e5415fecf5f7a5f02891885b7145f9985fd27916e352c7dc0f4c3a9d4f463d9d
+  translation_source_fingerprint: dd444132b0635c4135aa8d3b5566f7644e858fa5e2d0e96bbf21c04dd42bdb00
   prerequisites:
   - api.lua.platform-v1.overview
   - api.lua.v1.reference.services
@@ -5063,8 +5063,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 200
+    section: 参与贡献与开发
+    order: 230
 - id: architecture.overview
   title: CCB Project Architecture and 4-Layer Boundary
   language: en
@@ -5125,8 +5125,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 200
+    section: Contributing & Development
+    order: 230
 - id: architecture.project-map
   title: 项目地图与权威边界
   language: zh_CN
@@ -5182,8 +5182,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 201
+    section: 参与贡献与开发
+    order: 231
 - id: architecture.project-map
   title: Project map and authority boundaries
   language: en
@@ -5239,8 +5239,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 201
+    section: Contributing & Development
+    order: 231
 - id: architecture.design-principles
   title: 设计原则与核心扩展契约
   language: zh_CN
@@ -5304,8 +5304,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 202
+    section: 参与贡献与开发
+    order: 232
 - id: architecture.design-principles
   title: Design Principles and Core Extension Contracts
   language: en
@@ -5369,8 +5369,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 202
+    section: Contributing & Development
+    order: 232
 - id: architecture.core-engine-lifecycle
   title: 核心引擎生命周期与回合循环
   language: zh_CN
@@ -5432,8 +5432,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 203
+    section: 参与贡献与开发
+    order: 233
 - id: architecture.core-engine-lifecycle
   title: Core Engine Lifecycle and Turn Loop
   language: en
@@ -5495,8 +5495,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 203
+    section: Contributing & Development
+    order: 233
 - id: architecture.subsystem-map
   title: 子系统地图
   language: zh_CN
@@ -5552,8 +5552,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 204
+    section: 参与贡献与开发
+    order: 234
 - id: architecture.subsystem-map
   title: Subsystem map
   language: en
@@ -5609,8 +5609,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 204
+    section: Contributing & Development
+    order: 234
 - id: architecture.subsystems-deep-dive
   title: 核心引擎子系统深度剖析
   language: zh_CN
@@ -5674,8 +5674,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 205
+    section: 参与贡献与开发
+    order: 235
 - id: architecture.subsystems-deep-dive
   title: Core Engine Subsystems Deep Dive
   language: en
@@ -5739,8 +5739,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 205
+    section: Contributing & Development
+    order: 235
 - id: subsystems.character
   title: 角色与生物系统技术手册
   language: zh_CN
@@ -5802,8 +5802,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 220
+    section: 参与贡献与开发
+    order: 250
 - id: subsystems.character
   title: Characters and Creatures Manual
   language: en
@@ -5865,8 +5865,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 220
+    section: Contributing & Development
+    order: 250
 - id: subsystems.items
   title: 物品与 Pocket 容器系统技术手册
   language: zh_CN
@@ -5928,8 +5928,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 221
+    section: 参与贡献与开发
+    order: 251
 - id: subsystems.items
   title: Items and Pockets Manual
   language: en
@@ -5991,8 +5991,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 221
+    section: Contributing & Development
+    order: 251
 - id: subsystems.map
   title: 地图与程序化生成技术手册
   language: zh_CN
@@ -6053,8 +6053,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 222
+    section: 参与贡献与开发
+    order: 252
 - id: subsystems.map
   title: Map and Mapgen Manual
   language: en
@@ -6115,8 +6115,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 222
+    section: Contributing & Development
+    order: 252
 - id: subsystems.combat
   title: 战斗、伤害与护甲结算技术手册
   language: zh_CN
@@ -6176,8 +6176,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 223
+    section: 参与贡献与开发
+    order: 253
 - id: subsystems.combat
   title: Combat and Damage Manual
   language: en
@@ -6237,8 +6237,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 223
+    section: Contributing & Development
+    order: 253
 - id: subsystems.water
   title: 有限水体与环境物理系统技术手册
   language: zh_CN
@@ -6299,8 +6299,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 224
+    section: 参与贡献与开发
+    order: 254
 - id: subsystems.water
   title: Finite Water and Environment Manual
   language: en
@@ -6361,8 +6361,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 224
+    section: Contributing & Development
+    order: 254
 - id: subsystems.vehicles
   title: 车辆动力学与模块化部件系统技术手册
   language: zh_CN
@@ -6424,8 +6424,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 225
+    section: 参与贡献与开发
+    order: 255
 - id: subsystems.vehicles
   title: Vehicles and Parts Manual
   language: en
@@ -6487,8 +6487,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 225
+    section: Contributing & Development
+    order: 255
 - id: cpp.character
   title: Character 子系统
   language: zh_CN
@@ -6545,8 +6545,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 240
+    section: 参与贡献与开发
+    order: 270
 - id: cpp.character
   title: Character subsystem
   language: en
@@ -6603,8 +6603,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 240
+    section: Contributing & Development
+    order: 270
 - id: cpp.avatar
   title: Avatar 子系统
   language: zh_CN
@@ -6658,8 +6658,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 241
+    section: 参与贡献与开发
+    order: 271
 - id: cpp.avatar
   title: Avatar subsystem
   language: en
@@ -6713,8 +6713,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 241
+    section: Contributing & Development
+    order: 271
 - id: cpp.items
   title: Item 子系统
   language: zh_CN
@@ -6770,8 +6770,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 242
+    section: 参与贡献与开发
+    order: 272
 - id: cpp.items
   title: Items subsystem
   language: en
@@ -6827,8 +6827,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 242
+    section: Contributing & Development
+    order: 272
 - id: cpp.inventory
   title: Inventory 子系统
   language: zh_CN
@@ -6883,8 +6883,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 243
+    section: 参与贡献与开发
+    order: 273
 - id: cpp.inventory
   title: Inventory subsystem
   language: en
@@ -6939,8 +6939,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 243
+    section: Contributing & Development
+    order: 273
 - id: cpp.pockets
   title: Item pocket 子系统
   language: zh_CN
@@ -6995,8 +6995,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 244
+    section: 参与贡献与开发
+    order: 274
 - id: cpp.pockets
   title: Item pockets subsystem
   language: en
@@ -7051,8 +7051,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 244
+    section: Contributing & Development
+    order: 274
 - id: cpp.creatures
   title: Creature 子系统
   language: zh_CN
@@ -7106,8 +7106,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 245
+    section: 参与贡献与开发
+    order: 275
 - id: cpp.creatures
   title: Creatures subsystem
   language: en
@@ -7161,8 +7161,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 245
+    section: Contributing & Development
+    order: 275
 - id: cpp.monsters
   title: Monster 子系统
   language: zh_CN
@@ -7217,8 +7217,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 246
+    section: 参与贡献与开发
+    order: 276
 - id: cpp.monsters
   title: Monsters subsystem
   language: en
@@ -7273,8 +7273,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 246
+    section: Contributing & Development
+    order: 276
 - id: cpp.map
   title: Map 子系统
   language: zh_CN
@@ -7332,8 +7332,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 247
+    section: 参与贡献与开发
+    order: 277
 - id: cpp.map
   title: Map subsystem
   language: en
@@ -7391,8 +7391,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 247
+    section: Contributing & Development
+    order: 277
 - id: cpp.overmap
   title: Overmap 子系统
   language: zh_CN
@@ -7448,8 +7448,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 248
+    section: 参与贡献与开发
+    order: 278
 - id: cpp.overmap
   title: Overmap subsystem
   language: en
@@ -7505,8 +7505,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 248
+    section: Contributing & Development
+    order: 278
 - id: cpp.mapgen
   title: Mapgen 子系统
   language: zh_CN
@@ -7565,8 +7565,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 249
+    section: 参与贡献与开发
+    order: 279
 - id: cpp.mapgen
   title: Map generation subsystem
   language: en
@@ -7625,8 +7625,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 249
+    section: Contributing & Development
+    order: 279
 - id: cpp.vehicles
   title: Vehicle 子系统
   language: zh_CN
@@ -7683,8 +7683,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 250
+    section: 参与贡献与开发
+    order: 280
 - id: cpp.vehicles
   title: Vehicles subsystem
   language: en
@@ -7741,8 +7741,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 250
+    section: Contributing & Development
+    order: 280
 - id: cpp.crafting
   title: Crafting 子系统
   language: zh_CN
@@ -7800,8 +7800,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 251
+    section: 参与贡献与开发
+    order: 281
 - id: cpp.crafting
   title: Crafting subsystem
   language: en
@@ -7859,8 +7859,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 251
+    section: Contributing & Development
+    order: 281
 - id: cpp.mutations
   title: Mutation 子系统
   language: zh_CN
@@ -7916,8 +7916,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 252
+    section: 参与贡献与开发
+    order: 282
 - id: cpp.mutations
   title: Mutations subsystem
   language: en
@@ -7973,8 +7973,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 252
+    section: Contributing & Development
+    order: 282
 - id: cpp.effects
   title: Effect 子系统
   language: zh_CN
@@ -8030,8 +8030,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 253
+    section: 参与贡献与开发
+    order: 283
 - id: cpp.effects
   title: Effects subsystem
   language: en
@@ -8087,8 +8087,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 253
+    section: Contributing & Development
+    order: 283
 - id: cpp.activities
   title: Activity 子系统
   language: zh_CN
@@ -8145,8 +8145,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 254
+    section: 参与贡献与开发
+    order: 284
 - id: cpp.activities
   title: Activities subsystem
   language: en
@@ -8203,8 +8203,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 254
+    section: Contributing & Development
+    order: 284
 - id: cpp.ui
   title: 原生 UI 子系统
   language: zh_CN
@@ -8264,8 +8264,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 255
+    section: 参与贡献与开发
+    order: 285
 - id: cpp.ui
   title: Native UI subsystem
   language: en
@@ -8325,8 +8325,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 255
+    section: Contributing & Development
+    order: 285
 - id: cpp.input
   title: Input 子系统
   language: zh_CN
@@ -8382,8 +8382,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 256
+    section: 参与贡献与开发
+    order: 286
 - id: cpp.input
   title: Input subsystem
   language: en
@@ -8439,8 +8439,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 256
+    section: Contributing & Development
+    order: 286
 - id: cpp.save
   title: 存档子系统
   language: zh_CN
@@ -8496,8 +8496,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 257
+    section: 参与贡献与开发
+    order: 287
 - id: cpp.save
   title: Save subsystem
   language: en
@@ -8553,8 +8553,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 257
+    section: Contributing & Development
+    order: 287
 - id: cpp.mod-loading
   title: Mod 加载子系统
   language: zh_CN
@@ -8614,8 +8614,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 258
+    section: 参与贡献与开发
+    order: 288
 - id: cpp.mod-loading
   title: Mod-loading subsystem
   language: en
@@ -8675,8 +8675,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 258
+    section: Contributing & Development
+    order: 288
 - id: cpp.lua-bridge
   title: 原生 Lua 桥接层
   language: zh_CN
@@ -8748,8 +8748,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 259
+    section: 参与贡献与开发
+    order: 289
 - id: cpp.lua-bridge
   title: Native Lua Bridge
   language: en
@@ -8821,8 +8821,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 259
+    section: Contributing & Development
+    order: 289
 - id: cpp.localization
   title: 本地化运行时
   language: zh_CN
@@ -8879,8 +8879,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 260
+    section: 参与贡献与开发
+    order: 290
 - id: cpp.localization
   title: Localization runtime
   language: en
@@ -8937,8 +8937,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 260
+    section: Contributing & Development
+    order: 290
 - id: cpp.native-binding-guide
   title: C++ 引擎底层 Native 绑定与 Lua 导出指南
   language: zh_CN
@@ -9003,8 +9003,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 261
+    section: 参与贡献与开发
+    order: 291
 - id: cpp.native-binding-guide
   title: C++ Engine Native Binding and Lua Export Guide
   language: en
@@ -9069,8 +9069,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 261
+    section: Contributing & Development
+    order: 291
 - id: cpp.crafting-reservations-sync
   title: 制作材料预留与临时库存同步草稿
   language: zh_CN
@@ -9133,8 +9133,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 262
+    section: 参与贡献与开发
+    order: 292
 - id: cpp.crafting-reservations-sync
   title: 'Draft: crafting reservations and temporary inventory'
   language: en
@@ -9197,8 +9197,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 262
+    section: Contributing & Development
+    order: 292
 - id: cpp.upstream-native-sync
   title: 原生行为同步草稿
   language: zh_CN
@@ -9259,8 +9259,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 263
+    section: 参与贡献与开发
+    order: 293
 - id: cpp.upstream-native-sync
   title: 'Draft: native behavior synchronization'
   language: en
@@ -9321,8 +9321,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 263
+    section: Contributing & Development
+    order: 293
 - id: cpp.sdl3-render-sync
   title: SDL3 渲染同步草稿
   language: zh_CN
@@ -9381,8 +9381,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 架构与子系统
-    order: 264
+    section: 参与贡献与开发
+    order: 294
 - id: cpp.sdl3-render-sync
   title: 'Draft: SDL3 rendering synchronization'
   language: en
@@ -9441,8 +9441,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Architecture & Subsystems
-    order: 264
+    section: Contributing & Development
+    order: 294
 - id: build.overview
   title: 构建 CCB（CMake + Ninja + CMakePresets）
   language: zh_CN
@@ -9510,8 +9510,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 300
+    section: 参与贡献与开发
+    order: 320
 - id: build.overview
   title: Building CCB (CMake + Ninja + CMakePresets)
   language: en
@@ -9579,8 +9579,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 300
+    section: Contributing & Development
+    order: 320
 - id: validation.quickstart
   title: 验证快速入门
   language: zh_CN
@@ -9644,8 +9644,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 310
+    section: 参与贡献与开发
+    order: 330
 - id: validation.quickstart
   title: Validation quickstart
   language: en
@@ -9709,8 +9709,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 310
+    section: Contributing & Development
+    order: 330
 - id: validation.testing
   title: 三层测试金字塔与验证策略
   language: zh_CN
@@ -9776,8 +9776,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 311
+    section: 参与贡献与开发
+    order: 331
 - id: validation.testing
   title: 3-Tier Testing Pyramid and Verification Strategy
   language: en
@@ -9843,8 +9843,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 311
+    section: Contributing & Development
+    order: 331
 - id: validation.debugging
   title: 调试与故障定位
   language: zh_CN
@@ -9898,8 +9898,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 312
+    section: 参与贡献与开发
+    order: 332
 - id: validation.debugging
   title: Debugging and failure isolation
   language: en
@@ -9953,8 +9953,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 312
+    section: Contributing & Development
+    order: 332
 - id: platforms.matrix
   title: 平台矩阵
   language: zh_CN
@@ -10012,8 +10012,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 320
+    section: 参与贡献与开发
+    order: 340
 - id: platforms.matrix
   title: Platform matrix
   language: en
@@ -10071,8 +10071,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 320
+    section: Contributing & Development
+    order: 340
 - id: platforms.linux
   title: Linux 开发
   language: zh_CN
@@ -10131,8 +10131,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 321
+    section: 参与贡献与开发
+    order: 341
 - id: platforms.linux
   title: Linux development
   language: en
@@ -10191,8 +10191,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 321
+    section: Contributing & Development
+    order: 341
 - id: platforms.windows
   title: Windows 开发
   language: zh_CN
@@ -10248,8 +10248,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 322
+    section: 参与贡献与开发
+    order: 342
 - id: platforms.windows
   title: Windows development
   language: en
@@ -10305,8 +10305,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 322
+    section: Contributing & Development
+    order: 342
 - id: platforms.msys2
   title: MSYS2 与 MinGW
   language: zh_CN
@@ -10361,8 +10361,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 323
+    section: 参与贡献与开发
+    order: 343
 - id: platforms.msys2
   title: MSYS2 and MinGW
   language: en
@@ -10417,8 +10417,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 323
+    section: Contributing & Development
+    order: 343
 - id: platforms.msvc
   title: MSVC 与 vcpkg
   language: zh_CN
@@ -10475,8 +10475,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 324
+    section: 参与贡献与开发
+    order: 344
 - id: platforms.msvc
   title: MSVC and vcpkg
   language: en
@@ -10533,8 +10533,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 324
+    section: Contributing & Development
+    order: 344
 - id: platforms.wsl
   title: WSL 开发
   language: zh_CN
@@ -10588,8 +10588,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 325
+    section: 参与贡献与开发
+    order: 345
 - id: platforms.wsl
   title: WSL development
   language: en
@@ -10643,8 +10643,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 325
+    section: Contributing & Development
+    order: 345
 - id: platforms.android
   title: Android 开发
   language: zh_CN
@@ -10702,8 +10702,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 326
+    section: 参与贡献与开发
+    order: 346
 - id: platforms.android
   title: Android development
   language: en
@@ -10761,8 +10761,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 326
+    section: Contributing & Development
+    order: 346
 - id: platforms.ui
   title: UI 平台矩阵
   language: zh_CN
@@ -10822,8 +10822,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 构建与验证
-    order: 327
+    section: 参与贡献与开发
+    order: 347
 - id: platforms.ui
   title: UI platform matrix
   language: en
@@ -10883,8 +10883,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Build & Validation
-    order: 327
+    section: Contributing & Development
+    order: 347
 - id: resources.tiles
   title: Tileset
   language: zh_CN
@@ -10940,8 +10940,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 400
+    section: 参与贡献与开发
+    order: 360
 - id: resources.tiles
   title: Tilesets
   language: en
@@ -10997,8 +10997,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 400
+    section: Contributing & Development
+    order: 360
 - id: resources.fonts
   title: 字体
   language: zh_CN
@@ -11052,8 +11052,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 401
+    section: 参与贡献与开发
+    order: 361
 - id: resources.fonts
   title: Fonts
   language: en
@@ -11107,8 +11107,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 401
+    section: Contributing & Development
+    order: 361
 - id: resources.sound
   title: Sound 与 soundpack
   language: zh_CN
@@ -11165,8 +11165,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 402
+    section: 参与贡献与开发
+    order: 362
 - id: resources.sound
   title: Sound and soundpacks
   language: en
@@ -11223,8 +11223,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 402
+    section: Contributing & Development
+    order: 362
 - id: resources.shaders
   title: SDL3 shader
   language: zh_CN
@@ -11278,8 +11278,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 403
+    section: 参与贡献与开发
+    order: 363
 - id: resources.shaders
   title: SDL3 shaders
   language: en
@@ -11333,8 +11333,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 403
+    section: Contributing & Development
+    order: 363
 - id: operations.packaging
   title: 打包
   language: zh_CN
@@ -11391,8 +11391,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 420
+    section: 参与贡献与开发
+    order: 380
 - id: operations.packaging
   title: Packaging
   language: en
@@ -11449,8 +11449,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 420
+    section: Contributing & Development
+    order: 380
 - id: operations.releases
   title: 发布操作
   language: zh_CN
@@ -11502,8 +11502,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 421
+    section: 参与贡献与开发
+    order: 381
 - id: operations.releases
   title: Release operations
   language: en
@@ -11555,8 +11555,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 421
+    section: Contributing & Development
+    order: 381
 - id: operations.crash-reports
   title: Crash report 与 symbol
   language: zh_CN
@@ -11611,8 +11611,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 422
+    section: 参与贡献与开发
+    order: 382
 - id: operations.crash-reports
   title: Crash reports and symbols
   language: en
@@ -11667,8 +11667,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 422
+    section: Contributing & Development
+    order: 382
 - id: operations.performance-profiling
   title: 性能分析
   language: zh_CN
@@ -11724,8 +11724,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 423
+    section: 参与贡献与开发
+    order: 383
 - id: operations.performance-profiling
   title: Performance profiling
   language: en
@@ -11781,8 +11781,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 423
+    section: Contributing & Development
+    order: 383
 - id: operations.release-assets-sync
   title: Android 音效与翻译包发布草稿
   language: zh_CN
@@ -11836,8 +11836,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 424
+    section: 参与贡献与开发
+    order: 384
 - id: operations.release-assets-sync
   title: 'Draft: Android sound and translation release archive'
   language: en
@@ -11891,8 +11891,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 424
+    section: Contributing & Development
+    order: 384
 - id: maintenance.upstream-sync
   title: 上游同步
   language: zh_CN
@@ -11946,8 +11946,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 440
+    section: 参与贡献与开发
+    order: 400
 - id: maintenance.upstream-sync
   title: Upstream synchronization
   language: en
@@ -12001,8 +12001,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 440
+    section: Contributing & Development
+    order: 400
 - id: maintenance.releases
   title: 发布维护
   language: zh_CN
@@ -12056,8 +12056,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 441
+    section: 参与贡献与开发
+    order: 401
 - id: maintenance.releases
   title: Release maintenance
   language: en
@@ -12111,8 +12111,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 441
+    section: Contributing & Development
+    order: 401
 - id: governance.security-license
   title: 安全、许可证与来源
   language: zh_CN
@@ -12165,8 +12165,8 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: 运维与资源
-    order: 450
+    section: 参与贡献与开发
+    order: 410
 - id: governance.security-license
   title: Security, licensing, and provenance
   language: en
@@ -12219,5 +12219,5 @@ pages:
   pending_source_pr: null
   stale_reason: null
   nav:
-    section: Operations & Resources
-    order: 450
+    section: Contributing & Development
+    order: 410

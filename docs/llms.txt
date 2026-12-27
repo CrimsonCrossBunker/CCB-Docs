@@ -43,8 +43,8 @@
 - [zh_CN] 运行时与事件载荷 (ccb.runtime): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/
 - [en] Domain Services (ccb.services): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/
 - [zh_CN] 领域服务接口 (ccb.services): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/
-- [en] Domain Services Calibration, Return Envelopes & Stage E Contract Reference: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/
-- [zh_CN] 领域服务校准、返回值信封与 Stage E 契约参考: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/
+- [en] Domain Services Calibration, Return Values & Stage E Reference: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/
+- [zh_CN] 领域服务校准、返回值与 Stage E 说明: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/
 - [en] State, Tasks, and Presentation: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/
 - [zh_CN] 状态、任务与界面表现: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/
 - [en] Core Engine Lifecycle and Turn Loop: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/
@@ -121,8 +121,8 @@
 - [zh_CN] 第一次贡献（三轨新人导航）: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/first-contribution/
 - [en] Install, Run & Troubleshooting: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/install-and-run/
 - [zh_CN] 安装、运行与常见问题排障: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/install-and-run/
-- [en] Getting Started & Dual-Track Docs Guide: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/
-- [zh_CN] 新手入门与双轨文档导航: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/
+- [en] Welcome & Getting Started: https://crimsoncrossbunker.github.io/CCB-Docs/en/getting-started/
+- [zh_CN] 欢迎与入门指南: https://crimsoncrossbunker.github.io/CCB-Docs/getting-started/
 - [en] Security, licensing, and provenance: https://crimsoncrossbunker.github.io/CCB-Docs/en/governance/security-license/
 - [zh_CN] 安全、许可证与来源: https://crimsoncrossbunker.github.io/CCB-Docs/governance/security-license/
 - [en] CCB Developer Documentation: https://crimsoncrossbunker.github.io/CCB-Docs/en/

@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 324a5cfb64bc0d30ed1a08cd39b30febc8c48f037749ededdec26f5810a456aa
+translation_source_fingerprint: 753fe9c6607e5bf3f32678238ba6c4024262975782f943a228f0b38ab4fdcc1b
 prerequisites:
 - mods.native-hooks-and-events
 depends_on: []
@@ -70,15 +70,15 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28mods.dialogue-and-mapgen%29%3A+&body=Document+ID%3A+mods.dialogue-and-mapgen%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Declarative NPC Dialogue & Scripted Mapgen
+# NPC Dialogue Trees & Custom Rooms
 
-This chapter covers two cornerstone systems for narrative and worldbuilding Mods: **declarative NPC dialogue (`ccb.dialogue`)** and **scripted/declarative mapgen (`MapgenPatch` / `ScriptMapgenContext`)**.
+Want an NPC who chats with you and hands over a reward? Want a custom metal cabin to spawn out in the fields? Let's build both step by step.
 
-Paired dictionary: [Dialogue Dictionary](../api/lua/v1/reference/dialogue.md) · [Declarative Dialogue Guide](../api/lua/v1/reference/declarative-dialogue.md) · [Services Dictionary: Map & Mapgen](../api/lua/v1/reference/services.md).
+Lookup dictionary: [Dialogue Dictionary](../api/lua/v1/reference/dialogue.md) · [Declarative Dialogue Guide](../api/lua/v1/reference/declarative-dialogue.md) · [Services Dictionary: Map & Mapgen](../api/lua/v1/reference/services.md).
 
-## Part 1: Declarative NPC Dialogue (`ccb.dialogue`)
+## Part 1: Build a Reward-Giving NPC Conversation (`ccb.dialogue`)
 
-`ccb.dialogue` registers dialogue topics straight into the native NPC dialogue window, supporting deferred translation, conditions, opinion deltas, skill trials, and action callbacks.
+Here is the mini conversation tree: **Scout greets the player → Player picks A (ask for a filter; get one free once plus trust) or B (open trade) or C (walk away)**.
 
 ### 1. Register a Topic: `ccb.dialogue.register_topic`
 
@@ -87,7 +87,7 @@ local ccb = require("ccb")
 
 ccb.dialogue.register_topic {
     id = "SAMPLE_SCOUT_GREETING",
-    -- Static lines need dynamic_line_translation = {} (with optional context) to translate
+    -- For a plain static line that should be translated, add dynamic_line_translation = {}
     dynamic_line = function(ctx)
         if ctx:by_radio() then
             return ccb.services.translate("Static crackles: State your business.")
@@ -95,20 +95,25 @@ ccb.dialogue.register_topic {
         local name = ctx:get_string("last_topic_tag") or "traveler"
         return ccb.services.translate("Stay sharp, ") .. name .. "."
     end,
+    -- Runs whenever this topic opens
     on_enter = function(ctx)
         ctx:set_conditional("sample_greeted", true)
     end,
+    -- Player choices
     responses = {
         {
             text = "Can you spare a purification filter?",
             text_translation = {},
+            -- Hide once the player already got one
             condition = function(ctx)
                 return not ctx:evaluate_conditional("sample_gave_filter")
             end,
+            -- Give the reward using a typed item ID
             on_action = function(ctx, trial_success)
                 if trial_success then
                     ctx:set_conditional("sample_gave_filter", true)
-                    ctx:grant_item_to_speaker("sample_filter_core")
+                    local filter_id = ccb.services.types.id("item", "sample_filter_core")
+                    ctx:grant_item_to_speaker(filter_id)
                 end
             end,
             success_opinion = { trust = 1 },
@@ -131,9 +136,18 @@ ccb.dialogue.register_topic {
 }
 ```
 
-### 2. Extend an Existing Topic: `ccb.dialogue.extend_topic`
+How each piece works:
 
-Append responses to a native or third-party topic without replacing it:
+- `id`: unique topic name; any response with `topic = "TALK_DONE"` ends the conversation.
+- `dynamic_line`: what the NPC says. Make it a function to switch lines dynamically (like adding radio static).
+- `condition`: controls whether the player sees that option. Checking `sample_gave_filter` keeps players from farming infinite filters.
+- `on_action`: runs when the player picks that option. Remember this CCB quirk: **`speaker` is the player talking, and `interlocutor` is the NPC** — and `ctx:grant_item_to_speaker(...)` expects a typed `ccb.services.types.id("item", "...")`.
+- `success_opinion = { trust = 1 }`: bumps the NPC's trust up by 1.
+- `text_translation = {}`: marks the choice line for translation extraction.
+
+### 2. Add One Option to a Vanilla Conversation: `ccb.dialogue.extend_topic`
+
+Want friendly NPCs to mention your scout without replacing `TALK_FRIEND`? Slip in one extra choice:
 
 ```lua
 local ccb = require("ccb")
@@ -151,32 +165,32 @@ ccb.dialogue.extend_topic {
 }
 ```
 
-### 3. `PlatformDialogueContext` & Limits
+`insert_before_standard_exits = true` places your new button neatly above the goodbye options.
 
-Common context methods:
+### 3. Handy Dialogue Helpers
 
-- Participants & context: `ctx:speaker()`, `ctx:interlocutor()`, `ctx:has_speaker()`, `ctx:has_interlocutor()`, `ctx:by_radio()`, `ctx:reason()`.
-- Variables & flags: `ctx:get/set/remove`, `ctx:get_string/get_number`, `ctx:set_conditional/evaluate_conditional`, `ctx:speaker_variable_string/interlocutor_variable_string`.
-- Trials & native actions: `ctx:trial_chance(kind, difficulty, skill)`, `ctx:roll_trial(...)`, `ctx:start_trade()`, `ctx:end_interlocutor_conversation()`, `ctx:purchase_pet(monster_type, options)`.
-- Limits: `ccb.dialogue.limits()` returns topic, extension, response-per-topic, ID-byte, and text-byte limits.
-- Advanced response fields: `text_condition` + `false_text`, `switch` / `default`, `success_consequence` (`'none'|'hostile'|'helpless'|'action'`), and `on_select` (override next topic).
+- **Who & how**: `ctx:speaker()`, `ctx:interlocutor()`, `ctx:has_speaker()`, `ctx:has_interlocutor()`, `ctx:by_radio()`, `ctx:reason()`.
+- **Flags & variables**: `ctx:get/set/remove`, `ctx:get_string/get_number`, `ctx:set_conditional/evaluate_conditional`, `ctx:speaker_variable_string/interlocutor_variable_string`.
+- **Skill checks & actions**: `ctx:trial_chance(kind, difficulty, skill)`, `ctx:roll_trial(...)`, `ctx:start_trade()`, `ctx:end_interlocutor_conversation()`, `ctx:purchase_pet(monster_type, options)`.
+- **Check quotas**: `ccb.dialogue.limits()` reports topic, extension, response-per-topic, ID, and text-length limits.
+- **Extra response tricks**: `text_condition` + `false_text` (swap text when locked), `switch` / `default` (show only the first match), `success_consequence` (`'none'|'hostile'|'helpless'|'action'`), and `on_select` (pick the next topic dynamically).
 
-> **Mutual exclusion**: A single `topic_id` cannot be registered with both `ccb.dialogue.register_topic` and the low-level renderer hook `ccb.runtime.dialogue_topic`.
+> **Pick one**: Never register the same `topic_id` with both `ccb.dialogue.register_topic` and the low-level `ccb.runtime.dialogue_topic`.
 
-## Part 2: Declarative & Scripted Mapgen
+## Part 2: Build a Custom Room (Mapgen)
 
-CCB offers three levels of mapgen control:
+Three ways to place things on the map, from simplest to most flexible:
 
-1. **Static ordered layouts**: `ccb.content.define_mapgen` / `define_mapgen_palette` in `.data.lua`.
-2. **Structured patches (`MapgenPatch`)**: pure-Lua layout builders usable both at load time (`add_update_mapgen`) and at runtime (`ccb.services.mapgen.patch()`).
-3. **Procedural OMT callbacks (`ScriptMapgenContext`)**: per-tile reading/writing of terrain, furniture, traps, items, computers, and post-commit queued NPC/zone spawns.
+1. **Static blueprints**: `ccb.content.define_mapgen` / `define_mapgen_palette` in `.data.lua`.
+2. **Small map patches (`MapgenPatch`)**: short Lua recipes like "put metal floor here, drop a terminal, spawn a drone" — great for tweaking existing spots or applying live updates.
+3. **Tile-by-tile Lua (`ScriptMapgenContext`)**: loop over `x, y` to build walls, floors, loot, NPCs, and zones right when a map tile generates.
 
-### 1. Reusable Updates with `MapgenPatch`
+### 1. Apply a Reusable Patch with `MapgenPatch`
 
 ```lua
 local ccb = require("ccb")
 
--- Register a load-time update_mapgen definition
+-- Register a patch that runs when loading map updates
 ccb.content.add_update_mapgen {
     id = "sample_relay_outpost_update",
     build = function(layout)
@@ -188,7 +202,7 @@ ccb.content.add_update_mapgen {
     end,
 }
 
--- Or construct a patch dynamically after world_ready
+-- Or build and apply a patch on the fly after world_ready
 local function patch_tile_immediate(omt_token)
     local patch = ccb.services.mapgen.patch()
     patch:erase_before_terrain()
@@ -197,17 +211,17 @@ local function patch_tile_immediate(omt_token)
 end
 ```
 
-Runtime application modes:
+Three ways to apply map updates at runtime:
 
-| API | Transactional | Notes |
+| Helper | Rolls back on error? | Best for |
 | --- | --- | --- |
-| `ccb.services.mapgen.apply(target, update_token, options?)` | **Strict transaction** | Returns `ok = true` only when `value.state == "committed"`; reports `rejected` / `rolled_back` / `rollback_failed` otherwise |
-| `ccb.services.mapgen.run_update(target, token_or_patch, options?)` | Immediate, non-transactional | Accepts a `MapgenPatch` directly; external NPC, vehicle, and zone effects do not roll back |
-| `ccb.services.mapgen.schedule_update(target, update_token, delay, key?)` | Deferred timed event | `delay` must be a positive `TimeDuration` |
+| `ccb.services.mapgen.apply(target, update_token, options?)` | **Yes — all or nothing** | Safe updates (`ok = true` only when `value.state == "committed"`; otherwise reports `rejected` / `rolled_back` / `rollback_failed`) |
+| `ccb.services.mapgen.run_update(target, token_or_patch, options?)` | No — runs immediately | Passing a `MapgenPatch` directly (external NPC, vehicle, and zone changes stay) |
+| `ccb.services.mapgen.schedule_update(target, update_token, delay, key?)` | Scheduled | Running an update after a positive `TimeDuration` delay |
 
-### 2. Procedural Generation with `ScriptMapgenContext`
+### 2. Build a Metal Relay Cabin Tile by Tile (`ScriptMapgenContext`)
 
-Register a primary generator via `ccb.services.mapgen.on_generate(handler_id, options?)` or a post-processor via `on_postprocess(handler_id, options?)`. Your handler receives `{ context = ScriptMapgenContext }`:
+After a `field` overmap tile generates (each tile is `24×24` squares), this callback builds a metal cabin from `6..17`, adds a terminal and filter core, has a 50% chance to spawn a drone, and queues one scout NPC plus a loot zone:
 
 ```lua
 local ccb = require("ccb")
@@ -218,6 +232,7 @@ ccb.runtime.handler("sample_build_relay_omt", function(payload)
         return
     end
 
+    -- Metal walls around the border, metal floor inside
     for x = 6, 17 do
         for y = 6, 17 do
             if x == 6 or x == 17 or y == 6 or y == 17 then
@@ -228,15 +243,17 @@ ccb.runtime.handler("sample_build_relay_omt", function(payload)
         end
     end
 
+    -- Drop furniture, an item, and mark items as friendly-owned
     ctx:set_furniture_id(11, 11, "f_sample_terminal")
     ctx:place_item(12, 11, "sample_filter_core", 1, 0, "your_followers")
     ctx:set_item_faction(10, 10, 14, 14, "your_followers")
 
+    -- 50% chance of a patrol drone
     if ctx:random_chance(1, 2) then
         ctx:place_monster(13, 13, "mon_sample_drone", 1, false, "", false)
     end
 
-    -- External NPCs and global zones are queued for post-commit publication (128 each per callback)
+    -- Queue NPCs and zones; the game places them right after the room finishes (up to 128 each)
     ctx:queue_npc(10, 12, "sample_scout_npc", "sample_relay_scout_01")
     ctx:queue_zone(6, 6, 17, 17, "LOOT_UNSORTED", "your_followers", "Relay Depot", "")
 end, 1)
@@ -248,11 +265,11 @@ ccb.services.mapgen.on_postprocess("sample_build_relay_omt", {
 })
 ```
 
-### Transaction Boundary Notes
+### Four Quick Rules While Building Rooms
 
-- Ordinary `ccb.services.*` writes remain blocked during mapgen callbacks; mutate the current OMT solely via `ScriptMapgenContext`.
-- On callback failure, submap mutations and `set_item_faction` roll back and queued `queue_npc` / `queue_zone` requests are discarded.
-- After commit, the engine publishes zones first and then NPCs (with `unique_id` deduplication). Immediate `place_npc` / `place_zone` remain unavailable inside mapgen callbacks.
-- Monitor `ctx:operations_remaining()` to stay within the operation budget.
+- **Edit only through `ctx`**: normal `ccb.services.*` writes are paused during mapgen callbacks so you do not accidentally alter unrelated tiles. Use `on_generate` instead of `on_postprocess` to take over generation from scratch.
+- **Errors undo cleanly**: if your callback errors halfway through, walls, floors, items, and queued NPC/zone requests are all undone.
+- **Zones first, then NPCs**: once the room saves, the game places queued zones first and NPCs second (using `unique_id` to prevent duplicates). Immediate `place_npc` / `place_zone` are not available inside mapgen callbacks.
+- **Watch your step budget**: call `ctx:operations_remaining()` to make sure a loop cannot run wild.
 
-Next: **[Chapter 6: Debugging Console, Hot Reload, LuaLS & Testing](./debugging-and-testing.md)**.
+Final chapter — opening the debug console, reading errors, hot-reloading, and editor autocomplete: **[Chapter 6: Debug Console & Hot Reload](./debugging-and-testing.md)**.

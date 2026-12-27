@@ -32,7 +32,6 @@
 {% endblock %}
 
 {% block content %}
-  {% set is_home = page and page.file and page.file.src_path == "index.md" %}
   {% macro provenance_bar(extra_class="") %}
     <div class="ccb-page-provenance{% if extra_class %} {{ extra_class }}{% endif %}" aria-label="{{ '页面来源' if page.meta.language == 'zh_CN' else 'Page provenance' }}">
       <span class="ccb-page-provenance__label">{{ "来源" if page.meta.language == "zh_CN" else "Sources" }}:</span>
@@ -52,10 +51,10 @@
         {% if page.meta.status == "draft" %}
           {{ "草稿：本页尚未进入正式导航或索引。" if page.meta.language == "zh_CN" else "Draft: this page is not in production navigation or indexes." }}
         {% elif page.meta.status == "stale" %}
-          {{ "过期：本页正在复核，请以源码契约为准。" if page.meta.language == "zh_CN" else "Stale: this page is under review; follow the source contract." }}
+          {{ "过期：本页正在复核，请以最新游戏代码为准。" if page.meta.language == "zh_CN" else "Stale: this page is under review; please check the latest game source." }}
           {% if page.meta.stale_reason %} {{ page.meta.stale_reason }}{% endif %}
         {% else %}
-          {{ "归档：本页仅为历史记录，不代表当前契约。" if page.meta.language == "zh_CN" else "Archive: retained for history; this is not the current contract." }}
+          {{ "归档：本页仅为历史记录，不代表当前版本。" if page.meta.language == "zh_CN" else "Archive: kept for history; this does not reflect the current version." }}
         {% endif %}
       </aside>
     {% endif %}
@@ -64,20 +63,20 @@
         English translation is being refreshed from the current Chinese page.
       </aside>
     {% endif %}
-    {% if page.meta.generated %}
-      <aside class="ccb-page-banner ccb-page-banner--generated" role="status">
-        {{ "生成页面：请修改契约或生成器，不要手工编辑。" if page.meta.language == "zh_CN" else "Generated page: change the contract or generator; do not hand-edit." }}
-      </aside>
-    {% endif %}
-    {% if not is_home %}
-      {{ provenance_bar() }}
-    {% endif %}
   {% endif %}
   {{ super() }}
   {% if page and page.meta %}
-    {% if is_home %}
-      {{ provenance_bar("ccb-page-provenance--footer") }}
-    {% endif %}
+    <details class="ccb-page-meta-details">
+      <summary>{{ "页面源码与版本信息" if page.meta.language == "zh_CN" else "Source & version info" }}</summary>
+      <div class="ccb-page-meta-details__body">
+        {% if page.meta.generated %}
+          <aside class="ccb-page-banner ccb-page-banner--generated" role="status">
+            {{ "本页由脚本自动生成。如需修改内容，请更新源定义或生成脚本，不要直接手改本页。" if page.meta.language == "zh_CN" else "This page is generated automatically. To update it, edit its source definition or generator script instead of editing this page by hand." }}
+          </aside>
+        {% endif %}
+        {{ provenance_bar("ccb-page-provenance--footer") }}
+      </div>
+    </details>
     <footer class="ccb-page-actions">
       <a href="{{ page.meta.documentation_issue_url }}" data-ccb-issue-link>
         {{ "报告本页问题（Alt+I）" if page.meta.language == "zh_CN" else "Report a page issue (Alt+I)" }}
