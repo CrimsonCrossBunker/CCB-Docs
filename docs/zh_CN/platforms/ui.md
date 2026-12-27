@@ -36,7 +36,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 349a7f7b769231e70b9b2b7275982033c51fd515d3c2817558a56ceed1a2594f
+translation_source_fingerprint: e85b9ba1dedcdcca998c3e32faf198907e9adc17ffd10f09dbe5c9d43685419b
 prerequisites:
 - cpp.ui
 - cpp.input
@@ -88,9 +88,9 @@ CCB 的 UI 由同一语义 action/view-model 层通过多条 renderer/input 路�
 
 | 路径 | 构建/运行边界 | 应收集证据 |
 | --- | --- | --- |
-| Curses | terminal cell、颜色与 keyboard | terminal 类型/尺寸、locale、key path |
+| Curses（已冻结/退役） | 遗留终端接口，仅历史参考，不再作为活跃构建目标 | — |
 | SDL3 tiles | SDL3 renderer/GPU shader 与 recovery | GPU/backend、artifact format、recovery |
-| Native UI | `ui_adaptor`、`input_context`、curses-compatible window | resize/redraw 与 input action |
+| Native UI | `ui_adaptor`、`input_context`（由 SDL3 后端承载） | resize/redraw 与 input action |
 | Lua UI/ImGui | 唯一 Lua Platform v1 与 native ImGui 集成 | Platform v1 合同、action、native fallback |
 | Android | Java HUD/touch/text input 与 SDL3 native runtime | device/API、UI mode、orientation、touch |
 

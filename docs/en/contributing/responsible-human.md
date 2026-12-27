@@ -22,25 +22,24 @@ source_paths:
 source_symbols: []
 source_queries:
 - Responsible human
-source_fingerprint: 781981c55ef754b0836ca4b065bb6a7b9a85a6daf0e4bca4782240c25caa7a2c
+source_fingerprint: 924fe20a18ba32ff0793ac5b601faf2f8237bb6bd20e8cdadea64cd81a4b2552
 authority: governance
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 37cb310dd6b29be8649a2309df51a39a284341ceb5eb24b1245fa2482694785d
+translation_source_fingerprint: 5cf6532447fc88da8f4eb0dad62f8f40f63daff99c84b598b8fdb0e56f4202ab
 prerequisites: []
 depends_on: []
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
 attribution: CCB contributors; see source paths and Git history.
-example_validation_ids:
-- agent-context
+example_validation_ids: []
 api_version: null
 deprecated: false
 deprecation_replacement: null
@@ -54,51 +53,46 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/responsible-human/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/contributing/responsible-human/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: CONTRIBUTING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/CONTRIBUTING.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CONTRIBUTING.md
 - path: GOVERNANCE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/GOVERNANCE.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/GOVERNANCE.md
 - path: .github/pull_request_template.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/pull_request_template.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.responsible-human%29%3A+&body=Document+ID%3A+contributing.responsible-human%0ALanguage%3A+en%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/pull_request_template.md
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.responsible-human%29%3A+&body=Document+ID%3A+contributing.responsible-human%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Responsible human
+# Responsible human and AI-assisted contributions
 
-CCB permits AI assistance and pull requests opened by automation. Contributors
-do not have to publish the tool, model, complete prompt, or conversation, but
-every pull request must name a real Responsible human.
+CCB permits AI-assisted development and bot-authored pull requests. Disclosing the tool, model, prompt, or conversation log is optional, but **every PR must name one real `Responsible human` (`@github-handle`)**.
 
 ## Responsibilities
 
-The Responsible human must:
+The `Responsible human` must:
 
-- understand the purpose, implementation, and impact boundary;
-- review the final diff, not only the generation process or summary;
-- own the test results reported in the pull request;
-- verify licenses and attribution for copied, adapted, or ported material;
-- record verifiable external sources;
-- answer review questions and follow the pull request through merge or closure.
+- understand the purpose, implementation, four-layer architecture impact, and compatibility boundaries;
+- review the final `git diff` (including generated files), not only a summary or generation log;
+- own every build, test, and gate result reported in the PR;
+- verify licenses and authorship attribution for copied, adapted, or ported material, recording verifiable sources;
+- answer review questions and follow the PR through merge or closure.
 
-AI output does not prove correctness and does not erase upstream licenses or
-authorship. If the change cannot be explained or its validation reproduced,
-investigate further rather than delegating responsibility to the tool.
+These duties belong to the named person, never to the tool that produced the diff. AI output neither proves correctness nor waives license and attribution requirements. If you cannot explain a change or reproduce its validation, investigate further rather than deferring to the tool.
 
-## Review and merge
+## PR Workflow & Review Rules
 
-One Responsible human is sufficient for CCB. `LYHGLYTX` is the currently
-confirmed maintainer. A pull request authored by that maintainer does not need
-a separate GitHub approval, so the target Ruleset keeps the required approval
-count at zero and does not require approval from someone other than the last
-pusher. Bots cannot replace the Responsible human or approve their own work.
+1. **Branch from `master`**: Keep each PR focused on one coherent change. Never develop directly on `master` or mix in unrelated formatting or generated churn.
+2. **Complete required PR template sections**:
+   - `Summary`: one-line changelog entry (e.g., `Bugfixes "fix ..."`, or `None`; see `doc/CHANGELOG_GUIDELINES.md` in the main repo).
+   - `Responsible human`: real human GitHub handle (`@username`).
+   - `Testing`: accurately separate executed commands, toolchain, results, and skipped checks.
+   - `Documentation impact`, `Related CCB-Docs PR`, `Affected documentation IDs`, `Generated reference impact`: follow `ai/docs-impact.yml` (`required` mappings reject `None`/`N/A`/`TBD`).
+3. **Review and merge boundary**: One `Responsible human` is sufficient; `LYHGLYTX` is the currently confirmed maintainer. When the sole maintainer opens a PR, no second approval is required (target Ruleset approval count stays `0`, and auto-merge remains disabled). Bots may neither replace the `Responsible human`, approve their own PRs, nor auto-merge drift PRs.
 
-Pull requests, required checks, resolved review conversations, and the bans on
-force-pushes and branch deletion remain target protections. Enable them only
-after the named checks are stable on the default branch and the administrator
-steps are complete. Automated merging remains disabled.
+## Related Guides
 
-Bot-created drift pull requests are never auto-merged. A docs pull request must
-also be refreshed to the final source commit and revalidated after its source
-pull request merges.
+- [Core Development Guide (4-Layer Wall, Pre-Commit Gates & Upstream Ports)](core-dev-guide.md)
+- [AI-Assisted Development (3-Level Context & Anti-Monolith Rules)](ai-assisted-development.md)
+- [Documentation Policy (One-Way Sync & Bilingual Publishing)](documentation-policy.md)
+- [Localization & Crowdin Guide](localization.md)

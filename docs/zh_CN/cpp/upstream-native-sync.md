@@ -41,7 +41,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e8b0038844e89009ee18be20605c85e55b3a7694f20777597de133e4318495c8
+translation_source_fingerprint: 46a03508bdb5cc73e6dc4d5d9d4febde52ef498002216cd40fe499595615c2da
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -102,7 +102,7 @@ search:
 
 门操作使用新的可保存活动。场景菜单也进入活动入口；联机预测和服务器确认需要即时结果时，执行同一活动的检查与完成逻辑，并把耗时扣给实际操作者。它不应替换角色原有活动，也不把远端角色的耗时扣到本地玩家。开门位置与载具归属检查使用实际操作者。
 
-Marloss/Mycus 改动保留四个已有物品回调和稳定 EOC ID。区域 NPC 生成倍率作用于 CCB 原有频率选项。新事件追加到原有事件枚举末端，避免改变已有数值。启动拆分保留 CCB 的联机、回放、Android 和条件 Mod 加载流程。
+Marloss/Mycus 改动保留四个已有物品回调与稳定 ID（后续已随引擎演进全面切换至 Lua Platform v1，不再使用 EOC）。区域 NPC 生成倍率作用于 CCB 原有频率选项。新事件追加到原有事件枚举末端，避免改变已有数值。启动拆分保留 CCB 的联机、回放、Android 和条件 Mod 加载流程。
 
 新增天气、峡谷底部地形、装备容量和效果条件等契约，以本 PR 的源码和生成清单为准。Platform v1 仍是唯一 Lua 编写入口；此次没有另设兼容运行时，也没有把原生条件的可用性写成完整 Lua 玩法迁移。
 

@@ -29,7 +29,7 @@ source_symbols:
 - hooks.define
 - hooks.override
 source_queries:
-- MAX_HOOK_DEPTH
+- MAX_DEPTH
 - hooks_frozen
 source_fingerprint: c93ead0263256f43efdb266f3526900d19689fcf99b20e08cd706f8e32e7bf96
 authority: api-contract
@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 90c9a58b46603c8ca9550546833794cb47d8abd482495c9cee652de84d7cd9df
+translation_source_fingerprint: 773002ae9ef0cfd891fe5adb3dfaa368a1360a65bb93d6b163a0a55b0a867474
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 - api.lua.v1.reference.runtime-and-events
@@ -91,7 +91,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 local hooks = require("ccb_hooks")
 ```
 
-声明式对话与 Widget 条件/动作（零 EOC 解释器与零字符串 `math_parser` 依赖）请参阅 [声明式对话与 Widget 参考](./declarative-dialogue.md)。
+声明式对话与 Widget 条件/动作（零 EOC 解释器与零字符串 `math_parser` 依赖）请参阅 [声明式对话与 Widget 参考](./declarative-dialogue.md)；自动生成的 SDK 签名、62 个引擎原生钩子全表与 `std.*` 索引请参阅 [原生 Hooks 与事件字典](../hooks-reference.md)。
 
 ## 架构概览
 

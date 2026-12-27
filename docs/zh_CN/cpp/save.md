@@ -37,8 +37,7 @@ include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
 translation_source_fingerprint: e4c4eb93ab9fadd4dc8b9d86e32d66ab0d53b61b44c1df4f37464300b174e9f2
-prerequisites:
-- compatibility.save
+prerequisites: []
 depends_on: []
 redirect_from: []
 supersedes: []

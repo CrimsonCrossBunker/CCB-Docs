@@ -31,7 +31,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a517c91c633dea4acc9e1d492c333d8f5be8b148ab981b63ac2b46b1d72db68b
+translation_source_fingerprint: aa8a5894a151ee7b33547111c1a67dcc2f76beb3da7f649321cadcbcd3bda7d8
 prerequisites:
 - platforms.matrix
 - validation.testing
@@ -86,7 +86,7 @@ staging；Android Gradle 拥有 APK/AAB 内容；release job 拥有最终 artifa
 
 ## 可复现输入
 
-记录 source commit/tag、toolchain/dependency revision、feature flag（curses/tiles、SDL2/SDL3、
+记录 source commit/tag、toolchain/dependency revision、feature flag（tiles/headless、`CURSES` 已退役、SDL3、
 sound、localization、Lua）、architecture/ABI、build type、translation artifact、shader artifact
 与 asset source。不能从不干净开发目录随意捡文件打包。
 

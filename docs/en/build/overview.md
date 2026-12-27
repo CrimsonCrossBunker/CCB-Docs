@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a4112f41cc7e61d29520b7bf39939e47880b7533e22d30efca1be79d150d6784
+translation_source_fingerprint: 1d5aa950f523a4ac1bccebe75beda897090ab4c2e044d7d28542caf84c8ee2cb
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -93,7 +93,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Building CCB (CMake + Ninja + CMakePresets)
 
-**`CMake + Ninja + CMakePresets.json` is the sole authoritative build system for CCB.** Legacy `Makefile` targets, Visual Studio `.vcxproj` project files, and terminal `CURSES` / `ImTui` frontends are frozen/retired. Desktop graphics standardize on **SDL3 >= 3.4.0**, while pure simulation and automated verification target **`ccb_sim`**, **`ccb_headless`**, and **`tests/standalone`**.
+**`CMake + Ninja + CMakePresets.json` is CCB's primary build authority (local, headless, and Android).** Legacy `Makefile` remains active for existing Linux/macOS/MSYS2 CI jobs (`matrix.yml`), and Windows `.vcxproj` files stay synced via `tools/agent/sync_msvc_vcxproj.py` (`msvc-full-features.yml`). Terminal `CURSES` / `ImTui` frontends are frozen/retired. Desktop graphics standardize on **SDL3 >= 3.4.0**, while pure simulation and automated verification target **`ccb_sim`**, **`ccb_headless`**, and **`tests/standalone`**.
 
 ## Layered CMake Targets
 
@@ -112,12 +112,17 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | Platform & Scenario | Preset Name | Generator / Notes |
 | --- | --- | --- |
+| Linux daily graphical dev | `dev-fast` | `Ninja`, `cataclysm-tiles` (`TILES=ON SOUND=ON` + PCH + Fast Linker) |
+| Linux daily pure sim & unit tests | `dev-headless` | `Ninja`, `ccb_headless` + `tests/standalone` (zero UI) |
+| Linux daily Catch2 tests | `dev-tests` | `Ninja`, `cata_test-tiles` (`TILES=ON TESTS=ON`) |
 | Linux (SDL3 + Sound + Tests) | `linux-tiles-sounds-x64` | `Ninja Multi-Config`, `TILES=True SOUND=True CURSES=False TESTS=True` |
 | Linux + vcpkg | `linux-tiles-sounds-x64-vcpkg` | Inherits `linux-tiles-sounds-x64` with `$VCPKG_ROOT` toolchain |
-| Linux legacy curses (frozen) | `linux-x64` | `Ninja Multi-Config`, transitional reference only |
+| macOS / Windows daily dev | `macos-dev-fast` / `windows-dev-fast` | `Ninja`, `cataclysm-tiles` (`TILES=ON SOUND=ON` + PCH) |
 | Windows MSYS2 (SDL3 + Sound) | `windows-tiles-sounds-x64` | `Ninja Multi-Config`, static MinGW64 build |
 | Windows MSVC / ClangCL | `windows-tiles-sounds-x64-msvc` / `windows-tiles-sounds-x64-clang-cl` | Visual Studio / ClangCL + `vcpkg` |
 | Android | `android/gradlew` + `android/app/jni/CMakeLists.txt` | Android SDK/NDK Gradle build |
+
+> The legacy terminal `linux-x64` / `CURSES` preset is frozen/retired and not recommended for development.
 
 ## Standard Build & Verification Commands
 

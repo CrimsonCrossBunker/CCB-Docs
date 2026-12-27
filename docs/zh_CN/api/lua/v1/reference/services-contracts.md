@@ -44,7 +44,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: be6b5d4603f87952bac69709b2bb6896365eee856207a12ddd026496ebf1876a
+translation_source_fingerprint: e5415fecf5f7a5f02891885b7145f9985fd27916e352c7dc0f4c3a9d4f463d9d
 prerequisites:
 - api.lua.platform-v1.overview
 - api.lua.v1.reference.services
@@ -96,7 +96,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 本文档说明 Lua-first Platform v1（`require("ccb")`）完成全量双源反射校准后的服务契约、裸值返回与 `CcbResult` 信封约定、补全后的 `Options` / `Snapshot` 结构、Stage E 句柄与对话接口变更，以及永久化的方法级反射门禁。
 
-> **自动生成文档同步说明**：当 `data/lua/reference/ccb_platform_native_inventory.json`、`ccb_platform_api_v1.json` 与 `ccb_platform_api_v1_coverage.json` 重新生成后，需在 `CCB-Docs` 中重新运行 `scripts/generate_lua_platform_v1_reference.py`，以将全部 **1,471** 个类、**2,072** 个函数、**1,392** 个 `ccb.*` 表函数与 **183** 个用户类型（**1,178** 个非元方法绑定成员）同步到自动生成的 `reference/{services,dialogue,content,entrypoint-and-core,class-index}.md` 分卷。
+> **自动生成文档同步说明**：当 `data/lua/reference/ccb_platform_native_inventory.json`、`ccb_platform_api_v1.json` 与 `ccb_platform_api_v1_coverage.json` 重新生成后，需在 `CCB-Docs` 中重新运行 `scripts/generate_lua_platform_v1_reference.py`，以将全部 **1,494** 个类、**2,098** 个函数与 **183** 个原生导出根（**411** 个注册源文件）同步到自动生成的 `reference/{entrypoint-and-core,content,runtime-and-events,services,dialogue,state-tasks-presentation,class-index}.md` 分卷与 [原生 Hooks 与事件字典](../hooks-reference.md)。
 
 ## 1. 双源方法级反射对齐门禁
 

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 438403074a5c48398e9616f9de1eb24d61926e32f53d1b27425896490302d2dd
+translation_source_fingerprint: 71eaeba5ecf8d18c0806cebcc65ffab9a902b2ffb78b55c8050d602d99ec2f31
 prerequisites:
 - platforms.windows
 depends_on: []
@@ -99,8 +99,8 @@ outside the development PATH.
 
 SDL3 tiles builds also require `glslangValidator` to compile shader artifacts. Install
 `mingw-w64-ucrt-x86_64-glslang` and check that the UCRT64 shell can find the tool.
-Use UCRT64 packages for SDL3 image, font and sound dependencies as well; curses
-builds do not need shader tools.
+Use UCRT64 packages for SDL3 image, font and sound dependencies as well (terminal `CURSES`
+builds are frozen/retired; prefer `windows-tiles-sounds-x64` or `windows-dev-fast`).
 
 ```sh
 command -v gcc g++ glslangValidator

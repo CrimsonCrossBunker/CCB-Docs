@@ -60,7 +60,7 @@
     },
     "examples": {
       "type": "array",
-      "minItems": 2,
+      "minItems": 1,
       "uniqueItems": true,
       "contains": {
         "const": "ccb_docs_lua_example"

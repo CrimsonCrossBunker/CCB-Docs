@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2d137bda841af36bd93864dac6c6e1ed6efb8eef76c127fcd4ca5fd50d1020be
+translation_source_fingerprint: 9f06f540b926188e4c8d386bab431e979c469d0fe150db7ad411e1da1a9e512e
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -86,6 +86,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 # Lua Platform v1: Zero to Running
 
 CCB supports **Lua Platform v1** (`require("ccb")`) exclusively. Legacy Lua API v5, the global `game.*` table, capability manifests, `modinfo.json`, and EOC (`effect_on_condition`) have been removed—never author new Mods against those retired systems.
+
+> Looking up exact signatures? Jump to the **[Mod API Dictionary](index.md)** · **[Cheatsheet](cheatsheet.md)** · **[Native Hooks & Events Dictionary](hooks-reference.md)**. Learning step by step? Start at the **[Modding Learning Roadmap](../../../mods/index.md)**.
 
 ---
 

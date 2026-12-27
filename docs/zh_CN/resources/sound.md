@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 42715b3663d7e72ab93813b14b8d1d37b2126d3889b073c471ed6d67477145c0
+translation_source_fingerprint: 2fdbeb17854bd1a16140a2ce7e58ee04b53a81f8c6fc01e91d8a1a2f636e41e2
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -83,7 +83,7 @@ attenuation 与 SDL playback。
 ## 权威路径
 
 - `src/sounds.*` 定义玩法 sound category 与 event processing；
-- `src/sound_backend.h` 和 SDL2/SDL3 backend 实现定义 device/sample 行为；
+- `src/legacy_frontends/audio/sound_backend.h` 与唯一音频后端 `sound_backend_sdl3.cpp`（SDL3）定义 device/sample 行为（`SDL2` 已移除）；
 - `src/sdlsound.*` 协调初始化、soundset load、music 与 shutdown；
 - `doc/SOUNDPACKS.md` 解释 pack metadata/JSON，`data/sound/Menu_Sound_Test/` 是小型 checked
   example/fixture。
@@ -102,7 +102,7 @@ normalize 只能使用已记录流程。更新 mapping/fallback variant，绝不
 ## 验证
 
 验证 soundpack JSON/引用 file、exact/fallback variant、playlist、loop/fade、channel/group、
-indoor/night/season、angle/volume、missing sample diagnostic、device init failure、SDL2/SDL3
+indoor/night/season、angle/volume、missing sample diagnostic、device init failure、SDL3
 与 no-sound build；适用时运行 sound backend test。
 
 ## 性能与打包

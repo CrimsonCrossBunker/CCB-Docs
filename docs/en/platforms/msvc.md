@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d759f841a8e8f174ae8a4820487c8073ccda3010120bb90a008ed86465bf2003
+translation_source_fingerprint: 31d184c23dcb2b97cb3964e24a6ec3ac539cdfa865ecdd4e75f899c004979926
 prerequisites:
 - platforms.windows
 depends_on: []
@@ -94,8 +94,8 @@ ctest --preset windows-tiles-sounds-x64-msvc
 ```
 
 `build-scripts/MSVC.cmake`, `build-scripts/windows-tiles-sounds-x64-msvc.cmake`, the vcpkg
-manifest/triplet, and `CMakePresets.json` jointly define this route. The simpler
-`windows-x64-msvc` preset covers a curses/test configuration.
+manifest/triplet, and `CMakePresets.json` jointly define the primary route (legacy terminal
+`windows-x64-msvc` / `CURSES` is frozen/retired and not recommended).
 
 ## CI parity
 
@@ -107,8 +107,8 @@ useful but is not CI parity.
 ## Feature and configuration boundaries
 
 Keep `Release`, `Debug`, and `RelWithDebInfo` artifacts separate. Graphical projects
-select the vcpkg SDL3 feature and `UseSDL3=true`; disabling this backend is rejected.
-Curses projects remain available. Windows archives include the required mpg123 DLLs
+select the vcpkg SDL3 feature and `UseSDL3=true`; disabling this backend is rejected
+(`SDL2` is removed and terminal `CURSES` projects are frozen/retired). Windows archives include the required mpg123 DLLs
 and copyright alongside the binary. PDBs must match the exact binary and crash commit.
 
 ## Validation and hygiene

@@ -22,25 +22,24 @@ source_paths:
 source_symbols: []
 source_queries:
 - Responsible human
-source_fingerprint: 781981c55ef754b0836ca4b065bb6a7b9a85a6daf0e4bca4782240c25caa7a2c
+source_fingerprint: 924fe20a18ba32ff0793ac5b601faf2f8237bb6bd20e8cdadea64cd81a4b2552
 authority: governance
-verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
-verified_at: '2026-08-02'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 37cb310dd6b29be8649a2309df51a39a284341ceb5eb24b1245fa2482694785d
+translation_source_fingerprint: 5cf6532447fc88da8f4eb0dad62f8f40f63daff99c84b598b8fdb0e56f4202ab
 prerequisites: []
 depends_on: []
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0
 attribution: CCB contributors; see source paths and Git history.
-example_validation_ids:
-- agent-context
+example_validation_ids: []
 api_version: null
 deprecated: false
 deprecation_replacement: null
@@ -54,46 +53,46 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/contributing/responsible-human/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/contributing/responsible-human/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/d32b9cc880a85480840d82cfa05d256c78a16615
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: CONTRIBUTING.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/CONTRIBUTING.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/CONTRIBUTING.md
 - path: GOVERNANCE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/GOVERNANCE.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/GOVERNANCE.md
 - path: .github/pull_request_template.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/d32b9cc880a85480840d82cfa05d256c78a16615/.github/pull_request_template.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.responsible-human%29%3A+&body=Document+ID%3A+contributing.responsible-human%0ALanguage%3A+zh_CN%0AVerified+commit%3A+d32b9cc880a85480840d82cfa05d256c78a16615%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/.github/pull_request_template.md
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.responsible-human%29%3A+&body=Document+ID%3A+contributing.responsible-human%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 # Responsible human 与贡献责任
 
-CCB 允许 AI 辅助，也允许自动化账号创建 PR。不要求公开工具、模型、完整提示词
-或聊天记录，但每个 PR 必须指定一名真实的 Responsible human。
+CCB 允许 AI 辅助开发，也允许自动化账号创建 PR。是否披露工具、模型、提示词或对话记录均为可选；但**每个 PR 都必须指定一名真实的 `Responsible human`（`@github-handle`）**。
 
 ## 责任范围
 
-Responsible human 必须：
+`Responsible human` 必须：
 
-- 理解修改的目的、实现和影响边界；
-- 审查最终 diff，而不是只审查生成过程或摘要；
-- 为 PR 中记录的测试结果负责；
-- 核查复制、改写和移植材料的许可证与署名；
-- 记录可验证的外部来源；
-- 回答审阅问题，并跟进 PR 直到合并或关闭。
+- 理解修改的目的、实现细节、四层架构影响与兼容边界；
+- 亲自审查最终 `git diff`（包括生成文件），而非只看摘要或生成过程；
+- 对 PR 中声明的每一条构建、测试与门禁结果负责；
+- 核查复制、改写或上游移植材料的许可证与作者署名，记录可验证来源；
+- 回答审阅问题，并持续跟进 PR 直至合并或关闭。
 
-AI 输出不能证明代码正确，也不能消除上游许可证或作者署名。无法解释修改或
-无法复现验证时，应继续调查，而不是把责任推给工具。
+上述职责属于被指定的真实人类，不属于产生 diff 的工具。AI 输出不能证明代码正确，也不能免除许可证或署名义务。若无法解释某处改动或无法复现验证结果，应继续排查，而不是把责任归咎给工具。
 
-## 审阅与合并
+## PR 工作流与审阅规则
 
-CCB 只需要一名 Responsible human；当前确认的维护者是 `LYHGLYTX`。当该维护者
-自己创建 PR 时，不需要另一名 GitHub 用户批准，因此目标 Ruleset 的 required
-approval 数量为 0，也不要求最后推送者之外的人批准。机器人不能取代 Responsible
-human，也不能批准自己的修改。
+1. **从 `master` 拉取聚焦分支**：保持一个 PR 只解决一个连贯问题，不要直接在 `master` 上开发，也不要夹带无关格式化或生成噪声。
+2. **填写 PR 模板必填项**：
+   - `Summary`：单行更新日志（如 `Bugfixes "修复某问题"` 或 `None`，分类见主仓 `doc/CHANGELOG_GUIDELINES.md`）。
+   - `Responsible human`：真实人类 GitHub 账号（`@username`）。
+   - `Testing`：如实拆分实际运行的命令、工具链、结果与未运行项。
+   - `Documentation impact`、`Related CCB-Docs PR`、`Affected documentation IDs`、`Generated reference impact`：按 `ai/docs-impact.yml` 填写（`required` 映射禁止填写 `None`/`N/A`/`TBD`）。
+3. **审阅与合入边界**：CCB 只需一名 `Responsible human`；当前确认维护者为 `LYHGLYTX`。唯一维护者自建 PR 时不强制第二人批准（目标 Ruleset 的批准数为 `0`，且不启用自动合并）。机器人不得替代 `Responsible human`、不得批准自身 PR、也不得自动合并漂移更新 PR。
 
-PR 流程、required checks、解决审阅对话以及禁止强推和删除分支仍是目标保护规则。
-只有当这些检查已在默认分支稳定成功、管理员步骤也已完成时才启用。自动合并始终
-保持关闭。
+## 相关指南
 
-机器人创建的漂移 PR 禁止自动合并。文档 PR 在依赖的源码 PR 合并后，还必须
-刷新到最终 commit 并重新验证。
+- [核心开发指南（四层架构、预提交门禁与上游移植）](core-dev-guide.md)
+- [AI 辅助开发（三级渐进式上下文与反巨石规范）](ai-assisted-development.md)
+- [文档政策（单向同步与双语发布）](documentation-policy.md)
+- [本地化与 Crowdin 指南](localization.md)

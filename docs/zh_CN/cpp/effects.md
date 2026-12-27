@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cad899d09e63f516cbb1afb80a6ab05a2dc709c2ec8ef396ce4c6477a8e8e8a8
+translation_source_fingerprint: 068c50a2c8ecd72c1fa95e0cb7a2f0be5d5cac2483899d1c2f01b46b309c35df
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -88,7 +88,7 @@ effect 子系统（`src/domains/character/effect*`）定义定时状态类型（
 
 ## 依赖
 
-依赖静态 ID、身体部位、`damage`/属性修饰器、事件总线（`event_bus`）、`WorldMutationLog`、免疫规则与每回合步进；**EOC 已完全删除**，周期性脚本响应通过 Lua Platform v1 的 `game:character_gains_effect` 与 `ccb.tasks` 实现。
+依赖静态 ID、身体部位、`damage`/属性修饰器、事件总线（`event_bus`）、`WorldMutationLog`、免疫规则与每回合步进；**EOC 已完全删除**，周期性脚本响应通过 Lua Platform v1 的 `game:character_gains_effect` 事件与 `ccb.tasks` 实现。
 
 ## 生命周期
 

@@ -32,6 +32,20 @@
 {% endblock %}
 
 {% block content %}
+  {% set is_home = page and page.file and page.file.src_path == "index.md" %}
+  {% macro provenance_bar(extra_class="") %}
+    <div class="ccb-page-provenance{% if extra_class %} {{ extra_class }}{% endif %}" aria-label="{{ '页面来源' if page.meta.language == 'zh_CN' else 'Page provenance' }}">
+      <span class="ccb-page-provenance__label">{{ "来源" if page.meta.language == "zh_CN" else "Sources" }}:</span>
+      {% for source in page.meta.source_urls %}
+        <a href="{{ source.url }}">{{ source.path }}</a>
+      {% endfor %}
+      <a class="ccb-badge" href="{{ page.meta.source_commit_url }}">
+        commit {{ page.meta.verified_commit[:12] }}
+      </a>
+      <span class="ccb-badge">{{ page.meta.authority }}</span>
+      {% if page.meta.generated %}<span class="ccb-badge">generated</span>{% endif %}
+    </div>
+  {% endmacro %}
   {% if page and page.meta %}
     {% if page.meta.status in ["draft", "stale", "archived"] %}
       <aside class="ccb-page-banner ccb-page-banner--{{ page.meta.status }}" role="status">
@@ -55,20 +69,15 @@
         {{ "生成页面：请修改契约或生成器，不要手工编辑。" if page.meta.language == "zh_CN" else "Generated page: change the contract or generator; do not hand-edit." }}
       </aside>
     {% endif %}
-    <div class="ccb-page-provenance" aria-label="{{ '页面来源' if page.meta.language == 'zh_CN' else 'Page provenance' }}">
-      <span class="ccb-page-provenance__label">{{ "来源" if page.meta.language == "zh_CN" else "Sources" }}:</span>
-      {% for source in page.meta.source_urls %}
-        <a href="{{ source.url }}">{{ source.path }}</a>
-      {% endfor %}
-      <a class="ccb-badge" href="{{ page.meta.source_commit_url }}">
-        commit {{ page.meta.verified_commit[:12] }}
-      </a>
-      <span class="ccb-badge">{{ page.meta.authority }}</span>
-      {% if page.meta.generated %}<span class="ccb-badge">generated</span>{% endif %}
-    </div>
+    {% if not is_home %}
+      {{ provenance_bar() }}
+    {% endif %}
   {% endif %}
   {{ super() }}
   {% if page and page.meta %}
+    {% if is_home %}
+      {{ provenance_bar("ccb-page-provenance--footer") }}
+    {% endif %}
     <footer class="ccb-page-actions">
       <a href="{{ page.meta.documentation_issue_url }}" data-ccb-issue-link>
         {{ "报告本页问题（Alt+I）" if page.meta.language == "zh_CN" else "Report a page issue (Alt+I)" }}

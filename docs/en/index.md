@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: c73140757b3f1e985d380ecc0bc89d3809a3b3be74bc77fe496f0cbf1f514216
+translation_source_fingerprint: 37ada2aec32efb44be5c87b41c1f2419d718e0354aba1c805797a56da0a7cec3
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -72,59 +72,159 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28home%29%3A+&body=Document+ID%3A+home%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# CCB Developer Documentation
+<section class="ccb-hero" aria-label="Documentation portal overview" markdown="1">
 
-Welcome to the official developer guide, API reference, and architecture hub for **Cataclysm: Cleanwater Bomb (CCB)**.
+Cataclysm: Cleanwater Bomb · Lua Platform v1
+{ .ccb-hero__eyebrow }
 
-In the current CCB architecture: **Lua Platform v1** (`require("ccb")`, `*.data.lua` + `main.lua`) is the sole native content and scripting language; legacy EOC (`effect_on_condition`), Lua v5, and global `game.*` tables have been completely removed; JSON is retained only for underlying engine configuration (UI, fonts, colors, keybindings, raw geography) and legacy static data compatibility; and the C++ engine is organized around a strict 4-layer (`L0–L3`) unidirectional architecture built via `CMake + Ninja + CMakePresets.json`.
+# CCB Developer Documentation Hub { .ccb-hero__title }
 
----
+A dual-track documentation portal for Mod authors, engine contributors, and localization collaborators. **Lua Platform v1** (`require("ccb")`, `mod.lua` + `*.data.lua` + `main.lua`) is the sole supported scripting and content-extension API; the C++ engine follows a strict `L0–L3` four-layer architecture built with `CMake + Ninja + CMakePresets.json`.
+{ .ccb-hero__lead }
 
-## 4-Track Navigation
+<div class="ccb-hero__actions" markdown="1">
+[Start Modding Tutorials](mods/index.md){ .ccb-btn .ccb-btn--primary }
+[Browse API Dictionary](api/lua/v1/index.md){ .ccb-btn .ccb-btn--secondary }
+[Getting Started](getting-started/index.md){ .ccb-btn .ccb-btn--secondary }
+</div>
 
-### 🧭 1. Newcomer 3-Track Router
+</section>
 
-Choose the shortest path for your contribution:
+## Choose Your Track
 
-- **Track A: Lua Mod Author (Zero C++ Required)** — Create pure-Lua Mods using `tools/create_lua_mod.py` or a root `main.lua` + optional `mod.lua`, with VS Code / LuaLS `.d.lua` autocomplete and `--check-mods` / `ccb_headless` verification. Start with [First Contribution (3-Track Onboarding)](getting-started/first-contribution.md) or [Lua Platform v1: zero to running](api/lua/v1/overview.md).
-- **Track B: C++ Engine Contributor** — Build `cataclysm-tiles`, `ccb_headless`, and `tests/standalone/` with `CMakePresets.json` + Ninja, following the `L0–L3` layer boundaries and `Responsible human` policy. See [Common contribution tasks](getting-started/common-tasks.md), [Experienced contributor quick index](getting-started/experienced-index.md), and [Core development guide](contributing/core-dev-guide.md).
-- **Track C: Assets, Audio, Shaders & Localization** — Work on Tilesets, Soundpacks, fonts, Gettext `.po` catalogs, and SDL3/SDL_GPU shaders. See [Tileset](resources/tiles.md), [Sound & soundpack](resources/sound.md), [Fonts](resources/fonts.md), [SDL3 shaders](resources/shaders.md), and [Translation workflow](resources/translation.md).
+<div class="ccb-track-grid" markdown="1">
 
----
+<div class="ccb-track-card ccb-track-card--tutorial" markdown="1">
+<span class="ccb-track-badge">Track 1 · Step-by-Step Tutorials</span>
 
-### 🌙 2. Lua Platform v1 Modding & Cookbooks
+### Progressive Guides & Hands-On Tutorials
 
-- [Lua Platform v1: zero to running](api/lua/v1/overview.md): minimal Mod layout, optional `mod.lua` (`ccb.ModDefinition`), SDK setup, and `--check-mods` / `ccb_headless` checks.
-- [Two-Stage Lifecycle & Architecture](api/lua/v1/lifecycle-and-architecture.md): shared ordered `*.data.lua` static VM vs. per-Mod isolated runtime `lua_State`, trusted-code stdlib, generation-checked `GameHandle`, `ccb.state`, and `ccb.tasks`.
+Follow a guided path from setup, your first Lua Mod, declarative content, and runtime scripting to native hooks, dialogue trees, testing, and community contributions.
 
-#### Practical Cookbooks (6 Guides)
+- [Getting Started: Overview, Build & 3-Tier Testing](getting-started/index.md)
+- [Install, Run & Troubleshooting](getting-started/install-and-run.md)
+- [Modding Learning Roadmap](mods/index.md)
+- [Build Your First Mod in 10 Minutes](mods/quickstart.md)
+- [Declarative Content with `.data.lua` & i18n](mods/content-data-lua.md)
+- [Scripting, Persistence & Non-Blocking UI](mods/scripting-and-services.md)
+- [Native Hooks & Event-Driven Modding](mods/native-hooks-and-events.md)
+- [Contributing & `Responsible human` Policy](contributing/responsible-human.md)
+- [Crowdin & `CCB-Translations` Localization Guide](contributing/localization.md)
 
-- [Items, Weapons, Armor, Multi-Pocket Containers, Recipes & Construction](api/lua/v1/cookbook/items-and-recipes.md)
-- [Active Items, Buffs, Mutations, CBMs, Spells & Tasks](api/lua/v1/cookbook/active-items-buffs-and-tasks.md)
-- [Monsters, Special Attacks, Item Groups, Mapgen & Scripted Spawning](api/lua/v1/cookbook/monsters-and-mapgen.md)
-- [Typed NPC Dialogue Trees, Factions, Basecamps & Missions](api/lua/v1/cookbook/dialogue-and-missions.md)
-- [Event Hooks, Interception, State Persistence & Co-op Ownership Rules](api/lua/v1/cookbook/hooks-state-and-coop.md)
-- [CDDA JSON + EOC to CCB Lua Platform v1 Migration Cheat Sheet](api/lua/v1/cookbook/cdda-eoc-migration.md)
+</div>
 
----
+<div class="ccb-track-card ccb-track-card--reference" markdown="1">
+<span class="ccb-track-badge">Track 2 · Reference Dictionary</span>
 
-### 📚 3. Lua Platform v1 7-Volume API Reference
+### Complete Signatures, Hooks & Engine Reference
 
-Generated directly from `ccb_platform_api_v1.json` and `ccb_platform_v1.d.lua`:
+Generated directly from CCB contracts (`ccb_platform_api_v1.json`, `ccb_platform_v1.d.lua`, `ccb_hooks.d.lua`) for fast lookup while writing Mods or engine code.
 
-1. [Entrypoint & Core Types (`require("ccb")`, `ModDefinition`, `GameHandle`)](api/lua/v1/reference/entrypoint-and-core.md)
-2. [Content Builders & Static Definitions (`ccb.content`)](api/lua/v1/reference/content.md)
-3. [Runtime Handlers, Lifecycle Events & Synchronous Hooks (`ccb.runtime`)](api/lua/v1/reference/runtime-and-events.md)
-4. [Domain Services (`ccb.services`)](api/lua/v1/reference/services.md)
-5. [Typed NPC Dialogue System (`ccb.dialogue`)](api/lua/v1/reference/dialogue.md)
-6. [Persistent State, Tasks & Presentation (`ccb.state` / `ccb.tasks` / `ccb.presentation`)](api/lua/v1/reference/state-tasks-presentation.md)
-7. [Complete Class & Function Index](api/lua/v1/reference/class-index.md)
+- [Mod API Dictionary Portal](api/lua/v1/index.md)
+- [Quick Reference & Common Signatures Cheatsheet](api/lua/v1/cheatsheet.md)
+- [Native Hooks & Events Dictionary](api/lua/v1/hooks-reference.md)
+- [Domain Services Reference (`ccb.services`)](api/lua/v1/reference/services.md)
+- [Content Builders Reference (`ccb.content`)](api/lua/v1/reference/content.md)
+- [Complete Class, Alias & Function Index](api/lua/v1/reference/class-index.md)
+- [4-Layer C++ Project Map](architecture/project-map.md)
 
----
+</div>
 
-### ⚙️ 4. 4-Layer C++ Engine, Subsystems, Build & Governance
+</div>
 
-- **4-Layer Architecture & Contracts**: [Project architecture](architecture/overview.md), [Project map](architecture/project-map.md), [Design principles & extension contracts](architecture/design-principles.md), [Core engine lifecycle](architecture/core-engine-lifecycle.md), [Subsystem map](architecture/subsystem-map.md), and [Subsystems deep dive](architecture/subsystems-deep-dive.md).
-- **Core Subsystems Manual**: [Characters & creatures](subsystems/character.md), [Items & pockets](subsystems/items.md), [Map & mapgen](subsystems/map.md), [Combat & damage](subsystems/combat.md), [Finite water & weather](subsystems/water.md), and [Vehicles & parts](subsystems/vehicles.md).
-- **Build, 3-Tier Testing & Underlying JSON**: [Build overview & CMakePresets](build/overview.md), [Validation quickstart](validation/quickstart.md), [Testing strategy](validation/testing.md), [JSON contract overview](json/overview.md) (underlying config & legacy compatibility), and [JSON object types registry](reference/json-object-types.md).
-- **Governance & AI Engineering**: [Responsible human](contributing/responsible-human.md), [AI-assisted development & anti-monolith gates](contributing/ai-assisted-development.md), and [Documentation policy](contributing/documentation-policy.md).
+## Quick Entry by Role
+
+<div class="ccb-role-grid" markdown="1">
+
+<div class="ccb-role-card" markdown="1">
+Player / Newcomer
+{ .ccb-role-card__tag }
+
+### I'm a Player / Newcomer
+
+Learn how CCB is organized, how to run and troubleshoot builds, and where to make your first contribution.
+
+[Getting Started](getting-started/index.md) · [Install & Run](getting-started/install-and-run.md)
+</div>
+
+<div class="ccb-role-card" markdown="1">
+Lua Mod Author
+{ .ccb-role-card__tag }
+
+### I Want to Build a Mod
+
+No C++ compile required: author Mods with `mod.lua`, `*.data.lua`, and `main.lua`, with LuaLS autocomplete and headless tests.
+
+[Quickstart](mods/quickstart.md) · [Debugging & Testing](mods/debugging-and-testing.md)
+</div>
+
+<div class="ccb-role-card" markdown="1">
+API Reader
+{ .ccb-role-card__tag }
+
+### I Want to Look Up an API
+
+Jump straight to `require("ccb")` signatures, `GameHandle`, `CcbResult`, hook payloads, and type definitions.
+
+[Cheatsheet](api/lua/v1/cheatsheet.md) · [Hooks Dictionary](api/lua/v1/hooks-reference.md)
+</div>
+
+<div class="ccb-role-card" markdown="1">
+Engine / Localization
+{ .ccb-role-card__tag }
+
+### I Want to Contribute / Translate
+
+Follow the `L0–L3` architecture wall, fast pre-commit gates, and Crowdin / `CCB-Translations` localization workflow.
+
+[Core Dev Guide](contributing/core-dev-guide.md) · [Localization Guide](contributing/localization.md)
+</div>
+
+</div>
+
+## Engine, Build & Ecosystem
+
+<div class="ccb-section-grid" markdown="1">
+
+<div class="ccb-mini-card" markdown="1">
+
+### Architecture & Subsystems
+
+- [CCB Project Architecture](architecture/overview.md)
+- [Design Principles & Extension Contracts](architecture/design-principles.md)
+- [Subsystem Map](architecture/subsystem-map.md)
+- [Characters](subsystems/character.md) · [Items & Pockets](subsystems/items.md)
+- [Map & Mapgen](subsystems/map.md) · [Combat & Damage](subsystems/combat.md)
+- [Finite Water](subsystems/water.md) · [Vehicles & Parts](subsystems/vehicles.md)
+
+</div>
+
+<div class="ccb-mini-card" markdown="1">
+
+### Build & Validation
+
+- [CMakePresets Build Overview](build/overview.md)
+- [Validation Quickstart](validation/quickstart.md)
+- [3-Tier Testing Strategy](validation/testing.md)
+- [Debugging Guide](validation/debugging.md)
+- [Platform Support Matrix](platforms/matrix.md)
+
+</div>
+
+<div class="ccb-mini-card" markdown="1">
+
+### Operations & Resources
+
+- [Crowdin & Localization](resources/translation.md)
+- [Tilesets](resources/tiles.md) · [Sound & Soundpacks](resources/sound.md)
+- [Fonts](resources/fonts.md) · [SDL3 Shaders](resources/shaders.md)
+- [Packaging](operations/packaging.md) · [Releases](operations/releases.md)
+- [Security & License](governance/security-license.md)
+
+</div>
+
+</div>
+
+<div class="ccb-home-note" markdown="1">
+**Keyboard shortcuts**: press `/` to focus search (bilingual indexing), `Alt+L` to switch to the matching language page, and `Alt+I` to report an issue on the current page.
+</div>

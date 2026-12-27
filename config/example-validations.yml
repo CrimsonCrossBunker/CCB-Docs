@@ -18,28 +18,30 @@ validations:
   json-load:
     description: Repository JSON loading validation
     authority_paths: [Makefile, data/AGENTS.md]
-  json-contract:
-    description: JSON object-type inventory generation, parity, and coverage
-    authority_paths: [tools/json_api, data/reference/json]
-  json-mod-load:
-    description: Real CCB executable validation of a selected mod and its dependencies
-    authority_paths: [src/main.cpp, src/mod_manager.cpp, doc/cataclysm.6]
   lua-mod-load:
     description: Real CCB executable validation that executes selected top-level Lua Mod sources
     authority_paths:
-      - src/lua_platform_loader.cpp
-      - src/game_io.cpp
+      - src/scripting/lua_platform/lua_platform_loader.cpp
+      - src/domains/game/game_io.cpp
+      - src/session/headless_main.cpp
       - src/main.cpp
       - tests/lua_platform_test.cpp
+  lua-headless-verify:
+    description: Headless CCB verification, simulation turns, mod checks, and hook listing via ccb_headless
+    authority_paths:
+      - src/session/headless_main.cpp
+      - src/sim/world/headless_verify_ops.h
+  lua-mod-scaffold:
+    description: Manifest-free Lua Platform v1 Mod scaffolding via tools/create_lua_mod.py
+    authority_paths:
+      - tools/create_lua_mod.py
+      - data/lua/templates/minimal/main.lua
+      - data/lua/templates/complete/main.lua
+  lua-sdk:
+    description: LuaLS IDE SDK initialization, comparison, and diagnostics via tools/lua_api/mod_sdk.py
+    authority_paths:
+      - tools/lua_api/mod_sdk.py
+      - data/lua/types/ccb_platform_v1.d.lua
   lua-contract:
     description: Lua-first Platform declaration, parity, coverage, and build-contract validation
     authority_paths: [data/lua/types/ccb_platform_v1.d.lua, tools/lua_api]
-  lua-docs:
-    description: Retired Lua URL and catalog validation
-    authority_paths: [docs-catalog.yml, scripts/generate_retired_lua_pages.py]
-  legacy-migration:
-    description: Frozen 175-record Markdown migration, permanent stubs, and generated references
-    authority_paths:
-      - config/legacy-migration-v1.yml
-      - scripts/generate_legacy_migration.py
-      - doc/migration/markdown-inventory.yml

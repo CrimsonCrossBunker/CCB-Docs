@@ -38,8 +38,7 @@ include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
 translation_source_fingerprint: bd90ffb606f8c500310ff8f4a9e4fc72798eacc3cdc645e334dea3201ec9d1cf
-prerequisites:
-- compatibility.mods
+prerequisites: []
 depends_on:
 - cpp.save
 redirect_from: []

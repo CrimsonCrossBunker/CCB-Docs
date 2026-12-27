@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e77c34517da8d5d199fd453f4f972d9005b52c7e16379f441ff1106435564646
+translation_source_fingerprint: b99e62bdf41cb0e72865dd70da663dd751e540bba182cc0b2591ef71b1b36b75
 prerequisites:
 - home
 depends_on:
@@ -117,7 +117,7 @@ flowchart TD
 ## 数据、脚本与验证边界
 
 - **Lua Platform v1 是唯一可执行内容与 Mod 语言**：通过 `local ccb = require("ccb")` 接入；先在共享有序虚拟机执行 `*.data.lua` / `ccb.content.*`，再在每个 Mod 独立的受信任 `lua_State` 运行 `main.lua`（见 [Lua Platform v1 总览](../api/lua/v1/overview.md)）。
-- **JSON 退居底层配置与静态兼容数据**：仅保留引擎 UI/字体/颜色/键位/地理参数及遗留静态内容兼容注册（见 [JSON 契约总览](../json/overview.md)）。
+- **JSON 退居底层配置与测试夹具**：仅保留引擎 UI/字体/颜色/键位/地理配置与 `TEST_DATA` 测试夹具；所有新玩法数据均通过 Lua Platform v1 编写。
 - **三层验证与架构门禁**：按 `tests/standalone/`（Tier 1）→ `ccb_headless` 与 Lua 契约测试（Tier 2）→ `cata_test` 核心集成（Tier 3）分级验证（见[测试策略](../validation/testing.md)）。
 
 ```sh

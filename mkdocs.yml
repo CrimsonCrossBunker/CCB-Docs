@@ -11,9 +11,13 @@ theme:
   language: zh
   font: false
   features:
-    - navigation.indexes
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
+    - navigation.indexes
     - navigation.top
+    - toc.follow
+    - search.suggest
     - search.highlight
     - search.share
     - content.code.copy

@@ -36,7 +36,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 349a7f7b769231e70b9b2b7275982033c51fd515d3c2817558a56ceed1a2594f
+translation_source_fingerprint: e85b9ba1dedcdcca998c3e32faf198907e9adc17ffd10f09dbe5c9d43685419b
 prerequisites:
 - cpp.ui
 - cpp.input
@@ -88,9 +88,9 @@ input routes. Every UI change must name which routes were exercised.
 
 | Route | Build/runtime boundary | Evidence to collect |
 | --- | --- | --- |
-| Curses | terminal cells, terminal colors and keyboard | terminal type/size, locale, key path |
+| Curses (frozen/retired) | legacy terminal route; historical reference only, not an active build target | — |
 | SDL3 tiles | SDL3 renderer/GPU shader and recovery path | GPU/backend, artifact format, recovery |
-| Native UI | `ui_adaptor`, `input_context`, curses-compatible windows | resize/redraw and input actions |
+| Native UI | `ui_adaptor`, `input_context` (hosted on SDL3 backend) | resize/redraw and input actions |
 | Lua UI/ImGui | sole Lua Platform v1 and native ImGui integration | Platform v1 contract, actions, native fallback |
 | Android | Java HUD/touch/text input plus SDL3 native runtime | device/API, UI mode, orientation, touch |
 

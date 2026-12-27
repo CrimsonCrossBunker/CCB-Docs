@@ -1,62 +1,80 @@
 schema_version: 1
 source_repository: CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
-verified_at: '2026-12-16'
+source_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 api_contract_path: data/lua/reference/ccb_platform_api_v1.json
 api_schema_path: data/lua/reference/ccb_platform_api_v1.schema.json
 declarations_path: data/lua/types/ccb_platform_v1.d.lua
+hooks_declarations_path: data/lua/types/ccb_hooks.d.lua
+hooks_source_path: data/lua/ccb_hooks.lua
+hooks_specs_path: src/scripting/lua_platform/rt_hooks/hook_specs.cpp
+hooks_registry_path: src/scripting/lua_platform/hook_registry.cpp
+hooks_registry_header_path: src/scripting/lua_platform/hook_registry.h
+hooks_std_paths:
+  - data/lua/std/table.lua
+  - data/lua/std/math.lua
+  - data/lua/std/variables.lua
+  - data/lua/std/task_migrations.lua
 generator: scripts/generate_lua_platform_v1_reference.py
 api_version: '1'
 nav_sections:
-  zh_CN: Lua Platform v1 API 参考
-  en: Lua Platform v1 API Reference
+  zh_CN: Mod API 字典
+  en: Mod API Dictionary
+hooks_page:
+  id: api.lua.v1.hooks-reference
+  slug: hooks-reference
+  path: api/lua/v1/hooks-reference.md
+  order: 102
+  title:
+    zh_CN: 原生 Hooks 与事件字典 (ccb_hooks)
+    en: Native Hooks & Events Dictionary (ccb_hooks)
 volumes:
   - id: api.lua.v1.reference.entrypoint-and-core
     slug: entrypoint-and-core
     path: api/lua/v1/reference/entrypoint-and-core.md
-    order: 20
+    order: 112
     title:
-      zh_CN: Lua Platform v1：入口与核心类型
-      en: 'Lua Platform v1: Entrypoint and Core Types'
+      zh_CN: 入口与核心类型
+      en: Entrypoint and Core Types
   - id: api.lua.v1.reference.content
     slug: content
     path: api/lua/v1/reference/content.md
-    order: 21
+    order: 113
     title:
-      zh_CN: Lua Platform v1：内容定义与构建器 (ccb.content)
-      en: 'Lua Platform v1: Content Definitions and Builders (ccb.content)'
+      zh_CN: 内容定义与构建器 (ccb.content)
+      en: Content Definitions and Builders (ccb.content)
   - id: api.lua.v1.reference.runtime-and-events
     slug: runtime-and-events
     path: api/lua/v1/reference/runtime-and-events.md
-    order: 22
+    order: 114
     title:
-      zh_CN: Lua Platform v1：运行时与事件钩子 (ccb.runtime)
-      en: 'Lua Platform v1: Runtime and Event Hooks (ccb.runtime)'
+      zh_CN: 运行时与事件载荷 (ccb.runtime)
+      en: Runtime and Event Payloads (ccb.runtime)
   - id: api.lua.v1.reference.services
     slug: services
     path: api/lua/v1/reference/services.md
-    order: 23
+    order: 115
     title:
-      zh_CN: Lua Platform v1：领域服务接口 (ccb.services)
-      en: 'Lua Platform v1: Domain Services (ccb.services)'
+      zh_CN: 领域服务接口 (ccb.services)
+      en: Domain Services (ccb.services)
   - id: api.lua.v1.reference.dialogue
     slug: dialogue
     path: api/lua/v1/reference/dialogue.md
-    order: 24
+    order: 116
     title:
-      zh_CN: Lua Platform v1：NPC 对话系统 (ccb.dialogue)
-      en: 'Lua Platform v1: NPC Dialogue System (ccb.dialogue)'
+      zh_CN: NPC 对话系统 (ccb.dialogue)
+      en: NPC Dialogue System (ccb.dialogue)
   - id: api.lua.v1.reference.state-tasks-presentation
     slug: state-tasks-presentation
     path: api/lua/v1/reference/state-tasks-presentation.md
-    order: 25
+    order: 117
     title:
-      zh_CN: Lua Platform v1：状态、任务与界面表现
-      en: 'Lua Platform v1: State, Tasks, and Presentation'
+      zh_CN: 状态、任务与界面表现
+      en: State, Tasks, and Presentation
   - id: api.lua.v1.reference.class-index
     slug: class-index
     path: api/lua/v1/reference/class-index.md
-    order: 26
+    order: 118
     title:
-      zh_CN: Lua Platform v1：完整类与函数索引
-      en: 'Lua Platform v1: Complete Class and Function Index'
+      zh_CN: 完整类、函数与 A–Z 索引
+      en: Complete Class, Function & A–Z Index

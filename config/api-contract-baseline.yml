@@ -4,9 +4,6 @@ updated_by: null
 updated_at: null
 contracts:
   lua-platform-v1: null
-  json-object-types: null
-  eoc-conditions: null
-  eoc-effects: null
 notes:
   - Baselines remain null until the corresponding generated contract lands on CCB master.
   - Scheduled automation reports drift but never updates this file or opens an empty PR.

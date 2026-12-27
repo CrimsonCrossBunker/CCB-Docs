@@ -41,7 +41,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2d137bda841af36bd93864dac6c6e1ed6efb8eef76c127fcd4ca5fd50d1020be
+translation_source_fingerprint: 9f06f540b926188e4c8d386bab431e979c469d0fe150db7ad411e1da1a9e512e
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -86,6 +86,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 # Lua Platform v1：从零到运行
 
 CCB 当前只支持 **Lua Platform v1**（`require("ccb")`）。旧的 Lua API v5、`game.*` 全局表、能力权限清单、JSON Manifest（`modinfo.json`）与 EOC（`effect_on_condition`）已全部移除，请勿照旧教程编写新 Mod。
+
+> 查签名请进 **[Mod API 字典首页](index.md)** · **[快速速查表](cheatsheet.md)** · **[原生 Hooks 与事件字典](hooks-reference.md)**；从零上手请进 **[Mod 开发学习路线图](../../../mods/index.md)**。
 
 ---
 

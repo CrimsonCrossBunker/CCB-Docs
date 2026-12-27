@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 14e660250e730d64aebabb110fc3d1a74e23ae94c705bcb34374b794001e8ef1
+translation_source_fingerprint: 43781dcc3af0bd33dc20fa0666466e5efedbe64d5b5ae5a12aded71694b6862d
 prerequisites:
 - validation.debugging
 - platforms.matrix
@@ -78,8 +78,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ## 最小报告
 
 - 准确 CCB commit、tag/release URL，以及 binary 是否本地重编；
-- OS/version、architecture 或 Android ABI/API/device、compiler/build type、curses/tiles、
-  SDL2/SDL3、sound、localization、Lua UI 与 sanitizer/backtrace setting；
+- OS/version、architecture 或 Android ABI/API/device、compiler/build type、tiles/headless（`CURSES` 已冻结/退役）、
+  SDL3、sound、localization、Lua UI 与 sanitizer/backtrace setting；
 - active Mod/相关配置、复现步骤、预期/实际结果；
 - 首个 error 及上下文 debug log，可得的 stack trace/tombstone/minidump；
 - 新 world 是否复现、是否需要 save，以及 consent/redaction 说明。

@@ -41,7 +41,7 @@ include_in_search: false
 include_in_ai_index: false
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e8b0038844e89009ee18be20605c85e55b3a7694f20777597de133e4318495c8
+translation_source_fingerprint: 46a03508bdb5cc73e6dc4d5d9d4febde52ef498002216cd40fe499595615c2da
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -102,7 +102,7 @@ This page records the native changes from CCB #996. Combined acceptance has comp
 
 Door operations use saveable activities, including the contextual menu. Network prediction and server acknowledgement can execute the same checked activity synchronously. Costs belong to the actual actor; this path does not replace their existing activity or debit the local avatar for a remote actor. Opening location and vehicle ownership checks also use that actor.
 
-Marloss/Mycus retains four established item callbacks and stable EOC IDs. Regional NPC multipliers scale CCB's existing frequency setting. New events append to the existing enum rather than renumbering it. Startup decomposition retains multiplayer, replay, Android and conditional Mod loading.
+Marloss/Mycus retains four established item callbacks and stable IDs (subsequently transitioned fully to Lua Platform v1 with EOC retired). Regional NPC multipliers scale CCB's existing frequency setting. New events append to the existing enum rather than renumbering it. Startup decomposition retains multiplayer, replay, Android and conditional Mod loading.
 
 Source and generated inventories define weather, ravine terrain, equipment capacity and effect-condition contracts. Platform v1 remains the only Lua authoring entry point. Native primitive availability is not a claim that its full Lua selector or gameplay migration is complete.
 

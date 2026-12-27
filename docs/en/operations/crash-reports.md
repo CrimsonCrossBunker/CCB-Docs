@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 14e660250e730d64aebabb110fc3d1a74e23ae94c705bcb34374b794001e8ef1
+translation_source_fingerprint: 43781dcc3af0bd33dc20fa0666466e5efedbe64d5b5ae5a12aded71694b6862d
 prerequisites:
 - validation.debugging
 - platforms.matrix
@@ -79,8 +79,8 @@ not a stack trace.
 ## Minimum report
 
 - exact CCB commit, tag/release URL, and whether the binary was locally rebuilt;
-- OS/version, architecture or Android ABI/API/device, compiler/build type, curses/tiles,
-  SDL2/SDL3, sound, localization, Lua UI, and sanitizer/backtrace settings;
+- OS/version, architecture or Android ABI/API/device, compiler/build type, tiles/headless (`CURSES` frozen/retired),
+  SDL3, sound, localization, Lua UI, and sanitizer/backtrace settings;
 - active mods and relevant configuration, reproduction steps, expected/actual result;
 - first error plus surrounding debug log; stack trace/tombstone/minidump when available;
 - whether a new world reproduces, whether a save is required, and consent/redaction notes.

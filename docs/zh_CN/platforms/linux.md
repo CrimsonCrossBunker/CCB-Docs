@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b35fb53e6d6883e1d78329e7096e78927b197bb182ae3e67c465c9066ce61458
+translation_source_fingerprint: d079243182538c5ba80e3da2f1468cedccb3bc50b093938b1434a9db3f563dae
 prerequisites:
 - platforms.matrix
 - build.overview
@@ -86,20 +86,18 @@ localization、sound、test、sanitizer 与 build type 才有意义。
 ## 权威入口
 
 - `Makefile` 定义原生 Make feature switch 与验证 target。
-- `CMakePresets.json` 定义 `linux-x64`、`linux-tiles-sounds-x64` 和 vcpkg 变体。
+- `CMakePresets.json` 定义日常 preset `dev-fast`、`dev-headless`、`dev-tests`，以及 CI 对齐的 `linux-tiles-sounds-x64` 和 vcpkg 变体（旧终端 `linux-x64` / `CURSES` 已冻结/退役）。
 - `.github/workflows/matrix.yml` 记录当前 CI 实际覆盖的组合。
 - `doc/c++/COMPILING.md` 可提供背景；与以上构建文件冲突时以构建文件为准。
 
 ## 受支持路径
 
-最小 CMake 路径是 curses、启用本地化与测试的 `linux-x64` preset；
-`linux-tiles-sounds-x64` 增加图形与音频依赖面。原生 Make 通过 `TILES`、`SOUND`、
-`SDL3`、`LOCALIZE`、`TESTS`、compiler、sanitizer 与 release flag 表达相同维度。
+日常开发推荐使用 `dev-fast`（SDL3 图形客户端 `cataclysm-tiles`）、`dev-headless`（零 UI 纯模拟 `ccb_headless` + `tests/standalone`）与 `dev-tests`（`cata_test-tiles`）；CI 对齐使用 `linux-tiles-sounds-x64`（`CURSES`/`ImTui` 已冻结/退役，不推荐用于新开发）。原生 Make 仅保留用于既有 `matrix.yml` CI 矩阵。
 
 ```sh
 cmake --list-presets
-cmake --preset linux-x64
-cmake --build --preset linux-x64
+cmake --preset dev-headless && cmake --build --preset dev-headless
+cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
 聚焦原生测试遵循根 AGENTS 和 test matrix，不要复制大型 release 命令：
@@ -111,7 +109,7 @@ make -j2 tests
 
 ## 验证与产物
 
-报告 distribution、architecture、compiler/version、Make/CMake、preset/flag、curses/tiles、
+报告 distribution、architecture、compiler/version、Make/CMake、preset/flag、tiles/headless（`CURSES` 已退役）、
 SDL3 SDK 版本、sound、localization、sanitizer 和准确 test filter。build directory、
 `compile_commands.json`、profiler capture 与 symbol database 是本地/CI artifact，不是要
 提交的源码。
@@ -120,5 +118,5 @@ SDL3 SDK 版本、sound、localization、sanitizer 和准确 test filter。build
 
 Linux 通过不能证明 Windows 或 Android 已验收。图形构建统一使用 SDL3，并需要
 编译后的 shader artifact。`TILES=1 SDL3=0` 和 `TILES=ON USE_SDL3=OFF` 会报错；
-终端构建和仅本地化目标不查询 SDL 依赖。旧包管理命令容易过时，应按 configure 输出
+无头模拟构建（`dev-headless`）和仅本地化目标不查询 SDL 依赖。旧包管理命令容易过时，应按 configure 输出
 与已验证构建配置诊断。

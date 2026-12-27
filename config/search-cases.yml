@@ -3,11 +3,11 @@ cases:
   - id: zh-current-lua
     language: zh_CN
     query: Lua Platform v1
-    expected_location: api/lua/v1/overview/
+    expected_location: api/lua/v1/
   - id: en-current-lua
     language: en
     query: Lua Platform v1
-    expected_location: api/lua/v1/overview/
+    expected_location: api/lua/v1/
   - id: zh-project-map
     language: zh_CN
     query: 项目地图

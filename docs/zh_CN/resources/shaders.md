@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6616d6bb941cc68640f4b48bfc40e9fbf57fd2aae91e0274f24bbdca417869d7
+translation_source_fingerprint: 72dc5db230f6d2d8cf52b1ab600d4b06adb7fbf711e219044830555c923809d2
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -105,7 +105,7 @@ recovery 安全释放并重建 shader/render-state resource。
 
 编译所有请求 format、保留 generator log、运行 SDL3 shader CI lane，在代表性 Vulkan/
 D3D12/Metal backend 启动，覆盖各视觉 variant 与 renderer recovery，并比较受控 screenshot。
-SDL2 不能验证本 pipeline。
+SDL3 是 CCB 唯一的桌面图形与 shader 后端（`SDL2` 已移除）。
 
 ## 性能与兼容
 

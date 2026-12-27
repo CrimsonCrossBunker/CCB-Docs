@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d759f841a8e8f174ae8a4820487c8073ccda3010120bb90a008ed86465bf2003
+translation_source_fingerprint: 31d184c23dcb2b97cb3964e24a6ec3ac539cdfa865ecdd4e75f899c004979926
 prerequisites:
 - platforms.windows
 depends_on: []
@@ -94,8 +94,7 @@ ctest --preset windows-tiles-sounds-x64-msvc
 ```
 
 `build-scripts/MSVC.cmake`、`build-scripts/windows-tiles-sounds-x64-msvc.cmake`、vcpkg
-manifest/triplet 与 `CMakePresets.json` 共同定义路径。较小的 `windows-x64-msvc` 覆盖
-curses/test 配置。
+manifest/triplet 与 `CMakePresets.json` 共同定义主路径（旧终端 `windows-x64-msvc` / `CURSES` 已冻结/退役，不推荐用于日常开发）。
 
 ## CI 对齐
 
@@ -106,7 +105,7 @@ Studio 版本、vcpkg commit/triplet、translation artifact、ccache wrapper、s
 ## Feature 与 configuration 边界
 
 `Release`、`Debug`、`RelWithDebInfo` artifact 要分开。图形项目选择 vcpkg SDL3
-feature 和 `UseSDL3=true`，关闭此后端会报错；仍保留 curses 项目。Windows 安装包
+feature 和 `UseSDL3=true`，关闭此后端会报错（`SDL2` 已移除，终端 `CURSES` 项目已冻结/退役）。Windows 安装包
 随主程序包含所需 mpg123 DLL 与 copyright。PDB 必须与发生 crash 的准确 binary 和
 commit 匹配。
 

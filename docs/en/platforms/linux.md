@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b35fb53e6d6883e1d78329e7096e78927b197bb182ae3e67c465c9066ce61458
+translation_source_fingerprint: d079243182538c5ba80e3da2f1468cedccb3bc50b093938b1434a9db3f563dae
 prerequisites:
 - platforms.matrix
 - build.overview
@@ -86,22 +86,19 @@ with its compiler, frontend, SDL version, localization, sound, tests, sanitizer,
 ## Authoritative entry points
 
 - `Makefile` defines the native Make feature switches and validation targets.
-- `CMakePresets.json` defines `linux-x64`, `linux-tiles-sounds-x64`, and the vcpkg variant.
+- `CMakePresets.json` defines daily presets `dev-fast`, `dev-headless`, and `dev-tests`, plus CI-aligned `linux-tiles-sounds-x64` and its vcpkg variant (legacy terminal `linux-x64` / `CURSES` is frozen/retired).
 - `.github/workflows/matrix.yml` records the combinations exercised by current CI.
 - `doc/c++/COMPILING.md` is useful background; when it conflicts with the files above, the
   build files win.
 
 ## Supported routes
 
-The smallest CMake route is the curses, localized, test-enabled `linux-x64` preset. The
-`linux-tiles-sounds-x64` preset adds the graphics and audio dependency surface. Native Make
-builds expose the same concerns through `TILES`, `SOUND`, `SDL3`, `LOCALIZE`, `TESTS`, compiler,
-sanitizer, and release flags.
+Recommended daily CMake presets are `dev-fast` (SDL3 `cataclysm-tiles`), `dev-headless` (zero-UI `ccb_headless` + `tests/standalone`), and `dev-tests` (`cata_test-tiles`); use `linux-tiles-sounds-x64` for CI parity (`CURSES`/`ImTui` are frozen/retired and not recommended). Legacy Make remains only for existing `matrix.yml` CI jobs.
 
 ```sh
 cmake --list-presets
-cmake --preset linux-x64
-cmake --build --preset linux-x64
+cmake --preset dev-headless && cmake --build --preset dev-headless
+cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
 For a focused native test route, follow the root AGENTS and test matrix rather than copying a
@@ -114,8 +111,8 @@ make -j2 tests
 
 ## Validation and artifacts
 
-Report distribution, architecture, compiler/version, Make or CMake, preset/flags, curses or
-tiles, SDL3 SDK version, sound, localization, sanitizer, and the exact test filter. Build directories,
+Report distribution, architecture, compiler/version, Make or CMake, preset/flags, tiles or
+headless (`CURSES` retired), SDL3 SDK version, sound, localization, sanitizer, and the exact test filter. Build directories,
 `compile_commands.json`, profiler captures, and symbol databases are local or CI artifacts, not
 source files to commit.
 
@@ -123,5 +120,5 @@ source files to commit.
 
 Do not infer Windows or Android acceptance from Linux. Every graphical build uses SDL3
 and requires compiled shader artifacts. `TILES=1 SDL3=0` and `TILES=ON USE_SDL3=OFF`
-are rejected; terminal builds and localization-only targets do not query SDL. Package-manager
+are rejected; headless simulation builds (`dev-headless`) and localization-only targets do not query SDL. Package-manager
 commands in legacy prose age quickly, so use configure output and the verified build configuration.

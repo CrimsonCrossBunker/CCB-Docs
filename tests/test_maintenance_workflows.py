@@ -121,7 +121,7 @@ class MaintenanceWorkflowTests(unittest.TestCase):
         )
         self.assertNotIn('--github-token "${{ github.token }}"', source)
 
-    def test_runtime_example_workflow_builds_headless_and_loads_both_examples(self) -> None:
+    def test_runtime_example_workflow_builds_headless_and_loads_lua_example(self) -> None:
         self.assertEqual(validate_runtime_example_workflow(), [])
 
     def test_runtime_example_policy_rejects_the_interactive_curses_backend(self) -> None:

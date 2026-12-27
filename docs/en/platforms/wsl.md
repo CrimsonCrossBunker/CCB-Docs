@@ -31,7 +31,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0a36c080292216c43bf7099099a3ef9650b42506f28e6cc3ead4c14cbaa6e1d9
+translation_source_fingerprint: bd3cce0a4a87fad35d3eeb095329d3985b4384c5faebd8b1d5fb5b16f6d1c728
 prerequisites:
 - platforms.linux
 - platforms.windows
@@ -86,13 +86,13 @@ Use the Linux contracts from `Makefile` or `CMakePresets.json`, not a Windows pr
 
 ```sh
 cmake --list-presets
-cmake --preset linux-x64
-cmake --build --preset linux-x64
+cmake --preset dev-headless && cmake --build --preset dev-headless
+cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
 For tiles, sound, or a launched game, separately document WSL version, graphics integration,
-display/audio environment, GPU/driver path, and SDL version. A successful headless curses test
-does not validate those layers.
+display/audio environment, GPU/driver path, and SDL3 version. A successful headless simulation test
+(`ccb_headless` / `tests/standalone`) does not validate those graphics and audio layers.
 
 ## Validation boundary
 

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 6616d6bb941cc68640f4b48bfc40e9fbf57fd2aae91e0274f24bbdca417869d7
+translation_source_fingerprint: 72dc5db230f6d2d8cf52b1ab600d4b06adb7fbf711e219044830555c923809d2
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -107,7 +107,7 @@ logs; renderer recovery releases and recreates shader/render-state resources saf
 
 Compile every requested format, preserve generator logs, run the SDL3 shader CI lane, launch on
 representative Vulkan/D3D12/Metal backends, exercise each visual variant and renderer recovery,
-and compare a controlled screenshot. SDL2 does not validate this pipeline.
+and compare a controlled screenshot. SDL3 is the sole desktop graphics and shader backend (`SDL2` has been removed).
 
 ## Performance and compatibility
 

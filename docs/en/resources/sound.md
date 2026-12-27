@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 42715b3663d7e72ab93813b14b8d1d37b2126d3889b073c471ed6d67477145c0
+translation_source_fingerprint: 2fdbeb17854bd1a16140a2ce7e58ee04b53a81f8c6fc01e91d8a1a2f636e41e2
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -83,7 +83,7 @@ variants to files, playlists, channels, attenuation, and SDL playback.
 ## Authoritative paths
 
 - `src/sounds.*` defines gameplay sound categories and event processing.
-- `src/sound_backend.h` and SDL2/SDL3 backend implementations define device/sample behavior.
+- `src/legacy_frontends/audio/sound_backend.h` and the sole SDL3 backend (`sound_backend_sdl3.cpp`) define device/sample behavior (`SDL2` has been removed).
 - `src/sdlsound.*` coordinates initialization, soundset loading, music, and shutdown.
 - `doc/SOUNDPACKS.md` describes pack metadata and JSON; `data/sound/Menu_Sound_Test/` is a small
   checked example/fixture.
@@ -104,7 +104,7 @@ never hard-code an absolute local audio path.
 
 Validate soundpack JSON and referenced files, exact and fallback variants, playlists, loop/fade,
 channel/group behavior, indoor/night/season choices, angle/volume, missing sample diagnostics,
-device init failure, SDL2/SDL3, and a no-sound build. Use the sound backend tests where applicable.
+device init failure, SDL3, and a no-sound build. Use the sound backend tests where applicable.
 
 ## Performance and packaging
 

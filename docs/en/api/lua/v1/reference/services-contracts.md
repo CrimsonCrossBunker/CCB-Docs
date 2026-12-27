@@ -44,7 +44,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: be6b5d4603f87952bac69709b2bb6896365eee856207a12ddd026496ebf1876a
+translation_source_fingerprint: e5415fecf5f7a5f02891885b7145f9985fd27916e352c7dc0f4c3a9d4f463d9d
 prerequisites:
 - api.lua.platform-v1.overview
 - api.lua.v1.reference.services
@@ -96,7 +96,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 This reference documents the calibrated Lua-first Platform v1 (`require("ccb")`) service surface, bare-return versus `CcbResult` return-envelope conventions, expanded `Options` / `Snapshot` schemas, Stage E handle & dialogue updates, and the permanent dual-source method-level reflection gates.
 
-> **Generated Reference Sync Note**: After regenerating `data/lua/reference/ccb_platform_native_inventory.json`, `ccb_platform_api_v1.json`, and `ccb_platform_api_v1_coverage.json`, re-run `CCB-Docs`'s `scripts/generate_lua_platform_v1_reference.py` so the auto-generated `reference/{services,dialogue,content,entrypoint-and-core,class-index}.md` volumes reflect all **1,471** classes, **2,072** functions, **1,392** `ccb.*` table functions, and **183** usertypes (**1,178** bound non-metamethod members).
+> **Generated Reference Sync Note**: After regenerating `data/lua/reference/ccb_platform_native_inventory.json`, `ccb_platform_api_v1.json`, and `ccb_platform_api_v1_coverage.json`, re-run `CCB-Docs`'s `scripts/generate_lua_platform_v1_reference.py` so the auto-generated `reference/{entrypoint-and-core,content,runtime-and-events,services,dialogue,state-tasks-presentation,class-index}.md` volumes and [Native Hooks & Events Dictionary](../hooks-reference.md) reflect all **1,494** classes, **2,098** functions, and **183** native export roots (**411** registration files).
 
 ## 1. Dual-Source Method-Level Reflection Parity
 

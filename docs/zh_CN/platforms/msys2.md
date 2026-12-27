@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 438403074a5c48398e9616f9de1eb24d61926e32f53d1b27425896490302d2dd
+translation_source_fingerprint: 71eaeba5ecf8d18c0806cebcc65ffab9a902b2ffb78b55c8050d602d99ec2f31
 prerequisites:
 - platforms.windows
 depends_on: []
@@ -99,7 +99,7 @@ binary，并在不依赖开发 `PATH` 的环境检查打包 DLL 集合。
 
 启用 SDL3 图形构建时，shader 编译还需要 `glslangValidator`。安装
 `mingw-w64-ucrt-x86_64-glslang`，并确认 UCRT64 shell 的 `PATH` 能找到该工具。
-SDL3 图片、字体和声音依赖同样来自 UCRT64 包；curses 配置不需要 shader 工具。
+SDL3 图片、字体和声音依赖同样来自 UCRT64 包（终端 `CURSES` 构建已冻结/退役，主力预设为 `windows-tiles-sounds-x64` 或 `windows-dev-fast`）。
 
 ```sh
 command -v gcc g++ glslangValidator

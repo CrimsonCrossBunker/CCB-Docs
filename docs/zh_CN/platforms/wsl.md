@@ -31,7 +31,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0a36c080292216c43bf7099099a3ef9650b42506f28e6cc3ead4c14cbaa6e1d9
+translation_source_fingerprint: bd3cce0a4a87fad35d3eeb095329d3985b4384c5faebd8b1d5fb5b16f6d1c728
 prerequisites:
 - platforms.linux
 - platforms.windows
@@ -84,12 +84,12 @@ executable bit、file watching 与 path translation 都可能改变故障形态�
 
 ```sh
 cmake --list-presets
-cmake --preset linux-x64
-cmake --build --preset linux-x64
+cmake --preset dev-headless && cmake --build --preset dev-headless
+cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
 tiles、sound 或实际启动游戏还要分别说明 WSL version、graphics integration、display/audio
-environment、GPU/driver path 与 SDL 版本。headless curses test 通过不能验证这些层。
+environment、GPU/driver path 与 SDL3 版本。纯无头模拟测试（`ccb_headless` / `tests/standalone`）通过不能验证这些图形与音频层。
 
 ## 验证边界
 

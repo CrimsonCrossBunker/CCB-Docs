@@ -32,7 +32,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8922eb552ca0384525d024eece39f14ecebad1dd58fdc11c423803d33708d1e1
+translation_source_fingerprint: c18db8fdc5eb45476448f63cc406b33e8c880761c6c63150875237d84711e8ef
 prerequisites:
 - platforms.ui
 depends_on:
@@ -94,7 +94,7 @@ metric、coverage、package size 与 attribution。
 
 测试拉丁、简繁中文、combining mark、wide character、symbol、fallback、line drawing、
 窄 UI、map/overmap alignment、DPI/scaling、hinting mode 与 renderer reset。texture lifecycle
-不同处要覆盖 SDL2/SDL3。
+变化统一在 **SDL3** 上验证（`SDL2` 已移除）。
 
 ## 性能与所有权
 

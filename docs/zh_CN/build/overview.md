@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a4112f41cc7e61d29520b7bf39939e47880b7533e22d30efca1be79d150d6784
+translation_source_fingerprint: 1d5aa950f523a4ac1bccebe75beda897090ab4c2e044d7d28542caf84c8ee2cb
 prerequisites:
 - architecture.project-map
 depends_on:
@@ -93,7 +93,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # 构建 CCB（CMake + Ninja + CMakePresets）
 
-**`CMake + Ninja + CMakePresets.json` 是 CCB 唯一的权威构建系统。** 传统 `Makefile`、Windows `.vcxproj` 工程文件以及终端 `CURSES` / `ImTui` 前端已进入冻结/退役状态；桌面图形版统一基于 **SDL3 >= 3.4.0** 构建，纯模拟与自动化验证统一构建 **`ccb_sim`**、**`ccb_headless`** 与 **`tests/standalone`**。
+**`CMake + Ninja + CMakePresets.json` 是 CCB 的主权威构建系统（覆盖本地、无头与 Android）。** 传统 `Makefile` 仅保留用于既有 Linux/macOS/MSYS2 CI 矩阵（`matrix.yml`），Windows `.vcxproj` 工程通过 `tools/agent/sync_msvc_vcxproj.py` 同步（`msvc-full-features.yml`）；终端 `CURSES` / `ImTui` 前端已冻结/退役。桌面图形版统一基于 **SDL3 >= 3.4.0** 构建，纯模拟与自动化验证统一构建 **`ccb_sim`**、**`ccb_headless`** 与 **`tests/standalone`**。
 
 ## 构建目标分层
 
@@ -112,12 +112,17 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 | 平台与场景 | Preset 名称 | 生成器 / 说明 |
 | --- | --- | --- |
+| Linux 日常图形开发 | `dev-fast` | `Ninja`，`cataclysm-tiles`（`TILES=ON SOUND=ON` + PCH + Fast Linker） |
+| Linux 日常纯模拟与单测 | `dev-headless` | `Ninja`，`ccb_headless` + `tests/standalone`（零 UI） |
+| Linux 日常 Catch2 测试 | `dev-tests` | `Ninja`，`cata_test-tiles`（`TILES=ON TESTS=ON`） |
 | Linux（SDL3 + 音频 + 测试） | `linux-tiles-sounds-x64` | `Ninja Multi-Config`，`TILES=True SOUND=True CURSES=False TESTS=True` |
 | Linux + vcpkg | `linux-tiles-sounds-x64-vcpkg` | 继承 `linux-tiles-sounds-x64`，接入 `$VCPKG_ROOT` |
-| Linux 过渡终端（已冻结） | `linux-x64` | `Ninja Multi-Config`，仅作遗留兼容观察 |
+| macOS / Windows 日常开发 | `macos-dev-fast` / `windows-dev-fast` | `Ninja`，`cataclysm-tiles`（`TILES=ON SOUND=ON` + PCH） |
 | Windows MSYS2（SDL3 + 音频） | `windows-tiles-sounds-x64` | `Ninja Multi-Config`，静态链接 MinGW64 |
 | Windows MSVC / ClangCL | `windows-tiles-sounds-x64-msvc` / `windows-tiles-sounds-x64-clang-cl` | Visual Studio / ClangCL + `vcpkg` |
 | Android | `android/gradlew` + `android/app/jni/CMakeLists.txt` | Android SDK/NDK Gradle 构建 |
+
+> 传统终端 `linux-x64` / `CURSES` preset 已冻结/退役，不推荐用于日常开发。
 
 ## 常用构建与验证命令
 

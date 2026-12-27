@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: e77c34517da8d5d199fd453f4f972d9005b52c7e16379f441ff1106435564646
+translation_source_fingerprint: b99e62bdf41cb0e72865dd70da663dd751e540bba182cc0b2591ef71b1b36b75
 prerequisites:
 - home
 depends_on:
@@ -117,7 +117,7 @@ Every new engine capability or domain change is governed by four contracts (deta
 ## Data, Scripting, and Verification Boundaries
 
 - **Lua Platform v1 is the sole executable content language**: Mods import `local ccb = require("ccb")`, register static definitions in `*.data.lua` via `ccb.content.*`, and run behavioral logic in isolated per-mod trusted `lua_State` instances (see [Lua Platform v1 Overview](../api/lua/v1/overview.md)).
-- **JSON is reserved for engine configs and passive static compatibility**: Used only for UI/font/color/keybinding/geography configuration and legacy passive static data (see [JSON Contract Overview](../json/overview.md)).
+- **JSON is reserved for engine configs and test fixtures**: Used only for UI/font/color/keybinding/geography configuration and `TEST_DATA` fixtures; all new gameplay data uses Lua Platform v1.
 - **3-Tier Verification & Architecture Gates**: Validate via Tier 1 `tests/standalone/` -> Tier 2 `ccb_headless` & Lua contract tests -> Tier 3 `cata_test` core integration (see [Testing Strategy](../validation/testing.md)).
 
 ```sh

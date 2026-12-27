@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cad899d09e63f516cbb1afb80a6ab05a2dc709c2ec8ef396ce4c6477a8e8e8a8
+translation_source_fingerprint: 068c50a2c8ecd72c1fa95e0cb7a2f0be5d5cac2483899d1c2f01b46b309c35df
 prerequisites:
 - cpp.creatures
 depends_on: []
@@ -88,7 +88,7 @@ Immutable `effect_type` definitions live in static registries. Each `Creature` (
 
 ## Dependencies
 
-Depends on static IDs, body parts, damage/stat modifiers, `event_bus`, `WorldMutationLog`, immunity checks, and per-turn processing. **EOC has been removed**; scripted reactions use Lua Platform v1 events (`game:character_gains_effect`) and `ccb.tasks`.
+Depends on static IDs, body parts, damage/stat modifiers, `event_bus`, `WorldMutationLog`, immunity checks, and per-turn processing. **EOC has been removed**; scripted reactions use the Lua Platform v1 event `"game:character_gains_effect"` and `ccb.tasks`.
 
 ## Lifecycle
 

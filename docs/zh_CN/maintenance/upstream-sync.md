@@ -35,9 +35,7 @@ translation_stale_since: null
 translation_source_fingerprint: 4cfe5388fb159aa80d7f1ff9b0147cf47288766e60ba85f88cacc1fbafd60b83
 prerequisites:
 - getting-started.experienced-index
-depends_on:
-- compatibility.save
-- compatibility.mods
+depends_on: []
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0

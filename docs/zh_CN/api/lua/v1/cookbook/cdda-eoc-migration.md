@@ -41,8 +41,7 @@ translation_stale_since: null
 translation_source_fingerprint: 001b893a9413463a14bab563f0aec555feffdf4839f13469fdebeabc75cf9b1a
 prerequisites:
 - api.lua.platform-v1.overview
-depends_on:
-- json.overview
+depends_on: []
 redirect_from: []
 supersedes: []
 license: CC-BY-SA-3.0

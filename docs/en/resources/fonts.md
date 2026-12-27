@@ -32,7 +32,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 8922eb552ca0384525d024eece39f14ecebad1dd58fdc11c423803d33708d1e1
+translation_source_fingerprint: c18db8fdc5eb45476448f63cc406b33e8c880761c6c63150875237d84711e8ef
 prerequisites:
 - platforms.ui
 depends_on:
@@ -96,7 +96,7 @@ font file under the same name without reviewing metrics, coverage, package size,
 
 Test Latin, Simplified/Traditional Chinese, combining marks, wide characters, symbols, fallback,
 line drawing, narrow UI, map/overmap alignment, DPI/scaling, hinting modes, and renderer reset.
-Check both SDL2 and SDL3 where texture lifecycle differs.
+Verify texture lifecycle changes on **SDL3** (`SDL2` has been removed).
 
 ## Performance and ownership
 

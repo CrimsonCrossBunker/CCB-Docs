@@ -31,7 +31,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a517c91c633dea4acc9e1d492c333d8f5be8b148ab981b63ac2b46b1d72db68b
+translation_source_fingerprint: aa8a5894a151ee7b33547111c1a67dcc2f76beb3da7f649321cadcbcd3bda7d8
 prerequisites:
 - platforms.matrix
 - validation.testing
@@ -87,8 +87,8 @@ and uploads.
 
 ## Reproducible inputs
 
-Record source commit/tag, toolchain and dependency revisions, feature flags (curses/tiles,
-SDL2/SDL3, sound, localization, Lua), architecture/ABI, build type, translation artifact, shader
+Record source commit/tag, toolchain and dependency revisions, feature flags (tiles/headless, `CURSES` retired,
+SDL3, sound, localization, Lua), architecture/ABI, build type, translation artifact, shader
 artifact, and asset source. Never package arbitrary files from an unclean development directory.
 
 ## Platform checks
