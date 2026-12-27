@@ -34,7 +34,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 41e783843b3045d5fd66f7b4bc3c3bdf872a0ba0bd2224ae0ffbf12ad9e3838b
+translation_source_fingerprint: 4bfe1579f7a2a6825fce3e2b8867b6d1daba7dafda8499e5492fc0888c92a745
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -107,6 +107,31 @@ Based on the checked-in fixture at `data/sound/Menu_Sound_Test/`, a minimal soun
 Game code and data emit stable sound IDs, variants, and contexts. Gameplay events must keep working when `SOUND` is disabled or audio device initialization fails; audio playback is never simulation authority.
 
 For every audio sample, record its original source, creator, license, edits, looping status, format, and attribution. Normalize audio only via documented steps, and keep fallback variants updated.
+
+### Character voice and gendered variants
+
+Certain character sound events distinguish male and female characters with `_m` / `_f` variants
+(for example, `deal_damage` uses `hurt_m` / `hurt_f`, and `clean_up_at_end` uses `death_m` /
+`death_f`). Character coughing follows the same convention:
+
+- **Character coughs**: `ccb::domains::character::cough` emits `id = "misc"` with
+  `variant = "cough_m"` for male characters and `variant = "cough_f"` for female characters.
+- **Priority and generic fallback**: At playback time (`sounds_gameplay.cpp`), CCB checks
+  `has_exact_variant_sound` for `"cough_m"` or `"cough_f"` first. When the matching gendered
+  variant exists in the active soundpack, **only that gendered variant plays and the generic
+  `"cough"` entry is skipped**. When it is absent, playback falls back to `id = "misc"`,
+  `variant = "cough"` (and then to `"misc"` / `"default"` via the normal fallback path if
+  `"cough"` is also absent).
+- **Monster coughs**: Gender-neutral monster cough events continue emitting `id = "misc"`,
+  `variant = "cough"`.
+
+```json
+[
+  { "type": "sound_effect", "id": "misc", "variant": "cough_m", "files": [ "cough_m.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough_f", "files": [ "cough_f.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough", "files": [ "cough.ogg" ] }
+]
+```
 
 ## Validation
 

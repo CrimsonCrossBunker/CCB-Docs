@@ -13371,7 +13371,7 @@ pages:
   translation_group: resources.tiles
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: afc5ff5351fe944167f76f1dc75ea5a26bacb38ebb2e4c39c58980f4e5b3ec34
+  translation_source_fingerprint: 8290225ccb3b2a738f804dd7652def878138df70935bf203baecd1ead39bb967
   prerequisites:
   - platforms.ui
   depends_on: []
@@ -13428,7 +13428,7 @@ pages:
   translation_group: resources.tiles
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: afc5ff5351fe944167f76f1dc75ea5a26bacb38ebb2e4c39c58980f4e5b3ec34
+  translation_source_fingerprint: 8290225ccb3b2a738f804dd7652def878138df70935bf203baecd1ead39bb967
   prerequisites:
   - platforms.ui
   depends_on: []
@@ -13595,7 +13595,7 @@ pages:
   translation_group: resources.sound
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 41e783843b3045d5fd66f7b4bc3c3bdf872a0ba0bd2224ae0ffbf12ad9e3838b
+  translation_source_fingerprint: 4bfe1579f7a2a6825fce3e2b8867b6d1daba7dafda8499e5492fc0888c92a745
   prerequisites:
   - platforms.ui
   depends_on: []
@@ -13653,7 +13653,7 @@ pages:
   translation_group: resources.sound
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 41e783843b3045d5fd66f7b4bc3c3bdf872a0ba0bd2224ae0ffbf12ad9e3838b
+  translation_source_fingerprint: 4bfe1579f7a2a6825fce3e2b8867b6d1daba7dafda8499e5492fc0888c92a745
   prerequisites:
   - platforms.ui
   depends_on: []
