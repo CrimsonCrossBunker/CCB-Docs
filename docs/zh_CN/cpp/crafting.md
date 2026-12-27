@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1d4aaac645408ff725d60f38e4c370f3cb3d9d34b17e20855e1c9f28a60ca949
+translation_source_fingerprint: d27c6376851cf4a7ae0b0f778af65ed401f829aef39d30341a6f7b53b4e145e8
 prerequisites:
 - cpp.character
 - cpp.inventory
@@ -113,7 +113,6 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 - **临时库存不是真实背包**：`Character::crafting_inventory(...)` 返回的 `temp_crafting_inventory` 只保存现有物品引用和伪工具视图，绝不能把它存进存档，也不能借它修改物品归属。
 - **每一步都能安全回滚**：`p1_craft.cpp` 在推进步骤前会保存 `old_step` 与 `old_step_progress`；一旦中途失败或被取消，就退回这两项，避免白白多扣一次材料或进度。
 - **消耗前确认物品还在**：被消耗的材料必须持有有效的 `item_location`；遇到需要询问玩家的情况时，通过 `ChoiceSession::consume_active` 提交可回放的选择请求。
-- **历史草稿参考**：涉及制作材料预留同步的 PR 背景记录见 [制作材料预留与临时库存同步草稿](crafting-reservations-sync.md)。
 
 ## 完整工程细节（持久化 / 性能 / 验证）
 

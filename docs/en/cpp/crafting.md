@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1d4aaac645408ff725d60f38e4c370f3cb3d9d34b17e20855e1c9f28a60ca949
+translation_source_fingerprint: d27c6376851cf4a7ae0b0f778af65ed401f829aef39d30341a6f7b53b4e145e8
 prerequisites:
 - cpp.character
 - cpp.inventory
@@ -113,7 +113,6 @@ If you only want to add recipes or tweak crafting speed with Lua, read [Items an
 - **Never treat temporary inventory as a real bag**: the `temp_crafting_inventory` returned by `Character::crafting_inventory(...)` holds only references and pseudo-tools. Never persist it, change ownership through it, or bypass reservations.
 - **Keep step rollback intact**: before advancing a step, `p1_craft.cpp` snapshots `old_step` and `old_step_progress` so failures or cancellations restore both fields without double-consuming materials or progress.
 - **Re-check item locations before consuming**: consumed items must hold a valid `item_location`; interactive prompts go through `ChoiceSession::consume_active`.
-- **Historical sync notes**: see the [draft crafting reservations synchronization note](crafting-reservations-sync.md) for PR background.
 
 ## Engineering details (persistence / performance / verification)
 

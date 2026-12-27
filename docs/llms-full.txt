@@ -117442,7 +117442,6 @@ If you only want to add recipes or tweak crafting speed with Lua, read [Items an
 - **Never treat temporary inventory as a real bag**: the `temp_crafting_inventory` returned by `Character::crafting_inventory(...)` holds only references and pseudo-tools. Never persist it, change ownership through it, or bypass reservations.
 - **Keep step rollback intact**: before advancing a step, `p1_craft.cpp` snapshots `old_step` and `old_step_progress` so failures or cancellations restore both fields without double-consuming materials or progress.
 - **Re-check item locations before consuming**: consumed items must hold a valid `item_location`; interactive prompts go through `ChoiceSession::consume_active`.
-- **Historical sync notes**: see the [draft crafting reservations synchronization note](crafting-reservations-sync.md) for PR background.
 
 ## Engineering details (persistence / performance / verification)
 
@@ -117516,7 +117515,6 @@ Sources: src/domains/crafting/crafting.h, src/domains/crafting/crafting.cpp, src
 - **临时库存不是真实背包**：`Character::crafting_inventory(...)` 返回的 `temp_crafting_inventory` 只保存现有物品引用和伪工具视图，绝不能把它存进存档，也不能借它修改物品归属。
 - **每一步都能安全回滚**：`p1_craft.cpp` 在推进步骤前会保存 `old_step` 与 `old_step_progress`；一旦中途失败或被取消，就退回这两项，避免白白多扣一次材料或进度。
 - **消耗前确认物品还在**：被消耗的材料必须持有有效的 `item_location`；遇到需要询问玩家的情况时，通过 `ChoiceSession::consume_active` 提交可回放的选择请求。
-- **历史草稿参考**：涉及制作材料预留同步的 PR 背景记录见 [制作材料预留与临时库存同步草稿](crafting-reservations-sync.md)。
 
 ## 完整工程细节（持久化 / 性能 / 验证）
 

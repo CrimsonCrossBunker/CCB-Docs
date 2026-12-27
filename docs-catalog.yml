@@ -10182,7 +10182,7 @@ pages:
   translation_group: cpp.crafting
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1d4aaac645408ff725d60f38e4c370f3cb3d9d34b17e20855e1c9f28a60ca949
+  translation_source_fingerprint: d27c6376851cf4a7ae0b0f778af65ed401f829aef39d30341a6f7b53b4e145e8
   prerequisites:
   - cpp.character
   - cpp.inventory
@@ -10242,7 +10242,7 @@ pages:
   translation_group: cpp.crafting
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 1d4aaac645408ff725d60f38e4c370f3cb3d9d34b17e20855e1c9f28a60ca949
+  translation_source_fingerprint: d27c6376851cf4a7ae0b0f778af65ed401f829aef39d30341a6f7b53b4e145e8
   prerequisites:
   - cpp.character
   - cpp.inventory
