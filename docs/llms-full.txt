@@ -71667,6 +71667,31 @@ Code/data emit a stable sound ID plus variant and context. A soundpack maps it t
 files. Gameplay events must still work when `SOUND` is disabled or device initialization fails;
 audio playback cannot become simulation authority.
 
+### Character voice and gendered variants
+
+Certain character sound events distinguish male and female characters with `_m` / `_f` variants
+(for example, `deal_damage` uses `hurt_m` / `hurt_f`, and `clean_up_at_end` uses `death_m` /
+`death_f`). Character coughing follows the same convention:
+
+- **Character coughs**: `ccb::domains::character::cough` emits `id = "misc"` with
+  `variant = "cough_m"` for male characters and `variant = "cough_f"` for female characters.
+- **Priority and generic fallback**: At playback time (`sounds_gameplay.cpp`), CCB checks
+  `has_exact_variant_sound` for `"cough_m"` or `"cough_f"` first. When the matching gendered
+  variant exists in the active soundpack, **only that gendered variant plays and the generic
+  `"cough"` entry is skipped**. When it is absent, playback falls back to `id = "misc"`,
+  `variant = "cough"` (and then to `"misc"` / `"default"` via the normal fallback path if
+  `"cough"` is also absent).
+- **Monster coughs**: Gender-neutral monster cough events continue emitting `id = "misc"`,
+  `variant = "cough"`.
+
+```json
+[
+  { "type": "sound_effect", "id": "misc", "variant": "cough_m", "files": [ "cough_m.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough_f", "files": [ "cough_f.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough", "files": [ "cough.ogg" ] }
+]
+```
+
 ## Contributor workflow
 
 Record original source, creator, license, edits, loop status, format, and attribution for every
@@ -71717,6 +71742,27 @@ attenuation 与 SDL playback。
 code/data 发出稳定 sound ID、variant 与 context，soundpack 将其映射到有许可证音频。即使
 关闭 `SOUND` 或 device init 失败，玩法 event 仍须工作；audio playback 不能成为 simulation
 权威。
+
+### 角色语音与性别变体
+
+部分角色声音事件使用 `_m` / `_f` 变体区分男女角色（例如 `deal_damage` 的 `hurt_m` /
+`hurt_f`、`clean_up_at_end` 的 `death_m` / `death_f`）。角色咳嗽同样遵循这一约定：
+
+- **角色咳嗽**：`ccb::domains::character::cough` 发出 `id = "misc"`，男性为 `variant = "cough_m"`，
+  女性为 `variant = "cough_f"`。
+- **优先级与通用回退**：播放时（`sounds_gameplay.cpp`）先通过 `has_exact_variant_sound`
+  检查 soundpack 是否定义了对应的 `"cough_m"` 或 `"cough_f"`；若存在则**仅播放对应性别变体，不再
+  使用通用 `"cough"`**；若不存在则回退到通用 `id = "misc"`、`variant = "cough"`（若连
+  `"cough"` 也不存在，再按通用规则回退到 `"misc"` / `"default"`）。
+- **怪物咳嗽**：不区分性别的怪物咳嗽事件仍直接发出 `id = "misc"`、`variant = "cough"`。
+
+```json
+[
+  { "type": "sound_effect", "id": "misc", "variant": "cough_m", "files": [ "cough_m.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough_f", "files": [ "cough_f.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough", "files": [ "cough.ogg" ] }
+]
+```
 
 ## 贡献流程
 

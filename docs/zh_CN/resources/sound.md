@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 42715b3663d7e72ab93813b14b8d1d37b2126d3889b073c471ed6d67477145c0
+translation_source_fingerprint: f1b6689f32dcd319590a5e03a9128d5be18dcf4ab71b30ebf2f3696c80d23462
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -93,6 +93,27 @@ attenuation 与 SDL playback。
 code/data 发出稳定 sound ID、variant 与 context，soundpack 将其映射到有许可证音频。即使
 关闭 `SOUND` 或 device init 失败，玩法 event 仍须工作；audio playback 不能成为 simulation
 权威。
+
+### 角色语音与性别变体
+
+部分角色声音事件使用 `_m` / `_f` 变体区分男女角色（例如 `deal_damage` 的 `hurt_m` /
+`hurt_f`、`clean_up_at_end` 的 `death_m` / `death_f`）。角色咳嗽同样遵循这一约定：
+
+- **角色咳嗽**：`ccb::domains::character::cough` 发出 `id = "misc"`，男性为 `variant = "cough_m"`，
+  女性为 `variant = "cough_f"`。
+- **优先级与通用回退**：播放时（`sounds_gameplay.cpp`）先通过 `has_exact_variant_sound`
+  检查 soundpack 是否定义了对应的 `"cough_m"` 或 `"cough_f"`；若存在则**仅播放对应性别变体，不再
+  使用通用 `"cough"`**；若不存在则回退到通用 `id = "misc"`、`variant = "cough"`（若连
+  `"cough"` 也不存在，再按通用规则回退到 `"misc"` / `"default"`）。
+- **怪物咳嗽**：不区分性别的怪物咳嗽事件仍直接发出 `id = "misc"`、`variant = "cough"`。
+
+```json
+[
+  { "type": "sound_effect", "id": "misc", "variant": "cough_m", "files": [ "cough_m.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough_f", "files": [ "cough_f.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough", "files": [ "cough.ogg" ] }
+]
+```
 
 ## 贡献流程
 

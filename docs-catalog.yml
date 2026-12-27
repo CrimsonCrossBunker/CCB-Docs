@@ -1735,7 +1735,7 @@ pages:
   path: contributing/documentation-policy.md
   status: active
   doc_type: explanation
-  audiences: &id069
+  audiences: &id005
   - new-contributor
   - experienced-contributor
   - maintainer
@@ -1743,14 +1743,14 @@ pages:
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: &id070
+  source_paths: &id006
   - AGENTS.md
   - GOVERNANCE.md
   - ai/docs-impact.yml
   - ai/generated-files.yml
   - doc/migration/markdown-inventory.schema.json
-  source_symbols: &id071 []
-  source_queries: &id072 []
+  source_symbols: &id007 []
+  source_queries: &id008 []
   source_fingerprint: e56630bbc1ad946866b6b59d51215489a53688881831d3b732d530f5ebff7979
   authority: governance
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -1763,14 +1763,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 684bf612a1677620bc3ac82d406f92498db294e19eed91c1276ae97acd43885d
-  prerequisites: &id073
+  prerequisites: &id009
   - home
-  depends_on: &id074 []
+  depends_on: &id010 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id075
+  example_validation_ids: &id011
   - agent-context
   api_version: null
   deprecated: false
@@ -1788,14 +1788,14 @@ pages:
   path: contributing/documentation-policy.md
   status: active
   doc_type: explanation
-  audiences: *id069
+  audiences: *id005
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: *id070
-  source_symbols: *id071
-  source_queries: *id072
+  source_paths: *id006
+  source_symbols: *id007
+  source_queries: *id008
   source_fingerprint: e56630bbc1ad946866b6b59d51215489a53688881831d3b732d530f5ebff7979
   authority: governance
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -1808,13 +1808,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 684bf612a1677620bc3ac82d406f92498db294e19eed91c1276ae97acd43885d
-  prerequisites: *id073
-  depends_on: *id074
+  prerequisites: *id009
+  depends_on: *id010
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id075
+  example_validation_ids: *id011
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -1831,7 +1831,7 @@ pages:
   path: compatibility/save.md
   status: active
   doc_type: explanation
-  audiences: &id076
+  audiences: &id012
   - experienced-contributor
   - maintainer
   - mod-author
@@ -1839,15 +1839,15 @@ pages:
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: &id077
+  source_paths: &id013
   - CONTRIBUTING.md
   - doc/JSON/OBSOLETION_AND_MIGRATION.md
   - src/savegame.cpp
   - src/savegame_json.cpp
   - src/savegame_legacy.cpp
   - src/worldfactory.cpp
-  source_symbols: &id078 []
-  source_queries: &id079 []
+  source_symbols: &id014 []
+  source_queries: &id015 []
   source_fingerprint: 5a4798963c7a67f75950d85a7e85c49b64110eb2593b0e81c0b425d3d5fddd2b
   authority: source-and-tests
   verified_commit: c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd
@@ -1860,14 +1860,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 3596e034c75ddee6ed3c287ade547d64bb8aa37481ee6141b98f1e6df3ee8106
-  prerequisites: &id080
+  prerequisites: &id016
   - architecture.overview
-  depends_on: &id081 []
+  depends_on: &id017 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id082
+  example_validation_ids: &id018
   - cpp-tests
   api_version: null
   deprecated: false
@@ -1885,14 +1885,14 @@ pages:
   path: compatibility/save.md
   status: active
   doc_type: explanation
-  audiences: *id076
+  audiences: *id012
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: *id077
-  source_symbols: *id078
-  source_queries: *id079
+  source_paths: *id013
+  source_symbols: *id014
+  source_queries: *id015
   source_fingerprint: 5a4798963c7a67f75950d85a7e85c49b64110eb2593b0e81c0b425d3d5fddd2b
   authority: source-and-tests
   verified_commit: c663ceb2c1bd1f5b23ffc533c2e7944fd859b4bd
@@ -1905,13 +1905,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 3596e034c75ddee6ed3c287ade547d64bb8aa37481ee6141b98f1e6df3ee8106
-  prerequisites: *id080
-  depends_on: *id081
+  prerequisites: *id016
+  depends_on: *id017
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id082
+  example_validation_ids: *id018
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -1928,7 +1928,7 @@ pages:
   path: compatibility/mods.md
   status: active
   doc_type: explanation
-  audiences: &id083
+  audiences: &id019
   - experienced-contributor
   - maintainer
   - mod-author
@@ -1937,7 +1937,7 @@ pages:
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: &id084
+  source_paths: &id020
   - CONTRIBUTING.md
   - data/lua/LUA_FIRST_PLATFORM.md
   - data/lua/types/ccb_platform_v1.d.lua
@@ -1948,8 +1948,8 @@ pages:
   - src/scripting/lua_platform/lua_platform_loader.cpp
   - tests/lua_platform_test.cpp
   - tests/worldfactory_test.cpp
-  source_symbols: &id085 []
-  source_queries: &id086 []
+  source_symbols: &id021 []
+  source_queries: &id022 []
   source_fingerprint: d7f3dc3b5a955d0efc897e826a79af8b4991a0f3cdad0866d3cff052ba2f9819
   authority: source-and-tests
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -1962,15 +1962,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: cb91bb4551318c0de5d9390e212f7680895bc6dd6c8d7910a86eb95d63caee56
-  prerequisites: &id087
+  prerequisites: &id023
   - architecture.overview
-  depends_on: &id088
+  depends_on: &id024
   - compatibility.save
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id089
+  example_validation_ids: &id025
   - json-load
   api_version: '1'
   deprecated: false
@@ -1988,14 +1988,14 @@ pages:
   path: compatibility/mods.md
   status: active
   doc_type: explanation
-  audiences: *id083
+  audiences: *id019
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: *id084
-  source_symbols: *id085
-  source_queries: *id086
+  source_paths: *id020
+  source_symbols: *id021
+  source_queries: *id022
   source_fingerprint: d7f3dc3b5a955d0efc897e826a79af8b4991a0f3cdad0866d3cff052ba2f9819
   authority: source-and-tests
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -2008,13 +2008,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: cb91bb4551318c0de5d9390e212f7680895bc6dd6c8d7910a86eb95d63caee56
-  prerequisites: *id087
-  depends_on: *id088
+  prerequisites: *id023
+  depends_on: *id024
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id089
+  example_validation_ids: *id025
   api_version: '1'
   deprecated: false
   deprecation_replacement: null
@@ -2031,21 +2031,21 @@ pages:
   path: maintenance/upstream-sync.md
   status: active
   doc_type: how-to
-  audiences: &id090
+  audiences: &id026
   - experienced-contributor
   - maintainer
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: LYHGLYTX
-  source_paths: &id091
+  source_paths: &id027
   - CONTRIBUTING.md
   - GOVERNANCE.md
   - AGENTS.md
   - SYNC_EXCLUDED_PRS.md
   - ai/project-map.yml
-  source_symbols: &id092 []
-  source_queries: &id093 []
+  source_symbols: &id028 []
+  source_queries: &id029 []
   source_fingerprint: 2e1ae46f7aabfd7e1c782a78e9bc409c0cd8037cbe40c57a12119790b4800179
   authority: governance
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -2058,16 +2058,16 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 4cfe5388fb159aa80d7f1ff9b0147cf47288766e60ba85f88cacc1fbafd60b83
-  prerequisites: &id094
+  prerequisites: &id030
   - getting-started.experienced-index
-  depends_on: &id095
+  depends_on: &id031
   - compatibility.save
   - compatibility.mods
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id096
+  example_validation_ids: &id032
   - cpp-tests
   - json-load
   api_version: null
@@ -2086,14 +2086,14 @@ pages:
   path: maintenance/upstream-sync.md
   status: active
   doc_type: how-to
-  audiences: *id090
+  audiences: *id026
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: LYHGLYTX
-  source_paths: *id091
-  source_symbols: *id092
-  source_queries: *id093
+  source_paths: *id027
+  source_symbols: *id028
+  source_queries: *id029
   source_fingerprint: 2e1ae46f7aabfd7e1c782a78e9bc409c0cd8037cbe40c57a12119790b4800179
   authority: governance
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -2106,13 +2106,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 4cfe5388fb159aa80d7f1ff9b0147cf47288766e60ba85f88cacc1fbafd60b83
-  prerequisites: *id094
-  depends_on: *id095
+  prerequisites: *id030
+  depends_on: *id031
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id096
+  example_validation_ids: *id032
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -2129,19 +2129,19 @@ pages:
   path: maintenance/releases.md
   status: active
   doc_type: how-to
-  audiences: &id097
+  audiences: &id033
   - maintainer
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: &id098
+  source_paths: &id034
   - CONTRIBUTING.md
   - doc/RELEASE_PROCESS.md
   - .github/workflows/release.yml
   - .github/workflows/release-android-bundle.yaml
-  source_symbols: &id099 []
-  source_queries: &id100 []
+  source_symbols: &id035 []
+  source_queries: &id036 []
   source_fingerprint: b19c9ca7169d1af81d6ca2cda73103cfe20de0ee8c9ea96a9ab5e5c9c029f94b
   authority: build-config
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2154,18 +2154,18 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: b257834293240b817b77b6d8244f0484ff475e9215a6a56f402f0c7f90db9d29
-  prerequisites: &id101
+  prerequisites: &id037
   - platforms.matrix
   - validation.testing
-  depends_on: &id102
+  depends_on: &id038
   - governance.security-license
   redirect_from: *id003
-  supersedes: &id103
+  supersedes: &id039
   - legacy.doc-release-diff
   - legacy.doc-release-process
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id104 []
+  example_validation_ids: &id040 []
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -2182,14 +2182,14 @@ pages:
   path: maintenance/releases.md
   status: active
   doc_type: how-to
-  audiences: *id097
+  audiences: *id033
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: *id098
-  source_symbols: *id099
-  source_queries: *id100
+  source_paths: *id034
+  source_symbols: *id035
+  source_queries: *id036
   source_fingerprint: b19c9ca7169d1af81d6ca2cda73103cfe20de0ee8c9ea96a9ab5e5c9c029f94b
   authority: build-config
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2202,13 +2202,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: b257834293240b817b77b6d8244f0484ff475e9215a6a56f402f0c7f90db9d29
-  prerequisites: *id101
-  depends_on: *id102
+  prerequisites: *id037
+  depends_on: *id038
   redirect_from: *id003
-  supersedes: *id103
+  supersedes: *id039
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id104
+  example_validation_ids: *id040
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -2225,7 +2225,7 @@ pages:
   path: governance/security-license.md
   status: active
   doc_type: explanation
-  audiences: &id105
+  audiences: &id041
   - new-contributor
   - experienced-contributor
   - maintainer
@@ -2234,13 +2234,13 @@ pages:
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: &id106
+  source_paths: &id042
   - SECURITY.md
   - CONTRIBUTING.md
   - LICENSE.txt
   - OWNERSHIP.md
-  source_symbols: &id107 []
-  source_queries: &id108 []
+  source_symbols: &id043 []
+  source_queries: &id044 []
   source_fingerprint: 7cf4f8f2dfa74210240f7fd70014606f14a4aad2ba4e021a825d2c5bd5acf68b
   authority: governance
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2253,14 +2253,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 6bc4417f2dbe99f4e09be3de5e30824afdd1c6b4208bc3ed43c8c25ca96dcc91
-  prerequisites: &id109
+  prerequisites: &id045
   - contributing.responsible-human
-  depends_on: &id110 []
+  depends_on: &id046 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id111 []
+  example_validation_ids: &id047 []
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -2277,14 +2277,14 @@ pages:
   path: governance/security-license.md
   status: active
   doc_type: explanation
-  audiences: *id105
+  audiences: *id041
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: *id106
-  source_symbols: *id107
-  source_queries: *id108
+  source_paths: *id042
+  source_symbols: *id043
+  source_queries: *id044
   source_fingerprint: 7cf4f8f2dfa74210240f7fd70014606f14a4aad2ba4e021a825d2c5bd5acf68b
   authority: governance
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2297,13 +2297,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 6bc4417f2dbe99f4e09be3de5e30824afdd1c6b4208bc3ed43c8c25ca96dcc91
-  prerequisites: *id109
-  depends_on: *id110
+  prerequisites: *id045
+  depends_on: *id046
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id111
+  example_validation_ids: *id047
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -2446,28 +2446,28 @@ pages:
   path: api/lua/v5/overview.md
   status: archived
   doc_type: archive
-  audiences: &id119
+  audiences: &id048
   - mod-author
   - api-user
   - experienced-contributor
   - maintainer
-  owners: &id120
+  owners: &id049
   - CCB Lua API maintainers
-  reviewers: &id121
+  reviewers: &id050
   - Documentation reviewers
   - Lua API reviewers
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: &id122
+  source_paths: &id051
   - data/lua/README.md
   - data/lua/manifest.schema.json
   - data/lua/types/ccb_api_v5.d.lua
   - data/lua/reference/ccb_public_api_v5.json
   - data/lua/reference/ccb_public_api_v5_coverage.json
   - tools/lua_api/README.md
-  source_symbols: &id123
+  source_symbols: &id052
   - Lua Mod API v5
-  source_queries: &id124 []
+  source_queries: &id053 []
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2480,15 +2480,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 68d57bf8e7cafb34ca06cbabe6473766da72d206cb85a2c886c19ac4a2fcd749
-  prerequisites: &id125
+  prerequisites: &id054
   - architecture.overview
-  depends_on: &id126 []
-  redirect_from: &id127 []
-  supersedes: &id128
+  depends_on: &id055 []
+  redirect_from: &id056 []
+  supersedes: &id057
   - lua.v5.overview
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2506,14 +2505,14 @@ pages:
   path: api/lua/v5/overview.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id123
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id052
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2526,13 +2525,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 68d57bf8e7cafb34ca06cbabe6473766da72d206cb85a2c886c19ac4a2fcd749
-  prerequisites: *id125
-  depends_on: *id126
-  redirect_from: *id127
-  supersedes: *id128
+  prerequisites: *id054
+  depends_on: *id055
+  redirect_from: *id056
+  supersedes: *id057
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2550,15 +2548,15 @@ pages:
   path: api/lua/v5/lifecycle.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: &id130
+  source_paths: *id051
+  source_symbols: &id058
   - ccb.lifecycle.reload
-  source_queries: *id124
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2571,15 +2569,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 18d6c6edc467f5a8bcbe0d3b3a32e12fab948e37ff8a5dcaf104e8f9bc57db9e
-  prerequisites: &id131
+  prerequisites: &id059
   - api.lua.v5.overview
-  depends_on: &id132
+  depends_on: &id060
   - api.lua.v5.capabilities
-  redirect_from: *id127
-  supersedes: &id133 []
+  redirect_from: *id056
+  supersedes: &id061 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2588,7 +2585,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id134
+  nav: &id062
     section: CCB Lua 0.1
     order: 91
 - id: api.lua.v5.lifecycle
@@ -2597,14 +2594,14 @@ pages:
   path: api/lua/v5/lifecycle.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id130
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id058
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2617,13 +2614,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 18d6c6edc467f5a8bcbe0d3b3a32e12fab948e37ff8a5dcaf104e8f9bc57db9e
-  prerequisites: *id131
-  depends_on: *id132
-  redirect_from: *id127
-  supersedes: *id133
+  prerequisites: *id059
+  depends_on: *id060
+  redirect_from: *id056
+  supersedes: *id061
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2632,22 +2628,22 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id134
+  nav: *id062
 - id: api.lua.v5.events
   title: 事件、Hook 与 Callback
   language: zh_CN
   path: api/lua/v5/events.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: &id135
+  source_paths: *id051
+  source_symbols: &id063
   - game.native_events
-  source_queries: *id124
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2660,17 +2656,16 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: bcba015902daab057c1ed121fd4c8a13496c595a0a0489d682aa82fa209f983a
-  prerequisites: &id136
+  prerequisites: &id064
   - api.lua.v5.lifecycle
-  depends_on: &id137
+  depends_on: &id065
   - api.lua.v5.reference.events
   - api.lua.v5.reference.hooks
   - api.lua.v5.reference.callbacks
-  redirect_from: *id127
-  supersedes: &id138 []
+  redirect_from: *id056
+  supersedes: &id066 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2679,7 +2674,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id139
+  nav: &id067
     section: CCB Lua 0.1
     order: 92
 - id: api.lua.v5.events
@@ -2688,14 +2683,14 @@ pages:
   path: api/lua/v5/events.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id135
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id063
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2708,13 +2703,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: bcba015902daab057c1ed121fd4c8a13496c595a0a0489d682aa82fa209f983a
-  prerequisites: *id136
-  depends_on: *id137
-  redirect_from: *id127
-  supersedes: *id138
+  prerequisites: *id064
+  depends_on: *id065
+  redirect_from: *id056
+  supersedes: *id066
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2723,22 +2717,22 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id139
+  nav: *id067
 - id: api.lua.v5.capabilities
   title: Capability 声明
   language: zh_CN
   path: api/lua/v5/capabilities.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: &id140
+  source_paths: *id051
+  source_symbols: &id068
   - game.actions.dangerous
-  source_queries: *id124
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2751,16 +2745,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 1fccbc0f78336579f9d52244ee7583b2ab54f040b1f607ad0834d5d89b902504
-  prerequisites: &id141
+  prerequisites: &id069
   - api.lua.v5.overview
-  depends_on: &id142
+  depends_on: &id070
   - api.lua.v5.permissions
   - api.lua.v5.reference.capabilities
-  redirect_from: *id127
-  supersedes: &id143 []
+  redirect_from: *id056
+  supersedes: &id071 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2769,7 +2762,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id144
+  nav: &id072
     section: CCB Lua 0.1
     order: 93
 - id: api.lua.v5.capabilities
@@ -2778,14 +2771,14 @@ pages:
   path: api/lua/v5/capabilities.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id140
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id068
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2798,13 +2791,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 1fccbc0f78336579f9d52244ee7583b2ab54f040b1f607ad0834d5d89b902504
-  prerequisites: *id141
-  depends_on: *id142
-  redirect_from: *id127
-  supersedes: *id143
+  prerequisites: *id069
+  depends_on: *id070
+  redirect_from: *id056
+  supersedes: *id071
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2813,22 +2805,22 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id144
+  nav: *id072
 - id: api.lua.v5.permissions
   title: 权限与信任模型
   language: zh_CN
   path: api/lua/v5/permissions.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: &id145
+  source_paths: *id051
+  source_symbols: &id073
   - capability-gating
-  source_queries: *id124
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2841,15 +2833,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: b71ac2b60780fbf1e19cf204014c7a19ceb59a28ad03ce658c8d39748bcd1031
-  prerequisites: &id146
+  prerequisites: &id074
   - api.lua.v5.capabilities
-  depends_on: &id147
+  depends_on: &id075
   - api.lua.v5.reference.permissions
-  redirect_from: *id127
-  supersedes: &id148 []
+  redirect_from: *id056
+  supersedes: &id076 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2858,7 +2849,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id149
+  nav: &id077
     section: CCB Lua 0.1
     order: 94
 - id: api.lua.v5.permissions
@@ -2867,14 +2858,14 @@ pages:
   path: api/lua/v5/permissions.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id145
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id073
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2887,13 +2878,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: b71ac2b60780fbf1e19cf204014c7a19ceb59a28ad03ce658c8d39748bcd1031
-  prerequisites: *id146
-  depends_on: *id147
-  redirect_from: *id127
-  supersedes: *id148
+  prerequisites: *id074
+  depends_on: *id075
+  redirect_from: *id056
+  supersedes: *id076
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2902,22 +2892,22 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id149
+  nav: *id077
 - id: api.lua.v5.ui
   title: 跨平台 Lua UI
   language: zh_CN
   path: api/lua/v5/ui.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: &id150
+  source_paths: *id051
+  source_symbols: &id078
   - ctx:environment()
-  source_queries: *id124
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2930,17 +2920,16 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 597a0943a36c0bc69650a11552f0a460b98ba37ecfe2134768c5a64109291e3b
-  prerequisites: &id151
+  prerequisites: &id079
   - api.lua.v5.lifecycle
   - api.lua.v5.capabilities
-  depends_on: &id152
+  depends_on: &id080
   - api.lua.v5.reference.classes
   - api.lua.v5.reference.methods
-  redirect_from: *id127
-  supersedes: &id153 []
+  redirect_from: *id056
+  supersedes: &id081 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2949,7 +2938,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id154
+  nav: &id082
     section: CCB Lua 0.1
     order: 95
 - id: api.lua.v5.ui
@@ -2958,14 +2947,14 @@ pages:
   path: api/lua/v5/ui.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id150
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id078
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -2978,13 +2967,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 597a0943a36c0bc69650a11552f0a460b98ba37ecfe2134768c5a64109291e3b
-  prerequisites: *id151
-  depends_on: *id152
-  redirect_from: *id127
-  supersedes: *id153
+  prerequisites: *id079
+  depends_on: *id080
+  redirect_from: *id056
+  supersedes: *id081
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -2993,22 +2981,22 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id154
+  nav: *id082
 - id: api.lua.v5.debugging
   title: Lua 调试与契约验证
   language: zh_CN
   path: api/lua/v5/debugging.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: &id155
+  source_paths: *id051
+  source_symbols: &id083
   - check_public_contract.py
-  source_queries: *id124
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3021,15 +3009,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: d94f4411b0f742eb9bd98ae0ebd5ebec800ffb9ed92eb204b9bd0610f2c95d78
-  prerequisites: &id156
+  prerequisites: &id084
   - api.lua.v5.overview
-  depends_on: &id157
+  depends_on: &id085
   - api.lua.v5.example-mod
-  redirect_from: *id127
-  supersedes: &id158 []
+  redirect_from: *id056
+  supersedes: &id086 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -3038,7 +3025,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id160
+  nav: &id087
     section: CCB Lua 0.1
     order: 96
 - id: api.lua.v5.debugging
@@ -3047,14 +3034,14 @@ pages:
   path: api/lua/v5/debugging.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id155
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id083
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3067,13 +3054,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: d94f4411b0f742eb9bd98ae0ebd5ebec800ffb9ed92eb204b9bd0610f2c95d78
-  prerequisites: *id156
-  depends_on: *id157
-  redirect_from: *id127
-  supersedes: *id158
+  prerequisites: *id084
+  depends_on: *id085
+  redirect_from: *id056
+  supersedes: *id086
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -3082,22 +3068,22 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id160
+  nav: *id087
 - id: api.lua.v5.performance
   title: Lua 性能与资源边界
   language: zh_CN
   path: api/lua/v5/performance.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: &id161
+  source_paths: *id051
+  source_symbols: &id088
   - callback_time_total_us
-  source_queries: *id124
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3110,16 +3096,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 06b3ec657d446ed43e9107741e33b696d42ff066c69540bc0f100f61d0e98942
-  prerequisites: &id162
+  prerequisites: &id089
   - api.lua.v5.ui
   - api.lua.v5.lifecycle
-  depends_on: &id163
+  depends_on: &id090
   - api.lua.v5.debugging
-  redirect_from: *id127
-  supersedes: &id164 []
+  redirect_from: *id056
+  supersedes: &id091 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -3128,7 +3113,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id165
+  nav: &id092
     section: CCB Lua 0.1
     order: 97
 - id: api.lua.v5.performance
@@ -3137,14 +3122,14 @@ pages:
   path: api/lua/v5/performance.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id161
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id088
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3157,13 +3142,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 06b3ec657d446ed43e9107741e33b696d42ff066c69540bc0f100f61d0e98942
-  prerequisites: *id162
-  depends_on: *id163
-  redirect_from: *id127
-  supersedes: *id164
+  prerequisites: *id089
+  depends_on: *id090
+  redirect_from: *id056
+  supersedes: *id091
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -3172,22 +3156,22 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id165
+  nav: *id092
 - id: api.lua.v5.migration
   title: 迁移到 Lua API v5
   language: zh_CN
   path: api/lua/v5/migration.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: &id166
+  source_paths: *id051
+  source_symbols: &id093
   - game.state_get
-  source_queries: *id124
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3200,17 +3184,16 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: b69d0ea50beb9da0856e565202316b5e644b6b57f6e21c21237542593f67222b
-  prerequisites: &id167
+  prerequisites: &id094
   - api.lua.v5.overview
-  depends_on: &id168
+  depends_on: &id095
   - api.lua.v5.capabilities
   - api.lua.v5.lifecycle
   - api.lua.v5.ui
-  redirect_from: *id127
-  supersedes: &id169 []
+  redirect_from: *id056
+  supersedes: &id096 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -3219,7 +3202,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id170
+  nav: &id097
     section: CCB Lua 0.1
     order: 98
 - id: api.lua.v5.migration
@@ -3228,14 +3211,14 @@ pages:
   path: api/lua/v5/migration.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id166
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id093
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3248,13 +3231,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: b69d0ea50beb9da0856e565202316b5e644b6b57f6e21c21237542593f67222b
-  prerequisites: *id167
-  depends_on: *id168
-  redirect_from: *id127
-  supersedes: *id169
+  prerequisites: *id094
+  depends_on: *id095
+  redirect_from: *id056
+  supersedes: *id096
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -3263,22 +3245,22 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id170
+  nav: *id097
 - id: api.lua.v5.changelog
   title: Lua API 变更记录
   language: zh_CN
   path: api/lua/v5/changelog.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: &id171
+  source_paths: *id051
+  source_symbols: &id098
   - native_luals_callable_parity
-  source_queries: *id124
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3291,15 +3273,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: d34a0b3afc431fdee9c6bcfce1c86a36f2239e5651861aba1f498cc204939203
-  prerequisites: &id172
+  prerequisites: &id099
   - api.lua.v5.overview
-  depends_on: &id173
+  depends_on: &id100
   - api.lua.v5.migration
-  redirect_from: *id127
-  supersedes: &id174 []
+  redirect_from: *id056
+  supersedes: &id101 []
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -3308,7 +3289,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id175
+  nav: &id102
     section: CCB Lua 0.1
     order: 99
 - id: api.lua.v5.changelog
@@ -3317,14 +3298,14 @@ pages:
   path: api/lua/v5/changelog.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id171
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id098
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3337,13 +3318,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: d34a0b3afc431fdee9c6bcfce1c86a36f2239e5651861aba1f498cc204939203
-  prerequisites: *id172
-  depends_on: *id173
-  redirect_from: *id127
-  supersedes: *id174
+  prerequisites: *id099
+  depends_on: *id100
+  redirect_from: *id056
+  supersedes: *id101
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -3352,31 +3332,31 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id175
+  nav: *id102
 - id: api.lua.v5.reference.modules
   title: 模块入口参考
   language: zh_CN
   path: api/lua/v5/reference/modules.md
   status: archived
   doc_type: archive
-  audiences: &id176
+  audiences: &id103
   - mod-author
   - api-user
   - experienced-contributor
   - maintainer
-  owners: &id177
+  owners: &id104
   - CCB Lua API maintainers
-  reviewers: &id178
+  reviewers: &id105
   - Documentation reviewers
   - Lua API reviewers
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: &id179
+  source_paths: &id106
   - data/lua/reference/ccb_public_api_v5.json
   - data/lua/reference/ccb_public_api_v5_coverage.json
-  source_symbols: &id180
+  source_symbols: &id107
   - api.lua.v5.generated.module.require
-  source_queries: &id181 []
+  source_queries: &id108 []
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3389,11 +3369,11 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 9101132ebda24433161a42a09636bf582c81e40fb96b19a79ce87eb5ad609679
-  prerequisites: &id182
+  prerequisites: &id109
   - api.lua.v5.overview
-  depends_on: &id183 []
-  redirect_from: &id184 []
-  supersedes: &id185 []
+  depends_on: &id110 []
+  redirect_from: &id111 []
+  supersedes: &id112 []
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3413,14 +3393,14 @@ pages:
   path: api/lua/v5/reference/modules.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id180
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id107
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3433,10 +3413,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 9101132ebda24433161a42a09636bf582c81e40fb96b19a79ce87eb5ad609679
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3456,15 +3436,15 @@ pages:
   path: api/lua/v5/reference/namespaces.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id187
+  source_paths: *id106
+  source_symbols: &id113
   - api.lua.v5.generated.namespace.events
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3477,10 +3457,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: d68a42f99984929850f0f8dc62187c3e15d6991e7b9d902dc3391a939c5532cc
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3500,14 +3480,14 @@ pages:
   path: api/lua/v5/reference/namespaces.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id187
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id113
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3520,10 +3500,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: d68a42f99984929850f0f8dc62187c3e15d6991e7b9d902dc3391a939c5532cc
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3543,15 +3523,15 @@ pages:
   path: api/lua/v5/reference/classes.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id188
+  source_paths: *id106
+  source_symbols: &id114
   - api.lua.v5.generated.class.CcbAchievementDefinition
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3564,10 +3544,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 2d071f8b37de530bf228552dfd3722076f820ccfbaeeb6497d83a7579ddbeca7
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3587,14 +3567,14 @@ pages:
   path: api/lua/v5/reference/classes.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id188
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id114
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3607,10 +3587,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 2d071f8b37de530bf228552dfd3722076f820ccfbaeeb6497d83a7579ddbeca7
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3630,15 +3610,15 @@ pages:
   path: api/lua/v5/reference/functions.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id189
+  source_paths: *id106
+  source_symbols: &id115
   - api.lua.v5.generated.function.events.describe_native
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3651,10 +3631,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 67c74d1895de516d541002682bee80245cbf9b07aa5b3c5d677a189f3276481a
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3674,14 +3654,14 @@ pages:
   path: api/lua/v5/reference/functions.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id189
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id115
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3694,10 +3674,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 67c74d1895de516d541002682bee80245cbf9b07aa5b3c5d677a189f3276481a
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3717,15 +3697,15 @@ pages:
   path: api/lua/v5/reference/methods.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id190
+  source_paths: *id106
+  source_symbols: &id116
   - api.lua.v5.generated.method.GameHandle.is_valid
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3738,10 +3718,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 509a4a22d426c9724319524ff1687d130a060ce88180366302598490733e6962
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3761,14 +3741,14 @@ pages:
   path: api/lua/v5/reference/methods.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id190
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id116
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3781,10 +3761,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 509a4a22d426c9724319524ff1687d130a060ce88180366302598490733e6962
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3804,15 +3784,15 @@ pages:
   path: api/lua/v5/reference/properties.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id191
+  source_paths: *id106
+  source_symbols: &id117
   - api.lua.v5.generated.property.GameEnum.kind
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3825,10 +3805,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 7fcebafe93ed0411214e5a1714ee310b116e61e136d94205fac3d9f378a377cf
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3848,14 +3828,14 @@ pages:
   path: api/lua/v5/reference/properties.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id191
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id117
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3868,10 +3848,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 7fcebafe93ed0411214e5a1714ee310b116e61e136d94205fac3d9f378a377cf
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3891,15 +3871,15 @@ pages:
   path: api/lua/v5/reference/operators.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id192
+  source_paths: *id106
+  source_symbols: &id118
   - api.lua.v5.generated.operator.GameEnum.__eq
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3912,10 +3892,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 5dcf284e3b1c177bad11bf24e946d1a9dfe5a75394722124e3911045604ec920
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3935,14 +3915,14 @@ pages:
   path: api/lua/v5/reference/operators.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id192
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id118
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3955,10 +3935,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 5dcf284e3b1c177bad11bf24e946d1a9dfe5a75394722124e3911045604ec920
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -3978,15 +3958,15 @@ pages:
   path: api/lua/v5/reference/enums.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id193
+  source_paths: *id106
+  source_symbols: &id119
   - api.lua.v5.generated.enum.ActionId
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -3999,10 +3979,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 2b08571b70b3f971bf58fc73a6c115b007b5a24db52087d234881024d57e38d8
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4022,14 +4002,14 @@ pages:
   path: api/lua/v5/reference/enums.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id193
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id119
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4042,10 +4022,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 2b08571b70b3f971bf58fc73a6c115b007b5a24db52087d234881024d57e38d8
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4065,15 +4045,15 @@ pages:
   path: api/lua/v5/reference/events.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id194
+  source_paths: *id106
+  source_symbols: &id120
   - api.lua.v5.generated.event.activates_artifact
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4086,10 +4066,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 42578bbffc32b8fa2bc5b2a1b213f9e5f163d2e7aa94103ca75b6de624aeb05c
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4109,14 +4089,14 @@ pages:
   path: api/lua/v5/reference/events.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id194
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id120
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4129,10 +4109,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 42578bbffc32b8fa2bc5b2a1b213f9e5f163d2e7aa94103ca75b6de624aeb05c
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4152,15 +4132,15 @@ pages:
   path: api/lua/v5/reference/hooks.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id195
+  source_paths: *id106
+  source_symbols: &id121
   - api.lua.v5.generated.hook.on_character_death
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4173,10 +4153,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 1bfd41155351664ab8dd4f51af0d5fbcf7247923e24e267db6f3e982a6a76974
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4196,14 +4176,14 @@ pages:
   path: api/lua/v5/reference/hooks.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id195
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id121
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4216,10 +4196,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 1bfd41155351664ab8dd4f51af0d5fbcf7247923e24e267db6f3e982a6a76974
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4239,15 +4219,15 @@ pages:
   path: api/lua/v5/reference/callbacks.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id196
+  source_paths: *id106
+  source_symbols: &id122
   - api.lua.v5.generated.callback.bionic.on_activate
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4260,10 +4240,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: aeb411d3ad379907555338d70e3e062ddb700e754fdb8b9397ef9dc033f0df9c
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4283,14 +4263,14 @@ pages:
   path: api/lua/v5/reference/callbacks.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id196
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id122
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4303,10 +4283,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: aeb411d3ad379907555338d70e3e062ddb700e754fdb8b9397ef9dc033f0df9c
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4326,15 +4306,15 @@ pages:
   path: api/lua/v5/reference/capabilities.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id197
+  source_paths: *id106
+  source_symbols: &id123
   - api.lua.v5.generated.capability.events
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4347,10 +4327,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 06f8a2969e2bd9539b9cf20ce3c5e2dec8cbd3d4cb947f7d3aaf2dd875359a5c
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4370,14 +4350,14 @@ pages:
   path: api/lua/v5/reference/capabilities.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id197
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id123
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4390,10 +4370,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 06f8a2969e2bd9539b9cf20ce3c5e2dec8cbd3d4cb947f7d3aaf2dd875359a5c
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4413,15 +4393,15 @@ pages:
   path: api/lua/v5/reference/permissions.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id198
+  source_paths: *id106
+  source_symbols: &id124
   - capability-gating
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4434,10 +4414,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 4a791d55da495881486cd161394c583d2466cbc554aa713b64dc37f29b03be78
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4457,14 +4437,14 @@ pages:
   path: api/lua/v5/reference/permissions.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id198
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id124
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4477,10 +4457,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 4a791d55da495881486cd161394c583d2466cbc554aa713b64dc37f29b03be78
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4500,15 +4480,15 @@ pages:
   path: api/lua/v5/reference/manifest-fields.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: &id199
+  source_paths: *id106
+  source_symbols: &id125
   - api.lua.v5.generated.manifest-field.schema
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4521,10 +4501,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 916979e39a74d034bf3b43008bd363dd905828d17547e7778a598e8c6a2fbff1
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4544,14 +4524,14 @@ pages:
   path: api/lua/v5/reference/manifest-fields.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id179
-  source_symbols: *id199
-  source_queries: *id181
+  source_paths: *id106
+  source_symbols: *id125
+  source_queries: *id108
   source_fingerprint: 3740d53acf09ffb81d544423e0039a0f918a84cb443af3e1c724263db7b16468
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4564,10 +4544,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 916979e39a74d034bf3b43008bd363dd905828d17547e7778a598e8c6a2fbff1
-  prerequisites: *id182
-  depends_on: *id183
-  redirect_from: *id184
-  supersedes: *id185
+  prerequisites: *id109
+  depends_on: *id110
+  redirect_from: *id111
+  supersedes: *id112
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4587,12 +4567,12 @@ pages:
   path: api/lua/v5/example-mod.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: &id200
+  source_paths: &id126
   - data/lua/manifest.schema.json
   - data/lua/reference/ccb_public_api_v5.json
   - data/lua/examples/api_v5_mod/README.md
@@ -4600,9 +4580,9 @@ pages:
   - data/lua/examples/api_v5_mod/lua/manifest.json
   - data/lua/examples/api_v5_mod/lua/main.lua
   - data/lua/examples/api_v5_mod/lua/lib/model.lua
-  source_symbols: &id201
+  source_symbols: &id127
   - ccb_lua_v5_example
-  source_queries: *id181
+  source_queries: *id108
   source_fingerprint: 2f3bbac91bbf29d5742761bf02d2cf8135179ef992ffe6f2af9781e34c3732e5
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4615,14 +4595,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 04049979d9c37d704dc209092f188448f31d18221b34db206620918e56a7065d
-  prerequisites: &id202
+  prerequisites: &id128
   - api.lua.v5.overview
   - api.lua.v5.capabilities
-  depends_on: &id203
+  depends_on: &id129
   - api.lua.v5.ui
   - api.lua.v5.events
-  redirect_from: *id184
-  supersedes: &id204
+  redirect_from: *id111
+  supersedes: &id130
   - lua.v5.example-mod
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
@@ -4634,7 +4614,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: &id205
+  nav: &id131
     section: CCB Lua 0.1
     order: 100
 - id: api.lua.v5.example-mod
@@ -4643,14 +4623,14 @@ pages:
   path: api/lua/v5/example-mod.md
   status: archived
   doc_type: archive
-  audiences: *id176
-  owners: *id177
-  reviewers: *id178
+  audiences: *id103
+  owners: *id104
+  reviewers: *id105
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id200
-  source_symbols: *id201
-  source_queries: *id181
+  source_paths: *id126
+  source_symbols: *id127
+  source_queries: *id108
   source_fingerprint: 2f3bbac91bbf29d5742761bf02d2cf8135179ef992ffe6f2af9781e34c3732e5
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -4663,10 +4643,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 04049979d9c37d704dc209092f188448f31d18221b34db206620918e56a7065d
-  prerequisites: *id202
-  depends_on: *id203
-  redirect_from: *id184
-  supersedes: *id204
+  prerequisites: *id128
+  depends_on: *id129
+  redirect_from: *id111
+  supersedes: *id130
   license: CC-BY-SA-3.0
   attribution: Generated from the CCB Lua v5 public contract at the verified commit.
   example_validation_ids: []
@@ -4677,7 +4657,7 @@ pages:
   risk_level: high
   pending_source_pr: null
   stale_reason: null
-  nav: *id205
+  nav: *id131
 - id: json.overview
   title: JSON 契约总览（配置与旧版静态数据兼容）
   language: zh_CN
@@ -5074,25 +5054,25 @@ pages:
   path: reference/json-object-types.md
   status: active
   doc_type: generated-api
-  audiences: &id222
+  audiences: &id132
   - experienced-contributor
   - maintainer
   - mod-author
   - api-user
-  owners: &id223
+  owners: &id133
   - CCB maintainers
-  reviewers: &id224
+  reviewers: &id134
   - Documentation reviewers
   review_interval_days: 30
   last_human_reviewer: LYHGLYTX
-  source_paths: &id225
+  source_paths: &id135
   - data/reference/json/ccb_json_object_types.json
   - tools/json_api/contract-inventory.schema.json
   - tools/json_api/generate_contracts.py
   - src/domains/game/init.cpp
-  source_symbols: &id226
+  source_symbols: &id136
   - DynamicDataLoader::initialize
-  source_queries: &id227 []
+  source_queries: &id137 []
   source_fingerprint: ba8a09690d0bbcfd10c00a2ea797dec25c8266c98fa92bf2cf91589b75c11aed
   authority: api-contract
   verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
@@ -5105,15 +5085,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: bb1adbaad66e360dddfdaffabfe320b783f32ed5f08718a47aec4579e6a5551e
-  prerequisites: &id228
+  prerequisites: &id138
   - json.overview
-  depends_on: &id229 []
-  redirect_from: &id230 []
-  supersedes: &id231 []
+  depends_on: &id139 []
+  redirect_from: &id140 []
+  supersedes: &id141 []
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB source inventories; CCB contributors retain source
-    attribution.
-  example_validation_ids: &id232 []
+  attribution: Generated from CCB source inventories; CCB contributors retain source attribution.
+  example_validation_ids: &id142 []
   api_version: contract-inventory-v1
   deprecated: false
   deprecation_replacement: null
@@ -5130,14 +5109,14 @@ pages:
   path: reference/json-object-types.md
   status: active
   doc_type: generated-api
-  audiences: *id222
-  owners: *id223
-  reviewers: *id224
+  audiences: *id132
+  owners: *id133
+  reviewers: *id134
   review_interval_days: 30
   last_human_reviewer: LYHGLYTX
-  source_paths: *id225
-  source_symbols: *id226
-  source_queries: *id227
+  source_paths: *id135
+  source_symbols: *id136
+  source_queries: *id137
   source_fingerprint: ba8a09690d0bbcfd10c00a2ea797dec25c8266c98fa92bf2cf91589b75c11aed
   authority: api-contract
   verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
@@ -5150,14 +5129,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: bb1adbaad66e360dddfdaffabfe320b783f32ed5f08718a47aec4579e6a5551e
-  prerequisites: *id228
-  depends_on: *id229
-  redirect_from: *id230
-  supersedes: *id231
+  prerequisites: *id138
+  depends_on: *id139
+  redirect_from: *id140
+  supersedes: *id141
   license: CC-BY-SA-3.0
-  attribution: Generated from CCB source inventories; CCB contributors retain source
-    attribution.
-  example_validation_ids: *id232
+  attribution: Generated from CCB source inventories; CCB contributors retain source attribution.
+  example_validation_ids: *id142
   api_version: contract-inventory-v1
   deprecated: false
   deprecation_replacement: null
@@ -5174,28 +5152,28 @@ pages:
   path: eoc/overview.md
   status: archived
   doc_type: archive
-  audiences: &id233
+  audiences: &id143
   - new-contributor
   - experienced-contributor
   - maintainer
   - mod-author
   - api-user
-  owners: &id234
+  owners: &id144
   - CCB maintainers
-  reviewers: &id235
+  reviewers: &id145
   - Documentation reviewers
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: &id236
+  source_paths: &id146
   - data/lua/LUA_FIRST_PLATFORM.md
   - data/lua/types/ccb_platform_v1.d.lua
   - data/reference/json/ccb_json_object_types.json
   - src/domains/game/init.cpp
   - src/domains/dialogue/dialogue_helpers.cpp
-  source_symbols: &id237
+  source_symbols: &id147
   - DynamicDataLoader::initialize
   - run_eoc_vector
-  source_queries: &id238 []
+  source_queries: &id148 []
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5208,14 +5186,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 6a59bdfc0d0d14057bcf059f033e41d5299872b06a42cdca2e9b82d23e02dd25
-  prerequisites: &id239
+  prerequisites: &id149
   - architecture.overview
-  depends_on: &id240 []
-  redirect_from: &id241 []
-  supersedes: &id242 []
+  depends_on: &id150 []
+  redirect_from: &id151 []
+  supersedes: &id152 []
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: &id243 []
+  example_validation_ids: &id153 []
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5232,14 +5210,14 @@ pages:
   path: eoc/overview.md
   status: archived
   doc_type: archive
-  audiences: *id233
-  owners: *id234
-  reviewers: *id235
+  audiences: *id143
+  owners: *id144
+  reviewers: *id145
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id236
-  source_symbols: *id237
-  source_queries: *id238
+  source_paths: *id146
+  source_symbols: *id147
+  source_queries: *id148
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5252,13 +5230,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 6a59bdfc0d0d14057bcf059f033e41d5299872b06a42cdca2e9b82d23e02dd25
-  prerequisites: *id239
-  depends_on: *id240
-  redirect_from: *id241
-  supersedes: *id242
+  prerequisites: *id149
+  depends_on: *id150
+  redirect_from: *id151
+  supersedes: *id152
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id243
+  example_validation_ids: *id153
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5275,14 +5253,14 @@ pages:
   path: eoc/talkers.md
   status: archived
   doc_type: archive
-  audiences: *id233
-  owners: *id234
-  reviewers: *id235
+  audiences: *id143
+  owners: *id144
+  reviewers: *id145
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id236
-  source_symbols: *id237
-  source_queries: *id238
+  source_paths: *id146
+  source_symbols: *id147
+  source_queries: *id148
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5295,13 +5273,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 7df741a896b9e6f15dce0c80af329ce62cbba8b914bc014a4116bdc5913ad2d5
-  prerequisites: *id239
-  depends_on: *id240
-  redirect_from: *id241
-  supersedes: *id242
+  prerequisites: *id149
+  depends_on: *id150
+  redirect_from: *id151
+  supersedes: *id152
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id243
+  example_validation_ids: *id153
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5318,14 +5296,14 @@ pages:
   path: eoc/talkers.md
   status: archived
   doc_type: archive
-  audiences: *id233
-  owners: *id234
-  reviewers: *id235
+  audiences: *id143
+  owners: *id144
+  reviewers: *id145
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id236
-  source_symbols: *id237
-  source_queries: *id238
+  source_paths: *id146
+  source_symbols: *id147
+  source_queries: *id148
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5338,13 +5316,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 7df741a896b9e6f15dce0c80af329ce62cbba8b914bc014a4116bdc5913ad2d5
-  prerequisites: *id239
-  depends_on: *id240
-  redirect_from: *id241
-  supersedes: *id242
+  prerequisites: *id149
+  depends_on: *id150
+  redirect_from: *id151
+  supersedes: *id152
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id243
+  example_validation_ids: *id153
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5361,14 +5339,14 @@ pages:
   path: eoc/variables-context.md
   status: archived
   doc_type: archive
-  audiences: *id233
-  owners: *id234
-  reviewers: *id235
+  audiences: *id143
+  owners: *id144
+  reviewers: *id145
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id236
-  source_symbols: *id237
-  source_queries: *id238
+  source_paths: *id146
+  source_symbols: *id147
+  source_queries: *id148
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5381,13 +5359,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 3c500295d585e0b84e0b4c1652b2b70ec0bfc5189e283015b5faa518fdb0f856
-  prerequisites: *id239
-  depends_on: *id240
-  redirect_from: *id241
-  supersedes: *id242
+  prerequisites: *id149
+  depends_on: *id150
+  redirect_from: *id151
+  supersedes: *id152
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id243
+  example_validation_ids: *id153
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5404,14 +5382,14 @@ pages:
   path: eoc/variables-context.md
   status: archived
   doc_type: archive
-  audiences: *id233
-  owners: *id234
-  reviewers: *id235
+  audiences: *id143
+  owners: *id144
+  reviewers: *id145
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id236
-  source_symbols: *id237
-  source_queries: *id238
+  source_paths: *id146
+  source_symbols: *id147
+  source_queries: *id148
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5424,13 +5402,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 3c500295d585e0b84e0b4c1652b2b70ec0bfc5189e283015b5faa518fdb0f856
-  prerequisites: *id239
-  depends_on: *id240
-  redirect_from: *id241
-  supersedes: *id242
+  prerequisites: *id149
+  depends_on: *id150
+  redirect_from: *id151
+  supersedes: *id152
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id243
+  example_validation_ids: *id153
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5447,14 +5425,14 @@ pages:
   path: eoc/nesting.md
   status: archived
   doc_type: archive
-  audiences: *id233
-  owners: *id234
-  reviewers: *id235
+  audiences: *id143
+  owners: *id144
+  reviewers: *id145
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id236
-  source_symbols: *id237
-  source_queries: *id238
+  source_paths: *id146
+  source_symbols: *id147
+  source_queries: *id148
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5467,13 +5445,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: aae2dbe26ecffc8d9b02721fb5dff8063160a0d45ddf00d20846e7d20580fe7d
-  prerequisites: *id239
-  depends_on: *id240
-  redirect_from: *id241
-  supersedes: *id242
+  prerequisites: *id149
+  depends_on: *id150
+  redirect_from: *id151
+  supersedes: *id152
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id243
+  example_validation_ids: *id153
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5490,14 +5468,14 @@ pages:
   path: eoc/nesting.md
   status: archived
   doc_type: archive
-  audiences: *id233
-  owners: *id234
-  reviewers: *id235
+  audiences: *id143
+  owners: *id144
+  reviewers: *id145
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id236
-  source_symbols: *id237
-  source_queries: *id238
+  source_paths: *id146
+  source_symbols: *id147
+  source_queries: *id148
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5510,13 +5488,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: aae2dbe26ecffc8d9b02721fb5dff8063160a0d45ddf00d20846e7d20580fe7d
-  prerequisites: *id239
-  depends_on: *id240
-  redirect_from: *id241
-  supersedes: *id242
+  prerequisites: *id149
+  depends_on: *id150
+  redirect_from: *id151
+  supersedes: *id152
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id243
+  example_validation_ids: *id153
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5533,27 +5511,27 @@ pages:
   path: reference/eoc-conditions.md
   status: archived
   doc_type: archive
-  audiences: &id250
+  audiences: &id154
   - experienced-contributor
   - maintainer
   - mod-author
   - api-user
-  owners: &id251
+  owners: &id155
   - CCB maintainers
-  reviewers: &id252
+  reviewers: &id156
   - Documentation reviewers
   review_interval_days: 30
   last_human_reviewer: LYHGLYTX
-  source_paths: &id253
+  source_paths: &id157
   - data/lua/LUA_FIRST_PLATFORM.md
   - data/lua/types/ccb_platform_v1.d.lua
   - data/reference/json/ccb_json_object_types.json
   - src/domains/game/init.cpp
   - src/domains/dialogue/dialogue_helpers.cpp
-  source_symbols: &id254
+  source_symbols: &id158
   - DynamicDataLoader::initialize
   - run_eoc_vector
-  source_queries: &id255 []
+  source_queries: &id159 []
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5566,14 +5544,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 91cdf225dd13dc990a4e9b37040033111eb2f839147fa19e1623b8b3493bf623
-  prerequisites: &id256
+  prerequisites: &id160
   - architecture.overview
-  depends_on: &id257 []
-  redirect_from: &id258 []
-  supersedes: &id259 []
+  depends_on: &id161 []
+  redirect_from: &id162 []
+  supersedes: &id163 []
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: &id260 []
+  example_validation_ids: &id164 []
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5590,14 +5568,14 @@ pages:
   path: reference/eoc-conditions.md
   status: archived
   doc_type: archive
-  audiences: *id250
-  owners: *id251
-  reviewers: *id252
+  audiences: *id154
+  owners: *id155
+  reviewers: *id156
   review_interval_days: 30
   last_human_reviewer: LYHGLYTX
-  source_paths: *id253
-  source_symbols: *id254
-  source_queries: *id255
+  source_paths: *id157
+  source_symbols: *id158
+  source_queries: *id159
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5610,13 +5588,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 91cdf225dd13dc990a4e9b37040033111eb2f839147fa19e1623b8b3493bf623
-  prerequisites: *id256
-  depends_on: *id257
-  redirect_from: *id258
-  supersedes: *id259
+  prerequisites: *id160
+  depends_on: *id161
+  redirect_from: *id162
+  supersedes: *id163
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id260
+  example_validation_ids: *id164
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5633,14 +5611,14 @@ pages:
   path: reference/eoc-effects.md
   status: archived
   doc_type: archive
-  audiences: *id250
-  owners: *id251
-  reviewers: *id252
+  audiences: *id154
+  owners: *id155
+  reviewers: *id156
   review_interval_days: 30
   last_human_reviewer: LYHGLYTX
-  source_paths: *id253
-  source_symbols: *id254
-  source_queries: *id255
+  source_paths: *id157
+  source_symbols: *id158
+  source_queries: *id159
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5653,13 +5631,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 5b6f2b633330bc7ead94734ad35c77fdb7b756c77d2517fca86affde0b5bb1ca
-  prerequisites: *id256
-  depends_on: *id257
-  redirect_from: *id258
-  supersedes: *id259
+  prerequisites: *id160
+  depends_on: *id161
+  redirect_from: *id162
+  supersedes: *id163
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id260
+  example_validation_ids: *id164
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5676,14 +5654,14 @@ pages:
   path: reference/eoc-effects.md
   status: archived
   doc_type: archive
-  audiences: *id250
-  owners: *id251
-  reviewers: *id252
+  audiences: *id154
+  owners: *id155
+  reviewers: *id156
   review_interval_days: 30
   last_human_reviewer: LYHGLYTX
-  source_paths: *id253
-  source_symbols: *id254
-  source_queries: *id255
+  source_paths: *id157
+  source_symbols: *id158
+  source_queries: *id159
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5696,13 +5674,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 5b6f2b633330bc7ead94734ad35c77fdb7b756c77d2517fca86affde0b5bb1ca
-  prerequisites: *id256
-  depends_on: *id257
-  redirect_from: *id258
-  supersedes: *id259
+  prerequisites: *id160
+  depends_on: *id161
+  redirect_from: *id162
+  supersedes: *id163
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id260
+  example_validation_ids: *id164
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5719,26 +5697,26 @@ pages:
   path: mods/complete-json-eoc-mod.md
   status: archived
   doc_type: archive
-  audiences: &id263
+  audiences: &id165
   - new-contributor
   - experienced-contributor
   - mod-author
-  owners: &id264
+  owners: &id166
   - CCB maintainers
-  reviewers: &id265
+  reviewers: &id167
   - Documentation reviewers
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: &id266
+  source_paths: &id168
   - data/lua/LUA_FIRST_PLATFORM.md
   - data/lua/types/ccb_platform_v1.d.lua
   - data/reference/json/ccb_json_object_types.json
   - src/domains/game/init.cpp
   - src/domains/dialogue/dialogue_helpers.cpp
-  source_symbols: &id267
+  source_symbols: &id169
   - DynamicDataLoader::initialize
   - run_eoc_vector
-  source_queries: &id268 []
+  source_queries: &id170 []
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5751,14 +5729,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 0691d48f3c4c05e71efceea6115a8e34af36e5b6f55dea7c4c0174d4422998d2
-  prerequisites: &id269
+  prerequisites: &id171
   - architecture.overview
-  depends_on: &id270 []
-  redirect_from: &id271 []
-  supersedes: &id272 []
+  depends_on: &id172 []
+  redirect_from: &id173 []
+  supersedes: &id174 []
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: &id273 []
+  example_validation_ids: &id175 []
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5775,14 +5753,14 @@ pages:
   path: mods/complete-json-eoc-mod.md
   status: archived
   doc_type: archive
-  audiences: *id263
-  owners: *id264
-  reviewers: *id265
+  audiences: *id165
+  owners: *id166
+  reviewers: *id167
   review_interval_days: 90
   last_human_reviewer: LYHGLYTX
-  source_paths: *id266
-  source_symbols: *id267
-  source_queries: *id268
+  source_paths: *id168
+  source_symbols: *id169
+  source_queries: *id170
   source_fingerprint: f2cd2c5a42963e1af3fe4973b344441b2a50d75cd6e59139b00dc8f12d0dd7fb
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5795,13 +5773,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 0691d48f3c4c05e71efceea6115a8e34af36e5b6f55dea7c4c0174d4422998d2
-  prerequisites: *id269
-  depends_on: *id270
-  redirect_from: *id271
-  supersedes: *id272
+  prerequisites: *id171
+  depends_on: *id172
+  redirect_from: *id173
+  supersedes: *id174
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after EOC removal at the verified commit.
-  example_validation_ids: *id273
+  example_validation_ids: *id175
   api_version: contract-inventory-v1
   deprecated: true
   deprecation_replacement: api.lua.v1.overview
@@ -5934,23 +5912,23 @@ pages:
   path: cpp/avatar.md
   status: archived
   doc_type: archive
-  audiences: &id281
+  audiences: &id176
   - experienced-contributor
   - maintainer
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: LYHGLYTX
-  source_paths: &id282
+  source_paths: &id177
   - src/domains/character/character.h
   - src/domains/character/character.cpp
   - src/domains/character/character_components.h
   - src/domains/character/player_session_state.h
   - src/domains/character/player_session_ops_core.cpp
-  source_symbols: &id283
+  source_symbols: &id178
   - 'class Character : public Creature, public visitable'
   - struct PlayerSessionState
-  source_queries: &id284 []
+  source_queries: &id179 []
   source_fingerprint: 0acc6391e13f9471fe5c8724ce35f9e1d965b3ac4a9e2f0ec5c83f7e321efed9
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -5963,14 +5941,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b
-  prerequisites: &id285
+  prerequisites: &id180
   - cpp.character
-  depends_on: &id286 []
+  depends_on: &id181 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after avatar retirement at the verified commit.
-  example_validation_ids: &id287 []
+  example_validation_ids: &id182 []
   api_version: null
   deprecated: true
   deprecation_replacement: cpp.character
@@ -5987,14 +5965,14 @@ pages:
   path: cpp/avatar.md
   status: archived
   doc_type: archive
-  audiences: *id281
+  audiences: *id176
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: LYHGLYTX
-  source_paths: *id282
-  source_symbols: *id283
-  source_queries: *id284
+  source_paths: *id177
+  source_symbols: *id178
+  source_queries: *id179
   source_fingerprint: 0acc6391e13f9471fe5c8724ce35f9e1d965b3ac4a9e2f0ec5c83f7e321efed9
   authority: historical
   verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
@@ -6007,13 +5985,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 625c84554928c2ff0f0ecbe207037c9bf29aafac21ec8a940d1f3a8807c9882b
-  prerequisites: *id285
-  depends_on: *id286
+  prerequisites: *id180
+  depends_on: *id181
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; archived after avatar retirement at the verified commit.
-  example_validation_ids: *id287
+  example_validation_ids: *id182
   api_version: null
   deprecated: true
   deprecation_replacement: cpp.character
@@ -8378,7 +8356,7 @@ pages:
   path: platforms/windows.md
   status: active
   doc_type: explanation
-  audiences: &id429
+  audiences: &id183
   - new-contributor
   - experienced-contributor
   - maintainer
@@ -8386,13 +8364,13 @@ pages:
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: &id430
+  source_paths: &id184
   - CMakePresets.json
   - .github/workflows/msvc-full-features.yml
   - doc/c++/COMPILING.md
   - build-scripts/MSVC.cmake
-  source_symbols: &id431 []
-  source_queries: &id432
+  source_symbols: &id185 []
+  source_queries: &id186
   - windows-x64
   source_fingerprint: 2bfa57d79840fe27622bf1d9d9c2fe5a47388ec0797adbb80ddc9a9a070f1e74
   authority: build-config
@@ -8406,15 +8384,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 0d041a17d3cafee4a5a57d3aa8a5ac7894acc2dba06bcfc7ae00d6c8479fbaa3
-  prerequisites: &id433
+  prerequisites: &id187
   - platforms.matrix
   - build.overview
-  depends_on: &id434 []
+  depends_on: &id188 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id435
+  example_validation_ids: &id189
   - cmake-configure
   - cpp-tests
   api_version: null
@@ -8433,14 +8411,14 @@ pages:
   path: platforms/windows.md
   status: active
   doc_type: explanation
-  audiences: *id429
+  audiences: *id183
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: *id430
-  source_symbols: *id431
-  source_queries: *id432
+  source_paths: *id184
+  source_symbols: *id185
+  source_queries: *id186
   source_fingerprint: 2bfa57d79840fe27622bf1d9d9c2fe5a47388ec0797adbb80ddc9a9a070f1e74
   authority: build-config
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -8453,13 +8431,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 0d041a17d3cafee4a5a57d3aa8a5ac7894acc2dba06bcfc7ae00d6c8479fbaa3
-  prerequisites: *id433
-  depends_on: *id434
+  prerequisites: *id187
+  depends_on: *id188
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id435
+  example_validation_ids: *id189
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -8476,7 +8454,7 @@ pages:
   path: platforms/msys2.md
   status: active
   doc_type: how-to
-  audiences: &id436
+  audiences: &id190
   - new-contributor
   - experienced-contributor
   - maintainer
@@ -8484,13 +8462,13 @@ pages:
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: &id437
+  source_paths: &id191
   - CMakePresets.json
   - Makefile
   - msvc-full-features/vcpkg.json
   - tools/build_shaders.py
-  source_symbols: &id438 []
-  source_queries: &id439
+  source_symbols: &id192 []
+  source_queries: &id193
   - windows-x64
   source_fingerprint: e32aff789fb32745f4430b0bf4cb82ac16c27b1498001f9fb4b77fc0122349f9
   authority: build-config
@@ -8504,14 +8482,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 438403074a5c48398e9616f9de1eb24d61926e32f53d1b27425896490302d2dd
-  prerequisites: &id440
+  prerequisites: &id194
   - platforms.windows
-  depends_on: &id441 []
+  depends_on: &id195 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; MSYS notes adapted from CDDA PR 88588 (Matthew Richmond) and PR 88664 (mqrause).
-  example_validation_ids: &id442
+  attribution: CCB contributors; MSYS notes adapted from CDDA PR 88588 (Matthew Richmond) and PR 88664
+    (mqrause).
+  example_validation_ids: &id196
   - cmake-configure
   - cpp-tests
   api_version: null
@@ -8530,14 +8509,14 @@ pages:
   path: platforms/msys2.md
   status: active
   doc_type: how-to
-  audiences: *id436
+  audiences: *id190
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: *id437
-  source_symbols: *id438
-  source_queries: *id439
+  source_paths: *id191
+  source_symbols: *id192
+  source_queries: *id193
   source_fingerprint: e32aff789fb32745f4430b0bf4cb82ac16c27b1498001f9fb4b77fc0122349f9
   authority: build-config
   verified_commit: 67f0d0e240aef6c127012a5ea945b70bdf473072
@@ -8550,13 +8529,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 438403074a5c48398e9616f9de1eb24d61926e32f53d1b27425896490302d2dd
-  prerequisites: *id440
-  depends_on: *id441
+  prerequisites: *id194
+  depends_on: *id195
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; MSYS notes adapted from CDDA PR 88588 (Matthew Richmond) and PR 88664 (mqrause).
-  example_validation_ids: *id442
+  attribution: CCB contributors; MSYS notes adapted from CDDA PR 88588 (Matthew Richmond) and PR 88664
+    (mqrause).
+  example_validation_ids: *id196
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -8689,19 +8669,19 @@ pages:
   path: platforms/wsl.md
   status: active
   doc_type: how-to
-  audiences: &id450
+  audiences: &id197
   - new-contributor
   - experienced-contributor
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: &id451
+  source_paths: &id198
   - Makefile
   - CMakePresets.json
   - doc/c++/COMPILING.md
-  source_symbols: &id452 []
-  source_queries: &id453
+  source_symbols: &id199 []
+  source_queries: &id200
   - linux-x64
   source_fingerprint: ada6f04a8e248ee800b02e4f94397dd19e49017d25ea40d794355688e032073a
   authority: build-config
@@ -8715,15 +8695,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 0a36c080292216c43bf7099099a3ef9650b42506f28e6cc3ead4c14cbaa6e1d9
-  prerequisites: &id454
+  prerequisites: &id201
   - platforms.linux
   - platforms.windows
-  depends_on: &id455 []
+  depends_on: &id202 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id456
+  example_validation_ids: &id203
   - cmake-configure
   - cpp-tests
   api_version: null
@@ -8742,14 +8722,14 @@ pages:
   path: platforms/wsl.md
   status: active
   doc_type: how-to
-  audiences: *id450
+  audiences: *id197
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: *id451
-  source_symbols: *id452
-  source_queries: *id453
+  source_paths: *id198
+  source_symbols: *id199
+  source_queries: *id200
   source_fingerprint: ada6f04a8e248ee800b02e4f94397dd19e49017d25ea40d794355688e032073a
   authority: build-config
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -8762,13 +8742,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 0a36c080292216c43bf7099099a3ef9650b42506f28e6cc3ead4c14cbaa6e1d9
-  prerequisites: *id454
-  depends_on: *id455
+  prerequisites: *id201
+  depends_on: *id202
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id456
+  example_validation_ids: *id203
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -8785,7 +8765,7 @@ pages:
   path: platforms/android.md
   status: active
   doc_type: how-to
-  audiences: &id457
+  audiences: &id204
   - new-contributor
   - experienced-contributor
   - maintainer
@@ -8793,15 +8773,15 @@ pages:
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: &id458
+  source_paths: &id205
   - android/AGENTS.md
   - android/app/build.gradle
   - android/app/jni/CMakeLists.txt
   - android/app/src/main/java/com/crimsoncrossbunker/cataclysmcb/AndroidHudModel.java
   - .github/workflows/release-android-bundle.yaml
-  source_symbols: &id459
+  source_symbols: &id206
   - final class AndroidHudModel
-  source_queries: &id460
+  source_queries: &id207
   - assembleDebug
   source_fingerprint: 2f89f749f203c15dc2918c940f0c1923bfe566f0eaaa848b2709462f8ef74065
   authority: build-config
@@ -8815,16 +8795,16 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 8d05bff99c389df2c85486565e015a054a5ea64cd84279790224aa9d7bd3575f
-  prerequisites: &id461
+  prerequisites: &id208
   - platforms.matrix
   - build.overview
-  depends_on: &id462
+  depends_on: &id209
   - platforms.ui
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id463
+  example_validation_ids: &id210
   - android-unit
   api_version: null
   deprecated: false
@@ -8842,14 +8822,14 @@ pages:
   path: platforms/android.md
   status: active
   doc_type: how-to
-  audiences: *id457
+  audiences: *id204
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: *id458
-  source_symbols: *id459
-  source_queries: *id460
+  source_paths: *id205
+  source_symbols: *id206
+  source_queries: *id207
   source_fingerprint: 2f89f749f203c15dc2918c940f0c1923bfe566f0eaaa848b2709462f8ef74065
   authority: build-config
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -8862,13 +8842,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 8d05bff99c389df2c85486565e015a054a5ea64cd84279790224aa9d7bd3575f
-  prerequisites: *id461
-  depends_on: *id462
+  prerequisites: *id208
+  depends_on: *id209
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id463
+  example_validation_ids: *id210
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9007,7 +8987,7 @@ pages:
   path: resources/translation.md
   status: active
   doc_type: how-to
-  audiences: &id471
+  audiences: &id211
   - new-contributor
   - experienced-contributor
   - maintainer
@@ -9016,14 +8996,14 @@ pages:
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: &id472
+  source_paths: &id212
   - doc/TRANSLATING.md
   - .github/workflows/build-translations.yml
   - lang/Makefile
   - src/translations.h
-  source_symbols: &id473
+  source_symbols: &id213
   - void set_language( const std::string &lang );
-  source_queries: &id474
+  source_queries: &id214
   - Build translations
   source_fingerprint: e65370a18ee8854c2a3abf3f9b573f592a8412883f9e1822e17ca6c5eb589aa6
   authority: build-config
@@ -9037,14 +9017,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 0dcd4aa5a5b6b21e0a16bb655b6b37c976bb11b76c00a5b867d211cc459ee31b
-  prerequisites: &id475
+  prerequisites: &id215
   - cpp.localization
-  depends_on: &id476 []
+  depends_on: &id216 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id477
+  example_validation_ids: &id217
   - cpp-tests
   api_version: null
   deprecated: false
@@ -9062,14 +9042,14 @@ pages:
   path: resources/translation.md
   status: active
   doc_type: how-to
-  audiences: *id471
+  audiences: *id211
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: *id472
-  source_symbols: *id473
-  source_queries: *id474
+  source_paths: *id212
+  source_symbols: *id213
+  source_queries: *id214
   source_fingerprint: e65370a18ee8854c2a3abf3f9b573f592a8412883f9e1822e17ca6c5eb589aa6
   authority: build-config
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9082,13 +9062,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 0dcd4aa5a5b6b21e0a16bb655b6b37c976bb11b76c00a5b867d211cc459ee31b
-  prerequisites: *id475
-  depends_on: *id476
+  prerequisites: *id215
+  depends_on: *id216
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id477
+  example_validation_ids: *id217
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9105,7 +9085,7 @@ pages:
   path: resources/tiles.md
   status: active
   doc_type: reference
-  audiences: &id478
+  audiences: &id218
   - new-contributor
   - experienced-contributor
   - maintainer
@@ -9114,14 +9094,14 @@ pages:
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: &id479
+  source_paths: &id219
   - doc/TILESET.md
   - gfx/tile_config_template.json
   - src/sdltiles.h
   - .github/workflows/compose-tilesets.yml
-  source_symbols: &id480
+  source_symbols: &id220
   - void load_tileset()
-  source_queries: &id481
+  source_queries: &id221
   - TILESETS
   source_fingerprint: adba921f888965b61f7bca7ba55c952001bc463bf0d695c2acb80c6f9630b049
   authority: source-and-tests
@@ -9135,14 +9115,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: e99167af35494db39d46f9bbaddab6b16917245e3e519676913f97a5d1f86b3a
-  prerequisites: &id482
+  prerequisites: &id222
   - platforms.ui
-  depends_on: &id483 []
+  depends_on: &id223 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id484
+  example_validation_ids: &id224
   - json-load
   api_version: null
   deprecated: false
@@ -9160,14 +9140,14 @@ pages:
   path: resources/tiles.md
   status: active
   doc_type: reference
-  audiences: *id478
+  audiences: *id218
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: *id479
-  source_symbols: *id480
-  source_queries: *id481
+  source_paths: *id219
+  source_symbols: *id220
+  source_queries: *id221
   source_fingerprint: adba921f888965b61f7bca7ba55c952001bc463bf0d695c2acb80c6f9630b049
   authority: source-and-tests
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9180,13 +9160,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: e99167af35494db39d46f9bbaddab6b16917245e3e519676913f97a5d1f86b3a
-  prerequisites: *id482
-  depends_on: *id483
+  prerequisites: *id222
+  depends_on: *id223
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id484
+  example_validation_ids: *id224
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9203,20 +9183,20 @@ pages:
   path: resources/fonts.md
   status: active
   doc_type: reference
-  audiences: &id485
+  audiences: &id225
   - experienced-contributor
   - maintainer
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: &id486
+  source_paths: &id226
   - doc/user-guides/FONT_OPTIONS.md
   - src/font_loader.cpp
   - src/sdl_font.h
-  source_symbols: &id487
+  source_symbols: &id227
   - class Font
-  source_queries: &id488
+  source_queries: &id228
   - gui_typeface
   source_fingerprint: 79981d08415e94a2469b032cd78f03d8ad9b3e66810ecd39e5524ea2d329f1c1
   authority: source-and-tests
@@ -9230,15 +9210,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 8922eb552ca0384525d024eece39f14ecebad1dd58fdc11c423803d33708d1e1
-  prerequisites: &id489
+  prerequisites: &id229
   - platforms.ui
-  depends_on: &id490
+  depends_on: &id230
   - resources.translation
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id491
+  example_validation_ids: &id231
   - cpp-tests
   api_version: null
   deprecated: false
@@ -9256,14 +9236,14 @@ pages:
   path: resources/fonts.md
   status: active
   doc_type: reference
-  audiences: *id485
+  audiences: *id225
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: *id486
-  source_symbols: *id487
-  source_queries: *id488
+  source_paths: *id226
+  source_symbols: *id227
+  source_queries: *id228
   source_fingerprint: 79981d08415e94a2469b032cd78f03d8ad9b3e66810ecd39e5524ea2d329f1c1
   authority: source-and-tests
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9276,13 +9256,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 8922eb552ca0384525d024eece39f14ecebad1dd58fdc11c423803d33708d1e1
-  prerequisites: *id489
-  depends_on: *id490
+  prerequisites: *id229
+  depends_on: *id230
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id491
+  example_validation_ids: *id231
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9299,7 +9279,7 @@ pages:
   path: resources/sound.md
   status: active
   doc_type: reference
-  audiences: &id492
+  audiences: &id232
   - experienced-contributor
   - maintainer
   - mod-author
@@ -9307,15 +9287,15 @@ pages:
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: &id493
+  source_paths: &id233
   - doc/SOUNDPACKS.md
   - src/sound_backend.h
   - src/sdlsound.h
   - src/sounds.h
   - tests/sound_backend_test.cpp
-  source_symbols: &id494
+  source_symbols: &id234
   - namespace sounds
-  source_queries: &id495
+  source_queries: &id235
   - soundpack
   source_fingerprint: 59e489c2bde0bae0ad6c494826393cec0491a3ab7acc2ac5e2d4b3d8421725ca
   authority: source-and-tests
@@ -9328,15 +9308,15 @@ pages:
   translation_group: resources.sound
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 42715b3663d7e72ab93813b14b8d1d37b2126d3889b073c471ed6d67477145c0
-  prerequisites: &id496
+  translation_source_fingerprint: f1b6689f32dcd319590a5e03a9128d5be18dcf4ab71b30ebf2f3696c80d23462
+  prerequisites: &id236
   - platforms.ui
-  depends_on: &id497 []
+  depends_on: &id237 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id498
+  example_validation_ids: &id238
   - cpp-tests
   - json-load
   api_version: null
@@ -9355,14 +9335,14 @@ pages:
   path: resources/sound.md
   status: active
   doc_type: reference
-  audiences: *id492
+  audiences: *id232
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: *id493
-  source_symbols: *id494
-  source_queries: *id495
+  source_paths: *id233
+  source_symbols: *id234
+  source_queries: *id235
   source_fingerprint: 59e489c2bde0bae0ad6c494826393cec0491a3ab7acc2ac5e2d4b3d8421725ca
   authority: source-and-tests
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9374,14 +9354,14 @@ pages:
   translation_group: resources.sound
   translation_status: current
   translation_stale_since: null
-  translation_source_fingerprint: 42715b3663d7e72ab93813b14b8d1d37b2126d3889b073c471ed6d67477145c0
-  prerequisites: *id496
-  depends_on: *id497
+  translation_source_fingerprint: f1b6689f32dcd319590a5e03a9128d5be18dcf4ab71b30ebf2f3696c80d23462
+  prerequisites: *id236
+  depends_on: *id237
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id498
+  example_validation_ids: *id238
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9398,21 +9378,21 @@ pages:
   path: resources/shaders.md
   status: active
   doc_type: reference
-  audiences: &id499
+  audiences: &id239
   - experienced-contributor
   - maintainer
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: &id500
+  source_paths: &id240
   - tools/build_shaders.py
   - .github/actions/build-sdl3-shaders/action.yml
   - src/cata_shader.cpp
   - data/shaders/nightvision.frag
-  source_symbols: &id501
+  source_symbols: &id241
   - shader::load_fragment
-  source_queries: &id502
+  source_queries: &id242
   - spv,dxil,msl
   source_fingerprint: 50e239f54b8be3024a35dbc60dbec52870146f8f4f0e4f7b8dd0734f4e369f90
   authority: build-config
@@ -9426,14 +9406,14 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 6616d6bb941cc68640f4b48bfc40e9fbf57fd2aae91e0274f24bbdca417869d7
-  prerequisites: &id503
+  prerequisites: &id243
   - platforms.ui
-  depends_on: &id504 []
+  depends_on: &id244 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id505
+  example_validation_ids: &id245
   - cpp-tests
   api_version: null
   deprecated: false
@@ -9451,14 +9431,14 @@ pages:
   path: resources/shaders.md
   status: active
   doc_type: reference
-  audiences: *id499
+  audiences: *id239
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: *id500
-  source_symbols: *id501
-  source_queries: *id502
+  source_paths: *id240
+  source_symbols: *id241
+  source_queries: *id242
   source_fingerprint: 50e239f54b8be3024a35dbc60dbec52870146f8f4f0e4f7b8dd0734f4e369f90
   authority: build-config
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9471,13 +9451,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 6616d6bb941cc68640f4b48bfc40e9fbf57fd2aae91e0274f24bbdca417869d7
-  prerequisites: *id503
-  depends_on: *id504
+  prerequisites: *id243
+  depends_on: *id244
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id505
+  example_validation_ids: *id245
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9494,19 +9474,19 @@ pages:
   path: operations/packaging.md
   status: active
   doc_type: how-to
-  audiences: &id506
+  audiences: &id246
   - maintainer
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: &id507
+  source_paths: &id247
   - .github/workflows/release.yml
   - .github/workflows/release-android-bundle.yaml
   - build-scripts/windist.ps1
   - Makefile
-  source_symbols: &id508 []
-  source_queries: &id509
+  source_symbols: &id248 []
+  source_queries: &id249
   - Experimental Release
   source_fingerprint: 9b918f82112a662be47c58bb3000b480f8061242242ffbe820c702729ba5f321
   authority: build-config
@@ -9520,10 +9500,10 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: a517c91c633dea4acc9e1d492c333d8f5be8b148ab981b63ac2b46b1d72db68b
-  prerequisites: &id510
+  prerequisites: &id250
   - platforms.matrix
   - validation.testing
-  depends_on: &id511
+  depends_on: &id251
   - resources.translation
   - resources.tiles
   - resources.fonts
@@ -9533,7 +9513,7 @@ pages:
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id512 []
+  example_validation_ids: &id252 []
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9550,14 +9530,14 @@ pages:
   path: operations/packaging.md
   status: active
   doc_type: how-to
-  audiences: *id506
+  audiences: *id246
   owners: *id001
   reviewers: *id002
   review_interval_days: 90
   last_human_reviewer: Pending human review
-  source_paths: *id507
-  source_symbols: *id508
-  source_queries: *id509
+  source_paths: *id247
+  source_symbols: *id248
+  source_queries: *id249
   source_fingerprint: 9b918f82112a662be47c58bb3000b480f8061242242ffbe820c702729ba5f321
   authority: build-config
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9570,13 +9550,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: a517c91c633dea4acc9e1d492c333d8f5be8b148ab981b63ac2b46b1d72db68b
-  prerequisites: *id510
-  depends_on: *id511
+  prerequisites: *id250
+  depends_on: *id251
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id512
+  example_validation_ids: *id252
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9593,19 +9573,19 @@ pages:
   path: operations/releases.md
   status: active
   doc_type: how-to
-  audiences: &id513
+  audiences: &id253
   - maintainer
   owners: *id001
   reviewers: *id002
   review_interval_days: 60
   last_human_reviewer: Pending human review
-  source_paths: &id514
+  source_paths: &id254
   - .github/workflows/release.yml
   - .github/workflows/release-android-bundle.yaml
   - doc/RELEASE_PROCESS.md
   - build-scripts/generate-release-notes.js
-  source_symbols: &id515 []
-  source_queries: &id516
+  source_symbols: &id255 []
+  source_queries: &id256
   - workflow_dispatch
   source_fingerprint: 32d32af9aa071d1e00b72fc6ee29147b1b8b86e358a627fd841fe6d5e8d5f877
   authority: build-config
@@ -9619,15 +9599,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 968e8122bf55cc278a9f3c5c45d8fbeedfea0f436185c719787a5f53e02533fc
-  prerequisites: &id517
+  prerequisites: &id257
   - operations.packaging
-  depends_on: &id518
+  depends_on: &id258
   - maintenance.releases
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id519 []
+  example_validation_ids: &id259 []
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9644,14 +9624,14 @@ pages:
   path: operations/releases.md
   status: active
   doc_type: how-to
-  audiences: *id513
+  audiences: *id253
   owners: *id001
   reviewers: *id002
   review_interval_days: 60
   last_human_reviewer: Pending human review
-  source_paths: *id514
-  source_symbols: *id515
-  source_queries: *id516
+  source_paths: *id254
+  source_symbols: *id255
+  source_queries: *id256
   source_fingerprint: 32d32af9aa071d1e00b72fc6ee29147b1b8b86e358a627fd841fe6d5e8d5f877
   authority: build-config
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9664,13 +9644,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 968e8122bf55cc278a9f3c5c45d8fbeedfea0f436185c719787a5f53e02533fc
-  prerequisites: *id517
-  depends_on: *id518
+  prerequisites: *id257
+  depends_on: *id258
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id519
+  example_validation_ids: *id259
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9687,7 +9667,7 @@ pages:
   path: operations/crash-reports.md
   status: active
   doc_type: how-to
-  audiences: &id520
+  audiences: &id260
   - new-contributor
   - experienced-contributor
   - maintainer
@@ -9695,14 +9675,14 @@ pages:
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: &id521
+  source_paths: &id261
   - src/crash.h
   - src/crash.cpp
   - src/debug.cpp
   - .github/workflows/msvc-full-features.yml
-  source_symbols: &id522
+  source_symbols: &id262
   - void init_crash_handlers();
-  source_queries: &id523
+  source_queries: &id263
   - BACKTRACE
   source_fingerprint: 2a40215f0d7b28fc09dedd853eb265a4b909830b9e4ba1a1b00476454cfdcfa7
   authority: source-and-tests
@@ -9716,15 +9696,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 14e660250e730d64aebabb110fc3d1a74e23ae94c705bcb34374b794001e8ef1
-  prerequisites: &id524
+  prerequisites: &id264
   - validation.debugging
   - platforms.matrix
-  depends_on: &id525 []
+  depends_on: &id265 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id526 []
+  example_validation_ids: &id266 []
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9741,14 +9721,14 @@ pages:
   path: operations/crash-reports.md
   status: active
   doc_type: how-to
-  audiences: *id520
+  audiences: *id260
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: *id521
-  source_symbols: *id522
-  source_queries: *id523
+  source_paths: *id261
+  source_symbols: *id262
+  source_queries: *id263
   source_fingerprint: 2a40215f0d7b28fc09dedd853eb265a4b909830b9e4ba1a1b00476454cfdcfa7
   authority: source-and-tests
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9761,13 +9741,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 14e660250e730d64aebabb110fc3d1a74e23ae94c705bcb34374b794001e8ef1
-  prerequisites: *id524
-  depends_on: *id525
+  prerequisites: *id264
+  depends_on: *id265
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id526
+  example_validation_ids: *id266
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9784,21 +9764,21 @@ pages:
   path: operations/performance-profiling.md
   status: active
   doc_type: how-to
-  audiences: &id527
+  audiences: &id267
   - experienced-contributor
   - maintainer
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: &id528
+  source_paths: &id268
   - doc/c++/PERFORMANCE.md
   - src/profiling.h
   - CMakeLists.txt
   - tests/cata_catch.h
-  source_symbols: &id529
+  source_symbols: &id269
   - CATA_PROFILE_SCOPE()
-  source_queries: &id530
+  source_queries: &id270
   - option(TRACY
   source_fingerprint: dd3d2a998e43239a7273ff9f5d564607c28bf9b08c96eb37890eac1870aa3eff
   authority: source-and-tests
@@ -9812,15 +9792,15 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 8cb921c250a51e014a9c075ad0e2ae808c596ca752bfaa6e66a2beea3bd9e545
-  prerequisites: &id531
+  prerequisites: &id271
   - validation.testing
   - validation.debugging
-  depends_on: &id532 []
+  depends_on: &id272 []
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: &id533
+  example_validation_ids: &id273
   - cmake-configure
   - cpp-tests
   api_version: null
@@ -9839,14 +9819,14 @@ pages:
   path: operations/performance-profiling.md
   status: active
   doc_type: how-to
-  audiences: *id527
+  audiences: *id267
   owners: *id001
   reviewers: *id002
   review_interval_days: 120
   last_human_reviewer: Pending human review
-  source_paths: *id528
-  source_symbols: *id529
-  source_queries: *id530
+  source_paths: *id268
+  source_symbols: *id269
+  source_queries: *id270
   source_fingerprint: dd3d2a998e43239a7273ff9f5d564607c28bf9b08c96eb37890eac1870aa3eff
   authority: source-and-tests
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9859,13 +9839,13 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 8cb921c250a51e014a9c075ad0e2ae808c596ca752bfaa6e66a2beea3bd9e545
-  prerequisites: *id531
-  depends_on: *id532
+  prerequisites: *id271
+  depends_on: *id272
   redirect_from: *id003
   supersedes: *id004
   license: CC-BY-SA-3.0
   attribution: CCB contributors; see source paths and Git history.
-  example_validation_ids: *id533
+  example_validation_ids: *id273
   api_version: null
   deprecated: false
   deprecation_replacement: null
@@ -9882,14 +9862,14 @@ pages:
   path: api/lua/v5/cookbook/items.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id123
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id052
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9902,13 +9882,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: db93d3f3345bee6d8c30e79c2cc78b5b1e2a4758e6f68b5918ac6797f49b07f7
-  prerequisites: *id125
-  depends_on: *id126
-  redirect_from: *id127
-  supersedes: *id128
+  prerequisites: *id054
+  depends_on: *id055
+  redirect_from: *id056
+  supersedes: *id057
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -9926,14 +9905,14 @@ pages:
   path: api/lua/v5/cookbook/items.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id123
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id052
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9946,13 +9925,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: db93d3f3345bee6d8c30e79c2cc78b5b1e2a4758e6f68b5918ac6797f49b07f7
-  prerequisites: *id125
-  depends_on: *id126
-  redirect_from: *id127
-  supersedes: *id128
+  prerequisites: *id054
+  depends_on: *id055
+  redirect_from: *id056
+  supersedes: *id057
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -9970,14 +9948,14 @@ pages:
   path: api/lua/v5/cookbook/monsters.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id123
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id052
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -9990,13 +9968,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 058deed75b7a642b4910e791b47eb392d5a6be5d5eb9d6d7f94de306f04d5c95
-  prerequisites: *id125
-  depends_on: *id126
-  redirect_from: *id127
-  supersedes: *id128
+  prerequisites: *id054
+  depends_on: *id055
+  redirect_from: *id056
+  supersedes: *id057
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -10014,14 +9991,14 @@ pages:
   path: api/lua/v5/cookbook/monsters.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id123
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id052
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -10034,13 +10011,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 058deed75b7a642b4910e791b47eb392d5a6be5d5eb9d6d7f94de306f04d5c95
-  prerequisites: *id125
-  depends_on: *id126
-  redirect_from: *id127
-  supersedes: *id128
+  prerequisites: *id054
+  depends_on: *id055
+  redirect_from: *id056
+  supersedes: *id057
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -10058,14 +10034,14 @@ pages:
   path: api/lua/v5/cookbook/mapgen.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id123
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id052
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -10078,13 +10054,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 4e5c1d239d36c58f49544910bbdb70e7fc72acf7cd653da98e2dbc4c26304926
-  prerequisites: *id125
-  depends_on: *id126
-  redirect_from: *id127
-  supersedes: *id128
+  prerequisites: *id054
+  depends_on: *id055
+  redirect_from: *id056
+  supersedes: *id057
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -10102,14 +10077,14 @@ pages:
   path: api/lua/v5/cookbook/mapgen.md
   status: archived
   doc_type: archive
-  audiences: *id119
-  owners: *id120
-  reviewers: *id121
+  audiences: *id048
+  owners: *id049
+  reviewers: *id050
   review_interval_days: 60
   last_human_reviewer: LYHGLYTX
-  source_paths: *id122
-  source_symbols: *id123
-  source_queries: *id124
+  source_paths: *id051
+  source_symbols: *id052
+  source_queries: *id053
   source_fingerprint: 30a19e6cbd8c6709ac5ccda80fe349e9459ddaccd8d3dc96507ee282c17f48cb
   authority: historical
   verified_commit: d32b9cc880a85480840d82cfa05d256c78a16615
@@ -10122,13 +10097,12 @@ pages:
   translation_status: current
   translation_stale_since: null
   translation_source_fingerprint: 4e5c1d239d36c58f49544910bbdb70e7fc72acf7cd653da98e2dbc4c26304926
-  prerequisites: *id125
-  depends_on: *id126
-  redirect_from: *id127
-  supersedes: *id128
+  prerequisites: *id054
+  depends_on: *id055
+  redirect_from: *id056
+  supersedes: *id057
   license: CC-BY-SA-3.0
-  attribution: CCB contributors; generated contract and source paths at the verified
-    commit.
+  attribution: CCB contributors; generated contract and source paths at the verified commit.
   example_validation_ids: []
   api_version: '5'
   deprecated: true
@@ -14422,8 +14396,7 @@ pages:
     section: CCB Lua Platform v1
     order: 18
 - id: api.lua.platform-v1.cookbook.native-hooks-migration
-  title: 'Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula
-    Handlers'
+  title: 'Cookbook: 3rd-Party Mod Migration to Native Hooks, Typed Rules & Formula Handlers'
   language: en
   path: api/lua/v1/cookbook/native-hooks-migration.md
   status: active

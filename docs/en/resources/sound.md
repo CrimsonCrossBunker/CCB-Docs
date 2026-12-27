@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 42715b3663d7e72ab93813b14b8d1d37b2126d3889b073c471ed6d67477145c0
+translation_source_fingerprint: f1b6689f32dcd319590a5e03a9128d5be18dcf4ab71b30ebf2f3696c80d23462
 prerequisites:
 - platforms.ui
 depends_on: []
@@ -93,6 +93,31 @@ variants to files, playlists, channels, attenuation, and SDL playback.
 Code/data emit a stable sound ID plus variant and context. A soundpack maps it to licensed audio
 files. Gameplay events must still work when `SOUND` is disabled or device initialization fails;
 audio playback cannot become simulation authority.
+
+### Character voice and gendered variants
+
+Certain character sound events distinguish male and female characters with `_m` / `_f` variants
+(for example, `deal_damage` uses `hurt_m` / `hurt_f`, and `clean_up_at_end` uses `death_m` /
+`death_f`). Character coughing follows the same convention:
+
+- **Character coughs**: `ccb::domains::character::cough` emits `id = "misc"` with
+  `variant = "cough_m"` for male characters and `variant = "cough_f"` for female characters.
+- **Priority and generic fallback**: At playback time (`sounds_gameplay.cpp`), CCB checks
+  `has_exact_variant_sound` for `"cough_m"` or `"cough_f"` first. When the matching gendered
+  variant exists in the active soundpack, **only that gendered variant plays and the generic
+  `"cough"` entry is skipped**. When it is absent, playback falls back to `id = "misc"`,
+  `variant = "cough"` (and then to `"misc"` / `"default"` via the normal fallback path if
+  `"cough"` is also absent).
+- **Monster coughs**: Gender-neutral monster cough events continue emitting `id = "misc"`,
+  `variant = "cough"`.
+
+```json
+[
+  { "type": "sound_effect", "id": "misc", "variant": "cough_m", "files": [ "cough_m.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough_f", "files": [ "cough_f.ogg" ] },
+  { "type": "sound_effect", "id": "misc", "variant": "cough", "files": [ "cough.ogg" ] }
+]
+```
 
 ## Contributor workflow
 
