@@ -26,7 +26,7 @@ test("Alt+L follows the matching English page", async ({ page }) => {
 test("Chinese and English search return the expected page", async ({ page }) => {
   const cases = [
     ["", "项目地图", "项目地图"],
-    ["en/", "project map", "Project map"],
+    ["en/", "project map", "Project Map"],
   ];
   for (const [route, query, expected] of cases) {
     await page.goto(`${route}?q=${encodeURIComponent(query)}`);

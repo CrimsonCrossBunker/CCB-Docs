@@ -578,6 +578,7 @@
   padding-top: 0.25rem;
 }
 
+.md-typeset :is(p, li, dd, blockquote, td) a:not(.ccb-btn):not(.headerlink),
 .ccb-page-actions a,
 .ccb-page-provenance a {
   text-decoration: underline;
