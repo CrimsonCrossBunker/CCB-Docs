@@ -1,0 +1,618 @@
+schema_version: 1
+
+# 经过 CCB @1907333 源码核对且通过 luac5.4 -p 语法检查的高频短示例（3–12 行）。
+# 注入到 API 参考字典的对应函数条目卡片中。
+
+snippets:
+  # --- entrypoint-and-core ---
+  "CcbHandlesApi.avatar":
+    title_zh: "获取主角并先检查是否有效"
+    title_en: "Get the player handle and check validity first"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local avatar = ccb.services.handles.avatar()
+      if not avatar:is_valid() then
+          return
+      end
+
+  # --- content ---
+  "CcbPlatformContent.Item":
+    title_zh: "新建并提交一件最简物品"
+    title_en: "Create and register a minimal item"
+    source_ref: "data/mods/Lua_First_Example/content/cleanwater_charm.lua:4-15"
+    code: |
+      local ccb = require("ccb")
+      local charm = ccb.content.Item {
+          id = "my_mod_charm",
+          name = "净水护身符",
+          symbol = "*",
+      }
+      ccb.content.add(charm)
+
+  "CcbPlatformContent.Recipe":
+    title_zh: "新建一条最简合成配方"
+    title_en: "Create a simple crafting recipe"
+    source_ref: "data/mods/Lua_First_Example/content/cleanwater_charm.lua:17-35"
+    code: |
+      local ccb = require("ccb")
+      local recipe = ccb.content.Recipe {
+          id = "my_mod_charm",
+          result = "my_mod_charm",
+          skill = "fabrication",
+          difficulty = 1,
+          duration_moves = 500,
+      }
+      recipe:component("scrap", 1)
+      ccb.content.add(recipe)
+
+  "CcbPlatformContent.Requirement":
+    title_zh: "抽出一份可复用的材料清单"
+    title_en: "Define a reusable material requirement"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:2107-2152"
+    code: |
+      local ccb = require("ccb")
+      local req = ccb.content.Requirement { id = "my_req_wire", name = "基础布线" }
+      req:component_any {
+          { id = "wire", count = 4 },
+          { id = "cable", count = 4 },
+      }
+      ccb.content.add(req)
+
+  "CcbPlatformContent.Monster":
+    title_zh: "用构建器创建一种新怪物"
+    title_en: "Create a monster with the builder"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local bot = ccb.content.Monster {
+          id = "my_scout_bot",
+          name = "巡逻小机器人",
+          symbol = "r",
+          color = "light_blue",
+      }
+      ccb.content.add(bot)
+
+  "CcbPlatformContent.ConstructionGroup":
+    title_zh: "创建共享建造分组"
+    title_en: "Create a shared construction group"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:3408-3416"
+    code: |
+      local ccb = require("ccb")
+      local group = ccb.content.ConstructionGroup {
+          id = "my_build_beacon",
+          name = "搭建净水信标",
+      }
+      ccb.content.upsert_construction_group(group)
+
+  "CcbPlatformContent.Construction":
+    title_zh: "添加一条建造蓝图"
+    title_en: "Register a construction blueprint"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:4568-4602"
+    code: |
+      local ccb = require("ccb")
+      local build = ccb.content.Construction {
+          id = "my_constr_beacon",
+          group = "my_build_beacon",
+          category = "UTILITY",
+          post_terrain = "t_concrete",
+          duration_moves = 2000,
+      }
+      build:requires_skill("fabrication", 2)
+      ccb.content.add(build)
+
+  "CcbPlatformContent.define_item":
+    title_zh: "在 .data.lua 静态定义物品"
+    title_en: "Define a static item in .data.lua"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      ccb.content.define_item {
+          id = "my_sensor",
+          category = "tools",
+          name = ccb.content.text("pocket water sensor"),
+          symbol = "?",
+          mass = "120 g",
+          volume = "100 ml",
+      }
+
+  "CcbPlatformContent.define_monster":
+    title_zh: "在 .data.lua 静态定义怪物"
+    title_en: "Define a static monster in .data.lua"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      ccb.content.define_monster {
+          id = "my_scout_bot",
+          name = ccb.content.text("camp scout bot"),
+          symbol = "r",
+          color = "light_blue",
+          hp = 40,
+      }
+
+  "CcbPlatformContent.define_dialogue_topic":
+    title_zh: "在 .data.lua 静态定义对话节点"
+    title_en: "Define a static dialogue topic in .data.lua"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      ccb.content.define_dialogue_topic {
+          id = "TALK_MY_GUIDE",
+          line = ccb.content.text("Need a hand?"),
+          replies = {
+              { text = ccb.content.text("Goodbye"), success = { topic = "TALK_DONE" } },
+          },
+      }
+
+  "CcbPlatformContent.define_construction":
+    title_zh: "在 .data.lua 静态定义建造蓝图"
+    title_en: "Define a static construction in .data.lua"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:8666"
+    code: |
+      local ccb = require("ccb")
+      ccb.content.define_construction {
+          id = "my_static_pad",
+          group = "my_build_beacon",
+          category = "UTILITY",
+          post_terrain = "t_concrete",
+      }
+
+  "CcbPlatformContent.edit_item":
+    title_zh: "只修改原版物品的个别字段"
+    title_en: "Edit an existing item without replacing it"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local edited = ccb.content.edit_item("crowbar")
+      edited:flag("DURABLE_MELEE")
+      ccb.content.add(edited)
+
+  "CcbPlatformContent.text":
+    title_zh: "创建可翻译的单数文本"
+    title_en: "Create translatable text"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local label = ccb.content.text("Cleanwater Charm", "item name")
+
+  "CcbPlatformContent.plural_text":
+    title_zh: "创建带单复数的翻译文本"
+    title_en: "Create singular/plural translatable text"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local name = ccb.content.plural_text("water filter", "water filters")
+
+  "ItemDefinition.on_use":
+    title_zh: "给物品绑定点击使用回调"
+    title_en: "Bind an on-use handler to an item"
+    source_ref: "data/mods/Lua_First_Example/content/cleanwater_charm.lua:14"
+    code: |
+      charm:on_use("use_cleanwater_charm", "听听护身符的声音")
+
+  "ItemDefinition.quality":
+    title_zh: "赋予物品 3 级切割工具品质"
+    title_en: "Give an item CUT level 3 tool quality"
+    source_ref: "data/mods/Lua_First_Example/content/items_and_tools.lua:28"
+    code: |
+      tool:quality("CUT", 3)      -- speed 默认 1.0
+      tool:quality("SAW_M", 1, 1.2)
+
+  "ItemDefinition.armor":
+    title_zh: "开启护甲并设置保暖"
+    title_en: "Enable armor properties on an item"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:1436-1443"
+    code: |
+      vest:armor { warmth = 10, max_worn = 1 }
+
+  "ItemDefinition.armor_portion":
+    title_zh: "配置躯干部位防护参数"
+    title_en: "Configure torso armor protection"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:1445-1457"
+    code: |
+      vest:armor_portion {
+          covers = { "torso" },
+          encumbrance = 8,
+          coverage = 85,
+          material_thickness = 2.0,
+      }
+
+  "ItemDefinition.container_pocket":
+    title_zh: "给物品缝上密封水囊口袋"
+    title_en: "Add a watertight container pocket"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:1459-1495"
+    code: |
+      pack:container_pocket {
+          description = "密封水囊",
+          max_volume_ml = 500,
+          max_weight_milligrams = 1000000,
+          watertight = true,
+          sealed_spoil_multiplier = 0.25,
+      }
+
+  "ItemDefinition.magazine_pocket":
+    title_zh: "添加手枪弹匣槽"
+    title_en: "Add a magazine pocket"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:1497-1503"
+    code: |
+      rig:magazine_pocket {
+          description = "备用弹匣槽",
+          ammo_capacities = { ["9mm"] = 15 },
+          rigid = true,
+      }
+
+  "ItemDefinition.file_storage_pocket":
+    title_zh: "添加电子存储空间"
+    title_en: "Add an electronic storage pocket"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:1505-1510"
+    code: |
+      device:file_storage_pocket {
+          description = "内置固态芯片",
+          max_volume_ml = 50,
+          max_weight_milligrams = 100000,
+          memory_kb = 4096,
+      }
+
+  "RecipeDefinition.component_any":
+    title_zh: "任选一种金属材料"
+    title_en: "Allow any alternative component"
+    source_ref: "data/mods/Lua_First_Example/content/cleanwater_charm.lua:27-30"
+    code: |
+      recipe:component_any {
+          { id = "scrap", count = 1 },
+          { id = "steel_chunk", count = 1 },
+      }
+
+  "RecipeDefinition.tool_any":
+    title_zh: "任选一种敲击工具"
+    title_en: "Allow any alternative tool"
+    source_ref: "data/mods/Lua_First_Example/content/cleanwater_charm.lua:31-34"
+    code: |
+      recipe:tool_any {
+          { id = "hammer", count = 1 },
+          { id = "rock", count = 1 },
+      }
+
+  # --- runtime-and-events ---
+  "CcbPlatformRuntime.handler":
+    title_zh: "登记一个命名为 welcome 的回调"
+    title_en: "Register a named handler"
+    source_ref: "data/mods/Lua_First_Example/main.lua:15-16"
+    code: |
+      local ccb = require("ccb")
+      ccb.runtime.handler("welcome", function()
+          ccb.services.message("Mod 已就绪！")
+      end, 1)
+
+  "CcbPlatformRuntime.on":
+    title_zh: "在世界加载好后运行回调"
+    title_en: "Subscribe to world_ready"
+    source_ref: "data/mods/Lua_First_Example/main.lua"
+    code: |
+      local ccb = require("ccb")
+      ccb.runtime.on("world_ready", "welcome")
+
+  "CcbPlatformRuntime.hook":
+    title_zh: "先登记回调再挂接主角致命伤拦截"
+    title_en: "Register a handler and attach on_avatar_fatal"
+    source_ref: "src/scripting/lua_platform/rt_hooks/hook_specs.cpp:23-26"
+    code: |
+      local ccb = require("ccb")
+      ccb.runtime.handler("totem_save", function(payload)
+          if ccb.state.character.get("has_totem", false) then
+              return { allow = false }
+          end
+      end, 1)
+      ccb.runtime.hook("on_avatar_fatal", "totem_save", { priority = 10 })
+
+  "CcbPlatformRuntime.migrate_task_handler":
+    title_zh: "读档时静默清理已删除的旧定时任务"
+    title_en: "Silently retire a removed legacy task on load"
+    source_ref: "data/lua/std/task_migrations.lua:116-120"
+    code: |
+      local ccb = require("ccb")
+      ccb.runtime.migrate_task_handler("my_mod", "old_timer_fn", nil)
+
+  # --- state-tasks-presentation ---
+  "CcbPlatformStateScope.get":
+    title_zh: "读取保存值并提供默认值"
+    title_en: "Read a saved key with a fallback"
+    source_ref: "data/mods/Lua_First_Example/runtime/combat_and_hooks.lua:7"
+    code: |
+      local ccb = require("ccb")
+      local count = ccb.state.character.get("my_mod.crafts", 0)
+
+  "CcbPlatformStateScope.set":
+    title_zh: "写入一个可跨存档保存的计数器"
+    title_en: "Write a persistent counter"
+    source_ref: "data/mods/Lua_First_Example/runtime/combat_and_hooks.lua:8"
+    code: |
+      local ccb = require("ccb")
+      ccb.state.world.set("my_mod.counter", 1)
+      ccb.state.world.set("my_mod.obsolete", nil) -- 传 nil 会删除该键
+
+  "CcbPlatformStateScope.keys":
+    title_zh: "分页列出当前作用域的所有键名"
+    title_en: "List saved keys page by page"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local page = ccb.state.character.keys(nil, 50)
+      for _, key in ipairs(page.items) do
+          ccb.services.message(key)
+      end
+
+  "CcbPlatformTasks.after":
+    title_zh: "10 回合后执行一次定时任务"
+    title_en: "Run a callback 10 turns later"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local avatar = ccb.services.handles.avatar()
+      if avatar:is_valid() then
+          local task_id = ccb.tasks.after(10, "my_timer_done", { step = 1 }, 1, "character", avatar)
+      end
+
+  "CcbPlatformTasks.every":
+    title_zh: "每隔 30 回合重复执行"
+    title_en: "Repeat a callback every 30 turns"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local task_id = ccb.tasks.every(30, "my_periodic_tick", {}, 1, "world")
+
+  "CcbPlatformTasks.cancel":
+    title_zh: "取消已预约的定时任务"
+    title_en: "Cancel a scheduled task"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local removed = ccb.tasks.cancel(task_id)
+
+  "CcbPlatformPresentation.choose":
+    title_zh: "弹出让玩家二选一的菜单"
+    title_en: "Show a two-option choice menu"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local choice = ccb.presentation.choose("要怎么处理？", {
+          { id = "yes", label = "继续" },
+          { id = "no", label = "算了" },
+      })
+      if choice == "yes" then ccb.services.message("你选择了继续") end
+
+  "CcbPlatformPresentation.input_text":
+    title_zh: "弹出文本输入框"
+    title_en: "Prompt the player for text"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local name = ccb.presentation.input_text("起个名字", { max_length = 24 })
+      if name then ccb.services.message("新名字：" .. name) end
+
+  "CcbPlatformPresentation.confirm":
+    title_zh: "弹出是/否确认框"
+    title_en: "Ask a yes/no confirmation question"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      if ccb.presentation.confirm("确定要这么做吗？") then
+          ccb.services.message("已确认！")
+      end
+
+  "CcbPlatformPresentation.canvas":
+    title_zh: "打开一个带关闭按钮的简易画布"
+    title_en: "Open a tiny canvas with a close button"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      ccb.presentation.canvas({ title = "Demo", width = 260, height = 140 }, function(ctx)
+          if ctx:key_pressed("escape") then ctx:close() return end
+          ctx:rect(0, 0, 260, 140, 20, 24, 32, 255)
+          ctx:text(16, 16, "你好，画布！", 255, 255, 255, 255)
+          if ctx:button("close", "关闭", 16, 56, 80, 28, false) then ctx:close() end
+      end)
+
+  # --- dialogue ---
+  "CcbPlatformDialogueApi.register_topic":
+    title_zh: "注册一段动态生成台词的对话"
+    title_en: "Register a dynamic NPC dialogue topic"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      ccb.dialogue.register_topic {
+          id = "TALK_MY_DYNAMIC",
+          dynamic_line = function(ctx)
+              return "现在是第 " .. tostring(ccb.services.turn()) .. " 回合。"
+          end,
+          responses = { { text = "知道了", topic = "TALK_DONE" } },
+      }
+
+  "CcbPlatformDialogueApi.extend_topic":
+    title_zh: "给已有 NPC 对话追加一个新选项"
+    title_en: "Add a reply option to an existing topic"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      ccb.dialogue.extend_topic {
+          id = "TALK_REFUGEE_CENTER_GUARD",
+          responses = { { text = "关于净水设施……", topic = "TALK_MY_GUIDE" } },
+      }
+
+  # --- services ---
+  "CcbPlatformServices.message":
+    title_zh: "向消息栏发一条提示"
+    title_en: "Post a message to the log"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua:20649"
+    code: |
+      local ccb = require("ccb")
+      ccb.services.message("欢迎回来！现在是第 " .. tostring(ccb.services.turn()) .. " 回合。")
+
+  "CcbPlatformServices.turn":
+    title_zh: "读取当前回合数"
+    title_en: "Read the current turn number"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local now = ccb.services.turn()
+
+  "CcbPlatformServices.translate":
+    title_zh: "翻译并带占位符格式化文本"
+    title_en: "Translate text with context"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local text = ccb.services.translate("Charge complete")
+
+  "CcbCharactersApi.snapshot":
+    title_zh: "安全读取角色状态快照"
+    title_en: "Safely read a character snapshot"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local avatar = ccb.services.handles.avatar()
+      if not avatar:is_valid() then return end
+      local snap = ccb.services.characters.snapshot(avatar)
+      if snap.ok then
+          ccb.services.message("角色：" .. tostring(snap.value.name))
+      end
+
+  "CcbCharactersApi.heal_all":
+    title_zh: "给角色全身回复 10 点血"
+    title_en: "Heal all body parts by 10 HP"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local avatar = ccb.services.handles.avatar()
+      if not avatar:is_valid() then return end
+      local res = ccb.services.characters.heal_all(avatar, 10)
+      if res.ok then ccb.services.message("感觉精神多了！") end
+
+  "CcbEffectsApi.add":
+    title_zh: "给主角加一个持续 30 回合的状态效果"
+    title_en: "Add a 30-turn status effect to the avatar"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local avatar = ccb.services.handles.avatar()
+      if not avatar:is_valid() then return end
+      local eff = ccb.services.types.id("effect_type", "my_boost")
+      local dur = ccb.services.time.duration_from_turns(30)
+      ccb.services.effects.add(avatar, eff, dur, { intensity = 1 })
+
+  "CcbCreaturesApi.nearby":
+    title_zh: "查找主角周围 12 格内的怪物"
+    title_en: "Find nearby monsters within 12 tiles"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local avatar = ccb.services.handles.avatar()
+      if not avatar:is_valid() then return end
+      local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
+      if page.ok == false then return end
+      for _, entry in ipairs(page.items) do
+          -- entry.handle 是该生物的临时引用编号
+      end
+
+  "CcbWorldApi.spawn_item":
+    title_zh: "在主角脚下生成 1 件物品"
+    title_en: "Spawn an item on the player's tile"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local avatar = ccb.services.handles.avatar()
+      if not avatar:is_valid() then return end
+      local snap = ccb.services.creatures.snapshot(avatar)
+      if snap.ok then
+          local id = ccb.services.types.id("itype", "my_mod_charm")
+          ccb.services.world.spawn_item(snap.value.position, id, 1, true)
+      end
+
+  "CcbTypesApi.id":
+    title_zh: "构造带校验的强类型 ID"
+    title_en: "Build a validated typed GameId"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local item_id = ccb.services.types.id("itype", "scrap")
+      local eff_id = ccb.services.types.id("effect_type", "poison")
+
+  "CcbTimeApi.duration_from_turns":
+    title_zh: "构造 30 回合的时长对象"
+    title_en: "Create a 30-turn duration"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local dur = ccb.services.time.duration_from_turns(30)
+
+  "CcbInventoryApi.wielded":
+    title_zh: "查看主角当前手持物品"
+    title_en: "Check the player's wielded item"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local avatar = ccb.services.handles.avatar()
+      if not avatar:is_valid() then return end
+      local held = ccb.services.inventory.wielded(avatar)
+
+  "CcbWeatherApi.current":
+    title_zh: "读取当前天气状态"
+    title_en: "Read the current weather"
+    source_ref: "data/lua/types/ccb_platform_v1.d.lua"
+    code: |
+      local ccb = require("ccb")
+      local weather = ccb.services.weather.current()
+      if weather.ok then
+          -- 读取 weather.value 里的天气详情
+      end
+
+  # --- ccb_hooks ---
+  "ccb_hooks.define":
+    title_zh: "定义一个可供其他 Mod 扩展的动作钩子"
+    title_en: "Define a cross-Mod action hook"
+    source_ref: "data/lua/types/ccb_hooks.d.lua:46-48"
+    code: |
+      local ccb = require("ccb")
+      local hooks = require("ccb_hooks")
+      hooks.define {
+          id = "my_mod:sample.greet",
+          kind = "action",
+          params = { actor = "character?" },
+          run = function(p) ccb.services.message("你好！") end,
+      }
+
+  "ccb_hooks.wrap":
+    title_zh: "在原有钩子前后包一层自定义逻辑"
+    title_en: "Wrap an existing hook"
+    source_ref: "data/lua/types/ccb_hooks.d.lua:55-58"
+    code: |
+      local hooks = require("ccb_hooks")
+      hooks.wrap("my_mod:sample.greet", function(next_fn, p)
+          return next_fn(p)
+      end)
+
+  "ccb_hooks.on":
+    title_zh: "监听一个事件广播钩子"
+    title_en: "Listen to an event hook"
+    source_ref: "data/lua/types/ccb_hooks.d.lua:60-63"
+    code: |
+      local hooks = require("ccb_hooks")
+      hooks.on("my_mod:sample.changed", function(p)
+          -- 在这里响应变化
+      end)
+
+  "ccb_hooks.call":
+    title_zh: "安全调用一个动作钩子（未注册时不报错）"
+    title_en: "Call an action hook optionally"
+    source_ref: "data/lua/types/ccb_hooks.d.lua:65-70"
+    code: |
+      local hooks = require("ccb_hooks")
+      hooks.call("my_mod:sample.greet", {}, { optional = true })
+
+  "ccb_hooks.schedule":
+    title_zh: "预约 5 回合后触发指定钩子"
+    title_en: "Schedule a hook 5 turns later"
+    source_ref: "data/lua/types/ccb_hooks.d.lua:85-91"
+    code: |
+      local hooks = require("ccb_hooks")
+      local task_id = hooks.schedule(5, "my_mod:sample.greet", {})

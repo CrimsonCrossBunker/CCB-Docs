@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 695082213e6b31a7144a8628c4796bdb78614c2730c156638c771036cd0dc7da
+translation_source_fingerprint: 8ab12cb4e183b996cfbdcc35aeecaceed0189d0227f22c1faabbab2ca18f09fc
 prerequisites: []
 depends_on:
 - contributing.responsible-human
@@ -84,34 +84,30 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.first-contribution%29%3A+&body=Document+ID%3A+getting-started.first-contribution%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 第一次贡献（三轨新人导航）
+# 第一次贡献（选对赛道，少走弯路）
 
-CCB 将新人贡献清晰划分为三条独立赛道。你无需先读懂整个 C++ 仓库，也不需要为编写 Lua Mod 或参与翻译而编译游戏本体；先选定赛道，再运行对应的最小验证。
+给 CCB 提贡献**不用先把整个 C++ 仓库读懂**。按你想做的事选一条赛道，跟着对应的 2–3 条命令跑通就行。
 
 ---
 
-## 赛道 A：Lua Mod 创作者（零 C++ 编译）
+## 赛道 A：做 Lua Mod（不用编译 C++）
 
-**适用人群**：新增物品、配方、怪物、法术、突变、任务、NPC 对话、事件逻辑或世界生成。
+想加新物品、配方、怪物、法术、对话或地图生成？用 **Lua Platform v1**（`require("ccb")`）直接写就行（旧的 EOC、`game.*` 和 Lua v5 已退役）。
 
-CCB 使用 **Lua Platform v1**（`require("ccb")`）作为唯一原生内容与脚本语言。不再使用 `modinfo.json`、Lua v5、`game.*` 或 `effect_on_condition`（EOC）。
-
-### 1. 创建 Mod 与配置编辑器补全
-
-使用仓库脚手架生成标准 Mod 目录，并自动创建 `.luarc.json` 与 `.ccb-sdk/ccb.lua`（来自 `data/lua/types/ccb_platform_v1.d.lua` 的只读快照）：
+1. **生成标准 Mod 骨架**（会自动配置好编辑器自动补全 `.luarc.json` 和 `.ccb-sdk/`）：
 
 ```sh
 python3 tools/create_lua_mod.py /path/to/my_mod --template complete
 ```
 
-为已有目录补装编辑器 SDK 与声明快照：
+2. **如果已有 Mod 目录，补装补全声明**：
 
 ```sh
 python3 tools/lua_api/mod_sdk.py init /path/to/my_mod \
   --declarations /path/to/ccb/data/lua/types/ccb_platform_v1.d.lua
 ```
 
-### 2. 静态诊断与运行验证
+3. **写完先做静态检查，再让游戏试加载**：
 
 ```sh
 python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
@@ -119,26 +115,25 @@ python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
 ./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-进阶步骤请走完整教程线：[Mod 教程总览](../mods/index.md) → [快速上手](../mods/quickstart.md)；查签名请用 [Mod API 字典](../api/lua/v1/overview.md)。
+接下来直接看 [Mod 教程](../mods/index.md) → [快速上手](../mods/quickstart.md)；查函数参数去 [Mod API 字典](../api/lua/v1/index.md)。
 
 ---
 
-## 赛道 B：C++ 引擎贡献者
+## 赛道 B：改游戏源码（C++）
 
-**适用人群**：修改仿真规则、引擎架构、Native Lua 绑定、前端 UI 或修复 C++ Bug。
+想修 Bug、改游戏规则、加新的 Lua 绑定或改界面？
 
-### 1. 主构建体系：`CMake + Ninja + CMakePresets.json`
+### 第 1 步：用 CMake 预设把游戏编出来
 
-`CMakePresets.json` 是本地、无头与 Android 的权威构建入口（传统 `Makefile` 仅保留用于既有 `matrix.yml` CI 矩阵；终端 `CURSES`/`ImTui` 已冻结退役）。日常推荐以下快速 preset：
+CCB 统一用 **CMake + Ninja** 和 `CMakePresets.json` 管理编译（旧版终端界面 `CURSES`/`ImTui` 已停止维护）。按你的目标挑一个预设：
 
-| 场景 | Preset | 主要产物与说明 |
+| 你想做什么 | 预设名 | 编出什么 |
 | --- | --- | --- |
-| Linux 日常图形开发 | `dev-fast` | `cataclysm-tiles`（Ninja + `TILES=ON SOUND=ON` + PCH + Fast Linker） |
-| Linux 纯模拟与单元测试 | `dev-headless` | `ccb_headless` + `tests/standalone`（零 UI，极速编译） |
-| Linux Catch2 集成测试 | `dev-tests` | `cata_test-tiles`（`TILES=ON TESTS=ON`） |
-| Linux 全特性 CI 对齐 | `linux-tiles-sounds-x64` | Ninja Multi-Config（含 `LOCALIZE=True TESTS=True`） |
-| macOS / Windows 日常开发 | `macos-dev-fast` / `windows-dev-fast` | `cataclysm-tiles`（Ninja + PCH） |
-| Windows MSVC / ClangCL | `windows-tiles-sounds-x64-msvc` / `windows-tiles-sounds-x64-clang-cl` | Visual Studio 2022 / ClangCL + `vcpkg` |
+| Linux 日常玩图形版、改界面 | `dev-fast` | `cataclysm-tiles`（带 SDL3 画面与音效） |
+| 只改规则或 Lua，想编得最快 | `dev-headless` | `ccb_headless` + 独立单元测试（不查显卡和窗口库） |
+| 跑完整的 C++ 集成测试 | `dev-tests` | `cata_test-tiles` |
+| macOS / Windows 日常开发 | `macos-dev-fast` / `windows-dev-fast` | `cataclysm-tiles` |
+| 对齐 GitHub CI 完整包 | `linux-tiles-sounds-x64` | 带音效、本地化与测试的完整包 |
 
 ```sh
 # validation: cmake-configure
@@ -147,31 +142,29 @@ cmake --preset dev-headless && cmake --build --preset dev-headless
 cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
-### 2. 三层快速测试金字塔（`ai/test-matrix.yml`）
+### 第 2 步：按“由快到慢”三层跑测试
 
-按“由快到慢、先窄后宽”原则选择验证层级（详见 [测试策略](../validation/testing.md)）：
+改完代码不用每次等全量测试编完，先跑最快的一层：
 
-| 层级 | 目标 / 工具 | 耗时特征 | 适用场景 |
+| 层级 | 工具 | 速度 | 检查什么 |
 | --- | --- | --- | --- |
-| **Tier 1** | `tests/standalone/`（`CTest`） | `< 3s`，零游戏数据加载 | 纯 `L0`/`L1` 协议、`ChoiceSpec`、`component_codec`、`sim_link_probe` |
-| **Tier 2** | `ccb_headless` + `.lua` 测试 | Lua 改动 `0s` 重编 | 确定性种子推演（`--seed`/`--turns`/`--verify-only`）、回放、`CATA_TEST_SUITE=lua` |
-| **Tier 3** | `cata_test` / `cata_test-tiles` | 完整引擎链接 | 仅限核心跨域集成探针与存档往返（迭代期用 `CATA_TEST_SUITE=focused`） |
+| **第 1 层** | `tests/standalone/` | `< 3` 秒，不读游戏数据 | 纯基础协议、数据编解码和模拟层边界 |
+| **第 2 层** | `ccb_headless` + `.lua` 测试 | 改 Lua **0 秒重编** | 固定种子自动跑回合、回放检查与 Lua 功能测试 |
+| **第 3 层** | `cata_test` / `cata_test-tiles` | 完整链接，较慢 | 跨子系统集成与存档读写测试（平时用聚焦测试） |
 
 ```sh
-# Tier 1：独立纯逻辑单元测试
+# 第 1 层：独立纯逻辑单测
 cmake -S tests/standalone -B out/standalone -G Ninja
 cmake --build out/standalone && ctest --test-dir out/standalone --output-on-failure
 
-# Tier 2：纯模拟无头验证
+# 第 2 层：不弹窗自动跑 10 个回合
 ./out/build/dev-headless/ccb_headless --seed 20261207 --turns 10 --verify-only
 ```
 
-### 3. 四层架构红线与预提交门禁
+### 第 3 步：记住两条底线，并跑一遍提交前检查
 
-修改源码前先读根 `AGENTS.md` 与路径上最近的嵌套 `AGENTS.md`（路由见 `ai/project-map.yml`）：
-
-- **单向依赖墙**：`L3`（`src/legacy_frontends/`）→ `L2`（`src/scripting/`, `src/session/`）→ `L1`（`src/sim/`, `src/domains/`, `src/activities/`）→ `L0`（`src/core/`, `src/protocol/`）。
-- **严禁事项**：`L0`/`L1` 禁止 `g->`、`get_map()`、`get_avatar()`、阻塞式 `uilist`/`popup`、`std::thread` 与 UI 头文件；**严禁扫描、修改或提交 `obj-lua/` 与 `tests/obj-lua/`**。
+- **规则只往下依赖，模拟层不碰窗口**：画面外壳（`src/legacy_frontends/`）可以调用脚本和模拟层，反过来不行。模拟代码（`src/sim/`、`src/domains/`、`src/activities/`）里不要写全局 `g->`、`get_map()`、`get_avatar()`、阻塞弹窗 `uilist`/`popup` 或 `std::thread`。
+- **别碰禁区目录**：绝对不要扫描、修改或提交 `obj-lua/` 与 `tests/obj-lua/`。
 
 ```sh
 # validation: agent-context
@@ -181,18 +174,13 @@ python3 tools/agent/check_refactor_completion.py --wp
 python3 tools/agent/check_project_metadata.py
 ```
 
-### 4. PR 契约与 Responsible human
+### 第 4 步：提 PR 别忘了写负责人
 
-每个 PR 必须指定真实的 `Responsible human`（人类 GitHub 账号，AI 工具不承担责任），并如实填写 `Documentation impact`、`Related CCB-Docs PR`、`Affected documentation IDs` 与 `Generated reference impact`。详见 [Responsible human 与贡献责任](../contributing/responsible-human.md) 与 [核心开发指南](../contributing/core-dev-guide.md)。
+每个 PR 都要写上一个真实的 **`Responsible human`**（人类 GitHub 账号，AI 不能背锅），并填好文档影响字段。详见 [Responsible human 与贡献责任](../contributing/responsible-human.md) 和 [核心开发指南](../contributing/core-dev-guide.md)。
 
 ---
 
-## 赛道 C：资源与多语言本地化（Crowdin）
+## 赛道 C：翻译与美术音效（零代码）
 
-**适用人群**：Tileset 贴图集、Soundpack 音效包、字体、SDL3 GPU 着色器以及多语言翻译。
-
-- **多语言本地化（零 C++ 编译）**：CCB 使用 **Crowdin** 与模块化模板仓 **`CCB-Translations`（21 个拆分 `.pot` 文件、25 语种）**，旧 Transifex 已完全废弃。详见 [本地化与 Crowdin 指南](../contributing/localization.md)。
-- **Tileset 与贴图回退**：[Tileset 指南](../resources/tiles.md)。
-- **音效与音乐包**：[Sound 与 soundpack 指南](../resources/sound.md)。
-- **字体渲染与回退链**：[字体指南](../resources/fonts.md)。
-- **SDL3 / SDL_GPU 着色器**：[SDL3 shader 指南](../resources/shaders.md)（`data/shaders/*.frag` 经 `tools/build_shaders.py` 编译为 `spv,dxil,msl`）。
+- **翻译游戏文本**：直接去 Crowdin 在线翻译（同步仓库 `CCB-Translations` 把模板拆成了 21 个小文件，覆盖 25 种语言；旧 Transifex 已停用）。详见 [本地化与 Crowdin 指南](../contributing/localization.md)。
+- **贴图、音效、字体与着色器**：[贴图集](../resources/tiles.md) · [音效包](../resources/sound.md) · [字体](../resources/fonts.md) · [SDL3 着色器](../resources/shaders.md)。

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 11effd71a78d4ced5d4fe9c67080cc394856df57d16fe04d3b75d58f854a2dc2
+translation_source_fingerprint: 46cfeebfa2caac6df6a0ef0af629025f693f6971b846141fd231feabbf0c0359
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -89,301 +89,739 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <!-- ccb-lua-class:CcbPlatformState -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13150)
 
+跨存档数据存储入口，分 `world`（整个存档共享）和 `character`（每个角色独立）两个作用域。
+
 **字段 (2):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>character</code> | <code>CcbPlatformStateScope</code> | 无 |
-| <code>world</code> | <code>CcbPlatformStateScope</code> | 无 |
+| <code>character</code> | <code>CcbPlatformStateScope</code> | 当前角色独立的持久存储作用域。 |
+| <code>world</code> | <code>CcbPlatformStateScope</code> | 整个存档共享的世界持久存储作用域。 |
 
 ### CcbPlatformStateScope
 
 <!-- ccb-lua-class:CcbPlatformStateScope -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13131</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13131)
 
+单个存档作用域的读写接口，支持 `get`、`set` 和分页遍历键名 `keys`。
+
 **函数与方法 (3):**
 
-| 函数写法 | 参数 | 返回值 | 说明 |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbPlatformStateScope.get --><code>CcbPlatformStateScope.get(key, fallback)</code> | <code>key</code>: <code>string</code><br><code>fallback?</code>: <code>boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]</code> | <code>boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&#124;nil</code> | 无 |
-| <!-- ccb-lua-function:CcbPlatformStateScope.keys --><code>CcbPlatformStateScope.keys(after_key, requested_limit)</code> | <code>after_key?</code>: <code>string</code> — Exclusive bytewise cursor, not required to identify an existing key.<br><code>requested_limit?</code>: <code>integer</code> — 1..200; defaults to 20. | <code>CcbPlatformStateKeyPage</code> | Read-only discovery for this Mod's selected scope after world_ready. Each call observes current state; restart pagination if keys change between calls. |
-| <!-- ccb-lua-function:CcbPlatformStateScope.set --><code>CcbPlatformStateScope.set(key, value)</code> | <code>key</code>: <code>string</code><br><code>value</code>: <code>boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&#124;nil</code> | <code>nil</code> | 无 |
+<!-- ccb-lua-function:CcbPlatformStateScope.get -->
+#### `CcbPlatformStateScope.get(key, fallback)` {#ccbplatformstatescope-get}
+
+从当前存档作用域（`world` 或 `character`）读取一个已保存的键值。
+
+- **参数**
+  - `key`（`string`，**必填**）：键名（建议带 Mod 前缀，例如 `"my_mod.count"`）。
+  - `fallback`（`boolean|integer|number|string|NullValue|TripointCoord|any[]`，可选）：可选默认值；键不存在时返回该值（不填则返回 `nil`）。
+- **返回值**
+  - 返回保存的值，或 `fallback` / `nil`。
+- **常见用法**（读取保存值并提供默认值）
+
+  ```lua
+  local ccb = require("ccb")
+  local count = ccb.state.character.get("my_mod.crafts", 0)
+  ```
+
+<!-- ccb-lua-function:CcbPlatformStateScope.keys -->
+#### `CcbPlatformStateScope.keys(after_key, requested_limit)` {#ccbplatformstatescope-keys}
+
+按分页方式列出当前作用域中已保存的键名。
+
+- **参数**
+  - `after_key`（`string`，可选）：可选游标；传上一页返回的 `next_after` 继续翻页。
+  - `requested_limit`（`integer`，可选）：可选的单页最多返回键数。
+- **返回值**
+  - 返回 `CcbPlatformStateKeyPage` 分页表。
+- **常见用法**（分页列出当前作用域的所有键名）
+
+  ```lua
+  local ccb = require("ccb")
+  local page = ccb.state.character.keys(nil, 50)
+  for _, key in ipairs(page.items) do
+      ccb.services.message(key)
+  end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformStateScope.set -->
+#### `CcbPlatformStateScope.set(key, value)` {#ccbplatformstatescope-set}
+
+往当前存档作用域写入或删除一个键值（注意不要存入 `GameHandle` 或函数）。
+
+- **参数**
+  - `key`（`string`，**必填**）：键名（最多 256 字节）。
+  - `value`（`boolean|integer|number|string|NullValue|TripointCoord|any[]|nil`，**必填**）：支持数字、布尔、字符串、绝对坐标、稠密数组或 `services.types.null`；传 `nil` 会删除该键。
+- **返回值**
+  - 无返回值。
+- **常见用法**（写入一个可跨存档保存的计数器）
+
+  ```lua
+  local ccb = require("ccb")
+  ccb.state.world.set("my_mod.counter", 1)
+  ccb.state.world.set("my_mod.obsolete", nil) -- 传 nil 会删除该键
+  ```
 
 ### CcbPlatformStateKeyPage
 
 <!-- ccb-lua-class:CcbPlatformStateKeyPage -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13122</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13122)
 
+`ccb.state.*.keys(...)` 返回的分页结果，包含当前页键名列表和下一页游标 `next_after`。
+
 **字段 (7):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>items</code> | <code>string[]</code> | Copied keys in bytewise lexicographic order; values are not included. |
-| <code>total</code> | <code>integer</code> | Number of keys in this Mod and scope at snapshot time. |
-| <code>matched</code> | <code>integer</code> | Keys strictly after the cursor, including this page. |
-| <code>returned</code> | <code>integer</code> | Number of keys in items. |
-| <code>limit</code> | <code>integer</code> | Requested page limit. |
-| <code>truncated</code> | <code>boolean</code> | More keys matched than fit in this page. |
-| <code>next_after?</code> | <code>string</code> | Exclusive cursor for the next page; nil on the last page. |
+| <code>items</code> | <code>string[]</code> | 当前页返回的结果数组。 |
+| <code>total</code> | <code>integer</code> | 匹配条件的总条目数。 |
+| <code>matched</code> | <code>integer</code> | 数值配置：设置或读取「匹配」。 |
+| <code>returned</code> | <code>integer</code> | 当前这一页实际返回的条目数。 |
+| <code>limit</code> | <code>integer</code> | 本次查询允许返回的最大条数。 |
+| <code>truncated</code> | <code>boolean</code> | 结果是否因超过上限而被截断。 |
+| <code>next_after?</code> | <code>string</code> | 下一页起始游标（传回 `after_key` 继续翻页）。 |
 
 ### CcbPlatformTasks
 
 <!-- ccb-lua-class:CcbPlatformTasks -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13215)
 
+跨存档持久定时任务入口，支持延时一次执行（`after`）、按间隔重复（`every`）、查询与取消。
+
 **函数与方法 (11):**
 
-| 函数写法 | 参数 | 返回值 | 说明 |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbPlatformTasks.after --><code>CcbPlatformTasks.after(turns, handler_id, payload, payload_version, scope, actor, participants)</code> | <code>turns</code>: <code>integer</code> — Non-negative delay in game turns.<br><code>handler_id</code>: <code>string</code><br><code>payload?</code>: <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> — Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored.<br><code>payload_version?</code>: <code>integer</code><br><code>scope?</code>: <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code><br><code>actor?</code>: <code>GameHandle</code> — Exact live Character, Item, Monster, or Vehicle handle; only the stable actor identity is persisted and the live handle is callback-transient.<br><code>participants?</code>: <code>table&lt;string, GameHandle&gt;</code> — Optional required participant handles keyed by unique role names; at most 4 participants. Role names must match ASCII `[A-Za-z_][A-Za-z0-9_]{0,31}`. | <code>integer</code> — task_id | 无 |
-| <!-- ccb-lua-function:CcbPlatformTasks.after_avatar_turn --><code>CcbPlatformTasks.after_avatar_turn(turns, handler_id)</code> | <code>turns</code>: <code>integer</code> — Signed delay in turns, within the game calendar.<br><code>handler_id</code>: <code>string</code> — Registered named handler. | <code>nil</code> | Append a saved callback to the shared avatar-turn queue, after local character tasks. Each call adds an independent entry; an already-due callback runs on the next queue pass. The callback receives the current avatar as character and the original absolute due_turn. |
-| <!-- ccb-lua-function:CcbPlatformTasks.after_character_turn --><code>CcbPlatformTasks.after_character_turn(character, turns, handler_id, data)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>turns</code>: <code>integer</code> — Signed delay in turns whose absolute due turn fits the game calendar. Past due turns are retained without clamping.<br><code>handler_id</code>: <code>string</code> — Registered handler with payload fields `character` and `due_turn`.<br><code>data?</code>: <code>table&lt;string,boolean&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> — Copied saved callback data, returned as payload.data. Each value uses the saved-value bridge's 512-node, eight-level array and 8192-byte string bounds. Boolean and integer types, explicit NullValue slots and absolute map-square coordinates are preserved; live handles and functions are rejected. | <code>nil</code> | Schedule a saved callback on the Character's own turn. The callback receives the exact Character and its original absolute due turn. A callback queued during a turn pass for the current or a past turn runs on the next pass, including nested queue dispatch. |
-| <!-- ccb-lua-function:CcbPlatformTasks.cancel --><code>CcbPlatformTasks.cancel(task_id)</code> | <code>task_id</code>: <code>integer</code> | <code>boolean</code> — cancelled | Cancels a pending task, including one due this turn whose callback has not started. |
-| <!-- ccb-lua-function:CcbPlatformTasks.ensure_avatar_turn --><code>CcbPlatformTasks.ensure_avatar_turn(turns, handler_id)</code> | <code>turns</code>: <code>integer</code> — Signed delay in turns, within the game calendar.<br><code>handler_id</code>: <code>string</code> — Registered handler receiving the current avatar as character and the absolute due_turn. | <code>nil</code> | Keep one saved callback per Mod and handler on the avatar turn, after their local tasks. An existing callback keeps its deadline. An already-due callback runs on the next global queue pass. |
-| <!-- ccb-lua-function:CcbPlatformTasks.every --><code>CcbPlatformTasks.every(interval_turns, handler_id, payload, payload_version, scope, actor, participants)</code> | <code>interval_turns</code>: <code>integer</code><br><code>handler_id</code>: <code>string</code><br><code>payload?</code>: <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> — Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored.<br><code>payload_version?</code>: <code>integer</code><br><code>scope?</code>: <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code><br><code>actor?</code>: <code>GameHandle</code> — Exact live Character, Item, Monster, or Vehicle handle; only the stable actor identity is persisted and the live handle is callback-transient.<br><code>participants?</code>: <code>table&lt;string, GameHandle&gt;</code> — Optional required participant handles keyed by unique role names; at most 4 participants. Role names must match ASCII `[A-Za-z_][A-Za-z0-9_]{0,31}`. | <code>integer</code> — task_id | 无 |
-| <!-- ccb-lua-function:CcbPlatformTasks.get --><code>CcbPlatformTasks.get(id)</code> | <code>id</code>: <code>integer</code> | <code>CcbPlatformTaskSnapshot&#124;nil</code> | 无 |
-| <!-- ccb-lua-function:CcbPlatformTasks.has_avatar_turn --><code>CcbPlatformTasks.has_avatar_turn(handler_id)</code> | <code>handler_id</code>: <code>string</code> | <code>boolean</code> | Check whether this Mod already has the named callback on the avatar turn queue. |
-| <!-- ccb-lua-function:CcbPlatformTasks.has_character_turn --><code>CcbPlatformTasks.has_character_turn(character, handler_id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>handler_id</code>: <code>string</code> — Named handler whose queued entries are queried. | <code>boolean</code> — queued | Inspect this Mod's saved queue on the exact Character, including tasks restored from a save. Does not search other characters or the shared avatar queue; it does not enqueue or consume a task. |
-| <!-- ccb-lua-function:CcbPlatformTasks.list --><code>CcbPlatformTasks.list(handler_id, scope, requested_limit)</code> | <code>handler_id?</code>: <code>string</code><br><code>scope?</code>: <code>string</code><br><code>requested_limit?</code>: <code>integer</code> | <code>CcbPlatformTaskPage</code> | 无 |
-| <!-- ccb-lua-function:CcbPlatformTasks.next --><code>CcbPlatformTasks.next(handler_id, scope)</code> | <code>handler_id</code>: <code>string</code><br><code>scope?</code>: <code>string</code> | <code>CcbPlatformTaskSnapshot&#124;nil</code> | 无 |
+<!-- ccb-lua-function:CcbPlatformTasks.after -->
+#### `ccb.tasks.after(turns, handler_id, payload, payload_version, scope, actor, participants)` {#ccbplatformtasks-after}
+
+预约一个跨存档的延时定时任务，在指定回合后执行一次指定回调。
+
+- **参数**
+  - `turns`（`integer`，**必填**）：延迟的回合数。
+  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+  - `payload`（`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的自定义参数表（仅限可保存类型）。
+  - `payload_version`（`integer`，可选）：可选的数据版本号（配合读档迁移使用）。
+  - `scope`（`'character'|'world'`，可选）：可选作用域：`'character'` 或 `'world'`。
+  - `actor`（`GameHandle`，可选）：可选的目标对象 `GameHandle`（如主角）。
+  - `participants`（`table<string, GameHandle>`，可选）：可选的其他参与实体映射表。
+- **返回值**
+  - 返回任务整数 ID `task_id`，可用于取消或查询。
+- **常见用法**（10 回合后执行一次定时任务）
+
+  ```lua
+  local ccb = require("ccb")
+  local avatar = ccb.services.handles.avatar()
+  if avatar:is_valid() then
+      local task_id = ccb.tasks.after(10, "my_timer_done", { step = 1 }, 1, "character", avatar)
+  end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformTasks.after_avatar_turn -->
+#### `ccb.tasks.after_avatar_turn(turns, handler_id)` {#ccbplatformtasks-after_avatar_turn}
+
+快捷方法：若干回合后针对当前主角触发一次回调（不带自定义数据）。
+
+- **参数**
+  - `turns`（`integer`，**必填**）：延迟的回合数。
+  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+- **返回值**
+  - 无返回值。
+
+<!-- ccb-lua-function:CcbPlatformTasks.after_character_turn -->
+#### `ccb.tasks.after_character_turn(character, turns, handler_id, data)` {#ccbplatformtasks-after_character_turn}
+
+快捷方法：若干回合后针对指定角色触发一次回调，并可附带简单数据。
+
+- **参数**
+  - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
+  - `turns`（`integer`，**必填**）：延迟的回合数。
+  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+  - `data`（`table<string,boolean|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的简单键值表。
+- **返回值**
+  - 无返回值。
+
+<!-- ccb-lua-function:CcbPlatformTasks.cancel -->
+#### `ccb.tasks.cancel(task_id)` {#ccbplatformtasks-cancel}
+
+根据任务 ID 取消尚未执行完的定时任务。
+
+- **参数**
+  - `task_id`（`integer`，**必填**）：由 `after` 或 `every` 返回的任务编号。
+- **返回值**
+  - 成功找到并取消返回 `true`，否则返回 `false`。
+- **常见用法**（取消已预约的定时任务）
+
+  ```lua
+  local ccb = require("ccb")
+  local removed = ccb.tasks.cancel(task_id)
+  ```
+
+<!-- ccb-lua-function:CcbPlatformTasks.ensure_avatar_turn -->
+#### `ccb.tasks.ensure_avatar_turn(turns, handler_id)` {#ccbplatformtasks-ensure_avatar_turn}
+
+快捷方法：只有当主角还没有同名待执行任务时，才预约一次定时任务。
+
+- **参数**
+  - `turns`（`integer`，**必填**）：延迟的回合数。
+  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+- **返回值**
+  - 无返回值。
+
+<!-- ccb-lua-function:CcbPlatformTasks.every -->
+#### `ccb.tasks.every(interval_turns, handler_id, payload, payload_version, scope, actor, participants)` {#ccbplatformtasks-every}
+
+预约一个跨存档的周期性定时任务，每隔指定回合重复执行一次。
+
+- **参数**
+  - `interval_turns`（`integer`，**必填**）：每次执行间隔的回合数。
+  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+  - `payload`（`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`，可选）：可选的自定义参数表。
+  - `payload_version`（`integer`，可选）：可选的数据版本号。
+  - `scope`（`'character'|'world'`，可选）：可选作用域：`'character'` 或 `'world'`。
+  - `actor`（`GameHandle`，可选）：可选的目标对象 `GameHandle`。
+  - `participants`（`table<string, GameHandle>`，可选）：可选的其他参与实体映射表。
+- **返回值**
+  - 返回任务整数 ID `task_id`。
+- **常见用法**（每隔 30 回合重复执行）
+
+  ```lua
+  local ccb = require("ccb")
+  local task_id = ccb.tasks.every(30, "my_periodic_tick", {}, 1, "world")
+  ```
+
+<!-- ccb-lua-function:CcbPlatformTasks.get -->
+#### `ccb.tasks.get(id)` {#ccbplatformtasks-get}
+
+按任务 ID 读取单个定时任务的当前状态与剩余回合。
+
+- **参数**
+  - `id`（`integer`，**必填**）：任务整数编号。
+- **返回值**
+  - 存在时返回 `CcbPlatformTaskSnapshot`，不存在时返回 `nil`。
+
+<!-- ccb-lua-function:CcbPlatformTasks.has_avatar_turn -->
+#### `ccb.tasks.has_avatar_turn(handler_id)` {#ccbplatformtasks-has_avatar_turn}
+
+检查当前主角是否已经排着同名的定时任务。
+
+- **参数**
+  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+- **返回值**
+  - 已有排队任务返回 `true`，否则返回 `false`。
+
+<!-- ccb-lua-function:CcbPlatformTasks.has_character_turn -->
+#### `ccb.tasks.has_character_turn(character, handler_id)` {#ccbplatformtasks-has_character_turn}
+
+检查指定角色是否已经排着同名的定时任务。
+
+- **参数**
+  - `character`（`GameHandle`，**必填**）：目标角色 `GameHandle`。
+  - `handler_id`（`string`，**必填**）：已登记的回调名称。
+- **返回值**
+  - 存在返回 `true`，否则返回 `false`。
+
+<!-- ccb-lua-function:CcbPlatformTasks.list -->
+#### `ccb.tasks.list(handler_id, scope, requested_limit)` {#ccbplatformtasks-list}
+
+按条件分页查看当前排队的定时任务。
+
+- **参数**
+  - `handler_id`（`string`，可选）：可选，仅筛选某个回调名。
+  - `scope`（`string`，可选）：可选，仅筛选 `'world'` 或 `'character'`。
+  - `requested_limit`（`integer`，可选）：可选的单页返回上限。
+- **返回值**
+  - 返回 `CcbPlatformTaskPage` 分页表。
+
+<!-- ccb-lua-function:CcbPlatformTasks.next -->
+#### `ccb.tasks.next(handler_id, scope)` {#ccbplatformtasks-next}
+
+查找某个回调名下一次即将到期的定时任务。
+
+- **参数**
+  - `handler_id`（`string`，**必填**）：要查询的回调名称。
+  - `scope`（`string`，可选）：可选作用域筛选。
+- **返回值**
+  - 存在时返回 `CcbPlatformTaskSnapshot`，否则返回 `nil`。
 
 ### PlatformTaskPayload
 
 <!-- ccb-lua-class:PlatformTaskPayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13154)
 
+定时任务回调触发时收到的数据对象，包含任务 ID、到期回合、参与者句柄和自定义参数 `payload`。
+
 **字段 (17):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>id</code> | <code>integer</code> | 无 |
-| <code>due_turn</code> | <code>integer</code> | 无 |
-| <code>overdue_turns</code> | <code>integer</code> | 无 |
-| <code>recurring</code> | <code>boolean</code> | 无 |
-| <code>interval_turns</code> | <code>integer</code> | 无 |
-| <code>next_due_turn?</code> | <code>integer</code> | 无 |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 无 |
-| <code>owner_mod_id</code> | <code>string</code> | Exact owning Platform Mod id. |
-| <code>actor?</code> | <code>GameHandle</code> | Transient callback-only exact live Character, Item, Monster, or Vehicle handle; never persisted in the payload. |
-| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Transient callback-only actor kind; nil when there is no actor. |
-| <code>actor_character_id?</code> | <code>integer</code> | Transient callback-only stable Character id; nil for an Item, Monster, Vehicle, or absent actor. |
-| <code>actor_item_uid?</code> | <code>integer</code> | Transient callback-only stable Item uid; nil for a Character, Monster, Vehicle, or absent actor. |
-| <code>actor_monster_uid?</code> | <code>integer</code> | Transient callback-only stable Monster uid; nil for a Character, Item, Vehicle, or absent actor. |
-| <code>actor_vehicle_uid?</code> | <code>integer</code> | Transient callback-only stable Vehicle uid; nil for a Character, Item, Monster, or absent actor. |
-| <code>participants</code> | <code>table&lt;string, GameHandle&gt;</code> | Transient callback-only exact live required participant handles keyed by role; never persisted in the payload. |
-| <code>payload_version</code> | <code>integer</code> | 无 |
-| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored. |
+| <code>id</code> | <code>integer</code> | 唯一标识 ID。 |
+| <code>due_turn</code> | <code>integer</code> | 数值配置：设置或读取「到期回合」。 |
+| <code>overdue_turns</code> | <code>integer</code> | 数值配置：设置或读取「逾期回合数」。 |
+| <code>recurring</code> | <code>boolean</code> | 布尔开关：设置或读取「周期性」。 |
+| <code>interval_turns</code> | <code>integer</code> | 数值配置：设置或读取「间隔回合数」。 |
+| <code>next_due_turn?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「下一个到期回合」。 |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 选项取值：设置或读取「所属方」。 |
+| <code>owner_mod_id</code> | <code>string</code> | 文本或 ID：设置或读取「所属方 Mod ID」。 |
+| <code>actor?</code> | <code>GameHandle</code> | 临时引用编号（`GameHandle`）（可选）：设置或读取「角色」。 |
+| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 选项取值（可选）：设置或读取「角色类型」。 |
+| <code>actor_character_id?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色 ID」。 |
+| <code>actor_item_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色物品唯一编号」。 |
+| <code>actor_monster_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色怪物唯一编号」。 |
+| <code>actor_vehicle_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色载具唯一编号」。 |
+| <code>participants</code> | <code>table&lt;string, GameHandle&gt;</code> | 映射配置表：设置或读取「参与者」。 |
+| <code>payload_version</code> | <code>integer</code> | 数值配置：设置或读取「附加数据版本」。 |
+| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 映射配置表：设置或读取「附加数据」。 |
 
 ### PlatformTaskMigration
 
 <!-- ccb-lua-class:PlatformTaskMigration -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13105)
 
+任务数据升级回调收到的版本迁移信息（原版本、目标版本和任务编号）。
+
 **字段 (5):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>task_id</code> | <code>integer</code> | 无 |
-| <code>handler_id</code> | <code>string</code> | 无 |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 无 |
-| <code>from_version</code> | <code>integer</code> | 无 |
-| <code>to_version</code> | <code>integer</code> | 无 |
+| <code>task_id</code> | <code>integer</code> | 数值配置：设置或读取「任务 ID」。 |
+| <code>handler_id</code> | <code>string</code> | 文本或 ID：设置或读取「回调 ID」。 |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 选项取值：设置或读取「所属方」。 |
+| <code>from_version</code> | <code>integer</code> | 数值配置：设置或读取「起始版本」。 |
+| <code>to_version</code> | <code>integer</code> | 数值配置：设置或读取「到版本」。 |
 
 ### CcbPlatformTaskSnapshot
 
 <!-- ccb-lua-class:CcbPlatformTaskSnapshot -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13182</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13182)
 
-Detached task data: later cancellation or scheduling does not change this snapshot.
+查询单个定时任务时返回的详细快照（包含剩余回合、执行状态、目标对象和自定义数据）。
 
 **字段 (22):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>id</code> | <code>integer</code> | 无 |
-| <code>handler</code> | <code>string</code> | 无 |
-| <code>due_turn</code> | <code>integer</code> | 无 |
-| <code>remaining_turns</code> | <code>integer</code> | 无 |
-| <code>overdue_turns</code> | <code>integer</code> | 无 |
-| <code>recurring</code> | <code>boolean</code> | 无 |
-| <code>interval_turns</code> | <code>integer</code> | 无 |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 无 |
-| <code>owner_mod_id</code> | <code>string</code> | Exact owning Platform Mod id. |
-| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Actor identity kind; nil when there is no actor. |
-| <code>actor_character_id?</code> | <code>integer</code> | Stable Character id; nil unless actor_kind is 'character'. |
-| <code>actor_item_uid?</code> | <code>integer</code> | Stable Item uid; nil unless actor_kind is 'item'. |
-| <code>actor_item_pending</code> | <code>boolean</code> | True when an Item actor is absent from the bounded loaded lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-| <code>actor_monster_uid?</code> | <code>integer</code> | Stable Monster uid; nil unless actor_kind is 'monster'. |
-| <code>actor_monster_pending</code> | <code>boolean</code> | True when a Monster actor is absent from the loaded creature lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-| <code>actor_vehicle_uid?</code> | <code>integer</code> | Stable Vehicle uid; nil unless actor_kind is 'vehicle'. |
-| <code>actor_vehicle_pending</code> | <code>boolean</code> | True when a Vehicle actor is absent from the loaded map lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-| <code>participants</code> | <code>table&lt;string, CcbPlatformTaskParticipantDescriptor&gt;</code> | Required participant descriptors keyed by validated role name; if any participant is pending, the whole task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-| <code>payload_version</code> | <code>integer</code> | 无 |
-| <code>handler_available</code> | <code>boolean</code> | 无 |
-| <code>payload_current</code> | <code>boolean</code> | 无 |
-| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 无 |
+| <code>id</code> | <code>integer</code> | 唯一标识 ID。 |
+| <code>handler</code> | <code>string</code> | 文本或 ID：设置或读取「回调」。 |
+| <code>due_turn</code> | <code>integer</code> | 数值配置：设置或读取「到期回合」。 |
+| <code>remaining_turns</code> | <code>integer</code> | 数值配置：设置或读取「剩余回合数」。 |
+| <code>overdue_turns</code> | <code>integer</code> | 数值配置：设置或读取「逾期回合数」。 |
+| <code>recurring</code> | <code>boolean</code> | 布尔开关：设置或读取「周期性」。 |
+| <code>interval_turns</code> | <code>integer</code> | 数值配置：设置或读取「间隔回合数」。 |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | 选项取值：设置或读取「所属方」。 |
+| <code>owner_mod_id</code> | <code>string</code> | 文本或 ID：设置或读取「所属方 Mod ID」。 |
+| <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 选项取值（可选）：设置或读取「角色类型」。 |
+| <code>actor_character_id?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色 ID」。 |
+| <code>actor_item_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色物品唯一编号」。 |
+| <code>actor_item_pending</code> | <code>boolean</code> | 布尔开关：设置或读取「角色物品待定」。 |
+| <code>actor_monster_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色怪物唯一编号」。 |
+| <code>actor_monster_pending</code> | <code>boolean</code> | 布尔开关：设置或读取「角色怪物待定」。 |
+| <code>actor_vehicle_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色载具唯一编号」。 |
+| <code>actor_vehicle_pending</code> | <code>boolean</code> | 布尔开关：设置或读取「角色载具待定」。 |
+| <code>participants</code> | <code>table&lt;string, CcbPlatformTaskParticipantDescriptor&gt;</code> | 映射配置表：设置或读取「参与者」。 |
+| <code>payload_version</code> | <code>integer</code> | 数值配置：设置或读取「附加数据版本」。 |
+| <code>handler_available</code> | <code>boolean</code> | 布尔开关：设置或读取「回调可用」。 |
+| <code>payload_current</code> | <code>boolean</code> | 布尔开关：设置或读取「附加数据当前」。 |
+| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | 映射配置表：设置或读取「附加数据」。 |
 
 ### CcbPlatformTaskPage
 
 <!-- ccb-lua-class:CcbPlatformTaskPage -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13206)
 
+查询定时任务列表时返回的分页结果，包含任务数组 `items` 和是否被截断的标志 `truncated`。
+
 **字段 (5):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>items</code> | <code>CcbPlatformTaskSnapshot[]</code> | 无 |
-| <code>total</code> | <code>integer</code> | 无 |
-| <code>returned</code> | <code>integer</code> | 无 |
-| <code>limit</code> | <code>integer</code> | 无 |
-| <code>truncated</code> | <code>boolean</code> | 无 |
+| <code>items</code> | <code>CcbPlatformTaskSnapshot[]</code> | 当前页返回的结果数组。 |
+| <code>total</code> | <code>integer</code> | 匹配条件的总条目数。 |
+| <code>returned</code> | <code>integer</code> | 当前这一页实际返回的条目数。 |
+| <code>limit</code> | <code>integer</code> | 本次查询允许返回的最大条数。 |
+| <code>truncated</code> | <code>boolean</code> | 结果是否因超过上限而被截断。 |
 
 ### CcbPlatformTaskParticipantDescriptor
 
 <!-- ccb-lua-class:CcbPlatformTaskParticipantDescriptor -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13173</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13173)
 
+定时任务中某个参与实体的持久身份描述（角色 ID、物品/怪物/载具编号及是否待重连）。
+
 **字段 (6):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>kind</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Persisted participant identity kind. |
-| <code>character_id?</code> | <code>integer</code> | Stable Character id; nil unless kind is 'character'. |
-| <code>item_uid?</code> | <code>integer</code> | Stable Item uid; nil unless kind is 'item'. |
-| <code>monster_uid?</code> | <code>integer</code> | Stable Monster uid; nil unless kind is 'monster'. |
-| <code>vehicle_uid?</code> | <code>integer</code> | Stable Vehicle uid; nil unless kind is 'vehicle'. |
-| <code>pending</code> | <code>boolean</code> | True when this required participant is unavailable; the whole task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
+| <code>kind</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | 选项取值：设置或读取「类型」。 |
+| <code>character_id?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「角色 ID」。 |
+| <code>item_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「物品唯一编号」。 |
+| <code>monster_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「怪物唯一编号」。 |
+| <code>vehicle_uid?</code> | <code>integer</code> | 数值配置（可选）：设置或读取「载具唯一编号」。 |
+| <code>pending</code> | <code>boolean</code> | 布尔开关：设置或读取「待定」。 |
 
 ### CcbPlatformPresentation
 
 <!-- ccb-lua-class:CcbPlatformPresentation -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13368</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13368)
 
+向玩家展示界面的入口：支持选项菜单、文本输入框、确认框、提醒弹窗、播放音效和简易画布窗口。
+
 **函数与方法 (9):**
 
-| 函数写法 | 参数 | 返回值 | 说明 |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbPlatformPresentation.canvas --><code>CcbPlatformPresentation.canvas(options, draw)</code> | <code>options</code>: <code>PlatformCanvasOptions</code><br><code>draw</code>: <code>fun(context: PlatformCanvasContext)</code> — Frame-local drawing and interaction callback; do not retain the context. | <code>boolean</code> — available False without a graphical renderer; the callback is never invoked in that case. | Runtime callbacks in a ready world only. Uses native ImGui/tileset rendering, fits logical pixels to the display, and does not advance game turns. Nested canvases are rejected. Callback errors close the window, invalidate the frame and propagate; music is restored on every exit. |
-| <!-- ccb-lua-function:CcbPlatformPresentation.choose --><code>CcbPlatformPresentation.choose(prompt, entries)</code> | <code>prompt</code>: <code>string</code><br><code>entries</code>: <code>PlatformChoice[]</code> — Dense one-based array, including an empty menu; holes and non-integer keys are rejected. Limited only by native signed-int menu indexing, not a fixed script entry quota. | <code>string&#124;nil</code> — selected_id | 无 |
-| <!-- ccb-lua-function:CcbPlatformPresentation.confirm --><code>CcbPlatformPresentation.confirm(question)</code> | <code>question</code>: <code>string</code> | <code>boolean</code> — confirmed | 无 |
-| <!-- ccb-lua-function:CcbPlatformPresentation.input_text --><code>CcbPlatformPresentation.input_text(prompt, options)</code> | <code>prompt</code>: <code>string</code><br><code>options?</code>: <code>PlatformTextInputOptions</code> | <code>string&#124;nil</code> — text | 无 |
-| <!-- ccb-lua-function:CcbPlatformPresentation.notice --><code>CcbPlatformPresentation.notice(message)</code> | <code>message</code>: <code>string</code> | <code>nil</code> | 无 |
-| <!-- ccb-lua-function:CcbPlatformPresentation.notice_any_key --><code>CcbPlatformPresentation.notice_any_key(message)</code> | <code>message</code>: <code>string</code> | <code>any</code> | 无 |
-| <!-- ccb-lua-function:CcbPlatformPresentation.notice_large --><code>CcbPlatformPresentation.notice_large(message)</code> | <code>message</code>: <code>string</code> | <code>any</code> | 无 |
-| <!-- ccb-lua-function:CcbPlatformPresentation.notice_top --><code>CcbPlatformPresentation.notice_top(message)</code> | <code>message</code>: <code>string</code> | <code>any</code> | 无 |
-| <!-- ccb-lua-function:CcbPlatformPresentation.play_sound --><code>CcbPlatformPresentation.play_sound(file, volume)</code> | <code>file</code>: <code>string</code> — Relative audio path, at most 1024 bytes.<br><code>volume?</code>: <code>integer</code> — Native volume 0..128, default 100. | <code>nil</code> | Play an existing Mod-relative audio asset from a runtime callback. Canonical paths must stay inside the owning Mod. No-op without sound support. |
+<!-- ccb-lua-function:CcbPlatformPresentation.canvas -->
+#### `ccb.presentation.canvas(options, draw)` {#ccbplatformpresentation-canvas}
+
+打开一个可自定义绘制的简易交互窗口，每帧调用 `draw(ctx)`。
+
+- **参数**
+  - `options`（`PlatformCanvasOptions`，**必填**）：窗口配置（标题 `title`、宽高 `width`/`height`、帧率等）。
+  - `draw`（`fun(context: PlatformCanvasContext)`，**必填**）：绘制回调 `function(ctx)`，在里面调用 `ctx:rect`、`ctx:text`、`ctx:button` 等。
+- **返回值**
+  - 窗口正常开启并结束时返回 `true`，无法打开时返回 `false`。
+- **常见用法**（打开一个带关闭按钮的简易画布）
+
+  ```lua
+  local ccb = require("ccb")
+  ccb.presentation.canvas({ title = "Demo", width = 260, height = 140 }, function(ctx)
+      if ctx:key_pressed("escape") then ctx:close() return end
+      ctx:rect(0, 0, 260, 140, 20, 24, 32, 255)
+      ctx:text(16, 16, "你好，画布！", 255, 255, 255, 255)
+      if ctx:button("close", "关闭", 16, 56, 80, 28, false) then ctx:close() end
+  end)
+  ```
+
+<!-- ccb-lua-function:CcbPlatformPresentation.choose -->
+#### `ccb.presentation.choose(prompt, entries)` {#ccbplatformpresentation-choose}
+
+弹出一个选项菜单让玩家点选，支持联机和回放。
+
+- **参数**
+  - `prompt`（`string`，**必填**）：显示在菜单顶部的提示语。
+  - `entries`（`PlatformChoice[]`，**必填**）：选项数组（每项为 `PlatformChoice`，含 `id` 和 `label`）。
+- **返回值**
+  - 玩家选中时返回该项的 `id` 字符串；取消时返回 `nil`。
+- **常见用法**（弹出让玩家二选一的菜单）
+
+  ```lua
+  local ccb = require("ccb")
+  local choice = ccb.presentation.choose("要怎么处理？", {
+      { id = "yes", label = "继续" },
+      { id = "no", label = "算了" },
+  })
+  if choice == "yes" then ccb.services.message("你选择了继续") end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformPresentation.confirm -->
+#### `ccb.presentation.confirm(question)` {#ccbplatformpresentation-confirm}
+
+弹出一个“是/否”确认框。
+
+- **参数**
+  - `question`（`string`，**必填**）：询问玩家的问题文字。
+- **返回值**
+  - 选“是”返回 `true`，否则返回 `false`。
+- **常见用法**（弹出是/否确认框）
+
+  ```lua
+  local ccb = require("ccb")
+  if ccb.presentation.confirm("确定要这么做吗？") then
+      ccb.services.message("已确认！")
+  end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformPresentation.input_text -->
+#### `ccb.presentation.input_text(prompt, options)` {#ccbplatformpresentation-input_text}
+
+弹出一个文本输入框，让玩家输入文字或数字。
+
+- **参数**
+  - `prompt`（`string`，**必填**）：输入框提示标题。
+  - `options`（`PlatformTextInputOptions`，可选）：可选配置（默认文字、提示说明、长度上限和仅限数字）。
+- **返回值**
+  - 玩家确认时返回输入的字符串；取消时返回 `nil`。
+- **常见用法**（弹出文本输入框）
+
+  ```lua
+  local ccb = require("ccb")
+  local name = ccb.presentation.input_text("起个名字", { max_length = 24 })
+  if name then ccb.services.message("新名字：" .. name) end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformPresentation.notice -->
+#### `ccb.presentation.notice(message)` {#ccbplatformpresentation-notice}
+
+弹出一段消息提醒窗口（带默认确认）。
+
+- **参数**
+  - `message`（`string`，**必填**）：要展示的提示文本。
+- **返回值**
+  - 无返回值。
+
+<!-- ccb-lua-function:CcbPlatformPresentation.notice_any_key -->
+#### `ccb.presentation.notice_any_key(message)` {#ccbplatformpresentation-notice_any_key}
+
+弹出消息并等待玩家按任意键关闭。
+
+- **参数**
+  - `message`（`string`，**必填**）：要展示的提示文本。
+- **返回值**
+  - 返回底层弹窗响应。
+
+<!-- ccb-lua-function:CcbPlatformPresentation.notice_large -->
+#### `ccb.presentation.notice_large(message)` {#ccbplatformpresentation-notice_large}
+
+用大号窗口显示较长的多行提示文本。
+
+- **参数**
+  - `message`（`string`，**必填**）：要展示的长文本。
+- **返回值**
+  - 返回底层弹窗响应。
+
+<!-- ccb-lua-function:CcbPlatformPresentation.notice_top -->
+#### `ccb.presentation.notice_top(message)` {#ccbplatformpresentation-notice_top}
+
+在屏幕顶部位置显示一条提示弹窗。
+
+- **参数**
+  - `message`（`string`，**必填**）：要展示的提示文本。
+- **返回值**
+  - 返回底层弹窗响应。
+
+<!-- ccb-lua-function:CcbPlatformPresentation.play_sound -->
+#### `ccb.presentation.play_sound(file, volume)` {#ccbplatformpresentation-play_sound}
+
+通过表现层直接播放一段音效文件。
+
+- **参数**
+  - `file`（`string`，**必填**）：音效文件路径或 ID。
+  - `volume`（`integer`，可选）：可选音量整数。
+- **返回值**
+  - 无返回值。
 
 ### PlatformCanvasOptions
 
 <!-- ccb-lua-class:PlatformCanvasOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13281)
 
+创建自定义画布窗口（`ccb.presentation.canvas`）时的标题、宽高、帧率与退出开关配置。
+
 **字段 (6):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>title?</code> | <code>string</code> | Nonempty title, at most 256 bytes. |
-| <code>width?</code> | <code>integer</code> | Logical pixel width, 1..2048; default 960. |
-| <code>height?</code> | <code>integer</code> | Logical pixel height, 1..2048; default 720. |
-| <code>fps?</code> | <code>integer</code> | Target frame rate, integer 15..120; default 60 (~16ms frame pacing). |
-| <code>allow_quit?</code> | <code>boolean</code> | Allow the native close control and QUIT action; default true. Otherwise the callback must provide a close button. |
-| <code>music?</code> | <code>string</code> | Existing audio file relative to the owning Mod. Canonical paths must remain inside that Mod; temporary music is restored on exit. |
+| <code>title?</code> | <code>string</code> | 窗口标题。 |
+| <code>width?</code> | <code>integer</code> | 窗口逻辑宽度（像素）。 |
+| <code>height?</code> | <code>integer</code> | 窗口逻辑高度（像素）。 |
+| <code>fps?</code> | <code>integer</code> | 目标刷新帧率。 |
+| <code>allow_quit?</code> | <code>boolean</code> | 是否允许玩家直接关闭窗口退出。 |
+| <code>music?</code> | <code>string</code> | 打开窗口时可选播放的背景音乐。 |
 
 ### PlatformCanvasContext
 
 <!-- ccb-lua-class:PlatformCanvasContext -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13299</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13299)
 
+画布绘制回调每一帧收到的上下文，用来画矩形、文字、贴图、按钮并读取键盘和鼠标。
+
 **字段 (4):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>width</code> | <code>integer</code> | Logical pixel width (not the scaled window width); read-only. |
-| <code>height</code> | <code>integer</code> | Logical pixel height; read-only. |
-| <code>elapsed_ms</code> | <code>integer</code> | Monotonic real milliseconds since opening; read-only. |
-| <code>delta_ms</code> | <code>integer</code> | Real milliseconds since the previous frame, capped at 250; read-only. |
+| <code>width</code> | <code>integer</code> | 当前画布宽度。 |
+| <code>height</code> | <code>integer</code> | 当前画布高度。 |
+| <code>elapsed_ms</code> | <code>integer</code> | 窗口打开以来累计经过的毫秒数。 |
+| <code>delta_ms</code> | <code>integer</code> | 上一帧到这一帧经过的毫秒数。 |
 
 **函数与方法 (9):**
 
-| 函数写法 | 参数 | 返回值 | 说明 |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:PlatformCanvasContext.button --><code>PlatformCanvasContext:button(id, label, x, y, width, height, request_focus)</code> | <code>id</code>: <code>string</code> — Stable nonempty button id up to 96 bytes; unique within the frame.<br><code>label</code>: <code>string</code> — Label up to 512 bytes.<br><code>x</code>: <code>number</code><br><code>y</code>: <code>number</code><br><code>width</code>: <code>number</code> — Positive width.<br><code>height</code>: <code>number</code> — Positive height.<br><code>request_focus?</code>: <code>boolean</code> — Request keyboard focus; default false. | <code>boolean</code> — clicked | 无 |
-| <!-- ccb-lua-function:PlatformCanvasContext.close --><code>PlatformCanvasContext:close()</code> | 无 | <code>nil</code> | 无 |
-| <!-- ccb-lua-function:PlatformCanvasContext.is_open --><code>PlatformCanvasContext:is_open()</code> | 无 | <code>boolean</code> — open | Every method and property rejects use after its frame callback returns. |
-| <!-- ccb-lua-function:PlatformCanvasContext.key_down --><code>PlatformCanvasContext:key_down(key)</code> | <code>key</code>: <code>string</code> | <code>boolean</code> — down | Check whether a normalized key name is currently held down while the canvas is focused. Supported names (case-insensitive): w/a/s/d, up/down/left/right, space, enter, escape, tab, shift, ctrl, e, r, q, f, 1..9. Unknown names safely return false. |
-| <!-- ccb-lua-function:PlatformCanvasContext.key_pressed --><code>PlatformCanvasContext:key_pressed(key)</code> | <code>key</code>: <code>string</code> | <code>boolean</code> — pressed | Check whether a normalized key name transitioned to pressed on this frame (edge-triggered). Supported names match key_down. Unknown names safely return false. |
-| <!-- ccb-lua-function:PlatformCanvasContext.mouse --><code>PlatformCanvasContext:mouse()</code> | 无 | <code>PlatformCanvasMouseState</code> — mouse | Return a detached snapshot table of mouse state mapped to canvas logical pixel coordinates. |
-| <!-- ccb-lua-function:PlatformCanvasContext.rect --><code>PlatformCanvasContext:rect(x, y, width, height, r, g, b, a)</code> | <code>x</code>: <code>number</code><br><code>y</code>: <code>number</code><br><code>width</code>: <code>number</code><br><code>height</code>: <code>number</code><br><code>r</code>: <code>number</code><br><code>g</code>: <code>number</code><br><code>b</code>: <code>number</code><br><code>a</code>: <code>number</code> | <code>nil</code> | Primitives share a 4096-operation limit per frame and are clipped to the canvas. Coordinates are finite, within +/-8192; sizes within 0..8192. Colors use finite 0..1 RGBA. |
-| <!-- ccb-lua-function:PlatformCanvasContext.sprite --><code>PlatformCanvasContext:sprite(id, x, y, width, height)</code> | <code>id</code>: <code>string</code> — Registered tileset tile id, at most 256 bytes.<br><code>x</code>: <code>number</code><br><code>y</code>: <code>number</code><br><code>width</code>: <code>number</code><br><code>height</code>: <code>number</code> | <code>boolean</code> — drawn False when the tile or texture is unavailable. | 无 |
-| <!-- ccb-lua-function:PlatformCanvasContext.text --><code>PlatformCanvasContext:text(x, y, value, r, g, b, a)</code> | <code>x</code>: <code>number</code><br><code>y</code>: <code>number</code><br><code>value</code>: <code>string</code> — Text up to 4096 bytes; no NUL.<br><code>r</code>: <code>number</code><br><code>g</code>: <code>number</code><br><code>b</code>: <code>number</code><br><code>a</code>: <code>number</code> | <code>nil</code> | 无 |
+<!-- ccb-lua-function:PlatformCanvasContext.button -->
+#### `PlatformCanvasContext:button(id, label, x, y, width, height, request_focus)` {#platformcanvascontext-button}
+
+绘制一个可点击按钮，并返回玩家本帧是否点到了它。
+
+- **参数**
+  - `id`（`string`，**必填**）：按钮唯一标识。
+  - `label`（`string`，**必填**）：按钮上显示的文字。
+  - `x`（`number`，**必填**）：左上角横坐标。
+  - `y`（`number`，**必填**）：左上角纵坐标。
+  - `width`（`number`，**必填**）：按钮宽度。
+  - `height`（`number`，**必填**）：按钮高度。
+  - `request_focus`（`boolean`，可选）：是否把焦点默认放到该按钮上。
+- **返回值**
+  - 玩家本帧点击了该按钮时返回 `true`，否则返回 `false`。
+
+<!-- ccb-lua-function:PlatformCanvasContext.close -->
+#### `PlatformCanvasContext:close()` {#platformcanvascontext-close}
+
+请求关闭当前画布窗口。
+
+- **参数**
+  - 无需传参
+- **返回值**
+  - 无返回值。
+
+<!-- ccb-lua-function:PlatformCanvasContext.is_open -->
+#### `PlatformCanvasContext:is_open()` {#platformcanvascontext-is_open}
+
+判断当前画布窗口是否仍然打开着。
+
+- **参数**
+  - 无需传参
+- **返回值**
+  - 打开中返回 `true`，已关闭返回 `false`。
+
+<!-- ccb-lua-function:PlatformCanvasContext.key_down -->
+#### `PlatformCanvasContext:key_down(key)` {#platformcanvascontext-key_down}
+
+判断指定按键此刻是否正处于按住状态。
+
+- **参数**
+  - `key`（`string`，**必填**）：按键名称（例如 `"escape"`、`"up"`）。
+- **返回值**
+  - 按住中返回 `true`，否则返回 `false`。
+
+<!-- ccb-lua-function:PlatformCanvasContext.key_pressed -->
+#### `PlatformCanvasContext:key_pressed(key)` {#platformcanvascontext-key_pressed}
+
+判断指定按键是否在当前这一帧刚刚按下。
+
+- **参数**
+  - `key`（`string`，**必填**）：按键名称。
+- **返回值**
+  - 本帧刚按下返回 `true`，否则返回 `false`。
+
+<!-- ccb-lua-function:PlatformCanvasContext.mouse -->
+#### `PlatformCanvasContext:mouse()` {#platformcanvascontext-mouse}
+
+读取鼠标在画布内的坐标与按键状态。
+
+- **参数**
+  - 无需传参
+- **返回值**
+  - 返回鼠标状态表（含 `x`、`y` 等字段）。
+
+<!-- ccb-lua-function:PlatformCanvasContext.rect -->
+#### `PlatformCanvasContext:rect(x, y, width, height, r, g, b, a)` {#platformcanvascontext-rect}
+
+在画布上画一个纯色填充矩形。
+
+- **参数**
+  - `x`（`number`，**必填**）：左上角横坐标。
+  - `y`（`number`，**必填**）：左上角纵坐标。
+  - `width`（`number`，**必填**）：矩形宽度。
+  - `height`（`number`，**必填**）：矩形高度。
+  - `r`（`number`，**必填**）：红色分量（0–255）。
+  - `g`（`number`，**必填**）：绿色分量（0–255）。
+  - `b`（`number`，**必填**）：蓝色分量（0–255）。
+  - `a`（`number`，**必填**）：不透明度（0–255）。
+- **返回值**
+  - 无返回值。
+
+<!-- ccb-lua-function:PlatformCanvasContext.sprite -->
+#### `PlatformCanvasContext:sprite(id, x, y, width, height)` {#platformcanvascontext-sprite}
+
+在画布指定区域绘制一张贴图精灵。
+
+- **参数**
+  - `id`（`string`，**必填**）：贴图 ID。
+  - `x`（`number`，**必填**）：左上角横坐标。
+  - `y`（`number`，**必填**）：左上角纵坐标。
+  - `width`（`number`，**必填**）：绘制宽度。
+  - `height`（`number`，**必填**）：绘制高度。
+- **返回值**
+  - 无返回值。
+
+<!-- ccb-lua-function:PlatformCanvasContext.text -->
+#### `PlatformCanvasContext:text(x, y, value, r, g, b, a)` {#platformcanvascontext-text}
+
+在画布指定坐标绘制一段文字。
+
+- **参数**
+  - `x`（`number`，**必填**）：横坐标。
+  - `y`（`number`，**必填**）：纵坐标。
+  - `value`（`string`，**必填**）：要绘制的文字内容。
+  - `r`（`number`，**必填**）：红色分量（0–255）。
+  - `g`（`number`，**必填**）：绿色分量（0–255）。
+  - `b`（`number`，**必填**）：蓝色分量（0–255）。
+  - `a`（`number`，**必填**）：不透明度（0–255）。
+- **返回值**
+  - 无返回值。
 
 ### PlatformChoice
 
 <!-- ccb-lua-class:PlatformChoice -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13267)
 
+`ccb.presentation.choose` 菜单里的单个选项，可设置编号 `id`、文字 `label`、说明和是否禁用。
+
 **字段 (5):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>position?</code> | <code>Tripoint</code> | Loaded abs_ms map marker. Supply for every entry or none. |
-| <code>id</code> | <code>string</code> | Stable value returned to Lua when selected. |
-| <code>label</code> | <code>string</code> | Player-facing label. |
-| <code>description?</code> | <code>string</code> | Optional longer explanation. |
-| <code>enabled?</code> | <code>boolean</code> | Whether the choice can be selected; defaults to true. |
+| <code>position?</code> | <code>Tripoint</code> | 选项在菜单中的顺序位置。 |
+| <code>id</code> | <code>string</code> | 唯一标识 ID。 |
+| <code>label</code> | <code>string</code> | 界面上显示的按钮或选项文字。 |
+| <code>description?</code> | <code>string</code> | 可读说明文字。 |
+| <code>enabled?</code> | <code>boolean</code> | 是否启用。 |
 
 ### PlatformTextInputOptions
 
 <!-- ccb-lua-class:PlatformTextInputOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13274</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13274)
 
+`ccb.presentation.input_text` 输入框配置（默认文字、提示语、宽度、长度上限与仅限数字开关）。
+
 **字段 (5):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>initial?</code> | <code>string</code> | Initial editable value. |
-| <code>description?</code> | <code>string</code> | Help text displayed with the input. |
-| <code>width?</code> | <code>integer</code> | Input width from zero through 240 cells; zero uses the native default. |
-| <code>max_length?</code> | <code>integer</code> | Maximum Unicode characters, from one through 32768. |
-| <code>only_digits?</code> | <code>boolean</code> | Reject non-digit input. |
+| <code>initial?</code> | <code>string</code> | 输入框里预先填好的默认文字。 |
+| <code>description?</code> | <code>string</code> | 可读说明文字。 |
+| <code>width?</code> | <code>integer</code> | 宽度。 |
+| <code>max_length?</code> | <code>integer</code> | 允许输入的最大字符长度。 |
+| <code>only_digits?</code> | <code>boolean</code> | 设为 `true` 时只允许输入数字。 |
 
 ### PlatformInteractionNumberInputResult
 
 <!-- ccb-lua-class:PlatformInteractionNumberInputResult -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13508)
 
+交互服务数字输入框的返回结果，先看 `cancelled` 再读 `value`。
+
 **字段 (3):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>accepted</code> | <code>boolean</code> | 无 |
-| <code>cancelled</code> | <code>boolean</code> | 无 |
-| <code>value</code> | <code>integer</code> | Entered number when accepted, or the supplied default when cancelled. |
+| <code>accepted</code> | <code>boolean</code> | 布尔开关：设置或读取「accepted」。 |
+| <code>cancelled</code> | <code>boolean</code> | 布尔开关：设置或读取「cancelled」。 |
+| <code>value</code> | <code>integer</code> | 操作成功时返回的具体结果数据。 |
 
 ### PlatformInteractionTextInputOptions
 
 <!-- ccb-lua-class:PlatformInteractionTextInputOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13490</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13490)
 
+交互服务文本输入框的配置表（默认值、说明文字、输入框标识与宽度）。
+
 **字段 (5):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>default?</code> | <code>string</code> | Raw initial editable value; defaults to empty. No extra byte or NUL restriction is imposed. |
-| <code>description?</code> | <code>string&#124;fun():string</code> | Raw help text or a provider evaluated after the popup label. |
-| <code>identifier?</code> | <code>string&#124;fun():string</code> | Raw history identifier or a provider evaluated after help text. |
-| <code>width?</code> | <code>integer</code> | Native signed-int width; defaults to 40. The native popup handles layout. |
-| <code>width_text?</code> | <code>string</code> | Add this raw text's byte length to width using the native popup's integer conversion; defaults to empty. It need not equal the displayed label. |
+| <code>default?</code> | <code>string</code> | 文本或 ID（可选）：设置或读取「默认」。 |
+| <code>description?</code> | <code>string&#124;fun():string</code> | 可读说明文字。 |
+| <code>identifier?</code> | <code>string&#124;fun():string</code> | 选项取值（可选）：设置或读取「标识符」。 |
+| <code>width?</code> | <code>integer</code> | 宽度。 |
+| <code>width_text?</code> | <code>string</code> | 文本或 ID（可选）：设置或读取「宽度文本」。 |
 
 ### PlatformInteractionTextInputResult
 
 <!-- ccb-lua-class:PlatformInteractionTextInputResult -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:13497</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13497)
 
+交互服务文本输入框的返回结果，先看 `cancelled` 再读 `value`。
+
 **字段 (3):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>accepted</code> | <code>boolean</code> | 无 |
-| <code>cancelled</code> | <code>boolean</code> | 无 |
-| <code>value</code> | <code>string</code> | Entered text when accepted; default text when cancelled. |
+| <code>accepted</code> | <code>boolean</code> | 布尔开关：设置或读取「accepted」。 |
+| <code>cancelled</code> | <code>boolean</code> | 布尔开关：设置或读取「cancelled」。 |
+| <code>value</code> | <code>string</code> | 操作成功时返回的具体结果数据。 |

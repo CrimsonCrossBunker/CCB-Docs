@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5659901117749860f171409f653635e1e2229e3a1caebb77f9d5190f5546485d
+translation_source_fingerprint: 4a0c7c0d4abc9577cf7597509d86bc5fa63e763c63807a00c125cc66e4198145
 prerequisites:
 - getting-started.first-contribution
 depends_on:
@@ -83,32 +83,45 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.common-tasks%29%3A+&body=Document+ID%3A+getting-started.common-tasks%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Common Development & Mod Tasks
+# Common Tasks Cheat Sheet
 
-Read the root `AGENTS.md` and the nearest nested `AGENTS.md` for the subsystem you are touching. Route by track below and verify exact paths and symbols at your checkout commit.
+No need to memorize the repo layout. Pick the card below to see where to edit, which doc to open, and the first command to run.
 
-| Track | Goal | Inspect first | First validation |
-| --- | --- | --- | --- |
-| A | Author or update Lua Mod content & logic | `data/lua/types/ccb_platform_v1.d.lua`, [Modding Tutorials](../mods/index.md) | `mod_sdk.py check`, `--check-mods`, `ccb_headless --verify-only` |
-| A | Update core `.data.lua` static data | `data/json/*.data.lua`, `data/mods/dda/mod.lua` | `--check-mods`, `ccb_headless --verify-only` |
-| A | Change Lua Platform v1 C++ bindings/declarations | `src/scripting/lua_platform/`, `data/lua/types/ccb_platform_v1.d.lua` | `python3 -m unittest discover -s tools/lua_api -p 'test_*.py'` |
-| B | Fix or extend domain simulation logic | `src/domains/<domain>/`, `src/sim/`, `tests/standalone/` | `ctest --test-dir out/standalone`, `check_arch_boundaries.py --check` |
-| B | Update SDL3/ImGui legacy frontend shell | `src/legacy_frontends/`, [UI platform matrix](../platforms/ui.md) | `cmake --build --preset dev-fast --target cataclysm-tiles` |
-| B | Diagnose a build failure | `CMakePresets.json`, exact preset, first failing target | Rerun the narrowest `cmake --build` / `ctest` target |
-| B | Port an upstream feature (CDDA/CBN) | Source commit/PR, 4-layer divergence, `<800L` file limits | Split into domain modules first, then run `check_arch_boundaries.py` & targeted tests |
-| C | Tiles, fonts, sound & SDL3 shaders | `data/shaders/`, `data/font/`, [Tilesets](../resources/tiles.md) | `tools/build_shaders.py`, runtime check on `cataclysm-tiles` |
-| C | String extraction & localization | [Localization & Crowdin Guide](../contributing/localization.md), `lang/update_pot.sh` | `tools/lua_api/extract_translations.py`, `lang/validate_pot.py` |
-| Docs | Update CCB-Docs pages | `docs-catalog.yml` and declared `source_paths` | `generate_catalog.py --check`, `build_site.py --strict` |
+> Before editing a subsystem, read the nearest `AGENTS.md` along that path so you don't miss local rules.
 
-> **Important**: EOC (`effect_on_condition`), Lua v5/`game.*`, `SDL2`, and Transifex are retired or removed. Do not add definitions, configs, or tests following legacy guides.
+## 1. Add items, events, or Lua API bindings
 
-## Before Opening a Pull Request
+- **Write a Lua Mod**: check `data/lua/types/ccb_platform_v1.d.lua` and [Modding Tutorials](../mods/index.md).
+  - First check: `mod_sdk.py check` → `cataclysm-tiles --check-mods <mod>` → `ccb_headless --verify-only`.
+- **Edit core `*.data.lua` static data**: look in `data/json/*.data.lua` and `data/mods/dda/mod.lua`.
+  - First check: `--check-mods` and `ccb_headless --verify-only`.
+- **Add a new C++ binding for Lua**: edit `src/scripting/lua_platform/` and update `data/lua/types/ccb_platform_v1.d.lua`.
+  - First check: `python3 -m unittest discover -s tools/lua_api -p 'test_*.py'`.
 
-- Check the final diff for unrelated edits, hand-edited generated files, machine paths, credentials, and any `obj-lua/` or `tests/obj-lua/` references.
-- Name a real human GitHub account as `Responsible human` and provide a valid `Summary`.
-- Separate **Passed**, **Failed**, and **Not run**, including platform, CMake preset, and exact commands.
-- Complete `Documentation impact`, `Related CCB-Docs PR`, `Affected documentation IDs`, and `Generated reference impact`.
-- When adding translatable C++/Lua strings, follow [PR translations & CI rules](../contributing/localization.md) (do not hand-edit generated `lang/po/*.po`).
-- Explicitly note save compatibility, stable IDs, Mods, Lua Platform v1 public APIs, or desktop/Android differences.
+## 2. Change character, map, or UI code
 
-Continue to the [experienced contributor quick index](experienced-index.md), [project map](../architecture/project-map.md), and [validation quickstart](../validation/quickstart.md).
+- **Gameplay rules / simulation**: lives in `src/domains/<domain>/` and `src/sim/`. Start with `ctest --test-dir out/standalone` and `check_arch_boundaries.py --check`.
+- **Desktop window shell (SDL3 / ImGui)**: lives in `src/legacy_frontends/` (see [UI Platform Matrix](../platforms/ui.md)). Rebuild with `cmake --build --preset dev-fast --target cataclysm-tiles`.
+- **Port a feature from CDDA / CBN**: split multi-thousand-line files into `< 800`-line domain modules first, strip `g->` / `avatar` / blocking popups / EOC, then run boundary checks and tests.
+
+## 3. Fix build errors or add tests
+
+- **Build failed**: check `CMakePresets.json` to make sure you used the right preset, then re-run just the failing target instead of rebuilding everything.
+- **Test a logic change**: put pure logic in `tests/standalone/` (`< 3s`), and test gameplay flows with `ccb_headless` seeded runs or `.lua` tests. See [Testing Strategy](../validation/testing.md).
+
+## 4. Update translations, assets, or docs
+
+- **Tilesets, fonts, sounds, or shaders**: see `data/shaders/`, `data/font/`, and [Tilesets](../resources/tiles.md). Rebuild shaders with `tools/build_shaders.py`.
+- **Translate game text**: follow [Localization & Crowdin Guide](../contributing/localization.md). When changing extractors, run `tools/lua_api/extract_translations.py` and `lang/validate_pot.py`.
+- **Edit this docs site**: update `docs-catalog.yml` and both languages, then run `scripts/generate_catalog.py --check` and `scripts/build_site.py --strict`.
+
+> **Retired paths**: EOC (`effect_on_condition`), Lua v5 / `game.*`, SDL2, and Transifex are gone—do not add new configs or tests for them.
+
+## 30-Second Pre-PR Checklist
+
+1. Clean diff: no unrelated edits, no hand-edited generated files, no credentials, and nothing under `obj-lua/`.
+2. Real human GitHub handle in `Responsible human`, plus a one-line summary.
+3. Testing split honestly into **Passed / Failed / Not run** with the exact commands and presets.
+4. `Documentation impact` fields filled in; if you added translatable strings, follow [PR translation rules](../contributing/localization.md) (do not hand-edit `lang/po/*.po`).
+
+Next: [Experienced Contributor Index](experienced-index.md) · [Project Map](../architecture/project-map.md) · [Validation Quickstart](../validation/quickstart.md).

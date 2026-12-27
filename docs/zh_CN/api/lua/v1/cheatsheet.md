@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b551432d6f8fd8775cc63a337d346e5abdfa2778f9b94bbf09b5cfc66265f11a
+translation_source_fingerprint: 59b5d69b7f3bf21d244744d11ae2384961e1f9d1acb60d2c6a6490b4ad0e793e
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -97,7 +97,9 @@ local ccb = require("ccb")
 assert(ccb.platform_version == 1) -- 确认游戏版本兼容
 ```
 
-- 一共 7 个常用入口：`ccb.content`（加内容）、`ccb.services`（操作游戏世界）、`ccb.state`（跨存档保存数据）、`ccb.tasks`（定时任务）、`ccb.presentation`（弹选项框/输入框）、`ccb.runtime`（监听事件）、`ccb.dialogue`（写对话）。
+- `ccb` 顶层一共 **10** 个字段：
+  - **7 个核心功能入口**：`ccb.content`（加内容）、`ccb.services`（操作游戏世界）、`ccb.state`（跨存档保存数据）、`ccb.tasks`（定时任务）、`ccb.presentation`（弹选项框/输入框）、`ccb.runtime`（监听事件）、`ccb.dialogue`（写对话）。
+  - **3 个基础/桥接字段**：`ccb.ModDefinition`（声明 Mod 元数据）、`ccb.platform_version`（固定为 `1`）、`ccb._hooks_native`（供 `ccb_hooks.lua` 内部使用，日常请调用 `require("ccb_hooks")`）。
 - 详细字段见 [入口与核心类型](reference/entrypoint-and-core.md)。
 
 <a id="content-builders-and-data-lua"></a>
@@ -107,7 +109,7 @@ assert(ccb.platform_version == 1) -- 确认游戏版本兼容
 静态配置放 `*.data.lua`（比如 `content/items.data.lua`），配方和动态效果放 `main.lua`：
 
 ```lua
--- content/items.data.lua（静态配置：定义物品与怪物）
+-- content/items.data.lua（静态配置：定义一件物品）
 local ccb = require("ccb")
 
 ccb.content.define_item {
@@ -120,6 +122,11 @@ ccb.content.define_item {
     mass = "120 g",
     volume = "100 ml",
 }
+```
+
+```lua
+-- content/monsters.data.lua（静态配置：定义一种怪物）
+local ccb = require("ccb")
 
 ccb.content.define_monster {
     id = "my_scout_bot",
@@ -176,26 +183,29 @@ ccb.services.message("欢迎回来！现在是第 " .. tostring(turn) .. " 回�
 大多数操作函数会返回一个操作结果（`CcbResult`），先看 `res.ok` 是不是 `true` 再读 `res.value`：
 
 ```lua
+-- 1) 读取状态并给所有部位回 10 点血
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
 if not avatar:is_valid() then return end
 
--- 1) 读取角色当前状态
 local snap = ccb.services.characters.snapshot(avatar)
 if not snap.ok then return end -- 出错就直接返回，不崩溃
 
--- 2) 给所有部位回 10 点血
 local healed = ccb.services.characters.heal_all(avatar, 10)
 if healed.ok then
     ccb.services.message("感觉精神多了！")
 end
+```
 
--- 3) 查或加一个持续 30 回合的 Buff 效果
+```lua
+-- 2) 给主角加一个持续 30 回合的状态效果
 local eff_id = ccb.services.types.id("effect_type", "my_boost")
 local dur = ccb.services.time.duration_from_turns(30)
 ccb.services.effects.add(avatar, eff_id, dur, { intensity = 1 })
+```
 
--- 4) 查附近怪物（这类查询成功时直接返回列表表，只在出错时才是 ok == false）
+```lua
+-- 3) 查附近怪物（这类查询成功时直接返回列表表，只在出错时才是 ok == false）
 local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
 if page.ok == false then return end
 for _, entry in ipairs(page.items) do
@@ -204,7 +214,7 @@ end
 ```
 
 - 常用还有：`characters.heal(avatar, body_part, amount)`、`characters.damage(avatar, damage_type, amount)`、`effects.has(...)`、`effects.remove(...)`、`services.wounds`（伤口）、`services.needs`（饥饿/口渴/疼痛）。
-- 各函数返回格式详见 [各接口返回值说明](reference/services-contracts.md)。
+- 各函数返回格式详见 [`ccb.services` 返回值与常见踩坑指南](reference/services-contracts.md)。
 
 <a id="give-items-and-inventory"></a>
 
@@ -265,19 +275,20 @@ end
 ## 7. 弹选项菜单、输入框
 
 ```lua
+-- 弹一个选项框、输入框和确认框
 local ccb = require("ccb")
 
--- 弹一个选项框，玩家选完会返回对应的 id（取消则为 nil）
 local choice = ccb.presentation.choose("要怎么处理？", {
     { id = "yes", label = "继续" },
     { id = "no", label = "算了" },
 })
-
 local name = ccb.presentation.input_text("给小机器人起个名字", {})
 local ok = ccb.presentation.confirm("确定要这么做吗？")
 ccb.presentation.notice("操作完成！")
+```
 
--- 想自己画一个小界面，可以用 canvas 并读取键盘/鼠标
+```lua
+-- 自己画一个带关闭按钮的小画布窗口，并读取键盘/鼠标
 ccb.presentation.canvas({ title = "Demo", width = 320, height = 200 }, function(ctx)
     if ctx:key_pressed("escape") then ctx:close() return end
     local mouse = ctx:mouse()

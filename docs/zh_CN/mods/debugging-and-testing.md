@@ -43,7 +43,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5add32416cf214a28820b3748916039316f8515dea33c92456e5e38d77de5067
+translation_source_fingerprint: 693f976d3e976ece3ff0f4522a8beaf027d2dd13cc9674ff2106bb45657edd13
 prerequisites:
 - mods.dialogue-and-mapgen
 depends_on: []
@@ -134,6 +134,43 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | `silent`（也认 `record_only`） | Record only | 安静记到 `Lua Errors` 里，不打断游玩 |
 
 用命令行跑自动测试（`ccb_headless`）时，永远不会弹出窗口卡住你。
+
+### 排障样例 1：静态物品说明里误用了复数文字
+
+在加载阶段看到下面这条报错时，说明把 `plural_text` 传进了只接受单数的 `description` 字段（核自 `item_builders.cpp`）：
+
+```text
+item description does not accept plural text
+```
+
+改成 `ccb.content.text(...)` 即可：
+
+```lua
+local charm = ccb.content.Item {
+    id = "my_first_charm",
+    -- 不要在这里写 plural_text
+    description = ccb.content.text("用 Lua 亲手做出来的第一件小玩意。"),
+}
+```
+
+### 排障样例 2：复用了过期或换世界后的 `GameHandle`
+
+如果你把角色句柄存进了全局变量，读档或切换世界后再拿出来用，调用相关服务时会收到 `stale_world` 错误（核自 `lua_platform_handle.cpp`）：
+
+```text
+stale_world: GameHandle belongs to a different world generation
+```
+
+解决办法是**每次回调现取现查**，不要跨存档缓存句柄：
+
+```lua
+local ccb = require("ccb")
+local avatar = ccb.services.handles.avatar()
+if not avatar or not avatar:is_valid() then
+    return
+end
+ccb.services.characters.heal_all(avatar, 5)
+```
 
 ## 3. 不重启游戏：热重载你的脚本
 

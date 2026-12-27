@@ -17,7 +17,7 @@ review_interval_days: 60
 last_human_reviewer: LYHGLYTX
 source_paths:
 - data/lua/types/ccb_platform_v1.d.lua
-- data/mods/dda/dialogue_handlers.lua
+- data/mods/dda/dialogue_effects.lua
 - data/mods/dda/factions.lua
 - data/mods/dda/faction_missions.lua
 source_symbols:
@@ -28,17 +28,17 @@ source_symbols:
 source_queries:
 - PlatformDialogueContext
 - CcbMissionsApi
-source_fingerprint: 29c194ccb19866673a21d763e97eacec31d97777ec5b08cbadc16b286c5eea4f
+source_fingerprint: c610e072fc1ee01eeea93a2a672020671ce075737652a651eac113a195423ef6
 authority: api-contract
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: d15c83b3ec72c8df11a8da3aa8402e13a984c402d90aa7327e501f67deb71993
+translation_source_fingerprint: b433f209e5c4fe7545bb5e2c039929490bfab6821f1a0c2db186b24f933ef974
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -60,34 +60,83 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/dialogue-and-missions/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/dialogue-and-missions/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
-- path: data/mods/dda/dialogue_handlers.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/dda/dialogue_handlers.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
+- path: data/mods/dda/dialogue_effects.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/dda/dialogue_effects.lua
 - path: data/mods/dda/factions.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/dda/factions.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/dda/factions.lua
 - path: data/mods/dda/faction_missions.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/dda/faction_missions.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.dialogue-and-missions%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.dialogue-and-missions%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/dda/faction_missions.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.dialogue-and-missions%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.dialogue-and-missions%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Cookbook: Typed NPC Dialogue Trees, Factions, Basecamps & Missions
+# NPC Dialogue Trees, Factions, Camps & Missions (Cookbook)
 
-CCB replaces legacy JSON `talk_topic` trees and EOC scripts with typed Lua dialogue registration (`ccb.dialogue`), domain services for factions/basecamps/missions, and the `ccb.content.Mission` builder.
+In CCB, Lua lets you write branching NPC dialogue with dynamic lines, speech checks, item rewards, faction reputation, and per-player missions—without wrestling static JSON trees.
+
+> **Remember the two easiest names to mix up!**
+> - **`speaker` = the player** (the character initiating the conversation)
+> - **`interlocutor` = the NPC** (the character you are talking to)
+>
+> For example, give clean water to the player with `grant_item_to_speaker`, and check a buff on the NPC with `has_interlocutor_effect`.
 
 ---
 
-## 1. Registering & Extending NPC Dialogue Trees (`ccb.dialogue`)
+## 1. Write a New Dialogue Topic with Checks & Rewards (`register_topic`)
 
-Use `ccb.dialogue.register_topic` for new topics and `ccb.dialogue.extend_topic` to inject options into built-in topics such as `TALK_STRANGER_NEUTRAL`. Predicates, persuasion trials (`roll_trial`), trade windows (`start_trade`), and opinion deltas (`success_opinion`) are all typed against `PlatformDialogueContext`:
+Use `ccb.dialogue.register_topic` to add a brand-new conversation node. Build live text inside `dynamic_line`, and run speech checks or rewards inside `on_action`:
 
 ```lua
 local ccb = require("ccb")
 local services = ccb.services
 
--- 1) Extend an existing native topic before standard exit responses
+local function try_persuade(ctx)
+    if ctx:roll_trial("PERSUADE", 40, "speech") then
+        ctx:grant_item_to_speaker(services.types.id("item", "water_clean"))
+    else
+        ctx:end_interlocutor_conversation()
+    end
+end
+```
+
+Then attach it to a response inside `MY_TALK_RELAY_HUB`:
+
+```lua
+ccb.dialogue.register_topic {
+    id = "MY_TALK_RELAY_HUB",
+    dynamic_line = function(ctx)
+        return services.translate("Filters stable. Assignments: ") .. tostring(ctx:assigned_mission_count())
+    end,
+    responses = {
+        {
+            text = "[Persuade] Share water.", text_translation = {}, topic = "TALK_NONE",
+            on_action = try_persuade, success_opinion = { trust = 2, value = 1 },
+        },
+        { text = "Goodbye.", text_translation = {}, topic = "TALK_DONE" },
+    },
+}
+```
+
+### What Each Line Does
+
+- **`dynamic_line`**: Accepts either a static string or a function returning a string. **Inside a function**, pass each fixed phrase separately to `services.translate(...)` and join dynamic values with `..` so translation keys stay intact.
+- **`text_translation = {}` / `dynamic_line_translation = {}`**: Static lines need this empty marker table to be extracted for translation; without it they stay literal.
+- **`ctx:roll_trial(kind, difficulty, skill)`**: Runs a speech check (like `"PERSUADE"`), returning `true` on success.
+- **`topic`**: `"TALK_NONE"` keeps you on the same topic; `"TALK_DONE"` closes the conversation.
+- **Trading**: Add another response whose `on_action` calls `ctx:start_trade()`.
+
+---
+
+## 2. Safely Add an Option to a Vanilla Topic (`extend_topic`)
+
+Don't replace an entire vanilla topic just to add one button. Use `ccb.dialogue.extend_topic`:
+
+```lua
+local ccb = require("ccb")
+
 ccb.dialogue.extend_topic {
     id = "TALK_STRANGER_NEUTRAL",
     insert_before_standard_exits = true,
@@ -95,149 +144,126 @@ ccb.dialogue.extend_topic {
         {
             text = "How are the cleanwater relays holding up?",
             text_translation = {},
-            topic = "CB_TALK_RELAY_HUB",
-            condition = function(context)
-                return context:has_speaker() and context:has_interlocutor()
+            topic = "MY_TALK_RELAY_HUB",
+            condition = function(ctx)
+                return ctx:has_speaker() and ctx:has_interlocutor()
             end,
-        },
-    },
-}
-
--- 2) Register a dedicated topic with dynamic text, skill check, and trade
-ccb.dialogue.register_topic {
-    id = "CB_TALK_RELAY_HUB",
-    dynamic_line = function(context)
-        local count = context:assigned_mission_count()
-        return services.translate("The filters are stable. Active assignments: ") .. tostring(count)
-    end,
-    responses = {
-        {
-            text = "[Persuade] Share reserve supplies with our team.",
-            text_translation = {},
-            topic = "TALK_NONE",
-            on_action = function(context)
-                if context:roll_trial("PERSUADE", 40, "speech") then
-                    context:grant_item_to_speaker(services.types.id("item", "water_clean"))
-                    context:set_speaker_variable_string("cb_relay_aid_granted", "yes")
-                else
-                    context:end_interlocutor_conversation()
-                end
-            end,
-            success_opinion = { trust = 2, value = 1 },
-        },
-        {
-            text = "Let's trade gear.",
-            text_translation = {},
-            topic = "CB_TALK_RELAY_HUB",
-            on_action = function(context)
-                context:start_trade()
-            end,
-        },
-        {
-            text = "Stay sharp. Goodbye.",
-            text_translation = {},
-            topic = "TALK_DONE",
         },
     },
 }
 ```
 
-> **Localization Note**: Include `dynamic_line_translation = {}` or `text_translation = {}` to opt static strings into GNU gettext extraction. Inside a `dynamic_line` callback function, translate each source fragment individually with `ccb.services.translate(...)` before concatenating.
+### What Each Line Does
+
+- **`insert_before_standard_exits = true`**: Places your choice above standard exit lines like "Goodbye" so players actually spot it.
+- **`condition(ctx)`**: Shows the button only when returning `true`. Guarding with `has_speaker()` and `has_interlocutor()` confirms both handles exist.
 
 ---
 
-## 2. Factions & Basecamps (`factions` & `camps`)
+## 3. Define a Faction & Update Reputation or Camp Food
 
-Declare new factions with `ccb.content.Faction` and manage reputation, relations, basecamp food, and worker assignments via `ccb.services.factions` and `ccb.services.camps` (all camp mutations require an explicit authorized `manager` Character handle):
+Declare a faction with `ccb.content.Faction`, then update reputation via `services.factions` and camp supplies via `services.camps` (always passing an explicit `speaker` manager handle):
 
 ```lua
 local ccb = require("ccb")
-local content = ccb.content
 local services = ccb.services
 
-content.add(content.Faction {
-    id = "cb_cleanwater_guild",
-    name = content.text("Cleanwater Guild"),
-    description = content.text("Engineers maintaining municipal purification relays."),
-    likes = 10,
-    respects = 10,
-    trusts = 5,
-    known = true,
-    consumes_food = true,
+ccb.content.add(ccb.content.Faction {
+    id = "my_cleanwater_guild", name = "Cleanwater Guild",
+    description = "Engineers keeping municipal purification relays running.",
+    likes = 10, respects = 10, trusts = 5, known = true, consumes_food = true,
 })
 
-ccb.runtime.handler("cb_reward_faction_and_camp", function(speaker, omt_pos)
-    local fac_id = services.types.id("faction", "cb_cleanwater_guild")
+ccb.runtime.handler("my_reward_faction", function(speaker, omt_pos)
+    local fac_id = services.types.id("faction", "my_cleanwater_guild")
     services.factions.modify_reputation(fac_id, { trusts = 5, respects = 3 })
-
-    local camp_page = services.camps.list(omt_pos, { limit = 10 })
-    if camp_page.ok and camp_page.value and #camp_page.value.items > 0 then
-        local camp_handle = camp_page.value.items[1].handle
-        services.camps.food.add(camp_handle, speaker, 2500)
+    local camps = services.camps.list(omt_pos, { limit = 10 })
+    if camps.ok and camps.value and #camps.value.items > 0 then
+        services.camps.food.add(camps.value.items[1].handle, speaker, 2500)
     end
 end, 1)
 ```
 
+### Key Details
+
+- **`Faction` defaults**: `name` defaults to `id`; `description` **rejects `plural_text`**.
+- **Explicit manager handle**: In co-op there is no hidden "only player", so `services.camps.food.add(camp, manager, kcal)` checks that `manager` is authorized for that camp.
+
 ---
 
-## 3. Missions (`Mission` & `ccb.services.missions`)
+## 4. Define & Assign a Per-Player Mission (`Mission`)
 
-Define mission templates with `ccb.content.Mission` and bind `:start_with`, `:finish_with`, and `:fail_with` phase handlers. At runtime, use `reserve -> assign -> set_target -> select` with an explicit Character owner (preserving per-player mission ownership in co-op):
+Define the mission and reward handler with `content.Mission`, then assign it in four steps: **`reserve` -> `assign` -> `set_target` -> `select`**:
 
 ```lua
 local ccb = require("ccb")
-local content = ccb.content
 local services = ccb.services
 
-ccb.runtime.handler("cb_mission_started", function(payload)
+ccb.runtime.handler("my_mission_done", function(payload)
     if payload.character and payload.character:is_valid() then
-        services.characters.add_msg_if_player(
-            payload.character,
-            "Mission started: %s",
-            payload.mission_type.value
-        )
+        services.inventory.give(payload.character, services.types.id("item", "water_clean"), 2)
     end
 end, 1)
 
-ccb.runtime.handler("cb_mission_finished", function(payload)
-    if payload.character and payload.character:is_valid() then
-        services.inventory.give(
-            payload.character,
-            services.types.id("item", "water_clean"),
-            2
-        )
-    end
-end, 1)
-
-local mission_def = content.Mission {
-    id = "cb_mission_deliver_cell",
-    name = content.text("Deliver Purification Cell"),
-    description = content.text("Bring a fresh purification capacitor cell to the relay."),
-    goal = "MGOAL_FIND_ITEM",
-    difficulty = 2,
-    value = 1500,
-    origins = { "ORIGIN_SECONDARY" },
-    item = "lua_first_cleanwater_cell",
-    item_count = 1,
+local m = ccb.content.Mission {
+    id = "my_deliver_cell", name = "Deliver Purification Cell",
+    description = "Bring a capacitor cell to the relay station.",
+    goal = "MGOAL_FIND_ITEM", difficulty = 2, value = 1500,
+    origins = { "ORIGIN_SECONDARY" }, item = "battery", item_count = 1,
 }
-mission_def:reward(2, "water_clean")
-mission_def:start_with("cb_mission_started")
-mission_def:finish_with("cb_mission_finished")
-content.add(mission_def)
+m:finish_with("my_mission_done")
+ccb.content.add(m)
+```
 
--- Assign to an explicit speaker from a dialogue action:
+Now hand that mission to the dialogue's `speaker` (`:start_with` and `:fail_with` work the same way):
+
+```lua
 local function assign_relay_mission(speaker, omt_target)
-    local res = services.missions.reserve(services.types.id("mission", "cb_mission_deliver_cell"))
-    if not res.ok or not res.value then
-        return false
-    end
+    local m_id = ccb.services.types.id("mission", "my_deliver_cell")
+    local res = ccb.services.missions.reserve(m_id)
+    if not res.ok or not res.value then return false end
     local token = res.value.token
-    local assigned = services.missions.assign(speaker, token)
-    if assigned.ok then
-        services.missions.set_target(speaker, token, omt_target)
-        services.missions.select(speaker, token)
+    if ccb.services.missions.assign(speaker, token).ok then
+        ccb.services.missions.set_target(speaker, token, omt_target)
+        ccb.services.missions.select(speaker, token)
         return true
     end
     return false
 end
 ```
+
+### Key Details
+
+- **`item_count` (optional)**: Required count for find-item goals. **Defaults to `1`**.
+- **Lifecycle hooks**: `:start_with`, `:finish_with`, and `:fail_with` receive `payload.character` and `payload.mission_type`.
+- **Co-op safe**: Every player keeps an independent mission list; always pass the owning `speaker` explicitly.
+
+---
+
+## 5. Define a Camp Dispatch Mission (`FactionMission`)
+
+`FactionMission` defines bulletin-board jobs sent out from faction camps (name, difficulty, risk, duration text, and slots). All text fields **reject `plural_text`**:
+
+```lua
+local ccb = require("ccb")
+
+local camp_task = ccb.content.FactionMission {
+    id = "my_camp_filter_run",
+    name = "Service Filter Pipelines",
+    desc = "Send a companion to clear the outer station and retrieve spare media.",
+    skill = "mechanics",
+    difficulty = "DIFF_EASY",
+    risk = "RISK_LOW",
+    time = "About 4 hours",
+    positions = 2,
+    effects = { "Restores a small amount of camp clean water output" },
+}
+ccb.content.add(camp_task)
+```
+
+### Key Details
+
+- **`id`, `name`, `desc` (required)**: `description` is accepted as an alias for `desc`; `positions` must be in `0..65535`.
+- **Chaining**: You can also append entries step by step using `:items_label(...)`, `:add_items_possibility(...)`, `:add_effect(...)`, and `:footer(...)`.
+
+> **Next steps:** Full dialogue context methods are in the [Dialogue API Dictionary](../reference/dialogue.md); static `.data.lua` rules are in the [Declarative Dialogue & Widget Reference](../reference/declarative-dialogue.md). Continue to [Hooks, Persistent State & Co-op Ownership](hooks-state-and-coop.md).

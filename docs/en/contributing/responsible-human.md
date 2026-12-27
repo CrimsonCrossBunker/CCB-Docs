@@ -32,7 +32,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5cf6532447fc88da8f4eb0dad62f8f40f63daff99c84b598b8fdb0e56f4202ab
+translation_source_fingerprint: 259a1fc3fb3759aea614133c40add5874461bd14176078b058ffc5f83f00ebed
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -64,35 +64,49 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.responsible-human%29%3A+&body=Document+ID%3A+contributing.responsible-human%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Responsible human and AI-assisted contributions
+# Who Owns a PR (`Responsible human`)
 
-CCB permits AI-assisted development and bot-authored pull requests. Disclosing the tool, model, prompt, or conversation log is optional, but **every PR must name one real `Responsible human` (`@github-handle`)**.
+CCB welcomes AI-assisted coding and automated PRs—disclosing models or prompts is optional. One rule never bends: **every PR must name a real human GitHub account as `Responsible human`**.
 
-## Responsibilities
+The reason is simple: an AI tool won't wake up to fix a regression or answer a license question. A real person stands behind every line merged into the repo.
 
-The `Responsible human` must:
+---
 
-- understand the purpose, implementation, four-layer architecture impact, and compatibility boundaries;
-- review the final `git diff` (including generated files), not only a summary or generation log;
-- own every build, test, and gate result reported in the PR;
-- verify licenses and authorship attribution for copied, adapted, or ported material, recording verifiable sources;
-- answer review questions and follow the PR through merge or closure.
+## 1. Copy-Paste PR Example (10 Seconds)
 
-These duties belong to the named person, never to the tool that produced the diff. AI output neither proves correctness nor waives license and attribution requirements. If you cannot explain a change or reproduce its validation, investigate further rather than deferring to the tool.
+```markdown
+Summary: Bugfixes "Consume purification tablet charges correctly"
+Responsible human: @your-github-handle
+Testing:
+- Passed: ctest --test-dir out/standalone --output-on-failure
+- Not run: Android Gradle build (no SDK in this environment)
+Documentation impact: none
+```
 
-## PR Workflow & Review Rules
+## 2. Five Things the Responsible Human Owns
 
-1. **Branch from `master`**: Keep each PR focused on one coherent change. Never develop directly on `master` or mix in unrelated formatting or generated churn.
-2. **Complete required PR template sections**:
-   - `Summary`: one-line changelog entry (e.g., `Bugfixes "fix ..."`, or `None`; see `doc/CHANGELOG_GUIDELINES.md` in the main repo).
-   - `Responsible human`: real human GitHub handle (`@username`).
-   - `Testing`: accurately separate executed commands, toolchain, results, and skipped checks.
-   - `Documentation impact`, `Related CCB-Docs PR`, `Affected documentation IDs`, `Generated reference impact`: follow `ai/docs-impact.yml` (`required` mappings reject `None`/`N/A`/`TBD`).
-3. **Review and merge boundary**: One `Responsible human` is sufficient; `LYHGLYTX` is the currently confirmed maintainer. When the sole maintainer opens a PR, no second approval is required (target Ruleset approval count stays `0`, and auto-merge remains disabled). Bots may neither replace the `Responsible human`, approve their own PRs, nor auto-merge drift PRs.
+- **Understand the change**: why it exists, which architecture layers it touches, and any save/Mod impact.
+- **Review the full diff**: inspect the final `git diff` (including generated files), not just a summary.
+- **Stand behind test claims**: every command listed as passed must have actually been run.
+- **Verify licenses and credit**: keep original attribution and confirm compatible licenses when porting code.
+- **Stay engaged**: answer review questions until the PR merges or closes.
+
+## 3. Common Reasons PRs Get Sent Back
+
+- Putting a bot, agent account, `AI`, or blank value in `Responsible human`.
+- Listing unrun tests as passed, or hiding failures/skipped scopes.
+- Writing `None`, `N/A`, or `TBD` in `Documentation impact` for paths marked required by `ai/docs-impact.yml`.
+- Mixing unrelated formatting churn or hand-edited generated files into the diff.
+
+## 4. Review & Merge Workflow
+
+1. Branch from `master` and keep each PR focused on one coherent change.
+2. Fill `Summary`, `Responsible human`, `Testing`, and the four docs-impact fields (`Documentation impact`, `Related CCB-Docs PR`, `Affected documentation IDs`, `Generated reference impact`).
+3. CCB requires one `Responsible human`; the current confirmed maintainer is `LYHGLYTX`. Solo maintainer PRs do not force a second approval, and auto-merge is off. Bots may never approve their own PRs or auto-merge drift PRs.
 
 ## Related Guides
 
-- [Core Development Guide (4-Layer Wall, Pre-Commit Gates & Upstream Ports)](core-dev-guide.md)
-- [AI-Assisted Development (3-Level Context & Anti-Monolith Rules)](ai-assisted-development.md)
-- [Documentation Policy (One-Way Sync & Bilingual Publishing)](documentation-policy.md)
+- [Core Dev Guide](core-dev-guide.md)
+- [AI-Assisted Development](ai-assisted-development.md)
+- [Documentation Policy](documentation-policy.md)
 - [Localization & Crowdin Guide](localization.md)

@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: bd271b8c27a876f690405471a2349eacd2aee252af3a8808dc9c2c7a4d341cf8
+translation_source_fingerprint: 18b90bc5d3201664d454f73e86d45103515abdd08e801524ba112bdf25f398fb
 prerequisites:
 - home
 depends_on: []
@@ -68,43 +68,40 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.documentation-policy%29%3A+&body=Document+ID%3A+contributing.documentation-policy%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 文档政策
+# 文档政策与改文档 3 步走
 
-`CCB-Docs` 是 CCB 的正式教程、解释、架构、API 参考与导航站，但它不与游戏主仓库平分权威。
+`CCB-Docs` 是 CCB 的正式教程和 API 字典站，但**游戏代码永远比文档更权威**。正文如果和源码对不上，先把页面标成过期（`stale`），再按源码修好——不要为了迁就文档去改游戏行为。
 
-## 权威模型
+---
 
-| 主题 | 权威来源 |
+## 1. 什么事听谁的？
+
+| 主题 | 以哪里为准 |
 | --- | --- |
-| 运行时行为 | `Cataclysm-Cleanwater-Bomb` 源码与测试 |
-| Lua Platform v1 契约 | `data/lua/types/ccb_platform_v1.d.lua`、原生注册与 `data/lua/reference/` 清单 |
-| 构建与验证 | CI、`CMakePresets.json`、`CMakeLists.txt`、`Makefile`、Gradle 与仓库验证器 |
-| 贡献与治理 | 主仓库 `AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md` |
-| 教程、解释与导航 | `CCB-Docs`（并按上述权威核验） |
+| 游戏实际行为 | `Cataclysm-Cleanwater-Bomb` 源码和测试 |
+| Lua Platform v1 接口 | `data/lua/types/ccb_platform_v1.d.lua`、C++ 注册与 `data/lua/reference/` 清单 |
+| 编译与检查规则 | CI、`CMakePresets.json`、`CMakeLists.txt`、`Makefile`、Gradle |
+| 贡献与治理政策 | 主仓库 `AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md` |
+| 教程、解释与导航 | `CCB-Docs`（按上面几项核验） |
 
-正文与源码契约冲突时，必须将页面标为 `stale`、移出 AI 索引并按源码修复；不得为了迁就文档而修改运行时行为。
+## 2. 改了游戏源码，在文档仓要做哪 3 步？
 
-## 单向同步模型
+主仓 PR 自己过完测试就能独立合并，不用等文档 PR 互锁。合入之后，在 `CCB-Docs` 按这 3 步单向刷新：
 
-`CCB-Docs` 采用**主仓库自闭环合并 + 文档仓单向拉取刷新**：
+1. **改内容或重新生成字典**：如果改了 Lua 接口，先跑 `scripts/generate_lua_platform_v1_reference.py --source-repo <CCB>`；如果是教程或指南，**同时更新 `docs/zh_CN/` 和 `docs/en/` 两份文件**。
+2. **刷新目录与索引**：改 `docs-catalog.yml` 里的 `verified_commit`、`verified_at` 与摘要指纹，然后跑 `scripts/generate_catalog.py`。
+3. **跑一遍门禁再提交**：跑 `scripts/check_catalog.py`、`scripts/check_examples.py` 和 `scripts/build_site.py --strict`，确认零死链、零缺失标记。
 
-1. **主仓库独立合并**：`Cataclysm-Cleanwater-Bomb` 的源码与契约 PR 只需通过自身仓库的独立校验（例如 `lua-contract` 与本地 `tools/agent/` 门禁）即可合并，不与未合并的文档 Draft PR 互锁。
-2. **文档仓单向刷新**：主仓库合入后，`CCB-Docs` 从目标合并 commit 单向刷新派生参考与目录：
-   - 运行 `scripts/generate_lua_platform_v1_reference.py --source-repo <CCB>` 刷新 Lua Platform v1 API 字典；
-   - 运行 `scripts/generate_catalog.py` 重新生成 front matter、`docs/llms*.txt` 与 `docs/ai/` 索引；
-   - 运行 `scripts/check_catalog.py` 校验双语配对、覆盖率与派生输出一致性。
-3. **主仓 `doc/` 边界**：不要在主仓库 `doc/` 新增说明散文；目前主仓 `doc/` 仅保留 `doc/cataclysm-tiles.6` 与 `doc/CHANGELOG_GUIDELINES.md`。
+> **别在主仓 `doc/` 加新散文**：主仓库 `doc/` 现在只保留 `doc/cataclysm-tiles.6` 和 `doc/CHANGELOG_GUIDELINES.md`。
 
-## 双语发布与翻译债务
+## 3. 本站写作与双语规矩
 
-所有 `active` 页面必须同时提供 `zh_CN`（主语言）与 `en`（英文配对）。中文更新后，英文最多可标记 `translation-stale` 30 天并由维护工作流创建跟踪 Issue；逾期仅阻塞修改该双语对或同一高风险 `risk_group` 的 PR。未完成双语的页面保持 `draft`，不进入正式导航、搜索与 AI 索引。
+- **短小好懂**：先用人话讲清“干嘛用 / 什么时候用”；每个代码块尽量 **5–15 行**，**硬上限不超过 20 行**（单独的地图字符画除外）；讲清必填/可选、默认值、返回值和常见坑。
+- **双语同步**：`zh_CN` 是主语言，所有正式（`active`）页面都要有配对的 `en` 页面。中文改完后英文最多允许标 `translation-stale` 30 天，逾期会挡住改动该页面或同高风险分组的 PR。未补齐双语的页面保持 `draft`，不进导航、搜索和 AI 索引。
+- **不要手改生成文件**：`docs-catalog.yml` 是唯一手工维护的目录。生成的 YAML front matter、`docs/llms*.txt`、`docs/ai/*` 以及生成器输出的 API 参考页，一律靠脚本重新生成。
 
-## 源码漂移与生成文件
+## 4. 源码漂移与退役页面
 
-每页在 `docs-catalog.yml` 中声明精确的 `source_paths`、`verified_commit`、`verified_at` 与 `source_fingerprint`。仅声明路径变化才构成漂移；无实际变化不创建 PR，漂移更新始终由 `Responsible human` 审阅且绝不自动合并。
+每页在 `docs-catalog.yml` 里登记精确的 `source_paths`、`verified_commit`、`verified_at` 和 `source_fingerprint`。只有登记过的源文件真的变了才算漂移，漂移 PR 必须由 `Responsible human` 审阅，绝不自动合并。
 
-`docs-catalog.yml` 是唯一手工维护的机器目录；严禁手改生成的 YAML front matter、`docs/llms*.txt`、`docs/ai/*` 或 `generate_lua_platform_v1_reference.py` 生成的参考页。
-
-## 精简与退役策略
-
-本站已全面转向当前 **Lua Platform v1** 时代，不再保留 EOC、Lua v5 或旧迁移台账的过时文档正文。少数需要兼容历史外链的已退役架构概念（如 `cpp/avatar.md`）可通过 `status: archived`、`doc_type: archive` 保留重定向/说明桩，但必须从导航、搜索与 AI 索引中排除。
+本站已彻底转向 **Lua Platform v1**，不再保留 EOC、Lua v5 或旧迁移台账正文。少数需要留着接住历史外链的页面（如 `cpp/avatar.md`）标记为 `archived`，并排除出导航、搜索和 AI 索引。

@@ -24,7 +24,7 @@ source_symbols:
 - CcbPlatformV1
 - CcbHooksSdk
 source_queries:
-- require("ccb")
+- platform_version
 source_fingerprint: 00828eb164942a075987e937beda4be95fa7ebf37b8bbc4d14cc6d9af907d5fb
 authority: api-contract
 verified_commit: 190733344837853438b0954ab27d54926f060802
@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cd846e5687b50db8928a33cbfaaf8af4717e1ac30a08bb9da779bf879e03a027
+translation_source_fingerprint: e1abde1ad058aec131455cf6775523887198de41b88f6918fdd07e3bb7c8a509
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -71,7 +71,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 写 CCB **Lua Platform v1** Mod 时，已经知道自己想做什么，只是记不清函数名、参数或返回值？直接在这里查就好。如果你是第一次做 Mod，建议先看一遍[边做边学教程](../../../mods/index.md)。
 
-> **小提示：** 现在所有 Mod 统一在文件顶部写 `local ccb = require("ccb")`。旧教程里的 `game.*`、`modinfo.json` 和 EOC（`effect_on_condition`）已经不再使用，跳过它们即可。
+> **怎么选看哪一页：**
+> 1. 第一次做 Mod：先看[边做边学教程](../../../mods/index.md)，从零搭出第一个可运行 Mod。
+> 2. 想抄一个现成功能：先看下面的[实战小例子（Cookbook）](#companion-guides)，每段 5–15 行。
+> 3. 只查某个函数签名和参数：直接进下面的[7 卷 API 字典](#dictionary-volumes)或[游戏事件与钩子字典](hooks-reference.md)。
+>
+> 现在所有 Mod 统一在文件顶部写 `local ccb = require("ccb")`（顶层共 **10** 个字段：7 个核心功能入口 + 3 个基础/桥接字段）。旧教程里的 `game.*`、`modinfo.json` 和 EOC（`effect_on_condition`）已经不再使用，跳过它们即可。
 
 <a id="task-lookup-matrix"></a>
 
@@ -82,7 +87,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | 新建一个 Mod，写 `mod.lua` 和 `main.lua` | `ccb.ModDefinition`、`require("ccb")` | [入口与核心类型](reference/entrypoint-and-core.md) · [速查表](cheatsheet.md#entrypoint-and-mod-lua) | [10 分钟做出第一个 Mod](../../../mods/quickstart.md) |
 | 加物品、配方、怪物、法术或载具 | `ccb.content.define_*`、`ccb.content.Recipe`、`edit_*` | [内容定义 (`ccb.content`)](reference/content.md) · [速查表](cheatsheet.md#content-builders-and-data-lua) | [加物品、配方与怪物](../../../mods/content-data-lua.md) |
 | 找玩家、发提示消息、读当前回合 | `ccb.services.handles.avatar()`、`message()`、`turn()` | [领域服务 (`ccb.services`)](reference/services.md) · [速查表](cheatsheet.md#services-quick-reference) | [写玩法逻辑与服务](../../../mods/scripting-and-services.md) |
-| 改血量、治疗、受伤、加 Buff 或处理伤口 | `services.characters`、`effects`、`needs`、`wounds` | [领域服务 (`ccb.services`)](reference/services.md#ccbeffectsapi) · [各接口返回值说明](reference/services-contracts.md) | [写玩法逻辑与服务](../../../mods/scripting-and-services.md) |
+| 改血量、治疗、受伤、加 Buff 或处理伤口 | `services.characters`、`effects`、`needs`、`wounds` | [领域服务 (`ccb.services`)](reference/services.md#ccbeffectsapi) · [返回值与常见踩坑](reference/services-contracts.md) | [写玩法逻辑与服务](../../../mods/scripting-and-services.md) |
 | 刷物品、查背包、穿装备或转移物品 | `services.world.spawn_item`、`inventory`、`items`、`equipment` | [领域服务 (`ccb.services`)](reference/services.md#ccbitemsapi) · [速查表](cheatsheet.md#give-items-and-inventory) | [写玩法逻辑与服务](../../../mods/scripting-and-services.md) |
 | 跨存档保存数据、过几回合触发定时任务 | `ccb.state.world/character`、`ccb.tasks.after/every` | [状态、任务与弹窗界面](reference/state-tasks-presentation.md) · [速查表](cheatsheet.md#state-and-tasks) | [写玩法逻辑与服务](../../../mods/scripting-and-services.md) |
 | 弹出选项菜单、文本输入框或画个小窗口 | `ccb.presentation.choose`、`input_text`、`canvas` | [状态、任务与弹窗界面](reference/state-tasks-presentation.md#platformcanvascontext) · [速查表](cheatsheet.md#presentation-and-canvas) | [写玩法逻辑与服务](../../../mods/scripting-and-services.md) |
@@ -118,5 +123,5 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 ## 进阶说明与实战示例（Cookbook）
 
 - **入门与原理：** [Lua Platform v1：从零到运行](overview.md) · [两阶段加载与运行流程](lifecycle-and-architecture.md)
-- **专题细则：** [游戏事件钩子进阶说明](reference/native-hooks.md) · [静态对话与界面组件参考](reference/declarative-dialogue.md) · [各接口返回值说明](reference/services-contracts.md)
+- **专题细则：** [游戏事件钩子进阶说明](reference/native-hooks.md) · [静态对话与界面组件参考](reference/declarative-dialogue.md) · [`ccb.services` 返回值与常见踩坑指南](reference/services-contracts.md)
 - **可直接抄的实战例子：** [物品与配方](cookbook/items-and-recipes.md) · [主动物品、Buff 与定时任务](cookbook/active-items-buffs-and-tasks.md) · [怪物与地图生成](cookbook/monsters-and-mapgen.md) · [NPC 对话与任务](cookbook/dialogue-and-missions.md) · [钩子、存档数据与多人联机](cookbook/hooks-state-and-coop.md) · [老版 JSON + EOC 怎么改写成 Lua](cookbook/cdda-eoc-migration.md) · [旧钩子写法迁移手册](cookbook/native-hooks-migration.md)

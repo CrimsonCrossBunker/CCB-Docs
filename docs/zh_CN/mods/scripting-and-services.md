@@ -38,7 +38,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f388a7222a541e5df880779f688589377869e3036d6a7a133e249efdce03a3e5
+translation_source_fingerprint: 1020cf8b163a272daf2614f60d270368df41c7aae39f79a0eae386854ddc6705
 prerequisites:
 - mods.content-data-lua
 depends_on: []
@@ -73,16 +73,18 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # 写使用效果、回血、存档记数与选项弹窗
 
-静态内容准备好后，真正让 Mod 有趣起来的是这一章的“小积木”：拿到玩家角色、发消息、塞物品、一口回血、加个 buff、跨存档记数字、过几回合自动触发，还有弹出游戏内选项框。
+静态内容准备好后，这一章按“一件小事一段短代码”带你把玩法写活：拿到玩家、检查返回值、塞物品、回血、加 buff、跨存档记数、延迟触发，还有弹出游戏内选项框。
 
-写代码时随时翻字典：[领域服务字典](../api/lua/v1/reference/services.md) · [状态、任务与弹窗](../api/lua/v1/reference/state-tasks-presentation.md) · [各服务详细说明](../api/lua/v1/reference/services-contracts.md)。
+查字典：[领域服务字典](../api/lua/v1/reference/services.md) · [状态、任务与弹窗](../api/lua/v1/reference/state-tasks-presentation.md) · [返回值与常见踩坑](../api/lua/v1/reference/services-contracts.md)。
 
-> **先用两句话认识两个常客**：
+> **先认识两个常客**：
 >
-> - **`GameHandle`（游戏对象的“临时引用编号”）**：它指向游戏里的某个角色、怪物或物品，用之前记得调用 `is_valid()` 确认对象还没消失，也**不要**把它直接存进存档或全局变量。
-> - **`CcbResult`（操作结果）**：大多数可能失败的函数都会返回一个带 `ok` 的表（成功时 `{ ok = true, value = ... }`，失败时 `{ ok = false, error = { code, message } }`），养成习惯先写 `if not res.ok then return end` 就安心多了。
+> - **`GameHandle`（临时引用编号）**：指向此刻活在世界里的某个角色、怪物或物品。用之前记得调 `is_valid()`，也**不要**把它存进存档或全局变量。
+> - **`CcbResult`（操作结果）**：多数可能失败的函数会返回带 `ok` 的表（成功 `{ ok = true, value = ... }`，失败 `{ ok = false, error = { code, message } }`）。先写 `if not res.ok then return end` 就安心多了。
 
 ## 1. 拿到玩家角色 & 发一条消息
+
+`handles.avatar()` 取回当前主角的临时编号，确认有效后再发消息：
 
 ```lua
 local ccb = require("ccb")
@@ -96,27 +98,17 @@ ccb.services.message("你感受到一股清凉的微风。")
 ccb.services.messages.add("警报：发现未登记的信号源！", "warning")
 ```
 
-- `handles.avatar()` 拿到当前主角的临时引用编号；`is_valid()` 确认主角此刻还在游戏世界里。
-- 想知道角色现在站在哪儿，可以调用 `ccb.services.creatures.snapshot(avatar)`，再读 `.value.position`。
-- 以后想隔很久重新找到同一只角色或物品，别存临时编号本身，而是存稳定 ID（或直接交给后面的 `ccb.tasks.after`）。
+- `handles.avatar()`（无需传参）：返回当前主角 `GameHandle` 或 `nil`。
+- `is_valid()`：确认角色此刻仍在游戏世界里；想读坐标可调 `ccb.services.creatures.snapshot(avatar)` 再读 `.value.position`。
+- `messages.add(text, severity?)`：比 `message` 多一个严重度标签（如 `"warning"`）。
 
-## 2. 看懂并检查操作结果 `res.ok`
+## 2. 检查操作结果 `res.ok`
 
-遇到“玩家背包里没电池”这类完全正常的失败，用 `if not res.ok` 温和提示；遇到“按理说绝不该失败”的操作，可以写个 `unwrap` 让自己第一时间发现代码 bug：
+像“背包里没电池”这类正常失败，检查 `res.ok` 温和提示玩家即可：
 
 ```lua
 local ccb = require("ccb")
 
-local function unwrap(result, label)
-    if not result.ok then
-        local code = result.error and result.error.code or "unknown"
-        local msg = result.error and result.error.message or ""
-        error(string.format("%s failed [%s]: %s", label, tostring(code), msg))
-    end
-    return result.value
-end
-
--- 正常的业务失败：提示玩家就行
 local consumed = ccb.services.inventory.consume(
     actor,
     ccb.services.types.id("item", "lua_first_cleanwater_cell"),
@@ -126,61 +118,79 @@ if not consumed.ok then
     ccb.services.message("包里缺少净化电容电池。")
     return 0
 end
-
--- 条件都满足了还失败？直接报错方便定位
-unwrap(
-    ccb.services.effects.add(
-        actor,
-        ccb.services.types.id("effect", "lua_first_nano_recovery"),
-        ccb.services.time.duration(31, "turn")
-    ),
-    "effects.add"
-)
 ```
 
-## 3. 给玩家发物品、回血、加 buff
+- `types.id(kind, value)`：构造带分类的 ID，避免把物品 ID 错传给怪物或状态。
+- `inventory.consume(character, item_type, count, charges?)`：失败时返回 `ok = false`，不会抛错崩溃。
+
+如果是“前提已经检查完、按理绝不该失败”的操作，可以包一个短小的 `unwrap` 助手帮你尽早暴露问题：
+
+```lua
+local function unwrap(result, label)
+    if not result.ok then
+        local code = result.error and result.error.code or "unknown"
+        local msg = result.error and result.error.message or ""
+        error(string.format("%s failed [%s]: %s", label, tostring(code), msg))
+    end
+    return result.value
+end
+```
+
+## 3. 给玩家发物品
+
+用 `inventory.give` 直接把指定数量的新物品塞进角色背包：
 
 ```lua
 local ccb = require("ccb")
-local avatar = ccb.services.handles.avatar()
-if not avatar or not avatar:is_valid() then
-    return
-end
-
--- 1. 送玩家 1 个干净水滤芯
-local give_res = ccb.services.inventory.give(
+local res = ccb.services.inventory.give(
     avatar,
     ccb.services.types.id("item", "sample_filter_core"),
     1
 )
-if not give_res.ok then return end
+if not res.ok then return end
+```
 
--- 2. 全身各部位回 10 点血（只想奶胸口的话用 creatures.heal）
-local heal_res = ccb.services.characters.heal_all(avatar, 10)
-if not heal_res.ok then return end
+- 参数依次是：角色句柄、带类型物品 ID、数量（可选第 4 个 `options` 表控制变体/装填等）。
+- 返回 `CcbResult`；背包满或角色无效时 `res.ok` 为 `false`。
 
--- 3. 加一个持续 30 回合的状态效果（buff/debuff）
-local eff_res = ccb.services.effects.add(
+## 4. 给玩家回血
+
+`characters.heal_all` 一次给角色所有身体部位回血：
+
+```lua
+local ccb = require("ccb")
+local res = ccb.services.characters.heal_all(avatar, 10)
+if not res.ok then return end
+```
+
+- 只想奶单个部位（包括怪物），改用 `ccb.services.creatures.heal(target, ccb.services.types.id("body_part", "torso"), 10)`。
+- 调整体力、口渴或饥饿，用 `ccb.services.needs.modify(avatar, { stamina = 100 })`。
+
+## 5. 给角色加一个状态效果（buff / debuff）
+
+用 `effects.add` 搭配 `time.duration`，给角色挂上指定时长的心境或增益效果：
+
+```lua
+local ccb = require("ccb")
+local res = ccb.services.effects.add(
     avatar,
     ccb.services.types.id("effect", "happy"),
     ccb.services.time.duration(30, "turn")
 )
-if not eff_res.ok then return end
+if not res.ok then return end
 ```
 
-- `ccb.services.types.id("种类", "ID")` 把普通字符串变成带类型的 ID，防止把物品 ID 错传给怪物或状态效果。
-- `ccb.services.time.duration(30, "turn")` 表示“30 回合”。
-- 只想治疗单个部位（包括怪物）时，用 `ccb.services.creatures.heal(target, ccb.services.types.id("body_part", "torso"), 10)`。
-- 顺手调整体力、口渴或饥饿，用 `ccb.services.needs.modify(avatar, { stamina = 100 })`。
+- `time.duration(value, unit)`：这里表示 30 回合（`"turn"`）。
+- 可选第 4 个 `options` 参数可指定身体部位、强度（intensity）等细节。
 
-## 4. 常用功能小抄（`ccb.services.*`）
+## 6. 常用服务小抄（`ccb.services.*`）
 
 完整清单见 [领域服务字典](../api/lua/v1/reference/services.md)，平时最常翻的是这几家：
 
 | 分类 | 常见用途 |
 | --- | --- |
-| `handles` | 拿到当前主角 `handles.avatar()` |
-| `types` | 构造带类型的 ID `types.id(kind, value)` 和显式空值 `types.null` |
+| `handles` | `handles.avatar()` 获取当前主角 |
+| `types` | `types.id(kind, value)` 带类型 ID 与显式空值 `types.null` |
 | `time` / `coords` | `time.snapshot()`、`time.duration(n, "turn")`、`coords.tripoint_abs_ms(x, y, z)` |
 | `creatures` / `characters` | 回血、扣血、`snapshot(handle)` 读坐标与状态 |
 | `inventory` / `equipment` / `items` | 给物品、扣物品、穿装备、查背包 |
@@ -190,44 +200,37 @@ if not eff_res.ok then return end
 | `messages` / `message` | `ccb.services.message(text)` 或 `ccb.services.messages.add(text, severity)` |
 | `random` / `trade` / `translate` | 随机数、交易、运行时文字翻译 |
 
-## 5. 跨存档保存数据（`ccb.state`）
+## 7. 跨存档保存数据（`ccb.state`）
 
-关掉游戏再读档，变量全都清空了怎么办？存进 `ccb.state`！每个 Mod 都有两格专属储物柜，彼此互不打扰：
-
-- `ccb.state.character`：跟着**当前角色**走。
-- `ccb.state.world`：跟着**整个世界**走。
+普通 Lua 变量关掉游戏就会清空。每个 Mod 有两格独立储物柜：`ccb.state.character`（跟着当前角色）和 `ccb.state.world`（跟着整个世界）：
 
 ```lua
 local ccb = require("ccb")
 
--- 读取并累加一个计数器（没存过就用默认值 0）
 local count = ccb.state.character.get("tonic_uses", 0) + 1
 ccb.state.character.set("tonic_uses", count)
 
--- 传 nil 删掉这个键；想保留“键存在但值为空”就传 ccb.services.types.null
+-- 传 nil 删除键；想保留“键存在但值为空”就传 ccb.services.types.null
 ccb.state.world.set("temp_flag", nil)
 
--- 按顺序分页看看世界储物柜里存了哪些键（每页 1..200 个，默认 20）
 local page = ccb.state.world.keys(nil, 20)
 for _, key in ipairs(page.items) do
     -- 如果还有下一页，page.next_after 会给出游标
 end
 ```
 
-能放进储物柜的东西：
+- `keys(after_key?, limit?)`：`limit` 范围 `1..200`，默认 `20`；只读查询。
+- **能存什么**：布尔值、整数、普通小数、字符串、`types.null`、`tripoint_abs_ms` 坐标，以及连续 `1, 2, 3...` 的列表或纯数据表。
+- **不能存什么**：函数、`GameHandle`、自引用表、有空洞或混合字符串键的列表。
+- **真实上限（核自源码 `script_persistent_state.h` 与 `lua_platform_state.cpp`）**：每个作用域最多 **1,024** 个键，键名 **256 字节**，单个字符串 **64 KiB**，容器最多 **512** 个节点 / **8 层**嵌套；总内存状态上限 **512 KiB**，JSON 编码后的单文件上限 **1 MiB**。
 
-- 布尔值、整数、普通小数、字符串、`ccb.services.types.null`、`tripoint_abs_ms` 坐标，以及按 `1, 2, 3...` 连续编号的普通列表（最多 **512 个节点**、**8 层嵌套**）。
-- **不能**存函数、临时引用编号（`GameHandle`）、自己指自己的表，或者中间挖了空洞/混了字符串键的列表。
-- 单个值编码上限 **1 MiB**，单个储物柜文件上限 **16 MiB**，足够存海量玩法数据。
+## 8. 过几回合再触发（`ccb.tasks`）
 
-## 6. 过几回合再触发（`ccb.tasks`）
-
-想做“喝完药水，每隔 10 回合恢复一点体力，一共 3 次”，而且读档后不能丢？用 `ccb.tasks`：
+想让药水每隔 10 回合恢复一次体力、关游戏再读档也不丢？先注册一个带版本号的处理函数：
 
 ```lua
 local ccb = require("ccb")
 
--- 先注册带版本号的处理函数
 ccb.runtime.handler("my_pulse_tick", function(task)
     if not task.actor or not task.actor:is_valid() then
         return
@@ -239,8 +242,11 @@ ccb.runtime.handler("my_pulse_tick", function(task)
             { remaining = task.payload.remaining - 1 }, 1, "character", task.actor)
     end
 end, 1)
+```
 
--- 10 回合后首次执行；附带数据只放普通值，活角色交给 actor 参数
+再调用 `ccb.tasks.after` 把任务排进队列（活角色放 `actor` 参数里，别塞进 `payload`）：
+
+```lua
 local task_id = ccb.tasks.after(
     10,
     "my_pulse_tick",
@@ -251,17 +257,13 @@ local task_id = ccb.tasks.after(
 )
 ```
 
-顺手记住这几个函数：
+- `tasks.after(turns, handler_id, payload?, payload_version?, scope?, actor?, participants?)`：延迟一次触发（`participants` 最多 4 位，角色名需匹配 `[A-Za-z_][A-Za-z0-9_]{0,31}`）。
+- 重复执行用 `tasks.every`；取消或查看用 `tasks.cancel(id)` / `get(id)` / `list(...)` / `next(...)`。
+- 升级 Mod 改了 `payload` 结构时，用 `ccb.runtime.migrate_task_payload(handler_id, from_ver, to_ver, fn)` 平滑迁移旧存档。
 
-- `ccb.tasks.after(turns, handler_id, payload?, version?, scope?, actor?, participants?)` — 延迟一次（最多带 4 位参与者）。
-- `ccb.tasks.every(interval_turns, handler_id, ...)` — 每隔几回合重复执行。
-- `ccb.tasks.cancel(task_id)` / `get(id)` / `list(handler_id, scope, limit)` / `next(handler_id, scope)` — 取消或查询当前排队的任务。
-- 角色/主角回合队列：`after_character_turn`、`has_character_turn`、`after_avatar_turn`、`ensure_avatar_turn`、`has_avatar_turn`。
-- 以后升级 Mod 改了 `payload` 格式，可以用 `ccb.runtime.migrate_task_payload(handler_id, from_ver, to_ver, fn)` 把老存档里的旧任务平滑升级。
+## 9. 弹出游戏内选项框与输入框（`ccb.presentation`）
 
-## 7. 弹出游戏内选项框和输入框（`ccb.presentation`）
-
-想让玩家做选择，直接用 `ccb.presentation` 就行！这样在图形界面里会弹出漂亮的选项框，而在录像回放、多人联机和命令行自动测试里也不会卡死：
+让玩家做选择时，直接用 `ccb.presentation`，这样录像回放、多人联机和无界面自动测试都不会卡住：
 
 ```lua
 local ccb = require("ccb")
@@ -277,16 +279,19 @@ if ccb.presentation.confirm("是否启动下一轮扫描？") then
         ccb.services.message("已开始快速扫描。")
     end
 end
+```
 
+需要玩家打字输入时，用 `input_text`：
+
+```lua
 local note = ccb.presentation.input_text("输入标记名称：", {
     initial = "Camp A",
     max_length = 64,
 })
 ```
 
-- `choose` 返回玩家点选的那一项的 `id`（取消时返回 `nil`）。
-- 想要热键、是否允许取消、整数输入等更多花样，可以看看 `ccb.services.interaction.choose` / `confirm` / `input_text` / `input_number`。
-- 想让玩家在地图上点一个格子，用 `ccb.services.targeting.*`；想自己画一块 2D 小窗口，用 `ccb.presentation.canvas`（逻辑尺寸 `1..2048`，每帧最多 `4096` 个图元，没有图形界面时会直接返回 `false`）。
-- 在无界面的自动测试里，必选菜单会自动选第一项可用条目，可选菜单会自动取消。
+- `choose(prompt, entries)`：返回玩家选中项的 `id`（取消返回 `nil`）；列表必须是连续 1..N 数组。
+- 更多交互细节（如热键、整数输入）见 `ccb.services.interaction.*`；让玩家点地图格子用 `ccb.services.targeting.*`。
+- 自绘 2D 小窗口用 `ccb.presentation.canvas`（默认逻辑尺寸 `960×720`，允许 `1..2048`，每帧最多 `4096` 个图元；无窗口环境返回 `false`）。
 
-下一章我们来搞定最常问的问题——“我的代码什么时候会被游戏自动触发？”：**[第 4 章：在游戏事件里插代码](./native-hooks-and-events.md)**。
+下一章解答最常见的问题——“我的代码什么时候会被游戏触发？”：**[第 4 章：在游戏事件里插代码](./native-hooks-and-events.md)**。

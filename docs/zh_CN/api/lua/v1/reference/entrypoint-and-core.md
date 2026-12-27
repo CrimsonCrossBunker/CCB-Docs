@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2a1cedf1622d4865e4e9080dd65bfb27a0f7a3229c5628208f329a195309a6a1
+translation_source_fingerprint: 87a35415c8feb459b829b53a3a88cc6b944ababc34a3e8dbc5833e656afdf71f
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -77,24 +77,27 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 在 Mod 文件顶部写 `require("ccb")` 就能拿到全部功能（根类型 `CcbPlatformV1`，`platform_version = 1`）。平台不会往全局环境里乱加变量（`global_tables = []`）。
 
-## `ccb` 下的 7 个主要入口与字段
+## `ccb` 顶层入口与字段（共 10 项）
 
-| 属性 | 类型 | 所属分卷 |
-| --- | --- | --- |
-| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | [<code>ModDefinition</code>](#moddefinition) |
-| <code>_hooks_native</code> | <code>CcbHooksNative</code> | [<code>CcbHooksNative</code>](runtime-and-events.md#ccbhooksnative) |
-| <code>content</code> | <code>CcbPlatformContent</code> | [<code>CcbPlatformContent</code>](content.md#ccbplatformcontent) |
-| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | [<code>CcbPlatformDialogueApi</code>](dialogue.md#ccbplatformdialogueapi) |
-| <code>platform_version</code> | <code>1</code> | <code>1</code> |
-| <code>presentation</code> | <code>CcbPlatformPresentation</code> | [<code>CcbPlatformPresentation</code>](state-tasks-presentation.md#ccbplatformpresentation) |
-| <code>runtime</code> | <code>CcbPlatformRuntime</code> | [<code>CcbPlatformRuntime</code>](runtime-and-events.md#ccbplatformruntime) |
-| <code>services</code> | <code>CcbPlatformServices</code> | [<code>CcbPlatformServices</code>](services.md#ccbplatformservices) |
-| <code>state</code> | <code>CcbPlatformState</code> | [<code>CcbPlatformState</code>](state-tasks-presentation.md#ccbplatformstate) |
-| <code>tasks</code> | <code>CcbPlatformTasks</code> | [<code>CcbPlatformTasks</code>](state-tasks-presentation.md#ccbplatformtasks) |
+| 属性 | 类型 | 所属分卷 | 定位说明 |
+| --- | --- | --- | --- |
+| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | [<code>ModDefinition</code>](#moddefinition) | 基础字段：在 mod.lua 中声明 Mod 的 ID、名称、版本与依赖项 |
+| <code>_hooks_native</code> | <code>CcbHooksNative</code> | [<code>CcbHooksNative</code>](runtime-and-events.md#ccbhooksnative) | 底层桥接字段：供 ccb_hooks.lua 内部使用，日常请调用 require("ccb_hooks") |
+| <code>content</code> | <code>CcbPlatformContent</code> | [<code>CcbPlatformContent</code>](content.md#ccbplatformcontent) | 核心入口：在 .data.lua 和 main.lua 中新增、修改物品、配方、怪物与地图内容 |
+| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | [<code>CcbPlatformDialogueApi</code>](dialogue.md#ccbplatformdialogueapi) | 核心入口：动态注册 NPC 对话主题或给原版对话追加选项 |
+| <code>platform_version</code> | <code>1</code> | <code>1</code> | 基础字段：当前 Lua 平台版本号（固定为 1），建议启动时校验 |
+| <code>presentation</code> | <code>CcbPlatformPresentation</code> | [<code>CcbPlatformPresentation</code>](state-tasks-presentation.md#ccbplatformpresentation) | 核心入口：弹出选项菜单、文本输入框、确认框与简易画布窗口 |
+| <code>runtime</code> | <code>CcbPlatformRuntime</code> | [<code>CcbPlatformRuntime</code>](runtime-and-events.md#ccbplatformruntime) | 核心入口：注册命名回调函数、监听生命周期事件与引擎事件钩子 |
+| <code>services</code> | <code>CcbPlatformServices</code> | [<code>CcbPlatformServices</code>](services.md#ccbplatformservices) | 核心入口：操作游戏世界的 68 个子模块（角色、背包、Buff、天气、太空等） |
+| <code>state</code> | <code>CcbPlatformState</code> | [<code>CcbPlatformState</code>](state-tasks-presentation.md#ccbplatformstate) | 核心入口：跨存档保存世界级或角色级数据 |
+| <code>tasks</code> | <code>CcbPlatformTasks</code> | [<code>CcbPlatformTasks</code>](state-tasks-presentation.md#ccbplatformtasks) | 核心入口：创建过几回合后执行或周期性重复的持久定时任务 |
 
 ## 引擎内置接口一览（C++）
 
 引擎 C++ 代码直接向 Lua 提供了 **183** 个接口入口（分布于 **411** 个源码文件），方便排查某个接口底层在哪里实现。
+
+<details markdown="1">
+<summary>仅面向引擎开发者：展开查看全部 183 个 C++ 导出入口位置</summary>
 
 | Lua 名称 | C++ 类型 | 注册函数 | 源码位置 |
 | --- | --- | --- | --- |
@@ -282,6 +285,8 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 | <code>ZoneToken</code> | <code>script_zone_token</code> | <code>shared.install_zone_api</code> | [<code>src/scripting/lua_platform/lua_platform_zones.cpp:271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_zones.cpp#L271) |
 | <code>ZoneTypeDefinition</code> | <code>zone_type_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L370) |
 
+</details>
+
 ## 核心类型说明
 
 ### CcbPlatformV1
@@ -289,144 +294,175 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <!-- ccb-lua-class:CcbPlatformV1 -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:22373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22373)
 
+`require("ccb")` 返回的根对象，包含 7 个核心功能入口和 3 个基础/桥接字段。
+
 **字段 (10):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>platform_version</code> | <code>1</code> | 无 |
-| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | 无 |
-| <code>content</code> | <code>CcbPlatformContent</code> | 无 |
-| <code>runtime</code> | <code>CcbPlatformRuntime</code> | 无 |
-| <code>_hooks_native</code> | <code>CcbHooksNative</code> | 无 |
-| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | 无 |
-| <code>state</code> | <code>CcbPlatformState</code> | 无 |
-| <code>tasks</code> | <code>CcbPlatformTasks</code> | 无 |
-| <code>presentation</code> | <code>CcbPlatformPresentation</code> | 无 |
-| <code>services</code> | <code>CcbPlatformServices</code> | 无 |
+| <code>platform_version</code> | <code>1</code> | 字段：设置或读取「平台版本」。 |
+| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | 回调函数：设置或读取「Mod 定义」。 |
+| <code>content</code> | <code>CcbPlatformContent</code> | 字段：设置或读取「内容」。 |
+| <code>runtime</code> | <code>CcbPlatformRuntime</code> | 字段：设置或读取「运行时」。 |
+| <code>_hooks_native</code> | <code>CcbHooksNative</code> | 字段：设置或读取「钩子原生」。 |
+| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | 字段：设置或读取「对话」。 |
+| <code>state</code> | <code>CcbPlatformState</code> | 字段：设置或读取「状态」。 |
+| <code>tasks</code> | <code>CcbPlatformTasks</code> | 字段：设置或读取「任务」。 |
+| <code>presentation</code> | <code>CcbPlatformPresentation</code> | 字段：设置或读取「presentation」。 |
+| <code>services</code> | <code>CcbPlatformServices</code> | 字段：设置或读取「services」。 |
 
 ### ModDefinition
 
 <!-- ccb-lua-class:ModDefinition -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1076</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1076)
 
+`mod.lua` 返回的 Mod 元数据对象，告诉引擎 Mod 的 ID、名称、版本、依赖与加载方式。
+
 **字段 (19):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>data_path</code> | <code>string</code> | 无 |
-| <code>load_with_data</code> | <code>boolean</code> | 无 |
-| <code>ordered_data_files</code> | <code>boolean</code> | 无 |
-| <code>id</code> | <code>string</code> | 无 |
-| <code>name</code> | <code>string</code> | 无 |
-| <code>version</code> | <code>string</code> | 无 |
-| <code>entry</code> | <code>string</code> | 无 |
-| <code>dependencies</code> | <code>string[]</code> | 无 |
-| <code>authors</code> | <code>string[]</code> | 无 |
-| <code>description</code> | <code>string</code> | 无 |
-| <code>category</code> | <code>string</code> | 无 |
-| <code>core</code> | <code>boolean</code> | 无 |
-| <code>conflicts</code> | <code>string[]</code> | 无 |
-| <code>maintainers</code> | <code>string[]</code> | 无 |
-| <code>loading_images</code> | <code>string[]</code> | 无 |
-| <code>disable_other_loading_screens</code> | <code>boolean</code> | 无 |
-| <code>obsolete</code> | <code>boolean</code> | 无 |
-| <code>world_options</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | 无 |
-| <code>interaction_world_options</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | 无 |
+| <code>data_path</code> | <code>string</code> | 文本或 ID：设置或读取「数据路径」。 |
+| <code>load_with_data</code> | <code>boolean</code> | 布尔开关：设置或读取「加载带数据」。 |
+| <code>ordered_data_files</code> | <code>boolean</code> | 布尔开关：设置或读取「有序数据 files」。 |
+| <code>id</code> | <code>string</code> | 唯一标识 ID。 |
+| <code>name</code> | <code>string</code> | 显示名称（或稳定名称）。 |
+| <code>version</code> | <code>string</code> | 文本或 ID：设置或读取「版本」。 |
+| <code>entry</code> | <code>string</code> | 文本或 ID：设置或读取「条目」。 |
+| <code>dependencies</code> | <code>string[]</code> | 列表数组：设置或读取「dependencies」。 |
+| <code>authors</code> | <code>string[]</code> | 列表数组：设置或读取「authors」。 |
+| <code>description</code> | <code>string</code> | 可读说明文字。 |
+| <code>category</code> | <code>string</code> | 文本或 ID：设置或读取「分类」。 |
+| <code>core</code> | <code>boolean</code> | 布尔开关：设置或读取「core」。 |
+| <code>conflicts</code> | <code>string[]</code> | 列表数组：设置或读取「conflicts」。 |
+| <code>maintainers</code> | <code>string[]</code> | 列表数组：设置或读取「maintainers」。 |
+| <code>loading_images</code> | <code>string[]</code> | 列表数组：设置或读取「loading images」。 |
+| <code>disable_other_loading_screens</code> | <code>boolean</code> | 布尔开关：设置或读取「禁用 other loading screens」。 |
+| <code>obsolete</code> | <code>boolean</code> | 布尔开关：设置或读取「obsolete」。 |
+| <code>world_options</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | 映射配置表：设置或读取「世界选项」。 |
+| <code>interaction_world_options</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | 映射配置表：设置或读取「交互世界选项」。 |
 
 ### ModDefinitionOptions
 
 <!-- ccb-lua-class:ModDefinitionOptions -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1055</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1055)
 
+传入 `ccb.ModDefinition { ... }` 的配置表，只有 `id` 是必填项。
+
 **字段 (19):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>data_path?</code> | <code>string</code> | Native and ordered content directory relative to the Mod root. The entry and its modules resolve from the Mod root. |
-| <code>id?</code> | <code>string</code> | Stable 1-256-byte Mod id without `#`; defaults to the root directory name when omitted. |
-| <code>name?</code> | <code>string&#124;LocalizedText</code> | 1-512-byte display name; defaults to the resolved Mod id. |
-| <code>version?</code> | <code>string</code> | 1-128-byte author-defined Mod version. |
-| <code>entry?</code> | <code>string</code> | Root-relative entry path of at most 4096 bytes; defaults to main.lua. A Mod declaring static data files or world options can omit main.lua. |
-| <code>load_with_data?</code> | <code>boolean</code> | Execute the static entry in native Mod and companion order during world loading. |
-| <code>ordered_data_files?</code> | <code>boolean</code> | Load .data.lua static definition files among JSON files under the Mod's data directory and active companion directories. The regular entry keeps its usual phase. |
-| <code>dependencies?</code> | <code>string[]</code> | Dense one-based array of at most 256 unique stable Mod ids loaded before this Mod. |
-| <code>authors?</code> | <code>string[]</code> | Dense one-based array of unique author names. |
-| <code>description?</code> | <code>string&#124;LocalizedText</code> | Player-facing Mod description of at most 4096 bytes. |
-| <code>category?</code> | <code>string</code> | Existing Mod-list category id. |
-| <code>core?</code> | <code>boolean</code> | Whether this is a core Mod. |
-| <code>conflicts?</code> | <code>string[]</code> | Stable Mod IDs incompatible with this Mod. |
-| <code>maintainers?</code> | <code>string[]</code> | Maintainer names. |
-| <code>loading_images?</code> | <code>string[]</code> | Loading image filenames relative to the Mod tree. |
-| <code>disable_other_loading_screens?</code> | <code>boolean</code> | Use this Mod's loading images in place of other loading screens. |
-| <code>obsolete?</code> | <code>boolean</code> | Keep the Mod available to existing saves only. |
-| <code>world_options?</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | World or external options applied after this Mod's JSON and before the next Mod. Later Mod and interaction overrides retain priority. |
-| <code>interaction_world_options?</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | Options keyed by active companion Mod id; applied after the JSON for that companion in native interaction order. |
+| <code>data_path?</code> | <code>string</code> | 文本或 ID（可选）：设置或读取「数据路径」。 |
+| <code>id?</code> | <code>string</code> | Mod 的全局唯一 ID（必填）。 |
+| <code>name?</code> | <code>string&#124;LocalizedText</code> | 显示给玩家的 Mod 名称（可用 `ccb.content.text` 支持翻译）。 |
+| <code>version?</code> | <code>string</code> | Mod 版本号字符串（如 `"0.1.0"`）。 |
+| <code>entry?</code> | <code>string</code> | 入口脚本路径（默认 `"main.lua"`）。 |
+| <code>load_with_data?</code> | <code>boolean</code> | 布尔开关（可选）：设置或读取「加载带数据」。 |
+| <code>ordered_data_files?</code> | <code>boolean</code> | 设为 `true` 时按顺序自动加载 `*.data.lua` 静态配置文件。 |
+| <code>dependencies?</code> | <code>string[]</code> | 依赖的其他 Mod ID 列表（如 `{ "dda" }`）。 |
+| <code>authors?</code> | <code>string[]</code> | 列表数组（可选）：设置或读取「authors」。 |
+| <code>description?</code> | <code>string&#124;LocalizedText</code> | 可读说明文字。 |
+| <code>category?</code> | <code>string</code> | 文本或 ID（可选）：设置或读取「分类」。 |
+| <code>core?</code> | <code>boolean</code> | 布尔开关（可选）：设置或读取「core」。 |
+| <code>conflicts?</code> | <code>string[]</code> | 列表数组（可选）：设置或读取「conflicts」。 |
+| <code>maintainers?</code> | <code>string[]</code> | 列表数组（可选）：设置或读取「maintainers」。 |
+| <code>loading_images?</code> | <code>string[]</code> | 列表数组（可选）：设置或读取「loading images」。 |
+| <code>disable_other_loading_screens?</code> | <code>boolean</code> | 布尔开关（可选）：设置或读取「禁用 other loading screens」。 |
+| <code>obsolete?</code> | <code>boolean</code> | 布尔开关（可选）：设置或读取「obsolete」。 |
+| <code>world_options?</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | 映射配置表（可选）：设置或读取「世界选项」。 |
+| <code>interaction_world_options?</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | 映射配置表（可选）：设置或读取「交互世界选项」。 |
 
 ### CcbResult
 
 <!-- ccb-lua-class:CcbResult -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:10</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10)
 
+大多数操作函数的统一返回结果：先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。
+
 **字段 (3):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>ok</code> | <code>boolean</code> | True only when `value` is present. |
-| <code>value?</code> | <code>any</code> | Detached value returned by the Platform operation. |
-| <code>error?</code> | <code>CcbPlatformResultError</code> | Present when the exact handle or value was rejected. |
+| <code>ok</code> | <code>boolean</code> | 操作是否成功（`true` 成功，`false` 失败并附带 `error`）。 |
+| <code>value?</code> | <code>any</code> | 成功时返回的具体数据。 |
+| <code>error?</code> | <code>CcbPlatformResultError</code> | 失败时的错误详情（`code` + `message`）。 |
 
 ### CcbPlatformResultError
 
 <!-- ccb-lua-class:CcbPlatformResultError -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:6</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6)
 
+操作失败时的错误详情，包含机器可识别的错误码 `code` 和可读说明 `message`。
+
 **字段 (2):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>code</code> | <code>string</code> | Stable fail-closed error code. |
-| <code>message</code> | <code>string</code> | Human-readable diagnostic. |
+| <code>code</code> | <code>string</code> | 机器可识别的错误代码或状态代码。 |
+| <code>message</code> | <code>string</code> | 面向读者的说明文字。 |
 
 ### GameHandle
 
 <!-- ccb-lua-class:GameHandle -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L500)
 
+游戏对象的“临时门牌号”。角色死亡、物品消失、离开加载区块或读档后立刻失效，使用前先检查 `:is_valid()`，不要直接存进 `ccb.state`。
+
 **字段 (6):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>kind</code> | <code>&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;vehicle&#x27;&#124;&#x27;vehicle_part&#x27;&#124;&#x27;camp&#x27;&#124;&#x27;computer&#x27;&#124;&#x27;none&#x27;</code> | Broad native storage kind. |
-| <code>subtype</code> | <code>&#x27;avatar&#x27;&#124;&#x27;character&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;vehicle&#x27;&#124;&#x27;vehicle_part&#x27;&#124;&#x27;camp&#x27;&#124;&#x27;computer&#x27;</code> | Diagnostic subtype hint; exact domain APIs validate the live subtype again. |
-| <code>locator</code> | <code>fun(self: GameHandle): table&lt;string, any&gt;</code> | Bounded locator copied from native identity data. |
-| <code>identity_generation</code> | <code>integer</code> | Native identity generation; changes when the referenced object is replaced, relocated, unloaded, or retired. |
-| <code>is_valid</code> | <code>fun(self: GameHandle): boolean</code> | False after owner/runtime/world/entity invalidation. |
-| <code>status</code> | <code>fun(self: GameHandle): CcbResult</code> | Typed status with a fail-closed error when stale, dead, or destroyed. |
+| <code>kind</code> | <code>&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;vehicle&#x27;&#124;&#x27;vehicle_part&#x27;&#124;&#x27;camp&#x27;&#124;&#x27;computer&#x27;&#124;&#x27;none&#x27;</code> | 句柄指向的对象类型（如角色、怪物、物品、载具）。 |
+| <code>subtype</code> | <code>&#x27;avatar&#x27;&#124;&#x27;character&#x27;&#124;&#x27;npc&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;creature&#x27;&#124;&#x27;item&#x27;&#124;&#x27;vehicle&#x27;&#124;&#x27;vehicle_part&#x27;&#124;&#x27;camp&#x27;&#124;&#x27;computer&#x27;</code> | 选项取值：设置或读取「subtype」。 |
+| <code>locator</code> | <code>fun(self: GameHandle): table&lt;string, any&gt;</code> | 回调函数：设置或读取「locator」。 |
+| <code>identity_generation</code> | <code>integer</code> | 对象身份世代号，目标被销毁、替换或卸载后旧句柄会失效。 |
+| <code>is_valid</code> | <code>fun(self: GameHandle): boolean</code> | 检查这个临时引用编号此刻是否仍然指向有效对象。 |
+| <code>status</code> | <code>fun(self: GameHandle): CcbResult</code> | 返回带错误原因的句柄状态 `CcbResult`，方便排查为什么失效。 |
 
 ### CcbHandlesApi
 
 <!-- ccb-lua-class:CcbHandlesApi -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1049)
 
+获取当前主角等游戏对象临时引用编号（`GameHandle`）的快捷入口。
+
 **函数与方法 (1):**
 
-| 函数写法 | 参数 | 返回值 | 说明 |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbHandlesApi.avatar --><code>CcbHandlesApi.avatar()</code> | 无 | <code>GameHandle</code> | 无 |
+<!-- ccb-lua-function:CcbHandlesApi.avatar -->
+#### `ccb.services.handles.avatar()` {#ccbhandlesapi-avatar}
+
+获取当前玩家主角的临时引用编号（`GameHandle`）。使用前务必检查 `:is_valid()`。
+
+- **参数**
+  - 无需传参
+- **返回值**
+  - 返回主角的 `GameHandle`；无有效主角时返回无效句柄。
+- **常见用法**（获取主角并先检查是否有效）
+
+  ```lua
+  local ccb = require("ccb")
+  local avatar = ccb.services.handles.avatar()
+  if not avatar:is_valid() then
+      return
+  end
+  ```
 
 ### GameId
 
 <!-- ccb-lua-class:GameId -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:17</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17)
 
+带类型标签的稳定游戏 ID（例如物品 ID、怪物 ID、效果 ID），可以安全保存并传给服务函数。
+
 **字段 (4):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>kind</code> | <code>string</code> | Native typed-id kind. |
-| <code>value</code> | <code>string</code> | Stable string id. |
-| <code>is_null</code> | <code>fun(self: GameId): boolean</code> | 无 |
-| <code>is_valid</code> | <code>fun(self: GameId): boolean</code> | 无 |
+| <code>kind</code> | <code>string</code> | ID 类别（如 `itype`、`mtype`、`effect_type`）。 |
+| <code>value</code> | <code>string</code> | 稳定的字符串 ID 值。 |
+| <code>is_null</code> | <code>fun(self: GameId): boolean</code> | 判断是不是空 ID。 |
+| <code>is_valid</code> | <code>fun(self: GameId): boolean</code> | 判断这个 ID 在当前游戏数据里是否真实存在且合法。 |
 
 **运算符:** <code>eq(GameId): boolean</code>
 
@@ -435,13 +471,15 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <!-- ccb-lua-class:GameEnum -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:24</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L24)
 
+带类型标签的枚举值，同时提供稳定名称 `name` 和底层序号 `ordinal`。
+
 **字段 (3):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>kind</code> | <code>string</code> | Native enum kind. |
-| <code>name</code> | <code>string</code> | Stable enum name. |
-| <code>ordinal</code> | <code>integer</code> | Native enum ordinal. |
+| <code>kind</code> | <code>string</code> | 枚举类型名。 |
+| <code>name</code> | <code>string</code> | 稳定的枚举项名称。 |
+| <code>ordinal</code> | <code>integer</code> | 枚举项的底层整数序号。 |
 
 **运算符:** <code>eq(GameEnum): boolean</code>
 
@@ -450,27 +488,29 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <!-- ccb-lua-class:PointCoord -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:30</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L30)
 
+二维地图坐标（`x`, `y`），带坐标系原点 `origin` 和比例尺 `scale`，防止混用不同尺度的坐标。
+
 **字段 (17):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>origin</code> | <code>string</code> | Coordinate origin tag. |
-| <code>scale</code> | <code>string</code> | Coordinate scale tag. |
-| <code>type</code> | <code>string</code> | Native coordinate type. |
-| <code>x</code> | <code>integer</code> | 无 |
-| <code>y</code> | <code>integer</code> | 无 |
-| <code>add</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | 无 |
-| <code>subtract</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | 无 |
-| <code>scale_by</code> | <code>fun(self: PointCoord, factor: integer): PointCoord</code> | 无 |
-| <code>compare</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 无 |
-| <code>square_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 无 |
-| <code>game_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | Uses the game's square/trigonometric distance setting, retaining native float rounding and integer truncation; wide axes do not overflow native ints. |
-| <code>manhattan_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 无 |
-| <code>euclidean_distance</code> | <code>fun(self: PointCoord, other: PointCoord): number</code> | 无 |
-| <code>project_to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 无 |
-| <code>project_remain</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 无 |
-| <code>project_combine</code> | <code>fun(self: PointCoord, remainder: PointCoord): PointCoord</code> | 无 |
-| <code>to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 无 |
+| <code>origin</code> | <code>string</code> | 文本或 ID：设置或读取「原点」。 |
+| <code>scale</code> | <code>string</code> | 文本或 ID：设置或读取「比例尺」。 |
+| <code>type</code> | <code>string</code> | 文本或 ID：设置或读取「类型」。 |
+| <code>x</code> | <code>integer</code> | 横坐标。 |
+| <code>y</code> | <code>integer</code> | 纵坐标。 |
+| <code>add</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | 回调函数：设置或读取「添加」。 |
+| <code>subtract</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | 回调函数：设置或读取「相减」。 |
+| <code>scale_by</code> | <code>fun(self: PointCoord, factor: integer): PointCoord</code> | 回调函数：设置或读取「比例尺按」。 |
+| <code>compare</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 回调函数：设置或读取「比较」。 |
+| <code>square_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 回调函数：设置或读取「方格距离」。 |
+| <code>game_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 回调函数：设置或读取「游戏距离」。 |
+| <code>manhattan_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | 回调函数：设置或读取「曼哈顿距离」。 |
+| <code>euclidean_distance</code> | <code>fun(self: PointCoord, other: PointCoord): number</code> | 回调函数：设置或读取「欧氏距离」。 |
+| <code>project_to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 回调函数：设置或读取「投影到」。 |
+| <code>project_remain</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 回调函数：设置或读取「投影余数」。 |
+| <code>project_combine</code> | <code>fun(self: PointCoord, remainder: PointCoord): PointCoord</code> | 回调函数：设置或读取「投影合并」。 |
+| <code>to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | 回调函数：设置或读取「到」。 |
 
 **运算符:** <code>add(PointCoord): PointCoord</code>, <code>sub(PointCoord): PointCoord</code>, <code>mul(integer): PointCoord</code>, <code>unm: PointCoord</code>, <code>eq(PointCoord): boolean</code>
 
@@ -479,37 +519,41 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <!-- ccb-lua-class:TripointCoord -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:55</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L55) · **继承:** [<code>PointCoord</code>](#pointcoord)
 
+三维地图坐标（`x`, `y`, `z`），带原点和比例尺。绝对坐标 `tripoint_abs_ms` 可以直接存进 `ccb.state`。
+
 **字段 (11):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>game_distance</code> | <code>fun(self: TripointCoord, other: TripointCoord): integer</code> | 无 |
-| <code>z</code> | <code>integer</code> | 无 |
-| <code>xy</code> | <code>fun(self: TripointCoord): PointCoord</code> | 无 |
-| <code>add</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | 无 |
-| <code>subtract</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | 无 |
-| <code>mirror_around</code> | <code>fun(self: TripointCoord, center: TripointCoord): TripointCoord</code> | Reflects self around center (2 * center - self), retaining matching origin and scale. Uses wide intermediates; rejects mixed coordinate frames and out-of-range final axes. |
-| <code>scale_by</code> | <code>fun(self: TripointCoord, factor: integer): TripointCoord</code> | 无 |
-| <code>project_to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 无 |
-| <code>project_remain</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 无 |
-| <code>project_combine</code> | <code>fun(self: TripointCoord, remainder: TripointCoord): TripointCoord</code> | 无 |
-| <code>to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 无 |
+| <code>game_distance</code> | <code>fun(self: TripointCoord, other: TripointCoord): integer</code> | 回调函数：设置或读取「游戏距离」。 |
+| <code>z</code> | <code>integer</code> | 楼层/高度坐标（地表为 `0`，负数为地下）。 |
+| <code>xy</code> | <code>fun(self: TripointCoord): PointCoord</code> | 回调函数：设置或读取「xy」。 |
+| <code>add</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | 回调函数：设置或读取「添加」。 |
+| <code>subtract</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | 回调函数：设置或读取「相减」。 |
+| <code>mirror_around</code> | <code>fun(self: TripointCoord, center: TripointCoord): TripointCoord</code> | 回调函数：设置或读取「镜像 around」。 |
+| <code>scale_by</code> | <code>fun(self: TripointCoord, factor: integer): TripointCoord</code> | 回调函数：设置或读取「比例尺按」。 |
+| <code>project_to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 回调函数：设置或读取「投影到」。 |
+| <code>project_remain</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 回调函数：设置或读取「投影余数」。 |
+| <code>project_combine</code> | <code>fun(self: TripointCoord, remainder: TripointCoord): TripointCoord</code> | 回调函数：设置或读取「投影合并」。 |
+| <code>to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | 回调函数：设置或读取「到」。 |
 
 ### TimeDuration
 
 <!-- ccb-lua-class:TimeDuration -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L324)
 
+表示“经过多久”的时间段（如 30 回合或 5 分钟），支持比较、缩放和换算单位。
+
 **字段 (6):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>turns</code> | <code>integer</code> | 无 |
-| <code>value</code> | <code>fun(self: TimeDuration, unit: string): number</code> | 无 |
-| <code>display</code> | <code>fun(self: TimeDuration): string</code> | 无 |
-| <code>compare</code> | <code>fun(self: TimeDuration, other: TimeDuration): integer</code> | 无 |
-| <code>scale</code> | <code>fun(self: TimeDuration, factor: number): TimeDuration</code> | 无 |
-| <code>divide</code> | <code>fun(self: TimeDuration, divisor: number): TimeDuration</code> | 无 |
+| <code>turns</code> | <code>integer</code> | 数值配置：设置或读取「回合数」。 |
+| <code>value</code> | <code>fun(self: TimeDuration, unit: string): number</code> | 操作成功时返回的具体结果数据。 |
+| <code>display</code> | <code>fun(self: TimeDuration): string</code> | 回调函数：设置或读取「显示」。 |
+| <code>compare</code> | <code>fun(self: TimeDuration, other: TimeDuration): integer</code> | 回调函数：设置或读取「比较」。 |
+| <code>scale</code> | <code>fun(self: TimeDuration, factor: number): TimeDuration</code> | 回调函数：设置或读取「比例尺」。 |
+| <code>divide</code> | <code>fun(self: TimeDuration, divisor: number): TimeDuration</code> | 回调函数：设置或读取「相除」。 |
 
 **运算符:** <code>add(TimeDuration): TimeDuration</code>, <code>sub(TimeDuration): TimeDuration</code>, <code>mul(number): TimeDuration</code>, <code>div(number): TimeDuration</code>, <code>unm: TimeDuration</code>, <code>eq(TimeDuration): boolean</code>
 
@@ -518,24 +562,26 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <!-- ccb-lua-class:TimePoint -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L338)
 
+表示游戏日历里的“某一时刻”，可查询季节、月相、日出日落及是否处于白天/夜晚。
+
 **字段 (14):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>turn</code> | <code>integer</code> | 无 |
-| <code>display</code> | <code>fun(self: TimePoint): string</code> | 无 |
-| <code>compare</code> | <code>fun(self: TimePoint, other: TimePoint): integer</code> | 无 |
-| <code>hour_of_day</code> | <code>fun(self: TimePoint): integer</code> | 无 |
-| <code>minute_of_hour</code> | <code>fun(self: TimePoint): integer</code> | 无 |
-| <code>second_of_minute</code> | <code>fun(self: TimePoint): integer</code> | 无 |
-| <code>season</code> | <code>fun(self: TimePoint): string</code> | 无 |
-| <code>moon_phase</code> | <code>fun(self: TimePoint): string</code> | 无 |
-| <code>sunrise</code> | <code>fun(self: TimePoint): TimePoint</code> | 无 |
-| <code>sunset</code> | <code>fun(self: TimePoint): TimePoint</code> | 无 |
-| <code>is_dawn</code> | <code>fun(self: TimePoint): boolean</code> | 无 |
-| <code>is_day</code> | <code>fun(self: TimePoint): boolean</code> | 无 |
-| <code>is_dusk</code> | <code>fun(self: TimePoint): boolean</code> | 无 |
-| <code>is_night</code> | <code>fun(self: TimePoint): boolean</code> | 无 |
+| <code>turn</code> | <code>integer</code> | 数值配置：设置或读取「回合」。 |
+| <code>display</code> | <code>fun(self: TimePoint): string</code> | 回调函数：设置或读取「显示」。 |
+| <code>compare</code> | <code>fun(self: TimePoint, other: TimePoint): integer</code> | 回调函数：设置或读取「比较」。 |
+| <code>hour_of_day</code> | <code>fun(self: TimePoint): integer</code> | 回调函数：设置或读取「小时的白天」。 |
+| <code>minute_of_hour</code> | <code>fun(self: TimePoint): integer</code> | 回调函数：设置或读取「分钟的小时」。 |
+| <code>second_of_minute</code> | <code>fun(self: TimePoint): integer</code> | 回调函数：设置或读取「秒的分钟」。 |
+| <code>season</code> | <code>fun(self: TimePoint): string</code> | 回调函数：设置或读取「季节」。 |
+| <code>moon_phase</code> | <code>fun(self: TimePoint): string</code> | 回调函数：设置或读取「月相阶段」。 |
+| <code>sunrise</code> | <code>fun(self: TimePoint): TimePoint</code> | 回调函数：设置或读取「日出」。 |
+| <code>sunset</code> | <code>fun(self: TimePoint): TimePoint</code> | 回调函数：设置或读取「日落」。 |
+| <code>is_dawn</code> | <code>fun(self: TimePoint): boolean</code> | 回调函数：设置或读取「是否黎明」。 |
+| <code>is_day</code> | <code>fun(self: TimePoint): boolean</code> | 回调函数：设置或读取「是否白天」。 |
+| <code>is_dusk</code> | <code>fun(self: TimePoint): boolean</code> | 回调函数：设置或读取「是否黄昏」。 |
+| <code>is_night</code> | <code>fun(self: TimePoint): boolean</code> | 回调函数：设置或读取「是否夜晚」。 |
 
 **运算符:** <code>add(TimeDuration): TimePoint</code>, <code>sub(TimePoint|TimeDuration): TimeDuration|TimePoint</code>, <code>eq(TimePoint): boolean</code>
 
@@ -544,18 +590,20 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <!-- ccb-lua-class:UnitValue -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L412)
 
+带物理单位的数值（重量、体积、能量、长度等），避免把克和毫克、毫升和升弄混。
+
 **字段 (8):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>kind</code> | <code>string</code> | Native unit kind. |
-| <code>value</code> | <code>fun(self: UnitValue, unit: string): number</code> | 无 |
-| <code>canonical_unit</code> | <code>string</code> | 无 |
-| <code>is_integral</code> | <code>fun(self: UnitValue): boolean</code> | 无 |
-| <code>add</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | 无 |
-| <code>subtract</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | 无 |
-| <code>scale</code> | <code>fun(self: UnitValue, factor: number): UnitValue</code> | 无 |
-| <code>compare</code> | <code>fun(self: UnitValue, other: UnitValue): integer</code> | 无 |
+| <code>kind</code> | <code>string</code> | 文本或 ID：设置或读取「类型」。 |
+| <code>value</code> | <code>fun(self: UnitValue, unit: string): number</code> | 操作成功时返回的具体结果数据。 |
+| <code>canonical_unit</code> | <code>string</code> | 文本或 ID：设置或读取「标准单位」。 |
+| <code>is_integral</code> | <code>fun(self: UnitValue): boolean</code> | 回调函数：设置或读取「是否整数」。 |
+| <code>add</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | 回调函数：设置或读取「添加」。 |
+| <code>subtract</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | 回调函数：设置或读取「相减」。 |
+| <code>scale</code> | <code>fun(self: UnitValue, factor: number): UnitValue</code> | 回调函数：设置或读取「比例尺」。 |
+| <code>compare</code> | <code>fun(self: UnitValue, other: UnitValue): integer</code> | 回调函数：设置或读取「比较」。 |
 
 **运算符:** <code>add(UnitValue): UnitValue</code>, <code>sub(UnitValue): UnitValue</code>, <code>eq(UnitValue): boolean</code>
 
@@ -564,39 +612,43 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 <!-- ccb-lua-class:LocalizedText -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1112</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1112)
 
-Immutable deferred translation value for native text fields declared to accept it. Each field declaration determines whether plural text is accepted. Plain strings retain that field's existing behavior.
+可交给多语言翻译系统的延迟翻译文本，由 `ccb.content.text(...)` 或 `plural_text(...)` 创建。
 
 ### NullValue
 
 <!-- ccb-lua-class:NullValue -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:19083</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L19083)
 
-Explicit present empty value. Unlike nil it occupies a table/state key. Compare with services.types.null; tostring yields the empty string.
+显式表示“键存在但值为空”的占位对象。普通 `nil` 会删掉表键或存档键，而 `services.types.null` 会保留该键。
 
 ### CcbPlatformAbsoluteMapSquarePayload
 
 <!-- ccb-lua-class:CcbPlatformAbsoluteMapSquarePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1104</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1104)
 
+绝对地图方格坐标表（`coordinate_space = "abs_ms"`），可跨存档安全保存。
+
 **字段 (4):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>coordinate_space</code> | <code>&#x27;abs_ms&#x27;</code> | Literal native space tag. |
-| <code>x</code> | <code>integer</code> | Absolute map-square x coordinate. |
-| <code>y</code> | <code>integer</code> | Absolute map-square y coordinate. |
-| <code>z</code> | <code>integer</code> | Absolute map-square z coordinate. |
+| <code>coordinate_space</code> | <code>&#x27;abs_ms&#x27;</code> | 选项取值：设置或读取「coordinate 空间」。 |
+| <code>x</code> | <code>integer</code> | 横坐标。 |
+| <code>y</code> | <code>integer</code> | 纵坐标。 |
+| <code>z</code> | <code>integer</code> | 楼层/高度坐标（地表为 `0`，负数为地下）。 |
 
 ### CcbPlatformBubbleMapSquarePayload
 
 <!-- ccb-lua-class:CcbPlatformBubbleMapSquarePayload -->
 **类型定义:** [<code>data/lua/types/ccb_platform_v1.d.lua:1098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1098)
 
+当前加载区域（现实气泡）内的局部方格坐标表（`coordinate_space = "bub_ms"`）。
+
 **字段 (4):**
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| <code>coordinate_space</code> | <code>&#x27;bub_ms&#x27;</code> | Literal native space tag. |
-| <code>x</code> | <code>integer</code> | Bubble map-square x coordinate. |
-| <code>y</code> | <code>integer</code> | Bubble map-square y coordinate. |
-| <code>z</code> | <code>integer</code> | Bubble map-square z coordinate. |
+| <code>coordinate_space</code> | <code>&#x27;bub_ms&#x27;</code> | 选项取值：设置或读取「coordinate 空间」。 |
+| <code>x</code> | <code>integer</code> | 横坐标。 |
+| <code>y</code> | <code>integer</code> | 纵坐标。 |
+| <code>z</code> | <code>integer</code> | 楼层/高度坐标（地表为 `0`，负数为地下）。 |

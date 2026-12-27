@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b751d1e9f1c4052ab054ae3918d65a92463dd900896d964af72331ccd73c3430
+translation_source_fingerprint: 774c73a5644f55ceeac9ca34555f3da8f3c21295823d1003a859f0f05c1c16ca
 prerequisites:
 - mods.scripting-and-services
 depends_on: []
@@ -77,18 +77,18 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Hooking into Game Events
 
-The single most common modding question is: **"When does my code actually run?"**
+The most common modding question is simple: **"When does my code actually run?"**
 
-This chapter shows the two friendliest ways to hitch a ride on the game:
+This chapter covers two clean ways to run your code at the right moment:
 
-1. **Built-in game events & hooks (`ccb.runtime.on` / `ccb.runtime.hook`)**: run your code when a world starts, when crafting finishes, or when a monster evolves.
-2. **Playing nice with other Mods (`require("ccb_hooks")`)**: leave extension points other Mods can plug into, or safely wrap someone else's feature without editing their files.
+1. **Built-in game events & hooks (`ccb.runtime.on` / `ccb.runtime.hook`)**: run code on world start, crafting, or monster upgrades.
+2. **Playing nice with other Mods (`require("ccb_hooks")`)**: offer extension points other Mods can plug into, or wrap someone else's feature without editing their files.
 
-Lookup dictionary: [Hooks & Events Dictionary](../api/lua/v1/hooks-reference.md) · [Runtime & Events](../api/lua/v1/reference/runtime-and-events.md) · [Native Hooks Deep Dive](../api/lua/v1/reference/native-hooks.md).
+Dictionary links: [Hooks & Events Dictionary](../api/lua/v1/hooks-reference.md) · [Runtime & Events](../api/lua/v1/reference/runtime-and-events.md) · [Native Hooks Guide](../api/lua/v1/reference/native-hooks.md).
 
 ## 1. Listen to Built-In Events: `ccb.runtime.on`
 
-When something happens in the game and you simply want to react to it:
+Use `ccb.runtime.on` when something happens in the game (new world, save, shutdown) and you want to react:
 
 ```lua
 local ccb = require("ccb")
@@ -99,54 +99,61 @@ ccb.runtime.handler("on_ready", function(event)
     end
 end, 1)
 
--- Common moments:
--- world_ready / before_save / after_save / shutdown
--- character_ready / character_conditions_changed / avatar_death
 ccb.runtime.on("world_ready", "on_ready")
+```
 
--- Some events let you stop the default action by returning false:
+- Common events: `world_ready`, `before_save`, `after_save`, `character_ready`, `avatar_death`, and `shutdown`.
+- `event.new_game` is `true` only on a brand-new world, not on save reloads.
+
+Some events also let you cancel the default action by returning `false`:
+
+```lua
 ccb.runtime.handler("guard_cbm", function(event)
     -- Inspect event.data / event.actors / event.participants
     return true -- return false to cancel installing this bionic
 end, 1)
+
 ccb.runtime.on("game:befor_installs_cbm", "guard_cbm")
 ```
 
 ## 2. Step In on Game Actions: `ccb.runtime.hook`
 
-To run code when crafting finishes, a monster upgrades, or a melee attack lands, use `ccb.runtime.hook`. If multiple Mods listen to the same hook, `priority` picks who goes first:
+Use `ccb.runtime.hook` to run code after crafting, monster evolution, or melee hits. When multiple Mods listen to one hook, `priority` sets the order:
 
 ```lua
 local ccb = require("ccb")
 
--- Count every item the player crafts
 ccb.runtime.handler("track_craft", function(payload)
     if not payload then return end
     local n = ccb.state.character.get("crafts_total", 0) + 1
     ccb.state.character.set("crafts_total", n)
 end, 1)
 
--- Higher priority runs first (default 0); ties keep Mod-load order
+-- Higher priority runs first (default 0); ties follow Mod-load order
 ccb.runtime.hook("on_craft_result", "track_craft", { priority = 10 })
+```
 
--- React whenever a monster evolves into a tougher form
+Here is a second small example for monster evolution (always check `is_valid()` first):
+
+```lua
 ccb.runtime.handler("watch_upgrade", function(payload)
     if payload and payload.monster and payload.monster:is_valid() then
         ccb.services.message("Something nearby just evolved...")
     end
 end, 1)
+
 ccb.runtime.hook("on_monster_upgraded", "watch_upgrade")
 ```
 
-Other handy hooks include `on_creature_melee_attacked`, `on_mon_death`, and `on_game_started` — search the [Hooks & Events Dictionary](../api/lua/v1/hooks-reference.md) for the full list.
+More hooks (`on_creature_melee_attacked`, `on_mon_death`, `on_game_started`, and more) live in the [Hooks & Events Dictionary](../api/lua/v1/hooks-reference.md).
 
 ## 3. Play Nice with Other Mods: `require("ccb_hooks")`
 
-If you want to let other Mods extend a "purify water" mechanic — or wrap someone else's hook without touching their files — pull in the pure-Lua helper `require("ccb_hooks")` (editor autocomplete file: `data/lua/types/ccb_hooks.d.lua`).
+Use `require("ccb_hooks")` when you want other Mods to extend one of your mechanics or wrap another Mod's logic safely (autocomplete declarations: `data/lua/types/ccb_hooks.d.lua`).
 
 ### Pick a Clash-Free Hook Name
 
-Names follow `prefix:group.action` (lowercase letters, numbers, and underscores — like `my_mod:water.purify`). A few built-in and bundled Mods have fixed short prefixes; everyone else uses their lowercased `mod_id`:
+Names use `prefix:group.action` (lowercase letters, digits, underscores — e.g. `my_mod:water.purify`). Built-in/bundled Mods use fixed short prefixes; everyone else uses their lowercased `mod_id`:
 
 | Mod ID | Prefix |
 | --- | --- |
@@ -159,20 +166,15 @@ Names follow `prefix:group.action` (lowercase letters, numbers, and underscores 
 | `xedra_evolved_innawoods` | `xedrawood` |
 | Any other Mod | Lowercased `mod_id` |
 
-### Three Hook Kinds
+Register everything inside `main.lua` (or files it `require`s) so every hook lands before `hooks_frozen`.
 
-- **`action` (do something)**: allowed to change the game. `hooks.call` does **not** skip `run` if `when` returns `false`, so callers keep their own `if/else` control.
-- **`query` (ask a question)**: look, don't touch! The game blocks RNG, messages, saves, and task scheduling inside `hooks.query` so it stays read-only.
-- **`event` (broadcast notice)**: rings a bell for every listening Mod in order; no `run` function needed.
+### 3.1 Define an Action: `hooks.define`
 
-### Try It: Define, Wrap & Listen
-
-Register everything before the game locks hooks (`hooks_frozen`) — simply put these calls in `main.lua` (or a file it `require`s):
+`action` hooks perform work and may change game state. `query` hooks ask read-only questions — CCB blocks RNG, messages, saves, and task scheduling inside them:
 
 ```lua
 local hooks = require("ccb_hooks")
 
--- 1. Define your Mod's "purify water" action hook
 hooks.define({
     id = "my_mod:water.purify",
     kind = "action",
@@ -187,30 +189,50 @@ hooks.define({
         return p.amount or 1
     end,
 })
+```
 
--- 2. Define a broadcast event hook (no run function)
+- `id` (required): unique hook name.
+- `kind` (required): `"action"`, `"query"`, or `"event"`.
+- `params`: parameter schema; `{ type = "integer", required = false }` marks an optional parameter.
+- `when` (optional): checks eligibility. `hooks.call` does **not** skip `run` when `when` returns `false`, so callers keep their own `if/else` flow.
+
+### 3.2 Broadcast & Listen: `event` + `hooks.on`
+
+An `event` notifies every subscribed Mod in order and takes no `run` function:
+
+```lua
+local hooks = require("ccb_hooks")
+
 hooks.define({
     id = "my_mod:water.purified",
     kind = "event",
     params = { actor = "character", amount = "integer" },
 })
 
--- 3. Wrap it: purify first, then broadcast the event
-hooks.wrap("my_mod:water.purify", function(next_fn, p)
-    local result = next_fn(p)
-    hooks.emit("my_mod:water.purified", { actor = p.actor, amount = result })
-    return result
-end)
-
--- 4. Subscribe to the broadcast
 hooks.on("my_mod:water.purified", function(p)
     -- Called synchronously in order
 end)
 ```
 
-Use `hooks.override(id, { when = ..., run = ... })` when you want to replace another Mod's implementation directly.
+- Trigger all listeners synchronously with `hooks.emit("my_mod:water.purified", { actor = actor, amount = 2 })`.
 
-### Call It (and Stay Safe When an Add-On Mod Is Disabled)
+### 3.3 Wrap Existing Behavior: `hooks.wrap`
+
+Add logic before or after an existing hook by wrapping it — always call `next_fn(p)` to run the original implementation:
+
+```lua
+local hooks = require("ccb_hooks")
+
+hooks.wrap("my_mod:water.purify", function(next_fn, p)
+    local result = next_fn(p)
+    hooks.emit("my_mod:water.purified", { actor = p.actor, amount = result })
+    return result
+end)
+```
+
+- To replace another Mod's implementation outright instead of wrapping it, use `hooks.override(id, { when = ..., run = ... })`.
+
+### 3.4 Call a Hook (and Handle Optional Add-On Mods)
 
 ```lua
 local hooks = require("ccb_hooks")
@@ -222,22 +244,21 @@ local can_purify = hooks.query("my_mod:water.purify", { actor = actor })
 local bonus = hooks.query("other_mod:water.bonus", { actor = actor }, { optional = true })
 ```
 
-Two nice built-in safeguards:
-
-- Calls inside the same Mod skip extra overhead via a direct local shortcut; recursion stops at depth **64** so runaway loops cannot hang the game.
-- To fire a cross-Mod hook later or on a schedule, use `hooks.schedule(turns, hook_id, args, opts)` and `hooks.every(spec)` (`world` or `character` scope — survives save/reload!).
+- Same-Mod calls take a fast local shortcut; recursion stops at depth **64**.
+- Schedule cross-Mod hooks later with `hooks.schedule(turns, hook_id, args, opts)` and `hooks.every(spec)` (`world` or `character` scope, persisted across saves).
+- Calling `hooks.call`, `query`, or `emit` before `hooks_frozen` raises an error.
 
 ## 4. What If Two Mods Override the Same Hook?
 
-Right after every `main.lua` loads and before you enter the world (`hooks_frozen`), the game resolves the final winner:
+Once every `main.lua` finishes loading and before entering the world (`hooks_frozen`), CCB resolves the winner:
 
 - If Mod B depends on Mod A, Mod B wins automatically.
-- If two unrelated Mods both override the same hook, CCB logs a warning and deterministically lets the **last-loaded** Mod win so every run behaves the same way.
+- If two unrelated Mods override the same hook, CCB logs a warning and deterministically picks the **last-loaded** Mod.
 
-Three ways to check for clashes:
+Three ways to inspect overrides:
 
-1. **In Lua**: `hooks.provider_info("my_mod:water.purify")` tells you `owner_mod_id`, `when_owner_mod_id`, `run_owner_mod_id`, `single_state`, and `kind`.
-2. **Debug Console `Hooks` tab**: filter by hook ID or Mod and inspect `Sibling Conflicts`, `Provider Chain`, `Wrappers`, `Listeners`, `Params`, and `Filter in Trace`.
+1. **In Lua**: `hooks.provider_info("my_mod:water.purify")` returns `owner_mod_id`, `when_owner_mod_id`, and `run_owner_mod_id`.
+2. **Debug Console `Hooks` tab**: inspect `Sibling Conflicts`, `Provider Chain`, `Wrappers`, and `Listeners`.
 3. **Command line**:
 
 ```sh
@@ -247,7 +268,7 @@ Three ways to check for clashes:
 ## 5. Three Habits That Save Headaches
 
 - **Register in `main.lua`** so every hook lands before `hooks_frozen`.
-- **Keep `query` and `action.when` read-only** — no state writes, messages, or dice rolls.
+- **Keep `query` and `action.when` read-only** — no state writes, messages, or RNG rolls.
 - **Check `payload` and `is_valid()`** before touching characters or monsters from an event.
 
-Next up — storytelling and building your own rooms: **[Chapter 5: NPC Dialogue & Custom Rooms](./dialogue-and-mapgen.md)**.
+Next up — storytelling and custom rooms: **[Chapter 5: NPC Dialogue & Custom Rooms](./dialogue-and-mapgen.md)**.

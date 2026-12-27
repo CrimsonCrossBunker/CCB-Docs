@@ -51,7 +51,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4491dcf2da026af716de00bf9a70d295ec2254f1a424f5dd9ccb4b62a35a4d11
+translation_source_fingerprint: 7f57ccbd011e9e00cbbe9404b0b82ae139f29d69c629cc5a553f2844f5d98fd0
 prerequisites:
 - architecture.overview
 depends_on:
@@ -114,23 +114,23 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.core-dev-guide%29%3A+&body=Document+ID%3A+contributing.core-dev-guide%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Core Development and Contribution Guide
+# Core Engine Development Guide
 
-This guide covers the complete engineering workflow for **Cataclysm: Cleanwater Bomb (CCB)** core engine contributors: `CMake + Ninja + CMakePresets.json` builds, the 4-layer architecture wall (`L0–L3`), anti-monolith and Pre-Split rules, the 3-tier test pyramid, fast pre-commit gates, `Docs Impact`, and upstream porting policy.
+Ready to edit C++ inside **Cataclysm: Cleanwater Bomb (CCB)**? This guide covers four essentials in plain English: **how to build, where code belongs, why the size and popup guardrails exist, and what to run before committing**.
 
-> For gameplay content and scripts, use **Lua Platform v1** (`require("ccb")`): see [Modding Tutorials](../mods/index.md) and the [Mod API Dictionary](../api/lua/v1/overview.md).
+> Adding items, monsters, spells, or stories? Use **Lua Platform v1** (`require("ccb")`) instead of C++—start at [Modding Tutorials](../mods/index.md).
 
 ---
 
-## 1. Environment & Build Toolchains
+## 1. Build Setup in One Minute
 
-CCB targets **C++17** (`CMAKE_CXX_STANDARD 17`), **SDL3 + SDL3_mixer**, and vendored **Lua 5.4 / `sol2`** (`src/lua/` and `src/sol/`). `SDL2` has been removed, and terminal `CURSES`/`ImTui` frontends are frozen and retired.
+CCB uses **C++17**, **SDL3 + SDL3_mixer**, and bundled **Lua 5.4 / `sol2`**. SDL2 is gone and terminal-only `CURSES` / `ImTui` are frozen/retired.
 
-- **Primary build authority**: `CMake + Ninja + CMakePresets.json` governs local, headless, and Android builds.
-  - Linux: `dev-fast` (graphical client), `dev-headless` (pure sim + `tests/standalone`), `dev-tests` (`cata_test-tiles`), `linux-tiles-sounds-x64` (CI parity).
-  - macOS / Windows: `macos-dev-fast`, `windows-dev-fast`, `windows-tiles-sounds-x64` (MSYS2), `windows-tiles-sounds-x64-msvc` / `windows-tiles-sounds-x64-clang-cl` (MSVC + `vcpkg`).
-- **Secondary CI build files**: Legacy `Makefile` remains active for existing Linux/macOS/MSYS2 CI jobs (`matrix.yml`); keep `.vcxproj` synced via `python3 tools/agent/sync_msvc_vcxproj.py` for Windows MSVC CI (`msvc-full-features.yml`).
-- **Android**: Run `./gradlew test` inside `android/` (see [Android guide](../platforms/android.md)).
+- **Primary build**: `CMake + Ninja + CMakePresets.json`.
+  - Linux: `dev-fast` (GUI), `dev-headless` (no-UI sim + standalone tests), `dev-tests` (integration tests), `linux-tiles-sounds-x64` (CI parity).
+  - macOS / Windows: `macos-dev-fast`, `windows-dev-fast`, `windows-tiles-sounds-x64`, `windows-tiles-sounds-x64-msvc` / `clang-cl`.
+- **Legacy CI files**: `Makefile` stays for existing CI matrix jobs (`matrix.yml`). Run `python3 tools/agent/sync_msvc_vcxproj.py` whenever CMake source lists change.
+- **Android**: run `./gradlew test` inside `android/` (see [Android Guide](../platforms/android.md)).
 
 ```sh
 # validation: cmake-configure
@@ -139,33 +139,34 @@ cmake --preset dev-headless && cmake --build --preset dev-headless
 cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
-See [Building CCB](../build/overview.md) and [Validation Quickstart](../validation/quickstart.md) for full details.
+---
+
+## 2. Four Architecture Layers (and Why They Exist)
+
+Dependencies flow **strictly downward** (`L3 → L2 → L1 → L0`). Lower layers stay clean so headless servers and fast unit tests compile and run without linking graphics libraries.
+
+| Layer | Paths | What belongs here | What breaks if violated |
+| --- | --- | --- | --- |
+| `L0` | `src/core/`, `src/protocol/` | Strong handles, `ChoiceSpec`, `DomainCommand`, schemas | Pulling in globals or UI breaks standalone tests |
+| `L1` | `src/sim/`, `src/domains/*/`, `src/activities/` | Deterministic rules (`WorldRuntime&`, `ContentDatabase&`, hook interfaces) | `g->`, `get_map()`, `get_avatar()`, blocking `uilist`/`popup`, or `std::thread` fail headless builds and gates |
+| `L2` | `src/scripting/`, `src/session/` | Lua bindings, `WorldSession`, replay, co-op bridge | Domains must not `#include "scripting/..."` or rules get tied to Lua |
+| `L3` | `src/legacy_frontends/` | Quarantined SDL3/ImGui/audio shells | Putting gameplay here locks it inside legacy UI |
+
+### Why simulation cannot open modal popups
+
+Multiplayer- and replay-reachable paths **must** return replayable `ChoiceSpec` / `ChoiceAnswer` through `CommandDispatcher` (`need_choice`). Calling blocking `uilist`/`popup` stalls headless runs and breaks replays. The legacy singleplayer bridge (`ccb::sim::prompts::*`) is ratchet-locked and may only shrink.
 
 ---
 
-## 2. 4-Layer Architecture Wall (`L0–L3`)
+## 3. Keep Files Small: Split Before Extending
 
-Dependencies flow strictly downward (`L3 -> L2 -> L1 -> L0`; see [Architecture Overview](../architecture/overview.md) and [Design Principles](../architecture/design-principles.md)):
+| Rule | Why | What to do instead |
+| --- | --- | --- |
+| **No new files in `src/` root** | Prevents returning to a cluttered root folder | Place new code in `src/domains/<domain>/`, `src/sim/`, or `src/activities/` |
+| **`.cpp <= 800L`, `.h <= 600L`, function `<= 120L`, nesting `<= 4`** | Giant files are hard to review and constantly conflict | Split cohesive helpers out **before** extending a `.cpp > 650L` or function `> 90L` |
+| **Favor composition over header bloat** | Editing `character.h`, `item.h`, or `map.h` rebuilds everything | Add focused helpers; `class avatar` is gone—use `PlayerSessionState` |
 
-| Layer | Paths | Core Responsibilities | Hard Bans |
-| --- | --- | --- | --- |
-| `L0` | `src/core/`, `src/protocol/` | Strong handles, `ChoiceSpec`, `ChoiceAnswer`, `DomainCommand`, `component_schema` | Zero gameplay globals, UI, or threads |
-| `L1` | `src/sim/`, `src/domains/*/`, `src/activities/` | `WorldRuntime&`, `ContentDatabase&`, `CommandDispatcher`, `ChoiceSession`, `IScriptHookRegistry`, `component_codec` | Zero `g->`, `get_map()`, `get_avatar()`, blocking UI (`U1=U2=U3=U5=0`), `std::thread`, or UI headers |
-| `L2` | `src/scripting/`, `src/session/` | Lua Platform v1 `sol2` bindings, `WorldSession`, replay, MP/Zeus/`dev_bridge` | `domains/` must never `#include "scripting/..."` |
-| `L3` | `src/legacy_frontends/` | Quarantined SDL3/ImGui/audio shells (`CURSES`/`ImTui` frozen/retired) | No new domain business logic in `legacy_frontends/` |
-
-### Non-Blocking Replayable Choices
-
-- All MP and replay-reachable simulation paths (`U4_mp_reachable = 0`) **must** use replayable `ChoiceSpec` / `ChoiceAnswer` via `CommandDispatcher` (`CommandResult::need_choice`).
-- Legacy singleplayer complex menus (`ccb::sim::prompts::*`) are a strictly monotonically decreasing transition bridge ratcheted in `ai/refactor/ratchet.json`; never add new call sites.
-
-### File, Function & Anti-Monolith Rules
-
-1. **Frozen `src/` root (`S1 <= 5`)**: Never add gameplay, UI, or Lua files directly under `src/`.
-2. **Size caps**: Modular `.cpp <= 800` lines (target `300–600`), `.h <= 600` lines; single functions `<= 120` lines, nesting depth `<= 4`.
-3. **Pre-Split Iron Law**: Before adding branches to any `.cpp > 650` lines or any function `> 90` lines, split a cohesive sub-responsibility into a helper or new `<domain>_*.cpp` unit **first**.
-4. **Composition over header bloat**: Do not fatten `character.h`, `item.h`, `map.h`, `vehicle.h`, or `npc.h`. `class avatar` is retired (`T1=T2=0`); player session state lives in `PlayerSessionState`.
-5. **Formatting**: Format **C++17** code with **AStyle 3.1**:
+Format C++17 code with **AStyle 3.1**:
 
 ```sh
 # validation: cpp-format
@@ -174,19 +175,17 @@ make astyle-check
 
 ---
 
-## 3. 3-Tier Fast Test Pyramid (`ai/test-matrix.yml`)
+## 4. Three-Tier Test Pyramid
 
-Verify at the fastest tier that proves the contract (see [Testing Strategy](../validation/testing.md) and [Save Subsystem](../cpp/save.md)):
+Start fast and widen only when needed:
 
-1. **Tier 1 — `tests/standalone/` (`< 3s`, zero data load)**: Pure `L0`/`L1` logic, `ChoiceSpec`, `component_codec`, `sim_link_probe`.
-2. **Tier 2 — `ccb_headless` & `.lua` tests (`0s` C++ rebuild for `.lua`)**: `--seed` / `--turns` / `--verify-only`, `tests/headless_cli_test.py`, `CATA_TEST_SUITE=lua`.
-3. **Tier 3 — `cata_test` / `cata_test-tiles`**: Restricted to core cross-domain integration probes and save round-trips (`<= 600` lines per test file; no brittle ASCII whitespace assertions).
+1. **Tier 1 — `tests/standalone/`** (`< 3s`, no game data): pure protocol types, codecs, and sim link boundary.
+2. **Tier 2 — `ccb_headless` & `.lua` tests** (`0s` C++ rebuild for Lua): seeded runs, replay (`tests/headless_cli_test.py`), and `CATA_TEST_SUITE=lua`.
+3. **Tier 3 — `cata_test` / `cata_test-tiles`**: core cross-domain integration and save round-trips (`<= 600L` per file; avoid brittle whitespace assertions).
 
 ---
 
-## 4. Fast Pre-Commit Gates
-
-Run the standard gates under `tools/agent/` before committing:
+## 5. Fast Pre-Commit Gates
 
 ```sh
 # validation: agent-context
@@ -196,39 +195,31 @@ python3 tools/agent/check_refactor_completion.py --wp
 python3 tools/agent/check_project_metadata.py
 ```
 
-Additional targeted gates:
+Targeted extras when relevant:
 
-- `python3 tools/agent/check_fast_gate.py` — `<3s` changed-file modular rule check.
-- `python3 tools/agent/check_sim_link_wall.py --link-probe` — confirms zero frontend symbol leakage from `ccb_sim` (`B0 = 0`).
-- `python3 tools/agent/check_docs_impact.py --changed-file <path>` — enforces `ai/docs-impact.yml` path-scoped rules.
-- `python3 tools/agent/sync_msvc_vcxproj.py --check` — confirms MSVC `.vcxproj` parity with CMake sources.
+- `python3 tools/agent/check_fast_gate.py` — `< 3s` check scoped to your edited files.
+- `python3 tools/agent/check_sim_link_wall.py --link-probe` — confirms `ccb_sim` leaks zero UI symbols.
+- `python3 tools/agent/check_docs_impact.py --changed-file <path>` — checks `ai/docs-impact.yml` requirements.
+- `python3 tools/agent/sync_msvc_vcxproj.py --check` — checks Windows MSVC project sync.
 
-> **Forbidden paths**: Never scan, read, index, modify, stage, or commit `obj-lua/` or `tests/obj-lua/`.
+> **Forbidden paths**: never scan, read, edit, or commit `obj-lua/` or `tests/obj-lua/`.
+
+<details>
+<summary>CI log decoder: what the gate metric codes mean</summary>
+
+- `U1=U2=U3=U5=0`: zero blocking popups in sim, domain, and activity code.
+- `U4_mp_reachable = 0`: zero blocking UI on multiplayer/replay-reachable paths.
+- `S1 <= 5`: `src/` root stays frozen against new files.
+- `T1=T2=0`: zero remaining `class avatar` singleton references.
+- `B0 = 0`: zero unresolved frontend/UI symbols leaking into `ccb_sim`.
+- `SOFT_TARGET_LINES`: recommended pre-split threshold for files/functions.
+
+</details>
 
 ---
 
-## 5. `Docs Impact` & Upstream Porting Rules
+## 6. Documentation Impact & Upstream Ports (CDDA / CBN)
 
-### `Docs Impact` (`ai/docs-impact.yml`)
-
-Fill all four PR template fields:
-
-- `Documentation impact`
-- `Related CCB-Docs PR`
-- `Affected documentation IDs`
-- `Generated reference impact`
-
-Required mappings reject `None`, `N/A`, or `TBD`. Prose belongs in `CCB-Docs` (see [Documentation Policy](documentation-policy.md))—do **not** add new prose under main-repo `doc/` (only `doc/cataclysm-tiles.6` and `doc/CHANGELOG_GUIDELINES.md` remain active).
-
-### Upstream Ports (`CDDA` / `CBN`)
-
-- **Never merge multi-thousand-line monoliths whole**: split additions into `< 800L` domain files first.
-- **Strip incompatible patterns**: remove `g->`, `get_map()`, `avatar`, modal `uilist`/`popup`, and EOC hooks in favor of `WorldRuntime&`, `ChoiceSpec`, and `Lua Platform v1`.
-- **Preserve provenance**: keep original authorship (`git` author or `Co-authored-by`) and record source repository, exact commit range, license, and intentional CCB divergences.
-
-### Pre-Submission Checklist
-
-1. Branch atomically from `master`; never hand-edit generated files (see `ai/generated-files.yml`).
-2. Name a real human `Responsible human` (see [Responsible human](responsible-human.md)).
-3. If adding translatable strings, follow [Localization & Crowdin Guide](localization.md).
-4. Report only commands actually run, exit statuses, and skipped scopes.
+- **Docs Impact fields**: fill `Documentation impact`, `Related CCB-Docs PR`, `Affected documentation IDs`, and `Generated reference impact`. Required paths in `ai/docs-impact.yml` cannot use `None`/`N/A`/`TBD`. Put new prose in `CCB-Docs`, never in `doc/` (only `doc/cataclysm-tiles.6` and `doc/CHANGELOG_GUIDELINES.md` remain active).
+- **Upstream ports**: never merge multi-thousand-line monoliths whole. Split into `< 800L` domain modules first, strip `g->`, `get_map()`, `avatar`, blocking popups, and EOC hooks, preserve attribution, and record source commit range, license, and intentional divergences.
+- **Final check**: no hand-edited generated files (`ai/generated-files.yml`), real `Responsible human`, follow [Localization rules](localization.md) for new strings, and report only commands actually run with exit codes.

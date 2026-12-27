@@ -37,7 +37,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 3c0c05ee43c16d1c8611a84a46db1db4bef445cab2b9dde0e4c23ba94e6036d2
+translation_source_fingerprint: bc91f6527f097e42b530554a0d3521bd63ac63f95926c3a139bcb14246fb5981
 prerequisites:
 - home
 depends_on:
@@ -78,41 +78,53 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.experienced-index%29%3A+&body=Document+ID%3A+getting-started.experienced-index%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Experienced Contributor Quick Index
+# Coming from CDDA / CBN? 6 Things That Are Different Here
 
-This page is for contributors already familiar with *Cataclysm*-family codebases who need CCB's exact architectural, scripting, build, test, and localization divergences.
+Already know *Cataclysm*? Skip the beginner guides—these six differences are all you need to orient yourself in CCB.
 
-## Six Core Divergences from Upstream
+## 1. EOC and Lua v5 are gone—use Lua Platform v1
 
-1. **EOC and Lua v5 are completely removed**: `effect_on_condition` and legacy `game.*` globals are gone. All dynamic behavior and new content use **Lua Platform v1** (`require("ccb")`, `*.data.lua` + `main.lua`).
-2. **4-Layer Unidirectional Engine (`L0–L3`)**: Root `src/` is frozen; gameplay systems live in `src/domains/<domain>/`, `src/sim/`, and `src/activities/`. Global `g->` access, monolithic `class avatar`, and blocking `uilist`/`popup` calls inside simulation code are banned.
-3. **`CMake + Ninja + CMakePresets.json` is the primary build authority**: Unified builds for `cataclysm-tiles` (SDL3 + ImGui), `ccb_headless` (pure UI-free sim), and `tests/standalone/`. Legacy `Makefile` stays only for existing `matrix.yml` CI jobs; `.vcxproj` stays synced via `tools/agent/sync_msvc_vcxproj.py`; `SDL2` is removed and `CURSES`/`ImTui` are frozen/retired.
-4. **3-Tier Test Pyramid**: `tests/standalone/` (`< 3s` fast unit tests) → `ccb_headless` (`--seed` deterministic replay & Lua tests) → `cata_test` / `cata_test-tiles` (core cross-domain integration probes only).
-5. **Crowdin + `CCB-Translations` 21-file split pipeline**: Legacy Transifex is retired. Translations sync automatically between [Crowdin](https://crowdin.com/project/cataclysm-cleanwater-bomb) and `CrimsonCrossBunker/CCB-Translations`; main-repo builds need zero secrets.
-6. **JSON is limited to engine config & fixtures**: Only UI/font/color/keybinding/geography configs and `TEST_DATA` fixtures remain JSON-authored; new gameplay data uses Lua Platform v1.
+JSON `effect_on_condition` and legacy `game.*` globals have been removed. New gameplay content and dynamic behavior go through **`require("ccb")`** (`*.data.lua` for static data, `main.lua` for logic).
 
-## Route by Task
+## 2. No `g->` or `avatar` singleton; new files live in `src/domains/`
 
-| Task Area | Authoritative Paths | Narrow Validation Gate |
+- `src/` root is frozen against new gameplay, UI, or Lua files. Put new code in `src/domains/<domain>/`, `src/sim/`, or `src/activities/`.
+- Simulation functions take explicit `WorldRuntime&` and `const ContentDatabase&` instead of reaching for `g->` or `get_map()`.
+- `class avatar` has been removed; player control/session state lives in `PlayerSessionState`.
+- Simulation code cannot pop up blocking `uilist`/`popup` menus. Multiplayer- and replay-reachable paths return replayable `ChoiceSpec` values.
+
+## 3. `CMake + Ninja + CMakePresets.json` is the main build
+
+Presets build `cataclysm-tiles` (SDL3 + ImGui), `ccb_headless` (no-UI sim), and `tests/standalone/`. Legacy `Makefile` only serves existing CI matrix jobs; `.vcxproj` stays synced via `tools/agent/sync_msvc_vcxproj.py`. SDL2 is removed and `CURSES`/`ImTui` are frozen/retired.
+
+## 4. Three-tier test pyramid
+
+`tests/standalone/` (`< 3s` pure logic) → `ccb_headless` (seeded replay and `.lua` tests) → `cata_test` / `cata_test-tiles` (core cross-domain integration and save/load round-trips).
+
+## 5. Localization uses Crowdin + `CCB-Translations` (21 split files)
+
+Transifex is retired. Translations live on [Crowdin](https://crowdin.com/project/cataclysm-cleanwater-bomb) and sync through `CCB-Translations` as 21 small `.pot` templates across 25 locales; main-repo builds need zero secrets.
+
+## 6. JSON is for config and test fixtures only
+
+UI layouts, fonts, colors, keybindings, region configs, and `TEST_DATA` fixtures still use JSON. New gameplay data and triggers belong in Lua Platform v1.
+
+---
+
+## Direct Lookup by Area
+
+| Area | Source / config paths | First check |
 | --- | --- | --- |
-| Lua Platform v1 API / bindings | `data/lua/types/ccb_platform_v1.d.lua`, `src/scripting/lua_platform/` | `python3 -m unittest discover -s tools/lua_api -p 'test_*.py'` |
-| Domain simulation & component codecs | `src/domains/<domain>/`, `src/sim/`, `src/protocol/` | `ctest --test-dir out/standalone`, `tools/agent/check_arch_boundaries.py --check` |
-| Non-blocking choices & UI budget | `src/protocol/`, `src/session/live_dialogue_session.*`, `ai/ui-blocking-budget.json` | `tools/agent/check_ui_blocking.py --check` |
-| Static `.data.lua` & bundled Mods | `data/mods/dda/`, `data/mods/Lua_First_Example/` | `cataclysm-tiles --check-mods <mod>`, `ccb_headless --verify-only` |
-| Localization extraction & splitting | `lang/update_pot.sh`, `lang/validate_pot.py`, `lang/split_pot.py` | `python3 lang/validate_pot.py`, `tools/lua_api/extract_translations.py` |
-| Android packaging & JNI | `android/` | `./gradlew test` (state ABI & variant for builds) |
-| CI / build presets / shaders | `CMakePresets.json`, `build-scripts/`, `.github/workflows/` | `cmake --list-presets`, `tools/agent/test_shader_cmake_graph.py` |
-| Agent metadata & anti-monolith gates | `ai/project-map.yml`, `ai/test-matrix.yml`, `tools/agent/` | `tools/agent/check_project_metadata.py`, `tools/agent/check_refactor_completion.py --wp` |
+| Lua API & C++ bindings | `data/lua/types/ccb_platform_v1.d.lua`, `src/scripting/lua_platform/` | `python3 -m unittest discover -s tools/lua_api -p 'test_*.py'` |
+| Domain logic & codecs | `src/domains/<domain>/`, `src/sim/`, `src/protocol/` | `ctest --test-dir out/standalone`, `check_arch_boundaries.py --check` |
+| Non-blocking choices | `src/protocol/`, `src/session/live_dialogue_session.*` | `check_ui_blocking.py --check` |
+| Static `.data.lua` & built-in Mods | `data/mods/dda/`, `data/mods/Lua_First_Example/` | `cataclysm-tiles --check-mods <mod>`, `ccb_headless --verify-only` |
+| Translation scripts | `lang/{update_pot.sh,validate_pot.py,split_pot.py}` | `python3 lang/validate_pot.py`, `extract_translations.py` |
+| Android build | `android/` | `./gradlew test` (note ABI and variant) |
+| CI presets & shaders | `CMakePresets.json`, `build-scripts/`, `.github/workflows/` | `cmake --list-presets`, `test_shader_cmake_graph.py` |
 
-Machine-readable routing lives in `ai/project-map.yml`; validation routing is in `ai/test-matrix.yml`; generated outputs are listed in `ai/generated-files.yml` (never hand-edit generated files).
+## Porting from CDDA / CBN: split first
 
-## Upstream Porting Rule (Anti-Monolith)
+Do not merge multi-thousand-line upstream files whole. Split them into **`< 800`-line** domain modules inside `src/domains/`, strip `g->` / `avatar` / `uilist` / EOC, keep original attribution and commit ranges, then run `check_arch_boundaries.py` and `check_ui_blocking.py`.
 
-When porting from upstream (CDDA/CBN), document source commit/PR, original authors, license, CCB conflicts, and intentional divergences, and check save compatibility, stable IDs, Lua Platform v1, multiplayer sessions, and desktop/Android parity. **Never merge multi-thousand-line monolith drops**: split additions into `< 800`-line `src/domains/` modules first, strip `g->`/`avatar`/`uilist`/EOC, and verify `check_arch_boundaries.py` and `check_ui_blocking.py`.
-
-## Before Submission
-
-- Name a real human GitHub account as `Responsible human`.
-- Separate executed commands, platform, results, and skipped checks accurately.
-- Complete `Documentation impact`, `Related CCB-Docs PR`, `Affected documentation IDs`, and `Generated reference impact`.
-- Ensure the diff contains no `obj-lua/`, local build caches, credentials, or machine-specific paths.
+> Before opening a PR: name a real `Responsible human`, list only commands you actually ran (plus skipped scopes), fill the documentation impact fields, and confirm `obj-lua/` is untouched.

@@ -49,7 +49,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f092b72a0dc1c3d4e0fbeaab94329d2117df0fd16e5ebfe6222facec4d1d1ea0
+translation_source_fingerprint: 7e424a21ddbe5963d28f577687933065d48004d47a7d803b08b8698e8e351dee
 prerequisites:
 - contributing.responsible-human
 depends_on:
@@ -106,31 +106,21 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.ai-assisted-development%29%3A+&body=Document+ID%3A+contributing.ai-assisted-development%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# AI 辅助开发
+# 让 AI 辅助开发 CCB（不违规的 3+1 步）
 
-CCB 接受 AI 辅助开发与自动化 PR，但代码评审的对象始终是**最终代码差异、可复现的自动化门禁证据以及人类责任归属**，而不是工具自述的把握程度。无需披露具体模型或提示词，但必须遵守反巨石架构边界与渐进式上下文规范。
-
-## 1. `Responsible human` 责任边界
-
-每个 PR 必须指定一名真实的 **`Responsible human`**（详见 [Responsible human 政策](responsible-human.md)）：
-
-- 理解修改意图、四层架构影响与兼容边界，亲自审阅最终 `git diff`（含派生文件）。
-- 对 PR 中声明的构建与测试结果负责，核对外部来源的许可证与署名。
-- 回答审阅问题并跟进合入。AI 工具与机器人不得批准自身 PR，也不能替代人类审阅边界。
+CCB 欢迎用 AI 帮忙写代码和提 PR。评审只看三件事：**最终 diff 干不干净、自动化门禁过没过、有没有真实人类背书**。不用披露具体模型或提示词，只要让 AI 别乱扫仓库、别写超长文件就行。
 
 ---
 
-## 2. 三级渐进式 Agent 上下文架构
+## 1. 动手前先喂给 AI 的 3 个文件
 
-为避免在大型 C++ 仓库中盲目扫描无关旧文件、`obj-lua/` 缓存或整站全文，CCB 采用按需展开的三级上下文模型：
+别让 AI 一上来遍历整个仓库（既浪费上下文，又容易翻到旧代码）。每次开任务只需给它三样东西：
 
-| 层级 | Token 预算 | 加载入口 | 禁止行为 |
-| --- | --- | --- | --- |
-| **Level 1：规则与路由** | `< 1k` tokens | 仓库根 `AGENTS.md` + 路径最近的嵌套 `AGENTS.md`（如 `src/AGENTS.md`）+ `ai/project-map.yml` / `ai/task-router.yml` | 禁止跳过目录规则或盲目遍历全仓 |
-| **Level 2：按需契约与文档块** | `< 2k` tokens | `data/lua/types/ccb_platform_v1.d.lua`（按符号定位）或按 `doc_id` 检索 `CCB-Docs` 的 `docs/llms.txt` 与 `docs/ai/docs-chunks.jsonl` | 禁止整文件灌入 `llms-full.txt` 或引用退役 `doc/` 正文 |
-| **Level 3：窄源切片与 `<3s` 门禁** | `< 800L` 文件窗口 | 用 `rg` 定位 `src/core/`、`src/protocol/`、`src/sim/`、`src/domains/<domain>/` 精确行窗，改后立即运行 `< 3s` 本地门禁与 `tests/standalone/` | 禁止整读巨石代码；严禁扫描或索引 `obj-lua/` 与 `tests/obj-lua/` |
+1. **根 `AGENTS.md` + 目标目录最近的嵌套 `AGENTS.md`**（告诉它四层边界和禁区，绝不能碰 `obj-lua/`）。
+2. **`ai/project-map.yml` 或 `ai/task-router.yml`**（快速定位该去哪个目录改）。
+3. **当前任务需要的窄切片**：改 Lua 就按符号查 `data/lua/types/ccb_platform_v1.d.lua`；查文档就按 `doc_id` 查 `docs/llms.txt` 与 `docs/ai/docs-chunks.jsonl`（别整份塞入 `llms-full.txt`）；改 C++ 用 `rg` 只读 `< 800` 行的相关函数窗。
 
-主仓库内置 `tools/agent/build_context_pack.py` 生成受控 token 预算的上下文包：
+也可以直接用内置脚本打包受控大小的上下文：
 
 ```sh
 python3 tools/agent/build_context_pack.py \
@@ -141,47 +131,32 @@ python3 tools/agent/build_context_pack.py \
 
 ---
 
-## 3. 决策树：新增功能、修改代码与上游移植
+## 2. 按改动类型走哪条路？
+
+**改玩法 / 加内容 / 写脚本** — 一律走 **Lua Platform v1**：
 
 ```text
-你的变更属于哪一类？
-├── 1. 新增游戏内容 / 玩法脚本 / Mod 能力
-│   └── 唯一入口：Lua Platform v1 (`require("ccb")`, `*.data.lua` + `main.lua`)
-│       ├── 核对 `data/lua/types/ccb_platform_v1.d.lua` 与 Mod API 字典
-│       └── 禁止新增 EOC (`effect_on_condition`)、`game.*` 或 Lua v5 兼容层
-├── 2. 新增 C++ 引擎机制 / 系统状态 / 协议
-│   ├── 跨层数据结构、强句柄或选择协议 ──▶ L0 (`src/core/`, `src/protocol/`)
-│   ├── 纯确定性模拟规则、状态或领域逻辑 ──▶ L1 (`src/sim/`, `src/domains/<domain>/`, `src/activities/`)
-│   │   ├── 状态传参：(WorldRuntime&, const ContentDatabase&)
-│   │   ├── 玩家控制：Character + PlayerSessionState / player_control_registry（禁止 avatar）
-│   │   ├── 交互输出：ChoiceSpec / ChoiceSession / CommandDispatcher（零 modal UI）
-│   │   └── 序列化与脚本回调：component_schema / component_codec + IScriptHookRegistry
-│   └── Lua 绑定 / 会话编排 / 图形前端 ────▶ L2 (`src/scripting/`, `src/session/`) 或 L3 (SDL3/ImGui)
-├── 3. 修改既有 C++ 文件或函数
-│   └── 预拆分铁律：目标 `.cpp > 650` 行或函数 `> 90` 行时
-│       ├── 先抽离高内聚子职责到独立 helper 或 `<domain>_*.cpp`
-│       └── 再新增分支（上限：.cpp<=800, .h<=600, 函数<=120, 嵌套<=4）
-└── 4. 从上游 (CDDA / CBN) 移植特性
-    └── 禁止整块合入数千行巨石 diff
-        ├── 先按职责拆分为 `< 800` 行领域文件
-        ├── 剥离 `g->` / `get_map()` / `avatar` / 阻塞 `uilist`/`popup` / EOC 钩子
-        └── 改写为 `WorldRuntime&`、`ChoiceSpec` 与 Lua Platform v1，保留原作者署名与 commit 范围
+新内容或玩法脚本
+├─ 核对 data/lua/types/ccb_platform_v1.d.lua 与 Mod API 字典
+└─ 禁止新增 EOC / game.* / Lua v5
 ```
+
+**改 C++ 引擎 / 修 Bug / 移植上游** — 按层放好、先拆再写：
+
+```text
+C++ 改动
+├─ 跨层协议/强句柄 -> L0 (src/core/, src/protocol/)
+├─ 模拟规则/领域逻辑 -> L1 (src/sim/, src/domains/, src/activities/)
+├─ Lua 绑定/会话 -> L2 (src/scripting/, src/session/)
+└─ 窗口/音频外壳 -> L3 (src/legacy_frontends/)
+```
+
+- **预拆分**：目标 `.cpp > 650` 行或函数 `> 90` 行时，先拆 helper 再加新分支（上限 `.cpp <= 800`、`.h <= 600`、函数 `<= 120`、嵌套 `<= 4`）。
+- **移植上游（CDDA / CBN）**：不要整块贴几千行文件，先拆小并剥离 `g->`、`get_map()`、`avatar`、阻塞弹窗和 EOC，保留原作者署名和来源 commit 范围。
 
 ---
 
-## 4. `tools/agent/` 自动化门禁
-
-| 检查脚本 | 职责与硬性约束 | 关键参数 |
-| --- | --- | --- |
-| `check_arch_boundaries.py` | 强制 `L0–L3` 单向依赖、`src/` 根目录冻结、模块化 `.cpp` 行数上限，禁止 `L0/L1` 出现 `SDL3`/`curses`/`imgui`/`std::thread`/`g->`/`uilist` | `--check` / `--strict-target` |
-| `check_sim_link_wall.py` | 检查 `ccb_sim` 是否存在指向 `legacy_frontends` 或外部 UI 库的未解析符号（`B0 = 0`） | `--obj-dir` / `--link-probe` |
-| `check_ui_blocking.py` | 依据 `ai/ui-blocking-budget.json` 审计模拟/领域/Activity 阻塞弹窗（`U1=U2=U3=U5=0`） | `--check` / `--json` |
-| `check_include_hygiene.py` | 封装 `clang-include-cleaner`，保护条件编译宏头文件 | `--manifest-only` / `--check` |
-| `function_metrics.py` | 统计函数长度、圈复杂度、`item` 方法配额与调用图指标 | `--files` / `--json` |
-| `check_refactor_completion.py` | 统一棘轮与验收门禁 | `--wp` / `--phase N` / `--final` |
-| `check_docs_impact.py` | 校验 PR `Responsible human` 与分级文档影响字段（`ai/docs-impact.yml`） | `--check-pr-body` |
-| `check_fast_gate.py` | 针对改动文件的 `<3s` 模块化快检 | — |
+## 3. 改完必跑的 1 串本地检查
 
 ```sh
 # validation: agent-context
@@ -192,10 +167,13 @@ python3 tools/agent/check_refactor_completion.py --wp
 python3 -m unittest discover -s tools/agent -p 'test_*.py'
 ```
 
+其他常用定向脚本：`check_sim_link_wall.py --link-probe`（检查模拟库有没有误连界面库）、`check_include_hygiene.py`（检查头文件冗余）、`function_metrics.py`（检查函数长度与复杂度）、`check_docs_impact.py --check-pr-body`（检查 PR 文档影响字段）、`check_fast_gate.py`（不到 3 秒检查改动文件）。
+
 ---
 
-## 5. 构建、测试与证据标准
+## 4. 人类把关底线
 
-- **构建体系**：`CMake + Ninja + CMakePresets.json` 为主（见 [构建概览](../build/overview.md) 与 [核心开发指南](core-dev-guide.md)）；`Makefile` 仅保留既有 CI 矩阵，`.vcxproj` 通过 `sync_msvc_vcxproj.py` 同步，`CURSES`/`ImTui` 已冻结退役。
-- **三层测试金字塔**（见 [测试策略](../validation/testing.md)）：`tests/standalone/`（`< 3s`）→ `ccb_headless` & `.lua` → `cata_test` / `cata_test-tiles`（核心集成）。
-- **证据红线**：严禁编造 API 名称、路径、命令或测试通过结论；报告必须列出实际运行的命令与退出码。依据 [文档政策](documentation-policy.md)，新开发者散文维护在 `CCB-Docs`，不得写入主仓 `doc/`。
+- 每个 PR 必须填真实人类 **`Responsible human`**（见 [Responsible human 政策](responsible-human.md)），AI 工具不能替代审阅或自批 PR。
+- 严禁编造 API 名称、路径或测试结果；只报实际跑过的命令、退出码和跳过项。
+- 新说明性文档写在 `CCB-Docs`，不要写进主仓 `doc/`（见 [文档政策](documentation-policy.md)）。
+- 构建主入口是 `CMake + Ninja + CMakePresets.json`，测试按三层金字塔从小到大跑（见 [核心开发指南](core-dev-guide.md) 与 [测试策略](../validation/testing.md)）。

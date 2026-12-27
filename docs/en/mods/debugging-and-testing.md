@@ -43,7 +43,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5add32416cf214a28820b3748916039316f8515dea33c92456e5e38d77de5067
+translation_source_fingerprint: 693f976d3e976ece3ff0f4522a8beaf027d2dd13cc9674ff2106bb45657edd13
 prerequisites:
 - mods.dialogue-and-mapgen
 depends_on: []
@@ -134,6 +134,43 @@ Pick how loud error alerts should be via the **Notify** dropdown in `Lua Errors`
 | `silent` (also accepts `record_only`) | Record only | Quietly records into `Lua Errors` |
 
 Windowless runs (`ccb_headless`) and automated tests never pause on error popups.
+
+### Troubleshooting Example 1: Plural Text Passed to `description`
+
+If loading fails with this message (from `item_builders.cpp`), `plural_text` was passed to `description`, which only accepts singular text:
+
+```text
+item description does not accept plural text
+```
+
+Swap it to `ccb.content.text(...)`:
+
+```lua
+local charm = ccb.content.Item {
+    id = "my_first_charm",
+    -- Do not pass plural_text here
+    description = ccb.content.text("Your very first item, built with Lua."),
+}
+```
+
+### Troubleshooting Example 2: Reusing a Stale `GameHandle`
+
+If you cache a character handle in a global variable and reuse it after reloading or switching worlds, CCB returns a `stale_world` error (from `lua_platform_handle.cpp`):
+
+```text
+stale_world: GameHandle belongs to a different world generation
+```
+
+Always fetch the live handle inside the callback and check `is_valid()` first:
+
+```lua
+local ccb = require("ccb")
+local avatar = ccb.services.handles.avatar()
+if not avatar or not avatar:is_valid() then
+    return
+end
+ccb.services.characters.heal_all(avatar, 5)
+```
 
 ## 3. Hot Reload Without Restarting
 

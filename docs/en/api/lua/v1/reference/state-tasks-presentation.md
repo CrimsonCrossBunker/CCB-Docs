@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 11effd71a78d4ced5d4fe9c67080cc394856df57d16fe04d3b75d58f854a2dc2
+translation_source_fingerprint: 46cfeebfa2caac6df6a0ef0af629025f693f6971b846141fd231feabbf0c0359
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -89,30 +89,85 @@ Three essentials for interactive Mods: saving data across saves (`ccb.state`), s
 <!-- ccb-lua-class:CcbPlatformState -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13150</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13150)
 
+Data structure for ccb platform state.
+
 **Fields (2):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>character</code> | <code>CcbPlatformStateScope</code> | none |
-| <code>world</code> | <code>CcbPlatformStateScope</code> | none |
+| <code>character</code> | <code>CcbPlatformStateScope</code> | Configuration field for character. |
+| <code>world</code> | <code>CcbPlatformStateScope</code> | Configuration field for world. |
 
 ### CcbPlatformStateScope
 
 <!-- ccb-lua-class:CcbPlatformStateScope -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13131</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13131)
 
+Data structure for ccb platform state scope.
+
 **Functions & Methods (3):**
 
-| Signature | Parameters | Returns | Description |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbPlatformStateScope.get --><code>CcbPlatformStateScope.get(key, fallback)</code> | <code>key</code>: <code>string</code><br><code>fallback?</code>: <code>boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]</code> | <code>boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&#124;nil</code> | none |
-| <!-- ccb-lua-function:CcbPlatformStateScope.keys --><code>CcbPlatformStateScope.keys(after_key, requested_limit)</code> | <code>after_key?</code>: <code>string</code> — Exclusive bytewise cursor, not required to identify an existing key.<br><code>requested_limit?</code>: <code>integer</code> — 1..200; defaults to 20. | <code>CcbPlatformStateKeyPage</code> | Read-only discovery for this Mod's selected scope after world_ready. Each call observes current state; restart pagination if keys change between calls. |
-| <!-- ccb-lua-function:CcbPlatformStateScope.set --><code>CcbPlatformStateScope.set(key, value)</code> | <code>key</code>: <code>string</code><br><code>value</code>: <code>boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&#124;nil</code> | <code>nil</code> | none |
+<!-- ccb-lua-function:CcbPlatformStateScope.get -->
+#### `CcbPlatformStateScope.get(key, fallback)` {#ccbplatformstatescope-get}
+
+Perform the get operation on `CcbPlatformStateScope`.
+
+- **Parameters**
+  - `key` (`string`, **required**): Value for key.
+  - `fallback` (`boolean|integer|number|string|NullValue|TripointCoord|any[]`, optional): Value for fallback.
+- **Returns**
+  - `boolean|integer|number|string|NullValue|TripointCoord|any[]|nil`
+- **Example** (Read a saved key with a fallback)
+
+  ```lua
+  local ccb = require("ccb")
+  local count = ccb.state.character.get("my_mod.crafts", 0)
+  ```
+
+<!-- ccb-lua-function:CcbPlatformStateScope.keys -->
+#### `CcbPlatformStateScope.keys(after_key, requested_limit)` {#ccbplatformstatescope-keys}
+
+Read-only discovery for this Mod's selected scope after world_ready. Each call observes current state; restart pagination if keys change between calls.
+
+- **Parameters**
+  - `after_key` (`string`, optional): Exclusive bytewise cursor, not required to identify an existing key.
+  - `requested_limit` (`integer`, optional): 1..200; defaults to 20.
+- **Returns**
+  - `CcbPlatformStateKeyPage`
+- **Example** (List saved keys page by page)
+
+  ```lua
+  local ccb = require("ccb")
+  local page = ccb.state.character.keys(nil, 50)
+  for _, key in ipairs(page.items) do
+      ccb.services.message(key)
+  end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformStateScope.set -->
+#### `CcbPlatformStateScope.set(key, value)` {#ccbplatformstatescope-set}
+
+Perform the set operation on `CcbPlatformStateScope`.
+
+- **Parameters**
+  - `key` (`string`, **required**): Value for key.
+  - `value` (`boolean|integer|number|string|NullValue|TripointCoord|any[]|nil`, **required**): Value for value.
+- **Returns**
+  - Nothing (side-effect only)
+- **Example** (Write a persistent counter)
+
+  ```lua
+  local ccb = require("ccb")
+  ccb.state.world.set("my_mod.counter", 1)
+  ccb.state.world.set("my_mod.obsolete", nil) -- 传 nil 会删除该键
+  ```
 
 ### CcbPlatformStateKeyPage
 
 <!-- ccb-lua-class:CcbPlatformStateKeyPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13122</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13122)
+
+Data structure for ccb platform state key page.
 
 **Fields (7):**
 
@@ -131,38 +186,180 @@ Three essentials for interactive Mods: saving data across saves (`ccb.state`), s
 <!-- ccb-lua-class:CcbPlatformTasks -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13215</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13215)
 
+Data structure for ccb platform tasks.
+
 **Functions & Methods (11):**
 
-| Signature | Parameters | Returns | Description |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbPlatformTasks.after --><code>CcbPlatformTasks.after(turns, handler_id, payload, payload_version, scope, actor, participants)</code> | <code>turns</code>: <code>integer</code> — Non-negative delay in game turns.<br><code>handler_id</code>: <code>string</code><br><code>payload?</code>: <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> — Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored.<br><code>payload_version?</code>: <code>integer</code><br><code>scope?</code>: <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code><br><code>actor?</code>: <code>GameHandle</code> — Exact live Character, Item, Monster, or Vehicle handle; only the stable actor identity is persisted and the live handle is callback-transient.<br><code>participants?</code>: <code>table&lt;string, GameHandle&gt;</code> — Optional required participant handles keyed by unique role names; at most 4 participants. Role names must match ASCII `[A-Za-z_][A-Za-z0-9_]{0,31}`. | <code>integer</code> — task_id | none |
-| <!-- ccb-lua-function:CcbPlatformTasks.after_avatar_turn --><code>CcbPlatformTasks.after_avatar_turn(turns, handler_id)</code> | <code>turns</code>: <code>integer</code> — Signed delay in turns, within the game calendar.<br><code>handler_id</code>: <code>string</code> — Registered named handler. | <code>nil</code> | Append a saved callback to the shared avatar-turn queue, after local character tasks. Each call adds an independent entry; an already-due callback runs on the next queue pass. The callback receives the current avatar as character and the original absolute due_turn. |
-| <!-- ccb-lua-function:CcbPlatformTasks.after_character_turn --><code>CcbPlatformTasks.after_character_turn(character, turns, handler_id, data)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>turns</code>: <code>integer</code> — Signed delay in turns whose absolute due turn fits the game calendar. Past due turns are retained without clamping.<br><code>handler_id</code>: <code>string</code> — Registered handler with payload fields `character` and `due_turn`.<br><code>data?</code>: <code>table&lt;string,boolean&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> — Copied saved callback data, returned as payload.data. Each value uses the saved-value bridge's 512-node, eight-level array and 8192-byte string bounds. Boolean and integer types, explicit NullValue slots and absolute map-square coordinates are preserved; live handles and functions are rejected. | <code>nil</code> | Schedule a saved callback on the Character's own turn. The callback receives the exact Character and its original absolute due turn. A callback queued during a turn pass for the current or a past turn runs on the next pass, including nested queue dispatch. |
-| <!-- ccb-lua-function:CcbPlatformTasks.cancel --><code>CcbPlatformTasks.cancel(task_id)</code> | <code>task_id</code>: <code>integer</code> | <code>boolean</code> — cancelled | Cancels a pending task, including one due this turn whose callback has not started. |
-| <!-- ccb-lua-function:CcbPlatformTasks.ensure_avatar_turn --><code>CcbPlatformTasks.ensure_avatar_turn(turns, handler_id)</code> | <code>turns</code>: <code>integer</code> — Signed delay in turns, within the game calendar.<br><code>handler_id</code>: <code>string</code> — Registered handler receiving the current avatar as character and the absolute due_turn. | <code>nil</code> | Keep one saved callback per Mod and handler on the avatar turn, after their local tasks. An existing callback keeps its deadline. An already-due callback runs on the next global queue pass. |
-| <!-- ccb-lua-function:CcbPlatformTasks.every --><code>CcbPlatformTasks.every(interval_turns, handler_id, payload, payload_version, scope, actor, participants)</code> | <code>interval_turns</code>: <code>integer</code><br><code>handler_id</code>: <code>string</code><br><code>payload?</code>: <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> — Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored.<br><code>payload_version?</code>: <code>integer</code><br><code>scope?</code>: <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code><br><code>actor?</code>: <code>GameHandle</code> — Exact live Character, Item, Monster, or Vehicle handle; only the stable actor identity is persisted and the live handle is callback-transient.<br><code>participants?</code>: <code>table&lt;string, GameHandle&gt;</code> — Optional required participant handles keyed by unique role names; at most 4 participants. Role names must match ASCII `[A-Za-z_][A-Za-z0-9_]{0,31}`. | <code>integer</code> — task_id | none |
-| <!-- ccb-lua-function:CcbPlatformTasks.get --><code>CcbPlatformTasks.get(id)</code> | <code>id</code>: <code>integer</code> | <code>CcbPlatformTaskSnapshot&#124;nil</code> | none |
-| <!-- ccb-lua-function:CcbPlatformTasks.has_avatar_turn --><code>CcbPlatformTasks.has_avatar_turn(handler_id)</code> | <code>handler_id</code>: <code>string</code> | <code>boolean</code> | Check whether this Mod already has the named callback on the avatar turn queue. |
-| <!-- ccb-lua-function:CcbPlatformTasks.has_character_turn --><code>CcbPlatformTasks.has_character_turn(character, handler_id)</code> | <code>character</code>: <code>GameHandle</code> — Exact live Character.<br><code>handler_id</code>: <code>string</code> — Named handler whose queued entries are queried. | <code>boolean</code> — queued | Inspect this Mod's saved queue on the exact Character, including tasks restored from a save. Does not search other characters or the shared avatar queue; it does not enqueue or consume a task. |
-| <!-- ccb-lua-function:CcbPlatformTasks.list --><code>CcbPlatformTasks.list(handler_id, scope, requested_limit)</code> | <code>handler_id?</code>: <code>string</code><br><code>scope?</code>: <code>string</code><br><code>requested_limit?</code>: <code>integer</code> | <code>CcbPlatformTaskPage</code> | none |
-| <!-- ccb-lua-function:CcbPlatformTasks.next --><code>CcbPlatformTasks.next(handler_id, scope)</code> | <code>handler_id</code>: <code>string</code><br><code>scope?</code>: <code>string</code> | <code>CcbPlatformTaskSnapshot&#124;nil</code> | none |
+<!-- ccb-lua-function:CcbPlatformTasks.after -->
+#### `ccb.tasks.after(turns, handler_id, payload, payload_version, scope, actor, participants)` {#ccbplatformtasks-after}
+
+Perform the after operation on `CcbPlatformTasks`.
+
+- **Parameters**
+  - `turns` (`integer`, **required**): Non-negative delay in game turns.
+  - `handler_id` (`string`, **required**): Value for handler id.
+  - `payload` (`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`, optional): Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored.
+  - `payload_version` (`integer`, optional): Value for payload version.
+  - `scope` (`'character'|'world'`, optional): Value for scope.
+  - `actor` (`GameHandle`, optional): Exact live Character, Item, Monster, or Vehicle handle; only the stable actor identity is persisted and the live handle is callback-transient.
+  - `participants` (`table<string, GameHandle>`, optional): Optional required participant handles keyed by unique role names; at most 4 participants. Role names must match ASCII `[A-Za-z_][A-Za-z0-9_]{0,31}`.
+- **Returns**
+  - `integer`: task_id
+- **Example** (Run a callback 10 turns later)
+
+  ```lua
+  local ccb = require("ccb")
+  local avatar = ccb.services.handles.avatar()
+  if avatar:is_valid() then
+      local task_id = ccb.tasks.after(10, "my_timer_done", { step = 1 }, 1, "character", avatar)
+  end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformTasks.after_avatar_turn -->
+#### `ccb.tasks.after_avatar_turn(turns, handler_id)` {#ccbplatformtasks-after_avatar_turn}
+
+Append a saved callback to the shared avatar-turn queue, after local character tasks. Each call adds an independent entry; an already-due callback runs on the next queue pass. The callback receives the current avatar as character and the original absolute due_turn.
+
+- **Parameters**
+  - `turns` (`integer`, **required**): Signed delay in turns, within the game calendar.
+  - `handler_id` (`string`, **required**): Registered named handler.
+- **Returns**
+  - Nothing (side-effect only)
+
+<!-- ccb-lua-function:CcbPlatformTasks.after_character_turn -->
+#### `ccb.tasks.after_character_turn(character, turns, handler_id, data)` {#ccbplatformtasks-after_character_turn}
+
+Schedule a saved callback on the Character's own turn. The callback receives the exact Character and its original absolute due turn. A callback queued during a turn pass for the current or a past turn runs on the next pass, including nested queue dispatch.
+
+- **Parameters**
+  - `character` (`GameHandle`, **required**): Exact live Character.
+  - `turns` (`integer`, **required**): Signed delay in turns whose absolute due turn fits the game calendar. Past due turns are retained without clamping.
+  - `handler_id` (`string`, **required**): Registered handler with payload fields `character` and `due_turn`.
+  - `data` (`table<string,boolean|number|string|NullValue|TripointCoord|any[]>`, optional): Copied saved callback data, returned as payload.data. Each value uses the saved-value bridge's 512-node, eight-level array and 8192-byte string bounds. Boolean and integer types, explicit NullValue slots and absolute map-square coordinates are preserved; live handles and functions are rejected.
+- **Returns**
+  - Nothing (side-effect only)
+
+<!-- ccb-lua-function:CcbPlatformTasks.cancel -->
+#### `ccb.tasks.cancel(task_id)` {#ccbplatformtasks-cancel}
+
+Cancels a pending task, including one due this turn whose callback has not started.
+
+- **Parameters**
+  - `task_id` (`integer`, **required**): Value for task id.
+- **Returns**
+  - `boolean`: cancelled
+- **Example** (Cancel a scheduled task)
+
+  ```lua
+  local ccb = require("ccb")
+  local removed = ccb.tasks.cancel(task_id)
+  ```
+
+<!-- ccb-lua-function:CcbPlatformTasks.ensure_avatar_turn -->
+#### `ccb.tasks.ensure_avatar_turn(turns, handler_id)` {#ccbplatformtasks-ensure_avatar_turn}
+
+Keep one saved callback per Mod and handler on the avatar turn, after their local tasks. An existing callback keeps its deadline. An already-due callback runs on the next global queue pass.
+
+- **Parameters**
+  - `turns` (`integer`, **required**): Signed delay in turns, within the game calendar.
+  - `handler_id` (`string`, **required**): Registered handler receiving the current avatar as character and the absolute due_turn.
+- **Returns**
+  - Nothing (side-effect only)
+
+<!-- ccb-lua-function:CcbPlatformTasks.every -->
+#### `ccb.tasks.every(interval_turns, handler_id, payload, payload_version, scope, actor, participants)` {#ccbplatformtasks-every}
+
+Perform the every operation on `CcbPlatformTasks`.
+
+- **Parameters**
+  - `interval_turns` (`integer`, **required**): Value for interval turns.
+  - `handler_id` (`string`, **required**): Value for handler id.
+  - `payload` (`table<string, boolean|integer|number|string|NullValue|TripointCoord|any[]>`, optional): Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored.
+  - `payload_version` (`integer`, optional): Value for payload version.
+  - `scope` (`'character'|'world'`, optional): Value for scope.
+  - `actor` (`GameHandle`, optional): Exact live Character, Item, Monster, or Vehicle handle; only the stable actor identity is persisted and the live handle is callback-transient.
+  - `participants` (`table<string, GameHandle>`, optional): Optional required participant handles keyed by unique role names; at most 4 participants. Role names must match ASCII `[A-Za-z_][A-Za-z0-9_]{0,31}`.
+- **Returns**
+  - `integer`: task_id
+- **Example** (Repeat a callback every 30 turns)
+
+  ```lua
+  local ccb = require("ccb")
+  local task_id = ccb.tasks.every(30, "my_periodic_tick", {}, 1, "world")
+  ```
+
+<!-- ccb-lua-function:CcbPlatformTasks.get -->
+#### `ccb.tasks.get(id)` {#ccbplatformtasks-get}
+
+Perform the get operation on `CcbPlatformTasks`.
+
+- **Parameters**
+  - `id` (`integer`, **required**): Value for id.
+- **Returns**
+  - `CcbPlatformTaskSnapshot|nil`
+
+<!-- ccb-lua-function:CcbPlatformTasks.has_avatar_turn -->
+#### `ccb.tasks.has_avatar_turn(handler_id)` {#ccbplatformtasks-has_avatar_turn}
+
+Check whether this Mod already has the named callback on the avatar turn queue.
+
+- **Parameters**
+  - `handler_id` (`string`, **required**): Value for handler id.
+- **Returns**
+  - `boolean`
+
+<!-- ccb-lua-function:CcbPlatformTasks.has_character_turn -->
+#### `ccb.tasks.has_character_turn(character, handler_id)` {#ccbplatformtasks-has_character_turn}
+
+Inspect this Mod's saved queue on the exact Character, including tasks restored from a save. Does not search other characters or the shared avatar queue; it does not enqueue or consume a task.
+
+- **Parameters**
+  - `character` (`GameHandle`, **required**): Exact live Character.
+  - `handler_id` (`string`, **required**): Named handler whose queued entries are queried.
+- **Returns**
+  - `boolean`: queued
+
+<!-- ccb-lua-function:CcbPlatformTasks.list -->
+#### `ccb.tasks.list(handler_id, scope, requested_limit)` {#ccbplatformtasks-list}
+
+Perform the list operation on `CcbPlatformTasks`.
+
+- **Parameters**
+  - `handler_id` (`string`, optional): Value for handler id.
+  - `scope` (`string`, optional): Value for scope.
+  - `requested_limit` (`integer`, optional): Value for requested limit.
+- **Returns**
+  - `CcbPlatformTaskPage`
+
+<!-- ccb-lua-function:CcbPlatformTasks.next -->
+#### `ccb.tasks.next(handler_id, scope)` {#ccbplatformtasks-next}
+
+Perform the next operation on `CcbPlatformTasks`.
+
+- **Parameters**
+  - `handler_id` (`string`, **required**): Value for handler id.
+  - `scope` (`string`, optional): Value for scope.
+- **Returns**
+  - `CcbPlatformTaskSnapshot|nil`
 
 ### PlatformTaskPayload
 
 <!-- ccb-lua-class:PlatformTaskPayload -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13154</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13154)
 
+Data structure for platform task payload.
+
 **Fields (17):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>integer</code> | none |
-| <code>due_turn</code> | <code>integer</code> | none |
-| <code>overdue_turns</code> | <code>integer</code> | none |
-| <code>recurring</code> | <code>boolean</code> | none |
-| <code>interval_turns</code> | <code>integer</code> | none |
-| <code>next_due_turn?</code> | <code>integer</code> | none |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | none |
+| <code>id</code> | <code>integer</code> | Numeric value for id. |
+| <code>due_turn</code> | <code>integer</code> | Numeric value for due turn. |
+| <code>overdue_turns</code> | <code>integer</code> | Numeric value for overdue turns. |
+| <code>recurring</code> | <code>boolean</code> | Boolean flag for recurring. |
+| <code>interval_turns</code> | <code>integer</code> | Numeric value for interval turns. |
+| <code>next_due_turn?</code> | <code>integer</code> | Numeric value for next due turn. |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | Configuration field for owner. |
 | <code>owner_mod_id</code> | <code>string</code> | Exact owning Platform Mod id. |
 | <code>actor?</code> | <code>GameHandle</code> | Transient callback-only exact live Character, Item, Monster, or Vehicle handle; never persisted in the payload. |
 | <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Transient callback-only actor kind; nil when there is no actor. |
@@ -171,7 +368,7 @@ Three essentials for interactive Mods: saving data across saves (`ccb.state`), s
 | <code>actor_monster_uid?</code> | <code>integer</code> | Transient callback-only stable Monster uid; nil for a Character, Item, Vehicle, or absent actor. |
 | <code>actor_vehicle_uid?</code> | <code>integer</code> | Transient callback-only stable Vehicle uid; nil for a Character, Item, Monster, or absent actor. |
 | <code>participants</code> | <code>table&lt;string, GameHandle&gt;</code> | Transient callback-only exact live required participant handles keyed by role; never persisted in the payload. |
-| <code>payload_version</code> | <code>integer</code> | none |
+| <code>payload_version</code> | <code>integer</code> | Numeric value for payload version. |
 | <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | Persistent scalar or dense-array payload; live GameHandle values are rejected and never stored. |
 
 ### PlatformTaskMigration
@@ -179,15 +376,17 @@ Three essentials for interactive Mods: saving data across saves (`ccb.state`), s
 <!-- ccb-lua-class:PlatformTaskMigration -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13105</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13105)
 
+Data structure for platform task migration.
+
 **Fields (5):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>task_id</code> | <code>integer</code> | none |
-| <code>handler_id</code> | <code>string</code> | none |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | none |
-| <code>from_version</code> | <code>integer</code> | none |
-| <code>to_version</code> | <code>integer</code> | none |
+| <code>task_id</code> | <code>integer</code> | Numeric value for task id. |
+| <code>handler_id</code> | <code>string</code> | String or ID for handler id. |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | Configuration field for owner. |
+| <code>from_version</code> | <code>integer</code> | Numeric value for from version. |
+| <code>to_version</code> | <code>integer</code> | Numeric value for to version. |
 
 ### CcbPlatformTaskSnapshot
 
@@ -200,14 +399,14 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>id</code> | <code>integer</code> | none |
-| <code>handler</code> | <code>string</code> | none |
-| <code>due_turn</code> | <code>integer</code> | none |
-| <code>remaining_turns</code> | <code>integer</code> | none |
-| <code>overdue_turns</code> | <code>integer</code> | none |
-| <code>recurring</code> | <code>boolean</code> | none |
-| <code>interval_turns</code> | <code>integer</code> | none |
-| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | none |
+| <code>id</code> | <code>integer</code> | Numeric value for id. |
+| <code>handler</code> | <code>string</code> | String or ID for handler. |
+| <code>due_turn</code> | <code>integer</code> | Numeric value for due turn. |
+| <code>remaining_turns</code> | <code>integer</code> | Numeric value for remaining turns. |
+| <code>overdue_turns</code> | <code>integer</code> | Numeric value for overdue turns. |
+| <code>recurring</code> | <code>boolean</code> | Boolean flag for recurring. |
+| <code>interval_turns</code> | <code>integer</code> | Numeric value for interval turns. |
+| <code>owner</code> | <code>&#x27;character&#x27;&#124;&#x27;world&#x27;</code> | Configuration field for owner. |
 | <code>owner_mod_id</code> | <code>string</code> | Exact owning Platform Mod id. |
 | <code>actor_kind?</code> | <code>&#x27;character&#x27;&#124;&#x27;item&#x27;&#124;&#x27;monster&#x27;&#124;&#x27;vehicle&#x27;</code> | Actor identity kind; nil when there is no actor. |
 | <code>actor_character_id?</code> | <code>integer</code> | Stable Character id; nil unless actor_kind is 'character'. |
@@ -218,30 +417,34 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 | <code>actor_vehicle_uid?</code> | <code>integer</code> | Stable Vehicle uid; nil unless actor_kind is 'vehicle'. |
 | <code>actor_vehicle_pending</code> | <code>boolean</code> | True when a Vehicle actor is absent from the loaded map lookup; the task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
 | <code>participants</code> | <code>table&lt;string, CcbPlatformTaskParticipantDescriptor&gt;</code> | Required participant descriptors keyed by validated role name; if any participant is pending, the whole task retries after 3600 turns without invoking its handler or scheduling its next recurring cycle. |
-| <code>payload_version</code> | <code>integer</code> | none |
-| <code>handler_available</code> | <code>boolean</code> | none |
-| <code>payload_current</code> | <code>boolean</code> | none |
-| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | none |
+| <code>payload_version</code> | <code>integer</code> | Numeric value for payload version. |
+| <code>handler_available</code> | <code>boolean</code> | Boolean flag for handler available. |
+| <code>payload_current</code> | <code>boolean</code> | Boolean flag for payload current. |
+| <code>payload</code> | <code>table&lt;string, boolean&#124;integer&#124;number&#124;string&#124;NullValue&#124;TripointCoord&#124;any[]&gt;</code> | Mapping table for payload. |
 
 ### CcbPlatformTaskPage
 
 <!-- ccb-lua-class:CcbPlatformTaskPage -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13206</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13206)
 
+Data structure for ccb platform task page.
+
 **Fields (5):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>items</code> | <code>CcbPlatformTaskSnapshot[]</code> | none |
-| <code>total</code> | <code>integer</code> | none |
-| <code>returned</code> | <code>integer</code> | none |
-| <code>limit</code> | <code>integer</code> | none |
-| <code>truncated</code> | <code>boolean</code> | none |
+| <code>items</code> | <code>CcbPlatformTaskSnapshot[]</code> | Array list for items. |
+| <code>total</code> | <code>integer</code> | Numeric value for total. |
+| <code>returned</code> | <code>integer</code> | Numeric value for returned. |
+| <code>limit</code> | <code>integer</code> | Numeric value for limit. |
+| <code>truncated</code> | <code>boolean</code> | Boolean flag for truncated. |
 
 ### CcbPlatformTaskParticipantDescriptor
 
 <!-- ccb-lua-class:CcbPlatformTaskParticipantDescriptor -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13173</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13173)
+
+Data structure for ccb platform task participant descriptor.
 
 **Fields (6):**
 
@@ -259,24 +462,146 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 <!-- ccb-lua-class:CcbPlatformPresentation -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13368</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13368)
 
+Data structure for ccb platform presentation.
+
 **Functions & Methods (9):**
 
-| Signature | Parameters | Returns | Description |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbPlatformPresentation.canvas --><code>CcbPlatformPresentation.canvas(options, draw)</code> | <code>options</code>: <code>PlatformCanvasOptions</code><br><code>draw</code>: <code>fun(context: PlatformCanvasContext)</code> — Frame-local drawing and interaction callback; do not retain the context. | <code>boolean</code> — available False without a graphical renderer; the callback is never invoked in that case. | Runtime callbacks in a ready world only. Uses native ImGui/tileset rendering, fits logical pixels to the display, and does not advance game turns. Nested canvases are rejected. Callback errors close the window, invalidate the frame and propagate; music is restored on every exit. |
-| <!-- ccb-lua-function:CcbPlatformPresentation.choose --><code>CcbPlatformPresentation.choose(prompt, entries)</code> | <code>prompt</code>: <code>string</code><br><code>entries</code>: <code>PlatformChoice[]</code> — Dense one-based array, including an empty menu; holes and non-integer keys are rejected. Limited only by native signed-int menu indexing, not a fixed script entry quota. | <code>string&#124;nil</code> — selected_id | none |
-| <!-- ccb-lua-function:CcbPlatformPresentation.confirm --><code>CcbPlatformPresentation.confirm(question)</code> | <code>question</code>: <code>string</code> | <code>boolean</code> — confirmed | none |
-| <!-- ccb-lua-function:CcbPlatformPresentation.input_text --><code>CcbPlatformPresentation.input_text(prompt, options)</code> | <code>prompt</code>: <code>string</code><br><code>options?</code>: <code>PlatformTextInputOptions</code> | <code>string&#124;nil</code> — text | none |
-| <!-- ccb-lua-function:CcbPlatformPresentation.notice --><code>CcbPlatformPresentation.notice(message)</code> | <code>message</code>: <code>string</code> | <code>nil</code> | none |
-| <!-- ccb-lua-function:CcbPlatformPresentation.notice_any_key --><code>CcbPlatformPresentation.notice_any_key(message)</code> | <code>message</code>: <code>string</code> | <code>any</code> | none |
-| <!-- ccb-lua-function:CcbPlatformPresentation.notice_large --><code>CcbPlatformPresentation.notice_large(message)</code> | <code>message</code>: <code>string</code> | <code>any</code> | none |
-| <!-- ccb-lua-function:CcbPlatformPresentation.notice_top --><code>CcbPlatformPresentation.notice_top(message)</code> | <code>message</code>: <code>string</code> | <code>any</code> | none |
-| <!-- ccb-lua-function:CcbPlatformPresentation.play_sound --><code>CcbPlatformPresentation.play_sound(file, volume)</code> | <code>file</code>: <code>string</code> — Relative audio path, at most 1024 bytes.<br><code>volume?</code>: <code>integer</code> — Native volume 0..128, default 100. | <code>nil</code> | Play an existing Mod-relative audio asset from a runtime callback. Canonical paths must stay inside the owning Mod. No-op without sound support. |
+<!-- ccb-lua-function:CcbPlatformPresentation.canvas -->
+#### `ccb.presentation.canvas(options, draw)` {#ccbplatformpresentation-canvas}
+
+Runtime callbacks in a ready world only. Uses native ImGui/tileset rendering, fits logical pixels to the display, and does not advance game turns. Nested canvases are rejected. Callback errors close the window, invalidate the frame and propagate; music is restored on every exit.
+
+- **Parameters**
+  - `options` (`PlatformCanvasOptions`, **required**): Value for options.
+  - `draw` (`fun(context: PlatformCanvasContext)`, **required**): Frame-local drawing and interaction callback; do not retain the context.
+- **Returns**
+  - `boolean`: available False without a graphical renderer; the callback is never invoked in that case.
+- **Example** (Open a tiny canvas with a close button)
+
+  ```lua
+  local ccb = require("ccb")
+  ccb.presentation.canvas({ title = "Demo", width = 260, height = 140 }, function(ctx)
+      if ctx:key_pressed("escape") then ctx:close() return end
+      ctx:rect(0, 0, 260, 140, 20, 24, 32, 255)
+      ctx:text(16, 16, "你好，画布！", 255, 255, 255, 255)
+      if ctx:button("close", "关闭", 16, 56, 80, 28, false) then ctx:close() end
+  end)
+  ```
+
+<!-- ccb-lua-function:CcbPlatformPresentation.choose -->
+#### `ccb.presentation.choose(prompt, entries)` {#ccbplatformpresentation-choose}
+
+Perform the choose operation on `CcbPlatformPresentation`.
+
+- **Parameters**
+  - `prompt` (`string`, **required**): Value for prompt.
+  - `entries` (`PlatformChoice[]`, **required**): Dense one-based array, including an empty menu; holes and non-integer keys are rejected. Limited only by native signed-int menu indexing, not a fixed script entry quota.
+- **Returns**
+  - `string|nil`: selected_id
+- **Example** (Show a two-option choice menu)
+
+  ```lua
+  local ccb = require("ccb")
+  local choice = ccb.presentation.choose("要怎么处理？", {
+      { id = "yes", label = "继续" },
+      { id = "no", label = "算了" },
+  })
+  if choice == "yes" then ccb.services.message("你选择了继续") end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformPresentation.confirm -->
+#### `ccb.presentation.confirm(question)` {#ccbplatformpresentation-confirm}
+
+Perform the confirm operation on `CcbPlatformPresentation`.
+
+- **Parameters**
+  - `question` (`string`, **required**): Value for question.
+- **Returns**
+  - `boolean`: confirmed
+- **Example** (Ask a yes/no confirmation question)
+
+  ```lua
+  local ccb = require("ccb")
+  if ccb.presentation.confirm("确定要这么做吗？") then
+      ccb.services.message("已确认！")
+  end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformPresentation.input_text -->
+#### `ccb.presentation.input_text(prompt, options)` {#ccbplatformpresentation-input_text}
+
+Perform the input text operation on `CcbPlatformPresentation`.
+
+- **Parameters**
+  - `prompt` (`string`, **required**): Value for prompt.
+  - `options` (`PlatformTextInputOptions`, optional): Value for options.
+- **Returns**
+  - `string|nil`: text
+- **Example** (Prompt the player for text)
+
+  ```lua
+  local ccb = require("ccb")
+  local name = ccb.presentation.input_text("起个名字", { max_length = 24 })
+  if name then ccb.services.message("新名字：" .. name) end
+  ```
+
+<!-- ccb-lua-function:CcbPlatformPresentation.notice -->
+#### `ccb.presentation.notice(message)` {#ccbplatformpresentation-notice}
+
+Perform the notice operation on `CcbPlatformPresentation`.
+
+- **Parameters**
+  - `message` (`string`, **required**): Value for message.
+- **Returns**
+  - Nothing (side-effect only)
+
+<!-- ccb-lua-function:CcbPlatformPresentation.notice_any_key -->
+#### `ccb.presentation.notice_any_key(message)` {#ccbplatformpresentation-notice_any_key}
+
+Perform the notice any key operation on `CcbPlatformPresentation`.
+
+- **Parameters**
+  - `message` (`string`, **required**): Value for message.
+- **Returns**
+  - `any`
+
+<!-- ccb-lua-function:CcbPlatformPresentation.notice_large -->
+#### `ccb.presentation.notice_large(message)` {#ccbplatformpresentation-notice_large}
+
+Perform the notice large operation on `CcbPlatformPresentation`.
+
+- **Parameters**
+  - `message` (`string`, **required**): Value for message.
+- **Returns**
+  - `any`
+
+<!-- ccb-lua-function:CcbPlatformPresentation.notice_top -->
+#### `ccb.presentation.notice_top(message)` {#ccbplatformpresentation-notice_top}
+
+Perform the notice top operation on `CcbPlatformPresentation`.
+
+- **Parameters**
+  - `message` (`string`, **required**): Value for message.
+- **Returns**
+  - `any`
+
+<!-- ccb-lua-function:CcbPlatformPresentation.play_sound -->
+#### `ccb.presentation.play_sound(file, volume)` {#ccbplatformpresentation-play_sound}
+
+Play an existing Mod-relative audio asset from a runtime callback. Canonical paths must stay inside the owning Mod. No-op without sound support.
+
+- **Parameters**
+  - `file` (`string`, **required**): Relative audio path, at most 1024 bytes.
+  - `volume` (`integer`, optional): Native volume 0..128, default 100.
+- **Returns**
+  - Nothing (side-effect only)
 
 ### PlatformCanvasOptions
 
 <!-- ccb-lua-class:PlatformCanvasOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13281</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13281)
+
+Data structure for platform canvas options.
 
 **Fields (6):**
 
@@ -294,6 +619,8 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 <!-- ccb-lua-class:PlatformCanvasContext -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13299</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13299)
 
+Data structure for platform canvas context.
+
 **Fields (4):**
 
 | Field | Type | Description |
@@ -305,22 +632,125 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 
 **Functions & Methods (9):**
 
-| Signature | Parameters | Returns | Description |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:PlatformCanvasContext.button --><code>PlatformCanvasContext:button(id, label, x, y, width, height, request_focus)</code> | <code>id</code>: <code>string</code> — Stable nonempty button id up to 96 bytes; unique within the frame.<br><code>label</code>: <code>string</code> — Label up to 512 bytes.<br><code>x</code>: <code>number</code><br><code>y</code>: <code>number</code><br><code>width</code>: <code>number</code> — Positive width.<br><code>height</code>: <code>number</code> — Positive height.<br><code>request_focus?</code>: <code>boolean</code> — Request keyboard focus; default false. | <code>boolean</code> — clicked | none |
-| <!-- ccb-lua-function:PlatformCanvasContext.close --><code>PlatformCanvasContext:close()</code> | none | <code>nil</code> | none |
-| <!-- ccb-lua-function:PlatformCanvasContext.is_open --><code>PlatformCanvasContext:is_open()</code> | none | <code>boolean</code> — open | Every method and property rejects use after its frame callback returns. |
-| <!-- ccb-lua-function:PlatformCanvasContext.key_down --><code>PlatformCanvasContext:key_down(key)</code> | <code>key</code>: <code>string</code> | <code>boolean</code> — down | Check whether a normalized key name is currently held down while the canvas is focused. Supported names (case-insensitive): w/a/s/d, up/down/left/right, space, enter, escape, tab, shift, ctrl, e, r, q, f, 1..9. Unknown names safely return false. |
-| <!-- ccb-lua-function:PlatformCanvasContext.key_pressed --><code>PlatformCanvasContext:key_pressed(key)</code> | <code>key</code>: <code>string</code> | <code>boolean</code> — pressed | Check whether a normalized key name transitioned to pressed on this frame (edge-triggered). Supported names match key_down. Unknown names safely return false. |
-| <!-- ccb-lua-function:PlatformCanvasContext.mouse --><code>PlatformCanvasContext:mouse()</code> | none | <code>PlatformCanvasMouseState</code> — mouse | Return a detached snapshot table of mouse state mapped to canvas logical pixel coordinates. |
-| <!-- ccb-lua-function:PlatformCanvasContext.rect --><code>PlatformCanvasContext:rect(x, y, width, height, r, g, b, a)</code> | <code>x</code>: <code>number</code><br><code>y</code>: <code>number</code><br><code>width</code>: <code>number</code><br><code>height</code>: <code>number</code><br><code>r</code>: <code>number</code><br><code>g</code>: <code>number</code><br><code>b</code>: <code>number</code><br><code>a</code>: <code>number</code> | <code>nil</code> | Primitives share a 4096-operation limit per frame and are clipped to the canvas. Coordinates are finite, within +/-8192; sizes within 0..8192. Colors use finite 0..1 RGBA. |
-| <!-- ccb-lua-function:PlatformCanvasContext.sprite --><code>PlatformCanvasContext:sprite(id, x, y, width, height)</code> | <code>id</code>: <code>string</code> — Registered tileset tile id, at most 256 bytes.<br><code>x</code>: <code>number</code><br><code>y</code>: <code>number</code><br><code>width</code>: <code>number</code><br><code>height</code>: <code>number</code> | <code>boolean</code> — drawn False when the tile or texture is unavailable. | none |
-| <!-- ccb-lua-function:PlatformCanvasContext.text --><code>PlatformCanvasContext:text(x, y, value, r, g, b, a)</code> | <code>x</code>: <code>number</code><br><code>y</code>: <code>number</code><br><code>value</code>: <code>string</code> — Text up to 4096 bytes; no NUL.<br><code>r</code>: <code>number</code><br><code>g</code>: <code>number</code><br><code>b</code>: <code>number</code><br><code>a</code>: <code>number</code> | <code>nil</code> | none |
+<!-- ccb-lua-function:PlatformCanvasContext.button -->
+#### `PlatformCanvasContext:button(id, label, x, y, width, height, request_focus)` {#platformcanvascontext-button}
+
+Perform the button operation on `PlatformCanvasContext`.
+
+- **Parameters**
+  - `id` (`string`, **required**): Stable nonempty button id up to 96 bytes; unique within the frame.
+  - `label` (`string`, **required**): Label up to 512 bytes.
+  - `x` (`number`, **required**): Value for x.
+  - `y` (`number`, **required**): Value for y.
+  - `width` (`number`, **required**): Positive width.
+  - `height` (`number`, **required**): Positive height.
+  - `request_focus` (`boolean`, optional): Request keyboard focus; default false.
+- **Returns**
+  - `boolean`: clicked
+
+<!-- ccb-lua-function:PlatformCanvasContext.close -->
+#### `PlatformCanvasContext:close()` {#platformcanvascontext-close}
+
+Perform the close operation on `PlatformCanvasContext`.
+
+- **Parameters**
+  - None
+- **Returns**
+  - Nothing (side-effect only)
+
+<!-- ccb-lua-function:PlatformCanvasContext.is_open -->
+#### `PlatformCanvasContext:is_open()` {#platformcanvascontext-is_open}
+
+Every method and property rejects use after its frame callback returns.
+
+- **Parameters**
+  - None
+- **Returns**
+  - `boolean`: open
+
+<!-- ccb-lua-function:PlatformCanvasContext.key_down -->
+#### `PlatformCanvasContext:key_down(key)` {#platformcanvascontext-key_down}
+
+Check whether a normalized key name is currently held down while the canvas is focused. Supported names (case-insensitive): w/a/s/d, up/down/left/right, space, enter, escape, tab, shift, ctrl, e, r, q, f, 1..9. Unknown names safely return false.
+
+- **Parameters**
+  - `key` (`string`, **required**): Value for key.
+- **Returns**
+  - `boolean`: down
+
+<!-- ccb-lua-function:PlatformCanvasContext.key_pressed -->
+#### `PlatformCanvasContext:key_pressed(key)` {#platformcanvascontext-key_pressed}
+
+Check whether a normalized key name transitioned to pressed on this frame (edge-triggered). Supported names match key_down. Unknown names safely return false.
+
+- **Parameters**
+  - `key` (`string`, **required**): Value for key.
+- **Returns**
+  - `boolean`: pressed
+
+<!-- ccb-lua-function:PlatformCanvasContext.mouse -->
+#### `PlatformCanvasContext:mouse()` {#platformcanvascontext-mouse}
+
+Return a detached snapshot table of mouse state mapped to canvas logical pixel coordinates.
+
+- **Parameters**
+  - None
+- **Returns**
+  - `PlatformCanvasMouseState`: mouse
+
+<!-- ccb-lua-function:PlatformCanvasContext.rect -->
+#### `PlatformCanvasContext:rect(x, y, width, height, r, g, b, a)` {#platformcanvascontext-rect}
+
+Primitives share a 4096-operation limit per frame and are clipped to the canvas. Coordinates are finite, within +/-8192; sizes within 0..8192. Colors use finite 0..1 RGBA.
+
+- **Parameters**
+  - `x` (`number`, **required**): Value for x.
+  - `y` (`number`, **required**): Value for y.
+  - `width` (`number`, **required**): Value for width.
+  - `height` (`number`, **required**): Value for height.
+  - `r` (`number`, **required**): Value for r.
+  - `g` (`number`, **required**): Value for g.
+  - `b` (`number`, **required**): Value for b.
+  - `a` (`number`, **required**): Value for a.
+- **Returns**
+  - Nothing (side-effect only)
+
+<!-- ccb-lua-function:PlatformCanvasContext.sprite -->
+#### `PlatformCanvasContext:sprite(id, x, y, width, height)` {#platformcanvascontext-sprite}
+
+Perform the sprite operation on `PlatformCanvasContext`.
+
+- **Parameters**
+  - `id` (`string`, **required**): Registered tileset tile id, at most 256 bytes.
+  - `x` (`number`, **required**): Value for x.
+  - `y` (`number`, **required**): Value for y.
+  - `width` (`number`, **required**): Value for width.
+  - `height` (`number`, **required**): Value for height.
+- **Returns**
+  - `boolean`: drawn False when the tile or texture is unavailable.
+
+<!-- ccb-lua-function:PlatformCanvasContext.text -->
+#### `PlatformCanvasContext:text(x, y, value, r, g, b, a)` {#platformcanvascontext-text}
+
+Perform the text operation on `PlatformCanvasContext`.
+
+- **Parameters**
+  - `x` (`number`, **required**): Value for x.
+  - `y` (`number`, **required**): Value for y.
+  - `value` (`string`, **required**): Text up to 4096 bytes; no NUL.
+  - `r` (`number`, **required**): Value for r.
+  - `g` (`number`, **required**): Value for g.
+  - `b` (`number`, **required**): Value for b.
+  - `a` (`number`, **required**): Value for a.
+- **Returns**
+  - Nothing (side-effect only)
 
 ### PlatformChoice
 
 <!-- ccb-lua-class:PlatformChoice -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13267</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13267)
+
+Data structure for platform choice.
 
 **Fields (5):**
 
@@ -337,6 +767,8 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 <!-- ccb-lua-class:PlatformTextInputOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13274</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13274)
 
+Data structure for platform text input options.
+
 **Fields (5):**
 
 | Field | Type | Description |
@@ -352,18 +784,22 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 <!-- ccb-lua-class:PlatformInteractionNumberInputResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13508</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13508)
 
+Data structure for platform interaction number input result.
+
 **Fields (3):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>accepted</code> | <code>boolean</code> | none |
-| <code>cancelled</code> | <code>boolean</code> | none |
+| <code>accepted</code> | <code>boolean</code> | Boolean flag for accepted. |
+| <code>cancelled</code> | <code>boolean</code> | Boolean flag for cancelled. |
 | <code>value</code> | <code>integer</code> | Entered number when accepted, or the supplied default when cancelled. |
 
 ### PlatformInteractionTextInputOptions
 
 <!-- ccb-lua-class:PlatformInteractionTextInputOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13490</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13490)
+
+Data structure for platform interaction text input options.
 
 **Fields (5):**
 
@@ -380,10 +816,12 @@ Detached task data: later cancellation or scheduling does not change this snapsh
 <!-- ccb-lua-class:PlatformInteractionTextInputResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:13497</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L13497)
 
+Data structure for platform interaction text input result.
+
 **Fields (3):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>accepted</code> | <code>boolean</code> | none |
-| <code>cancelled</code> | <code>boolean</code> | none |
+| <code>accepted</code> | <code>boolean</code> | Boolean flag for accepted. |
+| <code>cancelled</code> | <code>boolean</code> | Boolean flag for cancelled. |
 | <code>value</code> | <code>string</code> | Entered text when accepted; default text when cancelled. |

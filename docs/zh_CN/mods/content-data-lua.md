@@ -43,7 +43,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 5825a5de55b09bec96db7719862d234ae89bb33e333afd27949d9bc48cce55ab
+translation_source_fingerprint: 74f55900d4c3355c5773424f19e87170358c0b3446bac563de98e9f959c86eee
 prerequisites:
 - mods.quickstart
 depends_on: []
@@ -82,16 +82,16 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # 使用 `.data.lua` 批量加内容
 
-想给游戏一口气添上几十件新物品、好吃的食物、趁手的武器、新怪物和酷炫法术？最清爽的做法是记住一句话：
+想给游戏一口气添上几十件物品、食物、武器、怪物或法术？只要记住一条清爽的分工：
 
-- **静态配置**（新物品、食物、武器、怪物、地形、载具）放 `.data.lua` 文件。
-- **动态效果**（点一下物品发生什么、进入世界发消息、每回合倒计时）放 `main.lua`（上一章已经写过了）。
+- **静态设定**（摆在游戏里的物品、怪物、地形、载具）放 `*.data.lua` 文件。
+- **动态效果**（点一下物品发生什么、进世界发消息、定时任务）放 `main.lua`。
 
-想查某个类型的全部可选字段，随时翻 **[内容定义字典](../api/lua/v1/reference/content.md)** 和 **[速查表](../api/lua/v1/cheatsheet.md#content-builders-and-data-lua)**。
+查全部字段时，随时翻 **[内容定义字典](../api/lua/v1/reference/content.md)** 和 **[速查表](../api/lua/v1/cheatsheet.md#content-builders-and-data-lua)**。
 
 ## 先在 `mod.lua` 里打开 `.data.lua` 开关
 
-把 `ordered_data_files = true` 加进 `mod.lua`，游戏就会按文件名顺序自动读取你的 `*.data.lua`：
+把 `ordered_data_files = true` 加进 `mod.lua`，游戏就会按文件名顺序自动读取你的 `*.data.lua` 文件：
 
 ```lua
 local ccb = require("ccb")
@@ -102,13 +102,17 @@ return ccb.ModDefinition {
     version = "0.1.0",
     dependencies = { "ccb" },
     ordered_data_files = true,
-    -- 可选：data_path = "data"，指定只读取 Mod 目录下的某个子文件夹
 }
 ```
 
-下面每个例子都可以直接复制到任意 `.data.lua` 文件里（只有配方写在 `main.lua` 或它 `require` 的 `.lua` 文件里）。
+- `ordered_data_files`（布尔值，可选，默认 `false`）：打开后按文件名顺序加载 `.data.lua`。
+- `data_path`（字符串，可选）：只想扫描 Mod 下某个子目录（比如 `"data"`）时再填。
+
+下面每种资产都拆成独立短例，你可以直接复制进任意 `.data.lua`（只有配方写在 `main.lua` 或它 `require` 的 `.lua` 文件里）。
 
 ## 1. 一件普通物品
+
+`define_item` 用来定义常规物品；不填 `name` 时会沿用模板或以 ID 兜底，不填 `symbol` 时默认显示 `"?"`：
 
 ```lua
 local ccb = require("ccb")
@@ -128,19 +132,23 @@ ccb.content.define_item {
 }
 ```
 
-- `id`：全游戏唯一的代号。
-- `name`：物品名称；`plural_text("单数", "复数")` 在英文下会自动区分 `1 filter core` 和 `3 filter cores`。
-- `mass` / `volume` / `price`：直接写带单位的文字，比如 `"120 g"`、`"150 ml"`、`"15 USD"`，不用自己换算。
-- 如果想给物品绑上自定义 Lua 使用效果（`:on_use`），就在 `main.lua` 里用上一章的 `ccb.content.Item { ... }`。
+| 字段 | 必填？ | 默认值 / 说明 |
+| --- | --- | --- |
+| `id` | **必填** | 全游戏唯一的稳定代号 |
+| `name` | 可选 | 单复数可用 `plural_text("单数", "复数")`；省略时沿用 `copy_from` 或默认名 |
+| `description` | 可选 | 只接受单数文字，传 `plural_text` 会直接报错 |
+| `mass` / `volume` / `price` | 可选 | 带单位的字符串（如 `"120 g"`、`"150 ml"`、`"15 USD"`） |
+| `symbol` / `color` | 可选 | 字符图标（无继承时默认 `"?"`）与原生颜色名 |
 
-## 2. 食物和近战武器
+想给物品绑自定义 Lua `:on_use` 按钮时，改在 `main.lua` 里用 `ccb.content.Item { ... }`（见[第 1 章](./quickstart.md)）。
 
-在 `define_item` 里加上 `comestible` 就是食物/饮料，加上 `melee_damage` 就是武器：
+## 2. 一份食物或饮料
+
+在 `define_item` 里加上 `comestible` 表，它就变成能吃喝的消耗品：
 
 ```lua
 local ccb = require("ccb")
 
--- 一块顶饱又解压的坚果饼干
 ccb.content.define_item {
     id = "sample_nut_biscuit",
     name = ccb.content.plural_text("nut biscuit", "nut biscuits"),
@@ -158,8 +166,19 @@ ccb.content.define_item {
         shelf_life = "90 days",
     },
 }
+```
 
--- 一根顺手的加强扳手
+- `comestible.kind`：可选 `"FOOD"`（食物）、`"DRINK"`（饮料）或 `"MED"`（药品）。
+- `calories`（热量）、`quench`（解渴值，负数表示越吃越渴）、`fun`（心情加成），不填沿用继承或原生默认 `0`。
+- `shelf_life`：保质期，直接写 `"90 days"` 这类带单位文字。
+
+## 3. 一把近战武器
+
+在 `define_item` 里加上 `melee_damage`，再配一个命中修正 `accuracy`：
+
+```lua
+local ccb = require("ccb")
+
 ccb.content.define_item {
     id = "sample_heavy_wrench",
     name = ccb.content.plural_text("heavy wrench", "heavy wrenches"),
@@ -175,13 +194,12 @@ ccb.content.define_item {
 }
 ```
 
-- `comestible.kind` 可以是 `"FOOD"`（食物）、`"DRINK"`（饮料）或 `"MED"`（药品）。
-- `calories` 是热量，`quench` 是解渴值（负数表示吃了会口渴），`fun` 是吃下去的心情加成，`shelf_life` 支持直接写 `"90 days"` 这样的时长。
-- `melee_damage` 写伤害类型和数值（比如 `{ bash = 14 }` 或 `{ cut = 10, stab = 6 }`）；`accuracy` 是命中修正。
+- `melee_damage`：写伤害类型与数值，例如 `{ bash = 14 }` 或 `{ cut = 10, stab = 6 }`。
+- `accuracy`（可选）：近战命中修正，省略时沿用 `copy_from` 或默认 `0`。
 
-## 3. 一条合成配方（写在 `main.lua` 或普通 `.lua` 里）
+## 4. 一条合成配方（写在 `main.lua` 或普通 `.lua` 里）
 
-配方需要通过 `ccb.content.Recipe` 创建再用 `ccb.content.add` 提交（当前没有 `define_recipe`，分类扩展用 `define_recipe_category`）：
+配方需要用 `ccb.content.Recipe` 创建，再用 `ccb.content.add` 提交（当前没有 `define_recipe`；分类扩展用 `define_recipe_category`）：
 
 ```lua
 local ccb = require("ccb")
@@ -189,12 +207,9 @@ local ccb = require("ccb")
 local recipe = ccb.content.Recipe {
     id = "sample_filter_core",
     result = "sample_filter_core",
-    category = "CC_OTHER",
-    subcategory = "CSC_OTHER_OTHER",
     skill = "fabrication",
     difficulty = 2,
     duration_moves = 1500,
-    autolearn = true,
 }
 recipe:component_any {
     { id = "scrap", count = 2 },
@@ -207,11 +222,14 @@ recipe:tool_any {
 ccb.content.add(recipe)
 ```
 
-- `component_any`：括号里任选一种材料就够（2 个废金属 **或** 1 块钢）。
-- `tool_any`：有任意一把工具就行（锤子 **或** 石头）。
-- 想加技能要求、副产物、参考书或允许拆解，还可以用 `:quality(...)`、`:requires_skill(...)`、`:proficiency(...)`、`:byproduct(...)`、`:book(...)` 和 `reversible = true`。
+- `category` / `subcategory`（可选）：默认 `"CC_OTHER"` 和 `"CSC_OTHER_OTHER"`。
+- `difficulty`（可选，默认 `0`）、`duration_moves`（可选，默认 `100`）、`autolearn`（可选，默认 `true`）。
+- `:component_any` / `:tool_any`：列表中任选一种材料或工具即可（这里是 2 个废金属 **或** 1 块钢）。
+- 需要技能门槛、副产物、书籍或拆解时，可继续链式调用 `:quality(...)`、`:requires_skill(...)`、`:byproduct(...)`、`:book(...)` 或设置 `reversible = true`。
 
-## 4. 一只新怪物
+## 5. 一只新怪物
+
+用 `copy_from` 借用原版丧尸的基础属性，只覆盖想改的部分最省力：
 
 ```lua
 local ccb = require("ccb")
@@ -220,7 +238,7 @@ ccb.content.define_monster {
     id = "mon_sample_drone",
     copy_from = "mon_zombie",
     name = ccb.content.text("calibration drone"),
-    description = ccb.content.text("A salvaged maintenance drone running simple patrol loops."),
+    description = ccb.content.text("A salvaged maintenance drone on patrol."),
     default_faction = "bot",
     vision_day = 24,
     vision_night = 8,
@@ -229,10 +247,13 @@ ccb.content.define_monster {
 }
 ```
 
-- `copy_from = "mon_zombie"` 让我们直接借用丧尸的基础身材和属性，只改想改的部分。
-- 想做自定义特殊攻击或更聪明的行为，可以配合 `ccb.content.MonsterAttack`、`ccb.content.Species` 和 `ccb.content.Behavior`（游戏源码 `data/mods/Lua_First_Example/content/monsters_and_ai.lua` 里有现成范例）。
+- `id`（**必填**）：怪物唯一 ID。
+- `copy_from`（可选）：填 `"mon_zombie"` 就会继承原版血量、速度和尺寸，省掉几十个重复字段。
+- 想加自定义攻击或 AI，可配合 `ccb.content.MonsterAttack`、`Species` 和 `Behavior`（现成范例见 CCB `data/mods/Lua_First_Example/content/monsters_and_ai.lua`）。
 
-## 5. 一个新法术
+## 6. 一个新法术
+
+法术静态属性放 `.data.lua`，命中后的效果交给 `main.lua` 里注册的 `impact_handler`：
 
 ```lua
 local ccb = require("ccb")
@@ -253,10 +274,13 @@ ccb.content.define_spell {
 }
 ```
 
-- `shape = "blast"` 表示以目标为中心扩散；`valid_targets` 控制能对着谁施放。
-- `impact_handler` 填写你在 `main.lua` 里用 `ccb.runtime.handler` 注册的函数名，法术命中时就会运行它。
+- `id` 或 `abstract`（二选一，**必填**）：普通法术填 `id`，只作继承母模板填 `abstract`。
+- `shape`：`"blast"` 表示以目标为中心扩散；`valid_targets` 控制可施放对象。
+- `impact_handler`（可选）：填写你在 `main.lua` 用 `ccb.runtime.handler` 注册的函数名。
 
-## 6. 一个突变或开局特质
+## 7. 一个突变或开局特质
+
+`define_mutation` 既能做随机突变，也能做创建角色时选的开局特质：
 
 ```lua
 local ccb = require("ccb")
@@ -264,17 +288,22 @@ local ccb = require("ccb")
 ccb.content.define_mutation {
     id = "SAMPLE_KEEN_EAR",
     name = ccb.content.text("Keen Ear"),
-    description = ccb.content.text("You notice faint machinery hums sooner than most."),
+    description = ccb.content.text("You notice faint machinery hums early."),
     points = 1,
     valid = true,
     purifiable = true,
 }
 ```
 
-- `points = 1` 表示选它要花 1 个创建点数（填负数就是给玩家加点数的负面特质）。
-- `valid = true` 允许突变获得，`purifiable = true` 表示可以用净化剂消掉。
+- `points`（整数，可选）：选它消耗的创建点数（填负数就是给点数的负面特质）。
+- `valid`（布尔值，可选）：设为 `true` 才允许通过突变获得。
+- `purifiable`（布尔值，可选）：设为 `true` 才能用净化剂移除；省略字段均沿用 `copy_from` 或原生默认。
 
-## 7. 新地形、新家具与小推车
+## 8. 地形、家具、载具零件与整车
+
+这四类同样各自独立定义，按需抄用即可。
+
+### 地形（`define_terrain`）
 
 ```lua
 local ccb = require("ccb")
@@ -286,6 +315,14 @@ ccb.content.define_terrain {
     move_cost = 2,
     transforms_into = "t_floor",
 }
+```
+
+- `move_cost`：踩过这格的移动消耗；`transforms_into`：被破坏后变成哪种地形。未填字段沿用 `t_metal_floor`。
+
+### 家具（`define_furniture`）
+
+```lua
+local ccb = require("ccb")
 
 ccb.content.define_furniture {
     id = "f_sample_terminal",
@@ -294,17 +331,33 @@ ccb.content.define_furniture {
     move_cost_mod = 4,
     required_strength = 6,
 }
+```
+
+- `move_cost_mod`：额外增加的移动消耗；`required_strength`：拖动它所需的最小力量。未填字段沿用 `f_console`。
+
+### 载具零件（`define_vehicle_part`）
+
+```lua
+local ccb = require("ccb")
 
 ccb.content.define_vehicle_part {
     id = "sample_cargo_bin",
     copy_from = "trunk",
     name = ccb.content.text("reinforced cargo bin"),
-    description = ccb.content.text("A bolted metal cargo bin with moderate durability."),
+    description = ccb.content.text("A bolted metal cargo bin."),
     categories = { "cargo" },
     location = "center",
     durability = 200,
     size = "150 L",
 }
+```
+
+- `categories` / `location`：零件分类与安装位置层；`durability`：耐久；`size`：货舱容积。
+
+### 整车（`define_vehicle`）
+
+```lua
+local ccb = require("ccb")
 
 ccb.content.define_vehicle {
     id = "sample_cart",
@@ -317,16 +370,15 @@ ccb.content.define_vehicle {
 }
 ```
 
-- `mounts` 就像搭乐高：每个 `{ x, y, parts = { ... } }` 决定车上那一格装哪些零件。
+- `mounts` 像搭积木：每一项 `{ x, y, parts = { ... } }` 按安装顺序决定该格装哪些零件（可选 `z` 字段指定多层甲板）。
 
-## 8. 偷个懒：用 `copy_from` 直接改原版内容
+## 偷个懒：用 `copy_from` 微调原版内容
 
-不必每次都从零填满几十个字段，学会 `copy_from` 能省掉九成力气：
+不必从头重抄几十个字段，给原版条目打小补丁只要 6 行：
 
 ```lua
 local ccb = require("ccb")
 
--- 把原版“动物亲和”特质改成开局就能选
 ccb.content.define_mutation {
     id = "ANIMALEMPATH",
     copy_from = "ANIMALEMPATH",
@@ -334,36 +386,34 @@ ccb.content.define_mutation {
 }
 ```
 
-顺便记住 4 个实用小技巧：
+- **`copy_from` 填别的 ID**：克隆模板，只改你写出来的字段。
+- **`copy_from` 填自己的 `id`**：原地微调原版（或前面加载的 Mod）的同名条目。
+- **`abstract = true`**：做只供继承、不刷进世界的母模板（部分类型如法术、载具写作 `abstract = "模板ID"`）。
+- **三种常用小工具**：
+  - `ccb.content.edit_item(id)`（另有 `edit_mutation`、`edit_spell` 等）：修改**自己 Mod** 前面刚添加的条目。
+  - `ccb.content.upsert_item(def)`：在你当前 Mod 加载位置新增或替换一条物品。
+  - `ccb.content.extend_item_group(def)`：往原版掉落表里**追加**新物品，不冲掉原有条目。
 
-- **`copy_from` 写别人的 ID**：复制一份原版模板，只改你写出来的那几个字段，没写的自动沿用原版。
-- **`copy_from` 写自己的 ID**：就像上面例子那样，直接对原版（或排在前面的 Mod）做小微调。
-- **`abstract = true`**：做一个“只给别人抄、不会真的刷进游戏”的母模板（部分类型写作 `abstract = "template_id"`，按字典提示填即可）。
-- **改本 Mod / 改其他 Mod 的三种小工具**：
-  - `ccb.content.edit_item(id)`（还有 `edit_recipe`、`edit_mutation`、`edit_spell` 等）：只用来修改**你自己的 Mod 前面刚加过**的内容。
-  - `ccb.content.upsert(def)` / `upsert_item(def)`：在你当前 Mod 的加载位置新增或覆盖一条内容。
-  - `ccb.content.extend_item_group(def)`：往原版或别的 Mod 的掉落表里**追加**你的新物品，不冲掉原来的东西。
+## 让文字支持多语言：`ccb.content.text(...)`
 
-## 9. 让文字支持多语言：`ccb.content.text(...)`
-
-想让别人把你的 Mod 翻译成中文、英文、日文？用下面三个自带函数包住静态文字（需要区分语境时，把上下文直接填在最后一个参数里）：
+想让别人把你的 Mod 翻译成其他语言？用下面三个自带函数包住静态文字（需要区分语境时，把上下文填进最后一个参数即可）：
 
 ```lua
--- 普通单数文字：text(原文, 上下文?)
+-- 单数文字：text(原文, 上下文?)
 name = ccb.content.text("filter core")
 name = ccb.content.text("spring", "season")
 
--- 区分单复数的文字：plural_text(单数, 复数, 上下文?)
+-- 单复数文字：plural_text(单数, 复数, 上下文?)
 name = ccb.content.plural_text("filter core", "filter cores")
 name = ccb.content.plural_text("charge", "charges", "battery")
 
--- 暂时不想导进翻译列表的文字：text_without_extraction(单数, 复数?, 上下文?)
+-- 不导出到翻译清单的内部文字：text_without_extraction(单数, 复数?, 上下文?)
 description = ccb.content.text_without_extraction("Internal debug tag.")
 ```
 
-- 普通引号字符串也可以直接写，只是不会自动进翻译列表。
-- `description` 这类长说明只收单数文字，别传 `plural_text`。
-- 运行时动态拼出来的提示语，用 `ccb.services.translate(text, context?)` 和 `ccb.services.translate_plural(singular, plural, count, context?)`。
-- 等 Mod 写完准备找人翻译时，跑一下 `python3 tools/lua_api/extract_translations.py` 就能把所有要翻译的句子导出来。
+- 普通引号字符串也能写，只是不会自动进翻译表。
+- `description` 这类长说明只接受单数文字，传 `plural_text` 会触发报错（如 `item description does not accept plural text`）。
+- 游戏运行时动态拼出的句子，改用 `ccb.services.translate(text, context?)` 和 `ccb.services.translate_plural(singular, plural, count, context?)`。
+- 准备导出翻译清单时运行 `python3 tools/lua_api/extract_translations.py <mod_dir>`。
 
 内容备齐了！下一章让物品和游戏世界真正动起来：**[第 3 章：写使用效果、回血与选项弹窗](./scripting-and-services.md)**。

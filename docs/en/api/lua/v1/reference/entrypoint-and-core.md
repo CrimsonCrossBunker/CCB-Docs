@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 2a1cedf1622d4865e4e9080dd65bfb27a0f7a3229c5628208f329a195309a6a1
+translation_source_fingerprint: 87a35415c8feb459b829b53a3a88cc6b944ababc34a3e8dbc5833e656afdf71f
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -77,24 +77,27 @@ How to load `require("ccb")` and use the handful of building-block types: operat
 
 Write `require("ccb")` at the top of any Mod file to get started (root type `CcbPlatformV1`, `platform_version = 1`). No extra globals are added (`global_tables = []`).
 
-## Top-level entries on `ccb`
+## Top-level entries on `ccb` (10 fields)
 
-| Field | Type | Volume |
-| --- | --- | --- |
-| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | [<code>ModDefinition</code>](#moddefinition) |
-| <code>_hooks_native</code> | <code>CcbHooksNative</code> | [<code>CcbHooksNative</code>](runtime-and-events.md#ccbhooksnative) |
-| <code>content</code> | <code>CcbPlatformContent</code> | [<code>CcbPlatformContent</code>](content.md#ccbplatformcontent) |
-| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | [<code>CcbPlatformDialogueApi</code>](dialogue.md#ccbplatformdialogueapi) |
-| <code>platform_version</code> | <code>1</code> | <code>1</code> |
-| <code>presentation</code> | <code>CcbPlatformPresentation</code> | [<code>CcbPlatformPresentation</code>](state-tasks-presentation.md#ccbplatformpresentation) |
-| <code>runtime</code> | <code>CcbPlatformRuntime</code> | [<code>CcbPlatformRuntime</code>](runtime-and-events.md#ccbplatformruntime) |
-| <code>services</code> | <code>CcbPlatformServices</code> | [<code>CcbPlatformServices</code>](services.md#ccbplatformservices) |
-| <code>state</code> | <code>CcbPlatformState</code> | [<code>CcbPlatformState</code>](state-tasks-presentation.md#ccbplatformstate) |
-| <code>tasks</code> | <code>CcbPlatformTasks</code> | [<code>CcbPlatformTasks</code>](state-tasks-presentation.md#ccbplatformtasks) |
+| Field | Type | Volume | What it does |
+| --- | --- | --- | --- |
+| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | [<code>ModDefinition</code>](#moddefinition) | Base field: declare Mod ID, name, version, and dependencies in mod.lua |
+| <code>_hooks_native</code> | <code>CcbHooksNative</code> | [<code>CcbHooksNative</code>](runtime-and-events.md#ccbhooksnative) | Internal bridge for ccb_hooks.lua; use require("ccb_hooks") in Mods instead |
+| <code>content</code> | <code>CcbPlatformContent</code> | [<code>CcbPlatformContent</code>](content.md#ccbplatformcontent) | Core domain: add or edit items, recipes, monsters, and mapgen in .data.lua and main.lua |
+| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | [<code>CcbPlatformDialogueApi</code>](dialogue.md#ccbplatformdialogueapi) | Core domain: register dynamic NPC dialogue topics or extend existing ones |
+| <code>platform_version</code> | <code>1</code> | <code>1</code> | Base field: current Lua platform version (always 1); check it at startup |
+| <code>presentation</code> | <code>CcbPlatformPresentation</code> | [<code>CcbPlatformPresentation</code>](state-tasks-presentation.md#ccbplatformpresentation) | Core domain: show choice menus, text prompts, confirm dialogs, and a mini canvas |
+| <code>runtime</code> | <code>CcbPlatformRuntime</code> | [<code>CcbPlatformRuntime</code>](runtime-and-events.md#ccbplatformruntime) | Core domain: register named handlers, subscribe to lifecycle events, and attach engine hooks |
+| <code>services</code> | <code>CcbPlatformServices</code> | [<code>CcbPlatformServices</code>](services.md#ccbplatformservices) | Core domain: 68 sub-modules for characters, items, buffs, weather, space, and more |
+| <code>state</code> | <code>CcbPlatformState</code> | [<code>CcbPlatformState</code>](state-tasks-presentation.md#ccbplatformstate) | Core domain: persist world-scoped or character-scoped data across saves |
+| <code>tasks</code> | <code>CcbPlatformTasks</code> | [<code>CcbPlatformTasks</code>](state-tasks-presentation.md#ccbplatformtasks) | Core domain: schedule one-shot or recurring turn timers that survive save/load |
 
 ## Built-in Engine Interfaces (C++)
 
 The C++ engine exposes **183** Lua entrypoints directly (spread across **411** source files) if you ever want to see where an API lives under the hood.
+
+<details markdown="1">
+<summary>For engine contributors: expand all 183 C++ export entrypoints</summary>
 
 | Lua Name | C++ Type | Installer | Source |
 | --- | --- | --- | --- |
@@ -282,6 +285,8 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 | <code>ZoneToken</code> | <code>script_zone_token</code> | <code>shared.install_zone_api</code> | [<code>src/scripting/lua_platform/lua_platform_zones.cpp:271</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_zones.cpp#L271) |
 | <code>ZoneTypeDefinition</code> | <code>zone_type_definition_handle</code> | <code>platform_v1.presentation_content_transaction.install_lua_api</code> | [<code>src/scripting/lua_platform/lua_platform_content_presentation.cpp:370</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_content_presentation.cpp#L370) |
 
+</details>
+
 ## Core Types
 
 ### CcbPlatformV1
@@ -289,54 +294,60 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 <!-- ccb-lua-class:CcbPlatformV1 -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:22373</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L22373)
 
+Data structure for ccb platform v1.
+
 **Fields (10):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>platform_version</code> | <code>1</code> | none |
-| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | none |
-| <code>content</code> | <code>CcbPlatformContent</code> | none |
-| <code>runtime</code> | <code>CcbPlatformRuntime</code> | none |
-| <code>_hooks_native</code> | <code>CcbHooksNative</code> | none |
-| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | none |
-| <code>state</code> | <code>CcbPlatformState</code> | none |
-| <code>tasks</code> | <code>CcbPlatformTasks</code> | none |
-| <code>presentation</code> | <code>CcbPlatformPresentation</code> | none |
-| <code>services</code> | <code>CcbPlatformServices</code> | none |
+| <code>platform_version</code> | <code>1</code> | Configuration field for platform version. |
+| <code>ModDefinition</code> | <code>fun(options: ModDefinitionOptions): ModDefinition</code> | Callback function for mod definition. |
+| <code>content</code> | <code>CcbPlatformContent</code> | Configuration field for content. |
+| <code>runtime</code> | <code>CcbPlatformRuntime</code> | Configuration field for runtime. |
+| <code>_hooks_native</code> | <code>CcbHooksNative</code> | Configuration field for hooks native. |
+| <code>dialogue</code> | <code>CcbPlatformDialogueApi</code> | Configuration field for dialogue. |
+| <code>state</code> | <code>CcbPlatformState</code> | Configuration field for state. |
+| <code>tasks</code> | <code>CcbPlatformTasks</code> | Configuration field for tasks. |
+| <code>presentation</code> | <code>CcbPlatformPresentation</code> | Configuration field for presentation. |
+| <code>services</code> | <code>CcbPlatformServices</code> | Configuration field for services. |
 
 ### ModDefinition
 
 <!-- ccb-lua-class:ModDefinition -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1076</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1076)
 
+Data structure for mod definition.
+
 **Fields (19):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>data_path</code> | <code>string</code> | none |
-| <code>load_with_data</code> | <code>boolean</code> | none |
-| <code>ordered_data_files</code> | <code>boolean</code> | none |
-| <code>id</code> | <code>string</code> | none |
-| <code>name</code> | <code>string</code> | none |
-| <code>version</code> | <code>string</code> | none |
-| <code>entry</code> | <code>string</code> | none |
-| <code>dependencies</code> | <code>string[]</code> | none |
-| <code>authors</code> | <code>string[]</code> | none |
-| <code>description</code> | <code>string</code> | none |
-| <code>category</code> | <code>string</code> | none |
-| <code>core</code> | <code>boolean</code> | none |
-| <code>conflicts</code> | <code>string[]</code> | none |
-| <code>maintainers</code> | <code>string[]</code> | none |
-| <code>loading_images</code> | <code>string[]</code> | none |
-| <code>disable_other_loading_screens</code> | <code>boolean</code> | none |
-| <code>obsolete</code> | <code>boolean</code> | none |
-| <code>world_options</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | none |
-| <code>interaction_world_options</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | none |
+| <code>data_path</code> | <code>string</code> | String or ID for data path. |
+| <code>load_with_data</code> | <code>boolean</code> | Boolean flag for load with data. |
+| <code>ordered_data_files</code> | <code>boolean</code> | Boolean flag for ordered data files. |
+| <code>id</code> | <code>string</code> | String or ID for id. |
+| <code>name</code> | <code>string</code> | String or ID for name. |
+| <code>version</code> | <code>string</code> | String or ID for version. |
+| <code>entry</code> | <code>string</code> | String or ID for entry. |
+| <code>dependencies</code> | <code>string[]</code> | Array list for dependencies. |
+| <code>authors</code> | <code>string[]</code> | Array list for authors. |
+| <code>description</code> | <code>string</code> | String or ID for description. |
+| <code>category</code> | <code>string</code> | String or ID for category. |
+| <code>core</code> | <code>boolean</code> | Boolean flag for core. |
+| <code>conflicts</code> | <code>string[]</code> | Array list for conflicts. |
+| <code>maintainers</code> | <code>string[]</code> | Array list for maintainers. |
+| <code>loading_images</code> | <code>string[]</code> | Array list for loading images. |
+| <code>disable_other_loading_screens</code> | <code>boolean</code> | Boolean flag for disable other loading screens. |
+| <code>obsolete</code> | <code>boolean</code> | Boolean flag for obsolete. |
+| <code>world_options</code> | <code>table&lt;string, boolean&#124;number&#124;string&gt;</code> | Mapping table for world options. |
+| <code>interaction_world_options</code> | <code>table&lt;string, table&lt;string, boolean&#124;number&#124;string&gt;&gt;</code> | Mapping table for interaction world options. |
 
 ### ModDefinitionOptions
 
 <!-- ccb-lua-class:ModDefinitionOptions -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1055</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1055)
+
+Data structure for mod definition options.
 
 **Fields (19):**
 
@@ -367,6 +378,8 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 <!-- ccb-lua-class:CcbResult -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:10</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L10)
 
+Data structure for ccb result.
+
 **Fields (3):**
 
 | Field | Type | Description |
@@ -380,6 +393,8 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 <!-- ccb-lua-class:CcbPlatformResultError -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:6</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L6)
 
+Data structure for ccb platform result error.
+
 **Fields (2):**
 
 | Field | Type | Description |
@@ -391,6 +406,8 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 
 <!-- ccb-lua-class:GameHandle -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:500</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L500)
+
+Data structure for game handle.
 
 **Fields (6):**
 
@@ -408,16 +425,35 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 <!-- ccb-lua-class:CcbHandlesApi -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1049</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1049)
 
+Data structure for ccb handles api.
+
 **Functions & Methods (1):**
 
-| Signature | Parameters | Returns | Description |
-| --- | --- | --- | --- |
-| <!-- ccb-lua-function:CcbHandlesApi.avatar --><code>CcbHandlesApi.avatar()</code> | none | <code>GameHandle</code> | none |
+<!-- ccb-lua-function:CcbHandlesApi.avatar -->
+#### `ccb.services.handles.avatar()` {#ccbhandlesapi-avatar}
+
+Perform the avatar operation on `CcbHandlesApi`.
+
+- **Parameters**
+  - None
+- **Returns**
+  - `GameHandle`
+- **Example** (Get the player handle and check validity first)
+
+  ```lua
+  local ccb = require("ccb")
+  local avatar = ccb.services.handles.avatar()
+  if not avatar:is_valid() then
+      return
+  end
+  ```
 
 ### GameId
 
 <!-- ccb-lua-class:GameId -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:17</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L17)
+
+Data structure for game id.
 
 **Fields (4):**
 
@@ -425,8 +461,8 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 | --- | --- | --- |
 | <code>kind</code> | <code>string</code> | Native typed-id kind. |
 | <code>value</code> | <code>string</code> | Stable string id. |
-| <code>is_null</code> | <code>fun(self: GameId): boolean</code> | none |
-| <code>is_valid</code> | <code>fun(self: GameId): boolean</code> | none |
+| <code>is_null</code> | <code>fun(self: GameId): boolean</code> | Callback function for is null. |
+| <code>is_valid</code> | <code>fun(self: GameId): boolean</code> | Callback function for is valid. |
 
 **Operators:** <code>eq(GameId): boolean</code>
 
@@ -434,6 +470,8 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 
 <!-- ccb-lua-class:GameEnum -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:24</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L24)
+
+Data structure for game enum.
 
 **Fields (3):**
 
@@ -450,6 +488,8 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 <!-- ccb-lua-class:PointCoord -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:30</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L30)
 
+Data structure for point coord.
+
 **Fields (17):**
 
 | Field | Type | Description |
@@ -457,20 +497,20 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 | <code>origin</code> | <code>string</code> | Coordinate origin tag. |
 | <code>scale</code> | <code>string</code> | Coordinate scale tag. |
 | <code>type</code> | <code>string</code> | Native coordinate type. |
-| <code>x</code> | <code>integer</code> | none |
-| <code>y</code> | <code>integer</code> | none |
-| <code>add</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | none |
-| <code>subtract</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | none |
-| <code>scale_by</code> | <code>fun(self: PointCoord, factor: integer): PointCoord</code> | none |
-| <code>compare</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | none |
-| <code>square_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | none |
+| <code>x</code> | <code>integer</code> | Numeric value for x. |
+| <code>y</code> | <code>integer</code> | Numeric value for y. |
+| <code>add</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | Callback function for add. |
+| <code>subtract</code> | <code>fun(self: PointCoord, other: PointCoord): PointCoord</code> | Callback function for subtract. |
+| <code>scale_by</code> | <code>fun(self: PointCoord, factor: integer): PointCoord</code> | Callback function for scale by. |
+| <code>compare</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | Callback function for compare. |
+| <code>square_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | Callback function for square distance. |
 | <code>game_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | Uses the game's square/trigonometric distance setting, retaining native float rounding and integer truncation; wide axes do not overflow native ints. |
-| <code>manhattan_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | none |
-| <code>euclidean_distance</code> | <code>fun(self: PointCoord, other: PointCoord): number</code> | none |
-| <code>project_to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | none |
-| <code>project_remain</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | none |
-| <code>project_combine</code> | <code>fun(self: PointCoord, remainder: PointCoord): PointCoord</code> | none |
-| <code>to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | none |
+| <code>manhattan_distance</code> | <code>fun(self: PointCoord, other: PointCoord): integer</code> | Callback function for manhattan distance. |
+| <code>euclidean_distance</code> | <code>fun(self: PointCoord, other: PointCoord): number</code> | Callback function for euclidean distance. |
+| <code>project_to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | Callback function for project to. |
+| <code>project_remain</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | Callback function for project remain. |
+| <code>project_combine</code> | <code>fun(self: PointCoord, remainder: PointCoord): PointCoord</code> | Callback function for project combine. |
+| <code>to</code> | <code>fun(self: PointCoord, scale: string): PointCoord</code> | Callback function for to. |
 
 **Operators:** <code>add(PointCoord): PointCoord</code>, <code>sub(PointCoord): PointCoord</code>, <code>mul(integer): PointCoord</code>, <code>unm: PointCoord</code>, <code>eq(PointCoord): boolean</code>
 
@@ -479,37 +519,41 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 <!-- ccb-lua-class:TripointCoord -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:55</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L55) · **Inherits:** [<code>PointCoord</code>](#pointcoord)
 
+Data structure for tripoint coord.
+
 **Fields (11):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>game_distance</code> | <code>fun(self: TripointCoord, other: TripointCoord): integer</code> | none |
-| <code>z</code> | <code>integer</code> | none |
-| <code>xy</code> | <code>fun(self: TripointCoord): PointCoord</code> | none |
-| <code>add</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | none |
-| <code>subtract</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | none |
+| <code>game_distance</code> | <code>fun(self: TripointCoord, other: TripointCoord): integer</code> | Callback function for game distance. |
+| <code>z</code> | <code>integer</code> | Numeric value for z. |
+| <code>xy</code> | <code>fun(self: TripointCoord): PointCoord</code> | Callback function for xy. |
+| <code>add</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | Callback function for add. |
+| <code>subtract</code> | <code>fun(self: TripointCoord, other: TripointCoord): TripointCoord</code> | Callback function for subtract. |
 | <code>mirror_around</code> | <code>fun(self: TripointCoord, center: TripointCoord): TripointCoord</code> | Reflects self around center (2 * center - self), retaining matching origin and scale. Uses wide intermediates; rejects mixed coordinate frames and out-of-range final axes. |
-| <code>scale_by</code> | <code>fun(self: TripointCoord, factor: integer): TripointCoord</code> | none |
-| <code>project_to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | none |
-| <code>project_remain</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | none |
-| <code>project_combine</code> | <code>fun(self: TripointCoord, remainder: TripointCoord): TripointCoord</code> | none |
-| <code>to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | none |
+| <code>scale_by</code> | <code>fun(self: TripointCoord, factor: integer): TripointCoord</code> | Callback function for scale by. |
+| <code>project_to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | Callback function for project to. |
+| <code>project_remain</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | Callback function for project remain. |
+| <code>project_combine</code> | <code>fun(self: TripointCoord, remainder: TripointCoord): TripointCoord</code> | Callback function for project combine. |
+| <code>to</code> | <code>fun(self: TripointCoord, scale: string): TripointCoord</code> | Callback function for to. |
 
 ### TimeDuration
 
 <!-- ccb-lua-class:TimeDuration -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:324</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L324)
 
+Data structure for time duration.
+
 **Fields (6):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>turns</code> | <code>integer</code> | none |
-| <code>value</code> | <code>fun(self: TimeDuration, unit: string): number</code> | none |
-| <code>display</code> | <code>fun(self: TimeDuration): string</code> | none |
-| <code>compare</code> | <code>fun(self: TimeDuration, other: TimeDuration): integer</code> | none |
-| <code>scale</code> | <code>fun(self: TimeDuration, factor: number): TimeDuration</code> | none |
-| <code>divide</code> | <code>fun(self: TimeDuration, divisor: number): TimeDuration</code> | none |
+| <code>turns</code> | <code>integer</code> | Numeric value for turns. |
+| <code>value</code> | <code>fun(self: TimeDuration, unit: string): number</code> | Callback function for value. |
+| <code>display</code> | <code>fun(self: TimeDuration): string</code> | Callback function for display. |
+| <code>compare</code> | <code>fun(self: TimeDuration, other: TimeDuration): integer</code> | Callback function for compare. |
+| <code>scale</code> | <code>fun(self: TimeDuration, factor: number): TimeDuration</code> | Callback function for scale. |
+| <code>divide</code> | <code>fun(self: TimeDuration, divisor: number): TimeDuration</code> | Callback function for divide. |
 
 **Operators:** <code>add(TimeDuration): TimeDuration</code>, <code>sub(TimeDuration): TimeDuration</code>, <code>mul(number): TimeDuration</code>, <code>div(number): TimeDuration</code>, <code>unm: TimeDuration</code>, <code>eq(TimeDuration): boolean</code>
 
@@ -518,24 +562,26 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 <!-- ccb-lua-class:TimePoint -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:338</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L338)
 
+Data structure for time point.
+
 **Fields (14):**
 
 | Field | Type | Description |
 | --- | --- | --- |
-| <code>turn</code> | <code>integer</code> | none |
-| <code>display</code> | <code>fun(self: TimePoint): string</code> | none |
-| <code>compare</code> | <code>fun(self: TimePoint, other: TimePoint): integer</code> | none |
-| <code>hour_of_day</code> | <code>fun(self: TimePoint): integer</code> | none |
-| <code>minute_of_hour</code> | <code>fun(self: TimePoint): integer</code> | none |
-| <code>second_of_minute</code> | <code>fun(self: TimePoint): integer</code> | none |
-| <code>season</code> | <code>fun(self: TimePoint): string</code> | none |
-| <code>moon_phase</code> | <code>fun(self: TimePoint): string</code> | none |
-| <code>sunrise</code> | <code>fun(self: TimePoint): TimePoint</code> | none |
-| <code>sunset</code> | <code>fun(self: TimePoint): TimePoint</code> | none |
-| <code>is_dawn</code> | <code>fun(self: TimePoint): boolean</code> | none |
-| <code>is_day</code> | <code>fun(self: TimePoint): boolean</code> | none |
-| <code>is_dusk</code> | <code>fun(self: TimePoint): boolean</code> | none |
-| <code>is_night</code> | <code>fun(self: TimePoint): boolean</code> | none |
+| <code>turn</code> | <code>integer</code> | Numeric value for turn. |
+| <code>display</code> | <code>fun(self: TimePoint): string</code> | Callback function for display. |
+| <code>compare</code> | <code>fun(self: TimePoint, other: TimePoint): integer</code> | Callback function for compare. |
+| <code>hour_of_day</code> | <code>fun(self: TimePoint): integer</code> | Callback function for hour of day. |
+| <code>minute_of_hour</code> | <code>fun(self: TimePoint): integer</code> | Callback function for minute of hour. |
+| <code>second_of_minute</code> | <code>fun(self: TimePoint): integer</code> | Callback function for second of minute. |
+| <code>season</code> | <code>fun(self: TimePoint): string</code> | Callback function for season. |
+| <code>moon_phase</code> | <code>fun(self: TimePoint): string</code> | Callback function for moon phase. |
+| <code>sunrise</code> | <code>fun(self: TimePoint): TimePoint</code> | Callback function for sunrise. |
+| <code>sunset</code> | <code>fun(self: TimePoint): TimePoint</code> | Callback function for sunset. |
+| <code>is_dawn</code> | <code>fun(self: TimePoint): boolean</code> | Callback function for is dawn. |
+| <code>is_day</code> | <code>fun(self: TimePoint): boolean</code> | Callback function for is day. |
+| <code>is_dusk</code> | <code>fun(self: TimePoint): boolean</code> | Callback function for is dusk. |
+| <code>is_night</code> | <code>fun(self: TimePoint): boolean</code> | Callback function for is night. |
 
 **Operators:** <code>add(TimeDuration): TimePoint</code>, <code>sub(TimePoint|TimeDuration): TimeDuration|TimePoint</code>, <code>eq(TimePoint): boolean</code>
 
@@ -544,18 +590,20 @@ The C++ engine exposes **183** Lua entrypoints directly (spread across **411** s
 <!-- ccb-lua-class:UnitValue -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:412</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L412)
 
+Data structure for unit value.
+
 **Fields (8):**
 
 | Field | Type | Description |
 | --- | --- | --- |
 | <code>kind</code> | <code>string</code> | Native unit kind. |
-| <code>value</code> | <code>fun(self: UnitValue, unit: string): number</code> | none |
-| <code>canonical_unit</code> | <code>string</code> | none |
-| <code>is_integral</code> | <code>fun(self: UnitValue): boolean</code> | none |
-| <code>add</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | none |
-| <code>subtract</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | none |
-| <code>scale</code> | <code>fun(self: UnitValue, factor: number): UnitValue</code> | none |
-| <code>compare</code> | <code>fun(self: UnitValue, other: UnitValue): integer</code> | none |
+| <code>value</code> | <code>fun(self: UnitValue, unit: string): number</code> | Callback function for value. |
+| <code>canonical_unit</code> | <code>string</code> | String or ID for canonical unit. |
+| <code>is_integral</code> | <code>fun(self: UnitValue): boolean</code> | Callback function for is integral. |
+| <code>add</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | Callback function for add. |
+| <code>subtract</code> | <code>fun(self: UnitValue, other: UnitValue): UnitValue</code> | Callback function for subtract. |
+| <code>scale</code> | <code>fun(self: UnitValue, factor: number): UnitValue</code> | Callback function for scale. |
+| <code>compare</code> | <code>fun(self: UnitValue, other: UnitValue): integer</code> | Callback function for compare. |
 
 **Operators:** <code>add(UnitValue): UnitValue</code>, <code>sub(UnitValue): UnitValue</code>, <code>eq(UnitValue): boolean</code>
 
@@ -578,6 +626,8 @@ Explicit present empty value. Unlike nil it occupies a table/state key. Compare 
 <!-- ccb-lua-class:CcbPlatformAbsoluteMapSquarePayload -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1104</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1104)
 
+Data structure for ccb platform absolute map square payload.
+
 **Fields (4):**
 
 | Field | Type | Description |
@@ -591,6 +641,8 @@ Explicit present empty value. Unlike nil it occupies a table/state key. Compare 
 
 <!-- ccb-lua-class:CcbPlatformBubbleMapSquarePayload -->
 **Defined at:** [<code>data/lua/types/ccb_platform_v1.d.lua:1098</code>](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua#L1098)
+
+Data structure for ccb platform bubble map square payload.
 
 **Fields (4):**
 

@@ -49,7 +49,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: f092b72a0dc1c3d4e0fbeaab94329d2117df0fd16e5ebfe6222facec4d1d1ea0
+translation_source_fingerprint: 7e424a21ddbe5963d28f577687933065d48004d47a7d803b08b8698e8e351dee
 prerequisites:
 - contributing.responsible-human
 depends_on:
@@ -106,31 +106,21 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.ai-assisted-development%29%3A+&body=Document+ID%3A+contributing.ai-assisted-development%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# AI-assisted development
+# AI-Assisted Development in CCB (3+1 Simple Steps)
 
-CCB accepts AI-assisted contributions and automated pull requests, but review evaluates the **final diff, reproducible gate evidence, and human accountability**—never a tool's stated confidence. Model or prompt disclosure is optional; obeying anti-monolith boundaries and progressive context rules is mandatory.
-
-## 1. The `Responsible human` Boundary
-
-Every pull request must name a real **`Responsible human`** (see [Responsible human](responsible-human.md)):
-
-- Understand the change, its four-layer impact, and compatibility boundaries, and review the full final `git diff` (including generated files).
-- Own every reported build and test result, and verify licenses and external provenance.
-- Answer review questions through merge or closure. AI agents and bots may never approve their own PRs or satisfy human review.
+CCB welcomes AI-assisted coding and automated PRs. Reviews judge only **the final diff, reproducible gate output, and a real human owner**—not which model or prompt you used. Just keep the AI scoped so it doesn't scan stale files or grow monoliths.
 
 ---
 
-## 2. 3-Level Progressive Agent Context Architecture
+## 1. Feed the AI These 3 Things First
 
-To prevent wasted context on legacy files, `obj-lua/` caches, or monolithic dumps, CCB uses staged, demand-loaded context:
+Don't let an agent crawl the whole repo (slow, noisy, and easy to pull in retired APIs). Give it:
 
-| Level | Token Budget | Entry Point | Prohibited Actions |
-| --- | --- | --- | --- |
-| **Level 1: Rules & Routing** | `< 1k` tokens | Root `AGENTS.md` + nearest nested `AGENTS.md` (`src/AGENTS.md`, etc.) + `ai/project-map.yml` / `ai/task-router.yml` | Never skip nested rules or walk the full repo blindly |
-| **Level 2: Contracts & `doc_id` Chunks** | `< 2k` tokens | Targeted slices of `data/lua/types/ccb_platform_v1.d.lua`, or `CCB-Docs` `docs/llms.txt` & `docs/ai/docs-chunks.jsonl` indexed by `doc_id` | Never bulk-load `llms-full.txt` or cite retired `doc/` prose |
-| **Level 3: Narrow Domain Slice & `<3s` Gates** | `< 800L` slices | `rg` lookup into modular `src/core/`, `src/protocol/`, `src/sim/`, `src/domains/<domain>/`, verified immediately via `< 3s` gates & `tests/standalone/` | Never read whole legacy monoliths; never scan or index `obj-lua/` or `tests/obj-lua/` |
+1. **Root `AGENTS.md` + the nearest nested `AGENTS.md`** (four-layer rules and forbidden paths—never touch `obj-lua/`).
+2. **`ai/project-map.yml` or `ai/task-router.yml`** (points straight to the right folder).
+3. **Narrow task slices**: look up Lua symbols in `data/lua/types/ccb_platform_v1.d.lua`, pull docs by `doc_id` from `docs/llms.txt` and `docs/ai/docs-chunks.jsonl` (skip giant `llms-full.txt`), and use `rg` to read `< 800`-line C++ windows.
 
-The main repository ships `tools/agent/build_context_pack.py` to build token-bounded context packs from tracked metadata:
+Or generate a budget-capped context pack:
 
 ```sh
 python3 tools/agent/build_context_pack.py \
@@ -141,47 +131,32 @@ python3 tools/agent/build_context_pack.py \
 
 ---
 
-## 3. Decision Tree: New Features, Modifications & Upstream Ports
+## 2. Which Path Fits Your Change?
+
+**Gameplay / content / scripts** — always use **Lua Platform v1**:
 
 ```text
-What kind of change are you making?
-├── 1. New gameplay content / scripted behaviour / Mod feature
-│   └── Sole entry: Lua Platform v1 (`require("ccb")`, `*.data.lua` + `main.lua`)
-│       ├── Verify symbols in `data/lua/types/ccb_platform_v1.d.lua` & Mod API Dictionary
-│       └── Never add EOC (`effect_on_condition`), `game.*`, or Lua v5 surfaces
-├── 2. New C++ engine mechanic / state / protocol
-│   ├── Cross-layer structs, handles, or choice specs ──▶ L0 (`src/core/`, `src/protocol/`)
-│   ├── Pure deterministic rules or domain logic ───────▶ L1 (`src/sim/`, `src/domains/<domain>/`, `src/activities/`)
-│   │   ├── Signature: `(WorldRuntime&, const ContentDatabase&)`
-│   │   ├── Player state: `Character` + `PlayerSessionState` / `player_control_registry` (no `avatar`)
-│   │   ├── Interaction: `ChoiceSpec` / `ChoiceSession` / `CommandDispatcher` (zero modal UI)
-│   │   └── Codec & callbacks: `component_schema` / `component_codec` + `IScriptHookRegistry`
-│   └── Lua bindings / session orchestration / UI ─────▶ L2 (`src/scripting/`, `src/session/`) or L3 (SDL3/ImGui)
-├── 3. Modifying an existing C++ file or function
-│   └── Pre-Split Iron Law: if `.cpp > 650` lines or function `> 90` lines
-│       ├── Split a cohesive sub-responsibility into a helper or `<domain>_*.cpp` FIRST
-│       └── Then add branches (caps: `.cpp<=800`, `.h<=600`, func `<=120`, depth `<=4`)
-└── 4. Porting an upstream feature (CDDA / CBN)
-    └── Multi-thousand-line monolith merges are forbidden
-        ├── Decompose into `< 800L` domain files before integrating
-        ├── Strip `g->` / `get_map()` / `avatar` / blocking `uilist`/`popup` / EOC hooks
-        └── Port to `WorldRuntime&`, `ChoiceSpec`, and Lua Platform v1; preserve attribution & commit range
+New content or script
+├─ Check data/lua/types/ccb_platform_v1.d.lua & Mod API Dictionary
+└─ Never add EOC / game.* / Lua v5
 ```
+
+**C++ engine / bug fixes / upstream ports** — pick the layer and split first:
+
+```text
+C++ change
+├─ Shared types / handles -> L0 (src/core/, src/protocol/)
+├─ Sim rules / domain logic -> L1 (src/sim/, src/domains/, src/activities/)
+├─ Lua bindings / session -> L2 (src/scripting/, src/session/)
+└─ Window / audio shell -> L3 (src/legacy_frontends/)
+```
+
+- **Split first**: before extending a `.cpp > 650L` or function `> 90L`, extract cohesive helpers (caps: `.cpp <= 800L`, `.h <= 600L`, function `<= 120L`, nesting `<= 4`).
+- **Upstream ports (CDDA / CBN)**: don't drop multi-thousand-line files in whole—split them first, strip `g->`, `get_map()`, `avatar`, blocking popups, and EOC, and keep attribution + commit ranges.
 
 ---
 
-## 4. `tools/agent/` Automated Gates
-
-| Script | Responsibility & Hard Constraints | Key Flags |
-| --- | --- | --- |
-| `check_arch_boundaries.py` | Enforces `L0–L3` unidirectional includes, `src/` root freeze, modular file line caps, and bans `SDL3`/`curses`/`imgui`/`std::thread`/`g->`/`uilist` in `L0/L1` | `--check` / `--strict-target` |
-| `check_sim_link_wall.py` | Checks `ccb_sim` for unresolved references into `legacy_frontends` or UI libs (`B0 = 0`) | `--obj-dir` / `--link-probe` |
-| `check_ui_blocking.py` | Audits simulation/domain/activity files against `ai/ui-blocking-budget.json` (`U1=U2=U3=U5=0`) | `--check` / `--json` |
-| `check_include_hygiene.py` | Wraps `clang-include-cleaner` while protecting conditional headers | `--manifest-only` / `--check` |
-| `function_metrics.py` | Reports function lengths, cyclomatic complexity, `item` method counts, and callgraphs | `--files` / `--json` |
-| `check_refactor_completion.py` | Unified ratchet gate | `--wp` / `--phase N` / `--final` |
-| `check_docs_impact.py` | Enforces `Responsible human` and `ai/docs-impact.yml` PR fields | `--check-pr-body` |
-| `check_fast_gate.py` | `<3s` changed-file modular rule check | — |
+## 3. Run This One Local Check Set After Editing
 
 ```sh
 # validation: agent-context
@@ -192,10 +167,13 @@ python3 tools/agent/check_refactor_completion.py --wp
 python3 -m unittest discover -s tools/agent -p 'test_*.py'
 ```
 
+Handy extras: `check_sim_link_wall.py --link-probe` (sim UI-symbol check), `check_include_hygiene.py` (unused headers), `function_metrics.py` (function length/complexity), `check_docs_impact.py --check-pr-body` (PR docs fields), and `check_fast_gate.py` (`< 3s` check on touched files).
+
 ---
 
-## 5. Build, Testing & Evidence Standards
+## 4. Human Accountability
 
-- **Build authority**: `CMake + Ninja + CMakePresets.json` primary (see [Building CCB](../build/overview.md) and [Core Development Guide](core-dev-guide.md)); legacy `Makefile` remains for existing CI matrix jobs, `.vcxproj` syncs via `sync_msvc_vcxproj.py`, and `CURSES`/`ImTui` are frozen/retired.
-- **3-tier testing pyramid** (see [Testing Strategy](../validation/testing.md)): `tests/standalone/` (`< 3s`) → `ccb_headless` & `.lua` → `cata_test` / `cata_test-tiles` (core integration).
-- **Evidence standards**: Never fabricate APIs, paths, commands, test results, or reviewer approvals. Report exact executed commands and exit codes. Per [Documentation Policy](documentation-policy.md), new prose lives in `CCB-Docs`, never under main-repo `doc/`.
+- Every PR requires a real human **`Responsible human`** (see [Responsible Human](responsible-human.md)). AI tools cannot review or approve their own PRs.
+- Never invent API names, paths, or test passes; report only commands actually run, exit codes, and skipped scopes.
+- Write new prose in `CCB-Docs`, never in main-repo `doc/` (see [Documentation Policy](documentation-policy.md)).
+- Use `CMake + Ninja + CMakePresets.json` and the 3-tier test pyramid (see [Core Dev Guide](core-dev-guide.md) and [Testing Strategy](../validation/testing.md)).

@@ -28,17 +28,17 @@ source_symbols:
 source_queries:
 - CcbCharactersApi
 - CcbPlatformTasks
-source_fingerprint: 31556be73f79c777955939afb586e2ddbc3929679c2c2eda48c39e80b74c6baf
+source_fingerprint: 9bd488b0e30984736f6516d0a1d30e83cda47769ef028a2d9d97ff2fed339a19
 authority: api-contract
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 001b893a9413463a14bab563f0aec555feffdf4839f13469fdebeabc75cf9b1a
+translation_source_fingerprint: 607519c7413eb7c467e787b4a70e8326e27b9a7da6e2e3077ecadfe415ce0795
 prerequisites:
 - api.lua.platform-v1.overview
 depends_on: []
@@ -60,136 +60,206 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/cdda-eoc-migration/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/cdda-eoc-migration/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: data/lua/LUA_FIRST_PLATFORM.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/LUA_FIRST_PLATFORM.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/LUA_FIRST_PLATFORM.md
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
 - path: data/mods/Lua_First_Example/main.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/Lua_First_Example/main.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/Lua_First_Example/main.lua
 - path: data/mods/Lua_First_Example/runtime/nano_tonic.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/Lua_First_Example/runtime/nano_tonic.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.cdda-eoc-migration%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.cdda-eoc-migration%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/Lua_First_Example/runtime/nano_tonic.lua
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.cdda-eoc-migration%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.cdda-eoc-migration%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Cookbook: CDDA JSON + EOC to CCB Lua Platform v1 Migration Cheat Sheet
+# Migrating CDDA JSON + EOC to CCB Lua (Cookbook)
 
-The CCB engine has **100% removed `effect_on_condition` (EOC)**. When porting or modernizing Mods from upstream CDDA, translate `effect_on_condition`, `use_action` blocks, and dynamic JSON hooks into native **CCB Lua Platform v1** code.
+CCB has **completely removed `effect_on_condition` (EOC)**. Everything you used to stitch together with nested JSON conditions and EOC blocks is now ordinary Lua `if`/`for` code plus CCB service calls—shorter, clearer, and far easier to debug.
+
+Start with the quick mapping table, then copy from **5 concise Before/After task comparisons**.
 
 ---
 
-## 1. Side-by-Side Mapping (CDDA JSON + EOC -> CCB Lua Platform v1)
+## Quick Mapping Table
 
-| Upstream CDDA Concept | CCB Lua Platform v1 Equivalent | Notes |
+| Old CDDA Pattern | CCB Lua Equivalent | In One Line |
 | --- | --- | --- |
-| `modinfo.json` | Root `main.lua` + optional `mod.lua` (`ccb.ModDefinition`) | Directory-based discovery; no JSON manifest |
-| `type: "TOOL"` / `"GENERIC"` / `"ARMOR"` JSON | `ccb.content.Item { ... }` or `ccb.content.define_item { ... }` | Builders in `main.lua`; `define_item` in `*.data.lua` |
-| `use_action` / `iuse` / `effect_on_condition` activation | `item:on_use("handler_id", label)` + `ccb.runtime.handler` | Handler receives `ItemUseContext` |
-| `eoc_type: "EVENT"` / `required_event` | `ccb.runtime.on("game:<event>", "handler_id")` or `ccb.runtime.hook(...)` | Uses native event bus and checked hooks |
-| `eoc_type: "RECURRING"` / `run_eoc_with_beta` + `time_in_future` | `ccb.tasks.after(...)` / `ccb.tasks.every(...)` | Survives save/load and rebinds `task.actor` |
-| `u_val` / `npc_val` / `global_val` | `ccb.state.character` / `ccb.state.world` (or `ccb.services.variables`) | Per-Mod isolated; supports `services.types.null` & dense arrays |
-| `condition` (`u_has_effect`, `u_has_trait`, `u_has_item`) | Plain Lua `if` + `ccb.services.effects.has` / `mutations.has` / `inventory.has_items` | Ordinary Lua control flow replaces nested JSON |
-| `u_add_effect` / `u_consume_item` / `u_spawn_monster` | `ccb.services.effects.add` / `inventory.consume` / `spawns.monster` | Returns typed `CcbResult` (`ok`, `value`, `error`) |
-| `math` string formulas | Native Lua math expressions + `math.*` / `ccb.services.random` | No string-formula parser needed |
-| `foreach` loops | Plain Lua `for` loops over bounded `ccb.services.*` snapshots | Explicit pagination and early exit |
-| `type: "talk_topic"` with inline EOC effects | `ccb.dialogue.register_topic` / `extend_topic` | Typed `condition`, `on_action`, and `PlatformDialogueContext` |
-| `type: "item_group"` patching native groups | `ccb.content.extend_item_group(patch)` | Entry-only non-destructive patch with rollback |
-| Legacy Lua v5 `game.*` global | `local ccb = require("ccb")` | Sole supported runtime entry point |
+| `modinfo.json` | Root `main.lua` + optional `mod.lua` | Folder is auto-discovered; no JSON metadata file needed |
+| `type: "TOOL"` / `"ARMOR"` | `ccb.content.Item` / `define_item` | Builders in `main.lua`, `define_item` in `*.data.lua` |
+| `use_action` + EOC | `item:on_use` + `ccb.runtime.handler` | Callback receives typed `ctx.character` |
+| `eoc_type: "EVENT"` | `ccb.runtime.on` / `ccb.runtime.hook` | Listen to lifecycle/game events or block native actions |
+| `time_in_future` / `RECURRING` | `ccb.tasks.after` / `ccb.tasks.every` | Saved automatically across restarts |
+| `u_val` / `global_val` | `ccb.state.character` / `ccb.state.world` | Scoped per Mod and per character |
+| `condition` / `u_has_*` | Lua `if` + `services.*` queries | Real control flow instead of JSON trees |
+| Legacy `game.*` globals | `local ccb = require("ccb")` | The only supported scripting entry point |
 
 ---
 
-## 2. Before & After Comparison
+## 1. Run Logic on World Start or a Game Event
 
-### Before: Upstream CDDA `JSON + EOC` (Removed in CCB)
+### Before (JSON + EOC — no longer works in CCB)
 
 ```json
-[
-  {
-    "type": "TOOL",
-    "id": "purifier_badge",
-    "name": "purifier badge",
-    "use_action": {
-      "type": "effect_on_condition",
-      "effect_on_conditions": [ "EOC_PURIFIER_PULSE" ]
-    }
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_PURIFIER_PULSE",
-    "condition": { "and": [ { "u_has_item": "battery" }, { "not": { "u_has_effect": "purified_aura" } } ] },
-    "effect": [
-      { "u_consume_item": "battery", "count": 1 },
-      { "u_add_effect": "purified_aura", "duration": "60 s" },
-      { "run_eocs": [ "EOC_PURIFIER_FOLLOWUP" ], "time_in_future": "10 s" }
-    ]
-  }
-]
+{
+  "type": "effect_on_condition",
+  "id": "EOC_WELCOME",
+  "eoc_type": "EVENT",
+  "required_event": "game_begin",
+  "effect": [ { "u_message": "Welcome to Cleanwater!" } ]
+}
 ```
 
-### After: CCB `Lua Platform v1` (`main.lua`)
+### After (CCB Lua)
 
 ```lua
 local ccb = require("ccb")
-local content = ccb.content
-local services = ccb.services
 
--- 1. Native content definitions (EffectType + Item)
-content.add(content.EffectType {
-    id = "purified_aura",
-    name = "Purified Aura",
-    description = "Protected by active purification pulses.",
-    maximum_intensity = 1,
-})
-
-local badge = content.Item {
-    id = "purifier_badge",
-    name = content.text("purifier badge"),
-    description = content.text("Consumes a battery to emit a purifying aura."),
-    symbol = "*",
-}
-badge:mass_grams(50)
-badge:volume_ml(30)
-badge:on_use("use_purifier_badge", content.text("Activate purifier badge"))
-content.add(badge)
-
--- 2. Replace EOC condition + effect + time_in_future with plain Lua
-ccb.runtime.handler("use_purifier_badge", function(context)
-    local actor = context.character
-    if not actor or not actor:is_valid() then
-        return 0
-    end
-    local eff_id = services.types.id("effect", "purified_aura")
-    local has_eff = services.effects.has(actor, eff_id)
-    if has_eff.ok and has_eff.value then
-        context:message("Purified aura is already active.")
-        return 0
-    end
-    local consumed = services.inventory.consume(actor, services.types.id("item", "battery"), 1)
-    if not consumed.ok then
-        context:message("Requires 1 battery.")
-        return 0
-    end
-    services.effects.add(actor, eff_id, services.time.duration(60, "turn"))
-    ccb.tasks.after(10, "purifier_followup", { step = 1 }, 1, "character", actor)
-    context:message("Purifier badge activated.")
-    return 0
+ccb.runtime.handler("my_welcome", function()
+    ccb.services.message("Welcome to Cleanwater!")
 end, 1)
 
-ccb.runtime.handler("purifier_followup", function(task)
-    local actor = task.actor
-    if not actor or not actor:is_valid() then
-        return
-    end
-    services.characters.adjust(actor, { sleepiness = -5 })
-end, 1)
+ccb.runtime.on("world_ready", "my_welcome")
 ```
+
+- **Why it's nicer**: `world_ready`, `character_ready`, `before_save`, and `game:<event>` all share `ccb.runtime.on`.
 
 ---
 
-## 3. Common Migration Pitfalls
+## 2. Run Something After a Delay or on a Timer
 
-1. **Do not look for a raw JSON/EOC pass-through**: `ccb.content` consists of typed native builders/registrars; it does not forward legacy EOC keys.
-2. **Always check `CcbResult.ok`**: Where EOC silently skipped failed clauses, Platform services return explicit `CcbResult` envelopes so your Lua code decides how to respond to missing items or stale handles.
-3. **Track explicit participants**: Never rely on an ambient global player; use `context.character` in `on_use`, `task.actor` in tasks, and `context:speaker()` / `context:interlocutor()` in dialogue.
-4. **Consult the 7-Volume Reference**: Check exact signatures in the [Domain Services API Reference](../reference/services.md) or `data/lua/types/ccb_platform_v1.d.lua` before wiring each call.
+### Before (JSON + EOC — no longer works in CCB)
+
+```json
+{
+  "type": "effect_on_condition",
+  "id": "EOC_DELAY_PULSE",
+  "effect": [
+    { "run_eocs": [ "EOC_FOLLOWUP" ], "time_in_future": "10 s" }
+  ]
+}
+```
+
+### After (CCB Lua)
+
+```lua
+local ccb = require("ccb")
+
+ccb.runtime.handler("my_followup", function(task)
+    if task.actor and task.actor:is_valid() then
+        ccb.services.characters.adjust(task.actor, { sleepiness = -5 })
+    end
+end, 1)
+
+-- Schedule 10 turns later from an item use or event handler:
+-- ccb.tasks.after(10, "my_followup", {}, 1, "character", actor)
+```
+
+- **Why it's nicer**: Swap in `ccb.tasks.every` for repeating jobs; CCB re-resolves `task.actor` automatically after a reload.
+
+---
+
+## 3. Read & Write Player and World Variables
+
+### Before (JSON + EOC — no longer works in CCB)
+
+```json
+[
+  { "math": [ "u_charges = u_charges + 1" ] },
+  { "math": [ "global_day_flag = 1" ] }
+]
+```
+
+### After (CCB Lua)
+
+```lua
+local ccb = require("ccb")
+
+local charges = ccb.state.character.get("my_charges", 0)
+ccb.state.character.set("my_charges", charges + 1)
+
+ccb.state.world.set("my_day_flag", 1)
+```
+
+- **Why it's nicer**: No formula string syntax, and `ccb.state.character` isolates each player automatically in co-op.
+
+---
+
+## 4. Activate an Item: Check, Consume & Apply a Buff
+
+### Before (JSON + EOC — no longer works in CCB)
+
+```json
+{
+  "type": "effect_on_condition",
+  "id": "EOC_PURIFIER_PULSE",
+  "condition": { "u_has_item": "battery" },
+  "effect": [
+    { "u_consume_item": "battery", "count": 1 },
+    { "u_add_effect": "purified_aura", "duration": "60 s" }
+  ]
+}
+```
+
+### After (CCB Lua)
+
+```lua
+local ccb = require("ccb")
+local services = ccb.services
+
+ccb.runtime.handler("my_use_badge", function(ctx)
+    local actor = ctx.character
+    if not actor or not actor:is_valid() then return 0 end
+    local used = services.inventory.consume(actor, services.types.id("item", "battery"), 1)
+    if not used.ok then ctx:message("Requires 1 battery."); return 0 end
+    local eff = services.types.id("effect", "purified_aura")
+    services.effects.add(actor, eff, services.time.duration(60, "turn"))
+    return 0
+end, 1)
+```
+
+- **Why it's nicer**: Instead of silently skipping when a battery is missing, `used.ok` is `false` so you can tell the player clearly.
+
+---
+
+## 5. Intercept Fatal Damage (Prevent Death Once)
+
+### Before (JSON + EOC — no longer works in CCB)
+
+```json
+{
+  "type": "effect_on_condition",
+  "id": "EOC_PREVENT_DEATH",
+  "eoc_type": "PREVENT_DEATH",
+  "effect": [ { "u_message": "Death prevented!" } ]
+}
+```
+
+### After (CCB Lua)
+
+```lua
+local ccb = require("ccb")
+
+ccb.runtime.handler("my_prevent_death", function(payload)
+    if not ccb.state.character.get("my_totem_used", false) then
+        ccb.state.character.set("my_totem_used", true)
+        ccb.services.characters.add_msg_if_player(payload.character, "%s", "Totem shattered—saved!")
+        return { allow = false }
+    end
+    return true
+end, 1)
+
+ccb.runtime.hook("on_avatar_fatal", "my_prevent_death", { priority = 100 })
+```
+
+- **Why it's nicer**: Returning `{ allow = false }` (or `false`) cancels death explicitly, and `priority` controls execution order across Mods.
+
+---
+
+## 3 Common Migration Traps
+
+1. **Don't look for a generic JSON/EOC loader**: `effect_on_condition` trees are not parsed in CCB.
+2. **Always check `result.ok`**: Failed service calls report failure explicitly instead of skipping silently.
+3. **Pass the real actor**: Use `ctx.character` on item use, `task.actor` in tasks, and `ctx:speaker()` (player) vs `ctx:interlocutor()` (NPC) in dialogue.
+
+> **Next steps:** Look up exact service signatures in the [Domain Services API Dictionary](../reference/services.md), or move cross-Mod extension points in [Migrating to Cross-Mod Hooks & Typed Rules](native-hooks-migration.md).

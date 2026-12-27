@@ -25,20 +25,20 @@ source_paths:
 source_symbols:
 - require("ccb")
 source_queries:
-- Sources of truth
+- 4-Layer Architecture Wall
 - Authority model
 - Platform v1
-source_fingerprint: f6dc4193cc7378a32cc3d0b71c6a663227057ae5adff2509ccd8e824322b195c
+source_fingerprint: 7f1e6b92068944be46c3b750bd0eaf5324012200529a4d8d1431e66d050acc12
 authority: docs-explanation
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 681344abdc72c5137a0e0c2c2d49611a00bc601850ccfcbb40a97ba86a94a3a6
+translation_source_fingerprint: 75f14159d784e9736c5b20327a537f854526d34a431d9b78c2f1c50cd2f619e4
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -59,17 +59,17 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: AGENTS.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/AGENTS.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/AGENTS.md
 - path: GOVERNANCE.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/GOVERNANCE.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/GOVERNANCE.md
 - path: ai/project-map.yml
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/ai/project-map.yml
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/ai/project-map.yml
 - path: data/lua/LUA_FIRST_PLATFORM.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/LUA_FIRST_PLATFORM.md
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28home%29%3A+&body=Document+ID%3A+home%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/LUA_FIRST_PLATFORM.md
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28home%29%3A+&body=Document+ID%3A+home%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
 <section class="ccb-hero" aria-label="文档简介" markdown="1">
@@ -120,6 +120,7 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 已经知道自己想做什么，只缺函数名、参数或返回值？直接按玩法功能来查。
 
 - [API 字典首页：按玩法功能直接找](api/lua/v1/index.md)
+- [实用小例子（Cookbook）：按场景抄短代码](api/lua/v1/cookbook/items-and-recipes.md)
 - [常用代码速查表（复制即改）](api/lua/v1/cheatsheet.md)
 - [游戏事件钩子大全](api/lua/v1/hooks-reference.md)
 - [角色、物品、地图等常用功能](api/lua/v1/reference/services.md)
@@ -203,7 +204,7 @@ Mod 作者
 ### 翻译、美术与发布
 
 - [翻译同步流程](resources/translation.md)
-- [贴图集（Tileset）](resources/tiles.md) · [音频与音效包](resources/sound.md)
+- [贴图集](resources/tiles.md) · [音频与音效包](resources/sound.md)
 - [字体](resources/fonts.md) · [着色器](resources/shaders.md)
 - [打包](operations/packaging.md) · [发布流程](operations/releases.md)
 - [安全与许可证](governance/security-license.md)

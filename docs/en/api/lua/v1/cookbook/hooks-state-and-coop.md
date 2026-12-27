@@ -23,6 +23,7 @@ source_paths:
 - src/domains/character/player_session_state.h
 - data/mods/Sky_Island/island_heart.lua
 - data/mods/Sky_Island/island_defenses.lua
+- src/scripting/lua_platform/rt_hooks/hook_specs.cpp
 source_symbols:
 - on_character_try_move
 - on_creature_melee_attacked
@@ -31,17 +32,17 @@ source_queries:
 - CcbPlatformState
 - services.types.null
 - stale_avatar_identity
-source_fingerprint: ef51ac99e5f71ab01cfb7c9a225528fc8380a45b62e8169ea766f5a7c4f02b67
+source_fingerprint: 21aaeeafeaa5aec78eceb0b1ead08ec392e72d70c432c2090ad205450d2acb6c
 authority: api-contract
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: a8f56000e033ddd5576c93641889830d50da05948d297802437eb62417d0dd3a
+translation_source_fingerprint: baf3367f1940cccc6d51c19c48c14359355cfa052c12a98b4f9a34cccbe34c79
 prerequisites:
 - api.lua.platform-v1.lifecycle-and-architecture
 depends_on: []
@@ -63,125 +64,164 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/hooks-state-and-coop/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/hooks-state-and-coop/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
 - path: data/lua/ccb_runtime_helpers.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/ccb_runtime_helpers.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/ccb_runtime_helpers.lua
 - path: src/scripting/lua_platform/lua_platform_hooks.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/scripting/lua_platform/lua_platform_hooks.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_hooks.cpp
 - path: src/domains/character/player_session_state.h
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/src/domains/character/player_session_state.h
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/domains/character/player_session_state.h
 - path: data/mods/Sky_Island/island_heart.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/Sky_Island/island_heart.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/Sky_Island/island_heart.lua
 - path: data/mods/Sky_Island/island_defenses.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/Sky_Island/island_defenses.lua
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.hooks-state-and-coop%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.hooks-state-and-coop%0ALanguage%3A+en%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/Sky_Island/island_defenses.lua
+- path: src/scripting/lua_platform/rt_hooks/hook_specs.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/rt_hooks/hook_specs.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.cookbook.hooks-state-and-coop%29%3A+&body=Document+ID%3A+api.lua.platform-v1.cookbook.hooks-state-and-coop%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Cookbook: Event Hooks, Interception, State Persistence & Co-op Ownership Rules
+# Hooks, Persistent State & Co-op Ownership (Cookbook)
 
-This guide covers lifecycle event subscriptions (`ccb.runtime.on`), synchronous hooks (`ccb.runtime.hook`), `ccb.state` persistence boundaries, and **multiplayer co-op player ownership rules**.
+Three things come up in almost every Lua Mod: reacting to (or stopping) vanilla engine actions, saving data across restarts, and making sure **Player A's state never leaks into Player B's game** in co-op.
+
+CCB exposes **62 built-in engine hooks** (**47 read-only `observe` hooks** and **15 `intercept` hooks**). Below are 4 short, focused examples.
 
 ---
 
-## 1. Lifecycle Events (`ccb.runtime.on`) & Synchronous Hooks (`ccb.runtime.hook`)
+## 1. Read-Only (`observe`) vs Blocking (`intercept`) Hooks
 
-### Observe vs. Intercept
+Attach any built-in hook with `ccb.runtime.hook(hook_name, handler_id, { priority = integer })`. Higher `priority` numbers run first.
 
-- `ccb.runtime.on(event_name, handler_id)` subscribes to lifecycle and event-bus notifications (`world_ready`, `character_ready`, `character_conditions_changed`, `before_save`, `after_save`, `shutdown`, `avatar_death`, and `game:<event>`).
-- `ccb.runtime.hook(hook_name, handler_id, { priority = ... })` attaches to the checked native hook catalog (higher priority runs first). **Observe hooks** (e.g. `on_craft_result`, `on_creature_melee_attacked`) cannot veto; **intercept hooks** (`on_character_try_move`, `on_player_try_move`, `on_npc_try_move`, `on_monster_try_move`, `on_avatar_fatal`, `on_npc_fatal`, `on_try_npc_interaction`, `on_try_monster_interaction`, `on_elevator_try_use`) veto the action when returning `false` or `{ allow = false }`:
+### 1.1 Read-Only Notification: Count Melee Hits (`observe`)
+
+An `observe` hook simply notifies you after or during an event—its return value is ignored:
 
 ```lua
 local ccb = require("ccb")
-local services = ccb.services
 
--- 1) Observe melee combat hook (read-only notification)
-ccb.runtime.handler("cb_track_melee_hits", function(payload)
+ccb.runtime.handler("my_track_melee", function(payload)
     local attacker = payload.attacker
-    if not attacker or not attacker:is_valid() then
-        return
-    end
+    if not attacker or not attacker:is_valid() then return end
     if attacker.subtype == "avatar" or attacker.subtype == "npc" then
-        local count = ccb.state.character.get("cb_melee_hits", 0) + 1
-        ccb.state.character.set("cb_melee_hits", count)
+        local count = ccb.state.character.get("my_melee_hits", 0) + 1
+        ccb.state.character.set("my_melee_hits", count)
     end
 end, 1)
-ccb.runtime.hook("on_creature_melee_attacked", "cb_track_melee_hits", { priority = 0 })
 
--- 2) Intercept movement hook (returning false vetoes movement)
-ccb.runtime.handler("cb_guard_restricted_tile", function(payload)
-    local mover = payload.character
-    if not mover or not mover:is_valid() then
-        return true
-    end
-    if ccb.state.character.get("cb_rooted", false) then
-        services.characters.add_msg_if_player(mover, "%s", "You cannot move while anchored.")
-        return false
-    end
-    return true
-end, 1)
-ccb.runtime.hook("on_character_try_move", "cb_guard_restricted_tile", { priority = 10 })
-
--- 3) Intercept fatal damage (on_avatar_fatal returning false restores vital parts to 1 HP)
-ccb.runtime.handler("cb_second_wind_save", function(payload)
-    local actor = payload.character
-    if not actor or not actor:is_valid() then
-        return true
-    end
-    if not ccb.state.character.get("cb_second_wind_used", false) then
-        ccb.state.character.set("cb_second_wind_used", true)
-        services.characters.add_msg_if_player(
-            actor,
-            "%s",
-            "Your emergency stabilizer prevents fatal trauma!"
-        )
-        return false
-    end
-    return true
-end, 1)
-ccb.runtime.hook("on_avatar_fatal", "cb_second_wind_save", { priority = 100 })
+ccb.runtime.hook("on_creature_melee_attacked", "my_track_melee", { priority = 0 })
 ```
 
----
+### 1.2 Intercept & Cancel: Root a Character in Place (`intercept`)
 
-## 2. `ccb.state` Persistence Limits & Explicit Null
-
-- `ccb.state.character` binds to the active callback's Character (see co-op rules below); `ccb.state.world` binds to the current world save under the Mod's namespace.
-- Use `ccb.services.types.null` when you need a key to stay present with an empty value (passing `nil` deletes the key). Paginate saved keys via `keys(after_key?, limit?)`.
-- **Never store `GameHandle`, `MapTileToken`, or Lua functions in `ccb.state` or task payloads**. Persist only scalars, `TripointCoord` (`tripoint_abs_ms`), `services.types.null`, or dense arrays (up to 512 nodes, depth 8).
+For `intercept` hooks that support `allow` (movement, interactions, fatal damage), returning **`false`** or **`{ allow = false }`** cancels the vanilla action (`true` or `nil` lets it proceed):
 
 ```lua
 local ccb = require("ccb")
 
-ccb.runtime.handler("cb_list_world_keys", function()
+ccb.runtime.handler("my_block_move", function(payload)
+    local mover = payload.character
+    if not mover or not mover:is_valid() then return true end
+    if ccb.state.character.get("my_rooted", false) then
+        ccb.services.characters.add_msg_if_player(mover, "%s", "You are anchored and cannot move.")
+        return false
+    end
+    return true
+end, 1)
+
+ccb.runtime.hook("on_character_try_move", "my_block_move", { priority = 10 })
+```
+
+### 1.3 Prevent Fatal Damage (`on_avatar_fatal`)
+
+Returning `{ allow = false }` (or `false`) inside `on_avatar_fatal` saves the character once:
+
+```lua
+local ccb = require("ccb")
+
+ccb.runtime.handler("my_second_wind", function(payload)
+    local actor = payload.character
+    if not actor or not actor:is_valid() then return true end
+    if not ccb.state.character.get("my_saved_once", false) then
+        ccb.state.character.set("my_saved_once", true)
+        ccb.services.characters.add_msg_if_player(actor, "%s", "Your stabilizer blocked a fatal blow!")
+        return { allow = false }
+    end
+    return true
+end, 1)
+
+ccb.runtime.hook("on_avatar_fatal", "my_second_wind", { priority = 100 })
+```
+
+- **Return fields vary by hook**: The 15 `intercept` hooks read their own supported fields—such as `allow` (also accepted as `allowed`), `handled`, `text`, or `entries`. See the full list of all 62 hooks in the [Hooks & Events Reference](../hooks-reference.md).
+- **Lifecycle events (`ccb.runtime.on`)**: Subscribe to `world_ready`, `character_ready`, `before_save`, `after_save`, `shutdown`, `avatar_death`, or `game:<event>` with `ccb.runtime.on(event_name, handler_id)`.
+
+---
+
+## 2. Save Data Safely with `ccb.state`
+
+Plain Lua variables vanish on restart. Store persistent values in `ccb.state.character` (isolated per character) or `ccb.state.world` (shared across the save):
+
+```lua
+local ccb = require("ccb")
+
+ccb.runtime.handler("my_list_world_keys", function()
     local page = ccb.state.world.keys(nil, 20)
     for _, key in ipairs(page.items) do
         local val = ccb.state.world.get(key)
         if val == ccb.services.types.null then
-            ccb.services.message("Key '" .. key .. "' holds explicit null.")
+            ccb.services.message("Key '" .. key .. "' stores an explicit null.")
         end
     end
 end, 1)
 ```
 
+### What You Can & Cannot Store
+
+- **`services.types.null` vs `nil`**: Writing `nil` **deletes** the key. Write `ccb.services.types.null` when you want to keep the key present with an explicit empty value.
+- **Allowed**: Numbers, booleans, strings, `TripointCoord` (`tripoint_abs_ms`), `null`, and dense arrays up to **512 nodes / 8 nesting levels**.
+- **Forbidden**: `GameHandle`, map tokens, or Lua functions—they become invalid after save/reload or scene changes.
+
 ---
 
-## 3. Multiplayer Co-op Player Ownership Rules (Mandatory)
+## 3. Co-op Ownership: Bad vs Good Pattern
 
-CCB has retired the legacy global `avatar` singleton in favor of **`Character + PlayerSessionState`** and explicit session ownership. Follow these five rules so your Mod remains safe in multiplayer co-op and multi-actor scenarios:
+CCB separates a character body from the player session controlling it. In multiplayer, **caching `handles.avatar()` or writing per-player flags into `state.world` breaks ownership**.
 
-1. **Always Prefer the Callback's Explicit Actor Handle over `handles.avatar()`**
-   - In `on_use`: use `context.character`;
-   - In `on_character_try_move` / `on_avatar_fatal` / `on_craft_result`: use `payload.character` (and `payload.player` in `on_player_try_move`);
-   - In `dialogue`: use `context:speaker()` and `context:interlocutor()`;
-   - In `ccb.tasks`: use `task.actor` and `task.participants`.
-2. **`ccb.state.character` Automatically Scopes to the Callback Actor**
-   - When dispatching character-scoped callbacks (`on_use`, `on_player_try_move`, `on_npc_try_move`, `on_avatar_fatal`, `character_ready`), the runtime binds `callback_character` to the acting Character, keeping each co-op player's persistent Mod state isolated.
-3. **Pass Explicit `owner` / `manager` / `buyer` Handles to Domain Services**
-   - `ccb.services.missions.*`, `ccb.services.camps.*`, and `ccb.services.trade.open(npc, buyer, ...)` strictly verify `owner` / `manager` / `buyer` session ownership (`has_player_session` / `assigned_player_id`) with **no ambient global avatar fallback**.
-4. **Never Cache `GameHandle` Across Turns or Control Transfers**
-   - On character control changes (`on_control_npc`), old avatar handles immediately fail with `stale_avatar_identity`. Always read fresh handles from the current callback payload or rebind via `ccb.tasks`.
-5. **Handle Multiplayer-Restricted Operations Gracefully**
-   - Single-player-only operations (such as direct player world relocation) return an explicit `"multiplayer"` error code when co-op is active. Always inspect `result.ok` instead of assuming success.
+### Bad (shares state across players & holds stale handles)
+
+```lua
+local ccb = require("ccb")
+local cached_player = ccb.services.handles.avatar() -- Wrong: stale after reload or swap!
+
+ccb.runtime.handler("my_bad_flag", function()
+    ccb.state.world.set("has_shield", true) -- Wrong: every player shares this key!
+    if cached_player:is_valid() then
+        ccb.services.message("Shield enabled")
+    end
+end, 1)
+```
+
+### Good (reads the callback's actor & writes to `state.character`)
+
+```lua
+local ccb = require("ccb")
+
+ccb.runtime.handler("my_good_flag", function(payload)
+    local actor = payload.character -- Right: fresh handle from this callback!
+    if not actor or not actor:is_valid() then return end
+    ccb.state.character.set("has_shield", true) -- Right: scoped to this character!
+    ccb.services.characters.add_msg_if_player(actor, "%s", "Shield enabled")
+end, 1)
+```
+
+### 4 Habits to Keep
+
+1. **Always prefer the callback's actor handle**: `ctx.character` in `on_use`, `payload.character` in movement/fatal/craft hooks (`payload.player` in `on_player_try_move`), `ctx:speaker()` / `ctx:interlocutor()` in dialogue, and `task.actor` in scheduled tasks.
+2. **Never cache `GameHandle` long-term**: Switching characters or reloading bumps the generation ID and fails with `stale_avatar_identity`.
+3. **Pass explicit actors for cross-entity services**: `missions`, `camps`, and `trade.open` never guess a hidden global player.
+4. **Expect `"multiplayer"` errors on single-player-only calls**: Always check `res.ok` before reading `res.value`.
+
+> **Next steps:** Browse all 62 hooks in the [Hooks & Events Reference](../hooks-reference.md) or read about loading stages and storage limits in [Lifecycle & Architecture](../lifecycle-and-architecture.md).

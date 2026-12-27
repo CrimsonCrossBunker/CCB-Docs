@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1efdd2a68e48b847e5a08f4962203a048ebef30301735bff1cd5528de65fefe9
+translation_source_fingerprint: 84756a1ef3d11cccae556ae151eff9900dcb51f0a7aa46dea877e90ee0896566
 prerequisites:
 - getting-started.overview
 depends_on: []
@@ -80,82 +80,80 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Localization & Crowdin Translation Guide
 
-You don't need to code or touch Git to translate **Cataclysm: Cleanwater Bomb (CCB)**—just open **Crowdin** in your browser and start translating.
+You don't need to code or install Git—just open **Crowdin** in your browser to help translate *Cataclysm: Cleanwater Bomb* (CCB).
 
-- **Translate online on Crowdin**: [crowdin.com/project/cataclysm-cleanwater-bomb](https://crowdin.com/project/cataclysm-cleanwater-bomb)
+- **Crowdin project**: [crowdin.com/project/cataclysm-cleanwater-bomb](https://crowdin.com/project/cataclysm-cleanwater-bomb)
 - **Live translation progress**: [CCB-Translations/PROGRESS.md](https://github.com/CrimsonCrossBunker/CCB-Translations/blob/main/PROGRESS.md)
 - **Translation sync repo**: [CrimsonCrossBunker/CCB-Translations](https://github.com/CrimsonCrossBunker/CCB-Translations)
 - **Main game repo**: [CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb)
 
-> Old Transifex (`.tx/config`) is completely retired—please don't submit translations there or look for `tx pull`/`tx push`.
+> Transifex (`.tx/config`) is retired. Do not submit translations there or look for `tx pull`/`tx push`.
 
 ---
 
-## 1. Help Translate in 3 Minutes
+## 1. Start Translating in 3 Minutes
 
-Four quick steps and you're contributing:
+Four quick steps:
 
 1. Open the [Crowdin project page](https://crowdin.com/project/cataclysm-cleanwater-bomb) and sign in.
-2. Pick your language (**25** game languages are supported).
-3. **Start with `core/engine_ui.pot`**: this holds menus, buttons, popups, and prompts—the text players see first. Move on to the rest of `core/`, then any bundled Mods you enjoy.
-4. Type a natural translation and click Save. Automation handles syncing it back into the game.
+2. Pick your language (**25** locales supported, including `zh_CN`, `zh_TW`, `ja`, and more).
+3. **Start with `core/engine_ui.pot`**: it holds main menus, buttons, popups, and system prompts—the first words players see. Then tackle the rest of `core/` and any built-in Mods you enjoy.
+4. Enter a natural translation and save—automation syncs it back into the game.
 
-### The One Rule to Watch: Leave Placeholders and Tags Alone
+### One golden rule: leave placeholders and tags intact
 
-The game drops item names and colors right into these markers. Changing or removing them breaks the message on screen:
+The game splices variables and color tags straight into sentences. Removing or translating them breaks display:
 
 ```text
 Source: You pick up %s.
-Good:   你捡起了%s。
-Bad:    你捡起了这个物品。   (missing %s—the game can't show the item name)
+Right:  你捡起了%s。
+Wrong:  你捡起了这个物品。   (missing %s—game loses the item name)
 
 Source: <color_red>Warning:</color> Low battery
-Good:   <color_red>警告：</color> 电量不足
-Bad:    <红色>警告：</红色> 电量不足   (don't translate tag names)
+Right:  <color_red>警告：</color> 电量不足
+Wrong:  <红色>警告：</红色> 电量不足   (do not translate tag names)
 ```
 
-Three quick reminders:
+Three quick tips:
 
-- Keep `%s`, `%d`, `%1$s`, `<color_red>`, line breaks, and plural forms **exactly as they appear**;
-- Glance at any `msgctxt` context note next to the string so you know how the word is used in-game;
-- **Never** edit `sources/` or `translations/` directly in `CCB-Translations` on GitHub—all translations happen on Crowdin.
+- Keep `%s`, `%d`, `%1$s`, `<color_red>`, line breaks, and plural forms **verbatim**;
+- Glance at `msgctxt` context notes when shown so you tell menu vs combat meanings apart;
+- **Never** edit `sources/` or `translations/` directly inside `CCB-Translations` on GitHub—all translations live on Crowdin.
 
 ---
 
-## 2. Going Deeper: How Translations Sync Into the Game
-
-Curious how a line you save on Crowdin ends up inside the game? Here's the automated flow:
+## 2. How Automation Syncs Translations into the Game
 
 ```mermaid
 flowchart LR
-    Main["Cataclysm-Cleanwater-Bomb<br/>(main game repo)"] -->|"1. Extract 2x daily<br/>sync-sources-to-crowdin.yml"| Trans["CCB-Translations<br/>(21 split .pot files)"]
-    Trans -->|"Crowdin CLI --cache"| Crowdin["Crowdin<br/>(translators work here)"]
+    Main["Cataclysm-Cleanwater-Bomb<br/>(Main game repo)"] -->|"1. Extract twice daily<br/>sync-sources-to-crowdin.yml"| Trans["CCB-Translations<br/>(21 split .pot templates)"]
+    Trans -->|"Crowdin CLI --cache"| Crowdin["Crowdin<br/>(Translators work online)"]
     Crowdin -->|"2. Pull every 6h + msgfmt -c<br/>sync-translations-from-crowdin.yml"| TransPO["CCB-Translations<br/>(25-locale .po files)"]
-    TransPO -->|"3. Zero-secret shallow clone<br/>build-translations.yml"| Build[".mo files & src/lang_stats.inc"]
+    TransPO -->|"3. Secret-free shallow clone<br/>build-translations.yml"| Build[".mo files & src/lang_stats.inc"]
 ```
 
-1. **Main repo → `CCB-Translations` → Crowdin**: `sync-sources-to-crowdin.yml` (`04:00` and `16:00` UTC, pushes to `sources/` or `crowdin.yml`, or manual runs) checks out the public game repo, runs `./lang/update_pot.sh` → `validate_pot.py` (blocks truncated templates) → `split_pot.py split --strip-line-numbers`, commits `sources/` only when changed, and uploads incrementally with Crowdin CLI `--cache`.
-2. **Crowdin → `CCB-Translations`**: `sync-translations-from-crowdin.yml` (every 6 hours + manual runs) downloads all 25 locales, checks every file with `msgfmt -c` via `scripts/validate_translations.py`, and updates `translations/` and `PROGRESS.md`.
-3. **`CCB-Translations` → Main repo build**: `.github/workflows/build-translations.yml` needs **zero secrets**—it shallow-clones `CCB-Translations`, runs `python3 lang/split_pot.py merge ccb-translations --output-po-dir lang/po --min-locales 20`, `./lang/discard_invalid_po.sh`, `./lang/update_stats.sh`, and `./lang/compile_mo.sh all`, then uploads the `translations` artifact (`lang/po`, `lang/mo`, and `src/lang_stats.inc`).
+1. **Main repo → `CCB-Translations` → Crowdin**: `sync-sources-to-crowdin.yml` (UTC `04:00` and `16:00`, changes to `sources/`/`crowdin.yml`, or manual run) checks out the public game repo, runs `./lang/update_pot.sh` → `validate_pot.py` (blocks truncated templates) → `split_pot.py split --strip-line-numbers`, commits `sources/` only when changed, and uploads incrementally to Crowdin.
+2. **Crowdin → `CCB-Translations`**: `sync-translations-from-crowdin.yml` (every 6 hours or manual run) downloads all 25 locales, checks every file with `scripts/validate_translations.py` (`msgfmt -c`), then updates `translations/` and `PROGRESS.md`.
+3. **`CCB-Translations` → Main repo build**: `.github/workflows/build-translations.yml` runs **with zero secrets**, shallow-clones `CCB-Translations`, merges with `python3 lang/split_pot.py merge ccb-translations --output-po-dir lang/po --min-locales 20`, runs `./lang/discard_invalid_po.sh`, `./lang/update_stats.sh`, and `./lang/compile_mo.sh all`, and uploads the `translations` artifact (`lang/po`, `lang/mo`, `src/lang_stats.inc`).
 
-All Crowdin tokens stay solely inside `CCB-Translations` repository settings; the main game repo stores no translation secrets or deploy keys.
+All Crowdin credentials stay solely in `CCB-Translations` repository settings; the main game repo stores zero translation secrets.
 
-### Why 21 Split Files?
+### Why 21 split files?
 
-One giant `.pot`/`.po` file is slow to open and painful to diff. `lang/split_pot.py` splits the master template (**115,152** entries in `sources/manifest.json`) into **21 smaller files** and strips noisy line numbers:
+A single giant `.pot`/`.po` file makes editors lag and hides real changes. `lang/split_pot.py` splits the master template (**115,152** entries in `sources/manifest.json`) into **21 small files** and strips noisy source line numbers:
 
-#### `sources/core/` — Core Game (6 files, 84,500 entries)
+#### `sources/core/` — Core game (6 files, 84,500 entries)
 
 | File | Scope | Entries |
 | --- | --- | ---: |
 | `core/engine_ui.pot` | C++ engine UI, `data/json/ui/`, `data/core/` (**translate first**) | 14,950 |
 | `core/items.pot` | Items, books, gear, and tools | 23,345 |
-| `core/world_and_creatures.pot` | Terrain, furniture, monsters, mapgen, and vehicles | 8,338 |
-| `core/character_and_gameplay.pot` | Professions, mutations, skills, recipes, and gameplay | 16,082 |
+| `core/world_and_creatures.pot` | Terrain, furniture, monsters, maps, and vehicles | 8,338 |
+| `core/character_and_gameplay.pot` | Professions, mutations, skills, recipes, gameplay | 16,082 |
 | `core/npcs_and_dialogue.pot` | NPCs and dialogue | 12,499 |
-| `core/snippets_and_lore.pot` | Snippets, flyers, notes, and lore | 9,286 |
+| `core/snippets_and_lore.pot` | Snippets, newspapers, notes, and lore | 9,286 |
 
-#### `sources/mods/` — Bundled Mods (14 dedicated files + `other_mods.pot`, 30,652 entries)
+#### `sources/mods/` — Built-in Mods (14 files + `other_mods.pot` fallback, 30,652 entries)
 
 | File | Entries | File | Entries |
 | --- | ---: | --- | ---: |
@@ -168,50 +166,47 @@ One giant `.pot`/`.po` file is slow to open and painful to diff. `lang/split_pot
 | `mods/hunvre.pot` | 985 | `mods/XedraWood.pot` | 583 |
 | `mods/Sorcerer.pot` | 570 | — | — |
 
-Translated files live at `translations/<locale>/{core,mods}/*.po` (empty stubs omitted) across 25 locales:
+Translations live at `translations/<locale>/{core,mods}/*.po` (untranslated stubs skipped) across 25 locales:
 `ar`, `cs`, `da`, `de`, `el`, `es_AR`, `es_ES`, `fr`, `hu`, `id`, `is`, `it_IT`, `ja`, `ko`, `nb`, `nl`, `pl`, `pt`, `pt_BR`, `ru`, `sr`, `tr`, `uk_UA`, `zh_CN`, `zh_TW`.
 
 ---
 
-## 3. Going Deeper: Marking Translatable Text (Developers)
+## 3. For Developers: Marking Translatable Text
 
-### 3.1 Wrapping Strings in C++ and Lua
+### 3.1 C++ and Lua helpers
 
-- **C++**: use `_()`, `_fmt()`, `pgettext()`, `n_gettext()`, `npgettext()`, `translate_marker()`, `to_translation()`, or `pl_translation()`.
-- **Lua**: use the translatable text helpers. `tools/lua_api/extract_translations.py` reads literal strings statically (**without executing your Lua code**):
+- **C++**: use `_()`, `_fmt()`, `pgettext()`, `n_gettext()`, `npgettext()`, `translate_marker()`, `to_translation()`, `pl_translation()`.
+- **Lua**: `tools/lua_api/extract_translations.py` statically scans literal arguments (**without executing your Lua**):
   - `ccb.content.text(...)` / `ccb.content.plural_text(...)`
   - `ccb.services.translate(...)` / `ccb.services.translate_plural(...)`
-  - plus short forms `content.text`, `content.plural_text`, `services.translate`, and `services.translate_plural`.
+  - Short aliases `content.text`, `content.plural_text`, `services.translate`, and `services.translate_plural` are also recognized.
 
-### 3.2 Don't Hand-Edit `.po`/`.pot` in Routine PRs
+### 3.2 Do not hand-edit `.po`/`.pot` in feature PRs
 
-In normal feature PRs, only change the English source strings in C++ or Lua. Once merged, the pipeline pushes new strings to Crowdin and pulls finished translations back automatically.
+Change only the English source text in C++/Lua. Once merged, automation pushes new strings to Crowdin and syncs completed translations back.
 
-- `.github/workflows/detect-translation-file-changes.yml` watches `lang/po/*.po` and `lang/po/*.pot`.
-- Normal PRs that touch those files **fail CI by default**.
-- If you really are fixing extraction scripts, patching an urgent string, or syncing templates with a maintainer, add this **exact line to your PR description**:
+- `.github/workflows/detect-translation-file-changes.yml` watches `lang/po/*.po` and `lang/po/*.pot` and **blocks accidental edits by default**.
+- If you intentionally changed templates (fixing the extractor, urgent text fix, or maintainer request), add this exact line to your **PR body**:
   ```text
   Translation file changes are intended
   ```
-  Explain why, include validation output, preserve translator credits, and never commit secrets.
+  Explain why, attach local validation output, preserve translator credit, and never commit secrets.
 
-### 3.3 Local Extraction & Checks
-
-When editing extraction rules, Lua strings, or `split_pot.py`, you can test locally:
+### 3.3 Local extraction & check commands
 
 ```sh
-# Extract master template (C++, Lua, JSON) with msgfmt -c and Unicode checks
+# Extract full template (C++, Lua, JSON) and run msgfmt -c + Unicode checks
 ./lang/update_pot.sh
 
-# Test Lua literal string extraction only
+# Inspect strings extracted from a single Lua file
 python3 tools/lua_api/extract_translations.py data/mods/Lua_First_Example/main.lua --output /tmp/lua-check.pot
 
-# Check template integrity and modular split unit tests
+# Check template completeness and split_pot unit tests
 python3 lang/validate_pot.py lang/po/cataclysm-dda.pot
 python3 -m unittest lang/test_split_pot.py lang/test_validate_pot.py
 
-# Check syntax of a single .po file
+# Syntax-check a single .po file
 msgfmt -c --statistics -o /dev/null /path/to/zh_CN.po
 ```
 
-> For build-pipeline packaging details, see [Translation Build Reference](../resources/translation.md).
+> For build-time packaging details, see [Translation Build Reference](../resources/translation.md).

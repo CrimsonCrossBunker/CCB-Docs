@@ -30,10 +30,858 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config/lua-platform-v1-reference.yml"
+GLOSSARY_PATH = ROOT / "config/lua-api-zh-glossary.yml"
+SNIPPETS_PATH = ROOT / "config/lua-api-snippets.yml"
 LANGUAGES = ("zh_CN", "en")
 SOURCE_BASE_URL = (
     "https://github.com/CrimsonCrossBunker/"
     "Cataclysm-Cleanwater-Bomb/blob"
+)
+
+SINGLETON_DISPLAY_PREFIX: dict[str, str] = {
+    "CcbPlatformContent": "ccb.content",
+    "CcbPlatformRuntime": "ccb.runtime",
+    "CcbPlatformServices": "ccb.services",
+    "CcbPlatformDialogueApi": "ccb.dialogue",
+    "CcbPlatformTasks": "ccb.tasks",
+    "CcbPlatformPresentation": "ccb.presentation",
+    "CcbHandlesApi": "ccb.services.handles",
+    "CcbPlatformNativeEventsApi": "ccb.services.native_events",
+}
+
+ENGLISH_TERM_ZH: dict[str, str] = {
+    "abs": "绝对",
+    "absolute": "绝对",
+    "access": "访问",
+    "achievement": "成就",
+    "achievements": "成就",
+    "action": "动作",
+    "actions": "动作",
+    "activate": "激活",
+    "activated": "激活",
+    "activation": "激活",
+    "active": "启用",
+    "activities": "活动",
+    "activity": "活动",
+    "actor": "角色",
+    "actors": "角色",
+    "add": "添加",
+    "addiction": "成瘾",
+    "addictions": "成瘾",
+    "adjust": "调整",
+    "adjustment": "调整",
+    "adjustments": "调整",
+    "advance": "推进",
+    "after": "之后",
+    "age": "年龄",
+    "ai": "AI",
+    "airtight": "气密",
+    "alert": "警戒",
+    "allow": "允许",
+    "allowed": "允许",
+    "ally": "盟友",
+    "alt": "备选",
+    "altitude": "高度",
+    "ammo": "弹药",
+    "ammunition": "弹药",
+    "amount": "数量",
+    "anatomy": "身体结构",
+    "angle": "角度",
+    "anger": "愤怒",
+    "append": "追加",
+    "application": "应用",
+    "apply": "应用",
+    "area": "区域",
+    "areas": "区域",
+    "arg": "参数",
+    "args": "参数",
+    "argument": "参数",
+    "arguments": "参数",
+    "armor": "护甲",
+    "array": "数组",
+    "ascii": "字符画",
+    "assign": "分配",
+    "assigned": "已分配",
+    "attack": "攻击",
+    "attacker": "攻击者",
+    "attacks": "攻击",
+    "attitude": "态度",
+    "attribute": "属性",
+    "attributes": "属性",
+    "auto": "自动",
+    "autolearn": "自动学会",
+    "available": "可用",
+    "avatar": "主角",
+    "avoids": "避开",
+    "axis": "坐标轴",
+    "azimuth": "方位角",
+    "base": "基础",
+    "bash": "钝击",
+    "batch": "批量",
+    "battery": "电池",
+    "before": "之前",
+    "begin": "开始",
+    "behavior": "行为",
+    "biome": "生物群系",
+    "bionic": "仿生插件",
+    "bionics": "仿生插件",
+    "blacklist": "黑名单",
+    "block": "格挡",
+    "blocked": "被格挡",
+    "blueprint": "蓝图",
+    "blueprints": "蓝图",
+    "body": "身体",
+    "bodypart": "身体部位",
+    "bonus": "加成",
+    "book": "书籍",
+    "bool": "布尔值",
+    "boost": "增强",
+    "bounds": "边界",
+    "box": "矩形区域",
+    "breathability": "透气度",
+    "bubble": "现实气泡",
+    "buff": "增益",
+    "build": "构建",
+    "building": "建筑",
+    "bullet": "子弹",
+    "butchery": "屠宰",
+    "button": "按钮",
+    "by": "按",
+    "byproduct": "副产物",
+    "byproducts": "副产物",
+    "cache": "缓存",
+    "calendar": "日历",
+    "call": "调用",
+    "callback": "回调",
+    "calories": "热量",
+    "camp": "营地",
+    "camps": "营地",
+    "can": "是否能",
+    "cancel": "取消",
+    "candidate": "候选",
+    "candidates": "候选",
+    "canonical": "标准",
+    "capacities": "容量",
+    "capacity": "容量",
+    "carried": "携带的",
+    "cast": "施放",
+    "categories": "分类",
+    "category": "分类",
+    "center": "中心",
+    "chance": "概率",
+    "change": "变更",
+    "changed": "变更",
+    "changes": "变更内容",
+    "character": "角色",
+    "characters": "角色",
+    "charge": "充能",
+    "charges": "充能次数",
+    "check": "检查",
+    "choice": "选项",
+    "choices": "选项",
+    "choose": "选择",
+    "city": "城市",
+    "class": "类别",
+    "clear": "清除",
+    "climate": "气候",
+    "climbing": "攀爬",
+    "clone": "克隆",
+    "close": "关闭",
+    "clothing": "衣物",
+    "code": "代码",
+    "color": "颜色",
+    "combat": "战斗",
+    "combine": "合并",
+    "comestible": "食品",
+    "command": "命令",
+    "comment": "备注",
+    "commit": "提交",
+    "compare": "比较",
+    "complete": "完成",
+    "component": "材料",
+    "components": "材料",
+    "computer": "电脑",
+    "condition": "条件",
+    "conditional": "条件",
+    "conditions": "条件",
+    "conduct": "行为准则",
+    "config": "配置",
+    "confirm": "确认",
+    "connect": "连接",
+    "constants": "常量",
+    "construction": "建造",
+    "consume": "消耗",
+    "contact": "接触",
+    "container": "容器",
+    "contains": "包含",
+    "content": "内容",
+    "contents": "内容",
+    "context": "上下文",
+    "control": "控制",
+    "conversation": "对话",
+    "cooldown": "冷却",
+    "coord": "坐标",
+    "coords": "坐标",
+    "copy": "复制",
+    "cost": "消耗",
+    "count": "数量",
+    "coverage": "覆盖率",
+    "covers": "覆盖部位",
+    "craft": "制作",
+    "crafting": "制作",
+    "create": "创建",
+    "creature": "生物",
+    "creatures": "生物",
+    "current": "当前",
+    "cursor": "游标",
+    "custom": "自定义",
+    "cut": "切割",
+    "damage": "伤害",
+    "data": "数据",
+    "dawn": "黎明",
+    "day": "白天",
+    "deact": "停用",
+    "deactivate": "停用",
+    "deadline": "截止时间",
+    "dealer": "商人",
+    "death": "死亡",
+    "debug": "调试",
+    "default": "默认",
+    "defaults": "默认",
+    "defense": "防御",
+    "define": "定义",
+    "definition": "定义",
+    "definitions": "定义",
+    "delay": "延迟",
+    "delete": "删除",
+    "delta": "变化量",
+    "deltas": "变化量",
+    "depth": "深度",
+    "description": "说明",
+    "descriptor": "描述表",
+    "dest": "目标",
+    "destination": "目标位置",
+    "detach": "分离",
+    "diagnostic": "诊断",
+    "dialogue": "对话",
+    "die": "死亡",
+    "difficulty": "难度",
+    "dimension": "维度",
+    "dir": "方向",
+    "direction": "方向",
+    "disable": "禁用",
+    "disabled": "已禁用",
+    "disassembly": "拆解",
+    "discount": "折扣",
+    "disease": "疾病",
+    "display": "显示",
+    "disposition": "倾向",
+    "distance": "距离",
+    "divide": "相除",
+    "dodge": "闪避",
+    "drop": "丢弃",
+    "due": "到期",
+    "duration": "时长",
+    "dusk": "黄昏",
+    "dynamic": "动态",
+    "edit": "修改",
+    "effect": "状态效果",
+    "effects": "状态效果",
+    "elapsed": "已过",
+    "elevator": "电梯",
+    "elevation": "仰角",
+    "emit": "释放",
+    "emission": "释放物",
+    "empty": "空",
+    "enable": "启用",
+    "enabled": "已启用",
+    "enchantment": "附魔",
+    "encode": "编码",
+    "encumbrance": "累赘度",
+    "end": "结束",
+    "enemy": "敌人",
+    "energy": "能量",
+    "ensure": "确保",
+    "entity": "实体",
+    "entries": "条目",
+    "entry": "条目",
+    "enum": "枚举",
+    "enums": "枚举",
+    "environment": "环境",
+    "environmental": "环境",
+    "ephemeris": "星历",
+    "equip": "装备",
+    "equipment": "装备",
+    "erase": "清除",
+    "error": "错误",
+    "euclidean": "欧氏",
+    "evaluate": "求值",
+    "event": "事件",
+    "events": "事件",
+    "every": "周期执行",
+    "exact": "精确",
+    "examine": "查看",
+    "exists": "是否存在",
+    "exp": "经验值",
+    "expand": "展开",
+    "expansion": "扩建",
+    "explosion": "爆炸",
+    "extend": "扩展",
+    "extra": "额外",
+    "faction": "派系",
+    "factions": "派系",
+    "factor": "系数",
+    "fail": "失败",
+    "fallback": "默认值",
+    "fatigue": "疲劳",
+    "fault": "故障",
+    "faults": "故障",
+    "fear": "恐惧",
+    "field": "场",
+    "fields": "场",
+    "file": "文件",
+    "filter": "筛选",
+    "find": "查找",
+    "finish": "完成",
+    "fire": "火焰",
+    "first": "首个",
+    "flag": "标记",
+    "flags": "标记",
+    "focus": "专注",
+    "follower": "随从",
+    "followers": "随从",
+    "food": "食物",
+    "for": "对应",
+    "force": "强制",
+    "forecast": "预报",
+    "forest": "森林",
+    "forget": "遗忘",
+    "format": "格式化",
+    "frequency": "频率",
+    "friendly": "友好",
+    "from": "起始",
+    "fuel": "燃料",
+    "fun": "愉悦度",
+    "furniture": "家具",
+    "game": "游戏",
+    "gendered": "性别化",
+    "generate": "生成",
+    "generation": "世代",
+    "generator": "生成器",
+    "get": "读取",
+    "give": "给予",
+    "global": "全局",
+    "grading": "分级",
+    "grant": "授予",
+    "grapple": "擒抱",
+    "grid": "网格",
+    "group": "分组",
+    "groups": "分组",
+    "gun": "枪械",
+    "gunmod": "枪械配件",
+    "hallucination": "幻觉",
+    "handle": "临时句柄",
+    "handled": "已处理",
+    "handler": "回调",
+    "handles": "句柄",
+    "harvest": "收获",
+    "has": "是否拥有",
+    "heal": "治疗",
+    "healing": "治疗",
+    "health": "健康",
+    "height": "高度",
+    "highway": "公路",
+    "holder": "持有者",
+    "holster": "枪套",
+    "hook": "钩子",
+    "hooks": "钩子",
+    "horde": "尸潮",
+    "hordes": "尸潮",
+    "hour": "小时",
+    "hp": "生命值",
+    "humidity": "湿度",
+    "hunger": "饥饿",
+    "id": "ID",
+    "identifier": "标识符",
+    "ids": "ID 列表",
+    "if": "如果",
+    "in": "内",
+    "index": "索引",
+    "info": "信息",
+    "initial": "初始",
+    "input": "输入",
+    "install": "安装",
+    "insulation": "隔热",
+    "integral": "整数",
+    "intensity": "强度",
+    "interaction": "交互",
+    "interlocutor": "对话 NPC",
+    "interval": "间隔",
+    "inventory": "背包",
+    "is": "是否",
+    "item": "物品",
+    "items": "物品",
+    "key": "键",
+    "keys": "键列表",
+    "kill": "击杀",
+    "killer": "击杀者",
+    "kind": "类型",
+    "kinds": "类型列表",
+    "known": "已知",
+    "label": "标签",
+    "lake": "湖泊",
+    "large": "大号",
+    "last": "最后",
+    "layout": "布局",
+    "learn": "学习",
+    "legacy": "旧版",
+    "length": "长度",
+    "level": "等级",
+    "levels": "等级",
+    "light": "光照",
+    "lightning": "闪电",
+    "limit": "上限",
+    "limits": "上限",
+    "line": "连线",
+    "list": "列表",
+    "load": "加载",
+    "loaded": "已加载",
+    "local": "局部",
+    "location": "位置",
+    "lock": "锁定",
+    "log": "日志",
+    "lore": "背景故事",
+    "loss": "损失",
+    "lunar": "月球",
+    "magazine": "弹匣",
+    "magic": "魔法",
+    "manhattan": "曼哈顿",
+    "map": "地图",
+    "mapgen": "地图生成",
+    "mark": "标记",
+    "martial": "武术",
+    "mask": "遮罩",
+    "mass": "重量",
+    "matched": "匹配",
+    "material": "材质",
+    "materials": "材质",
+    "max": "最大",
+    "maximum": "最大",
+    "melee": "近战",
+    "member": "成员",
+    "members": "成员",
+    "memorial": "纪念记录",
+    "memory": "存储空间",
+    "menu": "菜单",
+    "merge": "合并",
+    "message": "消息",
+    "messages": "消息",
+    "method": "方法",
+    "migrate": "迁移",
+    "migration": "迁移",
+    "milligrams": "毫克",
+    "millijoules": "毫焦",
+    "min": "最小",
+    "minimum": "最小",
+    "minute": "分钟",
+    "mirror": "镜像",
+    "mission": "任务",
+    "missions": "任务",
+    "ml": "毫升",
+    "mm": "毫米",
+    "mod": "Mod",
+    "mode": "模式",
+    "modes": "模式",
+    "modifier": "修正值",
+    "modify": "修改",
+    "mods": "Mod",
+    "mon": "怪物",
+    "monster": "怪物",
+    "monsters": "怪物",
+    "mood": "心情",
+    "moon": "月相",
+    "morale": "士气",
+    "mount": "坐骑",
+    "mounted": "骑乘中",
+    "mouse": "鼠标",
+    "move": "移动",
+    "movement": "移动",
+    "moves": "耗时",
+    "msg": "消息",
+    "multiplier": "倍率",
+    "music": "音乐",
+    "mutation": "突变",
+    "mutations": "突变",
+    "name": "名称",
+    "native": "原生",
+    "nearby": "附近",
+    "need": "需求",
+    "needs": "生理需求",
+    "negate": "取反",
+    "new": "新",
+    "next": "下一个",
+    "night": "夜晚",
+    "note": "备注",
+    "notice": "提醒",
+    "notify": "通知",
+    "now": "当前",
+    "npc": "NPC",
+    "npcs": "NPC",
+    "null": "空值",
+    "num": "数值",
+    "number": "数值",
+    "observe": "观测",
+    "observer": "观察者",
+    "ocean": "海洋",
+    "of": "的",
+    "offer": "提供",
+    "offset": "偏移",
+    "offsets": "偏移",
+    "ok": "成功标志",
+    "old": "旧",
+    "on": "在",
+    "only": "仅",
+    "open": "打开",
+    "opinion": "好感",
+    "option": "选项",
+    "optional": "可选",
+    "options": "选项",
+    "order": "顺序",
+    "ordered": "有序",
+    "ordinal": "序号",
+    "origin": "原点",
+    "output": "输出",
+    "over": "超过",
+    "overdue": "逾期",
+    "overflow": "溢出",
+    "overmap": "大地图",
+    "override": "覆盖",
+    "overrides": "覆盖",
+    "owner": "所属方",
+    "pack": "包",
+    "page": "分页",
+    "pain": "疼痛",
+    "palette": "调色板",
+    "param": "参数",
+    "params": "参数",
+    "part": "部件",
+    "participant": "参与者",
+    "participants": "参与者",
+    "parts": "部件",
+    "pass": "过境",
+    "patch": "补丁",
+    "path": "路径",
+    "payload": "附加数据",
+    "pending": "待定",
+    "pet": "宠物",
+    "phase": "阶段",
+    "pickup": "拾取",
+    "place": "地点",
+    "plan": "规划",
+    "platform": "平台",
+    "play": "播放",
+    "player": "玩家",
+    "pocket": "口袋",
+    "point": "点",
+    "points": "点列表",
+    "policy": "策略",
+    "portion": "部位防护",
+    "pos": "位置",
+    "position": "坐标",
+    "post": "后置",
+    "postprocess": "后处理",
+    "power": "威力",
+    "practice": "练习",
+    "pre": "前置",
+    "precheck": "前置检查",
+    "predicate": "条件",
+    "predicates": "条件",
+    "prefix": "前缀",
+    "pressed": "刚按下",
+    "prev": "上一个",
+    "previous": "上一个",
+    "price": "价格",
+    "priority": "优先级",
+    "processed": "结算",
+    "profession": "职业",
+    "proficiencies": "专长",
+    "proficiency": "专长",
+    "profile": "配置档案",
+    "progress": "进度",
+    "progression": "进度",
+    "project": "投影",
+    "prompt": "提示语",
+    "propagate": "传播",
+    "provider": "提供方",
+    "purchase": "购买",
+    "quality": "工具品质",
+    "quantity": "数量",
+    "query": "查询",
+    "quote": "询价",
+    "radiation": "辐射",
+    "radio": "无线电",
+    "radius": "半径",
+    "ramp": "斜坡",
+    "random": "随机",
+    "range": "范围",
+    "ratio": "比例",
+    "read": "读取",
+    "ready": "就绪",
+    "real": "小数",
+    "reason": "原因",
+    "recenter": "重设中心",
+    "recipe": "配方",
+    "recipes": "配方",
+    "record": "记录",
+    "recoverable": "可回收",
+    "rect": "矩形",
+    "recurring": "周期性",
+    "refresh": "刷新",
+    "region": "区域",
+    "register": "注册",
+    "registry": "注册表",
+    "reload": "重载",
+    "remain": "余数",
+    "remaining": "剩余",
+    "remove": "移除",
+    "replace": "替换",
+    "replies": "回复",
+    "reply": "回复",
+    "request": "请求",
+    "requested": "请求的",
+    "require": "要求",
+    "required": "必填",
+    "requirement": "材料需求",
+    "requirements": "材料需求",
+    "requires": "需要",
+    "reschedule": "重排",
+    "reset": "重置",
+    "resistance": "抗性",
+    "response": "回复",
+    "responses": "回复",
+    "result": "结果",
+    "results": "结果",
+    "returned": "已返回",
+    "reverse": "反转",
+    "reversible": "可拆解",
+    "revision": "版本号",
+    "riding": "骑乘",
+    "rigid": "硬壳定型",
+    "roll": "掷骰",
+    "root": "根",
+    "round": "取整",
+    "rule": "规则",
+    "rules": "规则",
+    "run": "运行",
+    "runtime": "运行时",
+    "safe": "安全",
+    "safety": "安全",
+    "sample": "抽样",
+    "save": "保存",
+    "scale": "比例尺",
+    "scales": "比例",
+    "scenario": "开局场景",
+    "schedule": "预约",
+    "scope": "作用域",
+    "score": "得分",
+    "sealed": "密封",
+    "search": "搜索",
+    "season": "季节",
+    "second": "秒",
+    "see": "看见",
+    "seed": "种子",
+    "seeing": "视野内",
+    "selected": "选中的",
+    "selector": "选择器",
+    "send": "发送",
+    "serde": "序列化",
+    "set": "设置",
+    "setting": "设置",
+    "settings": "设置",
+    "setup": "初始化",
+    "severity": "严重级别",
+    "shape": "形状",
+    "shoot": "射击",
+    "shop": "商店",
+    "shopkeeper": "店主",
+    "shots": "发数",
+    "sight": "视线",
+    "single": "单一",
+    "site": "观测站",
+    "size": "大小",
+    "skill": "技能",
+    "skills": "技能",
+    "sleep": "睡眠",
+    "slot": "槽位",
+    "snapshot": "快照",
+    "snippet": "文本片段",
+    "snippets": "文本片段",
+    "sound": "音效",
+    "source": "来源",
+    "space": "空间",
+    "spawn": "生成",
+    "spawns": "刷怪",
+    "speaker": "说话方",
+    "special": "特殊",
+    "species": "物种",
+    "speed": "速度",
+    "spell": "法术",
+    "spells": "法术",
+    "spoil": "腐烂",
+    "sprite": "贴图",
+    "square": "方格",
+    "stab": "穿刺",
+    "stamina": "耐力",
+    "start": "开始",
+    "stat": "属性",
+    "state": "状态",
+    "static": "静态",
+    "statistics": "统计",
+    "stats": "属性",
+    "status": "状态",
+    "step": "步骤",
+    "storage": "存储",
+    "stow": "收起",
+    "str": "字符串",
+    "strength": "强度",
+    "string": "字符串",
+    "sub": "子",
+    "subcategory": "子分类",
+    "subtract": "相减",
+    "succeed": "成功",
+    "success": "成功",
+    "sum": "合计",
+    "sunlit": "受日照",
+    "sunrise": "日出",
+    "sunset": "日落",
+    "symbol": "符号",
+    "system": "系统",
+    "table": "表",
+    "tag": "标签",
+    "tame": "驯服",
+    "target": "目标",
+    "task": "任务",
+    "tasks": "任务",
+    "technique": "招式",
+    "temp": "温度",
+    "temperature": "温度",
+    "terrain": "地形",
+    "text": "文本",
+    "thermal": "热损伤",
+    "thickness": "厚度",
+    "thirst": "口渴",
+    "threshold": "阈值",
+    "throw": "投掷",
+    "tick": "结算",
+    "tile": "方格",
+    "tiles": "方格",
+    "tileset": "贴图集",
+    "time": "时间",
+    "timer": "计时器",
+    "title": "标题",
+    "to": "到",
+    "toggle": "切换",
+    "token": "令牌",
+    "tool": "工具",
+    "tools": "工具",
+    "top": "顶部",
+    "topic": "对话主题",
+    "total": "总数",
+    "trade": "交易",
+    "trail": "小径",
+    "trait": "特性",
+    "traits": "特性",
+    "transfer": "转移",
+    "transform": "变形",
+    "transformation": "变形",
+    "translate": "翻译",
+    "translated": "已翻译",
+    "transparent": "透明",
+    "trap": "陷阱",
+    "traps": "陷阱",
+    "trigger": "触发",
+    "tripoint": "三维坐标",
+    "truncated": "已截断",
+    "trust": "信任度",
+    "turn": "回合",
+    "turns": "回合数",
+    "type": "类型",
+    "types": "类型",
+    "uid": "唯一编号",
+    "uncraft": "拆解",
+    "unequip": "卸下",
+    "unit": "单位",
+    "units": "单位",
+    "update": "更新",
+    "updated": "已更新",
+    "upgrade": "升级",
+    "upgraded": "已进化",
+    "upsert": "更新或新建",
+    "use": "使用",
+    "used": "已使用",
+    "using": "使用",
+    "valid": "是否有效",
+    "value": "值",
+    "values": "数值",
+    "var": "变量",
+    "variable": "变量",
+    "variables": "变量",
+    "vehicle": "载具",
+    "vehicles": "载具",
+    "version": "版本",
+    "via": "通过",
+    "visible": "可见",
+    "vitamin": "维生素",
+    "vitamins": "维生素",
+    "volume": "体积",
+    "warmth": "保暖值",
+    "water": "水",
+    "watertight": "防水密封",
+    "weapon": "武器",
+    "wear": "穿戴",
+    "wears": "穿着",
+    "weather": "天气",
+    "weight": "重量",
+    "wet": "潮湿",
+    "when": "条件",
+    "whitelist": "白名单",
+    "width": "宽度",
+    "wield": "手持",
+    "wielded": "手持的",
+    "wind": "风力",
+    "windpower": "风力",
+    "with": "带",
+    "widget": "界面组件",
+    "world": "世界",
+    "wound": "伤口",
+    "wounds": "伤口",
+    "write": "写入",
+    "zone": "区域",
+    "zones": "区域",
+}
+
+CLASS_PREFIX_LABELS_ZH: tuple[tuple[str, str], ...] = (
+    ("Static", "静态配置表"),
+    ("Ordered", "有序数据定义"),
+    ("Platform", "平台辅助结构"),
+    ("Item", "物品相关类型"),
+    ("Recipe", "配方相关类型"),
+    ("Monster", "怪物相关类型"),
+    ("Mutation", "突变相关类型"),
+    ("Bionic", "仿生插件相关类型"),
+    ("Spell", "法术相关类型"),
+    ("Npc", "NPC 相关类型"),
+    ("Vehicle", "载具相关类型"),
+    ("Map", "地图相关类型"),
+    ("Overmap", "大地图相关类型"),
+    ("Region", "区域生成相关类型"),
+    ("Weather", "天气相关类型"),
+    ("Dialogue", "对话相关类型"),
+    ("Effect", "状态效果相关类型"),
+    ("Ammo", "弹药相关类型"),
+    ("Faction", "派系相关类型"),
+    ("Mission", "任务相关类型"),
+    ("Ccb", "平台接口或数据结构"),
 )
 
 CLASS_RE = re.compile(r"^---@class\s+([^\s:]+)(?:\s*:\s*(.+?))?\s*$")
@@ -177,8 +1025,10 @@ TEXT = {
         "dialogue_quick_title": "对话系统常用入口",
         "stp_quick_title": "存档数据、定时任务与弹窗界面一览",
         "entrypoint_title": "怎么引入 `ccb`",
-        "root_fields_title": "`ccb` 下的 7 个主要入口与字段",
+        "root_fields_title": "`ccb` 顶层入口与字段（共 {count} 项）",
         "native_roots_title": "引擎内置接口一览（C++）",
+        "native_collapse_summary": "仅面向引擎开发者：展开查看全部 {count} 个 C++ 导出入口位置",
+        "fields_collapse_summary": "展开查看全部 {count} 个配置字段",
         "core_aliases_title": "常用类型别名",
         "core_classes_title": "核心类型说明",
         "services_directory_title": "`ccb.services` 全部子模块目录",
@@ -191,9 +1041,14 @@ TEXT = {
         "fields_heading": "字段",
         "operators_heading": "运算符",
         "methods_heading": "函数与方法",
+        "params_label": "参数",
+        "returns_label": "返回值",
+        "example_label": "常见用法",
+        "no_params": "无需传参",
+        "no_return": "无返回值（仅执行操作）",
         "field_headers": ("字段", "类型", "说明"),
         "method_headers": ("函数写法", "参数", "返回值", "说明"),
-        "root_headers": ("属性", "类型", "所属分卷"),
+        "root_headers": ("属性", "类型", "所属分卷", "定位说明"),
         "native_headers": ("Lua 名称", "C++ 类型", "注册函数", "源码位置"),
         "service_dir_headers": ("子服务", "用途说明", "函数数", "类型"),
         "quick_entry_headers": ("入口", "类型", "函数数"),
@@ -203,9 +1058,11 @@ TEXT = {
         "fn_idx_headers": ("函数", "所属类型", "所属分卷", "返回值", "源码行"),
         "inherits": "继承",
         "source_line": "类型定义",
-        "none": "无",
+        "none": "—",
         "optional": "可选",
         "required": "必填",
+        "kind_class": "类型",
+        "kind_function": "函数",
         "entrypoint_desc": (
             "在 Mod 文件顶部写 `{req}` 就能拿到全部功能（根类型 `{root_class}`，"
             "`platform_version = 1`）。平台不会往全局环境里乱加变量（`global_tables = {globals}`）。"
@@ -282,8 +1139,12 @@ TEXT = {
         "dialogue_quick_title": "Main Dialogue Entrypoints",
         "stp_quick_title": "Saved Data, Timers & UI at a Glance",
         "entrypoint_title": "How to load `ccb`",
-        "root_fields_title": "Top-level entries on `ccb`",
+        "root_fields_title": "Top-level entries on `ccb` ({count} fields)",
         "native_roots_title": "Built-in Engine Interfaces (C++)",
+        "native_collapse_summary": (
+            "For engine contributors: expand all {count} C++ export entrypoints"
+        ),
+        "fields_collapse_summary": "Expand all {count} configuration fields",
         "core_aliases_title": "Common Type Aliases",
         "core_classes_title": "Core Types",
         "services_directory_title": "All `ccb.services` Sub-modules",
@@ -296,9 +1157,14 @@ TEXT = {
         "fields_heading": "Fields",
         "operators_heading": "Operators",
         "methods_heading": "Functions & Methods",
+        "params_label": "Parameters",
+        "returns_label": "Returns",
+        "example_label": "Example",
+        "no_params": "None",
+        "no_return": "Nothing (side-effect only)",
         "field_headers": ("Field", "Type", "Description"),
         "method_headers": ("Signature", "Parameters", "Returns", "Description"),
-        "root_headers": ("Field", "Type", "Volume"),
+        "root_headers": ("Field", "Type", "Volume", "What it does"),
         "native_headers": ("Lua Name", "C++ Type", "Installer", "Source"),
         "service_dir_headers": ("Service", "What it does", "Functions", "Type"),
         "quick_entry_headers": ("Entrypoint", "Type", "Functions"),
@@ -308,9 +1174,11 @@ TEXT = {
         "fn_idx_headers": ("Function", "Owner", "Volume", "Returns", "Source Line"),
         "inherits": "Inherits",
         "source_line": "Defined at",
-        "none": "none",
+        "none": "—",
         "optional": "optional",
         "required": "required",
+        "kind_class": "class",
+        "kind_function": "function",
         "entrypoint_desc": (
             "Write `{req}` at the top of any Mod file to get started (root type `{root_class}`, "
             "`platform_version = 1`). No extra globals are added (`global_tables = {globals}`)."
@@ -812,17 +1680,19 @@ HOOKS_TEXT = {
             "下面列出了引擎里全部可监听的事件。`observe` 只通知你发生了什么，不会改结果；"
             "`intercept` 允许你返回指定的字段，用来拦下或改写引擎默认行为。"
         ),
-        "engine_headers": ("事件钩子名", "模式", "传入参数", "可返回的字段"),
+        "engine_headers": ("事件钩子名", "模式", "什么时候触发", "传入参数", "可返回的字段"),
         "payload_heading": "相关事件参数类型索引",
         "payload_intro": (
             "下面这些类型定义在 `ccb_platform_v1.d.lua`，点击直接跳转到对应分卷查看字段。"
         ),
         "payload_headers": ("类型名称", "所属分卷", "字段数", "源码行"),
         "std_heading": "内置 Lua 小工具模块 (`data/lua/std/*`)",
-        "std_headers": ("模块", "源码路径", "导出函数"),
+        "std_headers": ("模块", "用途", "源码路径", "导出函数"),
         "observe": "observe（只观察）",
         "intercept": "intercept（可拦截改写）",
-        "none": "无",
+        "none": "—",
+        "no_args": "无需参数",
+        "no_ret_fields": "只观察，无返回值",
     },
     "en": {
         "title": "Native Hooks & Events Dictionary (ccb_hooks)",
@@ -859,17 +1729,19 @@ HOOKS_TEXT = {
             "Every engine event you can attach a handler to. `observe` events only notify you; "
             "`intercept` events let you return the listed fields to block or change the result."
         ),
-        "engine_headers": ("Hook Name", "Mode", "Arguments", "Return Fields"),
+        "engine_headers": ("Hook Name", "Mode", "When it fires", "Arguments", "Return Fields"),
         "payload_heading": "Related Event Data Types",
         "payload_intro": (
             "These types live in `ccb_platform_v1.d.lua`; click any link to inspect its fields."
         ),
         "payload_headers": ("Type Name", "Volume", "Fields", "Source Line"),
         "std_heading": "Built-in Lua Utility Modules (`data/lua/std/*`)",
-        "std_headers": ("Module", "Source Path", "Exported Functions"),
+        "std_headers": ("Module", "What it does", "Source Path", "Exported Functions"),
         "observe": "observe (read-only)",
         "intercept": "intercept (can modify)",
-        "none": "none",
+        "none": "—",
+        "no_args": "none",
+        "no_ret_fields": "read-only (none)",
     },
 }
 
@@ -1665,34 +2537,422 @@ def content_method_group(name: str) -> str:
     return "other"
 
 
-def render_function_table(
+def load_yaml_optional(path: Path | None) -> dict[str, Any]:
+    """Load an optional YAML mapping file; return an empty dict when absent."""
+    if path is None or not path.is_file():
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if data is None:
+        return {}
+    if not isinstance(data, dict):
+        raise LuaReferenceError(f"{path}: expected top-level YAML mapping")
+    return data
+
+
+def load_glossary(path: Path | None = GLOSSARY_PATH) -> dict[str, Any]:
+    """Load config/lua-api-zh-glossary.yml if present."""
+    return load_yaml_optional(path)
+
+
+def load_snippets(path: Path | None = SNIPPETS_PATH) -> dict[str, dict[str, Any]]:
+    """Load verified snippet entries from config/lua-api-snippets.yml."""
+    data = load_yaml_optional(path)
+    entries = data.get("snippets", {})
+    return entries if isinstance(entries, dict) else {}
+
+
+def split_identifier_words(name: str) -> list[str]:
+    """Split snake_case and CamelCase identifiers into lowercase word tokens."""
+    cleaned = name.strip("[]?")
+    step1 = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", cleaned)
+    step2 = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", step1)
+    return [tok.lower() for tok in re.split(r"[^A-Za-z0-9]+", step2) if tok]
+
+
+def humanize_words_zh(name: str) -> str:
+    """Convert an identifier into a concise, readable Chinese phrase."""
+    tokens = split_identifier_words(name)
+    if not tokens:
+        return f"`{name}`"
+    translated: list[str] = []
+    for tok in tokens:
+        zh = ENGLISH_TERM_ZH.get(tok)
+        if zh:
+            if not translated or translated[-1] != zh:
+                translated.append(zh)
+        elif tok.isdigit():
+            translated.append(tok)
+        else:
+            translated.append(tok)
+    phrase = "".join(
+        t if re.search(r"[\u4e00-\u9fff]", t) else f" {t} "
+        for t in translated
+    )
+    return " ".join(phrase.split())
+
+
+def humanize_words_en(name: str) -> str:
+    """Convert an identifier into a readable English phrase."""
+    tokens = split_identifier_words(name)
+    return " ".join(tokens) if tokens else name
+
+
+def field_type_hint_zh(type_str: str) -> str:
+    """Return a plain Chinese category label for a LuaLS field type."""
+    t = type_str.strip()
+    if t == "boolean":
+        return "布尔开关"
+    if t in ("integer", "number"):
+        return "数值配置"
+    if t == "string":
+        return "文本或 ID"
+    if t == "LocalizedText" or "LocalizedText" in t:
+        return "可翻译文本"
+    if t == "GameHandle":
+        return "临时引用编号（`GameHandle`）"
+    if t == "GameId":
+        return "强类型游戏 ID"
+    if t == "TripointCoord":
+        return "三维地图坐标"
+    if t == "PointCoord":
+        return "二维地图坐标"
+    if t == "TimeDuration":
+        return "时长对象"
+    if t == "TimePoint":
+        return "时刻对象"
+    if t.startswith("fun("):
+        return "回调函数"
+    if t.endswith("[]"):
+        return "列表数组"
+    if t.startswith("table"):
+        return "映射配置表"
+    if t.startswith("'") or "|" in t:
+        return "选项取值"
+    return "字段"
+
+
+def field_type_hint_en(type_str: str) -> str:
+    """Return a plain English category label for a LuaLS field type."""
+    t = type_str.strip()
+    if t == "boolean":
+        return "Boolean flag"
+    if t in ("integer", "number"):
+        return "Numeric value"
+    if t == "string":
+        return "String or ID"
+    if "LocalizedText" in t:
+        return "Translatable text"
+    if t == "GameHandle":
+        return "Temporary handle (`GameHandle`)"
+    if t == "GameId":
+        return "Typed game ID"
+    if t == "TripointCoord":
+        return "3D map coordinate"
+    if t == "PointCoord":
+        return "2D map coordinate"
+    if t.startswith("fun("):
+        return "Callback function"
+    if t.endswith("[]"):
+        return "Array list"
+    if t.startswith("table"):
+        return "Mapping table"
+    return "Configuration field"
+
+
+def synthesize_class_doc_zh(name: str) -> str:
+    """Synthesize a plain Chinese summary for an unglossed class name."""
+    for prefix, label in CLASS_PREFIX_LABELS_ZH:
+        if name.startswith(prefix) and len(name) > len(prefix):
+            subject = humanize_words_zh(name[len(prefix):])
+            if prefix == "Ccb" and name.endswith("Api"):
+                subject = humanize_words_zh(name[3:-3])
+                return f"与「{subject}」相关的服务接口集合。"
+            return f"用于描述「{subject}」的{label}。"
+    if name.endswith("Options"):
+        return f"配置「{humanize_words_zh(name[:-7])}」时传入的选项表。"
+    if name.endswith("Definition"):
+        return f"「{humanize_words_zh(name[:-10])}」的链式构建器对象。"
+    if name.endswith("Payload"):
+        return f"触发「{humanize_words_zh(name[:-7])}」时传入的数据载荷表。"
+    return f"与「{humanize_words_zh(name)}」相关的平台数据结构。"
+
+
+def resolve_class_doc(decl: ClassDecl, language: str, glossary: dict[str, Any]) -> str:
+    """Resolve a localized human-language description for a class."""
+    if language == "zh_CN":
+        cmap = glossary.get("classes", {})
+        hmap = glossary.get("hook_classes", {})
+        entry = cmap.get(decl.name) or hmap.get(decl.name)
+        if isinstance(entry, dict) and entry.get("zh_CN"):
+            return escape_prose(str(entry["zh_CN"]))
+        return synthesize_class_doc_zh(decl.name)
+    if decl.doc:
+        return escape_prose(decl.doc)
+    return f"Data structure for {humanize_words_en(decl.name)}."
+
+
+def resolve_field_desc(
+    owner: str,
+    fld: FieldDecl,
+    language: str,
+    glossary: dict[str, Any],
+) -> str:
+    """Resolve a clean bilingual description for a class field without bare placeholders."""
+    if language == "zh_CN":
+        fmap = glossary.get("fields", {})
+        exact = fmap.get(f"{owner}.{fld.name}")
+        if isinstance(exact, dict) and exact.get("zh_CN"):
+            return escape_prose(str(exact["zh_CN"]))
+        wildcard = fmap.get(f"*.{fld.name}")
+        if isinstance(wildcard, dict) and wildcard.get("zh_CN"):
+            return escape_prose(str(wildcard["zh_CN"]))
+        kind = field_type_hint_zh(fld.type_str)
+        if fld.name.startswith("["):
+            return "允许附带的其他扩展键值。"
+        phrase = humanize_words_zh(fld.name)
+        opt_note = "（可选）" if fld.optional else ""
+        return f"{kind}{opt_note}：设置或读取「{phrase}」。"
+    desc_parts = [p for p in (fld.doc, fld.desc) if p]
+    if desc_parts:
+        return escape_prose(" ".join(desc_parts))
+    if fld.name.startswith("["):
+        return "Additional extension key/value entries."
+    return f"{field_type_hint_en(fld.type_str)} for {humanize_words_en(fld.name)}."
+
+
+def synthesize_function_summary_zh(fn: FunctionDecl) -> str:
+    """Synthesize a readable Chinese summary for an unglossed function."""
+    name = fn.name
+    owner = fn.owner
+    if owner == "CcbPlatformContent":
+        if name[:1].isupper():
+            subject = humanize_words_zh(name)
+            return f"创建「{subject}」构建器（配置完成后需调用 `ccb.content.add(...)` 提交）。"
+        if name.startswith("define_"):
+            return f"在 `*.data.lua` 静态配置文件中定义「{humanize_words_zh(name[7:])}」。"
+        if name.startswith("edit_"):
+            return f"打开已有的「{humanize_words_zh(name[5:])}」进行局部修改。"
+        if name.startswith("upsert_"):
+            return f"更新或新建「{humanize_words_zh(name[7:])}」（有则改、无则加）。"
+    if owner.endswith("Definition") and fn.call_sep == ":":
+        if name.startswith(("has_", "is_")):
+            return f"检查当前构建器的「{humanize_words_zh(name)}」。"
+        return f"配置当前构建器的「{humanize_words_zh(name)}」属性，并返回自身以便链式调用。"
+    if name.startswith("define_"):
+        return f"定义「{humanize_words_zh(name[7:])}」。"
+    if name.startswith("edit_"):
+        return f"修改已有的「{humanize_words_zh(name[5:])}」。"
+    if name.startswith("upsert_"):
+        return f"更新或新建「{humanize_words_zh(name[7:])}」。"
+    if name.startswith("has_"):
+        return f"判断是否拥有或存在「{humanize_words_zh(name[4:])}」。"
+    if name.startswith("is_"):
+        return f"检查是否满足「{humanize_words_zh(name[3:])}」。"
+    if name.startswith("can_"):
+        return f"判断是否可以「{humanize_words_zh(name[4:])}」。"
+    if name.startswith("get_"):
+        return f"读取「{humanize_words_zh(name[4:])}」。"
+    if name.startswith("set_"):
+        return f"设置「{humanize_words_zh(name[4:])}」。"
+    if name.startswith("add_"):
+        return f"添加「{humanize_words_zh(name[4:])}」。"
+    if name.startswith(("remove_", "clear_", "erase_")):
+        return f"移除或清除「{humanize_words_zh(name.split('_', 1)[1])}」。"
+    if name.startswith("reset_"):
+        return f"重置「{humanize_words_zh(name[6:])}」。"
+    if name.startswith(("adjust_", "modify_")):
+        return f"调整「{humanize_words_zh(name.split('_', 1)[1])}」。"
+    if name.startswith("count_"):
+        return f"统计「{humanize_words_zh(name[6:])}」数量。"
+    if name.startswith(("find_", "search_")):
+        return f"查找「{humanize_words_zh(name.split('_', 1)[1])}」。"
+    if name.startswith("register_"):
+        return f"注册「{humanize_words_zh(name[9:])}」。"
+    if name.startswith("extend_"):
+        return f"扩展「{humanize_words_zh(name[7:])}」。"
+    if name.startswith("list"):
+        rest = name[4:].lstrip("_")
+        return f"列出「{humanize_words_zh(rest)}」。" if rest else "列出当前条目。"
+    if name.endswith("snapshot"):
+        prefix = name[:-8].rstrip("_")
+        return (
+            f"读取「{humanize_words_zh(prefix)}」快照。" if prefix else "读取当前状态快照。"
+        )
+    return f"执行「{humanize_words_zh(name)}」操作。"
+
+
+def display_function_call(fn: FunctionDecl) -> str:
+    """Format a friendly Lua call signature for card headings."""
+    prefix = SINGLETON_DISPLAY_PREFIX.get(fn.owner, fn.owner)
+    return f"{prefix}{fn.call_sep}{fn.name}({fn.raw_params})"
+
+
+def allocate_unique_anchor(base: str, used_anchors: set[str]) -> str:
+    """Allocate a guaranteed unique lowercase HTML anchor ID within a page."""
+    clean = re.sub(r"[^a-z0-9_-]+", "-", base.lower()).strip("-") or "entry"
+    candidate = clean
+    suffix = 2
+    while candidate in used_anchors:
+        candidate = f"{clean}-{suffix}"
+        suffix += 1
+    used_anchors.add(candidate)
+    return candidate
+
+
+def resolve_function_summary(
+    fn: FunctionDecl,
+    language: str,
+    glossary: dict[str, Any],
+    *,
+    is_hook_sdk: bool = False,
+) -> str:
+    """Resolve a plain-language 1-2 sentence summary for a function card."""
+    key = f"{fn.owner}.{fn.name}"
+    if language == "zh_CN":
+        section = "hook_functions" if is_hook_sdk else "functions"
+        entry = glossary.get(section, {}).get(key)
+        if isinstance(entry, dict) and entry.get("summary_zh"):
+            return escape_prose(str(entry["summary_zh"]))
+        return synthesize_function_summary_zh(fn)
+    if fn.doc:
+        return escape_prose(fn.doc)
+    return f"Perform the {humanize_words_en(fn.name)} operation on `{fn.owner}`."
+
+
+def resolve_param_desc(
+    fn: FunctionDecl,
+    param_name: str,
+    param_type: str,
+    param_desc: str,
+    language: str,
+    glossary: dict[str, Any],
+    *,
+    is_hook_sdk: bool = False,
+) -> str:
+    """Resolve a plain explanation for one function parameter."""
+    key = f"{fn.owner}.{fn.name}"
+    if language == "zh_CN":
+        section = "hook_functions" if is_hook_sdk else "functions"
+        entry = glossary.get(section, {}).get(key)
+        if isinstance(entry, dict):
+            pmap = entry.get("params_zh", {})
+            if isinstance(pmap, dict) and pmap.get(param_name):
+                return escape_prose(str(pmap[param_name]))
+        if param_name == "...":
+            return "可变参数列表。"
+        hint = field_type_hint_zh(param_type) if param_type else "参数"
+        return f"{hint}：「{humanize_words_zh(param_name)}」。"
+    if param_desc:
+        return escape_prose(param_desc)
+    return f"Value for {humanize_words_en(param_name)}."
+
+
+def render_function_cards(
     funcs: list[FunctionDecl],
     owner: str,
     language: str,
+    glossary: dict[str, Any],
+    snippets: dict[str, dict[str, Any]],
+    used_anchors: set[str],
+    *,
+    marker_prefix: str = "ccb-lua-function",
+    is_hook_sdk: bool = False,
 ) -> list[str]:
-    """Render a list of FunctionDecl records as a Markdown table."""
-    headers = TEXT[language]["method_headers"]
-    lines = [
-        "| " + " | ".join(headers) + " |",
-        "| " + " | ".join("---" for _ in headers) + " |",
-    ]
+    """Render FunctionDecl entries as Ren'Py-style per-function cards."""
+    strings = TEXT[language]
+    lines: list[str] = []
     for fn in funcs:
-        marker = f"<!-- ccb-lua-function:{owner}.{fn.name} -->"
-        sig = f"{fn.owner}{fn.call_sep}{fn.name}({fn.raw_params})"
-        desc = escape_prose(fn.doc) if fn.doc else TEXT[language]["none"]
-        lines.append(
-            "| "
-            + " | ".join(
-                cell(v)
-                for v in (
-                    marker + code(sig),
-                    format_param_cell(fn, language),
-                    format_return_cell(fn, language),
-                    desc,
-                )
-            )
-            + " |"
+        key = f"{owner}.{fn.name}"
+        marker = f"<!-- {marker_prefix}:{key} -->"
+        anchor = allocate_unique_anchor(f"{owner}-{fn.name}", used_anchors)
+        call = display_function_call(fn)
+        summary = resolve_function_summary(fn, language, glossary, is_hook_sdk=is_hook_sdk)
+        lines.extend(
+            [
+                marker,
+                f"#### `{call}` {{#{anchor}}}",
+                "",
+                summary,
+                "",
+                f"- **{strings['params_label']}**",
+            ]
         )
+
+        if fn.params:
+            for param in fn.params:
+                req_label = strings["optional"] if param.optional else f"**{strings['required']}**"
+                pdesc = resolve_param_desc(
+                    fn,
+                    param.name,
+                    param.type_str,
+                    param.desc,
+                    language,
+                    glossary,
+                    is_hook_sdk=is_hook_sdk,
+                )
+                if language == "zh_CN":
+                    lines.append(f"  - `{param.name}`（`{param.type_str}`，{req_label}）：{pdesc}")
+                else:
+                    lines.append(f"  - `{param.name}` (`{param.type_str}`, {req_label}): {pdesc}")
+        elif fn.raw_params:
+            for raw_p in [p.strip() for p in fn.raw_params.split(",") if p.strip()]:
+                pdesc = resolve_param_desc(
+                    fn,
+                    raw_p,
+                    "",
+                    "",
+                    language,
+                    glossary,
+                    is_hook_sdk=is_hook_sdk,
+                )
+                if language == "zh_CN":
+                    lines.append(f"  - `{raw_p}`（**{strings['required']}**）：{pdesc}")
+                else:
+                    lines.append(f"  - `{raw_p}` (**{strings['required']}**): {pdesc}")
+        else:
+            lines.append(f"  - {strings['no_params']}")
+
+        lines.append(f"- **{strings['returns_label']}**")
+        section = "hook_functions" if is_hook_sdk else "functions"
+        g_entry = glossary.get(section, {}).get(key) if language == "zh_CN" else None
+        g_returns = g_entry.get("returns_zh") if isinstance(g_entry, dict) else None
+        if isinstance(g_returns, list) and g_returns:
+            for item in g_returns:
+                lines.append(f"  - {escape_prose(str(item))}")
+        elif not fn.returns or (len(fn.returns) == 1 and fn.returns[0].type_str == "nil"
+                                and not fn.returns[0].rest):
+            lines.append(f"  - {strings['no_return']}")
+        else:
+            for ret in fn.returns:
+                if language == "zh_CN":
+                    if ret.type_str == "CcbResult":
+                        lines.append(
+                            "  - `CcbResult`：操作返回结果，先检查 `ok` 是否为 `true`，"
+                            "成功读 `value`，失败看 `error`。"
+                        )
+                    else:
+                        lines.append(f"  - `{ret.type_str}`：{field_type_hint_zh(ret.type_str)}。")
+                else:
+                    if ret.rest:
+                        lines.append(f"  - `{ret.type_str}`: {escape_prose(ret.rest)}")
+                    else:
+                        lines.append(f"  - `{ret.type_str}`")
+
+        snippet = snippets.get(key)
+        if isinstance(snippet, dict) and snippet.get("code"):
+            title_key = "title_zh" if language == "zh_CN" else "title_en"
+            stitle = snippet.get(title_key, "")
+            if stitle:
+                sep_l, sep_r = ("（", "）") if language == "zh_CN" else (" (", ")")
+                lines.append(f"- **{strings['example_label']}**{sep_l}{stitle}{sep_r}")
+            else:
+                lines.append(f"- **{strings['example_label']}**")
+            lines.append("")
+            lines.append("  ```lua")
+            for code_line in str(snippet["code"]).rstrip("\n").splitlines():
+                lines.append(f"  {code_line}" if code_line else "")
+            lines.append("  ```")
+        lines.append("")
     return lines
 
 
@@ -1704,8 +2964,11 @@ def render_class_section(
     language: str,
     commit: str,
     decl_path: str,
+    glossary: dict[str, Any],
+    snippets: dict[str, dict[str, Any]],
+    used_anchors: set[str],
 ) -> list[str]:
-    """Render a complete class section (heading, metadata, fields, operators, functions)."""
+    """Render a class section with heading, summary, fields, operators, and function cards."""
     strings = TEXT[language]
     lines = [
         f"### {decl.name}",
@@ -1720,30 +2983,40 @@ def render_class_section(
         meta_parts.append(f"**{strings['inherits']}:** {base_links}")
     lines.append(" · ".join(meta_parts))
     lines.append("")
-    if decl.doc:
-        lines.append(escape_prose(decl.doc))
-        lines.append("")
+    lines.append(resolve_class_doc(decl, language, glossary))
+    lines.append("")
 
     if decl.fields:
         headers = strings["field_headers"]
-        lines.extend(
-            [
-                f"**{strings['fields_heading']} ({len(decl.fields)}):**",
-                "",
-                "| " + " | ".join(headers) + " |",
-                "| " + " | ".join("---" for _ in headers) + " |",
-            ]
-        )
+        field_table = [
+            "| " + " | ".join(headers) + " |",
+            "| " + " | ".join("---" for _ in headers) + " |",
+        ]
         for fld in decl.fields:
             fname = fld.name + ("?" if fld.optional else "")
-            desc_parts = [p for p in (fld.doc, fld.desc) if p]
-            desc = escape_prose(" ".join(desc_parts)) if desc_parts else strings["none"]
-            lines.append(
+            desc = resolve_field_desc(decl.name, fld, language, glossary)
+            field_table.append(
                 "| "
                 + " | ".join(cell(v) for v in (code(fname), code(fld.type_str), desc))
                 + " |"
             )
-        lines.append("")
+        if current_slug == "class-index" and len(decl.fields) > 15:
+            summary = strings["fields_collapse_summary"].format(count=len(decl.fields))
+            lines.extend(
+                [
+                    '<details markdown="1">',
+                    f"<summary>{summary}</summary>",
+                    "",
+                    *field_table,
+                    "",
+                    "</details>",
+                    "",
+                ]
+            )
+        else:
+            lines.extend([f"**{strings['fields_heading']} ({len(decl.fields)}):**", ""])
+            lines.extend(field_table)
+            lines.append("")
 
     if decl.operators:
         ops = ", ".join(code(op.signature) for op in decl.operators)
@@ -1762,13 +3035,29 @@ def render_class_section(
                 label = CONTENT_GROUP_LABELS[language][group_key]
                 lines.append(f"#### {label} ({len(group_funcs)})")
                 lines.append("")
-                lines.extend(render_function_table(group_funcs, decl.name, language))
-                lines.append("")
+                lines.extend(
+                    render_function_cards(
+                        group_funcs,
+                        decl.name,
+                        language,
+                        glossary,
+                        snippets,
+                        used_anchors,
+                    )
+                )
         else:
             lines.append(f"**{strings['methods_heading']} ({len(funcs)}):**")
             lines.append("")
-            lines.extend(render_function_table(funcs, decl.name, language))
-            lines.append("")
+            lines.extend(
+                render_function_cards(
+                    funcs,
+                    decl.name,
+                    language,
+                    glossary,
+                    snippets,
+                    used_anchors,
+                )
+            )
     return lines
 
 
@@ -1842,14 +3131,17 @@ def render_entrypoint_extras(
     class_volume: dict[str, str],
     language: str,
     commit: str,
+    glossary: dict[str, Any],
 ) -> list[str]:
-    """Render entrypoint contract, root namespace table, and native export summary."""
+    """Render entrypoint contract, dynamic root fields table, and collapsed native exports."""
     strings = TEXT[language]
     entry = contract["entrypoint"]
     public_root = contract["public_root"]
+    root_fields = public_root.get("fields", [])
     native = contract.get("native", {})
     export_roots = native.get("export_roots", [])
     reg_files = native.get("registration_files", [])
+    rf_glossary = glossary.get("root_fields", {})
 
     lines = [
         f"## {strings['entrypoint_title']}",
@@ -1860,22 +3152,30 @@ def render_entrypoint_extras(
             globals=entry["global_tables"],
         ),
         "",
-        f"## {strings['root_fields_title']}",
+        f"## {strings['root_fields_title'].format(count=len(root_fields))}",
         "",
         "| " + " | ".join(strings["root_headers"]) + " |",
         "| " + " | ".join("---" for _ in strings["root_headers"]) + " |",
     ]
     root_decl = parsed.classes.get(public_root["name"])
     root_types = {f.name: f.type_str for f in root_decl.fields} if root_decl else {}
-    for item in public_root.get("fields", []):
+    for item in root_fields:
         fname = item["name"]
         ftype = root_types.get(fname, item["type"])
         target_name = ftype if ftype in class_volume else fname
         target = class_link(target_name, class_volume, "entrypoint-and-core")
         if target_name not in class_volume:
             target = code(ftype)
+        role_entry = rf_glossary.get(fname, {})
+        role = role_entry.get(language) if isinstance(role_entry, dict) else ""
+        if not role:
+            role = (
+                f"顶层字段「{humanize_words_zh(fname)}」"
+                if language == "zh_CN"
+                else f"Top-level field for {humanize_words_en(fname)}"
+            )
         lines.append(
-            "| " + " | ".join(cell(v) for v in (code(fname), code(ftype), target)) + " |"
+            "| " + " | ".join(cell(v) for v in (code(fname), code(ftype), target, role)) + " |"
         )
     lines.extend(
         [
@@ -1890,8 +3190,12 @@ def render_entrypoint_extras(
         ]
     )
     if export_roots:
+        summary = strings["native_collapse_summary"].format(count=len(export_roots))
         lines.extend(
             [
+                '<details markdown="1">',
+                f"<summary>{summary}</summary>",
+                "",
                 "| " + " | ".join(strings["native_headers"]) + " |",
                 "| " + " | ".join("---" for _ in strings["native_headers"]) + " |",
             ]
@@ -1915,7 +3219,7 @@ def render_entrypoint_extras(
                 )
                 + " |"
             )
-        lines.append("")
+        lines.extend(["", "</details>", ""])
     return lines
 
 
@@ -1952,6 +3256,7 @@ def render_content_quick_lookup(
 def render_runtime_quick_lookup(
     funcs_by_owner: dict[str, list[FunctionDecl]],
     language: str,
+    glossary: dict[str, Any],
 ) -> list[str]:
     """Render quick-lookup table for CcbPlatformRuntime methods and hooks pointer."""
     strings = TEXT[language]
@@ -1966,11 +3271,29 @@ def render_runtime_quick_lookup(
     ]
     for fn in rfns:
         sig = f"ccb.runtime.{fn.name}({fn.raw_params})"
-        ret = code(" | ".join(r.type_str for r in fn.returns)) if fn.returns else code("nil")
-        desc = escape_prose(fn.doc.split(".")[0]) if fn.doc else strings["none"]
+        ret = (
+            code(" | ".join(r.type_str for r in fn.returns))
+            if fn.returns
+            else (strings["no_return"] if language == "zh_CN" else code("nil"))
+        )
+        desc = resolve_function_summary(fn, language, glossary)
+        if fn.params:
+            pitems = []
+            for param in fn.params:
+                opt = "?" if param.optional else ""
+                pdesc = resolve_param_desc(
+                    fn, param.name, param.type_str, param.desc, language, glossary
+                )
+                sep = " — " if language == "en" else "："
+                pitems.append(f"{code(param.name + opt)}: {code(param.type_str)}{sep}{pdesc}")
+            params_txt = "<br>".join(pitems)
+        elif fn.raw_params:
+            params_txt = code(fn.raw_params)
+        else:
+            params_txt = strings["no_params"]
         lines.append(
             "| "
-            + " | ".join(cell(v) for v in (code(sig), format_param_cell(fn, language), ret, desc))
+            + " | ".join(cell(v) for v in (code(sig), params_txt, ret, desc))
             + " |"
         )
     lines.append("")
@@ -2217,14 +3540,22 @@ def render_class_index_tables(
             marker = f"<!-- ccb-hook-class-index:{cname} -->"
             dest = f"[`hooks-reference.md#{cname.lower()}`](../hooks-reference.md#{cname.lower()})"
             lines.append(
-                "| " + " | ".join(cell(v) for v in (marker + code(cname), "class", dest)) + " |"
+                "| "
+                + " | ".join(
+                    cell(v) for v in (marker + code(cname), strings["kind_class"], dest)
+                )
+                + " |"
             )
         for fn in sorted(hooks_contract.parsed.functions, key=lambda item: item.name):
             marker = f"<!-- ccb-hook-func-index:{fn.owner}.{fn.name} -->"
             sig = f"{fn.owner}.{fn.name}({fn.raw_params})"
             dest = "[`hooks-reference.md#sdk-functions`](../hooks-reference.md#sdk-functions)"
             lines.append(
-                "| " + " | ".join(cell(v) for v in (marker + code(sig), "function", dest)) + " |"
+                "| "
+                + " | ".join(
+                    cell(v) for v in (marker + code(sig), strings["kind_function"], dest)
+                )
+                + " |"
             )
         lines.append("")
 
@@ -2361,6 +3692,8 @@ def render_hooks_reference(
     language: str,
     commit: str,
     config: dict[str, Any],
+    glossary: dict[str, Any],
+    snippets: dict[str, dict[str, Any]],
 ) -> str:
     """Render bilingual docs/{lang}/api/lua/v1/hooks-reference.md."""
     hstr = HOOKS_TEXT[language]
@@ -2376,6 +3709,18 @@ def render_hooks_reference(
     ]
     if tut_links:
         quick_items.append(f"{strings['tutorial_label']}: {tut_links}")
+
+    used_anchors: set[str] = {
+        "hook-sdk-overview",
+        "official-prefix-map",
+        "param-schema-types",
+        "sdk-classes-and-types",
+        "sdk-functions",
+        "engine-script-hooks",
+        "hook-payload-types",
+        "std-modules",
+        *(c.lower() for c in h_parsed.classes),
+    }
 
     lines = [
         f"# {hstr['title']}",
@@ -2436,9 +3781,6 @@ def render_hooks_reference(
             "",
         ]
     )
-    h_funcs_by_owner: dict[str, list[FunctionDecl]] = defaultdict(list)
-    for fn in h_parsed.functions:
-        h_funcs_by_owner[fn.owner].append(fn)
 
     for cname in sorted(h_parsed.classes):
         decl = h_parsed.classes[cname]
@@ -2449,10 +3791,10 @@ def render_hooks_reference(
                 f"<!-- ccb-hook-class:{decl.name} -->",
                 f"**{strings['source_line']}:** {d_lua_link(commit, h_decl_path, decl.line)}",
                 "",
+                resolve_class_doc(decl, language, glossary),
+                "",
             ]
         )
-        if decl.doc:
-            lines.extend([escape_prose(decl.doc), ""])
         if decl.fields:
             headers = strings["field_headers"]
             lines.extend(
@@ -2463,8 +3805,7 @@ def render_hooks_reference(
             )
             for fld in decl.fields:
                 fname = fld.name + ("?" if fld.optional else "")
-                desc_parts = [p for p in (fld.doc, fld.desc) if p]
-                desc = escape_prose(" ".join(desc_parts)) if desc_parts else hstr["none"]
+                desc = resolve_field_desc(decl.name, fld, language, glossary)
                 lines.append(
                     "| "
                     + " | ".join(cell(v) for v in (code(fname), code(fld.type_str), desc))
@@ -2478,35 +3819,21 @@ def render_hooks_reference(
             "",
             f"## {hstr['functions_heading']}",
             "",
+            *render_function_cards(
+                h_parsed.functions,
+                "ccb_hooks",
+                language,
+                glossary,
+                snippets,
+                used_anchors,
+                marker_prefix="ccb-hook-function",
+                is_hook_sdk=True,
+            ),
         ]
     )
-    headers = strings["method_headers"]
-    lines.extend(
-        [
-            "| " + " | ".join(headers) + " |",
-            "| " + " | ".join("---" for _ in headers) + " |",
-        ]
-    )
-    for fn in h_parsed.functions:
-        marker = f"<!-- ccb-hook-function:{fn.owner}.{fn.name} -->"
-        sig = f"{fn.owner}{fn.call_sep}{fn.name}({fn.raw_params})"
-        desc = escape_prose(fn.doc) if fn.doc else hstr["none"]
-        lines.append(
-            "| "
-            + " | ".join(
-                cell(v)
-                for v in (
-                    marker + code(sig),
-                    format_param_cell(fn, language),
-                    format_return_cell(fn, language),
-                    desc,
-                )
-            )
-            + " |"
-        )
-    lines.append("")
 
     if hooks_contract.engine_hooks:
+        eh_glossary = glossary.get("engine_hooks", {})
         lines.extend(
             [
                 '<a id="engine-script-hooks"></a>',
@@ -2522,13 +3849,42 @@ def render_hooks_reference(
         for spec in hooks_contract.engine_hooks:
             marker = f"<!-- ccb-native-hook:{spec.name} -->"
             mode_label = hstr["observe"] if spec.mode == "observe" else hstr["intercept"]
-            args_str = ", ".join(code(a) for a in spec.args) if spec.args else hstr["none"]
-            res_str = (
-                ", ".join(code(r) for r in spec.result_fields)
-                if spec.result_fields
-                else hstr["none"]
-            )
-            row = (marker + code(spec.name), mode_label, args_str, res_str)
+            entry = eh_glossary.get(spec.name, {})
+            when_key = "when_zh" if language == "zh_CN" else "when_en"
+            when_txt = entry.get(when_key, "") if isinstance(entry, dict) else ""
+            if not when_txt:
+                when_txt = (
+                    f"在「{humanize_words_zh(spec.name)}」时机触发。"
+                    if language == "zh_CN"
+                    else f"Fires on {humanize_words_en(spec.name)}."
+                )
+            if language == "zh_CN" and isinstance(entry, dict):
+                amap = entry.get("args_zh", {})
+                args_str = (
+                    "<br>".join(
+                        f"{code(a)}：{escape_prose(str(amap[a]))}" if a in amap else code(a)
+                        for a in spec.args
+                    )
+                    if spec.args
+                    else hstr["no_args"]
+                )
+                rmap = entry.get("returns_zh", {})
+                res_str = (
+                    "<br>".join(
+                        f"{code(r)}：{escape_prose(str(rmap[r]))}" if r in rmap else code(r)
+                        for r in spec.result_fields
+                    )
+                    if spec.result_fields
+                    else hstr["no_ret_fields"]
+                )
+            else:
+                args_str = ", ".join(code(a) for a in spec.args) if spec.args else hstr["no_args"]
+                res_str = (
+                    ", ".join(code(r) for r in spec.result_fields)
+                    if spec.result_fields
+                    else hstr["no_ret_fields"]
+                )
+            row = (marker + code(spec.name), mode_label, escape_prose(when_txt), args_str, res_str)
             lines.append("| " + " | ".join(cell(v) for v in row) + " |")
         lines.append("")
 
@@ -2564,6 +3920,7 @@ def render_hooks_reference(
         lines.append("")
 
     if hooks_contract.std_modules:
+        std_glossary = glossary.get("std_modules", {})
         lines.extend(
             [
                 '<a id="std-modules"></a>',
@@ -2578,9 +3935,13 @@ def render_hooks_reference(
             fn_list = ", ".join(code(f) for f in mod.functions) if mod.functions else hstr["none"]
             src_url = f"{SOURCE_BASE_URL}/{commit}/{mod.source_path}"
             src_link = f"[{code(mod.source_path)}]({src_url})"
+            s_entry = std_glossary.get(mod.module_name, {})
+            purpose = s_entry.get(language, "") if isinstance(s_entry, dict) else ""
+            if not purpose:
+                purpose = mod.module_name
             lines.append(
                 "| "
-                + " | ".join(cell(v) for v in (code(mod.module_name), src_link, fn_list))
+                + " | ".join(cell(v) for v in (code(mod.module_name), purpose, src_link, fn_list))
                 + " |"
             )
         lines.append("")
@@ -2599,6 +3960,8 @@ def render_volume(
     language: str,
     commit: str,
     config: dict[str, Any],
+    glossary: dict[str, Any],
+    snippets: dict[str, dict[str, Any]],
     hooks_contract: HooksContract | None = None,
 ) -> str:
     """Render one complete reference Markdown body for the given volume and language."""
@@ -2606,6 +3969,7 @@ def render_volume(
     strings = TEXT[language]
     cnames = ordered_volumes.get(slug, [])
     vol_func_count = sum(len(funcs_by_owner.get(c, [])) for c in cnames)
+    used_anchors: set[str] = {c.lower() for c in cnames}
 
     lines = render_volume_header(
         volume,
@@ -2620,11 +3984,15 @@ def render_volume(
     )
 
     if slug == "entrypoint-and-core":
-        lines.extend(render_entrypoint_extras(contract, parsed, class_volume, language, commit))
+        lines.extend(
+            render_entrypoint_extras(
+                contract, parsed, class_volume, language, commit, glossary
+            )
+        )
     elif slug == "content":
         lines.extend(render_content_quick_lookup(funcs_by_owner, language))
     elif slug == "runtime-and-events":
-        lines.extend(render_runtime_quick_lookup(funcs_by_owner, language))
+        lines.extend(render_runtime_quick_lookup(funcs_by_owner, language, glossary))
     elif slug == "services":
         lines.extend(render_services_directory(parsed, funcs_by_owner, class_volume, language))
     elif slug == "dialogue":
@@ -2664,6 +4032,9 @@ def render_volume(
                 language,
                 commit,
                 decl_path,
+                glossary,
+                snippets,
+                used_anchors,
             )
         )
 
@@ -2675,10 +4046,14 @@ def render_all_volumes(
     commit: str,
     config: dict[str, Any],
     output_root: Path = ROOT,
+    glossary_path: Path | None = GLOSSARY_PATH,
+    snippets_path: Path | None = SNIPPETS_PATH,
 ) -> tuple[dict[Path, str], dict[str, Any], ParsedDeclarations]:
     """Render all bilingual reference volumes plus hooks-reference.md."""
     contract, parsed = load_and_validate_contract(repository, commit, config)
     hooks_contract = load_hooks_contract(repository, commit, config)
+    glossary = load_glossary(glossary_path)
+    snippets = load_snippets(snippets_path)
     ordered_volumes, class_volume, funcs_by_owner = partition_contract(contract, parsed)
     volumes = config["volumes"]
     outputs: dict[Path, str] = {}
@@ -2696,6 +4071,8 @@ def render_all_volumes(
                 language,
                 commit,
                 config,
+                glossary,
+                snippets,
                 hooks_contract=hooks_contract,
             )
     hooks_page = config.get("hooks_page")
@@ -2710,8 +4087,65 @@ def render_all_volumes(
                 language,
                 commit,
                 config,
+                glossary,
+                snippets,
             )
     return outputs, contract, parsed
+
+
+def report_missing_glossary(
+    repository: Path,
+    commit: str,
+    config: dict[str, Any],
+    glossary_path: Path | None = GLOSSARY_PATH,
+) -> int:
+    """Print coverage statistics for handcrafted zh_CN glossary entries."""
+    contract, parsed = load_and_validate_contract(repository, commit, config)
+    hooks_contract = load_hooks_contract(repository, commit, config)
+    glossary = load_glossary(glossary_path)
+
+    classes = sorted(item["name"] for item in contract["lua_luals"]["classes"])
+    funcs = sorted(f"{item['owner']}.{item['name']}" for item in contract["lua_luals"]["functions"])
+    g_classes = glossary.get("classes", {})
+    g_funcs = glossary.get("functions", {})
+    g_fields = glossary.get("fields", {})
+    g_hooks = glossary.get("engine_hooks", {})
+    g_hcls = glossary.get("hook_classes", {})
+    g_hfn = glossary.get("hook_functions", {})
+    g_std = glossary.get("std_modules", {})
+
+    missing_cls = [c for c in classes if c not in g_classes]
+    missing_fn = [f for f in funcs if f not in g_funcs]
+    all_fields = [
+        (cname, fld.name)
+        for cname in classes
+        for fld in parsed.classes[cname].fields
+    ]
+    glossed_fields = [
+        pair for pair in all_fields
+        if f"{pair[0]}.{pair[1]}" in g_fields or f"*.{pair[1]}" in g_fields
+    ]
+    print(f"classes: {len(classes) - len(missing_cls)}/{len(classes)} handcrafted")
+    print(f"functions: {len(funcs) - len(missing_fn)}/{len(funcs)} handcrafted")
+    print(f"fields: {len(glossed_fields)}/{len(all_fields)} handcrafted (incl. wildcard)")
+    if hooks_contract is not None:
+        eh_names = [s.name for s in hooks_contract.engine_hooks]
+        hc_names = sorted(hooks_contract.parsed.classes)
+        hf_names = [f"{fn.owner}.{fn.name}" for fn in hooks_contract.parsed.functions]
+        sm_names = [m.module_name for m in hooks_contract.std_modules]
+        print(
+            f"engine_hooks: {sum(n in g_hooks for n in eh_names)}/{len(eh_names)} handcrafted"
+        )
+        print(
+            f"hook_classes: {sum(n in g_hcls for n in hc_names)}/{len(hc_names)} handcrafted"
+        )
+        print(
+            f"hook_functions: {sum(n in g_hfn for n in hf_names)}/{len(hf_names)} handcrafted"
+        )
+        print(f"std_modules: {sum(n in g_std for n in sm_names)}/{len(sm_names)} handcrafted")
+    print("sample missing classes:", ", ".join(missing_cls[:15]))
+    print("sample missing functions:", ", ".join(missing_fn[:15]))
+    return 0
 
 
 def split_front_matter(content: str) -> tuple[str, str]:
@@ -2762,8 +4196,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--commit", default=None)
     parser.add_argument("--config", type=Path, default=CONFIG_PATH)
+    parser.add_argument("--glossary", type=Path, default=GLOSSARY_PATH)
+    parser.add_argument("--snippets", type=Path, default=SNIPPETS_PATH)
     parser.add_argument("--output-root", type=Path, default=ROOT)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--report-missing-glossary", action="store_true")
     parser.add_argument("--print-source-commit", action="store_true")
     return parser.parse_args(argv)
 
@@ -2781,11 +4218,15 @@ def main(argv: list[str] | None = None) -> int:
             raise LuaReferenceError("--source-repo or CCB_SOURCE_REPO is required")
         repository = args.source_repo.resolve()
         commit = resolve_commit(repository, config, args.commit)
+        if args.report_missing_glossary:
+            return report_missing_glossary(repository, commit, config, args.glossary)
         outputs, _, _ = render_all_volumes(
             repository,
             commit,
             config,
             output_root=args.output_root.resolve(),
+            glossary_path=args.glossary,
+            snippets_path=args.snippets,
         )
         return write_outputs(outputs, args.check, root=args.output_root.resolve())
     except (OSError, LuaReferenceError, yaml.YAMLError) as error:

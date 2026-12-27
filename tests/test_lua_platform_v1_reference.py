@@ -21,11 +21,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from generate_catalog import content_body  # noqa: E402
 from generate_lua_platform_v1_reference import (  # noqa: E402
     CONFIG_PATH,
+    GLOSSARY_PATH,
     LANGUAGES,
     LuaReferenceError,
     SERVICE_DESCRIPTIONS,
+    SNIPPETS_PATH,
     load_and_validate_contract,
     load_config,
+    load_glossary,
+    load_hooks_contract,
+    load_snippets,
     main as generator_main,
     parse_declarations,
     partition_contract,
@@ -816,6 +821,75 @@ function SampleClass:check(target) end
             )
             self.assertEqual(set(HOOK_CLASS_MARKER_RE.findall(hooks_body)), expected_hook_classes)
             self.assertEqual(set(HOOK_FUNC_MARKER_RE.findall(hooks_body)), expected_hook_funcs)
+
+        # Verify Plan A Ren'Py overhaul invariants across all 16 regenerated pages
+        hooks_contract = load_hooks_contract(source_repo, commit, config)
+        self.assertIsNotNone(hooks_contract)
+        glossary = load_glossary(GLOSSARY_PATH)
+        root_names = {f["name"] for f in contract["public_root"]["fields"]}
+        self.assertEqual(set(glossary.get("root_fields", {})), root_names)
+        self.assertEqual(
+            {s.name for s in hooks_contract.engine_hooks},
+            set(glossary.get("engine_hooks", {})),
+        )
+        self.assertEqual(
+            set(hooks_contract.parsed.classes),
+            set(glossary.get("hook_classes", {})),
+        )
+        self.assertEqual(
+            {f"{fn.owner}.{fn.name}" for fn in hooks_contract.parsed.functions},
+            set(glossary.get("hook_functions", {})),
+        )
+        self.assertEqual(
+            {m.module_name for m in hooks_contract.std_modules},
+            set(glossary.get("std_modules", {})),
+        )
+
+        # Dynamic root field count (10, not hardcoded 7) and collapsed native exports
+        ep_zh = (
+            ROOT / "docs/zh_CN/api/lua/v1/reference/entrypoint-and-core.md"
+        ).read_text(encoding="utf-8")
+        ep_en = (
+            ROOT / "docs/en/api/lua/v1/reference/entrypoint-and-core.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn(f"共 {len(root_names)} 项", ep_zh)
+        self.assertIn(f"{len(root_names)} fields", ep_en)
+        self.assertIn('<details markdown="1">', ep_zh)
+        self.assertIn('<details markdown="1">', ep_en)
+
+        # Large (>15-field) option tables in class-index.md are collapsed
+        ci_zh = (
+            ROOT / "docs/zh_CN/api/lua/v1/reference/class-index.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn('<details markdown="1">', ci_zh)
+        self.assertIn("### StaticItemOptions\n\n<!-- ccb-lua-class:StaticItemOptions -->", ci_zh)
+
+        # Zero bare "无" cells and zero duplicate HTML IDs on generated pages
+        id_attr_re = re.compile(r'\{#([a-z0-9_-]+)\}|<a id="([^"]+)"></a>')
+        for language in LANGUAGES:
+            pages = [ROOT / "docs" / language / config["hooks_page"]["path"]]
+            pages.extend(ROOT / "docs" / language / vol["path"] for vol in config["volumes"])
+            for page in pages:
+                _, body = split_front_matter(page.read_text(encoding="utf-8"))
+                if language == "zh_CN":
+                    self.assertIsNone(
+                        re.search(r"\|\s*无\s*\|", body),
+                        f"bare '无' cell found in {page}",
+                    )
+                ids = [a or b for a, b in id_attr_re.findall(body)]
+                self.assertEqual(len(ids), len(set(ids)), f"duplicate HTML id in {page}")
+
+        # Snippets stay <= 20 lines and pass syntax check when luac5.4 is installed
+        snippets = load_snippets(SNIPPETS_PATH)
+        self.assertGreaterEqual(len(snippets), 40)
+        for key, item in snippets.items():
+            code_text = str(item["code"]).rstrip("\n")
+            self.assertLessEqual(len(code_text.splitlines()), 20, key)
+
+        self.assertEqual(
+            generator_main(["--source-repo", str(source_repo), "--report-missing-glossary"]),
+            0,
+        )
 
 
 if __name__ == "__main__":

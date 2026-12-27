@@ -31,17 +31,17 @@ source_symbols:
 source_queries:
 - require("ccb")
 - world_ready
-source_fingerprint: 57eda5a687705fc6e6e8e404869e1f9eb88665ee4f09b8ca4dc095f04f40a005
+source_fingerprint: 8e682db0bd53619b60b8973691ed10b74281de42277b5cf57ed684292146bb75
 authority: api-contract
-verified_commit: 3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
-verified_at: '2026-12-07'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 00c1f317b74fdccafbed5c3e2b164959c449b99debf08ba929854327efd14a7a
+translation_source_fingerprint: a306a45b187dbd99ac0c6ef69bb98a71a9a3d0f01bfb55b177beb4976adc5127
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -64,28 +64,30 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: data/lua/LUA_FIRST_PLATFORM.md
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/LUA_FIRST_PLATFORM.md
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/LUA_FIRST_PLATFORM.md
 - path: data/lua/templates/minimal/main.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/templates/minimal/main.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/templates/minimal/main.lua
 - path: data/lua/templates/complete/main.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/lua/templates/complete/main.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/templates/complete/main.lua
 - path: data/mods/Lua_First_Example/mod.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/Lua_First_Example/mod.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/Lua_First_Example/mod.lua
 - path: data/mods/Lua_First_Example/main.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/data/mods/Lua_First_Example/main.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/mods/Lua_First_Example/main.lua
 - path: tools/create_lua_mod.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/create_lua_mod.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/create_lua_mod.py
 - path: tools/lua_api/mod_sdk.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/3f9787e8f742d65abf6a85a51a6e99ac7bec5f31/tools/lua_api/mod_sdk.py
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.overview%29%3A+&body=Document+ID%3A+api.lua.platform-v1.overview%0ALanguage%3A+zh_CN%0AVerified+commit%3A+3f9787e8f742d65abf6a85a51a6e99ac7bec5f31%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/lua_api/mod_sdk.py
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.platform-v1.overview%29%3A+&body=Document+ID%3A+api.lua.platform-v1.overview%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Lua Platform v1：从零到运行
+# Lua Platform v1：API 视角 5 分钟总览
 
-做 CCB Mod 只需要一个入口：`require("ccb")`。旧教程里的 Lua v5、`game.*` 全局变量、`modinfo.json` 和 EOC（`effect_on_condition`）都已经移除，新建 Mod 不用管它们。
+本页从 **API 入口视角**带你 5 分钟看清 CCB Mod 的最小目录、`require("ccb")` 的 10 个顶层字段和两阶段运行方式。如果你想跟着做一个带物品与点击效果的完整入门 Mod，请直接看**[快速上手教程](../../../mods/quickstart.md)**。
+
+旧教程里的 Lua v5、`game.*` 全局变量、`modinfo.json` 和 EOC（`effect_on_condition`）都已经移除，新建 Mod 不用管它们。
 
 > 想查某个具体函数，直接去 **[Mod API 字典首页](index.md)** · **[快速速查表](cheatsheet.md)** · **[游戏事件与钩子字典](hooks-reference.md)**；想一步步跟着做，从 **[Mod 开发学习路线图](../../../mods/index.md)** 开始。
 
@@ -134,7 +136,7 @@ my_first_mod/
 └── mod.lua        # 可选
 ```
 
-不用再放 `modinfo.json`、`manifest.json` 或固定叫 `lua/` 的子文件夹。以后文件多了，可以自己建 `content/`（静态配置）和 `runtime/`（动态效果），用普通的 `require("content.xxx")` 引入就行。
+不需要额外的 JSON 描述文件，也不强制建 `lua/` 子文件夹。以后文件多了，可以自己建 `content/`（放 `*.data.lua` 静态配置）和 `runtime/`（放动态效果），用普通的 `require("content.xxx")` 引入就行。
 
 ---
 

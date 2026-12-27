@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 50f70efcc3f9b6a847b8a8b31e893ca10ab3b3b36636fe7bf093aa7c4e7b7c7a
+translation_source_fingerprint: 4ad87f9b697a163432b2192b7475a1138df0a223fc0c625d89a5ca024b445e97
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -67,33 +67,42 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # Modding Learning Roadmap
 
-Want to add a custom gadget, a new snack, a quirky NPC conversation, or a hidden cabin to *Cataclysm: Cleanwater Bomb* (CCB)? You do not need to know C++ or wade through giant JSON files — a little Lua is enough to start building right away.
+Want to add a custom gadget, a new snack, an NPC conversation, or a hidden cabin to *Cataclysm: Cleanwater Bomb* (CCB)? You do not need C++ or giant JSON files — a little Lua is enough to start right away.
 
-These tutorials borrow their rhythm from the official Ren'Py docs: **show a tiny runnable example first, then explain what every line does in everyday English**, building one fun result per chapter. Whenever you need exact parameters while coding, open the **[Mod API Dictionary](../api/lua/v1/index.md)** right next door.
+These tutorials borrow their rhythm from the official Ren'Py docs: **explain what something does in one or two plain sentences, show a focused 5–15 line example, then walk through every line and default in everyday English**. Each chapter teaches only what you need right now and finishes with something playable.
 
 ## What You Will Build in Each Chapter
 
 | Chapter | What you will build | Companion dictionary |
 | --- | --- | --- |
-| **This page: Roadmap** | See how the tutorials and dictionary fit together | [API Dictionary Portal](../api/lua/v1/index.md) · [Cheat Sheet](../api/lua/v1/cheatsheet.md) |
-| [Chapter 1: Your First Mod in 10 Minutes](./quickstart.md) | Build a custom usable item, print a welcome message, and craft it in-game | [Entrypoint & Core](../api/lua/v1/reference/entrypoint-and-core.md) · [Lifecycle & Architecture](../api/lua/v1/lifecycle-and-architecture.md) |
-| [Chapter 2: Bulk Content with `.data.lua`](./content-data-lua.md) | Add items, food, weapons, recipes, monsters, spells, traits, and a cart | [Content Dictionary](../api/lua/v1/reference/content.md) |
-| [Chapter 3: Effects, Healing & Choice Popups](./scripting-and-services.md) | Give items, heal HP, add buffs, save numbers across saves, run delayed tasks, and pop up menus | [Services Dictionary](../api/lua/v1/reference/services.md) · [State, Tasks & Popups](../api/lua/v1/reference/state-tasks-presentation.md) |
-| [Chapter 4: Hooking into Game Events](./native-hooks-and-events.md) | Run code on world start, crafting, or monster upgrades, and play nice with other Mods | [Hooks & Events Dictionary](../api/lua/v1/hooks-reference.md) · [Runtime & Events](../api/lua/v1/reference/runtime-and-events.md) |
+| **This page: Roadmap** | See how Tutorials, Cookbook recipes, and the API Dictionary fit together | [API Dictionary Portal](../api/lua/v1/index.md) · [Cheat Sheet](../api/lua/v1/cheatsheet.md) |
+| [Chapter 1: Your First Mod in 10 Minutes](./quickstart.md) | Build a welcome message, a custom charm, and a click counter in 3 tiny steps, plus a crafting recipe | [Entrypoint & Core](../api/lua/v1/reference/entrypoint-and-core.md) · [Lifecycle & Internals](../api/lua/v1/lifecycle-and-architecture.md) |
+| [Chapter 2: Bulk Content with `.data.lua`](./content-data-lua.md) | Add items, food, weapons, recipes, monsters, spells, traits, terrain, and vehicles one asset at a time | [Content Dictionary](../api/lua/v1/reference/content.md) |
+| [Chapter 3: Effects, Healing & Choice Popups](./scripting-and-services.md) | Check results, give items, heal HP, add buffs, save counters, run timers, and open choice menus | [Services Dictionary](../api/lua/v1/reference/services.md) · [State, Tasks & Popups](../api/lua/v1/reference/state-tasks-presentation.md) |
+| [Chapter 4: Hooking into Game Events](./native-hooks-and-events.md) | React to new games, crafting, and monster upgrades, and extend other Mods safely | [Hooks & Events Dictionary](../api/lua/v1/hooks-reference.md) · [Runtime & Events](../api/lua/v1/reference/runtime-and-events.md) |
 | [Chapter 5: NPC Dialogue & Custom Rooms](./dialogue-and-mapgen.md) | Build a reward-giving NPC conversation tree and a metal relay cabin | [Dialogue Dictionary](../api/lua/v1/reference/dialogue.md) · [Declarative Dialogue Guide](../api/lua/v1/reference/declarative-dialogue.md) |
-| [Chapter 6: Debug Console & Hot Reload](./debugging-and-testing.md) | Read errors, reload scripts without restarting, and enable editor autocomplete | [Cheat Sheet: CLI & Tools](../api/lua/v1/cheatsheet.md#cli-and-tooling) · [Validation Quickstart](../validation/quickstart.md) |
+| [Chapter 6: Debug Console & Hot Reload](./debugging-and-testing.md) | Read real error messages, reload scripts live, and enable editor autocomplete | [Cheat Sheet: CLI & Tools](../api/lua/v1/cheatsheet.md#cli-and-tooling) · [Validation Quickstart](../validation/quickstart.md) |
 
 ## Four Small Things to Know Before Starting
 
-1. **Start with `local ccb = require("ccb")`**: That one line gives you every game feature CCB exposes to Lua. Each Mod runs in its own isolated space, so your variable names will not clash with another Mod. When you want to share hooks with other Mods, also pull in `require("ccb_hooks")`.
-2. **One `main.lua` is enough**: CCB Lua Mods do not need `modinfo.json` or a special `lua/` subfolder. The smallest Mod is literally a folder containing `main.lua`. Add an optional `mod.lua` later when you want a display name, version, or load order dependencies.
-3. **Static definitions go in `.data.lua`; live behavior goes in `main.lua`**: Things that just sit there — items, food, weapons, monsters, terrain — belong in `.data.lua`. Things that happen — welcome messages, item effects, timers, choice menus — belong in `main.lua`. If a definition has a typo, the game catches it and reports the error cleanly instead of half-loading broken data.
-4. **Check that objects still exist and actions succeeded**: Characters, monsters, and items use temporary reference tokens (`GameHandle`). Call `is_valid()` before using one (and never store one in a save). Most calls that change the game return a result table with `ok = true/false`, so start with `if not res.ok then return end`. For player choices, use the built-in popup helpers so replays, multiplayer, and automated tests never freeze.
+1. **Start with `local ccb = require("ccb")`**: That one line gives you every game feature CCB exposes to Lua. Each Mod runs in its own isolated environment, so your variable names cannot collide with another Mod. When you want to share hooks with other Mods, add `require("ccb_hooks")`.
+2. **One `main.lua` is enough**: CCB Lua Mods do not need `modinfo.json` or a special `lua/` subfolder. The smallest Mod is a folder with a `main.lua`. Add an optional `mod.lua` later when you want a display name, version, or load dependencies.
+3. **Static definitions go in `.data.lua`; live behavior goes in `main.lua`**: Things that just sit there — items, food, weapons, monsters, terrain — belong in `.data.lua`. Things that happen — welcome messages, item effects, timers, menus — belong in `main.lua`. Mistakes are caught and reported cleanly instead of half-loading broken data.
+4. **Check whether objects still exist and calls succeeded**: Characters, monsters, and items use temporary reference tokens (`GameHandle`). Call `is_valid()` before touching one, and never store one in a save file. Most calls that change the game return a result table with `ok`, so start with `if not res.ok then return end`.
 
-## How Tutorials and the API Dictionary Split the Work
+## After the Tutorials: Cookbook vs. API Dictionary
 
-- **Modding Tutorials (this track)**: Friendly, step-by-step guides introducing one idea at a time with copy-pasteable snippets.
-- **Mod API Dictionary ([api/lua/v1/](../api/lua/v1/index.md))**: Auto-generated and checked against CCB's `data/lua/types/ccb_platform_v1.d.lua` and `data/lua/types/ccb_hooks.d.lua`, listing every function, parameter, and return value for quick lookup.
+Each section has a clear job so you never have to hunt through the wrong page:
+
+- **Modding Tutorials (this track)**: Step-by-step path from zero to a working Mod — best when you are just starting out.
+- **Cookbook (short task recipes)**: Once you finish Chapter 6, grab focused 10-line examples by topic:
+  - [Items, Armor, Pockets, Recipes & Construction](../api/lua/v1/cookbook/items-and-recipes.md)
+  - [Active Items, Buffs, Mutations, Bionics & Tasks](../api/lua/v1/cookbook/active-items-buffs-and-tasks.md)
+  - [Monsters, AI & Mapgen](../api/lua/v1/cookbook/monsters-and-mapgen.md)
+  - [Dialogue Trees & Missions](../api/lua/v1/cookbook/dialogue-and-missions.md)
+  - [Hooks, Saved State & Co-op Safety](../api/lua/v1/cookbook/hooks-state-and-coop.md)
+  - [Translating Legacy Patterns to Lua](../api/lua/v1/cookbook/cdda-eoc-migration.md) · [Moving Legacy Events to Native Hooks](../api/lua/v1/cookbook/native-hooks-migration.md)
+- **Mod API Dictionary ([api/lua/v1/](../api/lua/v1/index.md))**: Auto-generated from CCB's type declarations, covering every function, parameter, default value, and return type. Open it whenever you forget an option name.
 
 ## Complete Examples to Copy From
 

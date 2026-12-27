@@ -40,7 +40,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 695082213e6b31a7144a8628c4796bdb78614c2730c156638c771036cd0dc7da
+translation_source_fingerprint: 8ab12cb4e183b996cfbdcc35aeecaceed0189d0227f22c1faabbab2ca18f09fc
 prerequisites: []
 depends_on:
 - contributing.responsible-human
@@ -84,34 +84,30 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.first-contribution%29%3A+&body=Document+ID%3A+getting-started.first-contribution%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Your First Contribution (3-Track Onboarding)
+# First Contribution (Pick Your Track)
 
-CCB splits newcomer onboarding into three clear tracks. You do not need to read the entire C++ codebase first, and you do not need to compile the C++ engine to write a Lua Mod or translate strings. Pick your track and run only its matching minimal validation.
+You do **not** need to read the entire C++ codebase before contributing to CCB. Pick the track that matches your goal and run its 2–3 starter commands.
 
 ---
 
-## Track A: Lua Mod Author (Zero C++ Build Required)
+## Track A: Lua Modding (No C++ Build Needed)
 
-**For**: Adding items, recipes, monsters, spells, mutations, missions, NPC dialogue, event logic, or worldgen.
+Want to add items, recipes, monsters, spells, dialogue, or mapgen? Use **Lua Platform v1** (`require("ccb")`). Legacy EOC, `game.*`, and Lua v5 are retired.
 
-CCB uses **Lua Platform v1** (`require("ccb")`) as its sole native content and scripting language. `modinfo.json`, Lua v5, `game.*`, and `effect_on_condition` (EOC) are gone.
-
-### 1. Scaffold a Mod & Configure Editor Autocomplete
-
-Use the repository scaffolder to create a standard Mod directory with `.luarc.json` and `.ccb-sdk/ccb.lua` (a read-only snapshot of `data/lua/types/ccb_platform_v1.d.lua`):
+1. **Scaffold a new Mod** (automatically sets up editor autocomplete `.luarc.json` and `.ccb-sdk/`):
 
 ```sh
 python3 tools/create_lua_mod.py /path/to/my_mod --template complete
 ```
 
-To add the SDK snapshot to an existing Mod folder:
+2. **Or initialize autocomplete inside an existing Mod folder**:
 
 ```sh
 python3 tools/lua_api/mod_sdk.py init /path/to/my_mod \
   --declarations /path/to/ccb/data/lua/types/ccb_platform_v1.d.lua
 ```
 
-### 2. Static Diagnostics & Runtime Verification
+3. **Run static diagnostics, then test-load in the game**:
 
 ```sh
 python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
@@ -119,26 +115,25 @@ python3 tools/lua_api/mod_sdk.py check /path/to/my_mod
 ./ccb_headless --verify-only --datadir data --user-dir /tmp/ccb-mod-check/
 ```
 
-Follow the step-by-step path in [Modding Tutorials](../mods/index.md) → [Quickstart](../mods/quickstart.md), and look up exact signatures in the [Mod API Dictionary](../api/lua/v1/overview.md).
+Continue with [Modding Tutorials](../mods/index.md) → [Quickstart](../mods/quickstart.md), and look up parameters in [Mod API Dictionary](../api/lua/v1/index.md).
 
 ---
 
-## Track B: C++ Engine Contributor
+## Track B: C++ Engine Development
 
-**For**: Simulation rules, engine architecture, native Lua bindings, frontend UI, or C++ bug fixes.
+Fixing a bug, changing simulation rules, adding a Lua binding, or tweaking the UI?
 
-### 1. Primary Build System: `CMake + Ninja + CMakePresets.json`
+### Step 1: Build with a CMake preset
 
-`CMakePresets.json` is the primary local, headless, and Android build authority (legacy `Makefile` remains only for existing `matrix.yml` CI jobs; terminal `CURSES`/`ImTui` are frozen/retired). Recommended daily presets:
+CCB uses **CMake + Ninja** and `CMakePresets.json` (terminal-only `CURSES`/`ImTui` frontends are frozen/retired). Pick the preset that fits your task:
 
-| Use case | Preset | Output & notes |
+| Goal | Preset | Output |
 | --- | --- | --- |
-| Linux daily graphical dev | `dev-fast` | `cataclysm-tiles` (Ninja + `TILES=ON SOUND=ON` + PCH + Fast Linker) |
-| Linux pure sim & unit tests | `dev-headless` | `ccb_headless` + `tests/standalone` (zero UI, fastest loop) |
-| Linux Catch2 integration tests | `dev-tests` | `cata_test-tiles` (`TILES=ON TESTS=ON`) |
-| Linux full CI parity | `linux-tiles-sounds-x64` | Ninja Multi-Config (`LOCALIZE=True TESTS=True`) |
-| macOS / Windows daily dev | `macos-dev-fast` / `windows-dev-fast` | `cataclysm-tiles` (Ninja + PCH) |
-| Windows MSVC / ClangCL | `windows-tiles-sounds-x64-msvc` / `windows-tiles-sounds-x64-clang-cl` | Visual Studio 2022 / ClangCL + `vcpkg` |
+| Linux daily graphical dev | `dev-fast` | `cataclysm-tiles` (SDL3 graphics & sound) |
+| Logic or Lua changes (fastest build) | `dev-headless` | `ccb_headless` + standalone tests (no GUI deps) |
+| Full C++ integration tests | `dev-tests` | `cata_test-tiles` |
+| macOS / Windows daily dev | `macos-dev-fast` / `windows-dev-fast` | `cataclysm-tiles` |
+| Full Linux CI parity | `linux-tiles-sounds-x64` | Full build with sound, localization, and tests |
 
 ```sh
 # validation: cmake-configure
@@ -147,31 +142,29 @@ cmake --preset dev-headless && cmake --build --preset dev-headless
 cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
-### 2. 3-Tier Fast Test Pyramid (`ai/test-matrix.yml`)
+### Step 2: Test from fastest to slowest
 
-Verify at the fastest tier that proves the contract (see [Testing Strategy](../validation/testing.md)):
+You do not need to wait on the full test binary every edit—start at Tier 1:
 
-| Tier | Target / Runner | Speed | Scope |
+| Tier | Tool | Speed | What it checks |
 | --- | --- | --- | --- |
-| **Tier 1** | `tests/standalone/` (`CTest`) | `< 3s`, zero data load | Pure `L0`/`L1` logic, `ChoiceSpec`, `component_codec`, `sim_link_probe` |
-| **Tier 2** | `ccb_headless` + `.lua` tests | `0s` C++ rebuild for `.lua` | Deterministic seeds (`--seed`/`--turns`/`--verify-only`), replays, `CATA_TEST_SUITE=lua` |
-| **Tier 3** | `cata_test` / `cata_test-tiles` | Full engine link | Core cross-domain integration & save round-trips (`CATA_TEST_SUITE=focused`) |
+| **Tier 1** | `tests/standalone/` | `< 3s`, no game data | Pure protocol types, codecs, and sim boundary |
+| **Tier 2** | `ccb_headless` + `.lua` tests | `0s` C++ rebuild for Lua | Seeded runs, replay checks, and Lua tests |
+| **Tier 3** | `cata_test` / `cata_test-tiles` | Full engine link | Cross-domain integration and save/load round-trips |
 
 ```sh
 # Tier 1: standalone pure-logic unit tests
 cmake -S tests/standalone -B out/standalone -G Ninja
 cmake --build out/standalone && ctest --test-dir out/standalone --output-on-failure
 
-# Tier 2: zero-UI headless simulation check
+# Tier 2: headless 10-turn smoke check
 ./out/build/dev-headless/ccb_headless --seed 20261207 --turns 10 --verify-only
 ```
 
-### 3. 4-Layer Architecture Wall & Pre-Commit Gates
+### Step 3: Follow two guardrails and run fast checks
 
-Read the root `AGENTS.md` and the nearest nested `AGENTS.md` before editing source files (routed via `ai/project-map.yml`):
-
-- **Unidirectional wall**: `L3` (`src/legacy_frontends/`) -> `L2` (`src/scripting/`, `src/session/`) -> `L1` (`src/sim/`, `src/domains/`, `src/activities/`) -> `L0` (`src/core/`, `src/protocol/`).
-- **Hard bans**: Never use `g->`, `get_map()`, `get_avatar()`, blocking `uilist`/`popup`, `std::thread`, or UI headers inside `L0`/`L1`; **never scan, edit, or commit `obj-lua/` or `tests/obj-lua/`**.
+- **Dependencies flow strictly downward, and simulation never pops up UI**: `src/legacy_frontends/` may call into scripting and simulation, never the other way around. Inside `src/sim/`, `src/domains/`, and `src/activities/`, avoid `g->`, `get_map()`, `get_avatar()`, blocking `uilist`/`popup`, and `std::thread`.
+- **Stay out of forbidden paths**: never scan, edit, or commit `obj-lua/` or `tests/obj-lua/`.
 
 ```sh
 # validation: agent-context
@@ -181,18 +174,13 @@ python3 tools/agent/check_refactor_completion.py --wp
 python3 tools/agent/check_project_metadata.py
 ```
 
-### 4. PR Contract & Responsible Human
+### Step 4: Name a real `Responsible human` on your PR
 
-Every PR must name a real human GitHub account as `Responsible human` (AI tools carry zero responsibility) and fill in `Documentation impact`, `Related CCB-Docs PR`, `Affected documentation IDs`, and `Generated reference impact`. See [Responsible human](../contributing/responsible-human.md) and [Core Development Guide](../contributing/core-dev-guide.md).
+Every PR must name a real human GitHub handle as `Responsible human` (AI tools bear zero responsibility) and fill out the documentation impact fields. See [Responsible Human](../contributing/responsible-human.md) and [Core Dev Guide](../contributing/core-dev-guide.md).
 
 ---
 
-## Track C: Assets & Crowdin Localization
+## Track C: Translations & Assets (No Code Needed)
 
-**For**: Tilesets, soundpacks, fonts, SDL3 GPU shaders, and multi-language translation.
-
-- **Localization (zero C++ build)**: CCB uses **Crowdin** and the modular **`CCB-Translations` repo (21 split `.pot` files, 25 locales)**; legacy Transifex is retired. See [Localization & Crowdin Guide](../contributing/localization.md).
-- **Tilesets & fallbacks**: [Tilesets](../resources/tiles.md).
-- **Sound & music**: [Sound & soundpacks](../resources/sound.md).
-- **Fonts & Unicode fallback**: [Fonts](../resources/fonts.md).
-- **SDL3 / SDL_GPU shaders**: [SDL3 shaders](../resources/shaders.md) (compiling `data/shaders/*.frag` to `spv,dxil,msl` via `tools/build_shaders.py`).
+- **Translate game text**: use Crowdin in your browser (`CCB-Translations` splits templates into 21 small files across 25 locales; Transifex is retired). See [Localization & Crowdin Guide](../contributing/localization.md).
+- **Tilesets, audio, fonts, and shaders**: [Tilesets](../resources/tiles.md) · [Soundpacks](../resources/sound.md) · [Fonts](../resources/fonts.md) · [SDL3 Shaders](../resources/shaders.md).

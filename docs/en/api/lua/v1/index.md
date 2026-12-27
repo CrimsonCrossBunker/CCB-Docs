@@ -24,7 +24,7 @@ source_symbols:
 - CcbPlatformV1
 - CcbHooksSdk
 source_queries:
-- require("ccb")
+- platform_version
 source_fingerprint: 00828eb164942a075987e937beda4be95fa7ebf37b8bbc4d14cc6d9af907d5fb
 authority: api-contract
 verified_commit: 190733344837853438b0954ab27d54926f060802
@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: cd846e5687b50db8928a33cbfaaf8af4717e1ac30a08bb9da779bf879e03a027
+translation_source_fingerprint: e1abde1ad058aec131455cf6775523887198de41b88f6918fdd07e3bb7c8a509
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -71,7 +71,12 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 Already know what you want to build with CCB **Lua Platform v1** and just need the right function name, arguments, or return value? Look it up right here. If you are making your very first Mod, start with the [step-by-step tutorials](../../../mods/index.md) instead.
 
-> **Quick note:** Every Mod starts with `local ccb = require("ccb")`. Skip old guides that mention `game.*`, `modinfo.json`, or EOC (`effect_on_condition`) — those are no longer used.
+> **Pick the fastest starting point:**
+> 1. Building your first Mod: follow the [step-by-step tutorials](../../../mods/index.md).
+> 2. Want a short working recipe: jump to the [Cookbooks](#companion-guides) below (5–15 lines per example).
+> 3. Checking exact parameters or return values: browse the [7 Dictionary Volumes](#dictionary-volumes) or [Game Events & Hooks Dictionary](hooks-reference.md).
+>
+> Every Mod starts with `local ccb = require("ccb")` (**10** top-level fields: 7 core functional entries + 3 base/bridge fields). Skip old guides mentioning `game.*`, `modinfo.json`, or EOC (`effect_on_condition`) — those are no longer used.
 
 <a id="task-lookup-matrix"></a>
 
@@ -118,5 +123,5 @@ Already know what you want to build with CCB **Lua Platform v1** and just need t
 ## Deep Guides & Cookbooks
 
 - **Foundations:** [Lua Platform v1: Zero to Running](overview.md) · [Two-Stage Loading & Lifecycle](lifecycle-and-architecture.md)
-- **Topic Details:** [Game Event Hooks Deep Dive](reference/native-hooks.md) · [Static Dialogue & Widgets](reference/declarative-dialogue.md) · [Return Value Guide](reference/services-contracts.md)
+- **Topic Details:** [Game Event Hooks Deep Dive](reference/native-hooks.md) · [Static Dialogue & Widgets](reference/declarative-dialogue.md) · [`ccb.services` Return Values & Pitfalls Guide](reference/services-contracts.md)
 - **Cookbooks (copy-and-adapt recipes):** [Items & Recipes](cookbook/items-and-recipes.md) · [Active Items, Buffs & Timers](cookbook/active-items-buffs-and-tasks.md) · [Monsters & Mapgen](cookbook/monsters-and-mapgen.md) · [Dialogue & Missions](cookbook/dialogue-and-missions.md) · [Hooks, Saved Data & Co-op](cookbook/hooks-state-and-coop.md) · [Converting Old JSON + EOC to Lua](cookbook/cdda-eoc-migration.md) · [Migrating Old Hook Code](cookbook/native-hooks-migration.md)

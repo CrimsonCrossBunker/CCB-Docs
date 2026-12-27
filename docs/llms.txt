@@ -43,8 +43,8 @@
 - [zh_CN] 运行时与事件载荷 (ccb.runtime): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/runtime-and-events/
 - [en] Domain Services (ccb.services): https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services/
 - [zh_CN] 领域服务接口 (ccb.services): https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services/
-- [en] Domain Services Calibration, Return Values & Stage E Reference: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/
-- [zh_CN] 领域服务校准、返回值与 Stage E 说明: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/
+- [en] ccb.services Return Values & Pitfalls Guide: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/
+- [zh_CN] ccb.services 返回值与常见踩坑指南: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/
 - [en] State, Tasks, and Presentation: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/state-tasks-presentation/
 - [zh_CN] 状态、任务与界面表现: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/state-tasks-presentation/
 - [en] Core Engine Lifecycle and Turn Loop: https://crimsoncrossbunker.github.io/CCB-Docs/en/architecture/core-engine-lifecycle/

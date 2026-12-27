@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 753fe9c6607e5bf3f32678238ba6c4024262975782f943a228f0b38ab4fdcc1b
+translation_source_fingerprint: 60e5ddd1c526b3c9165c4501e62c256ddea813e4034352e4bf906f81e3fcfad1
 prerequisites:
 - mods.native-hooks-and-events
 depends_on: []
@@ -72,82 +72,71 @@ documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/n
 
 # 写 NPC 对话与自定义房间
 
-想让 NPC 跟玩家聊天、选选项拿奖励？想在荒野里刷出你亲手布置的小房间？这一章一步一步带你做出来。
+这一章拆成两部分，每一步只写一小段代码：先搭一棵会送滤芯的 NPC 对话树，再在荒野草地上砌一间金属中继小屋。
 
-写代码时随时翻字典：[对话字典](../api/lua/v1/reference/dialogue.md) · [声明式对话指南](../api/lua/v1/reference/declarative-dialogue.md) · [领域服务字典：地图与地图生成](../api/lua/v1/reference/services.md)。
+查字典：[对话字典](../api/lua/v1/reference/dialogue.md) · [声明式对话指南](../api/lua/v1/reference/declarative-dialogue.md) · [领域服务字典：地图生成](../api/lua/v1/reference/services.md)。
 
-## 第一部分：做一棵会送奖励的 NPC 对话树（`ccb.dialogue`）
+## 第一部分：NPC 对话树（`ccb.dialogue`）
 
-我们要做的对话很简单：**侦察兵先打个招呼 → 玩家选 A（讨一个滤芯，没拿过就送一个并加好感）或 B（直接交易）或 C（再见）**。
+> 先记住一个容易混的词：在 CCB 对话里，**`speaker` 是正在说话的玩家，`interlocutor` 是对面的 NPC**。
 
-### 1. 注册一个新对话节点：`ccb.dialogue.register_topic`
+### 1. 先写一段最简两句对话
+
+`register_topic` 用来注册一个新的对话节点；`dynamic_line` 决定 NPC 开口说什么，`responses` 列出玩家按钮：
 
 ```lua
 local ccb = require("ccb")
 
 ccb.dialogue.register_topic {
     id = "SAMPLE_SCOUT_GREETING",
-    -- NPC 说的那句话；如果写固定字符串又想进翻译表，记得加 dynamic_line_translation = {}
     dynamic_line = function(ctx)
         if ctx:by_radio() then
             return ccb.services.translate("Static crackles: State your business.")
         end
-        local name = ctx:get_string("last_topic_tag") or "traveler"
-        return ccb.services.translate("Stay sharp, ") .. name .. "."
+        return ccb.services.translate("Stay sharp, traveler.")
     end,
-    -- 每次进入这段对话时顺手记个标记
-    on_enter = function(ctx)
-        ctx:set_conditional("sample_greeted", true)
-    end,
-    -- 玩家能点选的三个选项
     responses = {
-        {
-            text = "Can you spare a purification filter?",
-            text_translation = {},
-            -- 没拿过滤芯时才显示这个选项
-            condition = function(ctx)
-                return not ctx:evaluate_conditional("sample_gave_filter")
-            end,
-            -- 选下去后送物品（记得传带类型的物品 ID）
-            on_action = function(ctx, trial_success)
-                if trial_success then
-                    ctx:set_conditional("sample_gave_filter", true)
-                    local filter_id = ccb.services.types.id("item", "sample_filter_core")
-                    ctx:grant_item_to_speaker(filter_id)
-                end
-            end,
-            success_opinion = { trust = 1 },
-            topic = "SAMPLE_SCOUT_GREETING",
-        },
-        {
-            text = "Let's trade.",
-            text_translation = {},
-            on_action = function(ctx)
-                ctx:start_trade()
-            end,
-            topic = "TALK_DONE",
-        },
-        {
-            text = "I have to go.",
-            text_translation = {},
-            topic = "TALK_DONE",
-        },
+        { text = "I have to go.", text_translation = {}, topic = "TALK_DONE" },
     },
 }
 ```
 
-逐块看懂它：
+- `id`（必填）：对话节点唯一代号；同 ID 不能再同时用底层 `ccb.runtime.dialogue_topic` 注册。
+- `dynamic_line`（必填）：写固定字符串时若要导出翻译，须补 `dynamic_line_translation = {}`；写成函数时，在内部用 `ccb.services.translate(...)` 包住每段原文。
+- `responses`（必填）：玩家选项数组；`topic` 省略时默认 `"TALK_NONE"`，填 `"TALK_DONE"` 会结束聊天。
+- `text_translation = {}`（可选）：告诉翻译工具提取这句选项；不填则按原字面显示。
 
-- `id`：这段对话的唯一代号；选项里的 `topic` 填谁，点下去就跳到哪段对话（`TALK_DONE` 就是结束聊天）。
-- `dynamic_line`：NPC 开口说什么。写成函数就能根据条件换台词，比如用对讲机说话时加一句“滋滋的电流声”。
-- `condition`：决定玩家能不能看到这个选项。这里检查 `sample_gave_filter` 标记，送过一次就隐藏，防止无限白嫖。
-- `on_action`：玩家点选后执行的事情。注意一个小常识：在 CCB 对话里，**`speaker` 指正在说话的玩家，`interlocutor` 指对面的 NPC**；而且 `ctx:grant_item_to_speaker(...)` 需要传 `ccb.services.types.id("item", "...")`。
-- `success_opinion = { trust = 1 }`：顺手让 NPC 对你的信任度 +1。
-- `text_translation = {}`：告诉翻译工具“这句选项文字也需要提取去翻译”。
+### 2. 再加一个带条件和奖励的选项
 
-### 2. 不重写原版对话，只往里面加一个新选项：`ccb.dialogue.extend_topic`
+想让玩家只能领一次滤芯并加 1 点信任？定义下面这个选项表，再放进 `responses` 里即可：
 
-想让玩家在跟普通友好 NPC 聊天时，多出一个通往你这段剧情的入口？不用覆盖 `TALK_FRIEND`，直接往里插一项就行：
+```lua
+local filter_response = {
+    text = "Can you spare a purification filter?",
+    text_translation = {},
+    condition = function(ctx)
+        return not ctx:evaluate_conditional("sample_gave_filter")
+    end,
+    on_action = function(ctx, trial_success)
+        if trial_success then
+            ctx:set_conditional("sample_gave_filter", true)
+            local id = ccb.services.types.id("item", "sample_filter_core")
+            ctx:grant_item_to_speaker(id)
+        end
+    end,
+    success_opinion = { trust = 1 },
+    topic = "SAMPLE_SCOUT_GREETING",
+}
+```
+
+- `condition`（可选）：返回 `false` 时隐藏该选项；这里用 `evaluate_conditional` 防止重复领取。
+- `on_action(ctx, trial_success)`（可选）：选中后执行（返回值忽略）；`ctx:grant_item_to_speaker` 必须传 `ccb.services.types.id("item", "...")` 带类型 ID。
+- `success_opinion`（可选）：在 `on_action` 之后调整好感（支持 `trust`、`fear`、`value`、`anger`、`owed`、`sold`）。
+- 也可以在主题上加 `on_enter = function(ctx) ... end`（每次进入节点时执行）。
+
+### 3. 往原版友好对话里插一个入口：`extend_topic`
+
+不必重写原版 `TALK_FRIEND`，用 `extend_topic` 只追加一条按钮就行：
 
 ```lua
 local ccb = require("ccb")
@@ -165,32 +154,19 @@ ccb.dialogue.extend_topic {
 }
 ```
 
-`insert_before_standard_exits = true` 会把新选项贴心地放在“再见”那些告别按钮前面。
+- `insert_before_standard_exits = true`（可选）：把新按钮放在“再见”等标准退出选项前面。
+- 常用辅助：`ctx:start_trade()`、`ctx:trial_chance(...)`、`ctx:purchase_pet(...)`，以及 `ccb.dialogue.limits()`（查看主题、选项与字节上限）。
+- 进阶字段：`text_condition` + `false_text`（条件不满足时换文案）、`switch` / `default`（只显示首条命中）、`success_consequence`（`'none'|'hostile'|'helpless'|'action'`）、`on_select`（动态决定跳转目标）。
 
-### 3. 对话里常用的小帮手
+## 第二部分：搭一个自定义房间（地图生成）
 
-- **看是谁在聊、怎么聊**：`ctx:speaker()`、`ctx:interlocutor()`、`ctx:has_speaker()`、`ctx:has_interlocutor()`、`ctx:by_radio()`、`ctx:reason()`。
-- **记标记、读写变量**：`ctx:get/set/remove`、`ctx:get_string/get_number`、`ctx:set_conditional/evaluate_conditional`、`ctx:speaker_variable_string/interlocutor_variable_string`。
-- **口才检定与原版动作**：`ctx:trial_chance(kind, difficulty, skill)`、`ctx:roll_trial(...)`、`ctx:start_trade()`、`ctx:end_interlocutor_conversation()`、`ctx:purchase_pet(monster_type, options)`。
-- **看看数量上限**：`ccb.dialogue.limits()` 返回最多能注册多少主题、每个主题多少选项和文字长度上限。
-- **选项进阶花样**：`text_condition` + `false_text`（条件不满足时改写提示文字）、`switch` / `default`（只显示第一条命中的选项）、`success_consequence`（`'none'|'hostile'|'helpless'|'action'`）、`on_select`（动态决定下一步跳哪个主题）。
+### 4. 用 `MapgenPatch` 铺地板补丁
 
-> **小提醒**：同一个对话 `topic_id` 不能同时用 `ccb.dialogue.register_topic` 和更底层的 `ccb.runtime.dialogue_topic` 注册，选一种就行。
-
-## 第二部分：搭一个你自己的小房间（地图生成）
-
-想往地图上放东西，按省事程度有三种选择：
-
-1. **最省事（静态模板）**：在 `.data.lua` 里用 `ccb.content.define_mapgen` / `define_mapgen_palette` 画现成蓝图。
-2. **最适合改旧建筑（地图小补丁 `MapgenPatch`）**：写一小段 Lua 声明“把这几格铺成铁板、放台终端、刷只无人机”，既能在加载阶段挂上，也能进游戏后临时调用。
-3. **最自由（逐格写代码 `ScriptMapgenContext`）**：地图块刚生成出来时，用循环一格一格砌墙、铺地板、摆物品、排 NPC。
-
-### 1. 用 `MapgenPatch` 给地图打个小补丁
+`add_update_mapgen` 注册一个可复用的地图补丁；世界加载后也能临时 `patch()` 并用 `run_update` 铺下去：
 
 ```lua
 local ccb = require("ccb")
 
--- 在加载时注册一个地图更新补丁
 ccb.content.add_update_mapgen {
     id = "sample_relay_outpost_update",
     build = function(layout)
@@ -198,11 +174,14 @@ ccb.content.add_update_mapgen {
         layout:preserve_tile_contents()
         layout:terrain({ 8, 15 }, { 8, 15 }, "t_metal_floor")
         layout:furniture(11, 11, "f_sample_terminal")
-        layout:spawn_monster("mon_sample_drone", 12, 12, { chance = 100, repetitions = 1 })
+        layout:spawn_monster("mon_sample_drone", 12, 12, { chance = 100 })
     end,
 }
+```
 
--- 也可以等世界加载好后，临时拼一个补丁立刻铺下去
+临时拼一个单格补丁立刻应用：
+
+```lua
 local function patch_tile_immediate(omt_token)
     local patch = ccb.services.mapgen.patch()
     patch:erase_before_terrain()
@@ -211,53 +190,36 @@ local function patch_tile_immediate(omt_token)
 end
 ```
 
-运行时改地图的三种方式：
-
-| 函数 | 失败会退回吗？ | 适合干什么 |
+| 运行时函数 | 失败自动回滚吗？ | 适用场景 |
 | --- | --- | --- |
-| `ccb.services.mapgen.apply(target, update_token, options?)` | **会，要么全改成功、要么全退回** | 需要严格保险的改动（`value.state == "committed"` 才算 `ok = true`；失败会返回 `rejected` / `rolled_back` / `rollback_failed`） |
-| `ccb.services.mapgen.run_update(target, token_or_patch, options?)` | 不会，立刻生效 | 直接传一个 `MapgenPatch` 改地块（外部 NPC、载具和区域变动不会退回） |
-| `ccb.services.mapgen.schedule_update(target, update_token, delay, key?)` | 定时触发 | 过一段时间（正数 `TimeDuration`）再应用补丁 |
+| `ccb.services.mapgen.apply(target, token, opts?)` | **会** | 需要严格保险（`value.state == "committed"` 才算 `ok = true`） |
+| `ccb.services.mapgen.run_update(target, token_or_patch, opts?)` | 不会 | 直接传入 `MapgenPatch` 即时改动（外部 NPC/载具/区域不回滚） |
+| `ccb.services.mapgen.schedule_update(target, token, delay, key?)` | 定时触发 | 延迟一段正数 `TimeDuration` 后再执行 |
 
-### 2. 用 `ScriptMapgenContext` 亲手砌一间金属中继小屋
+### 5. 用 `ScriptMapgenContext` 围墙铺地板
 
-下面这段代码在普通草地（`field`）大地图格生成后，自动围出一圈 `6..17` 的金属小屋（单个大地图格是 `24×24` 小格），摆上一台终端、一块滤芯，有一半概率刷一只巡逻无人机，再安排一位侦察兵 NPC 和一块战利品区域：
+每个大地图格是 `24×24` 小格。先注册一个回调，在 `6..17` 范围围一圈金属墙并铺上金属地板：
 
 ```lua
 local ccb = require("ccb")
 
 ccb.runtime.handler("sample_build_relay_omt", function(payload)
     local ctx = payload and payload.context
-    if not ctx or not ctx:valid() then
-        return
-    end
+    if not ctx or not ctx:valid() then return end
 
-    -- 围一圈金属墙，里面铺金属地板
     for x = 6, 17 do
         for y = 6, 17 do
-            if x == 6 or x == 17 or y == 6 or y == 17 then
-                ctx:set_terrain_id(x, y, "t_wall_metal")
-            else
-                ctx:set_terrain_id(x, y, "t_metal_floor")
-            end
+            local is_wall = (x == 6 or x == 17 or y == 6 or y == 17)
+            local ter = is_wall and "t_wall_metal" or "t_metal_floor"
+            ctx:set_terrain_id(x, y, ter)
         end
     end
-
-    -- 放家具、放物品，并标记成友好阵营所有
-    ctx:set_furniture_id(11, 11, "f_sample_terminal")
-    ctx:place_item(12, 11, "sample_filter_core", 1, 0, "your_followers")
-    ctx:set_item_faction(10, 10, 14, 14, "your_followers")
-
-    -- 一半概率刷一只无人机
-    if ctx:random_chance(1, 2) then
-        ctx:place_monster(13, 13, "mon_sample_drone", 1, false, "", false)
-    end
-
-    -- NPC 和区域要排进队列，等房间造完由游戏统一摆上去（各最多 128 个）
-    ctx:queue_npc(10, 12, "sample_scout_npc", "sample_relay_scout_01")
-    ctx:queue_zone(6, 6, 17, 17, "LOOT_UNSORTED", "your_followers", "Relay Depot", "")
 end, 1)
+```
 
+再把它挂到平原草地（`field`）生成之后运行：
+
+```lua
 ccb.services.mapgen.on_postprocess("sample_build_relay_omt", {
     terrain_ids = { "field" },
     z_min = 0,
@@ -265,11 +227,29 @@ ccb.services.mapgen.on_postprocess("sample_build_relay_omt", {
 })
 ```
 
-### 造房间时记住 4 件小事
+- 想从零完全接管该格生成，把 `on_postprocess` 换成 `on_generate`。
 
-- **只用 `ctx` 改当前地块**：回调运行期间，普通的 `ccb.services.*` 写入是被锁住的，免得改乱别的地图。想从头完全接管生成，把 `on_postprocess` 换成 `on_generate`。
-- **失败会自动撤回**：如果代码半路报错，墙、地板、物品都会自动复原，排队里的 NPC 和区域也会一并取消。
-- **先摆区域、再摆 NPC**：房间提交完毕后，游戏会自动按这个顺序落位，还会用 `unique_id` 防止同一个人刷出两次。回调里没有即时 `place_npc` / `place_zone`。
-- **别写死循环**：随时可以用 `ctx:operations_remaining()` 看看这一格还剩多少次操作额度。
+### 6. 放物品、刷怪物，并排队加 NPC 和区域
 
-最后一章，我们学怎么进游戏开控制台排错、不重启刷新脚本，以及配好编辑器自动补全：**[第 6 章：进游戏调试与热重载](./debugging-and-testing.md)**。
+在同一段 `sample_build_relay_omt` 回调末尾补上下面几行，摆终端、放滤芯、一半概率刷无人机，并排入 NPC 和战利品区：
+
+```lua
+-- 放家具、物品，并标记友好阵营归属
+ctx:set_furniture_id(11, 11, "f_sample_terminal")
+ctx:place_item(12, 11, "sample_filter_core", 1, 0, "your_followers")
+ctx:set_item_faction(10, 10, 14, 14, "your_followers")
+
+if ctx:random_chance(1, 2) then
+    ctx:place_monster(13, 13, "mon_sample_drone", 1, false, "", false)
+end
+
+-- NPC 和区域只能先排队（各最多 128 个），提交后先摆区域再摆 NPC
+ctx:queue_npc(10, 12, "sample_scout_npc", "sample_relay_scout_01")
+ctx:queue_zone(6, 6, 17, 17, "LOOT_UNSORTED", "your_followers", "Relay Depot", "")
+```
+
+- **只能用 `ctx` 改当前格子**：回调期间普通 `ccb.services.*` 写入会被锁定，报错时墙壁、物品和队列都会自动撤回。
+- **`queue_npc` / `queue_zone`**：每个上下文最多各 **128** 个；`unique_id` 防止同一个人刷出两次。回调内没有即时 `place_npc` / `place_zone`。
+- **防止死循环**：随时用 `ctx:operations_remaining()` 检查剩余操作额度。
+
+最后一章学控制台排错、热重载和编辑器补全：**[第 6 章：进游戏调试与热重载](./debugging-and-testing.md)**。

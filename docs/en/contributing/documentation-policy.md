@@ -33,7 +33,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: bd271b8c27a876f690405471a2349eacd2aee252af3a8808dc9c2c7a4d341cf8
+translation_source_fingerprint: 18b90bc5d3201664d454f73e86d45103515abdd08e801524ba112bdf25f398fb
 prerequisites:
 - home
 depends_on: []
@@ -68,43 +68,40 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.documentation-policy%29%3A+&body=Document+ID%3A+contributing.documentation-policy%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Documentation policy
+# Documentation Policy & 3-Step Update Flow
 
-`CCB-Docs` is CCB's official tutorial, explanation, architecture, API reference, and navigation site. It never overrides the game repository's authoritative contracts.
+`CCB-Docs` is CCB's official tutorial and API dictionary site, but **game source code always wins**. If prose conflicts with code, mark the page `stale` and fix the prose—never bend runtime behavior to match stale docs.
 
-## Authority model
+---
 
-| Subject | Authority |
+## 1. Who Is the Authority?
+
+| Topic | Source of truth |
 | --- | --- |
-| Runtime behaviour | `Cataclysm-Cleanwater-Bomb` source and tests |
-| Lua Platform v1 contracts | `data/lua/types/ccb_platform_v1.d.lua`, native registrations, and `data/lua/reference/` inventories |
-| Build and validation | CI, `CMakePresets.json`, `CMakeLists.txt`, `Makefile`, Gradle, and repository validators |
-| Contribution and governance | Main repo `AGENTS.md`, `CONTRIBUTING.md`, `GOVERNANCE.md` |
-| Tutorials, explanations & nav | `CCB-Docs`, verified against the authorities above |
+| Runtime behavior | `Cataclysm-Cleanwater-Bomb` source and tests |
+| Lua Platform v1 contract | `data/lua/types/ccb_platform_v1.d.lua`, C++ bindings, and `data/lua/reference/` |
+| Build & checks | CI, `CMakePresets.json`, `CMakeLists.txt`, `Makefile`, Gradle |
+| Governance & rules | Main-repo `AGENTS.md`, `CONTRIBUTING.md`, `GOVERNANCE.md` |
+| Tutorials, prose & nav | `CCB-Docs` (verified against the sources above) |
 
-If prose disagrees with its source contract, mark the page `stale`, exclude it from the AI index, and fix the prose—never alter runtime behaviour merely to match docs.
+## 2. Changed Game Code? Update Docs in 3 Steps
 
-## One-way sync model
+Main-repo PRs merge independently once their own checks pass. Afterward, refresh `CCB-Docs` in one direction:
 
-`CCB-Docs` uses **self-contained main-repo merges plus one-way pull and refresh**:
+1. **Edit prose or regenerate dictionary**: for Lua contract changes, run `scripts/generate_lua_platform_v1_reference.py --source-repo <CCB>`; for tutorials/guides, **update both `docs/zh_CN/` and `docs/en/`**.
+2. **Refresh catalog & indexes**: update `verified_commit`, `verified_at`, and fingerprints in `docs-catalog.yml`, then run `scripts/generate_catalog.py`.
+3. **Verify before opening a PR**: run `scripts/check_catalog.py`, `scripts/check_examples.py`, and `scripts/build_site.py --strict` to catch broken links or missing markers.
 
-1. **Independent main-repo merge**: PRs in `Cataclysm-Cleanwater-Bomb` merge once their own checks pass (e.g., `lua-contract` and local `tools/agent/` gates), without deadlocking on an unmerged docs draft PR.
-2. **One-way docs refresh**: After merge, `CCB-Docs` refreshes derived references and catalog outputs from the target commit:
-   - Run `scripts/generate_lua_platform_v1_reference.py --source-repo <CCB>` to refresh the Lua Platform v1 API dictionary;
-   - Run `scripts/generate_catalog.py` to regenerate front matter, `docs/llms*.txt`, and `docs/ai/` indexes;
-   - Run `scripts/check_catalog.py` to verify bilingual parity, coverage, and generated outputs.
-3. **Main-repo `doc/` boundary**: Do not add new prose under main-repo `doc/`; only `doc/cataclysm-tiles.6` and `doc/CHANGELOG_GUIDELINES.md` remain active in-repo.
+> **No new prose in main-repo `doc/`**: only `doc/cataclysm-tiles.6` and `doc/CHANGELOG_GUIDELINES.md` remain active there.
 
-## Bilingual publication and translation debt
+## 3. Writing Style & Bilingual Parity
 
-Every `active` page ships in both `zh_CN` (canonical) and `en`. After a Chinese update, English may stay `translation-stale` for up to 30 days with a tracking Issue; overdue debt blocks only PRs touching that bilingual pair or the same high-risk `risk_group`. Incomplete pages remain `draft` outside production navigation, search, and AI indexes.
+- **Short and plain**: lead with what a feature does and when to use it; target **5–15 lines** per snippet (**hard cap `<= 20` lines**, standalone ASCII maps excepted); explain required/optional fields, defaults, returns, and pitfalls.
+- **Bilingual parity**: `zh_CN` is the canonical source, and every `active` page needs a paired `en` page. After a Chinese edit, English may stay `translation-stale` for up to 30 days; past that, PRs touching the pair or same high-risk group are blocked. Incomplete pages stay `draft` (excluded from nav, search, and AI indexes).
+- **Never hand-edit generated files**: `docs-catalog.yml` is the only hand-edited directory. Generated front matter, `docs/llms*.txt`, `docs/ai/*`, and generated API dictionary pages are always rebuilt by script.
 
-## Source drift and generated outputs
+## 4. Source Drift & Retired Pages
 
-Each page declares exact `source_paths`, `verified_commit`, `verified_at`, and `source_fingerprint` in `docs-catalog.yml`. Drift is scoped to those paths; no change means no PR, and drift updates are always reviewed by a `Responsible human` and never auto-merged.
+Each page records exact `source_paths`, `verified_commit`, `verified_at`, and `source_fingerprint` in `docs-catalog.yml`. Only changes to declared paths count as drift; drift PRs are reviewed by a `Responsible human` and never auto-merged.
 
-`docs-catalog.yml` is the sole hand-maintained catalog. Never hand-edit generated YAML front matter, `docs/llms*.txt`, `docs/ai/*`, or API reference pages owned by `generate_lua_platform_v1_reference.py`.
-
-## Lean active surface & retirement
-
-This site focuses strictly on the current **Lua Platform v1** era and no longer ships legacy EOC, Lua v5, or migration-ledger prose. Any rare retired concept stub kept solely to prevent dead historical links (such as `cpp/avatar.md`) uses `status: archived` and `doc_type: archive`, staying completely excluded from navigation, search, and AI indexes.
+This site focuses strictly on **Lua Platform v1**—obsolete EOC, Lua v5, and legacy migration prose have been removed. A few stubs (like `cpp/avatar.md`) stay `archived` to catch old inbound links while staying out of nav, search, and AI indexes.

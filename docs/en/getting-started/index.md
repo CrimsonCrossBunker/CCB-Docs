@@ -36,7 +36,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 0fb0d87a2a31e31749e541bade30501ca6112779983f0736a7aa359349af9262
+translation_source_fingerprint: 9ba7588c534d8ef8b85a47f9e3d39fb6c9282665c4875493f5b1ddb4762f552e
 prerequisites: []
 depends_on: []
 redirect_from: []
@@ -70,46 +70,36 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28getting-started.overview%29%3A+&body=Document+ID%3A+getting-started.overview%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Welcome to the Cataclysm: Cleanwater Bomb Docs
+# Welcome to Cataclysm: Cleanwater Bomb Docs
 
-**Cataclysm: Cleanwater Bomb (CCB)** is an open-world post-apocalyptic survival game, independently maintained as a *Cataclysm* fork with smoother graphics, Lua modding, and friendlier localization.
+**Cataclysm: Cleanwater Bomb (CCB)** is an open-world post-apocalyptic survival game maintained independently from *Cataclysm*, focused on smoother visuals, easier Lua modding, and streamlined localization.
 
-Whether you want to **jump in and play**, **build your first Mod**, or **help translate the game**, pick the shortest path below.
+Whether you want to **start playing**, **build your first Mod**, **help translate**, or **contribute C++**, pick the card that fits you below.
 
-## Pick a Path and Start
+## Pick a Starting Card
 
-| What you want to do | Start here | Need C++ or compiling? |
+| What you want to do | Start here | Need C++ or a compiler? |
 | --- | --- | --- |
-| **Download, play, install Mods, or fix crashes** | [Install, Run & Troubleshooting](install-and-run.md) | No |
-| **Make items, monsters, stories, and events in Lua** | [Modding Tutorials](../mods/index.md) → [Quickstart](../mods/quickstart.md) | No |
-| **Look up a function name or parameter while modding** | [Mod API Dictionary](../api/lua/v1/index.md) · [Cheatsheet](../api/lua/v1/cheatsheet.md) | No |
-| **Help translate the game on Crowdin (no coding)** | [Localization & Crowdin Guide](../contributing/localization.md) | No |
+| **Player: download, launch, install Mods, fix errors** | [Install, Run & Troubleshooting](install-and-run.md) | No |
+| **Mod author: create items, monsters, and stories in Lua** | [Modding Tutorials](../mods/index.md) → [Quickstart](../mods/quickstart.md) | No |
+| **Translator: help localize on Crowdin** | [Localization & Crowdin Guide](../contributing/localization.md) | No |
+| **Developer: compile C++ or open a PR** | [First Contribution](first-contribution.md) | Yes, basic dev tools |
 
-## How This Site Is Organized
+## Two Halves of This Site
 
-This site splits everything into two parts so you can pick what matches your moment:
-
-| Part | Best when... | What's inside |
+| Section | When to open it | What lives inside |
 | --- | --- | --- |
-| **Tutorials (step by step)** | You are new to CCB, want to build a working Mod from scratch, or want to help translate | [Getting Started](index.md) · [Modding Tutorials](../mods/index.md) · [Localization Guide](../contributing/localization.md) |
-| **Dictionary (quick lookup)** | You already know what you want to do and just need the exact function name, options, or event | [Mod API Dictionary](../api/lua/v1/index.md) · [Cheatsheet](../api/lua/v1/cheatsheet.md) · [Event Hooks](../api/lua/v1/hooks-reference.md) |
+| **Tutorials (step by step)** | Learning CCB from scratch, building your first Mod, or translating | [Getting Started](index.md) · [Modding Tutorials](../mods/index.md) · [Localization Guide](../contributing/localization.md) |
+| **Dictionary (quick lookup)** | You know what you want to build and need a function, parameter, or hook | [Mod API Dictionary](../api/lua/v1/index.md) · [Cheat Sheet](../api/lua/v1/cheatsheet.md) · [Engine Hooks](../api/lua/v1/hooks-reference.md) |
 
-> **Tip**: If this is your first Mod, follow [Modding Tutorials](../mods/index.md) to get a small working example running first. Whenever you forget a function name later, hop over to the [Mod API Dictionary](../api/lua/v1/index.md) to look it up.
+> **Tip**: Follow [Modding Tutorials](../mods/index.md) once to get a tiny example running; when you forget a parameter name later, jump to [Mod API Dictionary](../api/lua/v1/index.md).
 
-## Helpful Links
+## Handy Links
 
 - **Download the game**: [GitHub Releases](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/releases)
-- **Player website**: [crimsoncrossbunker.github.io](https://crimsoncrossbunker.github.io/)
+- **Player homepage**: [crimsoncrossbunker.github.io](https://crimsoncrossbunker.github.io/)
 - **Main game repo**: [CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb)
-- **Translate online (Crowdin)**: [cataclysm-cleanwater-bomb](https://crowdin.com/project/cataclysm-cleanwater-bomb)
+- **Online translation (Crowdin)**: [cataclysm-cleanwater-bomb](https://crowdin.com/project/cataclysm-cleanwater-bomb)
 - **Translation sync repo**: [CrimsonCrossBunker/CCB-Translations](https://github.com/CrimsonCrossBunker/CCB-Translations)
 
-## Want to Help Modify the Source Code?
-
-If you plan to compile the game locally, edit the C++ engine, or already know CDDA/CBN and want to see what CCB changed, head to these developer guides:
-
-- **First code PR / local build**: [First Contribution](first-contribution.md) → [Core Dev Guide](../contributing/core-dev-guide.md)
-- **Coming from CDDA/CBN?**: [Experienced Contributor Quick Index](experienced-index.md)
-- **Deep dives into internals & packaging**: [Architecture Overview](../architecture/overview.md) · [Build Guide](../build/overview.md) · [Tiles & Assets](../resources/tiles.md) · [Responsible Human Policy](../contributing/responsible-human.md)
-
-> If a doc page ever disagrees with the actual game code, the [main game repository](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb) wins. Feel free to open an issue or send a fix following [Documentation Policy](../contributing/documentation-policy.md).
+> Already familiar with CDDA/CBN and want the short list of differences? Jump to [Experienced Contributor Index](experienced-index.md). If prose ever disagrees with game code, the [main repository](https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb) wins—please follow our [Documentation Policy](../contributing/documentation-policy.md) to file or fix it.

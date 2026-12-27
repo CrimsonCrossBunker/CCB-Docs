@@ -1,0 +1,1718 @@
+schema_version: 1
+
+# 手工维护的 Lua Platform v1 中文化人话词典。
+# 规则：避免内部代号（如 Stage E、Option A、L4a/L5）和“返回信封”，统一使用“返回结果”。
+# 未收录的长尾条目由 scripts/generate_lua_platform_v1_reference.py 按类型与命名自动生成可读中文。
+
+root_fields:
+  content:
+    zh_CN: "核心入口：在 .data.lua 和 main.lua 中新增、修改物品、配方、怪物与地图内容"
+    en: "Core domain: add or edit items, recipes, monsters, and mapgen in .data.lua and main.lua"
+  runtime:
+    zh_CN: "核心入口：注册命名回调函数、监听生命周期事件与引擎事件钩子"
+    en: "Core domain: register named handlers, subscribe to lifecycle events, and attach engine hooks"
+  services:
+    zh_CN: "核心入口：操作游戏世界的 68 个子模块（角色、背包、Buff、天气、太空等）"
+    en: "Core domain: 68 sub-modules for characters, items, buffs, weather, space, and more"
+  dialogue:
+    zh_CN: "核心入口：动态注册 NPC 对话主题或给原版对话追加选项"
+    en: "Core domain: register dynamic NPC dialogue topics or extend existing ones"
+  state:
+    zh_CN: "核心入口：跨存档保存世界级或角色级数据"
+    en: "Core domain: persist world-scoped or character-scoped data across saves"
+  tasks:
+    zh_CN: "核心入口：创建过几回合后执行或周期性重复的持久定时任务"
+    en: "Core domain: schedule one-shot or recurring turn timers that survive save/load"
+  presentation:
+    zh_CN: "核心入口：弹出选项菜单、文本输入框、确认框与简易画布窗口"
+    en: "Core domain: show choice menus, text prompts, confirm dialogs, and a mini canvas"
+  ModDefinition:
+    zh_CN: "基础字段：在 mod.lua 中声明 Mod 的 ID、名称、版本与依赖项"
+    en: "Base field: declare Mod ID, name, version, and dependencies in mod.lua"
+  platform_version:
+    zh_CN: "基础字段：当前 Lua 平台版本号（固定为 1），建议启动时校验"
+    en: "Base field: current Lua platform version (always 1); check it at startup"
+  _hooks_native:
+    zh_CN: "底层桥接字段：供 ccb_hooks.lua 内部使用，日常请调用 require(\"ccb_hooks\")"
+    en: "Internal bridge for ccb_hooks.lua; use require(\"ccb_hooks\") in Mods instead"
+
+classes:
+  CcbPlatformV1:
+    zh_CN: "`require(\"ccb\")` 返回的根对象，包含 7 个核心功能入口和 3 个基础/桥接字段。"
+  ModDefinition:
+    zh_CN: "`mod.lua` 返回的 Mod 元数据对象，告诉引擎 Mod 的 ID、名称、版本、依赖与加载方式。"
+  ModDefinitionOptions:
+    zh_CN: "传入 `ccb.ModDefinition { ... }` 的配置表，只有 `id` 是必填项。"
+  CcbResult:
+    zh_CN: "大多数操作函数的统一返回结果：先检查 `ok` 是否为 `true`，成功读 `value`，失败看 `error`。"
+  CcbPlatformResultError:
+    zh_CN: "操作失败时的错误详情，包含机器可识别的错误码 `code` 和可读说明 `message`。"
+  GameHandle:
+    zh_CN: "游戏对象的“临时门牌号”。角色死亡、物品消失、离开加载区块或读档后立刻失效，使用前先检查 `:is_valid()`，不要直接存进 `ccb.state`。"
+  CcbHandlesApi:
+    zh_CN: "获取当前主角等游戏对象临时引用编号（`GameHandle`）的快捷入口。"
+  GameId:
+    zh_CN: "带类型标签的稳定游戏 ID（例如物品 ID、怪物 ID、效果 ID），可以安全保存并传给服务函数。"
+  GameEnum:
+    zh_CN: "带类型标签的枚举值，同时提供稳定名称 `name` 和底层序号 `ordinal`。"
+  PointCoord:
+    zh_CN: "二维地图坐标（`x`, `y`），带坐标系原点 `origin` 和比例尺 `scale`，防止混用不同尺度的坐标。"
+  TripointCoord:
+    zh_CN: "三维地图坐标（`x`, `y`, `z`），带原点和比例尺。绝对坐标 `tripoint_abs_ms` 可以直接存进 `ccb.state`。"
+  TimeDuration:
+    zh_CN: "表示“经过多久”的时间段（如 30 回合或 5 分钟），支持比较、缩放和换算单位。"
+  TimePoint:
+    zh_CN: "表示游戏日历里的“某一时刻”，可查询季节、月相、日出日落及是否处于白天/夜晚。"
+  UnitValue:
+    zh_CN: "带物理单位的数值（重量、体积、能量、长度等），避免把克和毫克、毫升和升弄混。"
+  LocalizedText:
+    zh_CN: "可交给多语言翻译系统的延迟翻译文本，由 `ccb.content.text(...)` 或 `plural_text(...)` 创建。"
+  NullValue:
+    zh_CN: "显式表示“键存在但值为空”的占位对象。普通 `nil` 会删掉表键或存档键，而 `services.types.null` 会保留该键。"
+  CcbPlatformAbsoluteMapSquarePayload:
+    zh_CN: "绝对地图方格坐标表（`coordinate_space = \"abs_ms\"`），可跨存档安全保存。"
+  CcbPlatformBubbleMapSquarePayload:
+    zh_CN: "当前加载区域（现实气泡）内的局部方格坐标表（`coordinate_space = \"bub_ms\"`）。"
+  CcbPlatformContent:
+    zh_CN: "内容构建与定义入口：在 `.data.lua` 中调用 `define_*`，在 `main.lua` 中用首字母大写构建器配 `add(...)`，也支持 `edit_*` 和 `upsert_*`。"
+  CcbPlatformRuntime:
+    zh_CN: "运行时入口：用来给函数注册名字（`handler`）、订阅生命周期事件（`on`）、挂接引擎钩子（`hook`）以及登记存档迁移。"
+  CcbPlatformNativeEventsApi:
+    zh_CN: "手动广播一条引擎事件通知（供其他监听器或扩展接收）。"
+  CcbPlatformServices:
+    zh_CN: "日常玩法操作总入口：包含 68 个分类子模块和 22 个快捷函数，覆盖角色、物品、地图、任务、天气、太空等常用操作。"
+  CcbPlatformDialogueApi:
+    zh_CN: "在 `main.lua` 中动态注册新对话主题、扩展原版对话回复选项，或查询对话数量上限。"
+  PlatformDialogueContext:
+    zh_CN: "对话回调收到的上下文对象，可读写双方变量、判定检定、查任务、给予或交换物品以及结束对话。"
+  StaticDialogueActions:
+    zh_CN: "编写 `.data.lua` 静态对话时可用的内置动作工厂（如加状态效果、接交任务、改好感、发提示）。"
+  StaticDialoguePredicates:
+    zh_CN: "编写 `.data.lua` 静态对话时可用的内置条件判断（如检查属性、特性、物品、任务和变量）。"
+  CcbPlatformState:
+    zh_CN: "跨存档数据存储入口，分 `world`（整个存档共享）和 `character`（每个角色独立）两个作用域。"
+  CcbPlatformStateScope:
+    zh_CN: "单个存档作用域的读写接口，支持 `get`、`set` 和分页遍历键名 `keys`。"
+  CcbPlatformStateKeyPage:
+    zh_CN: "`ccb.state.*.keys(...)` 返回的分页结果，包含当前页键名列表和下一页游标 `next_after`。"
+  CcbPlatformTasks:
+    zh_CN: "跨存档持久定时任务入口，支持延时一次执行（`after`）、按间隔重复（`every`）、查询与取消。"
+  PlatformTaskPayload:
+    zh_CN: "定时任务回调触发时收到的数据对象，包含任务 ID、到期回合、参与者句柄和自定义参数 `payload`。"
+  PlatformTaskMigration:
+    zh_CN: "任务数据升级回调收到的版本迁移信息（原版本、目标版本和任务编号）。"
+  CcbPlatformTaskSnapshot:
+    zh_CN: "查询单个定时任务时返回的详细快照（包含剩余回合、执行状态、目标对象和自定义数据）。"
+  CcbPlatformTaskPage:
+    zh_CN: "查询定时任务列表时返回的分页结果，包含任务数组 `items` 和是否被截断的标志 `truncated`。"
+  CcbPlatformTaskParticipantDescriptor:
+    zh_CN: "定时任务中某个参与实体的持久身份描述（角色 ID、物品/怪物/载具编号及是否待重连）。"
+  CcbPlatformPresentation:
+    zh_CN: "向玩家展示界面的入口：支持选项菜单、文本输入框、确认框、提醒弹窗、播放音效和简易画布窗口。"
+  PlatformCanvasOptions:
+    zh_CN: "创建自定义画布窗口（`ccb.presentation.canvas`）时的标题、宽高、帧率与退出开关配置。"
+  PlatformCanvasContext:
+    zh_CN: "画布绘制回调每一帧收到的上下文，用来画矩形、文字、贴图、按钮并读取键盘和鼠标。"
+  PlatformChoice:
+    zh_CN: "`ccb.presentation.choose` 菜单里的单个选项，可设置编号 `id`、文字 `label`、说明和是否禁用。"
+  PlatformTextInputOptions:
+    zh_CN: "`ccb.presentation.input_text` 输入框配置（默认文字、提示语、宽度、长度上限与仅限数字开关）。"
+  PlatformInteractionTextInputOptions:
+    zh_CN: "交互服务文本输入框的配置表（默认值、说明文字、输入框标识与宽度）。"
+  PlatformInteractionTextInputResult:
+    zh_CN: "交互服务文本输入框的返回结果，先看 `cancelled` 再读 `value`。"
+  PlatformInteractionNumberInputResult:
+    zh_CN: "交互服务数字输入框的返回结果，先看 `cancelled` 再读 `value`。"
+  ItemDefinition:
+    zh_CN: "物品链式构建器，可继续设置重量、体积、护甲、口袋、工具品质和使用回调，最后传给 `ccb.content.add(...)`。"
+  ItemDefinitionOptions:
+    zh_CN: "新建物品时的基础配置表（`id` 必填，`symbol` 默认 `?`，`name` 省略时取 `id`）。"
+  RecipeDefinition:
+    zh_CN: "配方链式构建器，用来添加材料、工具、专长、副产物与完成回调，最后传给 `ccb.content.add(...)`。"
+  RecipeDefinitionOptions:
+    zh_CN: "新建合成或拆解配方时的配置表（普通配方默认分类 `CC_OTHER`/`CSC_OTHER_OTHER` 且 `autolearn = true`）。"
+  RequirementDefinition:
+    zh_CN: "可复用的材料与工具清单构建器，供多个配方或建造蓝图共享。"
+  MonsterDefinition:
+    zh_CN: "怪物链式构建器，可配置血量、攻击、速度、掉落组、行为树和特殊能力。"
+  ConstructionDefinition:
+    zh_CN: "建造蓝图构建器，可配置耗时（默认 `0`）、体力消耗倍率（默认 `1.0`）、前置地形与材料。"
+  ConstructionGroupDefinition:
+    zh_CN: "建造菜单分组构建器，多个 Mod 共享同一分组时建议用 `upsert_construction_group` 提交。"
+  ScriptMapgenContext:
+    zh_CN: "过程式地图生成回调函数收到的画板上下文，可铺地形、摆家具、刷物品和怪物、放置 NPC 与区域。"
+  MapgenPatch:
+    zh_CN: "对现有地图生成方案做局部修改的补丁对象。"
+  CcbCharactersApi:
+    zh_CN: "操作角色（主角或 NPC）的服务：读写血量、受伤、治疗、身体部位、属性快照与技能交互。"
+  CcbEffectsApi:
+    zh_CN: "管理角色或怪物状态效果（Buff/负面状态）的服务：添加、查询、改强度、更新与移除。"
+  CcbItemsApi:
+    zh_CN: "操作单个物品实体的服务：激活、读取/写入自定义变量、检查弹药、修改状态与查询属性。"
+  CcbInventoryApi:
+    zh_CN: "查询、挑选和消耗角色背包物品的服务（支持弹出选择清单与按类型/数量扣减）。"
+  CcbEquipmentApi:
+    zh_CN: "让角色手持武器、穿戴装备、脱下装备或收起当前武器。"
+  CcbWorldApi:
+    zh_CN: "操作当前局部地图世界的服务：刷物品、查视线、光亮、场强、附近物品和地点搜索。"
+  CcbCreaturesApi:
+    zh_CN: "面向所有生物（玩家、NPC、怪物）的通用服务：查找附近目标、判断视野、伤害、治疗与标签检测。"
+  CcbMonstersApi:
+    zh_CN: "专门操作怪物的服务：查附近怪物、统计数量、施法、调整敌友态度与击杀。"
+  CcbNpcsApi:
+    zh_CN: "管理 NPC 的服务：态度、命令、医疗、训练、任务、对话触发与位置控制。"
+  CcbTimeApi:
+    zh_CN: "时间与日历服务：读取当前时间、构造时长、比较时刻与快进游戏时钟。"
+  CcbTypesApi:
+    zh_CN: "强类型游戏 ID 工厂：把字符串 ID 校验并转换成 `GameId`，防止拼写错误。"
+  CcbSpaceApi:
+    zh_CN: "轨道力学与地月空间计算服务：传播轨道、查月球星历、过境预报、转移规划、辐射与通视。"
+  CcbWeatherApi:
+    zh_CN: "天气服务：查询当前天气与预报，或临时覆盖温度、光照、风力和天气类型。"
+  CcbMapApi:
+    zh_CN: "读取和修改当前局部地图方格的地形、家具、陷阱与快照。"
+  CcbMapgenApi:
+    zh_CN: "在运行时定义、应用或预约地图生成补丁与调色板。"
+  CcbMessagesApi:
+    zh_CN: "向游戏消息栏发送不同重要级别的提示，并读取最近的消息历史。"
+  CcbSoundApi:
+    zh_CN: "播放音效、环境音或在地图指定位置制造噪音。"
+  CcbRandomApi:
+    zh_CN: "基于确定性种子的随机数工具，保证回放和联机结果一致。"
+
+hook_classes:
+  CcbHookDefineOptions:
+    zh_CN: "定义跨 Mod 扩展钩子（`ccb_hooks.define`）时的配置表，需指定 `id`、`kind` 和 `params`。"
+  CcbHookOverrideOptions:
+    zh_CN: "覆盖已有钩子的条件判断（`when`）或执行体（`run`）时传入的配置表。"
+  CcbHookScheduleOptions:
+    zh_CN: "通过 `ccb_hooks.schedule` 延迟调用钩子时的作用域、目标角色和参与者配置。"
+  CcbHookEveryOptions:
+    zh_CN: "通过 `ccb_hooks.every` 注册周期性重复钩子时的间隔、作用域与停用开关配置。"
+  CcbHookProviderInfo:
+    zh_CN: "所有 Mod 加载完成后，`ccb_hooks.provider_info(id)` 返回的钩子归属与覆盖信息。"
+  CcbHookCallOptions:
+    zh_CN: "调用 `ccb_hooks.call` 或 `ccb_hooks.query` 时的附加选项（如钩子未注册时是否静默跳过）。"
+  CcbHooksSdk:
+    zh_CN: "`require(\"ccb_hooks\")` 返回的跨 Mod 钩子工具集，支持定义、覆盖、包裹、监听、调用和定时调度。"
+
+hook_functions:
+  "ccb_hooks.define":
+    summary_zh: "在 Mod 加载阶段（钩子冻结前）定义一个供自己或其他 Mod 调用的扩展钩子。"
+    params_zh:
+      spec: "钩子定义表，含唯一 `id`（格式 `前缀:分组.名称`）、类型 `kind`、参数表 `params` 和可选 `when`/`run`。"
+    returns_zh:
+      - "无返回值（仅执行登记）。"
+  "ccb_hooks.override":
+    summary_zh: "在 Mod 加载阶段替换某个已有钩子的 `when` 条件或 `run` 主逻辑。"
+    params_zh:
+      id: "要覆盖的钩子 ID。"
+      spec: "包含新 `when` 和/或新 `run` 的配置表。"
+    returns_zh:
+      - "无返回值（仅执行覆盖）。"
+  "ccb_hooks.wrap":
+    summary_zh: "在 Mod 加载阶段给 `action` 或 `query` 钩子包一层逻辑（可在原逻辑前后加代码）。"
+    params_zh:
+      id: "要包裹的钩子 ID。"
+      fn: "包裹函数 `function(next_fn, p)`，调用 `next_fn(p)` 可继续执行原本的逻辑。"
+    returns_zh:
+      - "无返回值（仅注册包裹层）。"
+  "ccb_hooks.on":
+    summary_zh: "在 Mod 加载阶段订阅一个 `event` 类型的广播钩子。"
+    params_zh:
+      id: "要监听的事件钩子 ID。"
+      fn: "事件触发时执行的回调函数 `function(p)`。"
+    returns_zh:
+      - "无返回值（仅登记监听）。"
+  "ccb_hooks.call":
+    summary_zh: "调用一个 `action` 钩子（若目标是 `query` 钩子会自动转交 `query`）。不会因为 `when` 返回 `false` 而跳过执行。"
+    params_zh:
+      id: "目标钩子 ID。"
+      p: "传给钩子的参数表（须符合 `define` 时声明的 `params` 规则）。"
+      opts: "可选选项表；设 `optional = true` 时若钩子不存在会直接返回 `nil`/`false` 而不报错。"
+    returns_zh:
+      - "返回钩子执行体 `run` 的返回值。"
+  "ccb_hooks.query":
+    summary_zh: "执行一个 `query` 钩子，或在纯检查环境中计算某个 `action` 钩子的 `when` 条件。"
+    params_zh:
+      id: "目标钩子 ID。"
+      p: "传给钩子的参数表。"
+      opts: "可选选项表；设 `optional = true` 时若无提供者则安全返回空值。"
+    returns_zh:
+      - "返回查询钩子或 `when` 条件的计算结果。"
+  "ccb_hooks.emit":
+    summary_zh: "按顺序同步触发一个 `event` 钩子的全部监听器。"
+    params_zh:
+      id: "事件钩子 ID。"
+      p: "广播给每个监听器的参数表。"
+    returns_zh:
+      - "无返回值（仅逐个通知监听器）。"
+  "ccb_hooks.schedule":
+    summary_zh: "通过跨存档持久任务预约在若干回合后调用指定钩子（支持跨 Mod 调用）。"
+    params_zh:
+      turns: "延迟的回合数。"
+      hook_id: "到期后要调用的钩子 ID。"
+      args: "传给目标钩子的参数表。"
+      opts: "作用域与目标对象选项；传了 `actor` 时默认按 `character` 作用域保存。"
+    returns_zh:
+      - "返回新建定时任务的整数编号 `task_id`，可用于 `ccb.tasks.cancel(task_id)` 取消。"
+  "ccb_hooks.every":
+    summary_zh: "注册一个跨存档的周期性重复钩子（世界级或角色级）。"
+    params_zh:
+      spec: "周期调度配置表，需指定 `id`、`scope` 和 `interval`（回合数或计算函数）。"
+    returns_zh:
+      - "无返回值（登记后自动在世界就绪/读档时按防重规则启动）。"
+  "ccb_hooks.provider_info":
+    summary_zh: "在所有 Mod 加载完成、钩子冻结后，查询某个钩子最终由哪个 Mod 提供和覆盖。"
+    params_zh:
+      id: "要查询的钩子 ID。"
+    returns_zh:
+      - "找到时返回 `CcbHookProviderInfo` 表；未注册时返回 `nil`。"
+
+std_modules:
+  "std.table":
+    zh_CN: "表操作小工具：浅拷贝、补缺合并、覆盖合并、列表拼接、包含检测与判空"
+    en: "Table helpers: shallow copy, merge missing/into, list extend, contains, and is_empty"
+  "std.math":
+    zh_CN: "数值与时间小工具：运算赋值、四舍五入、区间夹紧、同层距离、已过回合与距日出/午夜回合"
+    en: "Math & calendar helpers: apply_op, round_half_away, clamp, rl_dist, time_since, time_until_named"
+  "std.variables":
+    zh_CN: "存档变量与坐标小工具：安全查 ID、读写数字/字符串/三维坐标及判空"
+    en: "Variable helpers: safe_id, read/write global or actor numbers, strings, and tripoints"
+  "std.task_migrations":
+    zh_CN: "旧版定时任务迁移与静默退场工具（供读档时平滑升级老存档）"
+    en: "Save-load task migration and retirement helpers for legacy scheduled tasks"
+
+functions:
+  "CcbPlatformContent.Item":
+    summary_zh: "创建一个物品构建器（在 `main.lua` 中使用）；继续链式配置属性后再调用 `ccb.content.add(...)` 放进游戏。"
+    params_zh:
+      options: "物品基础配置表，至少填唯一的 `id`（`symbol` 默认 `?`，`name` 省略取 `id`）。"
+    returns_zh:
+      - "返回 `ItemDefinition` 构建器，可继续调用 `:mass_grams()`、`:armor()`、`:on_use()` 等方法。"
+  "CcbPlatformContent.Recipe":
+    summary_zh: "创建一个合成或拆解配方构建器（注意：没有 `define_recipe`，配方统一用它配合 `content.add` 提交）。"
+    params_zh:
+      options: "配方基础配置表。普通配方默认 `CC_OTHER`/`CSC_OTHER_OTHER` 且 `autolearn = true`；`uncraft = true` 表示拆解配方。"
+    returns_zh:
+      - "返回 `RecipeDefinition` 构建器，可继续添加材料、工具、专长和副产物。"
+  "CcbPlatformContent.Requirement":
+    summary_zh: "创建一个可复用的材料/工具需求包构建器，避免在多个配方里重复写同一组材料。"
+    params_zh:
+      options: "需求包配置表，至少填唯一 `id`。"
+    returns_zh:
+      - "返回 `RequirementDefinition` 构建器，可链式调用 `:component_any(...)` 与 `:tool_any(...)`。"
+  "CcbPlatformContent.Monster":
+    summary_zh: "创建一个怪物构建器（在 `main.lua` 中使用），配置完后传给 `ccb.content.add(...)`。"
+    params_zh:
+      options: "怪物基础配置表，至少填唯一 `id`。"
+    returns_zh:
+      - "返回 `MonsterDefinition` 构建器，可继续设置血量、攻击、掉落组和行为。"
+  "CcbPlatformContent.Mutation":
+    summary_zh: "创建一个突变或角色特性构建器。"
+    params_zh:
+      options: "突变配置表，至少填唯一 `id`。"
+    returns_zh:
+      - "返回 `MutationDefinition` 构建器。"
+  "CcbPlatformContent.Spell":
+    summary_zh: "创建一个法术构建器。"
+    params_zh:
+      options: "法术配置表，至少填唯一 `id`。"
+    returns_zh:
+      - "返回 `SpellDefinition` 构建器。"
+  "CcbPlatformContent.EffectType":
+    summary_zh: "创建一个状态效果（Buff/负面状态）构建器。"
+    params_zh:
+      options: "效果类型配置表，至少填唯一 `id`。"
+    returns_zh:
+      - "返回 `EffectTypeDefinition` 构建器。"
+  "CcbPlatformContent.ConstructionGroup":
+    summary_zh: "创建一个建造菜单分组。多个 Mod 往同一个组加建造项时，建议用 `upsert_construction_group` 提交。"
+    params_zh:
+      options: "分组配置表，`id` 必填，`name` 省略时默认取 `id`。"
+    returns_zh:
+      - "返回 `ConstructionGroupDefinition` 构建器。"
+  "CcbPlatformContent.Construction":
+    summary_zh: "创建一个建造蓝图构建器（`duration_moves` 默认 `0`，`activity_level` 默认 `1.0`）。"
+    params_zh:
+      options: "建造蓝图基础配置表。"
+    returns_zh:
+      - "返回 `ConstructionDefinition` 构建器，可链式添加前置地形、技能与材料。"
+  "CcbPlatformContent.add":
+    summary_zh: "把构建器对象（如物品、配方、怪物、建造）提交进当前 Mod 的加载事务；若有任何校验失败会整批回滚。"
+    params_zh:
+      definition: "由 `Item`、`Recipe`、`Monster` 等构造出来的构建器对象。"
+    returns_zh:
+      - "无返回值（出错时直接抛出清晰错误）。"
+  "CcbPlatformContent.text":
+    summary_zh: "把一段普通字符串包装成支持多语言翻译的文本对象（`LocalizedText`）。"
+    params_zh:
+      text: "默认语言（通常是英文）源文本。"
+      context: "可选的翻译语境说明，用来区分同词不同义。"
+    returns_zh:
+      - "返回不可变的 `LocalizedText` 对象。"
+  "CcbPlatformContent.plural_text":
+    summary_zh: "创建带单复数形式的翻译文本（注意：部分 `description` 字段不接受复数文本）。"
+    params_zh:
+      singular: "单数形式文本。"
+      plural: "复数形式文本。"
+      context: "可选的翻译语境说明。"
+    returns_zh:
+      - "返回支持单复数的 `LocalizedText` 对象。"
+  "CcbPlatformContent.define_item":
+    summary_zh: "在 `*.data.lua` 静态配置文件里直接定义一件新物品。"
+    params_zh:
+      options: "物品静态配置表（见 `StaticItemOptions`）。"
+    returns_zh:
+      - "无返回值（立即登记到静态内容表）。"
+  "CcbPlatformContent.define_monster":
+    summary_zh: "在 `*.data.lua` 静态配置文件里直接定义一种新怪物。"
+    params_zh:
+      options: "怪物静态配置表（见 `StaticMonsterOptions`）。"
+    returns_zh:
+      - "无返回值（立即登记到静态内容表）。"
+  "CcbPlatformContent.define_construction":
+    summary_zh: "在 `*.data.lua` 静态配置文件里直接定义一项建造蓝图。"
+    params_zh:
+      options: "建造静态配置表（见 `StaticConstructionOptions`）。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformContent.define_dialogue_topic":
+    summary_zh: "在 `*.data.lua` 静态配置文件里定义一个 NPC 对话节点。"
+    params_zh:
+      options: "对话节点配置表（含 `id`、台词 `line` 和选项 `replies`）。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformContent.edit_item":
+    summary_zh: "打开一件已有物品（原版或其他 Mod 定义的）进行局部修改，不覆盖你没提到的属性。"
+    params_zh:
+      id: "要修改的物品 ID。"
+    returns_zh:
+      - "返回 `ItemDefinition` 修改构建器，修改后同样调用 `ccb.content.add(...)` 提交。"
+  "CcbPlatformContent.upsert_construction_group":
+    summary_zh: "新增建造分组；如果同名分组已存在则直接更新它，避免多 Mod 冲突。"
+    params_zh:
+      definition: "由 `ccb.content.ConstructionGroup` 创建的分组对象。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformContent.upsert_uncraft":
+    summary_zh: "新增或覆盖一条拆解配方（适合多个 Mod 协作调整同一件物品的拆解产物）。"
+    params_zh:
+      definition: "将 `uncraft = true` 设为真的 `RecipeDefinition` 对象。"
+    returns_zh:
+      - "无返回值。"
+  "ItemDefinition.on_use":
+    summary_zh: "绑定玩家使用该物品时执行的 Lua 回调函数。"
+    params_zh:
+      handler_id: "已通过 `ccb.runtime.handler` 注册的回调 ID，不能为空字符串。"
+      label: "动作菜单里显示的按钮文字；不填时默认直接显示 `handler_id`。"
+      description: "可选的动作说明文字。"
+      options: "可选扩展选项表（例如自定义动作 ID）。"
+    returns_zh:
+      - "返回当前 `ItemDefinition` 自身，方便继续链式调用。"
+  "ItemDefinition.mass_grams":
+    summary_zh: "设置物品重量（单位：克），必须为非负整数。"
+    params_zh:
+      grams: "重量克数（`>= 0`）。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "ItemDefinition.volume_ml":
+    summary_zh: "设置物品体积（单位：毫升），必须为非负整数。"
+    params_zh:
+      ml: "体积毫升数（`>= 0`）。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "ItemDefinition.price_cents":
+    summary_zh: "设置物品灾前价格（单位：美分），必须为非负整数。"
+    params_zh:
+      cents: "价格美分数（`>= 0`）。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "ItemDefinition.material":
+    summary_zh: "给物品添加一种材质及份数（可多次调用叠加复合材质）。"
+    params_zh:
+      id: "材质 ID（如 `\"steel\"`、`\"cotton\"`）。"
+      portions: "材质份数（正整数）。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "ItemDefinition.quality":
+    summary_zh: "给物品赋予工具品质（例如 3 级切割 `\"CUT\"`）。"
+    params_zh:
+      id: "工具品质 ID。"
+      level: "品质等级整数。"
+      speed: "可选的作业速度倍率，不填时默认 `1.0`。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "ItemDefinition.armor":
+    summary_zh: "开启物品的护甲属性并设置保暖、最大穿戴件数等基础参数。"
+    params_zh:
+      options: "可选配置表（`warmth` 默认 `0`）；整个表都可以省略。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "ItemDefinition.armor_portion":
+    summary_zh: "为护甲添加一组身体部位的防护参数（会自动开启护甲标记，可多次调用）。"
+    params_zh:
+      options: "部位防护表，`covers` 必填；累赘度、覆盖率、厚度和环境防护不填默认 `0`。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "ItemDefinition.container_pocket":
+    summary_zh: "给物品缝上一个储物口袋（按调用顺序追加）。"
+    params_zh:
+      options: "口袋配置表，`max_volume_ml` 与 `max_weight_milligrams` 必填；`moves` 默认 `100`。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "ItemDefinition.magazine_pocket":
+    summary_zh: "给物品添加一个弹匣或弹药槽口袋。"
+    params_zh:
+      options: "弹匣口袋表，`ammo_capacities` 必填且至少含一种正整数弹药容量。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "ItemDefinition.file_storage_pocket":
+    summary_zh: "给物品添加一个电子存储口袋。"
+    params_zh:
+      options: "电子存储表，`memory_kb` 必填且不能为负数。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "RecipeDefinition.component":
+    summary_zh: "给配方添加一项必选材料（若想让玩家“几选一”，用 `:component_any`）。"
+    params_zh:
+      id: "材料物品 ID 或材料需求包 ID。"
+      count: "所需数量。"
+      requirement: "可选，为 `true` 时表示 `id` 指向 `Requirement` 需求包。"
+      recoverable: "可选，拆解时能否回收此材料，默认 `true`。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "RecipeDefinition.component_any":
+    summary_zh: "给配方添加一组“满足其中任意一项即可”的材料选项（最多 128 项）。"
+    params_zh:
+      choices: "选项数组，每项含 `id`、可选 `count`（默认 `1`）与可选 `recoverable`（默认 `true`）。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "RecipeDefinition.tool_any":
+    summary_zh: "给配方添加一组“任选其一”的工具选项（`count` 与 `charges` 不能同时填写）。"
+    params_zh:
+      choices: "工具选项数组，最多 128 项。"
+    returns_zh:
+      - "返回自身以便链式调用。"
+  "CcbPlatformRuntime.handler":
+    summary_zh: "给一段 Lua 回调函数登记一个固定名字，供事件、物品使用、定时任务和引擎钩子引用。"
+    params_zh:
+      id: "在本 Mod 内唯一的回调名称。"
+      callback: "要执行的函数。"
+      payload_version: "可选的数据版本号整数（用于定时任务读档升级，推荐写 `1`）。"
+    returns_zh:
+      - "无返回值（仅登记回调）。"
+  "CcbPlatformRuntime.on":
+    summary_zh: "订阅平台生命周期事件（如 `world_ready`、`character_loaded`）。"
+    params_zh:
+      event_name: "生命周期事件名。"
+      handler_id: "已登记的回调名称，也可直接传函数（如需跨存档请用回调名称）。"
+    returns_zh:
+      - "无返回值（仅建立订阅）。"
+  "CcbPlatformRuntime.hook":
+    summary_zh: "挂接引擎自带的 62 个事件钩子之一（观察或拦截改写默认行为）。"
+    params_zh:
+      hook_name: "引擎事件钩子名（见《游戏事件与钩子字典》）。"
+      handler_id: "已通过 `ccb.runtime.handler` 登记的回调名称。"
+      options: "可选配置表，可通过 `priority` 控制跨 Mod 调用顺序（数值越大越先执行，默认 `0`）。"
+    returns_zh:
+      - "无返回值（仅登记钩子监听）。"
+  "CcbPlatformRuntime.call_character":
+    summary_zh: "按名字调用最后一个生效 Mod 注册的回调，并传入一个当前存活的角色句柄。"
+    params_zh:
+      id: "已登记的回调名称。"
+      character: "存活的角色 `GameHandle`。"
+    returns_zh:
+      - "无返回值（回调返回值会被忽略）。"
+  "CcbPlatformRuntime.call_creature":
+    summary_zh: "按名字调用最后一个生效 Mod 注册的回调，并传入一个存活的生物句柄。"
+    params_zh:
+      id: "已登记的回调名称。"
+      creature: "可选的生物 `GameHandle`。"
+    returns_zh:
+      - "无返回值（回调返回值会被忽略）。"
+  "CcbPlatformRuntime.call_number":
+    summary_zh: "按名字调用最后一个生效 Mod 注册的数值公式回调，传入数字并取回唯一有限数字结果。"
+    params_zh:
+      id: "已登记的回调名称。"
+      "...": "要传入的数字参数（会先做值拷贝）。"
+    returns_zh:
+      - "返回单个有限数字结果。"
+  "CcbPlatformRuntime.character_recurring":
+    summary_zh: "注册一条按角色周期性执行的效果与间隔规则。"
+    params_zh:
+      effect_handler: "实际执行效果的回调名称。"
+      interval_handler: "决定下次等待回合数的回调名称。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformRuntime.dialogue_topic":
+    summary_zh: "把某个对话主题 ID 交给底层 Lua 回调直接接管渲染。"
+    params_zh:
+      topic_id: "NPC 对话主题 ID。"
+      handler_id: "已登记的回调名称。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformRuntime.migrate_task_handler":
+    summary_zh: "登记读档时的定时任务迁移或静默退场规则，避免旧存档改名或删除回调后报错。"
+    params_zh:
+      old_owner: "旧任务所属 Mod ID。"
+      old_handler: "旧回调名称。"
+      fn: "迁移函数；传 `nil` 表示静默丢弃该旧任务。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformRuntime.migrate_task_payload":
+    summary_zh: "登记定时任务自定义数据的版本升级函数，在旧版本任务执行前自动把字段改成新格式。"
+    params_zh:
+      handler_id: "目标回调名称。"
+      from_version: "旧版本号。"
+      to_version: "新版本号。"
+      callback: "接收旧表并返回新表的升级函数。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformNativeEventsApi.emit":
+    summary_zh: "手动向原生事件总线广播一条事件通知。"
+    params_zh:
+      type_name: "事件类型名。"
+      requested_args: "可选的附加参数表。"
+    returns_zh:
+      - "返回布尔值，表示事件是否成功派出。"
+  "CcbHandlesApi.avatar":
+    summary_zh: "获取当前玩家主角的临时引用编号（`GameHandle`）。使用前务必检查 `:is_valid()`。"
+    returns_zh:
+      - "返回主角的 `GameHandle`；无有效主角时返回无效句柄。"
+  "CcbPlatformServices.message":
+    summary_zh: "在游戏底部消息栏显示一条普通提示文字。"
+    params_zh:
+      text: "要显示的字符串内容。"
+    returns_zh:
+      - "无返回值（仅写入消息栏）。"
+  "CcbPlatformServices.diagnostic":
+    summary_zh: "向游戏调试日志写入一条开发者诊断消息（不会改动游戏状态）。"
+    params_zh:
+      text: "要记录的诊断文本。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformServices.turn":
+    summary_zh: "读取游戏当前经过的总回合数。"
+    returns_zh:
+      - "返回当前回合整数。"
+  "CcbPlatformServices.turn_native_int":
+    summary_zh: "以原生整数口径读取当前总回合数（一般日常脚本直接用 `turn()` 即可）。"
+    returns_zh:
+      - "返回当前回合整数。"
+  "CcbPlatformServices.translate":
+    summary_zh: "把源文本交给当前语言的翻译系统查找译文。"
+    params_zh:
+      text: "源语言文本。"
+      context: "可选的翻译语境提示。"
+    returns_zh:
+      - "返回翻译后的字符串（没有译文时返回原文）。"
+  "CcbPlatformServices.translate_plural":
+    summary_zh: "按数量 `count` 选择合适的单复数译文。"
+    params_zh:
+      singular: "单数源文本。"
+      plural: "复数源文本。"
+      count: "决定单复数的数量整数。"
+      context: "可选的翻译语境提示。"
+    returns_zh:
+      - "返回翻译后的字符串。"
+  "CcbPlatformServices.format":
+    summary_zh: "使用游戏原生占位符语法（支持 `%1$s` 等位置参数）拼接文本。"
+    params_zh:
+      text: "带占位符的模板字符串（可先经 `translate` 翻译）。"
+      arguments: "按顺序填入占位符的值数组（字符串、数字或布尔值）。"
+    returns_zh:
+      - "返回格式化后的字符串。"
+  "CcbPlatformServices.character_snapshot":
+    summary_zh: "一次读取角色的基础状态快照（名称、血量等）。"
+    params_zh:
+      character: "角色 `GameHandle`。"
+    returns_zh:
+      - "返回 `CcbResult`，`ok == true` 时从 `value` 读取快照。"
+  "CcbPlatformServices.inventory_snapshot":
+    summary_zh: "一次读取角色背包里的物品摘要列表。"
+    params_zh:
+      character: "角色 `GameHandle`。"
+      limit: "可选的最大返回条数上限。"
+    returns_zh:
+      - "返回 `CcbResult`，`ok == true` 时从 `value` 读取物品清单。"
+  "CcbPlatformServices.time_snapshot":
+    summary_zh: "读取当前时间、日出日落和午夜节点快照。"
+    returns_zh:
+      - "返回 `CcbTimeSnapshot` 表。"
+  "CcbPlatformServices.weather_snapshot":
+    summary_zh: "读取当前天气、温度与风力风向快照。"
+    returns_zh:
+      - "返回 `CcbWeatherSnapshot` 表。"
+  "CcbPlatformStateScope.get":
+    summary_zh: "从当前存档作用域（`world` 或 `character`）读取一个已保存的键值。"
+    params_zh:
+      key: "键名（建议带 Mod 前缀，例如 `\"my_mod.count\"`）。"
+      fallback: "可选默认值；键不存在时返回该值（不填则返回 `nil`）。"
+    returns_zh:
+      - "返回保存的值，或 `fallback` / `nil`。"
+  "CcbPlatformStateScope.set":
+    summary_zh: "往当前存档作用域写入或删除一个键值（注意不要存入 `GameHandle` 或函数）。"
+    params_zh:
+      key: "键名（最多 256 字节）。"
+      value: "支持数字、布尔、字符串、绝对坐标、稠密数组或 `services.types.null`；传 `nil` 会删除该键。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformStateScope.keys":
+    summary_zh: "按分页方式列出当前作用域中已保存的键名。"
+    params_zh:
+      after_key: "可选游标；传上一页返回的 `next_after` 继续翻页。"
+      requested_limit: "可选的单页最多返回键数。"
+    returns_zh:
+      - "返回 `CcbPlatformStateKeyPage` 分页表。"
+  "CcbPlatformTasks.after":
+    summary_zh: "预约一个跨存档的延时定时任务，在指定回合后执行一次指定回调。"
+    params_zh:
+      turns: "延迟的回合数。"
+      handler_id: "已登记的回调名称。"
+      payload: "可选的自定义参数表（仅限可保存类型）。"
+      payload_version: "可选的数据版本号（配合读档迁移使用）。"
+      scope: "可选作用域：`'character'` 或 `'world'`。"
+      actor: "可选的目标对象 `GameHandle`（如主角）。"
+      participants: "可选的其他参与实体映射表。"
+    returns_zh:
+      - "返回任务整数 ID `task_id`，可用于取消或查询。"
+  "CcbPlatformTasks.every":
+    summary_zh: "预约一个跨存档的周期性定时任务，每隔指定回合重复执行一次。"
+    params_zh:
+      interval_turns: "每次执行间隔的回合数。"
+      handler_id: "已登记的回调名称。"
+      payload: "可选的自定义参数表。"
+      payload_version: "可选的数据版本号。"
+      scope: "可选作用域：`'character'` 或 `'world'`。"
+      actor: "可选的目标对象 `GameHandle`。"
+      participants: "可选的其他参与实体映射表。"
+    returns_zh:
+      - "返回任务整数 ID `task_id`。"
+  "CcbPlatformTasks.cancel":
+    summary_zh: "根据任务 ID 取消尚未执行完的定时任务。"
+    params_zh:
+      task_id: "由 `after` 或 `every` 返回的任务编号。"
+    returns_zh:
+      - "成功找到并取消返回 `true`，否则返回 `false`。"
+  "CcbPlatformTasks.get":
+    summary_zh: "按任务 ID 读取单个定时任务的当前状态与剩余回合。"
+    params_zh:
+      id: "任务整数编号。"
+    returns_zh:
+      - "存在时返回 `CcbPlatformTaskSnapshot`，不存在时返回 `nil`。"
+  "CcbPlatformTasks.list":
+    summary_zh: "按条件分页查看当前排队的定时任务。"
+    params_zh:
+      handler_id: "可选，仅筛选某个回调名。"
+      scope: "可选，仅筛选 `'world'` 或 `'character'`。"
+      requested_limit: "可选的单页返回上限。"
+    returns_zh:
+      - "返回 `CcbPlatformTaskPage` 分页表。"
+  "CcbPlatformTasks.next":
+    summary_zh: "查找某个回调名下一次即将到期的定时任务。"
+    params_zh:
+      handler_id: "要查询的回调名称。"
+      scope: "可选作用域筛选。"
+    returns_zh:
+      - "存在时返回 `CcbPlatformTaskSnapshot`，否则返回 `nil`。"
+  "CcbPlatformTasks.after_avatar_turn":
+    summary_zh: "快捷方法：若干回合后针对当前主角触发一次回调（不带自定义数据）。"
+    params_zh:
+      turns: "延迟的回合数。"
+      handler_id: "已登记的回调名称。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformTasks.ensure_avatar_turn":
+    summary_zh: "快捷方法：只有当主角还没有同名待执行任务时，才预约一次定时任务。"
+    params_zh:
+      turns: "延迟的回合数。"
+      handler_id: "已登记的回调名称。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformTasks.has_avatar_turn":
+    summary_zh: "检查当前主角是否已经排着同名的定时任务。"
+    params_zh:
+      handler_id: "已登记的回调名称。"
+    returns_zh:
+      - "已有排队任务返回 `true`，否则返回 `false`。"
+  "CcbPlatformTasks.after_character_turn":
+    summary_zh: "快捷方法：若干回合后针对指定角色触发一次回调，并可附带简单数据。"
+    params_zh:
+      character: "目标角色 `GameHandle`。"
+      turns: "延迟的回合数。"
+      handler_id: "已登记的回调名称。"
+      data: "可选的简单键值表。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformTasks.has_character_turn":
+    summary_zh: "检查指定角色是否已经排着同名的定时任务。"
+    params_zh:
+      character: "目标角色 `GameHandle`。"
+      handler_id: "已登记的回调名称。"
+    returns_zh:
+      - "存在返回 `true`，否则返回 `false`。"
+  "CcbPlatformPresentation.choose":
+    summary_zh: "弹出一个选项菜单让玩家点选，支持联机和回放。"
+    params_zh:
+      prompt: "显示在菜单顶部的提示语。"
+      entries: "选项数组（每项为 `PlatformChoice`，含 `id` 和 `label`）。"
+    returns_zh:
+      - "玩家选中时返回该项的 `id` 字符串；取消时返回 `nil`。"
+  "CcbPlatformPresentation.input_text":
+    summary_zh: "弹出一个文本输入框，让玩家输入文字或数字。"
+    params_zh:
+      prompt: "输入框提示标题。"
+      options: "可选配置（默认文字、提示说明、长度上限和仅限数字）。"
+    returns_zh:
+      - "玩家确认时返回输入的字符串；取消时返回 `nil`。"
+  "CcbPlatformPresentation.confirm":
+    summary_zh: "弹出一个“是/否”确认框。"
+    params_zh:
+      question: "询问玩家的问题文字。"
+    returns_zh:
+      - "选“是”返回 `true`，否则返回 `false`。"
+  "CcbPlatformPresentation.notice":
+    summary_zh: "弹出一段消息提醒窗口（带默认确认）。"
+    params_zh:
+      message: "要展示的提示文本。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformPresentation.notice_any_key":
+    summary_zh: "弹出消息并等待玩家按任意键关闭。"
+    params_zh:
+      message: "要展示的提示文本。"
+    returns_zh:
+      - "返回底层弹窗响应。"
+  "CcbPlatformPresentation.notice_large":
+    summary_zh: "用大号窗口显示较长的多行提示文本。"
+    params_zh:
+      message: "要展示的长文本。"
+    returns_zh:
+      - "返回底层弹窗响应。"
+  "CcbPlatformPresentation.notice_top":
+    summary_zh: "在屏幕顶部位置显示一条提示弹窗。"
+    params_zh:
+      message: "要展示的提示文本。"
+    returns_zh:
+      - "返回底层弹窗响应。"
+  "CcbPlatformPresentation.play_sound":
+    summary_zh: "通过表现层直接播放一段音效文件。"
+    params_zh:
+      file: "音效文件路径或 ID。"
+      volume: "可选音量整数。"
+    returns_zh:
+      - "无返回值。"
+  "CcbPlatformPresentation.canvas":
+    summary_zh: "打开一个可自定义绘制的简易交互窗口，每帧调用 `draw(ctx)`。"
+    params_zh:
+      options: "窗口配置（标题 `title`、宽高 `width`/`height`、帧率等）。"
+      draw: "绘制回调 `function(ctx)`，在里面调用 `ctx:rect`、`ctx:text`、`ctx:button` 等。"
+    returns_zh:
+      - "窗口正常开启并结束时返回 `true`，无法打开时返回 `false`。"
+  "PlatformCanvasContext.is_open":
+    summary_zh: "判断当前画布窗口是否仍然打开着。"
+    returns_zh:
+      - "打开中返回 `true`，已关闭返回 `false`。"
+  "PlatformCanvasContext.close":
+    summary_zh: "请求关闭当前画布窗口。"
+    returns_zh:
+      - "无返回值。"
+  "PlatformCanvasContext.key_down":
+    summary_zh: "判断指定按键此刻是否正处于按住状态。"
+    params_zh:
+      key: "按键名称（例如 `\"escape\"`、`\"up\"`）。"
+    returns_zh:
+      - "按住中返回 `true`，否则返回 `false`。"
+  "PlatformCanvasContext.key_pressed":
+    summary_zh: "判断指定按键是否在当前这一帧刚刚按下。"
+    params_zh:
+      key: "按键名称。"
+    returns_zh:
+      - "本帧刚按下返回 `true`，否则返回 `false`。"
+  "PlatformCanvasContext.mouse":
+    summary_zh: "读取鼠标在画布内的坐标与按键状态。"
+    returns_zh:
+      - "返回鼠标状态表（含 `x`、`y` 等字段）。"
+  "PlatformCanvasContext.rect":
+    summary_zh: "在画布上画一个纯色填充矩形。"
+    params_zh:
+      x: "左上角横坐标。"
+      y: "左上角纵坐标。"
+      width: "矩形宽度。"
+      height: "矩形高度。"
+      r: "红色分量（0–255）。"
+      g: "绿色分量（0–255）。"
+      b: "蓝色分量（0–255）。"
+      a: "不透明度（0–255）。"
+    returns_zh:
+      - "无返回值。"
+  "PlatformCanvasContext.text":
+    summary_zh: "在画布指定坐标绘制一段文字。"
+    params_zh:
+      x: "横坐标。"
+      y: "纵坐标。"
+      value: "要绘制的文字内容。"
+      r: "红色分量（0–255）。"
+      g: "绿色分量（0–255）。"
+      b: "蓝色分量（0–255）。"
+      a: "不透明度（0–255）。"
+    returns_zh:
+      - "无返回值。"
+  "PlatformCanvasContext.sprite":
+    summary_zh: "在画布指定区域绘制一张贴图精灵。"
+    params_zh:
+      id: "贴图 ID。"
+      x: "左上角横坐标。"
+      y: "左上角纵坐标。"
+      width: "绘制宽度。"
+      height: "绘制高度。"
+    returns_zh:
+      - "无返回值。"
+  "PlatformCanvasContext.button":
+    summary_zh: "绘制一个可点击按钮，并返回玩家本帧是否点到了它。"
+    params_zh:
+      id: "按钮唯一标识。"
+      label: "按钮上显示的文字。"
+      x: "左上角横坐标。"
+      y: "左上角纵坐标。"
+      width: "按钮宽度。"
+      height: "按钮高度。"
+      request_focus: "是否把焦点默认放到该按钮上。"
+    returns_zh:
+      - "玩家本帧点击了该按钮时返回 `true`，否则返回 `false`。"
+  "CcbPlatformDialogueApi.register_topic":
+    summary_zh: "在 `main.lua` 中动态注册一个新的 NPC 对话主题（支持用 Lua 函数生成台词与选项）。"
+    params_zh:
+      descriptor: "对话主题描述表（`id`、`dynamic_line`、`responses` 等）。"
+    returns_zh:
+      - "返回登记编号整数。"
+  "CcbPlatformDialogueApi.extend_topic":
+    summary_zh: "给原版或其他 Mod 的 NPC 对话主题追加新的回复选项，不用覆盖整段对话。"
+    params_zh:
+      descriptor: "对话扩展描述表（目标主题 ID 与要追加的回复）。"
+    returns_zh:
+      - "返回登记编号整数。"
+  "CcbPlatformDialogueApi.limits":
+    summary_zh: "查询对话系统的数量、嵌套深度与文本长度上限。"
+    returns_zh:
+      - "返回 `CcbPlatformDialogueLimits` 表。"
+  "PlatformDialogueContext.speaker":
+    summary_zh: "获取当前对话里的“说话发起方”（通常是玩家主角）句柄。"
+    returns_zh:
+      - "返回说话方句柄。"
+  "PlatformDialogueContext.interlocutor":
+    summary_zh: "获取当前对话对象（通常是 NPC）的句柄。"
+    returns_zh:
+      - "返回对话对象句柄。"
+  "PlatformDialogueContext.by_radio":
+    summary_zh: "判断这段对话是不是通过无线电远程进行的。"
+    returns_zh:
+      - "无线电对话返回 `true`，当面交谈返回 `false`。"
+  "PlatformDialogueContext.topic":
+    summary_zh: "读取当前正停留在哪一个对话主题 ID。"
+    returns_zh:
+      - "返回当前主题 ID 字符串。"
+  "PlatformDialogueContext.get":
+    summary_zh: "读取本次对话会话里的临时键值。"
+    params_zh:
+      key: "键名。"
+    returns_zh:
+      - "返回保存的值或 `nil`。"
+  "PlatformDialogueContext.set":
+    summary_zh: "在本次对话会话里写入一个临时键值。"
+    params_zh:
+      key: "键名。"
+      value: "要写入的值。"
+    returns_zh:
+      - "无返回值。"
+  "PlatformDialogueContext.end_interlocutor_conversation":
+    summary_zh: "立即结束当前 NPC 对话。"
+    returns_zh:
+      - "无返回值。"
+  "PlatformDialogueContext.start_trade":
+    summary_zh: "直接打开与当前 NPC 的交易界面。"
+    returns_zh:
+      - "返回是否成功开启交易的布尔值。"
+  "PlatformDialogueContext.roll_trial":
+    summary_zh: "按口才、恐吓或欺骗等属性执行一次对话检定掷骰。"
+    returns_zh:
+      - "检定通过返回 `true`，失败返回 `false`。"
+  "CcbCharactersApi.snapshot":
+    summary_zh: "读取角色的血量、部位与核心属性快照。"
+    params_zh:
+      character: "角色 `GameHandle`。"
+      body_part_limit: "可选的身体部位返回数量上限。"
+    returns_zh:
+      - "返回 `CcbResult`，成功时 `value` 为角色快照表。"
+  "CcbCharactersApi.heal_all":
+    summary_zh: "给角色的所有身体部位统一回复指定血量。"
+    params_zh:
+      character: "角色 `GameHandle`。"
+      amount: "回复血量整数。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbCharactersApi.damage":
+    summary_zh: "对角色造成指定伤害类型和数值的伤害。"
+    params_zh:
+      character: "目标角色 `GameHandle`。"
+      damage_type: "伤害类型 `GameId`（用 `services.types.id` 构造）。"
+      amount: "伤害数值。"
+      options: "可选附加参数（指定部位、无视护甲等）。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbCharactersApi.avatar":
+    summary_zh: "获取当前玩家主角的 `GameHandle`（等价于 `ccb.services.handles.avatar()`）。"
+    returns_zh:
+      - "返回主角句柄。"
+  "CcbCreaturesApi.nearby":
+    summary_zh: "查询某只生物周围一定半径内的其他生物列表。"
+    params_zh:
+      observer: "作为中心点的生物 `GameHandle`。"
+      options: "筛选条件（`radius`、`kind` 等）。"
+    returns_zh:
+      - "注意：成功时直接返回含 `items` 的列表表；仅出错时返回 `{ ok = false, error = ... }`。"
+  "CcbCreaturesApi.damage":
+    summary_zh: "对任意生物（玩家、NPC 或怪物）造成伤害。"
+    params_zh:
+      target: "目标生物 `GameHandle`。"
+      damage_type: "伤害类型 `GameId`。"
+      amount: "伤害数值。"
+      options: "可选参数。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbEffectsApi.add":
+    summary_zh: "给角色或怪物添加一个状态效果（Buff 或负面效果）。"
+    params_zh:
+      creature: "目标生物 `GameHandle`。"
+      effect: "效果类型 `GameId`。"
+      duration: "持续时间 `TimeDuration`（可用 `services.time.duration_from_turns` 生成）。"
+      options: "可选配置（如 `intensity` 强度、部位 `body_part`）。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbEffectsApi.has":
+    summary_zh: "判断目标生物当前是否带着指定状态效果（可限定部位和最低强度）。"
+    params_zh:
+      creature: "目标生物 `GameHandle`。"
+      effect: "效果类型 `GameId`。"
+      body_part: "可选部位筛选。"
+      intensity: "可选最低强度。"
+    returns_zh:
+      - "返回 `CcbResult`（`value` 为布尔值）。"
+  "CcbEffectsApi.remove":
+    summary_zh: "移除目标生物身上的指定状态效果。"
+    params_zh:
+      creature: "目标生物 `GameHandle`。"
+      effect: "效果类型 `GameId`。"
+      body_part: "可选部位筛选。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbWorldApi.spawn_item":
+    summary_zh: "在指定三维地图坐标上生成一件或多件物品。"
+    params_zh:
+      position: "目标格坐标 `TripointCoord`。"
+      id: "物品类型 `GameId`。"
+      quantity: "生成数量（整数）。"
+      allow_overflow: "格子满时是否允许溢出到相邻格。"
+      flags: "可选的物品标签 `GameId[]`。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbItemsApi.activate":
+    summary_zh: "触发某件物品实体上的使用/激活方法。"
+    params_zh:
+      item_handle: "物品 `GameHandle`。"
+      character_handle: "使用者角色 `GameHandle`。"
+      method: "可选的激活方法名。"
+      options: "可选参数表。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbInventoryApi.wielded":
+    summary_zh: "读取角色当前手里正拿着的物品。"
+    params_zh:
+      character: "角色 `GameHandle`。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbInventoryApi.is_wearing":
+    summary_zh: "判断角色当前是否穿着指定类型的装备。"
+    params_zh:
+      character: "角色 `GameHandle`。"
+      item_type: "物品类型 `GameId`。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbEquipmentApi.wield":
+    summary_zh: "让角色手持指定物品作为武器。"
+    params_zh:
+      actor: "角色 `GameHandle`。"
+      item: "要手持的物品 `GameHandle`。"
+      source_holder: "可选的原持有者句柄。"
+      displaced_destination: "可选的替换下来原武器的去处。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbTypesApi.id":
+    summary_zh: "把类型名和字符串 ID 转换成带校验的强类型 `GameId`（例如 `types.id(\"itype\", \"scrap\")`）。"
+    params_zh:
+      kind: "ID 类别名（如 `\"itype\"`、`\"effect_type\"`、`\"damage_type\"`）。"
+      value: "字符串 ID。"
+    returns_zh:
+      - "返回 `GameId` 对象。"
+  "CcbTimeApi.duration_from_turns":
+    summary_zh: "按回合数创建一个 `TimeDuration` 时长对象。"
+    params_zh:
+      turns: "回合数整数。"
+    returns_zh:
+      - "返回 `TimeDuration` 对象。"
+  "CcbTimeApi.now":
+    summary_zh: "读取当前游戏世界的精确时刻。"
+    returns_zh:
+      - "返回 `TimePoint` 对象。"
+  "CcbSpaceApi.moon_ephemeris":
+    summary_zh: "计算指定时刻月球相对地球的位置与速度。"
+    params_zh:
+      time_s: "时刻（秒）。"
+    returns_zh:
+      - "返回 `CcbResult`（含月球星历数据）。"
+  "CcbWeatherApi.current":
+    summary_zh: "读取当前天气状态。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbMapApi.tile":
+    summary_zh: "获取当前地图指定位置的方格句柄或信息。"
+    params_zh:
+      position: "地图坐标 `TripointCoord`。"
+    returns_zh:
+      - "返回 `CcbResult`。"
+  "CcbRandomApi.real":
+    summary_zh: "在 `[minimum, maximum)` 区间内生成一个确定性随机小数。"
+    params_zh:
+      minimum: "下界。"
+      maximum: "上界。"
+    returns_zh:
+      - "返回随机小数。"
+
+fields:
+  "*.id":
+    zh_CN: "唯一标识 ID。"
+  "*.name":
+    zh_CN: "显示名称（或稳定名称）。"
+  "*.description":
+    zh_CN: "可读说明文字。"
+  "*.ok":
+    zh_CN: "操作是否成功（`true` 表示成功，`false` 表示失败并附带 `error` 说明）。"
+  "*.value":
+    zh_CN: "操作成功时返回的具体结果数据。"
+  "*.error":
+    zh_CN: "操作失败时的错误信息表（含 `code` 和 `message`）。"
+  "*.code":
+    zh_CN: "机器可识别的错误代码或状态代码。"
+  "*.message":
+    zh_CN: "面向读者的说明文字。"
+  "*.items":
+    zh_CN: "当前页返回的结果数组。"
+  "*.total":
+    zh_CN: "匹配条件的总条目数。"
+  "*.returned":
+    zh_CN: "当前这一页实际返回的条目数。"
+  "*.limit":
+    zh_CN: "本次查询允许返回的最大条数。"
+  "*.truncated":
+    zh_CN: "结果是否因超过上限而被截断。"
+  "*.next_after":
+    zh_CN: "下一页起始游标（传回 `after_key` 继续翻页）。"
+  "*.optional":
+    zh_CN: "设为 `true` 时，如果目标不存在或未注册，直接返回空值/假而不报错。"
+  "*.enabled":
+    zh_CN: "是否启用。"
+  "*.label":
+    zh_CN: "界面上显示的按钮或选项文字。"
+  "*.symbol":
+    zh_CN: "在地图或列表中显示的单个字符符号（物品未填时默认 `?`）。"
+  "*.color":
+    zh_CN: "显示颜色名。"
+  "*.x":
+    zh_CN: "横坐标。"
+  "*.y":
+    zh_CN: "纵坐标。"
+  "*.z":
+    zh_CN: "楼层/高度坐标（地表为 `0`，负数为地下）。"
+  "*.width":
+    zh_CN: "宽度。"
+  "*.height":
+    zh_CN: "高度。"
+  "CcbResult.ok":
+    zh_CN: "操作是否成功（`true` 成功，`false` 失败并附带 `error`）。"
+  "CcbResult.value":
+    zh_CN: "成功时返回的具体数据。"
+  "CcbResult.error":
+    zh_CN: "失败时的错误详情（`code` + `message`）。"
+  "GameHandle.kind":
+    zh_CN: "句柄指向的对象类型（如角色、怪物、物品、载具）。"
+  "GameHandle.owner_mod_id":
+    zh_CN: "签发该句柄的 Mod ID；跨 Mod 校验时会检查它。"
+  "GameHandle.runtime_generation":
+    zh_CN: "脚本运行时世代号，脚本热重载后会自动递增使旧句柄失效。"
+  "GameHandle.world_generation":
+    zh_CN: "世界世代号，切换存档或新建世界后旧句柄会失效。"
+  "GameHandle.identity_generation":
+    zh_CN: "对象身份世代号，目标被销毁、替换或卸载后旧句柄会失效。"
+  "GameHandle.is_valid":
+    zh_CN: "检查这个临时引用编号此刻是否仍然指向有效对象。"
+  "GameHandle.status":
+    zh_CN: "返回带错误原因的句柄状态 `CcbResult`，方便排查为什么失效。"
+  "GameId.kind":
+    zh_CN: "ID 类别（如 `itype`、`mtype`、`effect_type`）。"
+  "GameId.value":
+    zh_CN: "稳定的字符串 ID 值。"
+  "GameId.is_null":
+    zh_CN: "判断是不是空 ID。"
+  "GameId.is_valid":
+    zh_CN: "判断这个 ID 在当前游戏数据里是否真实存在且合法。"
+  "GameEnum.kind":
+    zh_CN: "枚举类型名。"
+  "GameEnum.name":
+    zh_CN: "稳定的枚举项名称。"
+  "GameEnum.ordinal":
+    zh_CN: "枚举项的底层整数序号。"
+  "ModDefinitionOptions.id":
+    zh_CN: "Mod 的全局唯一 ID（必填）。"
+  "ModDefinitionOptions.name":
+    zh_CN: "显示给玩家的 Mod 名称（可用 `ccb.content.text` 支持翻译）。"
+  "ModDefinitionOptions.version":
+    zh_CN: "Mod 版本号字符串（如 `\"0.1.0\"`）。"
+  "ModDefinitionOptions.entry":
+    zh_CN: "入口脚本路径（默认 `\"main.lua\"`）。"
+  "ModDefinitionOptions.dependencies":
+    zh_CN: "依赖的其他 Mod ID 列表（如 `{ \"dda\" }`）。"
+  "ModDefinitionOptions.ordered_data_files":
+    zh_CN: "设为 `true` 时按顺序自动加载 `*.data.lua` 静态配置文件。"
+  "CcbHookDefineOptions.id":
+    zh_CN: "钩子唯一 ID，格式为 `前缀:分组.名称`（须与当前 Mod 前缀一致）。"
+  "CcbHookDefineOptions.kind":
+    zh_CN: "钩子类型：`\"action\"`（执行动作）、`\"query\"`（只读查询）或 `\"event\"`（广播通知）。"
+  "CcbHookDefineOptions.params":
+    zh_CN: "参数校验表，例如 `{ actor = \"character?\" }`；加 `?` 表示可选。"
+  "CcbHookDefineOptions.when":
+    zh_CN: "可选的前置判断函数，供纯检查预览调用；不会阻止 `hooks.call` 执行 `action`。"
+  "CcbHookDefineOptions.run":
+    zh_CN: "执行主体函数（`action` 与 `query` 必填，`event` 不填）。"
+  "CcbHookOverrideOptions.when":
+    zh_CN: "替换原有钩子的 `when` 判断函数。"
+  "CcbHookOverrideOptions.run":
+    zh_CN: "替换原有钩子的 `run` 主体函数。"
+  "CcbHookScheduleOptions.scope":
+    zh_CN: "保存作用域：`\"character\"` 或 `\"world\"`；传了 `actor` 时默认 `\"character\"`。"
+  "CcbHookScheduleOptions.actor":
+    zh_CN: "绑定到的目标角色 `GameHandle`。"
+  "CcbHookScheduleOptions.participants":
+    zh_CN: "其他需要跨存档重绑的参与对象表。"
+  "CcbHookScheduleOptions.interval_turns":
+    zh_CN: "可选的重复间隔回合数。"
+  "CcbHookEveryOptions.id":
+    zh_CN: "要定期调用的目标钩子 ID。"
+  "CcbHookEveryOptions.scope":
+    zh_CN: "作用域：`\"world\"`（全局）或 `\"character\"`（按角色）。"
+  "CcbHookEveryOptions.interval":
+    zh_CN: "两次触发之间相隔的回合数（整数或返回整数的函数）。"
+  "CcbHookEveryOptions.start_key":
+    zh_CN: "防止读档时重复启动的标记键名。"
+  "CcbHookEveryOptions.deact_key":
+    zh_CN: "用来临时关闭该周期任务的开关键名。"
+  "CcbHookEveryOptions.legacy_due_key":
+    zh_CN: "兼容老存档的角色级到期时间键名。"
+  "CcbHookEveryOptions.stop_when":
+    zh_CN: "可选的终止条件函数；返回 `true` 时自动停止（仅世界作用域）。"
+  "CcbHookEveryOptions.avatar_only":
+    zh_CN: "角色作用域下是否只针对主角触发（默认 `true`）。"
+  "CcbHookEveryOptions.args":
+    zh_CN: "世界作用域下每次调用附带的固定参数表。"
+  "CcbHookProviderInfo.owner_mod_id":
+    zh_CN: "最初定义该钩子的 Mod ID。"
+  "CcbHookProviderInfo.when_owner_mod_id":
+    zh_CN: "最终提供 `when` 判断的 Mod ID。"
+  "CcbHookProviderInfo.run_owner_mod_id":
+    zh_CN: "最终提供 `run` 实现的 Mod ID。"
+  "CcbHookProviderInfo.single_state":
+    zh_CN: "该钩子是否仅由单一提供方持有（未被其他 Mod 改写）。"
+  "CcbHookProviderInfo.kind":
+    zh_CN: "钩子类型（`action` / `query` / `event`）。"
+  "PlatformCanvasOptions.title":
+    zh_CN: "窗口标题。"
+  "PlatformCanvasOptions.width":
+    zh_CN: "窗口逻辑宽度（像素）。"
+  "PlatformCanvasOptions.height":
+    zh_CN: "窗口逻辑高度（像素）。"
+  "PlatformCanvasOptions.fps":
+    zh_CN: "目标刷新帧率。"
+  "PlatformCanvasOptions.allow_quit":
+    zh_CN: "是否允许玩家直接关闭窗口退出。"
+  "PlatformCanvasOptions.music":
+    zh_CN: "打开窗口时可选播放的背景音乐。"
+  "PlatformCanvasContext.width":
+    zh_CN: "当前画布宽度。"
+  "PlatformCanvasContext.height":
+    zh_CN: "当前画布高度。"
+  "PlatformCanvasContext.elapsed_ms":
+    zh_CN: "窗口打开以来累计经过的毫秒数。"
+  "PlatformCanvasContext.delta_ms":
+    zh_CN: "上一帧到这一帧经过的毫秒数。"
+  "PlatformChoice.position":
+    zh_CN: "选项在菜单中的顺序位置。"
+  "PlatformTextInputOptions.initial":
+    zh_CN: "输入框里预先填好的默认文字。"
+  "PlatformTextInputOptions.max_length":
+    zh_CN: "允许输入的最大字符长度。"
+  "PlatformTextInputOptions.only_digits":
+    zh_CN: "设为 `true` 时只允许输入数字。"
+  "CcbPlatformState.character":
+    zh_CN: "当前角色独立的持久存储作用域。"
+  "CcbPlatformState.world":
+    zh_CN: "整个存档共享的世界持久存储作用域。"
+
+engine_hooks:
+  on_avatar_fatal:
+    when_zh: "主角即将受到致命伤害、判定死亡前触发；返回 `{ allow = false }` 可免死一次并把关键部位恢复到至少 1 血。"
+    when_en: "Fires right before the avatar dies from fatal damage; returning `{ allow = false }` prevents death."
+    args_zh:
+      character: "即将致命的主角句柄"
+      killer: "致死来源生物句柄（可能为空）"
+    returns_zh:
+      allow: "返回 `false` 阻止死亡；省略或返回 `true` 则正常死亡。"
+  on_bionic_activated:
+    when_zh: "角色成功激活一项仿生插件（CBM）时触发。"
+    when_en: "Fires when a character activates a bionic (CBM)."
+    args_zh:
+      character: "激活插件的角色句柄"
+      bionic: "仿生插件 ID"
+      bionic_uid: "插件实例唯一编号"
+      activation_cost_millijoules: "激活消耗能量（毫焦）"
+  on_bionic_deactivated:
+    when_zh: "角色关闭一项已激活的仿生插件时触发。"
+    when_en: "Fires when a character deactivates a bionic."
+    args_zh:
+      character: "操作插件的角色句柄"
+      bionic: "仿生插件 ID"
+      bionic_uid: "插件实例唯一编号"
+      deactivation_cost_millijoules: "关闭消耗能量（毫焦）"
+  on_bionic_processed:
+    when_zh: "已开启的仿生插件按回合结算持续效果与耗电时触发。"
+    when_en: "Fires each turn an active bionic ticks and consumes energy."
+    args_zh:
+      character: "持有插件的角色句柄"
+      bionic: "仿生插件 ID"
+      bionic_uid: "插件实例唯一编号"
+      over_time_energy_millijoules: "本回合持续消耗能量（毫焦）"
+  on_character_death:
+    when_zh: "任意角色（主角或 NPC）死亡结算完成后触发。"
+    when_en: "Fires after a character (avatar or NPC) dies."
+    args_zh:
+      character: "死亡的角色句柄"
+      killer: "致死来源句柄（可能为空）"
+  on_character_display_skill_action:
+    when_zh: "玩家在角色技能界面对某项技能执行操作时触发，可用来接管交互。"
+    when_en: "Fires when the player runs an action on a skill entry in the UI."
+    args_zh:
+      character: "当前角色句柄"
+      skill: "技能 ID"
+      action: "触发的动作名"
+    returns_zh:
+      handled: "返回 `true` 表示已由脚本接管，跳过原版默认处理。"
+  on_character_display_skill_info:
+    when_zh: "界面绘制某项技能的说明文字时触发，可改写展示文本。"
+    when_en: "Fires when rendering description text for a skill in the UI."
+    args_zh:
+      character: "当前角色句柄"
+      skill: "技能 ID"
+    returns_zh:
+      text: "返回新的说明文本，覆盖默认显示内容。"
+  on_character_effect:
+    when_zh: "角色身上的状态效果发生更新或周期结算时触发。"
+    when_en: "Fires when a character status effect updates or ticks."
+    args_zh:
+      character: "角色句柄"
+      effect: "状态效果 ID"
+      body_part: "作用身体部位"
+      intensity: "当前效果强度"
+  on_character_effect_added:
+    when_zh: "角色新获得一项状态效果（Buff/负面状态）时触发。"
+    when_en: "Fires when a new status effect is added to a character."
+    args_zh:
+      character: "角色句柄"
+      effect: "新增的状态效果 ID"
+      body_part: "作用身体部位"
+      intensity: "初始强度"
+  on_character_effect_removed:
+    when_zh: "角色身上的某项状态效果被移除或过期时触发。"
+    when_en: "Fires when a status effect is removed or expires on a character."
+    args_zh:
+      character: "角色句柄"
+      effect: "被移除的状态效果 ID"
+      body_part: "作用身体部位"
+  on_character_reset_stats:
+    when_zh: "引擎重新计算角色属性加成与上限时触发。"
+    when_en: "Fires when a character's stats are recalculated."
+    args_zh:
+      character: "角色句柄"
+  on_character_try_move:
+    when_zh: "任意角色（主角或 NPC）即将迈步移动前触发，可拦下移动。"
+    when_en: "Fires right before any character attempts to move; can cancel movement."
+    args_zh:
+      character: "准备移动的角色句柄"
+      from: "出发格坐标"
+      to: "目标格坐标"
+      movement_mode: "移动姿态（步行/奔跑/潜行等）"
+      via_ramp: "是否经过斜坡"
+      mounted: "是否正在骑乘"
+      mount: "坐骑句柄（未骑乘时为空）"
+    returns_zh:
+      allow: "返回 `false` 阻止本次移动。"
+  on_control_npc:
+    when_zh: "玩家切换控制某个 NPC 时触发。"
+    when_en: "Fires when the player switches control to an NPC."
+    args_zh:
+      avatar: "原主角句柄"
+      npc: "被接管的 NPC 句柄"
+      debug: "是否通过调试功能触发"
+  on_craft_result:
+    when_zh: "角色完成一次制作（包括批量制作）并生成成品时触发。"
+    when_en: "Fires when a character finishes crafting a recipe."
+    args_zh:
+      character: "制作者角色句柄"
+      recipe: "配方 ID"
+      result: "成品物品句柄或信息"
+      batch: "本次批量制作数量"
+  on_creature_blocked:
+    when_zh: "生物成功格挡攻击时触发。"
+    when_en: "Fires when a creature blocks an incoming attack."
+    args_zh:
+      creature: "格挡攻击的生物句柄"
+      source: "攻击来源句柄"
+      damage_blocked: "本次格挡抵消的伤害值"
+  on_creature_do_turn:
+    when_zh: "任意生物开始执行自己的一回合行动时触发。"
+    when_en: "Fires when any creature processes its turn."
+    args_zh:
+      creature: "当前行动的生物句柄"
+  on_creature_dodged:
+    when_zh: "生物成功闪避一次攻击时触发。"
+    when_en: "Fires when a creature dodges an incoming attack."
+    args_zh:
+      creature: "闪避攻击的生物句柄"
+      source: "攻击来源句柄"
+  on_creature_loaded:
+    when_zh: "生物随存档或地图区块加载进内存时触发。"
+    when_en: "Fires when a creature is loaded into memory."
+    args_zh:
+      creature: "加载完成的生物句柄"
+  on_creature_melee_attacked:
+    when_zh: "任意生物发生近战攻击结算后触发。"
+    when_en: "Fires after a creature performs a melee attack."
+    args_zh:
+      attacker: "攻击者句柄"
+      target: "受击目标句柄"
+      weapon: "使用的武器句柄（徒手时可能为空）"
+  on_creature_performed_technique:
+    when_zh: "生物在战斗中施展出武术招式时触发。"
+    when_en: "Fires when a creature performs a martial arts technique."
+    args_zh:
+      creature: "施招者句柄"
+      target: "目标句柄"
+      technique: "招式 ID"
+  on_creature_spawn:
+    when_zh: "任意生物在地图上新生成时触发。"
+    when_en: "Fires when a creature spawns in the world."
+    args_zh:
+      creature: "新生成的生物句柄"
+      source: "生成来源说明"
+  on_dialogue_end:
+    when_zh: "一段 NPC 对话结束时触发（注意：`speaker` 是玩家方，`interlocutor` 是对方 NPC）。"
+    when_en: "Fires when an NPC conversation ends (`speaker` = player, `interlocutor` = NPC)."
+    args_zh:
+      speaker: "说话发起方（通常是玩家）"
+      interlocutor: "对话对象（通常是 NPC）"
+      last_topic: "结束前最后一个对话主题 ID"
+      by_radio: "是否通过无线电对话"
+      reason: "结束原因"
+  on_dialogue_option:
+    when_zh: "玩家选中某条对话回复选项后、跳转前触发，可改写跳转结果。"
+    when_en: "Fires when a dialogue reply option is selected; can modify the transition."
+    args_zh:
+      speaker: "说话发起方（通常是玩家）"
+      interlocutor: "对话对象（通常是 NPC）"
+      current_topic: "当前对话主题 ID"
+      selected_topic: "原本准备跳转的主题 ID"
+      by_radio: "是否通过无线电对话"
+      reason: "对话起因"
+    returns_zh:
+      result: "返回控制表以替换跳转或结束对话。"
+  on_dialogue_start:
+    when_zh: "一段 NPC 对话即将开始时触发，可重定向开场主题或拦下对话。"
+    when_en: "Fires right before an NPC conversation starts; can redirect or cancel it."
+    args_zh:
+      speaker: "说话发起方（通常是玩家）"
+      interlocutor: "对话对象（通常是 NPC）"
+      initial_topic: "原本的开场对话主题 ID"
+      by_radio: "是否通过无线电对话"
+      reason: "对话起因"
+    returns_zh:
+      result: "返回控制表以改写开场主题或阻止打开对话。"
+  on_elevator_try_use:
+    when_zh: "角色尝试使用电梯切换楼层前触发，可拦下操作。"
+    when_en: "Fires right before a character uses an elevator; can block it."
+    args_zh:
+      character: "操作电梯的角色句柄"
+      position: "当前所在格坐标"
+      destination: "目标楼层格坐标"
+    returns_zh:
+      allow: "返回 `false` 阻止本次乘梯。"
+  on_explosion_start:
+    when_zh: "地图上刚触发一次爆炸时调用。"
+    when_en: "Fires when an explosion starts on the map."
+    args_zh:
+      position: "爆心坐标"
+      power: "爆炸威力数值"
+      source: "引爆来源（可能为空）"
+  on_game_load:
+    when_zh: "玩家读取已有存档并完成载入时触发。"
+    when_en: "Fires when an existing save file finishes loading."
+  on_game_save:
+    when_zh: "玩家保存当前游戏进度时触发。"
+    when_en: "Fires when the current game is saved."
+  on_game_started:
+    when_zh: "新建世界开局、进入第一回合时触发。"
+    when_en: "Fires when a new game starts."
+  on_make_mapgen_factory_list:
+    when_zh: "引擎为某块区域挑选候选地图生成模板列表时触发，可筛选或重排候选名单。"
+    when_en: "Fires when choosing candidate mapgen factories; can filter or reorder them."
+    args_zh:
+      candidates: "候选地图生成模板列表"
+    returns_zh:
+      results: "返回修改后的候选列表。"
+  on_mapgen_postprocess:
+    when_zh: "一块地图区块生成完毕、准备收尾加工时触发。"
+    when_en: "Fires after a map chunk is generated so scripts can post-process it."
+    args_zh:
+      context: "地图生成画板上下文 `ScriptMapgenContext`"
+  on_mission_end:
+    when_zh: "某项任务成功完成或失败结束时触发。"
+    when_en: "Fires when a mission finishes (success or failure)."
+    args_zh:
+      mission: "任务对象或 ID"
+      success: "任务是否成功（`true`/`false`）"
+  on_mission_start:
+    when_zh: "玩家正式接取并启动一项任务时触发。"
+    when_en: "Fires when a mission starts."
+    args_zh:
+      mission: "任务对象或 ID"
+  on_mon_death:
+    when_zh: "地图上有怪物死亡时触发。"
+    when_en: "Fires when a monster dies."
+    args_zh:
+      monster: "死亡的怪物句柄"
+      killer: "击杀者句柄（可能为空）"
+  on_mon_effect:
+    when_zh: "怪物身上的状态效果发生更新或结算时触发。"
+    when_en: "Fires when a monster status effect updates or ticks."
+    args_zh:
+      monster: "怪物句柄"
+      effect: "状态效果 ID"
+      body_part: "作用部位"
+      intensity: "当前效果强度"
+  on_mon_effect_added:
+    when_zh: "怪物新获得一项状态效果时触发。"
+    when_en: "Fires when a status effect is added to a monster."
+    args_zh:
+      monster: "怪物句柄"
+      effect: "新增的状态效果 ID"
+      body_part: "作用部位"
+      intensity: "初始强度"
+  on_mon_effect_removed:
+    when_zh: "怪物身上的状态效果被移除或过期时触发。"
+    when_en: "Fires when a status effect is removed or expires on a monster."
+    args_zh:
+      monster: "怪物句柄"
+      effect: "被移除的状态效果 ID"
+      body_part: "作用部位"
+  on_monster_do_turn:
+    when_zh: "怪物执行自己的一回合行动时触发。"
+    when_en: "Fires when a monster processes its turn."
+    args_zh:
+      monster: "怪物句柄"
+  on_monster_examine_menu_entry:
+    when_zh: "玩家在查看怪物菜单中选中了脚本追加的某个自定义项时触发。"
+    when_en: "Fires when the player selects a custom entry in a monster examine menu."
+    args_zh:
+      character: "查看怪物的角色句柄"
+      monster: "被查看的怪物句柄"
+      entry: "被选中的菜单项 ID"
+  on_monster_get_examine_menu_entries:
+    when_zh: "玩家查看某只怪物、准备弹出交互菜单前触发，可动态往菜单里追加选项。"
+    when_en: "Fires when building a monster's examine menu; lets scripts add custom entries."
+    args_zh:
+      character: "查看怪物的角色句柄"
+      monster: "被查看的怪物句柄"
+    returns_zh:
+      entries: "返回要追加的菜单选项列表。"
+  on_monster_loaded:
+    when_zh: "怪物随存档或地图区块加载进内存时触发。"
+    when_en: "Fires when a monster is loaded into memory."
+    args_zh:
+      monster: "怪物句柄"
+  on_monster_spawn:
+    when_zh: "地图上新生成一只怪物时触发。"
+    when_en: "Fires when a monster spawns."
+    args_zh:
+      monster: "新生成的怪物句柄"
+      source: "生成来源说明"
+  on_monster_tame:
+    when_zh: "角色成功驯服一只怪物时触发。"
+    when_en: "Fires when a character tames a monster."
+    args_zh:
+      character: "驯服者角色句柄"
+      monster: "被驯服的怪物句柄"
+  on_monster_try_move:
+    when_zh: "怪物即将移动到相邻格前触发，可拦下移动。"
+    when_en: "Fires right before a monster moves; can cancel the step."
+    args_zh:
+      monster: "准备移动的怪物句柄"
+      from: "出发格坐标"
+      to: "目标格坐标"
+      force: "是否为强制移动"
+    returns_zh:
+      allow: "返回 `false` 阻止怪物本次移动。"
+  on_monster_upgraded:
+    when_zh: "怪物随时间或条件进化成另一种怪物时触发。"
+    when_en: "Fires when a monster evolves/upgrades into another monster type."
+    args_zh:
+      monster: "进化后的怪物句柄"
+      from_type: "进化前的怪物类型 ID"
+      to_type: "进化后的怪物类型 ID"
+      position: "进化发生的位置坐标"
+      reason: "进化原因"
+  on_mortar_fired:
+    when_zh: "迫击炮等固定炮位开火发射时触发。"
+    when_en: "Fires when a mortar furniture piece fires."
+    args_zh:
+      character: "操作炮位的角色句柄"
+      source: "炮位所在坐标"
+      target: "落点目标坐标"
+      furniture: "炮位家具 ID"
+      ammunition: "发射的弹药类型"
+  on_mutation_activated:
+    when_zh: "角色主动开启一项可变开关突变时触发。"
+    when_en: "Fires when a character activates a toggleable mutation."
+    args_zh:
+      character: "激活突变的角色句柄"
+      mutation: "突变 ID"
+  on_mutation_deactivated:
+    when_zh: "角色关闭一项已激活突变时触发。"
+    when_en: "Fires when a character deactivates a mutation."
+    args_zh:
+      character: "操作突变的角色句柄"
+      mutation: "突变 ID"
+  on_mutation_processed:
+    when_zh: "已激活的突变按回合结算消耗与冷却时触发。"
+    when_en: "Fires each turn an active mutation processes its cost and cooldown."
+    args_zh:
+      character: "持有突变的角色句柄"
+      mutation: "突变 ID"
+      activation_cost: "持续消耗值"
+      cooldown_turns: "冷却回合数"
+  on_npc_do_turn:
+    when_zh: "NPC 执行自己的一回合行动时触发。"
+    when_en: "Fires when an NPC processes its turn."
+    args_zh:
+      npc: "当前行动的 NPC 句柄"
+  on_npc_fatal:
+    when_zh: "NPC 即将受到致命伤害死亡前触发，返回 `{ allow = false }` 可保住该 NPC。"
+    when_en: "Fires right before an NPC dies from fatal damage; returning `{ allow = false }` saves them."
+    args_zh:
+      character: "即将致命的 NPC 句柄"
+      killer: "致死来源生物句柄（可能为空）"
+    returns_zh:
+      allow: "返回 `false` 阻止该 NPC 死亡。"
+  on_npc_interaction:
+    when_zh: "玩家完成与 NPC 的交互触发后调用。"
+    when_en: "Fires when the player interacts with an NPC."
+    args_zh:
+      avatar: "主角句柄"
+      npc: "目标 NPC 句柄"
+  on_npc_loaded:
+    when_zh: "NPC 随存档或地图区块加载进内存时触发。"
+    when_en: "Fires when an NPC is loaded into memory."
+    args_zh:
+      npc: "NPC 句柄"
+  on_npc_spawn:
+    when_zh: "地图上新生成一位 NPC 时触发。"
+    when_en: "Fires when an NPC spawns."
+    args_zh:
+      npc: "新生成的 NPC 句柄"
+      source: "生成来源说明"
+  on_npc_try_move:
+    when_zh: "NPC 即将迈步移动前触发，可拦下移动。"
+    when_en: "Fires right before an NPC attempts to move; can cancel movement."
+    args_zh:
+      npc: "准备移动的 NPC 句柄"
+      from: "出发格坐标"
+      to: "目标格坐标"
+      movement_mode: "移动姿态"
+      via_ramp: "是否经过斜坡"
+      mounted: "是否骑乘"
+      mount: "坐骑句柄"
+    returns_zh:
+      allow: "返回 `false` 阻止本次移动。"
+  on_player_try_move:
+    when_zh: "玩家主角即将迈步移动前触发，可拦下移动。"
+    when_en: "Fires right before the player attempts to move; can cancel movement."
+    args_zh:
+      player: "主角句柄"
+      from: "出发格坐标"
+      to: "目标格坐标"
+      movement_mode: "移动姿态"
+      via_ramp: "是否经过斜坡"
+      mounted: "是否骑乘"
+      mount: "坐骑句柄"
+    returns_zh:
+      allow: "返回 `false` 阻止玩家本次移动。"
+  on_shoot:
+    when_zh: "角色使用远程武器开火射击后触发。"
+    when_en: "Fires after a character shoots a ranged weapon."
+    args_zh:
+      character: "开火角色句柄"
+      weapon: "射击武器句柄"
+      target: "瞄准目标坐标"
+      shots: "本次射出的发数"
+  on_throw:
+    when_zh: "角色投掷物品时触发。"
+    when_en: "Fires when a character throws an item."
+    args_zh:
+      character: "投掷者句柄"
+      item: "被投掷物品句柄"
+      target: "目标坐标"
+  on_try_monster_interaction:
+    when_zh: "玩家尝试与怪物交互前触发，可拦下默认交互。"
+    when_en: "Fires right before the player interacts with a monster; can block it."
+    args_zh:
+      avatar: "主角句柄"
+      monster: "目标怪物句柄"
+    returns_zh:
+      allow: "返回 `false` 阻止默认交互。"
+  on_try_npc_interaction:
+    when_zh: "玩家尝试与 NPC 交互前触发，可拦下默认对话或交互。"
+    when_en: "Fires right before the player interacts with an NPC; can block it."
+    args_zh:
+      avatar: "主角句柄"
+      npc: "目标 NPC 句柄"
+    returns_zh:
+      allow: "返回 `false` 阻止默认交互。"
+  on_weather_changed:
+    when_zh: "游戏天气从一种状态切换到另一种状态时触发。"
+    when_en: "Fires when the weather transitions from one type to another."
+    args_zh:
+      before: "变化前的天气类型"
+      after: "变化后的天气类型"
+  on_weather_updated:
+    when_zh: "引擎定时刷新天气、温度与风力数值时触发。"
+    when_en: "Fires when weather, temperature, and wind are updated."
+    args_zh:
+      weather: "当前天气类型"
+      temperature: "当前温度"
+      windpower: "当前风力"

@@ -35,7 +35,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: b551432d6f8fd8775cc63a337d346e5abdfa2778f9b94bbf09b5cfc66265f11a
+translation_source_fingerprint: 59b5d69b7f3bf21d244744d11ae2384961e1f9d1acb60d2c6a6490b4ad0e793e
 prerequisites:
 - api.lua.v1.index
 depends_on: []
@@ -97,7 +97,9 @@ local ccb = require("ccb")
 assert(ccb.platform_version == 1) -- make sure the game matches this API version
 ```
 
-- The 7 main tables: `ccb.content` (add content), `ccb.services` (work with the game world), `ccb.state` (save data across saves), `ccb.tasks` (turn timers), `ccb.presentation` (menus and prompts), `ccb.runtime` (events and hooks), and `ccb.dialogue` (NPC dialogue).
+- `ccb` has **10** top-level fields:
+  - **7 core functional entries**: `ccb.content` (add content), `ccb.services` (work with the game world), `ccb.state` (save data across saves), `ccb.tasks` (turn timers), `ccb.presentation` (menus and prompts), `ccb.runtime` (events and hooks), and `ccb.dialogue` (NPC dialogue).
+  - **3 base/bridge fields**: `ccb.ModDefinition` (declare Mod metadata), `ccb.platform_version` (always `1`), and `ccb._hooks_native` (internal bridge for `ccb_hooks.lua`; use `require("ccb_hooks")` instead).
 - Full details: [Entrypoint & Core Types](reference/entrypoint-and-core.md).
 
 <a id="content-builders-and-data-lua"></a>
@@ -107,7 +109,7 @@ assert(ccb.platform_version == 1) -- make sure the game matches this API version
 Put static definitions in `*.data.lua` (for example `content/items.data.lua`), and recipes or dynamic behavior in `main.lua`:
 
 ```lua
--- content/items.data.lua (static config: define items and monsters)
+-- content/items.data.lua (static config: define one item)
 local ccb = require("ccb")
 
 ccb.content.define_item {
@@ -120,6 +122,11 @@ ccb.content.define_item {
     mass = "120 g",
     volume = "100 ml",
 }
+```
+
+```lua
+-- content/monsters.data.lua (static config: define one monster)
+local ccb = require("ccb")
 
 ccb.content.define_monster {
     id = "my_scout_bot",
@@ -176,26 +183,29 @@ ccb.services.message("Welcome back! It is turn " .. tostring(turn) .. ".")
 Most calls return an operation result (`CcbResult`): check `res.ok` before reading `res.value`.
 
 ```lua
+-- 1) Read stats and heal every body part by 10 HP
 local ccb = require("ccb")
 local avatar = ccb.services.handles.avatar()
 if not avatar:is_valid() then return end
 
--- 1) Read the player's current stats
 local snap = ccb.services.characters.snapshot(avatar)
 if not snap.ok then return end -- bail out cleanly if something failed
 
--- 2) Heal every body part by 10 HP
 local healed = ccb.services.characters.heal_all(avatar, 10)
 if healed.ok then
     ccb.services.message("Feeling much better!")
 end
+```
 
--- 3) Add a 30-turn buff effect
+```lua
+-- 2) Add a 30-turn buff effect
 local eff_id = ccb.services.types.id("effect_type", "my_boost")
 local dur = ccb.services.time.duration_from_turns(30)
 ccb.services.effects.add(avatar, eff_id, dur, { intensity = 1 })
+```
 
--- 4) Find nearby monsters (these queries return a plain list table on success,
+```lua
+-- 3) Find nearby monsters (returns a plain list table on success,
 --    and ok == false only when an error happens)
 local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
 if page.ok == false then return end
@@ -205,7 +215,7 @@ end
 ```
 
 - Also handy: `characters.heal(avatar, body_part, amount)`, `characters.damage(avatar, damage_type, amount)`, `effects.has(...)`, `effects.remove(...)`, `services.wounds`, and `services.needs` (hunger, thirst, pain).
-- Full return value guide: [Return Value Guide](reference/services-contracts.md).
+- Full return value guide: [`ccb.services` Return Values & Pitfalls Guide](reference/services-contracts.md).
 
 <a id="give-items-and-inventory"></a>
 
@@ -266,18 +276,19 @@ end
 ## 7. Show menus, inputs, and a mini canvas
 
 ```lua
+-- Show a choice menu, text prompt, and confirmation dialog
 local ccb = require("ccb")
 
--- Show a choice menu; returns the chosen id (or nil if canceled)
 local choice = ccb.presentation.choose("What would you like to do?", {
     { id = "yes", label = "Continue" },
     { id = "no", label = "Cancel" },
 })
-
 local name = ccb.presentation.input_text("Name your scout bot", {})
 local ok = ccb.presentation.confirm("Are you sure?")
 ccb.presentation.notice("All done!")
+```
 
+```lua
 -- Draw your own simple window with keyboard and mouse input
 ccb.presentation.canvas({ title = "Demo", width = 320, height = 200 }, function(ctx)
     if ctx:key_pressed("escape") then ctx:close() return end

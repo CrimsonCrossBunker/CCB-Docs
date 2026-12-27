@@ -240,7 +240,7 @@
     },
     {
       "id": "api.lua.v1.reference.services-contracts",
-      "title": "领域服务校准、返回值与 Stage E 说明",
+      "title": "ccb.services 返回值与常见踩坑指南",
       "section": "Mod API 字典",
       "order": 121,
       "path": "api/lua/v1/reference/services-contracts.md"
@@ -921,7 +921,7 @@
     },
     {
       "id": "api.lua.v1.reference.services-contracts",
-      "title": "Domain Services Calibration, Return Values & Stage E Reference",
+      "title": "ccb.services Return Values & Pitfalls Guide",
       "section": "Mod API Dictionary",
       "order": 121,
       "path": "api/lua/v1/reference/services-contracts.md"

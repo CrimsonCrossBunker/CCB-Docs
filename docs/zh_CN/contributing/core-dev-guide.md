@@ -51,7 +51,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 4491dcf2da026af716de00bf9a70d295ec2254f1a424f5dd9ccb4b62a35a4d11
+translation_source_fingerprint: 7f57ccbd011e9e00cbbe9404b0b82ae139f29d69c629cc5a553f2844f5d98fd0
 prerequisites:
 - architecture.overview
 depends_on:
@@ -114,23 +114,23 @@ source_urls:
 documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28contributing.core-dev-guide%29%3A+&body=Document+ID%3A+contributing.core-dev-guide%0ALanguage%3A+zh_CN%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# 游戏本体核心开发与贡献指南
+# 游戏本体核心开发指南
 
-本指南面向参与 **Cataclysm: Cleanwater Bomb（CCB）** 核心引擎开发的贡献者，涵盖主构建工具链（`CMake + Ninja + CMakePresets.json`）、四层架构隔离墙（`L0–L3`）、反巨石与预拆分铁律、三层测试金字塔、快速预提交门禁、`Docs Impact` 以及上游移植规范。
+准备改 **Cataclysm: Cleanwater Bomb（CCB）** 的 C++ 引擎代码？这页用大白话讲清四件事：**怎么编、代码该放哪一层、为什么有这些体积/弹窗红线、提交前跑哪几条检查**。
 
-> 新增玩法内容与脚本扩展请统一使用 **Lua Platform v1**（`require("ccb")`）；参见 [Mod 教程](../mods/index.md) 与 [Mod API 字典](../api/lua/v1/overview.md)。
+> 如果只是新增物品、怪物、法术或剧情，请用 **Lua Platform v1**（`require("ccb")`），不用改 C++！去 [Mod 教程](../mods/index.md) 开始。
 
 ---
 
-## 1. 开发环境与构建工具链
+## 1. 一分钟编译与工具链
 
-CCB 引擎采用 **C++17**（`CMAKE_CXX_STANDARD 17`）、**SDL3 + SDL3_mixer** 与内置 **Lua 5.4 / `sol2`**（`src/lua/` 与 `src/sol/`）。`SDL2` 已移除，终端 `CURSES` 与 `ImTui` 前端已冻结退役。
+CCB 使用 **C++17**、**SDL3 + SDL3_mixer** 和内置 **Lua 5.4 / `sol2`**。旧版 SDL2 已移除，纯终端 `CURSES` / `ImTui` 已停止维护。
 
-- **主构建入口**：`CMake + Ninja + CMakePresets.json` 是本地、无头与 Android 的主构建权威。
-  - Linux：`dev-fast`（图形客户端）、`dev-headless`（纯模拟 + `tests/standalone`）、`dev-tests`（`cata_test-tiles`）、`linux-tiles-sounds-x64`（CI 对齐）。
-  - macOS / Windows：`macos-dev-fast`、`windows-dev-fast`、`windows-tiles-sounds-x64`（MSYS2）、`windows-tiles-sounds-x64-msvc` / `windows-tiles-sounds-x64-clang-cl`（MSVC + `vcpkg`）。
-- **辅助 CI 构建文件**：传统 `Makefile` 仅保留用于既有 Linux/macOS/MSYS2 CI 矩阵（`matrix.yml`）；修改 CMake 源文件列表时，使用 `python3 tools/agent/sync_msvc_vcxproj.py` 同步 Windows MSVC 工程（`msvc-full-features.yml`）。
-- **Android**：在 `android/` 目录运行 `./gradlew test`（详见 [Android 指南](../platforms/android.md)）。
+- **主构建入口**：`CMake + Ninja + CMakePresets.json`。
+  - Linux：`dev-fast`（带画面）、`dev-headless`（纯模拟 + 独立单测）、`dev-tests`（集成测试）、`linux-tiles-sounds-x64`（对齐 CI）。
+  - macOS / Windows：`macos-dev-fast`、`windows-dev-fast`、`windows-tiles-sounds-x64`、`windows-tiles-sounds-x64-msvc` / `clang-cl`。
+- **兼容 CI 文件**：传统 `Makefile` 只留给既有 CI 矩阵（`matrix.yml`）；改了 CMake 源文件列表后跑 `python3 tools/agent/sync_msvc_vcxproj.py` 同步 MSVC 工程。
+- **Android**：在 `android/` 跑 `./gradlew test`（详见 [Android 指南](../platforms/android.md)）。
 
 ```sh
 # validation: cmake-configure
@@ -139,33 +139,34 @@ cmake --preset dev-headless && cmake --build --preset dev-headless
 cmake --preset dev-fast && cmake --build --preset dev-fast
 ```
 
-更多细节参见 [构建概览](../build/overview.md) 与 [验证快速入门](../validation/quickstart.md)。
+---
+
+## 2. 四层代码墙：为什么这么分？
+
+依赖**只能从上往下指**（`L3 → L2 → L1 → L0`）。简单记住：越往底层越纯净，这样无头服务器和单元测试才能不连图形库就能编过、跑得飞快。
+
+| 层级 | 目录 | 放什么代码 | 违反了会怎样 |
+| --- | --- | --- | --- |
+| `L0` | `src/core/`、`src/protocol/` | 强句柄、`ChoiceSpec`、`DomainCommand`、数据结构协议 | 连了全局状态或 UI 会把全仓拉脏，单测跑不起来 |
+| `L1` | `src/sim/`、`src/domains/*/`、`src/activities/` | 游戏规则（显式传 `WorldRuntime&`、`ContentDatabase&`、钩子接口） | 写了 `g->`、`get_map()`、`get_avatar()`、阻塞弹窗 `uilist`/`popup` 或 `std::thread`，无头版和门禁会直接报错 |
+| `L2` | `src/scripting/`、`src/session/` | Lua 绑定、`WorldSession`、回放、联机桥接 | 领域层不能反向 `#include "scripting/..."`，否则规则层绑死 Lua |
+| `L3` | `src/legacy_frontends/` | 受隔离的 SDL3/ImGui/音频外壳 | 别往这里塞新玩法逻辑，否则后续替换 UI 拆不动 |
+
+### 为什么不能在模拟层直接弹窗？
+
+联机和回放路径**必须**返回可回放的 `ChoiceSpec` / `ChoiceAnswer`（经 `CommandDispatcher` 返回 `need_choice`）。如果直接调阻塞的 `uilist` 或 `popup`，无头模式和回放会直接卡死。旧单人菜单桥（`ccb::sim::prompts::*`）只减不增，不要新增调用。
 
 ---
 
-## 2. 四层架构隔离墙（`L0–L3`）
+## 3. 写小文件、先拆分再改
 
-依赖严格单向向下（`L3 -> L2 -> L1 -> L0`，详见 [架构概览](../architecture/overview.md) 与 [设计原则](../architecture/design-principles.md)）：
+| 约束 | 原因 | 正确做法 |
+| --- | --- | --- |
+| **`src/` 根目录不再加新文件** | 避免回到以前几百个文件堆在根目录的混乱状态 | 新代码放进 `src/domains/<domain>/`、`src/sim/` 或 `src/activities/` |
+| **`.cpp <= 800` 行、`.h <= 600` 行、函数 `<= 120` 行、嵌套 `<= 4`** | 大文件和大函数极难审查，也容易引发合并冲突 | 改超过 `650` 行的 `.cpp` 或 `90` 行的函数前，**先拆分**再加新逻辑 |
+| **别往大头文件塞新方法** | `character.h`、`item.h`、`map.h` 等一改就全仓重编 | 用组合和独立 helper；`class avatar` 已移除，玩家会话态放 `PlayerSessionState` |
 
-| 层级 | 目录 | 职责与核心抽象 | 硬性禁止 |
-| --- | --- | --- | --- |
-| `L0` | `src/core/`、`src/protocol/` | 强句柄、`ChoiceSpec`、`ChoiceAnswer`、`DomainCommand`、`component_schema` | 零游戏全局状态、零 UI、零线程 |
-| `L1` | `src/sim/`、`src/domains/*/`、`src/activities/` | `WorldRuntime&`、`ContentDatabase&`、`CommandDispatcher`、`ChoiceSession`、`IScriptHookRegistry`、`component_codec` | 零 `g->`、`get_map()`、`get_avatar()`、零阻塞 UI（`U1=U2=U3=U5=0`）、零 `std::thread`/UI 头文件 |
-| `L2` | `src/scripting/`、`src/session/` | Lua Platform v1 `sol2` 绑定、`WorldSession`、回放、MP/Zeus/`dev_bridge` | `domains/` 不得反向 `#include "scripting/..."` |
-| `L3` | `src/legacy_frontends/` | 受隔离的 SDL3/ImGui/音频壳（`CURSES`/`ImTui` 已冻结退役） | 严禁把新业务逻辑塞入 `legacy_frontends/` |
-
-### 非阻塞交互与可回放性
-
-- 所有联机与回放可达的模拟路径（`U4_mp_reachable = 0`）**必须**使用可回放的 `ChoiceSpec` / `ChoiceAnswer` 与 `CommandDispatcher`（`CommandResult::need_choice`）。
-- 遗留单人复杂菜单（`ccb::sim::prompts::*`）仅作为在 `ai/refactor/ratchet.json` 中单调递减的过渡桥，禁止新增调用。
-
-### 文件、函数与反巨石红线
-
-1. **`src/` 根目录冻结（`S1 <= 5`）**：禁止向 `src/` 根目录新增玩法、UI 或 Lua 源码文件。
-2. **文件与函数上限**：模块化 `.cpp <= 800` 行（建议 `300–600`）、`.h <= 600` 行；单函数 `<= 120` 行、嵌套深度 `<= 4`。
-3. **预拆分铁律**：修改超过 `650` 行的 `.cpp` 或超过 `90` 行的函数前，**必须先**拆分高内聚子职责到 helper 或新 `<domain>_*.cpp` 文件。
-4. **组合优于头文件膨胀**：禁止向 `character.h`、`item.h`、`map.h`、`vehicle.h`、`npc.h` 堆砌新方法；`class avatar` 已退役（`T1=T2=0`），玩家会话状态放在 `PlayerSessionState`。
-5. **格式检查**：C++17 代码按 **AStyle 3.1** 格式化：
+格式化使用 **AStyle 3.1**：
 
 ```sh
 # validation: cpp-format
@@ -174,19 +175,17 @@ make astyle-check
 
 ---
 
-## 3. 三层快速测试金字塔（`ai/test-matrix.yml`）
+## 4. 三层测试金字塔
 
-按“先窄后宽、由快到慢”选择验证层级（详见 [测试策略](../validation/testing.md) 与 [存档子系统](../cpp/save.md)）：
+按“由快到慢”挑验证方式：
 
-1. **Tier 1 — `tests/standalone/`（`< 3s`，零游戏数据加载）**：纯 `L0`/`L1` 逻辑、`ChoiceSpec`、`component_codec`、`sim_link_probe`。
-2. **Tier 2 — `ccb_headless` 与 `.lua` 测试（Lua 改动 `0s` C++ 重编）**：`--seed` / `--turns` / `--verify-only`、回放脚本 `tests/headless_cli_test.py`、`CATA_TEST_SUITE=lua`。
-3. **Tier 3 — `cata_test` / `cata_test-tiles`**：仅限核心跨域集成探针与存档往返（单测试文件 `<= 600` 行；禁止脆弱的 ASCII 空白排版断言）。
+1. **第 1 层 — `tests/standalone/`**（`< 3` 秒，零游戏数据）：测纯基础协议、编解码和模拟层链接边界。
+2. **第 2 层 — `ccb_headless` 与 `.lua` 测试**（改 Lua **0 秒重编**）：固定种子自动跑回合、回放脚本（`tests/headless_cli_test.py`）和 `CATA_TEST_SUITE=lua`。
+3. **第 3 层 — `cata_test` / `cata_test-tiles`**：只放关键跨系统集成和存档往返（单测试文件 `<= 600` 行，别写脆弱的空格排版断言）。
 
 ---
 
-## 4. 快速预提交门禁（Fast Pre-Commit Gates）
-
-提交前运行以下门禁（全部位于 `tools/agent/`）：
+## 5. 提交前必跑的快速门禁
 
 ```sh
 # validation: agent-context
@@ -196,39 +195,31 @@ python3 tools/agent/check_refactor_completion.py --wp
 python3 tools/agent/check_project_metadata.py
 ```
 
-其他常用定向门禁：
+按需补充下面几条定向检查：
 
-- `python3 tools/agent/check_fast_gate.py` — 仅针对改动文件的 `<3s` 模块化快检。
-- `python3 tools/agent/check_sim_link_wall.py --link-probe` — 验证 `ccb_sim` 零前端符号泄漏（`B0 = 0`）。
-- `python3 tools/agent/check_docs_impact.py --changed-file <path>` — 校验 `ai/docs-impact.yml` 分级文档影响要求。
-- `python3 tools/agent/sync_msvc_vcxproj.py --check` — 校验 MSVC `.vcxproj` 与 CMake 源文件同步。
+- `python3 tools/agent/check_fast_gate.py` — 只检查你改过的文件（不到 3 秒）。
+- `python3 tools/agent/check_sim_link_wall.py --link-probe` — 检查纯模拟库有没有不小心依赖界面库。
+- `python3 tools/agent/check_docs_impact.py --changed-file <path>` — 检查改动的路径要不要同步更新文档。
+- `python3 tools/agent/sync_msvc_vcxproj.py --check` — 检查 Windows MSVC 工程文件是否和 CMake 同步。
 
-> **禁区路径**：严禁扫描、读取、索引、修改、暂存、提交 `obj-lua/` 或 `tests/obj-lua/`。
+> **绝对禁区**：永远不要扫描、读取、修改或提交 `obj-lua/` 与 `tests/obj-lua/`。
+
+<details>
+<summary>CI 日志对照：门禁脚本里的缩写指标是什么意思？</summary>
+
+- `U1=U2=U3=U5=0`：模拟层、领域层与 Activity 中阻塞式弹窗数量必须为 0。
+- `U4_mp_reachable = 0`：联机/回放可达路径上的阻塞式交互必须为 0。
+- `S1 <= 5`：`src/` 根目录冻结，不再新增源码文件。
+- `T1=T2=0`：`class avatar` 单例引用已清零。
+- `B0 = 0`：`ccb_sim` 零前端/UI 未解析符号泄漏。
+- `SOFT_TARGET_LINES`：建议拆分前的文件/函数软目标阈值。
+
+</details>
 
 ---
 
-## 5. `Docs Impact` 与上游移植规范
+## 6. 文档影响与上游（CDDA / CBN）移植
 
-### `Docs Impact`（`ai/docs-impact.yml`）
-
-每个 PR 必须填写模板中的四个字段：
-
-- `Documentation impact`
-- `Related CCB-Docs PR`
-- `Affected documentation IDs`
-- `Generated reference impact`
-
-`required` 路径映射禁止填写 `None`、`N/A` 或 `TBD`。日常说明性文档维护在 `CCB-Docs`（参见 [文档政策](documentation-policy.md)），**不要**在主仓 `doc/` 下新增说明散文（仅 `doc/cataclysm-tiles.6` 与 `doc/CHANGELOG_GUIDELINES.md` 保持活跃）。
-
-### 上游移植规范（`CDDA` / `CBN`）
-
-- **禁止整块合并数千行上游巨石文件**：必须先拆分为 `< 800L` 领域模块。
-- **剥离不兼容依赖**：移除 `g->`、`get_map()`、`avatar`、阻塞 `uilist`/`popup` 与 EOC 钩子，改用 `WorldRuntime&`、`ChoiceSpec` 与 `Lua Platform v1`。
-- **保留归属与溯源**：保留原作者署名（Git author 或 `Co-authored-by`），并在 PR 中记录来源仓库、精确 commit 范围、许可证与 CCB 有意分歧。
-
-### 提交前核对
-
-1. 从 `master` 切出原子分支，无手改生成文件（见 `ai/generated-files.yml`）。
-2. 指定真实人类 `Responsible human`（见 [Responsible human 政策](responsible-human.md)）。
-3. 若修改了可翻译文案，遵循 [本地化与 Crowdin 指南](localization.md) 中的 PR 规则。
-4. 仅报告实际运行过的命令、退出码与未运行范围。
+- **文档影响字段**：PR 模板必须填 `Documentation impact`、`Related CCB-Docs PR`、`Affected documentation IDs` 与 `Generated reference impact`；如果改了 `ai/docs-impact.yml` 要求的路径，不要填 `None`/`N/A`/`TBD`。说明性散文写在 `CCB-Docs`，**不要**写进主仓 `doc/`（主仓只保留 `doc/cataclysm-tiles.6` 和 `doc/CHANGELOG_GUIDELINES.md`）。
+- **移植上游特性**：禁止整块合并几千行的上游大文件；先拆成 `< 800` 行领域模块，去掉 `g->`、`get_map()`、`avatar`、阻塞弹窗和 EOC 钩子，保留原作者署名、来源 commit 范围、许可证与有意分歧说明。
+- **提交前最后一眼**：确认没手改生成文件（见 `ai/generated-files.yml`）、填了真实 `Responsible human`、改了可翻译文本遵守 [本地化规则](localization.md)，并只汇报实际跑过的命令和退出码。

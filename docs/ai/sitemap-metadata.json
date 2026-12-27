@@ -3,7 +3,7 @@
     "id": "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/active-items-buffs-and-tasks/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/active-items-buffs-and-tasks/",
@@ -14,7 +14,7 @@
     "id": "api.lua.platform-v1.cookbook.active-items-buffs-and-tasks",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/active-items-buffs-and-tasks/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/active-items-buffs-and-tasks/",
@@ -25,7 +25,7 @@
     "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/cdda-eoc-migration/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/cdda-eoc-migration/",
@@ -36,7 +36,7 @@
     "id": "api.lua.platform-v1.cookbook.cdda-eoc-migration",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/cdda-eoc-migration/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/cdda-eoc-migration/",
@@ -47,7 +47,7 @@
     "id": "api.lua.platform-v1.cookbook.dialogue-and-missions",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/dialogue-and-missions/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/dialogue-and-missions/",
@@ -58,7 +58,7 @@
     "id": "api.lua.platform-v1.cookbook.dialogue-and-missions",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/dialogue-and-missions/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/dialogue-and-missions/",
@@ -69,7 +69,7 @@
     "id": "api.lua.platform-v1.cookbook.hooks-state-and-coop",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/hooks-state-and-coop/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/hooks-state-and-coop/",
@@ -80,7 +80,7 @@
     "id": "api.lua.platform-v1.cookbook.hooks-state-and-coop",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/hooks-state-and-coop/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/hooks-state-and-coop/",
@@ -91,7 +91,7 @@
     "id": "api.lua.platform-v1.cookbook.items-and-recipes",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/items-and-recipes/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/items-and-recipes/",
@@ -102,7 +102,7 @@
     "id": "api.lua.platform-v1.cookbook.items-and-recipes",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/items-and-recipes/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/items-and-recipes/",
@@ -113,7 +113,7 @@
     "id": "api.lua.platform-v1.cookbook.monsters-and-mapgen",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/monsters-and-mapgen/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/",
@@ -124,7 +124,7 @@
     "id": "api.lua.platform-v1.cookbook.monsters-and-mapgen",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/monsters-and-mapgen/",
@@ -135,7 +135,7 @@
     "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/cookbook/native-hooks-migration/",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
@@ -146,7 +146,7 @@
     "id": "api.lua.platform-v1.cookbook.native-hooks-migration",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/cookbook/native-hooks-migration/",
@@ -157,7 +157,7 @@
     "id": "api.lua.platform-v1.lifecycle-and-architecture",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/lifecycle-and-architecture/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/",
@@ -168,7 +168,7 @@
     "id": "api.lua.platform-v1.lifecycle-and-architecture",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/lifecycle-and-architecture/",
@@ -179,7 +179,7 @@
     "id": "api.lua.platform-v1.overview",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/overview/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/",
@@ -190,7 +190,7 @@
     "id": "api.lua.platform-v1.overview",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/overview/",
@@ -311,7 +311,7 @@
     "id": "api.lua.v1.reference.declarative-dialogue",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/declarative-dialogue/",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
@@ -322,7 +322,7 @@
     "id": "api.lua.v1.reference.declarative-dialogue",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/declarative-dialogue/",
@@ -377,7 +377,7 @@
     "id": "api.lua.v1.reference.native-hooks",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/native-hooks/",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
@@ -388,7 +388,7 @@
     "id": "api.lua.v1.reference.native-hooks",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/native-hooks/",
@@ -443,7 +443,7 @@
     "id": "api.lua.v1.reference.services-contracts",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
@@ -454,7 +454,7 @@
     "id": "api.lua.v1.reference.services-contracts",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/",
@@ -1345,7 +1345,7 @@
     "id": "home",
     "language": "en",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/en/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/",
@@ -1356,7 +1356,7 @@
     "id": "home",
     "language": "zh_CN",
     "url": "https://crimsoncrossbunker.github.io/CCB-Docs/",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-27",
     "status": "active",
     "alternate": {
       "zh_CN": "https://crimsoncrossbunker.github.io/CCB-Docs/",

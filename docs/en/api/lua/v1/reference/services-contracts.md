@@ -1,7 +1,7 @@
 ---
 # GENERATED FROM docs-catalog.yml. DO NOT EDIT THIS BLOCK.
 id: api.lua.v1.reference.services-contracts
-title: Domain Services Calibration, Return Values & Stage E Reference
+title: ccb.services Return Values & Pitfalls Guide
 language: en
 status: active
 doc_type: reference
@@ -34,17 +34,17 @@ source_symbols:
 source_queries:
 - CcbCreatureSnapshot
 - CcbCreatureNearbyOptions
-source_fingerprint: 2988821ba996cc39d6d7e1135868650bddad4cd2e123a59858a03dee562b4ac7
+source_fingerprint: d74cb1de9a82eb87d428d10660a65d5ac1e30965e0d7f5f754409caad26b82a9
 authority: api-contract
-verified_commit: 6fcb4dc9389451a22f23a1322134ce9b4a416300
-verified_at: '2026-12-16'
+verified_commit: 190733344837853438b0954ab27d54926f060802
+verified_at: '2026-12-27'
 generated: false
 generated_by: null
 include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: dd444132b0635c4135aa8d3b5566f7644e858fa5e2d0e96bbf21c04dd42bdb00
+translation_source_fingerprint: 5e8e729c42cad5abb5586c733415bcb3322882fb717e9849874224ea24324625
 prerequisites:
 - api.lua.platform-v1.overview
 - api.lua.v1.reference.services
@@ -67,70 +67,58 @@ alternate_urls:
   en: https://crimsoncrossbunker.github.io/CCB-Docs/en/api/lua/v1/reference/services-contracts/
   x-default: https://crimsoncrossbunker.github.io/CCB-Docs/api/lua/v1/reference/services-contracts/
 source_repository: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb
-source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/6fcb4dc9389451a22f23a1322134ce9b4a416300
+source_commit_url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/commit/190733344837853438b0954ab27d54926f060802
 source_urls:
 - path: data/lua/types/ccb_platform_v1.d.lua
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/types/ccb_platform_v1.d.lua
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/types/ccb_platform_v1.d.lua
 - path: data/lua/reference/ccb_platform_api_v1_coverage.schema.json
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/data/lua/reference/ccb_platform_api_v1_coverage.schema.json
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/data/lua/reference/ccb_platform_api_v1_coverage.schema.json
 - path: tools/lua_api/platform_api_reflection.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/tools/lua_api/platform_api_reflection.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/lua_api/platform_api_reflection.py
 - path: tools/lua_api/check_luals_declarations.py
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/tools/lua_api/check_luals_declarations.py
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tools/lua_api/check_luals_declarations.py
 - path: tests/lua_platform_luals_reflection_test.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/tests/lua_platform_luals_reflection_test.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/tests/lua_platform_luals_reflection_test.cpp
 - path: src/scripting/lua_platform/npcs/npcs_dialogue_ui.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/src/scripting/lua_platform/npcs/npcs_dialogue_ui.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/npcs/npcs_dialogue_ui.cpp
 - path: src/scripting/lua_platform/creatures/creatures_combat.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/src/scripting/lua_platform/creatures/creatures_combat.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/creatures/creatures_combat.cpp
 - path: src/scripting/lua_platform/creatures/creatures_queries.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/src/scripting/lua_platform/creatures/creatures_queries.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/creatures/creatures_queries.cpp
 - path: src/scripting/lua_platform/lua_platform_variables.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/src/scripting/lua_platform/lua_platform_variables.cpp
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_variables.cpp
 - path: src/scripting/lua_platform/lua_platform_dialogue.cpp
-  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/6fcb4dc9389451a22f23a1322134ce9b4a416300/src/scripting/lua_platform/lua_platform_dialogue.cpp
-documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.services-contracts%29%3A+&body=Document+ID%3A+api.lua.v1.reference.services-contracts%0ALanguage%3A+en%0AVerified+commit%3A+6fcb4dc9389451a22f23a1322134ce9b4a416300%0A%0ADescribe+the+documentation+problem%3A%0A
+  url: https://github.com/CrimsonCrossBunker/Cataclysm-Cleanwater-Bomb/blob/190733344837853438b0954ab27d54926f060802/src/scripting/lua_platform/lua_platform_dialogue.cpp
+documentation_issue_url: https://github.com/CrimsonCrossBunker/CCB-Docs/issues/new?title=docs%28api.lua.v1.reference.services-contracts%29%3A+&body=Document+ID%3A+api.lua.v1.reference.services-contracts%0ALanguage%3A+en%0AVerified+commit%3A+190733344837853438b0954ab27d54926f060802%0A%0ADescribe+the+documentation+problem%3A%0A
 ---
 
-# Domain Services Calibration, Return Values & Stage E Reference
+# `ccb.services` Return Values & Pitfalls Guide
 
-This reference documents the calibrated Lua-first Platform v1 (`require("ccb")`) service APIs, direct-return versus `CcbResult` (`ok = true/false`) conventions, expanded `Options` / `Snapshot` schemas, Stage E handle & dialogue updates, and the permanent dual-source method-level reflection gates.
+The single biggest trap when calling `ccb.services.*` is assuming every function wraps success in `{ ok = true, value = ... }`. Memorize these three return patterns and your checks will always match the engine.
 
-> **Generated Reference Sync Note**: After regenerating `data/lua/reference/ccb_platform_native_inventory.json`, `ccb_platform_api_v1.json`, and `ccb_platform_api_v1_coverage.json`, re-run `CCB-Docs`'s `scripts/generate_lua_platform_v1_reference.py` so the auto-generated `reference/{entrypoint-and-core,content,runtime-and-events,services,dialogue,state-tasks-presentation,class-index}.md` volumes and [Game Events & Hooks Dictionary](../hooks-reference.md) reflect all **1,494** classes, **2,098** functions, and **183** built-in C++ entrypoints (**411** source files).
+---
 
-## 1. Dual-Source Method-Level Reflection Parity
+## 1. Three Return Patterns at a Glance
 
-`data/lua/types/ccb_platform_v1.d.lua` is now verified at **method and member granularity** against both C++ registration sources and live Platform v1 Lua VMs:
+### Pattern 1: Mutations & entity reads — check `res.ok`
 
-- **Static C++ ↔ LuaLS gate** (`tools/lua_api/platform_api_reflection.py`, enforced by `tools/lua_api/check_platform_coverage.py` and `data/lua/reference/ccb_platform_api_v1_coverage.schema.json`):
-  - Requires **0** missing `ccb.*` table functions, **0** ghost `ccb.*` table functions, **0** missing bound `sol2` usertype members, **0** ghost usertype members, and **0** unmapped native `.set_function` registrations (`1,392 / 1,392` table functions and `1,178 / 1,178` non-metamethod usertype members across `183` export roots).
-- **Trailing declaration lock** (`tools/lua_api/check_luals_declarations.py`):
-  - Enforces exactly one `return ccb` statement and rejects any `---@...` declaration or Lua code appearing after `return ccb`.
-- **Live Lua VM Catch2 reflection test** (`tests/lua_platform_luals_reflection_test.cpp`, tags `[lua][platform][luals][reflection]`):
-  - Boots real runtime (`mod_source_type::mod`) and ordered content-load (`install_ordered_data_api`) Platform v1 Lua VMs, walks every live `ccb.*` table and `sol2` usertype metatable (including nil-hidden `PlatformDialogueContext`, `PlatformCanvasContext`, and `ModDefinition`), and asserts 100% live parity with `ccb_platform_v1.d.lua`.
-
-## 2. Return Values: `CcbResult` vs Direct Returns
-
-Not every `ccb.services.*` function wraps its success payload in `{ ok = true, value = ... }`. Always check the exact return behavior below:
-
-### A. Queries Returning a Plain Table on Success (`CcbResult` Only on Error)
-
-These three live-handle query APIs return a **bare table** directly when the handle resolves, and return `{ ok = false, error = { code, message } }` **only** when the handle is invalid/stale/wrong subtype or the active map is unavailable:
-
-| API | Success Return (Bare) | Error Return |
-| --- | --- | --- |
-| `services.creatures.nearby(observer, options?)` | `CcbCreatureNearbyPage` (`items`, `total`, `returned`, `offset`, `radius`, `limit`, `kind`, `attitude`, `origin`, `visible_only`, `include_avatar`, `include_hallucinations`, `has_more`, `truncated`) | `CcbResult` (`ok = false`, `error`) |
-| `services.characters.nearby(observer, options?)` | `CcbCharacterNearbyPage` (same pagination & filter metadata) | `CcbResult` (`ok = false`, `error`) |
-| `services.creatures.visible_monsters(observer, direction)` | `CcbVisibleMonsterSummary` (`direction`, `count`, `type_count`, `present`, `dangerous`) | `CcbResult` (`ok = false`, `error`) |
+Most services that change game state or inspect live handles return `{ ok = true, value = ... }` on success, or `{ ok = false, error = { code, message } }` on failure:
 
 ```lua
-local page = ccb.services.creatures.nearby(avatar, {
-    radius = 12,
-    kind = "monster",
-    attitude = "hostile",
-    visible_only = true,
-})
--- Check `page.ok == false`, NOT `if page.ok then ...`!
+local res = ccb.services.characters.snapshot(avatar)
+if not res.ok then
+    ccb.services.message("Read failed: " .. res.error.message)
+    return
+end
+local name = res.value.name
+```
+
+### Pattern 2: `nearby` / `visible_monsters` queries — only failure sets `ok == false`
+
+These three queries return a **plain data table** when valid, and `{ ok = false, error = ... }` only when the handle or map is invalid. **Never write `if page.ok then`!**
+
+```lua
+local page = ccb.services.creatures.nearby(avatar, { radius = 12, kind = "monster" })
 if page.ok == false then
     return
 end
@@ -139,32 +127,75 @@ for _, entry in ipairs(page.items) do
 end
 ```
 
-### B. Always-Bare Catalog, Value & World Query APIs
+### Pattern 3: Read-only catalogs & helpers — plain table or value
 
-These APIs return detached tables, arrays, or scalars directly (never wrapped in `CcbResult`):
+Definition lookups, limits, options, and math helpers return plain tables, arrays, or scalars with **no `.ok` field at all**:
 
-| Category | Bare-Return APIs |
+```lua
+local limits = ccb.services.recipes.limits()
+local def = ccb.services.spells.definition("my_spell")
+local active = ccb.services.mods.is_active("dda")
+```
+
+---
+
+## 2. Which Service Uses Which Pattern?
+
+### A. Plain table on success, `ok == false` only on failure (3 functions)
+
+| Call | Success return | Failure return |
+| --- | --- | --- |
+| `services.creatures.nearby(observer, options?)` | `CcbCreatureNearbyPage` (`items`, `total`, `returned`, `offset`, `radius`, `limit`, `kind`, `attitude`, `origin`, `visible_only`, `include_avatar`, `include_hallucinations`, `has_more`, `truncated`) | `{ ok = false, error }` |
+| `services.characters.nearby(observer, options?)` | `CcbCharacterNearbyPage` (same paging and filter fields) | `{ ok = false, error }` |
+| `services.creatures.visible_monsters(observer, direction)` | `CcbVisibleMonsterSummary` (`direction`, `count`, `type_count`, `present`, `dangerous`) | `{ ok = false, error }` |
+
+### B. Plain tables / scalars (no `.ok` wrapper)
+
+| Category | Calls |
 | --- | --- |
-| **NPC & Vehicle Catalogs** | `services.npcs.classes(options?)` (`CcbNpcClassPage`), `services.npcs.class(id)` (`CcbNpcClassSnapshot`), `services.vehicles.definitions(options?)` (`CcbVehicleDefinitionPage`), `services.vehicles.definition(id)` (`CcbVehicleDefinitionSnapshot`) |
-| **Other Definition Catalogs** | `achievements.{definitions, definition}`, `addictions.{definitions, definition}`, `bionics.{definitions, definition}`, `martial_arts.{definitions, definition, technique_definitions}`, `mutations.{definitions, definition}`, `proficiencies.{definitions, definition, categories, category}`, `skills.{definitions, definition}`, `spells.{definitions, definition}`, `statistics.{definitions, definition, transformations, event_types}`, `vitamins.{definitions, definition}`, `spawns.group_members` |
-| **Limits & Snapshots** | `recipes.limits()`, `requirements.limits()`, `overmap.limits()`, `time.{snapshot, calendar, limits}`, `constants.snapshot()`, `safety.snapshot()`, `messages.recent(limit?)`, `mods.{active, is_active}`, `options.get(name)` |
-| **World & Overmap Queries** | `world.{bounds, dimension, has_line_of_sight, tile_has_flag, light_level, field_strength, region, items_nearby, vehicles}`, `overmap.{search, matches, is_camp, is_camp_start, is_in_city}` |
-| **Value, Registry & UI Helpers** | `coords.*`, `enums.*`, `serde.*`, `units.*`, `random.real`, `registry.{kinds, get, list, revision, monster_default_faction}`, `registry.definitions.{kinds, describe, exists, get, list, revision}`, `sound.{play, play_ambient, channels}`, `targeting.*` |
+| **NPC & vehicle definitions** | `services.npcs.{classes, class}`, `services.vehicles.{definitions, definition}` |
+| **Other catalogs** | `achievements.{definitions, definition}`, `addictions.{definitions, definition}`, `bionics.{definitions, definition}`, `martial_arts.{definitions, definition, technique_definitions}`, `mutations.{definitions, definition}`, `proficiencies.{definitions, definition, categories, category}`, `skills.{definitions, definition}`, `spells.{definitions, definition}`, `statistics.{definitions, definition, transformations, event_types}`, `vitamins.{definitions, definition}`, `spawns.group_members` |
+| **Limits & environment** | `recipes.limits()`, `requirements.limits()`, `overmap.limits()`, `time.{snapshot, calendar, limits}`, `constants.snapshot()`, `safety.snapshot()`, `messages.recent(limit?)`, `mods.{active, is_active}`, `options.get(name)` |
+| **World & overmap queries** | `world.{bounds, dimension, has_line_of_sight, tile_has_flag, light_level, field_strength, region, items_nearby, vehicles}`, `overmap.{search, matches, is_camp, is_camp_start, is_in_city}` |
+| **Value types, registry & helpers** | `coords.*`, `enums.*`, `serde.*`, `units.*`, `random.real`, `registry.{kinds, get, list, revision, monster_default_faction}`, `registry.definitions.{kinds, describe, exists, get, list, revision}`, `sound.{play, play_ambient, channels}`, `targeting.*` |
 
-### C. `CcbResult`-Wrapped Mutation & Entity Services
+### C. Mutating services returning `{ ok, value, error }`
 
-Live handle mutations and state queries return `CcbResult` (`{ ok = true, value = ... }` or `{ ok = false, error = { code, message } }`). The following previously untyped/`any` methods are now accurately annotated as returning `CcbResult`:
+In addition to standard entity calls, these methods all return a result table with `.ok`:
 
 - `services.activities`: `clear_backlog`, `dismount`, `drop_nonfavorite_items`, `read`, `resume`, `socialize`, `start_training`, `suspend`, `target_practice`, `wait_for_npc`.
 - `services.gameplay.environment.clear_saved_dimension(dimension)`.
 - `services.npcs`: `stop_temporary_following`, `make_neutral`, `start_fleeing`, `start_mugging`, `join_player`, `leave_player`, `set_guarding`, `become_hostile`, `warn_player_departure`, `clear_stolen_item_claim`, `destinations`, `plan_travel`, `set_goal`, `lead_to`, `set_guard_position`, `companion_state`, `set_companion_role`, `open_companion_missions`, `offer_item`, `open_control_menu`, `take_control`.
 - `services.overmap`: `closest(origin, options?)`, `closest_city(origin, known?)`, `random(origin, options?)`.
 
-## 3. Newly Calibrated Services & Methods
+---
 
-### Ten Previously Undeclared Sub-Services on `ccb.services`
+## 3. Tricky Signatures & Recent Updates
 
-| Service | Class | Exported Functions & Constants |
+1. **`services.npcs.open_dialogue(target, speaker, topic?)`**
+   - `target` accepts an NPC handle, a talkable monster handle, or a computer terminal (handle or participant table).
+   - `topic` is optional and defaults to the target's `chat_topics`. Still check `.ok` on the result.
+2. **`services.npcs.open_control_menu(avatar?)`**
+   - `avatar` is optional (useful in succession callbacks after avatar death) and falls back to the active player; passing a non-avatar handle returns `wrong_subtype`.
+3. **`services.characters.knockback(creature, options?)`**
+   - Accepts any living `Creature` handle (both `Character` and `monster`).
+   - `options` supports `force`, `stun`, `dam_mult`, `target`, and `direction`.
+4. **`services.variables.*` (`get`, `get_string`, `get_number`, `get_tripoint`, `set`, `remove`, `copy`, `resolve`, `set_resolved`)**
+   - Accepts either a `GameHandle` or a computer participant table instead of failing with `expected game_handle, got table`.
+5. **`PlatformDialogueContext:set_interlocutor_variable_string(key, value)`**
+   - Available inside writable `on_action` callbacks for NPCs, monsters, and computer terminals. When `has_interlocutor() == false`, reading interlocutor variables safely returns `nil`.
+6. **Notable usertype details**
+   - `ZoneToken.personal`: read-only boolean marking personal zones.
+   - `PointCoord.xy` was removed (`:xy()` exists only on 3D `TripointCoord`).
+   - `GameHandle.kind` and `subtype` include `'computer'` for terminal furniture.
+
+---
+
+## 4. Calibrated Submodules & Structures Overview
+
+### 10 added submodules
+
+| Submodule | Type | Key methods / constants |
 | --- | --- | --- |
 | `services.addictions` | `CcbAddictionsApi` | `definitions`, `definition`, `list`, `get`, `expose`, `remove`, `set`, `run_effect` |
 | `services.constants` | `CcbConstantsApi` | `snapshot` |
@@ -173,67 +204,34 @@ Live handle mutations and state queries return `CcbResult` (`{ ok = true, value 
 | `services.mods` | `CcbModsApi` | `is_active`, `active` |
 | `services.options` | `CcbOptionsApi` | `get` |
 | `services.safety` | `CcbSafetyApi` | `snapshot` |
-| `services.serde` | `CcbSerdeApi` | `encode`, `decode`, `types` + constants `format`, `version`, `max_bytes`, `max_depth`, `max_nodes`, `max_table_entries` |
+| `services.serde` | `CcbSerdeApi` | `encode`, `decode`, `types` + `format`, `version`, `max_bytes`, `max_depth`, `max_nodes`, `max_table_entries` |
 | `services.statistics` | `CcbStatisticsApi` | `definitions`, `definition`, `values`, `value`, `transformations`, `transformation`, `event_types`, `event`, `scores`, `score` |
 | `services.units` | `CcbUnitsApi` | `new`, `kinds`, `units` |
 
-### Newly Exposed Functions on Existing Tables
+### Key additions in existing namespaces
 
-| Table | Newly Calibrated Functions / Constants |
-| --- | --- |
-| `ccb.content` | `edit_martial_art`, `edit_technique` |
-| `services.achievements` | `definitions`, `definition`, `list`, `get`, `set_enabled`, `report`, `reset` |
-| `services.bionics` | `definitions`, `list`, `get`, `install`, `remove`, `set_power`, `activate`, `deactivate`, `configure`, `quote_limb_repairs`, `repair_limbs` |
-| `services.characters` | `by_id`, `count_nearby`, `can_see_location`, `armor`, `coverage`, `limb_score`, `set_attributes`, `modify_attributes`, `set_kill_xp`, `modify_kill_xp`, `choose_body_part`, `set_faction_relationship`, `is_alive`, `is_underwater`, `has_part_temp`, `set_movement_mode` |
-| `services.coords` | `max_range_points` constant + `point`, `tripoint`, `kinds`, `project_remain`, `project_combine`, `line`, `rectangle`, `box`, all 18 `point_<kind>` and remaining 14 `tripoint_<kind>` constructors |
-| `services.effects` | `list`, `adjust_intensity`, `update` |
-| `services.martial_arts` | `definitions`, `definition`, `technique_definitions`, `list`, `get`, `remove`, `select`, `set_hands_free`, `trigger` |
-| `services.messages` | `recent` |
-| `services.monsters` | `modify_disposition`, `set_summon`, `count_species_nearby`, `count_groups_nearby` |
-| `services.mutations` | `definition`, `list`, `get`, `set_variant` |
-| `services.needs` | `modify`, `set_calories`, `get_gut_calories`, `set_gut_calories`, `modify_gut_calories`, `get_gut_vitamin`, `set_gut_vitamin`, `modify_gut_vitamin`, `daily_calories`, `morale`, `add_morale`, `remove_morale`, `clear_morale`, `modify_sleep`, `reset_sleep`, `set_health` |
-| `services.overmap` | `limits`, `search`, `closest`, `closest_city`, `random`, `matches`, `is_camp`, `is_camp_start`, `is_in_city` |
-| `services.proficiencies` | `definitions`, `categories`, `category`, `list`, `grant`, `remove`, `set_progress` |
-| `services.random` | `real` |
-| `services.recipes` / `requirements` | `limits` |
-| `services.registry` / `registry.definitions` | `kinds`, `revision` (`registry`); `kinds`, `describe`, `exists`, `revision` (`registry.definitions`) |
-| `services.relocation` | `local_at`, `clear_dimension` |
-| `services.skills` | `definitions`, `definition`, `list`, `set_training`, `practice` |
-| `services.sound` | `play`, `play_ambient`, `channels` |
-| `services.spawns` | `group_members`, `monster_configured`, `monster_from_group`, `hallucination` |
-| `services.spells` | `definitions`, `definition`, `list`, `knows`, `can_learn`, `learn`, `gain_experience`, `gain_levels`, `level_adjustment`, `set_level_adjustment`, `school_level_adjustment`, `set_school_level_adjustment`, `set_mana`, `modify_mana`, `set_casting_ignore`, `set_favorite`, `queue_cast` |
-| `services.targeting` | `choose_adjacent`, `choose_direction`, `look_around`, `choose_overmap_point`, `choose_area`, `choose_adjacent_for_action`, `choose_adjacent_where` |
-| `services.time` | `snapshot`, `calendar`, `limits`, `set_now`, `advance`, `reschedule` |
-| `services.vitamins` | `definition`, `list`, `get`, `set`, `modify`, `reset_daily` |
-| `services.world` | `bounds`, `dimension`, `has_line_of_sight`, `tile_has_flag`, `light_level`, `field_strength`, `region`, `items_nearby`, `vehicles`, `transform_line`, `emit`, `spawn_item_group`, `spawn_item_in_container`, `remove_item` |
+- **`ccb.content`**: `edit_martial_art`, `edit_technique`
+- **`services.characters`**: `by_id`, `count_nearby`, `can_see_location`, `armor`, `coverage`, `limb_score`, `set_attributes`, `modify_attributes`, `set_kill_xp`, `modify_kill_xp`, `choose_body_part`, `set_faction_relationship`, `is_alive`, `is_underwater`, `has_part_temp`, `set_movement_mode`
+- **`services.coords`**: `max_range_points`, `point`, `tripoint`, `kinds`, `project_remain`, `project_combine`, `line`, `rectangle`, `box`, all 18 `point_<kind>`, and 14 `tripoint_<kind>` helpers
+- **`services.bionics` / `spells` / `mutations` / `martial_arts` / `proficiencies` / `skills` / `vitamins` / `achievements`**: full catalog and mutation helpers (see [Services Dictionary](./services.md))
+- **`services.world` / `overmap` / `time` / `spawns` / `sound` / `targeting` / `needs` / `effects` / `monsters` / `messages` / `random` / `recipes` / `requirements` / `registry` / `relocation`**: filled out filters and snapshot fields
 
-### Usertype Calibration
+### Completed option and snapshot types
 
-- **`ZoneToken.personal`** (`boolean`): Added missing read-only property indicating whether a zone is an avatar-relative personal zone.
-- **`PointCoord.xy`**: Removed ghost declaration (`xy()` is bound only on `TripointCoord`, not 2D `PointCoord`).
-- **`GameHandle.kind` & `GameHandle.subtype`**: Added `'computer'` for native `game_handle_kind::computer` (`talker_furniture` computer terminals).
+- **`CcbCreatureNearbyOptions` / `CcbCharacterNearbyOptions`**: `offset?`, `limit?`, `radius?`, `visible_only?`, `include_avatar?`, `include_hallucinations?`, `kind?`, `attitude?`, `origin?`.
+- **`CcbCreatureSnapshot`**: `hallucination`, `hp_percent`, `moves`, `pain`, `speed`, `power_rating`, `speed_rating`, `ranged_target_size`, `underwater`, `on_ground`, `digging`, `warm`, `has_weapon`, `effect_count`, `type_id`, and more.
+- **`CcbCharacterSnapshot`** (with senses, movement, NPC state, combat, environment, needs, and carrying sub-snapshots), **`CcbEffectSnapshot.removes_effects`**, **`CcbVehicleSnapshot`** (`power`, `owner?`, `old_owner?`, `unloaded_mass`, `friendly_passengers`, `hostile_passengers`), plus `CcbCharacter{Attack,Knockback,Explosion}Options` and `CcbLuaValue`.
 
-## 4. Stage E Signature & Handle Contract Updates
+---
 
-1. **`services.npcs.open_dialogue(target, speaker, topic?)`**:
-   - `target: GameHandle | CcbDialogueParticipant` — now accepts an NPC `GameHandle`, a talkative `monster` `GameHandle`, or a `computer` `GameHandle` / `talker_furniture` computer dialogue participant table (carrying hidden `__ccb_handle` metatable metadata).
-   - `topic?: string` — now optional; omitting `topic` opens the target's default `chat_topics`. Returns `CcbResult<CcbNpcDialogueResult>`.
-2. **`services.npcs.open_control_menu(avatar?)`**:
-   - `avatar?: GameHandle` — now optional; omitting `avatar` (for example in `avatar_death` succession callbacks) falls back to the primary active avatar. Passing an explicit non-avatar handle still fails closed with `wrong_subtype`. Returns `CcbResult<CcbNpcControlMenuResult>` (`changed`, `speaker_id_before`, `speaker_id_after`, `handles_invalidated`).
-3. **`services.characters.knockback(creature, options?)`**:
-   - `creature: GameHandle` — generalized via `handle.resolve_creature(...)` to accept **any live `Creature`** (`Character` or `monster`).
-   - `options?: CcbCharacterKnockbackOptions` (`force?: integer`, `stun?: integer`, `dam_mult?: integer`, `target?: TripointCoord`, `direction?: TripointCoord`).
-4. **`services.variables.*` (`get`, `get_string`, `get_number`, `get_tripoint`, `set`, `remove`, `copy`, `resolve`, `set_resolved`)**:
-   - Accept `GameHandle | CcbDialogueParticipant` (creatures, items, vehicles, and `talker_furniture` computer tables) without throwing `expected game_handle, got table`.
-5. **`PlatformDialogueContext`**:
-   - Added `PlatformDialogueContext:set_interlocutor_variable_string(key: string, value: string)` for writable `on_action` callbacks (symmetric with `set_speaker_variable_string`, supporting NPCs, monsters, and `talker_furniture` computers).
-   - Guarded `has_alpha` / `has_beta` access across `sample_technique`, `grant_item_to_speaker`, `purchase_pet`, `gendered_text`, `speaker_variable_string`, and `interlocutor_variable_string` (no-beta dialogues return `nil` rather than emitting `debugmsg` or reading alpha).
+## Appendix: Reflection Checks & Generated Docs Sync
 
-## 5. Expanded Options & Snapshot Schemas
+<details>
+<summary>For engine contributors: automated C++ / Lua declaration verification</summary>
 
-- **`CcbCreatureNearbyOptions` / `CcbCharacterNearbyOptions`**: `offset?`, `limit?`, `radius?`, `visible_only?`, `include_avatar?`, `include_hallucinations?`, `kind?` (`'any'|'character'|'avatar'|'npc'|'monster'`), `attitude?` (`'any'|'hostile'`), `origin?` (`TripointCoord`).
-- **`CcbCreatureSnapshot`**: Added `hallucination`, `hp_percent`, `moves`, `pain`, `speed`, `power_rating`, `speed_rating`, `ranged_target_size`, `underwater`, `on_ground`, `digging`, `warm`, `has_weapon`, `effect_count`, `type_id`, `friendly?`, `friendly_value?`, `anger?`, `morale?`, `difficulty?`, `grab_strength?`, `size_index?`, `vision_range?`.
-- **`CcbCharacterSnapshot` & sub-snapshots**: Completed `CcbCharacterSensesSnapshot`, `CcbCharacterMovementSnapshot`, `CcbCharacterNpcStateSnapshot`, `CcbCharacterCombatSnapshot`, `CcbCharacterEnvironmentSnapshot`, `CcbCharacterNeedsSnapshot`, `CcbCharacterCarryingSnapshot`, and full `services.characters.snapshot` + quick world-snapshot fields.
-- **`CcbEffectSnapshot`**: Added `removes_effects: CcbEffectRelatedIdPage`.
-- **`CcbVehicleSnapshot`**: Added `power`, `owner?`, `old_owner?`, `unloaded_mass`, `friendly_passengers`, `hostile_passengers`.
-- **Combat option types**: Defined `CcbCharacterAttackOptions`, `CcbCharacterKnockbackOptions`, `CcbCharacterExplosionOptions`, and `CcbLuaValue`.
+- **Static dual-source gate**: `tools/lua_api/platform_api_reflection.py` (enforced by `check_platform_coverage.py` and `ccb_platform_api_v1_coverage.schema.json`) requires zero missing or ghost table functions, usertype members, or unmapped `.set_function` registrations.
+- **Tail lock on `return ccb`**: `tools/lua_api/check_luals_declarations.py` ensures `data/lua/types/ccb_platform_v1.d.lua` has exactly one `return ccb` with no trailing declarations.
+- **Live Lua VM test**: `tests/lua_platform_luals_reflection_test.cpp` (`[lua][platform][luals][reflection]`) boots runtime and ordered-data VMs and verifies live tables and metatables (including `PlatformDialogueContext`, `PlatformCanvasContext`, and `ModDefinition`).
+- **Regenerating dictionary pages**: After updating `ccb_platform_native_inventory.json`, `ccb_platform_api_v1.json`, or coverage manifests, rerun `scripts/generate_lua_platform_v1_reference.py` to sync **1,494** classes, **2,098** functions, and **183** C++ export roots (across **411** files) into `reference/*.md` and [Native Hooks & Events Dictionary](../hooks-reference.md).
+
+</details>

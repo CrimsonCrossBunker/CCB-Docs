@@ -39,7 +39,7 @@ include_in_search: true
 include_in_ai_index: true
 translation_status: current
 translation_stale_since: null
-translation_source_fingerprint: 1efdd2a68e48b847e5a08f4962203a048ebef30301735bff1cd5528de65fefe9
+translation_source_fingerprint: 84756a1ef3d11cccae556ae151eff9900dcb51f0a7aa46dea877e90ee0896566
 prerequisites:
 - getting-started.overview
 depends_on: []
@@ -138,7 +138,7 @@ flowchart LR
 2. **Crowdin → `CCB-Translations`**：`sync-translations-from-crowdin.yml`（每 6 小时及手动触发）下载 25 个语种译文，用 `scripts/validate_translations.py` 逐文件跑 `msgfmt -c` 检查语法，通过后再更新 `translations/` 与 `PROGRESS.md`。
 3. **`CCB-Translations` → 主仓构建**：主仓的 `.github/workflows/build-translations.yml` **不需要任何密钥**，直接浅克隆 `CCB-Translations`，运行 `python3 lang/split_pot.py merge ccb-translations --output-po-dir lang/po --min-locales 20`、`./lang/discard_invalid_po.sh`、`./lang/update_stats.sh`、`./lang/compile_mo.sh all`，最后上传包含 `lang/po`、`lang/mo` 与 `src/lang_stats.inc` 的 `translations` 构建产物。
 
-所有 Crowdin 凭据只放在 `CCB-Translations` 仓库设置里，主游戏仓库不保存任何翻译密钥或 Deploy Key。
+所有 Crowdin 凭据只放在 `CCB-Translations` 仓库设置里，主游戏仓库不保存任何翻译密钥。
 
 ### 为什么要拆成 21 个文件？
 
